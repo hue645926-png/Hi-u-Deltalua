@@ -37,4 +37,4 @@ Theo yêu cầu bổ sung của chủ dự án, repo Private hiện có cả **[
 
 **61/61 test đã qua ở mốc V16.5; chưa test trực tiếp trên điện thoại.** Không coi fixture là chứng nhận mọi native API/ESP/skin hoạt động đúng trong game.
 
-README.md giữ lịch sử kỹ thuật V1–V17, có các luồng legacy. Ưu tiên tài liệu bàn giao này để tránh làm theo quy trình cũ có 4 file hoặc mã hóa menu local.
+README.md ở root đã được chuẩn hóa cho trạng thái hiện tại. README lịch sử V1–V17 nằm tại handoff/history/README_LEGACY_V1_V17.md để tra cứu; không làm theo luồng cũ có 4 file hoặc mã hóa menu local khi chỉ sửa menu hiện tại.
