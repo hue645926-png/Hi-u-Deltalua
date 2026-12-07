@@ -4,6 +4,8 @@
 
 Clone repo riêng tư bằng tài khoản GitHub được cấp quyền, đọc START_HERE.md rồi CONTEXT_VI.md. Cần Node24+, Python3, Lua5.3; chạy npm ci. Kiểm tra fixture không cần mật khẩu production. Browser test cần Playwright/Chromium theo README; các đường dẫn `/workspace/...` trong log là máy cũ, không phải dependency bắt buộc.
 
+Repo đã push: `https://github.com/hue645926-png/Hi-u-Deltalua.git`, nhánh `main`. Không cần tạo repo mới hay upload lại ZIP source để bắt đầu.
+
 Đường phát triển chính: `menu/engine_source/nvhmod/` → `python3 menu/engine_source/build.py` → Lua text trong dist → web quản trị Lua menu. Không bắt đầu bằng decompile thêm hoặc dùng source opcode ở menu/editable.
 
 ## Bản sao lưu truy cập riêng

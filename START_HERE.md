@@ -2,6 +2,8 @@
 
 Repo này là bản bàn giao để chủ dự án tiếp tục bằng công cụ/AI khác. Mốc bàn giao: **08/12/2026, giờ Việt Nam**. Không cần đọc lại toàn bộ cuộc trò chuyện.
 
+**GitHub riêng tư:** https://github.com/hue645926-png/Hi-u-Deltalua — nhánh `main`. Snapshot source đầu tiên: `989829541b9fae6feed5953478c78b1e07c8045d`. Xem handoff/GITHUB_BACKUP_VI.md để tiếp tục trên máy khác.
+
 **Đang chạy:** `NVHMOD V1 - V16.5 READY MENU + API AUDIT`, channel `stable`, release `menu-62261968-41d4-4662-bb85-88386872c3f3`.
 
 **Server/web quản trị:** https://nvhmod-license-v1.nguyenhieu1842006.workers.dev/

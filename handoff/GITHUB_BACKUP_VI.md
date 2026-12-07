@@ -1,8 +1,17 @@
 # Trạng thái lưu Git khi bàn giao
 
-Workspace ban đầu chưa có repository Git. Đã tạo nhánh main và commit snapshot source + hồ sơ bàn giao. Chưa thể tạo remote qua kết nối hiện tại: `gh repo create hue645926-png/nvhmod-handoff --private` trả `Resource not accessible by integration (createRepository)`. Trình duyệt Cloud không khởi động được để tạo bằng giao diện. Đây là thiếu quyền kết nối, không phải đã upload thành công.
+Đã đẩy snapshot source và hồ sơ bàn giao lên **https://github.com/hue645926-png/Hi-u-Deltalua**, nhánh **main**. Repo được xác nhận **Private**, tài khoản kết nối có quyền ADMIN. Commit snapshot đầu tiên: `989829541b9fae6feed5953478c78b1e07c8045d`.
 
-Cần một repo Private trống do chủ tạo trên https://github.com/new hoặc URL repo Private được cấp quyền. Sau khi có URL, thêm remote/push bằng quyền chủ. Nếu connector báo 403 khi push, cấp repo cho kết nối GitHub và xác nhận quyền ghi rồi mới thử lại.
+Trước đó kết nối không có quyền tự tạo repo; chủ đã tạo repo trên và cung cấp URL. Push vào repo đó đã thành công, không còn chờ tạo repo. Các ghi chú cũ về lỗi createRepository chỉ là lịch sử, không phải blocker hiện tại.
+
+Clone để tiếp tục:
+
+```sh
+git clone https://github.com/hue645926-png/Hi-u-Deltalua.git
+cd Hi-u-Deltalua
+```
+
+Đọc START_HERE.md và handoff/NEXT_AGENT_PROMPT.md. Dùng tài khoản GitHub có quyền truy cập repo private; quyền GitHub không thay thế mật khẩu quản trị/Cloudflare OAuth.
 
 Bản tải NVHMOD_GITHUB_HANDOFF.zip chứa toàn cây source đã commit và NVHMOD_GIT_HANDOFF.bundle để chuyển cả commit sang máy khác. Không có bí mật production trong hai bản này. Backup truy cập/D1 là file NVHMOD_OWNER_PRIVATE_HANDOFF.zip riêng, tuyệt đối không commit.
 
@@ -12,7 +21,7 @@ Nếu dùng Git bundle:
 git clone NVHMOD_GIT_HANDOFF.bundle nvhmod-handoff
 cd nvhmod-handoff
 git remote remove origin
-git remote add origin https://github.com/TAI_KHOAN/REPO_PRIVATE.git
+git remote add origin https://github.com/hue645926-png/Hi-u-Deltalua.git
 git push -u origin main
 ```
 
