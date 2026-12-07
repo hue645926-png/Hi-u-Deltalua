@@ -1,0 +1,210 @@
+local Engine=require("nvhmod.engine.bridge")
+local Context=require("nvhmod.engine.context")
+local Entities=require("nvhmod.engine.entities")
+local Projection=require("nvhmod.engine.projection")
+local Catalog=require("nvhmod.engine.skin_catalog")
+local Config=require("nvhmod.runtime.config")
+local Patches=require("nvhmod.runtime.patches")
+local Resources=require("nvhmod.runtime.resources")
+local Scheduler=require("nvhmod.runtime.scheduler")
+local Widgets=require("nvhmod.ui.widgets")
+local Renderer=require("nvhmod.ui.renderer")
+local Menu=require("nvhmod.ui.menu")
+local Viewport=require("nvhmod.ui.viewport")
+local ESP=require("nvhmod.features.esp")
+local Aim=require("nvhmod.features.aim")
+local Weapons=require("nvhmod.features.weapons")
+local Characters=require("nvhmod.features.characters")
+local Items=require("nvhmod.features.items")
+local Skins=require("nvhmod.features.skins")
+local App={}
+App.__index=App
+
+function App.new(environment,assets,options)
+    options=options or {}
+    local engine=Engine.new(environment)
+    local root=options.root or engine:read(environment,"NVHMOD_RUNTIME_ROOT")
+    assert(type(root)=="string","Chưa có thư mục DFM")
+    if root:sub(-1)~="/" then root=root.."/" end
+    local self=setmetatable({engine=engine,rootPath=root,active=false,clock=0,frames=0,maxFrameMs=0,failures={},lastReport=0,
+        renderHz=60,tickAccum=0,pendingDelta=0,profile={},windowFrames=0,windowMs=0,windowMaxMs=0},App)
+    self.config=Config.new(engine,root);self.config:load()
+    self.context=Context.new(engine);self.entities=Entities.new(engine)
+    self.projection=Projection.new(engine);self.catalog=Catalog.new(engine)
+    self.patches=Patches.new(engine);self.resources=Resources.new(engine,assets)
+    self.widgets=Widgets.new(engine)
+    self.root=self.widgets:make("CanvasPanel")
+    self.widgets:hiddenForLayout(self.root)
+    engine:retain(self.root)
+    self.projection.root=self.root
+    self.viewport=Viewport.new(engine,self.resources,self.root)
+    self.renderer=Renderer.new(self.widgets,self.root)
+    self.esp=ESP.new(engine,self.entities,self.projection,self.renderer,self.catalog)
+    self.aim=Aim.new(engine,self.entities,self.projection,self.renderer)
+    self.weapons=Weapons.new(engine,self.patches)
+    self.characters=Characters.new(engine,self.resources,self.patches)
+    self.items=Items.new(engine,self.entities,self.projection,self.renderer,self.catalog)
+    self.skins=Skins.new(engine,self.catalog,self.config)
+    self.menu=Menu.new(self)
+    self.scheduler=Scheduler.new(engine,function(delta)self:tick(delta)end)
+    return self
+end
+
+function App:run(name,callback)
+    local failure=self.failures[name]
+    if failure and failure.retryAt>self.clock then return false end
+    local began=os.clock();local calls=self.engine.metrics.calls
+    local ok,message=pcall(callback)
+    local ms=(os.clock()-began)*1000;local stats=self.profile[name]or{mean=0,max=0}
+    stats.mean=stats.mean*.9+ms*.1;stats.max=math.max(stats.max,ms);stats.calls=self.engine.metrics.calls-calls;self.profile[name]=stats
+    if ok then self.failures[name]=nil
+    else
+        self.lastError=name..": "..tostring(message)
+        self.failures[name]={retryAt=self.clock+1,message=tostring(message)}
+    end
+    return ok,message
+end
+
+function App:report()
+    local open=self.engine:read(self.engine:read(self.engine.environment,"io"),"open")
+    if type(open)~="function" then return end
+    local lines={"build=NVHMOD_READABLE_ENGINE_V16_5","runtime_ready="..tostring(self.runtime and self.runtime.ready),
+        "frames="..self.frames,"scheduler="..tostring(self.scheduler.mode),
+        "ui_phase="..tostring(self.viewport.phase),"ui_owner="..tostring(self.viewport.owner~=nil),
+        "ui_viewport="..tostring(self.viewport.ready),"ui_mounts="..tostring(self.viewport.mounts),
+        "ui_error="..tostring(self.viewport.error or ""),"menu_open="..tostring(self.menu.open),
+        "launcher="..tostring(self.menu.launcher~=nil),
+        "ui_prepared="..tostring(self.menu.prepared),"ui_all_ready="..tostring(self.menu.ready),
+        "projection="..tostring(self.projection.mode),"projection_error="..tostring(self.projection.error or ""),
+        "canvas_size="..tostring(self.projection.width).."x"..tostring(self.projection.height),
+        "template_canvas="..tostring(self.projection.rootWidth).."x"..tostring(self.projection.rootHeight),
+        "viewport_center="..tostring(self.projection.centerX)..","..tostring(self.projection.centerY),
+        "viewport_pixels="..tostring(self.projection.pixelWidth).."x"..tostring(self.projection.pixelHeight),
+        "line_api="..tostring(self.renderer.lineAPI or ""),"labels_skipped="..tostring(self.renderer.labelsSkipped or 0),
+        "max_frame_ms="..string.format("%.3f",self.maxFrameMs),
+        "render_hz="..self.renderHz,"last_frame_ms="..string.format("%.3f",self.lastFrameMs or 0),
+        "window_max_ms="..string.format("%.3f",self.windowMaxMs),
+        "window_average_ms="..string.format("%.3f",self.windowMs/math.max(1,self.windowFrames)),
+        "ui_build_slice_ms="..string.format("%.3f",self.menu.maxBuildMs or 0),
+        "texture_slice_ms="..string.format("%.3f",self.resources.maxSliceMs or 0),
+        "text_color_mode="..tostring(self.menu.widgets.colorMode or ""),
+        "text_color_error="..tostring(self.menu.widgets.colorError or ""),
+        "font_error="..tostring(self.menu.widgets.fontError or ""),
+        "scroll="..tostring(self.menu.scrollOffset or 0).."/"..tostring(self.menu.scrollMax or 0),
+        "scroll_drags="..tostring(self.menu.input and self.menu.input.diagnostics().drags or 0),
+        "context="..tostring(self.contextError or "Nhân vật đã sẵn sàng"),
+        "held_weapon_id="..tostring(self.snapshot and self.snapshot.weaponId),
+        "hero_id="..tostring(self.snapshot and self.snapshot.heroId),
+        "esp="..tostring(self.esp.status),"aim="..tostring(self.aim.status),
+        "aim_fire_api="..tostring(self.aim.fireSource or ""),"aim_ads_api="..tostring(self.aim.adsSource or ""),
+        "homing="..tostring(self.aim.homingStatus),"weapons="..tostring(self.weapons.status),
+        "characters="..tostring(self.characters.status),"items="..tostring(self.items.status),
+        "skin="..tostring(self.skins.status),"camera="..tostring(self.camera and self.camera.status),
+        "last_error="..tostring(self.lastError or "")}
+    for name,stats in pairs(self.profile)do lines[#lines+1]="profile_"..name.."="..string.format("%.3f",stats.mean).."ms,"..stats.calls.."calls"end
+    pcall(function()local file=open(self.rootPath.."NVHMOD_ENGINE_STATUS.txt","w");if file then file:write(table.concat(lines,"\n").."\n");file:close()end end)
+end
+
+function App:finishTick(started)
+    self.renderer:endFrame()
+    self.runtime.custom_esp_humans=self.esp.humans
+    self.runtime.custom_esp_bots=self.esp.bots
+    self.runtime.last_error=self.lastError or self.viewport.error
+    self.runtime.feature_context_status=self.contextError
+    local ms=(os.clock()-started)*1000;self.lastFrameMs=ms;self.maxFrameMs=math.max(self.maxFrameMs,ms)
+    self.windowFrames=self.windowFrames+1;self.windowMs=self.windowMs+ms;self.windowMaxMs=math.max(self.windowMaxMs,ms)
+    self.averageMs=(self.averageMs or ms)*.9+ms*.1
+    if self.clock-self.lastReport>=2 then self.lastReport=self.clock;self:report();self.windowFrames=0;self.windowMs=0;self.windowMaxMs=0 end
+end
+
+function App:tick(delta)
+    if not self.active then return end
+    local elapsed=math.max(.001,math.min(.1,tonumber(delta)or .016))
+    self.tickAccum=self.tickAccum+elapsed;self.pendingDelta=self.pendingDelta+elapsed
+    local interval=1/self.renderHz
+    if self.tickAccum+1e-7<interval then return end
+    local started=os.clock()
+    delta=math.min(.1,self.pendingDelta);self.pendingDelta=0
+    self.tickAccum=math.max(0,self.tickAccum-interval)%interval
+    self.clock=self.clock+delta;self.engine.clock=self.clock;self.frames=self.frames+1
+    self.fps=(self.fps or 1/delta)*.9+(1/delta)*.1
+    self.renderer:beginFrame()
+    self:run("context",function()self.snapshot,self.contextError=self.context:update()end)
+    if self.snapshot then self.projection:update(self.snapshot,self.clock)
+    else local world=self.engine:world();if world then self.projection:update({world=world},self.clock) end end
+    local catalogWorld=self.snapshot and self.snapshot.world or self.engine:world()
+    if catalogWorld then self.catalog:setWorld(catalogWorld)end
+    self:run("resources",function()self.resources:tick(self.menu.ready and .001 or .004)end)
+    local visible=self.viewport:tick(delta)
+    if not visible then self.runtime.ready=false;self:finishTick(started);return end
+    local menuOK=self:run("menu",function()self.menu:tick(delta)end)
+    if not menuOK and(not self.menu.mounted or not self.menu.ready)then
+        self.engine.environment.ASGA8_20260926_ERROR=self.lastError or "MENU_BUILD_FAILED"
+        self:stop();return
+    end
+    if not menuOK or not self.menu.mounted or self.menu.building or not self.menu.ready then self.runtime.ready=false;self:finishTick(started);return end
+    if not self.firstShown then self.menu:setOpen(true);self.firstShown=true end
+    self.runtime.ready=true
+    self:run("camera",function()self.camera:update(self.snapshot or {world=self.engine:world()},self.config.values,delta)end)
+    if self.snapshot then
+        local snapshot,settings=self.snapshot,self.config.values
+        local records={}
+        self:run("entities",function()records=self.entities:update(snapshot,delta)end)
+        self:run("esp",function()self.esp:draw(snapshot,records,settings,delta)end)
+        if not self.menu.open then self:run("aim",function()self.aim:update(snapshot,records,settings,delta)end) end
+        self:run("weapons",function()self.weapons:update(snapshot,settings,delta)end)
+        self:run("characters",function()self.characters:update(snapshot,records,settings,delta)end)
+        self:run("items",function()self.items:update(snapshot,settings,delta)end)
+        self:run("skins",function()self.skins:update(snapshot,delta)end)
+    elseif self.hadContext then
+        self:run("world_cleanup",function()
+            self.skins:stop();self.weapons:stop();self.characters:stop();self.camera:restoreView();self.patches:restore()
+        end)
+    end
+    if not self.snapshot then
+        self:run("skin_preview",function()
+            local preview=self.skins:appearanceContext()
+            if preview then self.skins:update(preview,delta)end
+        end)
+    end
+    self.hadContext=self.snapshot~=nil
+    self:finishTick(started)
+end
+
+function App:start()
+    self.active=true
+    local runtime={ready=false,custom_build_id="NVHMOD_READABLE_ENGINE_V16_5",app=self}
+    runtime.save_config=function()return self.config:save()end
+    runtime.load_config=function()return self.config:load()end
+    runtime.cleanup=function()self:stop()end
+    -- Giao kèo vòng đời với adapter cấp phép hiện có; không thay API/key server.
+    for _,name in ipairs({"custom_esp_cleanup","custom_alive_hud_cleanup","volume_cleanup","status_overlay_cleanup","floating_cleanup"}) do
+        runtime[name]=runtime.cleanup
+    end
+    self.runtime=runtime
+    self.engine.environment.ASGA8_20260926=runtime
+    local ok,errorMessage=pcall(function()
+        local Camera=require("nvhmod.features.camera")
+        self.camera=Camera.new(self.engine)
+        self.menu:mount()
+        local started,message=self.scheduler:start();assert(started,message)
+    end)
+    if not ok then
+        self.lastError=tostring(errorMessage);self.engine.environment.ASGA8_20260926_ERROR=self.lastError
+        self:stop();error(errorMessage,0)
+    end
+    self:report()
+    return runtime
+end
+
+function App:stop()
+    if self.stopped then return end
+    self.stopped=true;self.active=false
+    self.scheduler:stop();self.menu:stop();self.viewport:stop()
+    self.skins:stop();self.weapons:stop();self.characters:stop()
+    if self.camera then self.camera:stop() end
+    self.patches:restore();self.resources:stop();self.widgets:destroy();self.engine:release(self.root)
+    if self.runtime then self.runtime.ready=false end
+    self:report()
+end
+return App

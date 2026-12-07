@@ -1,0 +1,25 @@
+{
+  "name": "nvhmod-licensing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "setup:local": "node scripts/setup-local.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "cf:dev": "wrangler dev --port 8788",
+    "cf:migrate": "wrangler d1 migrations apply nvhmod-license-db --remote",
+    "cf:deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0",
+    "playwright": "^1.58.0"
+  },
+  "imports": {
+    "#nvh-lua-compiler": {
+      "workerd": "./src/compiler/worker-engine.mjs",
+      "default": "./src/compiler/node-engine.mjs"
+    }
+  }
+}

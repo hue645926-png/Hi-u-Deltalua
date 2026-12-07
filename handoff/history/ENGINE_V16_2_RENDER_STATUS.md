@@ -1,0 +1,9 @@
+# V16.2 cyber/render repair — complete
+
+User showed V16.1 UI differs from old cyber screenshot, broken rays/bones/FOV, white logo and crowded labels. Identified nonexistent SetRenderAngle (mock accepted arbitrary Set*), missing coordinate transform through viewport geometry, missing required false bMatchSize on image binding, and missing old theme. Fixed Widgets.transformSegment required actual SetRenderTransformAngle; pivot/position puts endpoints exactly on joints, closed 64-128-edge FOV. Projection matches original viewport LocalToAbsolute -> Canvas AbsoluteToLocal; supports pixel/DPI fallback, SLua out return order and refuses missing output. Bounded collision-free label stacking and non-character pawn filter. New UI reuses original shell/core/overview/stat/card/actions PNGs, design1280x850, measured Canvas42% width, cyber nav/home/launcher and larger type; icon only shown after texture,false binding succeeds.
+
+61/61 tests; 288 runtime + 29 viewport + 251 render + 38 foundation assertions. Render tests calculate transformed endpoints/radii/join continuity, label intersections and offset/DPI coordinate transforms. Preview from native fixture widget tree; not phone. Production signed native flow (synthetic key) and visible UserWidget proof passed; test key blocked.
+
+Active stable: menu-21980f47-5080-4d3a-a415-1fb8619eed0a, NVHMOD V1 - V16.2 CYBER + RENDER FIX. Previous V16.1 preserved. Source497282, core213814, bundle220958 bytes, SHA166e28faa13a8337102db8134681c1ba748d203f0d5613fe38003a05306f1352. Reports .state/production/engine-v16-2-{source,native,activation}-report.json. No user key used; no phone test. Entry unchanged LOGIN_PROGRESS_V17/CHANNEL_V15.
+
+Artifacts /workspace/output/NVHMOD_V1_ENGINE_V16_2_{MENU.lua,READABLE_SOURCE.zip,TEST.zip,FULL_PROJECT_OWNER_ONLY.zip}, NVHMOD_V16_2_GIAO_DIEN_MO_PHONG.png. Final CRC/hash/private-secret scan before delivery.

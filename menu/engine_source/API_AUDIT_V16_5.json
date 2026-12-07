@@ -1,0 +1,2807 @@
+{
+  "version": "V16.5",
+  "modules_reviewed": 25,
+  "literal_calls": 283,
+  "unique_symbols": 172,
+  "dynamic_calls_not_resolved": 13,
+  "evidence_counts": {
+    "native_runtime_required": 15,
+    "dump_symbol": 108,
+    "legacy_symbol": 49
+  },
+  "note": "Symbol presence is evidence of a name, not proof of its C++ signature or runtime behavior. Dump is reconstructed Lua and lacks complete native definitions. Dynamic calls require separate review. No dump code executed.",
+  "calls": [
+    {
+      "api": "GetWorld",
+      "module": "nvhmod/engine/bridge.lua",
+      "line": 95,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/Common/Agent/Event/OnceListener.lua",
+        "line": 55
+      }
+    },
+    {
+      "api": "GetTable",
+      "module": "nvhmod/engine/bridge.lua",
+      "line": 103,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/ChatStruct/CommonChatCacheStruct.lua",
+        "line": 10
+      }
+    },
+    {
+      "api": "TableExtend",
+      "module": "nvhmod/engine/bridge.lua",
+      "line": 105,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/LitePackageModule/LitePackageModule.lua",
+        "line": 4047
+      }
+    },
+    {
+      "api": "GetRowField",
+      "module": "nvhmod/engine/bridge.lua",
+      "line": 118,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionModule/Logic/CollectionLogic.lua",
+        "line": 1273
+      }
+    },
+    {
+      "api": "Conv_TextToString",
+      "module": "nvhmod/engine/bridge.lua",
+      "line": 124,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 42975
+      }
+    },
+    {
+      "api": "ToString",
+      "module": "nvhmod/engine/bridge.lua",
+      "line": 138,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/InventoryStruct/ItemSlot.lua",
+        "line": 502
+      }
+    },
+    {
+      "api": "Conv_NameToString",
+      "module": "nvhmod/engine/bridge.lua",
+      "line": 143,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "ToUint64",
+      "module": "nvhmod/engine/bridge.lua",
+      "line": 151,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/ItemStruct/ItemBase.lua",
+        "line": 888
+      }
+    },
+    {
+      "api": "Num",
+      "module": "nvhmod/engine/bridge.lua",
+      "line": 178,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/BlackSiteStruct/BlackSiteDevice.lua",
+        "line": 313
+      }
+    },
+    {
+      "api": "Get",
+      "module": "nvhmod/engine/bridge.lua",
+      "line": 182,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/ArmoryStruct/ArmoryItemData.lua",
+        "line": 98
+      }
+    },
+    {
+      "api": "StaticClass",
+      "module": "nvhmod/engine/bridge.lua",
+      "line": 224,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 33677
+      }
+    },
+    {
+      "api": "GetComponentByClass",
+      "module": "nvhmod/engine/bridge.lua",
+      "line": 225,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Gameplay/ACollectionRoomInteractorBase.lua",
+        "line": 26
+      }
+    },
+    {
+      "api": "FindComponentByClass",
+      "module": "nvhmod/engine/bridge.lua",
+      "line": 227,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ChatModule/UI/HD/MsgPanel_PC.lua",
+        "line": 197
+      }
+    },
+    {
+      "api": "StaticClass",
+      "module": "nvhmod/engine/bridge.lua",
+      "line": 252,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 33677
+      }
+    },
+    {
+      "api": "GetAllActorsOfClass",
+      "module": "nvhmod/engine/bridge.lua",
+      "line": 254,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/IrisSafeHouseModule/Logic/IrisSafeHouseSubStageLogic.lua",
+        "line": 582
+      }
+    },
+    {
+      "api": "GetAllActorsOfClass",
+      "module": "nvhmod/engine/bridge.lua",
+      "line": 255,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/IrisSafeHouseModule/Logic/IrisSafeHouseSubStageLogic.lua",
+        "line": 582
+      }
+    },
+    {
+      "api": "GetWeaponId",
+      "module": "nvhmod/engine/context.lua",
+      "line": 13,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/HUDModule/Hud/SOLTips/TipsReload_PC.lua",
+        "line": 258
+      }
+    },
+    {
+      "api": "GetRealWeapon",
+      "module": "nvhmod/engine/context.lua",
+      "line": 19,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/LootingModule/LootingLogic.lua",
+        "line": 5516
+      }
+    },
+    {
+      "api": "GetWeaponManager",
+      "module": "nvhmod/engine/context.lua",
+      "line": 30,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "GetCurrentWeapon",
+      "module": "nvhmod/engine/context.lua",
+      "line": 42,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "BP_GetCurrentWeapon",
+      "module": "nvhmod/engine/context.lua",
+      "line": 50,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/PreviewRoomModule/Logic/PreviewRoomLogic.lua",
+        "line": 523
+      }
+    },
+    {
+      "api": "IsLoading",
+      "module": "nvhmod/engine/context.lua",
+      "line": 76,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/IrisSafeHouseModule/IrisSafeHouseModule.lua",
+        "line": 1434
+      }
+    },
+    {
+      "api": "GetPlayerController",
+      "module": "nvhmod/engine/context.lua",
+      "line": 82,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/SquadPick/AssemblySquadPick.lua",
+        "line": 1971
+      }
+    },
+    {
+      "api": "GetPawn",
+      "module": "nvhmod/engine/context.lua",
+      "line": 83,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Logic/CollectionRoom1PLogic.lua",
+        "line": 211
+      }
+    },
+    {
+      "api": "GetPlayerCharacter",
+      "module": "nvhmod/engine/context.lua",
+      "line": 84,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/GuideModule/GuideLogic.lua",
+        "line": 2978
+      }
+    },
+    {
+      "api": "GetCharacter",
+      "module": "nvhmod/engine/context.lua",
+      "line": 85,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/ItemStruct/ItemBase.lua",
+        "line": 1005
+      }
+    },
+    {
+      "api": "CheckIsInFrontEnd",
+      "module": "nvhmod/engine/context.lua",
+      "line": 86,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/BlackSiteStruct/BlackSiteDevice.lua",
+        "line": 481
+      }
+    },
+    {
+      "api": "Get",
+      "module": "nvhmod/engine/context.lua",
+      "line": 101,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/ArmoryStruct/ArmoryItemData.lua",
+        "line": 98
+      }
+    },
+    {
+      "api": "Get",
+      "module": "nvhmod/engine/context.lua",
+      "line": 101,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/ArmoryStruct/ArmoryItemData.lua",
+        "line": 98
+      }
+    },
+    {
+      "api": "GetGPCharacter",
+      "module": "nvhmod/engine/context.lua",
+      "line": 102,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Logic/CollectionRoom1PLogic.lua",
+        "line": 245
+      }
+    },
+    {
+      "api": "GetCurrentCharacterHeroID",
+      "module": "nvhmod/engine/context.lua",
+      "line": 133,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 58888
+      }
+    },
+    {
+      "api": "GetCurUsedHeroId",
+      "module": "nvhmod/engine/context.lua",
+      "line": 134,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/Logic/ArmedForce/ArmedForceDataLogic.lua",
+        "line": 590
+      }
+    },
+    {
+      "api": "K2_GetActorLocation",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 21,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Logic/CollectionRoom1PLogic.lua",
+        "line": 146
+      }
+    },
+    {
+      "api": "GetMesh",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 24,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 33856
+      }
+    },
+    {
+      "api": "GetPlayerState",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 27,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/InventoryStruct/ItemMoveCmd.lua",
+        "line": 175
+      }
+    },
+    {
+      "api": "GetTeamID",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 28,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/ArmedForceField.lua",
+        "line": 221
+      }
+    },
+    {
+      "api": "GetTeamID",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 29,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/ArmedForceField.lua",
+        "line": 221
+      }
+    },
+    {
+      "api": "GetHealthComp",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 32,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/HUDToolBarModule/HUDToolBarField.lua",
+        "line": 73
+      }
+    },
+    {
+      "api": "GetHealth",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 34,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/HUDToolBarModule/Logic/HUDToolBarLogic.lua",
+        "line": 215
+      }
+    },
+    {
+      "api": "GetCurrentHealth",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 34,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 35756
+      }
+    },
+    {
+      "api": "GetHealthMAX",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 35,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/HUDToolBarModule/Logic/HUDToolBarLogic.lua",
+        "line": 215
+      }
+    },
+    {
+      "api": "GetHealthMax",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 35,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/SOLHealthSystemModule/UI/SOLHealthStateWindow/SOLHealthState_truncated/SOLHealthStateWindow.lua",
+        "line": 114
+      }
+    },
+    {
+      "api": "GetMaxHealth",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 36,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 55295
+      }
+    },
+    {
+      "api": "GetMaxHealth",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 36,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 55295
+      }
+    },
+    {
+      "api": "IsAI",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 40,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 30773
+      }
+    },
+    {
+      "api": "GetPlayerState",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 42,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/InventoryStruct/ItemMoveCmd.lua",
+        "line": 175
+      }
+    },
+    {
+      "api": "GetName",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 45,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/BlackSiteStruct/BlackSiteDevice.lua",
+        "line": 219
+      }
+    },
+    {
+      "api": "GetNumBones",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 53,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 35208
+      }
+    },
+    {
+      "api": "GetBoneName",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 62,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 35229
+      }
+    },
+    {
+      "api": "GetSocketLocation",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 82,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 35289
+      }
+    },
+    {
+      "api": "LineOfSightTo",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 85,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "GetGameState",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 98,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/ItemStruct/ItemBase.lua",
+        "line": 2254
+      }
+    },
+    {
+      "api": "GetPawn",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 100,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Logic/CollectionRoom1PLogic.lua",
+        "line": 211
+      }
+    },
+    {
+      "api": "GetEquipmentItemIdByType",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 115,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 48464
+      }
+    },
+    {
+      "api": "GetPlayerState",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 123,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/InventoryStruct/ItemMoveCmd.lua",
+        "line": 175
+      }
+    },
+    {
+      "api": "GetNumBones",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 125,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 35208
+      }
+    },
+    {
+      "api": "GetPlayerName",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 126,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ChatModule/Logic/ChatLogic.lua",
+        "line": 811
+      }
+    },
+    {
+      "api": "GetScaledCapsuleHalfHeight",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 129,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 51973
+      }
+    },
+    {
+      "api": "GetScaledCapsuleRadius",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 130,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 51977
+      }
+    },
+    {
+      "api": "IsDead",
+      "module": "nvhmod/engine/entities.lua",
+      "line": 132,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/LootingModule/LootingLogic.lua",
+        "line": 1064
+      }
+    },
+    {
+      "api": "GetViewportSize",
+      "module": "nvhmod/engine/projection.lua",
+      "line": 19,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Misc/DFMGlobalConst.lua",
+        "line": 281
+      }
+    },
+    {
+      "api": "GetViewportScale",
+      "module": "nvhmod/engine/projection.lua",
+      "line": 20,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonWidgetModule/UI/CharacterCaptureUtil.lua",
+        "line": 273
+      }
+    },
+    {
+      "api": "GetCachedGeometry",
+      "module": "nvhmod/engine/projection.lua",
+      "line": 25,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ActivityModule/Logic/ActivityLogic.lua",
+        "line": 1684
+      }
+    },
+    {
+      "api": "GetViewportWidgetGeometry",
+      "module": "nvhmod/engine/projection.lua",
+      "line": 26,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ChatModule/Logic/ChatLogic.lua",
+        "line": 252
+      }
+    },
+    {
+      "api": "GetLocalSize",
+      "module": "nvhmod/engine/projection.lua",
+      "line": 27,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/Container/EquipmentSlotItemView.lua",
+        "line": 546
+      }
+    },
+    {
+      "api": "LocalToAbsolute",
+      "module": "nvhmod/engine/projection.lua",
+      "line": 31,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/GunsmithModule/Logic/Finetune/GunsmithFinetuneLogic.lua",
+        "line": 174
+      }
+    },
+    {
+      "api": "AbsoluteToLocal",
+      "module": "nvhmod/engine/projection.lua",
+      "line": 32,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/Container/EquipmentSlotItemView.lua",
+        "line": 399
+      }
+    },
+    {
+      "api": "ProjectWorldLocationToWidgetPosition",
+      "module": "nvhmod/engine/projection.lua",
+      "line": 53,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 31519
+      }
+    },
+    {
+      "api": "ProjectWorldLocationToWidgetPosition",
+      "module": "nvhmod/engine/projection.lua",
+      "line": 54,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 31519
+      }
+    },
+    {
+      "api": "ProjectWorldLocationToWidgetPosition",
+      "module": "nvhmod/engine/projection.lua",
+      "line": 55,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 31519
+      }
+    },
+    {
+      "api": "ProjectWorldLocationToScreen",
+      "module": "nvhmod/engine/projection.lua",
+      "line": 56,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "GetItemName",
+      "module": "nvhmod/engine/skin_catalog.lua",
+      "line": 34,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/ShopStruct/ShopItemDetailStruct.lua",
+        "line": 39
+      }
+    },
+    {
+      "api": "GetSubTypeById",
+      "module": "nvhmod/engine/skin_catalog.lua",
+      "line": 105,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/GoodsStruct/GoodsItemStruct.lua",
+        "line": 68
+      }
+    },
+    {
+      "api": "GetCameraLocation",
+      "module": "nvhmod/features/aim.lua",
+      "line": 32,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 35940
+      }
+    },
+    {
+      "api": "GetFocalLocation",
+      "module": "nvhmod/features/aim.lua",
+      "line": 33,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "IsFiring",
+      "module": "nvhmod/features/aim.lua",
+      "line": 37,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "IsAiming",
+      "module": "nvhmod/features/aim.lua",
+      "line": 39,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "IsADS",
+      "module": "nvhmod/features/aim.lua",
+      "line": 40,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "GetControlRotation",
+      "module": "nvhmod/features/aim.lua",
+      "line": 49,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 32477
+      }
+    },
+    {
+      "api": "GetVelocity",
+      "module": "nvhmod/features/aim.lua",
+      "line": 53,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 34819
+      }
+    },
+    {
+      "api": "GetBulletSpeed",
+      "module": "nvhmod/features/aim.lua",
+      "line": 54,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "SetControlRotation",
+      "module": "nvhmod/features/aim.lua",
+      "line": 66,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "GetCharacterOwner",
+      "module": "nvhmod/features/aim.lua",
+      "line": 76,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 17374
+      }
+    },
+    {
+      "api": "GetInstigator",
+      "module": "nvhmod/features/aim.lua",
+      "line": 77,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 36495
+      }
+    },
+    {
+      "api": "GetProjectileMovementComponent",
+      "module": "nvhmod/features/aim.lua",
+      "line": 82,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 36411
+      }
+    },
+    {
+      "api": "GetConsoleVariableFloatValue",
+      "module": "nvhmod/features/camera.lua",
+      "line": 6,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "_globals/ImGuiAPIRewrapper.lua",
+        "line": 135
+      }
+    },
+    {
+      "api": "GetConsoleVariableFloatValue",
+      "module": "nvhmod/features/camera.lua",
+      "line": 7,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "_globals/ImGuiAPIRewrapper.lua",
+        "line": 135
+      }
+    },
+    {
+      "api": "GetGameInstance",
+      "module": "nvhmod/features/camera.lua",
+      "line": 11,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/Common/Agent/InputBindingAgent.lua",
+        "line": 214
+      }
+    },
+    {
+      "api": "ExecuteConsoleCommand",
+      "module": "nvhmod/features/camera.lua",
+      "line": 12,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionModule/UI/CollectionMainPanel.lua",
+        "line": 560
+      }
+    },
+    {
+      "api": "ExecuteConsoleCommand",
+      "module": "nvhmod/features/camera.lua",
+      "line": 13,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionModule/UI/CollectionMainPanel.lua",
+        "line": 560
+      }
+    },
+    {
+      "api": "GetbUnderFPPMode",
+      "module": "nvhmod/features/camera.lua",
+      "line": 23,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 7644
+      }
+    },
+    {
+      "api": "GetGPCameraMode",
+      "module": "nvhmod/features/camera.lua",
+      "line": 27,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "SetGPCameraMode",
+      "module": "nvhmod/features/camera.lua",
+      "line": 31,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 8055
+      }
+    },
+    {
+      "api": "SetFOV",
+      "module": "nvhmod/features/camera.lua",
+      "line": 39,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 8419
+      }
+    },
+    {
+      "api": "UnlockFOV",
+      "module": "nvhmod/features/camera.lua",
+      "line": 40,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 8425
+      }
+    },
+    {
+      "api": "SetFOV",
+      "module": "nvhmod/features/camera.lua",
+      "line": 41,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 8419
+      }
+    },
+    {
+      "api": "SetOwnerNoSee",
+      "module": "nvhmod/features/camera.lua",
+      "line": 57,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "GetFOVAngle",
+      "module": "nvhmod/features/camera.lua",
+      "line": 95,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 8368
+      }
+    },
+    {
+      "api": "GetLockedFOV",
+      "module": "nvhmod/features/camera.lua",
+      "line": 95,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 8396
+      }
+    },
+    {
+      "api": "GetFOVAngle",
+      "module": "nvhmod/features/camera.lua",
+      "line": 97,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 8368
+      }
+    },
+    {
+      "api": "SetFOV",
+      "module": "nvhmod/features/camera.lua",
+      "line": 99,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 8419
+      }
+    },
+    {
+      "api": "FOV",
+      "module": "nvhmod/features/camera.lua",
+      "line": 100,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/GunsmithModule/Logic/CameraEditor/GunsmithCameraEditorMainLo_truncated/GunsmithCameraEditorMainLogic.lua",
+        "line": 88
+      }
+    },
+    {
+      "api": "GetFOVAngle",
+      "module": "nvhmod/features/camera.lua",
+      "line": 103,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 8368
+      }
+    },
+    {
+      "api": "GetWeaponMesh",
+      "module": "nvhmod/features/camera.lua",
+      "line": 106,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "SetOwnerNoSee",
+      "module": "nvhmod/features/camera.lua",
+      "line": 108,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "SetMaterial",
+      "module": "nvhmod/features/characters.lua",
+      "line": 12,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Logic/CollectionRoomSceneLogic.lua",
+        "line": 1158
+      }
+    },
+    {
+      "api": "SetActorScale3D",
+      "module": "nvhmod/features/characters.lua",
+      "line": 28,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Logic/CollectionRoomSceneLogic.lua",
+        "line": 887
+      }
+    },
+    {
+      "api": "GetNumMaterials",
+      "module": "nvhmod/features/characters.lua",
+      "line": 41,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 23678
+      }
+    },
+    {
+      "api": "GetMaterial",
+      "module": "nvhmod/features/characters.lua",
+      "line": 45,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 22497
+      }
+    },
+    {
+      "api": "CreateDynamicMaterialInstance",
+      "module": "nvhmod/features/characters.lua",
+      "line": 48,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/UIDataStruct/ImageOutline.lua",
+        "line": 20
+      }
+    },
+    {
+      "api": "CreateDynamicMaterialInstance",
+      "module": "nvhmod/features/characters.lua",
+      "line": 49,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/UIDataStruct/ImageOutline.lua",
+        "line": 20
+      }
+    },
+    {
+      "api": "CreateDynamicMaterialInstance",
+      "module": "nvhmod/features/characters.lua",
+      "line": 50,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/UIDataStruct/ImageOutline.lua",
+        "line": 20
+      }
+    },
+    {
+      "api": "SetMaterial",
+      "module": "nvhmod/features/characters.lua",
+      "line": 53,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Logic/CollectionRoomSceneLogic.lua",
+        "line": 1158
+      }
+    },
+    {
+      "api": "GetMaterial",
+      "module": "nvhmod/features/characters.lua",
+      "line": 63,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 22497
+      }
+    },
+    {
+      "api": "SetMaterial",
+      "module": "nvhmod/features/characters.lua",
+      "line": 66,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Logic/CollectionRoomSceneLogic.lua",
+        "line": 1158
+      }
+    },
+    {
+      "api": "SetVectorParameterValue",
+      "module": "nvhmod/features/characters.lua",
+      "line": 76,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/UIDataStruct/ImageOutline.lua",
+        "line": 29
+      }
+    },
+    {
+      "api": "GetMaterial",
+      "module": "nvhmod/features/characters.lua",
+      "line": 78,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 22497
+      }
+    },
+    {
+      "api": "GetActorScale3D",
+      "module": "nvhmod/features/characters.lua",
+      "line": 92,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Logic/CollectionRoomSceneLogic.lua",
+        "line": 969
+      }
+    },
+    {
+      "api": "SetActorScale3D",
+      "module": "nvhmod/features/characters.lua",
+      "line": 98,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Logic/CollectionRoomSceneLogic.lua",
+        "line": 887
+      }
+    },
+    {
+      "api": "SetActorScale3D",
+      "module": "nvhmod/features/characters.lua",
+      "line": 115,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Logic/CollectionRoomSceneLogic.lua",
+        "line": 887
+      }
+    },
+    {
+      "api": "GetRealWeapon",
+      "module": "nvhmod/features/esp.lua",
+      "line": 13,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/LootingModule/LootingLogic.lua",
+        "line": 5516
+      }
+    },
+    {
+      "api": "GetWeaponId",
+      "module": "nvhmod/features/esp.lua",
+      "line": 14,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/HUDModule/Hud/SOLTips/TipsReload_PC.lua",
+        "line": 258
+      }
+    },
+    {
+      "api": "GetControlRotation",
+      "module": "nvhmod/features/esp.lua",
+      "line": 35,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 32477
+      }
+    },
+    {
+      "api": "GetPickupItemInfo",
+      "module": "nvhmod/features/items.lua",
+      "line": 30,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/LootingModule/LootingEvtLogic.lua",
+        "line": 779
+      }
+    },
+    {
+      "api": "GetItemConfigById",
+      "module": "nvhmod/features/items.lua",
+      "line": 33,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/BlackSiteStruct/BlackSiteDevice.lua",
+        "line": 694
+      }
+    },
+    {
+      "api": "GetItemQuality",
+      "module": "nvhmod/features/items.lua",
+      "line": 38,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/Logic/ArmedForce/ArmedForceDataLogic.lua",
+        "line": 425
+      }
+    },
+    {
+      "api": "GetItemDataByGid",
+      "module": "nvhmod/features/items.lua",
+      "line": 41,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/ItemStruct/ItemBase.lua",
+        "line": 1484
+      }
+    },
+    {
+      "api": "GetSingleSellPrice",
+      "module": "nvhmod/features/items.lua",
+      "line": 42,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/ItemStruct/ItemBase.lua",
+        "line": 1293
+      }
+    },
+    {
+      "api": "GetShopDynamicGuidePrice",
+      "module": "nvhmod/features/items.lua",
+      "line": 44,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/Logic/ArmedForce/ArmedForceRecommendationsL_truncated/ArmedForceRecommendationsLogic.lua",
+        "line": 1568
+      }
+    },
+    {
+      "api": "GetItemValueById",
+      "module": "nvhmod/features/items.lua",
+      "line": 47,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/StandaloneLua/BusinessTool/StructTool/ItemConfigTool.lua",
+        "line": 153
+      }
+    },
+    {
+      "api": "GetName",
+      "module": "nvhmod/features/items.lua",
+      "line": 49,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/BlackSiteStruct/BlackSiteDevice.lua",
+        "line": 219
+      }
+    },
+    {
+      "api": "GetSubPickups",
+      "module": "nvhmod/features/items.lua",
+      "line": 55,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/LootingModule/LootingLogic.lua",
+        "line": 1849
+      }
+    },
+    {
+      "api": "IsLoading",
+      "module": "nvhmod/features/skins.lua",
+      "line": 11,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/IrisSafeHouseModule/IrisSafeHouseModule.lua",
+        "line": 1434
+      }
+    },
+    {
+      "api": "CheckIsInFrontEnd",
+      "module": "nvhmod/features/skins.lua",
+      "line": 11,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/BlackSiteStruct/BlackSiteDevice.lua",
+        "line": 481
+      }
+    },
+    {
+      "api": "GetCharacter",
+      "module": "nvhmod/features/skins.lua",
+      "line": 12,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/ItemStruct/ItemBase.lua",
+        "line": 1005
+      }
+    },
+    {
+      "api": "GetCurUsedHeroId",
+      "module": "nvhmod/features/skins.lua",
+      "line": 16,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/Logic/ArmedForce/ArmedForceDataLogic.lua",
+        "line": 590
+      }
+    },
+    {
+      "api": "GetRealWeapon",
+      "module": "nvhmod/features/skins.lua",
+      "line": 17,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/LootingModule/LootingLogic.lua",
+        "line": 5516
+      }
+    },
+    {
+      "api": "GetWeaponId",
+      "module": "nvhmod/features/skins.lua",
+      "line": 18,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/HUDModule/Hud/SOLTips/TipsReload_PC.lua",
+        "line": 258
+      }
+    },
+    {
+      "api": "GetCurUsedHeroId",
+      "module": "nvhmod/features/skins.lua",
+      "line": 24,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/Logic/ArmedForce/ArmedForceDataLogic.lua",
+        "line": 590
+      }
+    },
+    {
+      "api": "BuildFromModularWeaponDesc",
+      "module": "nvhmod/features/skins.lua",
+      "line": 31,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/UISceneObjectStruct/UISceneObjectParamForWeapon.lua",
+        "line": 69
+      }
+    },
+    {
+      "api": "BuildFromModularWeaponDesc",
+      "module": "nvhmod/features/skins.lua",
+      "line": 37,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/UISceneObjectStruct/UISceneObjectParamForWeapon.lua",
+        "line": 69
+      }
+    },
+    {
+      "api": "GetSkinInfo",
+      "module": "nvhmod/features/skins.lua",
+      "line": 40,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/GunsmithStruct/GunsmithServerDataStore.lua",
+        "line": 106
+      }
+    },
+    {
+      "api": "SetSkinInfo",
+      "module": "nvhmod/features/skins.lua",
+      "line": 42,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 14757
+      }
+    },
+    {
+      "api": "RefreshConfigs",
+      "module": "nvhmod/features/skins.lua",
+      "line": 45,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 14764
+      }
+    },
+    {
+      "api": "ModifyWeaponParts",
+      "module": "nvhmod/features/skins.lua",
+      "line": 49,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 14811
+      }
+    },
+    {
+      "api": "GetModularWeaponDesc",
+      "module": "nvhmod/features/skins.lua",
+      "line": 68,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 14747
+      }
+    },
+    {
+      "api": "GetModularWeaponDescFallback",
+      "module": "nvhmod/features/skins.lua",
+      "line": 69,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 16056
+      }
+    },
+    {
+      "api": "GetSkinInfo",
+      "module": "nvhmod/features/skins.lua",
+      "line": 73,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/GunsmithStruct/GunsmithServerDataStore.lua",
+        "line": 106
+      }
+    },
+    {
+      "api": "GetWeaponDescFromWeaponID",
+      "module": "nvhmod/features/skins.lua",
+      "line": 79,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/StandaloneLua/BusinessTool/WeaponHelperTool.lua",
+        "line": 899
+      }
+    },
+    {
+      "api": "SetSkin",
+      "module": "nvhmod/features/skins.lua",
+      "line": 86,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/VehicleModule/Logic/UIContext/VehicleUIContextProcessor.lua",
+        "line": 112
+      }
+    },
+    {
+      "api": "GetSkinInfo",
+      "module": "nvhmod/features/skins.lua",
+      "line": 87,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/GunsmithStruct/GunsmithServerDataStore.lua",
+        "line": 106
+      }
+    },
+    {
+      "api": "SetSkinInfo",
+      "module": "nvhmod/features/skins.lua",
+      "line": 97,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 14757
+      }
+    },
+    {
+      "api": "GetSkinInfo",
+      "module": "nvhmod/features/skins.lua",
+      "line": 105,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/GunsmithStruct/GunsmithServerDataStore.lua",
+        "line": 106
+      }
+    },
+    {
+      "api": "GetCurrentClientCharacterAvatarID",
+      "module": "nvhmod/features/skins.lua",
+      "line": 130,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/IrisSafeHouseModule/Logic/IrisSafeHouseEquipLogic.lua",
+        "line": 173
+      }
+    },
+    {
+      "api": "GetDSCharacterAvatarID",
+      "module": "nvhmod/features/skins.lua",
+      "line": 131,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 58977
+      }
+    },
+    {
+      "api": "GetFashionSuitIdByHeroId",
+      "module": "nvhmod/features/skins.lua",
+      "line": 134,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/SquadPick/AssemblySquadPick.lua",
+        "line": 932
+      }
+    },
+    {
+      "api": "SetCurrentClientCharacterAvatarID",
+      "module": "nvhmod/features/skins.lua",
+      "line": 144,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 12236
+      }
+    },
+    {
+      "api": "UpdateUsingHeroFashionData",
+      "module": "nvhmod/features/skins.lua",
+      "line": 147,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Logic/CollectionRoom1PLogic.lua",
+        "line": 284
+      }
+    },
+    {
+      "api": "DebugSpecificCharacterAvatar",
+      "module": "nvhmod/features/skins.lua",
+      "line": 148,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 12284
+      }
+    },
+    {
+      "api": "SetCurrentClientCharacterAvatarID",
+      "module": "nvhmod/features/skins.lua",
+      "line": 150,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 12236
+      }
+    },
+    {
+      "api": "UpdateUsingHeroFashionData",
+      "module": "nvhmod/features/skins.lua",
+      "line": 151,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Logic/CollectionRoom1PLogic.lua",
+        "line": 284
+      }
+    },
+    {
+      "api": "SetCurrentClientCharacterAvatarID",
+      "module": "nvhmod/features/skins.lua",
+      "line": 154,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 12236
+      }
+    },
+    {
+      "api": "OnRep_UsingHeroFashionData",
+      "module": "nvhmod/features/skins.lua",
+      "line": 156,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 12179
+      }
+    },
+    {
+      "api": "OnRep_CharacterAvatarID",
+      "module": "nvhmod/features/skins.lua",
+      "line": 157,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Logic/CollectionRoom1PLogic.lua",
+        "line": 287
+      }
+    },
+    {
+      "api": "GetModularWeaponDesc",
+      "module": "nvhmod/features/skins.lua",
+      "line": 202,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 14747
+      }
+    },
+    {
+      "api": "GetModularWeaponDescFallback",
+      "module": "nvhmod/features/skins.lua",
+      "line": 203,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 16056
+      }
+    },
+    {
+      "api": "GetWeaponId",
+      "module": "nvhmod/features/skins.lua",
+      "line": 205,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/HUDModule/Hud/SOLTips/TipsReload_PC.lua",
+        "line": 258
+      }
+    },
+    {
+      "api": "GetSkinInfo",
+      "module": "nvhmod/features/skins.lua",
+      "line": 206,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/GunsmithStruct/GunsmithServerDataStore.lua",
+        "line": 106
+      }
+    },
+    {
+      "api": "SetCurrentClientCharacterAvatarID",
+      "module": "nvhmod/features/skins.lua",
+      "line": 230,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 12236
+      }
+    },
+    {
+      "api": "UpdateUsingHeroFashionData",
+      "module": "nvhmod/features/skins.lua",
+      "line": 232,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Logic/CollectionRoom1PLogic.lua",
+        "line": 284
+      }
+    },
+    {
+      "api": "DebugSpecificCharacterAvatar",
+      "module": "nvhmod/features/skins.lua",
+      "line": 233,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 12284
+      }
+    },
+    {
+      "api": "OnRep_UsingHeroFashionData",
+      "module": "nvhmod/features/skins.lua",
+      "line": 237,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 12179
+      }
+    },
+    {
+      "api": "OnRep_CharacterAvatarID",
+      "module": "nvhmod/features/skins.lua",
+      "line": 238,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CollectionRoomModule/Logic/CollectionRoom1PLogic.lua",
+        "line": 287
+      }
+    },
+    {
+      "api": "GetModularWeaponDesc",
+      "module": "nvhmod/features/skins.lua",
+      "line": 277,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 14747
+      }
+    },
+    {
+      "api": "GetModularWeaponDescFallback",
+      "module": "nvhmod/features/skins.lua",
+      "line": 278,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 16056
+      }
+    },
+    {
+      "api": "GetSkinInfo",
+      "module": "nvhmod/features/skins.lua",
+      "line": 279,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/GunsmithStruct/GunsmithServerDataStore.lua",
+        "line": 106
+      }
+    },
+    {
+      "api": "GetCurrentClientCharacterAvatarID",
+      "module": "nvhmod/features/skins.lua",
+      "line": 289,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/IrisSafeHouseModule/Logic/IrisSafeHouseEquipLogic.lua",
+        "line": 173
+      }
+    },
+    {
+      "api": "GetGPASC",
+      "module": "nvhmod/features/weapons.lua",
+      "line": 73,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 59155
+      }
+    },
+    {
+      "api": "GetAttributeCenter",
+      "module": "nvhmod/features/weapons.lua",
+      "line": 74,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 59165
+      }
+    },
+    {
+      "api": "FindAttributeSetByClass",
+      "module": "nvhmod/features/weapons.lua",
+      "line": 76,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 59172
+      }
+    },
+    {
+      "api": "GP_FindAttributeSetByClass",
+      "module": "nvhmod/features/weapons.lua",
+      "line": 76,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 59178
+      }
+    },
+    {
+      "api": "FindAttributeSetByClass",
+      "module": "nvhmod/features/weapons.lua",
+      "line": 77,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 59172
+      }
+    },
+    {
+      "api": "rename",
+      "module": "nvhmod/runtime/config.lua",
+      "line": 20,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/LoginModule/LoginLogic.lua",
+        "line": 645
+      }
+    },
+    {
+      "api": "AsyncLoadResource",
+      "module": "nvhmod/runtime/resources.lua",
+      "line": 9,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/SquadPick/AssemblySquadPick.lua",
+        "line": 2093
+      }
+    },
+    {
+      "api": "ConvertTextureFromBin",
+      "module": "nvhmod/runtime/resources.lua",
+      "line": 41,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "_globals/ProfileHelper.lua",
+        "line": 76
+      }
+    },
+    {
+      "api": "IsEmptyTexture",
+      "module": "nvhmod/runtime/resources.lua",
+      "line": 43,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonWidgetModule/UI/CommonIcon/CommonHeadIconCircle.lua",
+        "line": 112
+      }
+    },
+    {
+      "api": "Get",
+      "module": "nvhmod/runtime/scheduler.lua",
+      "line": 14,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/ArmoryStruct/ArmoryItemData.lua",
+        "line": 98
+      }
+    },
+    {
+      "api": "Get",
+      "module": "nvhmod/runtime/scheduler.lua",
+      "line": 14,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/ArmoryStruct/ArmoryItemData.lua",
+        "line": 98
+      }
+    },
+    {
+      "api": "RegisterTick",
+      "module": "nvhmod/runtime/scheduler.lua",
+      "line": 19,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/Common/Base/Tween.lua",
+        "line": 78
+      }
+    },
+    {
+      "api": "DelayCall",
+      "module": "nvhmod/runtime/scheduler.lua",
+      "line": 29,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/Common/Base/Promise.lua",
+        "line": 471
+      }
+    },
+    {
+      "api": "RemoveTick",
+      "module": "nvhmod/runtime/scheduler.lua",
+      "line": 51,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/Common/Base/Tween.lua",
+        "line": 62
+      }
+    },
+    {
+      "api": "SetBrushFromTextureDynamic",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 40,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 4964
+      }
+    },
+    {
+      "api": "SetBackgroundColor",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 86,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "_globals/CommonAddDecSlider.lua",
+        "line": 172
+      }
+    },
+    {
+      "api": "SetIsFocusable",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 87,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/Rental/HD/AssemblyHDRentalItem.lua",
+        "line": 123
+      }
+    },
+    {
+      "api": "SetTouchMethod",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 88,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 26135
+      }
+    },
+    {
+      "api": "SetClickMethod",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 88,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 26142
+      }
+    },
+    {
+      "api": "AddChild",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 92,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/MainV2/AssemblyMainPanel.lua",
+        "line": 616
+      }
+    },
+    {
+      "api": "SetHorizontalAlignment",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 93,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonBarModule/UI/TopBarHD/TopBarHD2.lua",
+        "line": 1624
+      }
+    },
+    {
+      "api": "SetVerticalAlignment",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 93,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonBarModule/UI/TopBarHD/TopBarHD2.lua",
+        "line": 1625
+      }
+    },
+    {
+      "api": "SetPadding",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 94,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ActivityModule/UI/Milestone/ActivityGrowthRewardList.lua",
+        "line": 304
+      }
+    },
+    {
+      "api": "SetJustification",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 102,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ShopModule/UI/MainV2/ShopSingleMerchantDetail.lua",
+        "line": 34
+      }
+    },
+    {
+      "api": "SetAutoWrapText",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 103,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonWidgetModule/UI/ItemView/Components/IVTextIconComponen_truncated/IVTextIconComponent.lua",
+        "line": 342
+      }
+    },
+    {
+      "api": "SetWrapTextAt",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 104,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 28493
+      }
+    },
+    {
+      "api": "SetClipping",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 166,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "SetAutoWrapText",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 210,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonWidgetModule/UI/ItemView/Components/IVTextIconComponen_truncated/IVTextIconComponent.lua",
+        "line": 342
+      }
+    },
+    {
+      "api": "SetWrapTextAt",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 210,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 28493
+      }
+    },
+    {
+      "api": "SetJustification",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 234,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ShopModule/UI/MainV2/ShopSingleMerchantDetail.lua",
+        "line": 34
+      }
+    },
+    {
+      "api": "GetFromClipboard",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 308,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "_globals/GameletLogic.lua",
+        "line": 480
+      }
+    },
+    {
+      "api": "SetIsEnabled",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 395,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ActivityModule/UI/Milestone/ActivityPickRewardItem.lua",
+        "line": 165
+      }
+    },
+    {
+      "api": "SetIsEnabled",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 400,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ActivityModule/UI/Milestone/ActivityPickRewardItem.lua",
+        "line": 165
+      }
+    },
+    {
+      "api": "SetSize",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 473,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/MainV2/AssemblyMainPanel.lua",
+        "line": 621
+      }
+    },
+    {
+      "api": "SetPosition",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 505,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/InventoryStruct/ItemLocationDefine.lua",
+        "line": 190
+      }
+    },
+    {
+      "api": "SetPosition",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 509,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/InventoryStruct/ItemLocationDefine.lua",
+        "line": 190
+      }
+    },
+    {
+      "api": "SetSize",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 510,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/MainV2/AssemblyMainPanel.lua",
+        "line": 621
+      }
+    },
+    {
+      "api": "SetRenderTransformPivot",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 536,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ChatModule/UI/HD/FrontChatMainPanel_PC.lua",
+        "line": 1163
+      }
+    },
+    {
+      "api": "SetRenderScale",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 537,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ChatModule/UI/HD/FrontChatMainPanel_PC.lua",
+        "line": 1162
+      }
+    },
+    {
+      "api": "SetPosition",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 538,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/InventoryStruct/ItemLocationDefine.lua",
+        "line": 190
+      }
+    },
+    {
+      "api": "SetRenderTransformPivot",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 540,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ChatModule/UI/HD/FrontChatMainPanel_PC.lua",
+        "line": 1163
+      }
+    },
+    {
+      "api": "SetRenderScale",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 541,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ChatModule/UI/HD/FrontChatMainPanel_PC.lua",
+        "line": 1162
+      }
+    },
+    {
+      "api": "SetPosition",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 542,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/InventoryStruct/ItemLocationDefine.lua",
+        "line": 190
+      }
+    },
+    {
+      "api": "SetPosition",
+      "module": "nvhmod/ui/menu.lua",
+      "line": 587,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/InventoryStruct/ItemLocationDefine.lua",
+        "line": 190
+      }
+    },
+    {
+      "api": "SetPadding",
+      "module": "nvhmod/ui/renderer.lua",
+      "line": 22,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ActivityModule/UI/Milestone/ActivityGrowthRewardList.lua",
+        "line": 304
+      }
+    },
+    {
+      "api": "SetAutoWrapText",
+      "module": "nvhmod/ui/renderer.lua",
+      "line": 24,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonWidgetModule/UI/ItemView/Components/IVTextIconComponen_truncated/IVTextIconComponent.lua",
+        "line": 342
+      }
+    },
+    {
+      "api": "SetClipping",
+      "module": "nvhmod/ui/renderer.lua",
+      "line": 25,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "SetShadowColorAndOpacity",
+      "module": "nvhmod/ui/renderer.lua",
+      "line": 26,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 6891
+      }
+    },
+    {
+      "api": "SetShadowOffset",
+      "module": "nvhmod/ui/renderer.lua",
+      "line": 27,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 6883
+      }
+    },
+    {
+      "api": "SetPosition",
+      "module": "nvhmod/ui/renderer.lua",
+      "line": 37,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/InventoryStruct/ItemLocationDefine.lua",
+        "line": 190
+      }
+    },
+    {
+      "api": "SetSize",
+      "module": "nvhmod/ui/renderer.lua",
+      "line": 38,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/MainV2/AssemblyMainPanel.lua",
+        "line": 621
+      }
+    },
+    {
+      "api": "SetBrushColor",
+      "module": "nvhmod/ui/renderer.lua",
+      "line": 39,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/HeroModule/UI/HeroMain/HeroSkillItem.lua",
+        "line": 47
+      }
+    },
+    {
+      "api": "SetBrushColor",
+      "module": "nvhmod/ui/renderer.lua",
+      "line": 51,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/HeroModule/UI/HeroMain/HeroSkillItem.lua",
+        "line": 47
+      }
+    },
+    {
+      "api": "SetJustification",
+      "module": "nvhmod/ui/renderer.lua",
+      "line": 56,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ShopModule/UI/MainV2/ShopSingleMerchantDetail.lua",
+        "line": 34
+      }
+    },
+    {
+      "api": "SetPosition",
+      "module": "nvhmod/ui/renderer.lua",
+      "line": 58,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/InventoryStruct/ItemLocationDefine.lua",
+        "line": 190
+      }
+    },
+    {
+      "api": "SetSize",
+      "module": "nvhmod/ui/renderer.lua",
+      "line": 59,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/MainV2/AssemblyMainPanel.lua",
+        "line": 621
+      }
+    },
+    {
+      "api": "SetJustification",
+      "module": "nvhmod/ui/renderer.lua",
+      "line": 76,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ShopModule/UI/MainV2/ShopSingleMerchantDetail.lua",
+        "line": 34
+      }
+    },
+    {
+      "api": "SetPosition",
+      "module": "nvhmod/ui/renderer.lua",
+      "line": 77,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/InventoryStruct/ItemLocationDefine.lua",
+        "line": 190
+      }
+    },
+    {
+      "api": "SetSize",
+      "module": "nvhmod/ui/renderer.lua",
+      "line": 77,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/MainV2/AssemblyMainPanel.lua",
+        "line": 621
+      }
+    },
+    {
+      "api": "RemoveFromParent",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 14,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonWidgetModule/UI/ItemView/Components/IVMainIconComponen_truncated/IVMainIconComponent.lua",
+        "line": 85
+      }
+    },
+    {
+      "api": "RemoveFromParent",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 15,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonWidgetModule/UI/ItemView/Components/IVMainIconComponen_truncated/IVMainIconComponent.lua",
+        "line": 85
+      }
+    },
+    {
+      "api": "GetViewportSize",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 35,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Misc/DFMGlobalConst.lua",
+        "line": 281
+      }
+    },
+    {
+      "api": "GetViewportScale",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 36,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonWidgetModule/UI/CharacterCaptureUtil.lua",
+        "line": 273
+      }
+    },
+    {
+      "api": "SetRenderTransformPivot",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 49,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ChatModule/UI/HD/FrontChatMainPanel_PC.lua",
+        "line": 1163
+      }
+    },
+    {
+      "api": "SetRenderScale",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 50,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ChatModule/UI/HD/FrontChatMainPanel_PC.lua",
+        "line": 1162
+      }
+    },
+    {
+      "api": "SetWidthOverride",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 51,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonBarModule/UI/TopBottomBar/TopBarButton.lua",
+        "line": 138
+      }
+    },
+    {
+      "api": "SetHeightOverride",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 52,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonWidgetModule/UI/CommonTabLive/CommonMainTabLive.lua",
+        "line": 145
+      }
+    },
+    {
+      "api": "Create",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 58,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/ArmoryStruct/ArmoryItemData.lua",
+        "line": 27
+      }
+    },
+    {
+      "api": "GetRootWidget",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 61,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/SandBoxMapModule/UI/Arena/SandBoxMapArenaMainView.lua",
+        "line": 707
+      }
+    },
+    {
+      "api": "ClearChildren",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 64,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/DFHD/AssemblyHDMainPanel.lua",
+        "line": 282
+      }
+    },
+    {
+      "api": "SetBrushColor",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 67,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/HeroModule/UI/HeroMain/HeroSkillItem.lua",
+        "line": 47
+      }
+    },
+    {
+      "api": "SetPadding",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 69,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ActivityModule/UI/Milestone/ActivityGrowthRewardList.lua",
+        "line": 304
+      }
+    },
+    {
+      "api": "AddChild",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 70,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/MainV2/AssemblyMainPanel.lua",
+        "line": 616
+      }
+    },
+    {
+      "api": "SetHorizontalAlignment",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 72,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonBarModule/UI/TopBarHD/TopBarHD2.lua",
+        "line": 1624
+      }
+    },
+    {
+      "api": "SetVerticalAlignment",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 72,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonBarModule/UI/TopBarHD/TopBarHD2.lua",
+        "line": 1625
+      }
+    },
+    {
+      "api": "SetClipping",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 74,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "GetVisibility",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 76,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/DFHD/AssemblyHDQuickOperationMainView.lua",
+        "line": 620
+      }
+    },
+    {
+      "api": "SetVisibility",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 77,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/Common/Base/DFUtil/VisibilityHelper.lua",
+        "line": 61
+      }
+    },
+    {
+      "api": "AddToViewport",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 81,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/YxFramework/Managers/UI/Part/UIManager_LayerLogic.lua",
+        "line": 126
+      }
+    },
+    {
+      "api": "IsInViewport",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 83,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ActivityModule/Logic/ActivityLogic.lua",
+        "line": 59
+      }
+    },
+    {
+      "api": "IsInViewport",
+      "module": "nvhmod/ui/viewport.lua",
+      "line": 93,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ActivityModule/Logic/ActivityLogic.lua",
+        "line": 59
+      }
+    },
+    {
+      "api": "SetVisibility",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 21,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/Common/Base/DFUtil/VisibilityHelper.lua",
+        "line": 61
+      }
+    },
+    {
+      "api": "SetVisibility",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 28,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/Common/Base/DFUtil/VisibilityHelper.lua",
+        "line": 61
+      }
+    },
+    {
+      "api": "AddChildToCanvas",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 33,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonWidgetModule/UI/ItemView/ItemView.lua",
+        "line": 75
+      }
+    },
+    {
+      "api": "SetPosition",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 35,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/InventoryStruct/ItemLocationDefine.lua",
+        "line": 190
+      }
+    },
+    {
+      "api": "SetSize",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 36,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/MainV2/AssemblyMainPanel.lua",
+        "line": 621
+      }
+    },
+    {
+      "api": "SetZOrder",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 37,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ActivityModule/Logic/ActivityLogic.lua",
+        "line": 1658
+      }
+    },
+    {
+      "api": "SetFontSize",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 42,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 25849
+      }
+    },
+    {
+      "api": "Conv_StringToText",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 57,
+      "evidence": {
+        "kind": "legacy_symbol",
+        "file": "menu.decompiled.lua.txt",
+        "line": 39034
+      }
+    },
+    {
+      "api": "SetText",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 58,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/UIDataStruct/TabUIContentData.lua",
+        "line": 74
+      }
+    },
+    {
+      "api": "SetColorAndOpacity",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 83,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/BattleField/BattleFieldPresetPanel.lua",
+        "line": 343
+      }
+    },
+    {
+      "api": "SetTextColor",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 84,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ArmedForceModule/UI/BattleField/BattleFieldPresetPanel.lua",
+        "line": 432
+      }
+    },
+    {
+      "api": "GetDesiredSize",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 98,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/UIDataStruct/TabUIContentData.lua",
+        "line": 109
+      }
+    },
+    {
+      "api": "SetRenderTransformPivot",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 102,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ChatModule/UI/HD/FrontChatMainPanel_PC.lua",
+        "line": 1163
+      }
+    },
+    {
+      "api": "SetRenderScale",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 108,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ChatModule/UI/HD/FrontChatMainPanel_PC.lua",
+        "line": 1162
+      }
+    },
+    {
+      "api": "ForceLayoutPrepass",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 112,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/UIDataStruct/TabUIContentData.lua",
+        "line": 108
+      }
+    },
+    {
+      "api": "SetAutoWrapText",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 121,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonWidgetModule/UI/ItemView/Components/IVTextIconComponen_truncated/IVTextIconComponent.lua",
+        "line": 342
+      }
+    },
+    {
+      "api": "SetClipping",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 122,
+      "evidence": {
+        "kind": "native_runtime_required"
+      }
+    },
+    {
+      "api": "SetBrushColor",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 164,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/HeroModule/UI/HeroMain/HeroSkillItem.lua",
+        "line": 47
+      }
+    },
+    {
+      "api": "SetBrushColor",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 165,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/HeroModule/UI/HeroMain/HeroSkillItem.lua",
+        "line": 47
+      }
+    },
+    {
+      "api": "SetBrushColor",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 169,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/HeroModule/UI/HeroMain/HeroSkillItem.lua",
+        "line": 47
+      }
+    },
+    {
+      "api": "SetPadding",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 171,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/ActivityModule/UI/Milestone/ActivityGrowthRewardList.lua",
+        "line": 304
+      }
+    },
+    {
+      "api": "Add",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 197,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/Common/Agent/Event/OnceListener.lua",
+        "line": 69
+      }
+    },
+    {
+      "api": "Remove",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 203,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/Common/Agent/Event/OnceListener.lua",
+        "line": 71
+      }
+    },
+    {
+      "api": "Remove",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 204,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/DataStruct/Common/Agent/Event/OnceListener.lua",
+        "line": 71
+      }
+    },
+    {
+      "api": "RemoveFromParent",
+      "module": "nvhmod/ui/widgets.lua",
+      "line": 211,
+      "evidence": {
+        "kind": "dump_symbol",
+        "file": "DFM/Business/Module/CommonWidgetModule/UI/ItemView/Components/IVMainIconComponen_truncated/IVMainIconComponent.lua",
+        "line": 85
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "nvhmod-license",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nvhmod-license-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "ISSUER": "nvhmod-license",
+    "AUDIENCE": "NVHMOD",
+    "TOKEN_TTL_SECONDS": "900",
+    "REFRESH_INTERVAL_SECONDS": "120",
+    "OFFLINE_GRACE_SECONDS": "120",
+    "COOKIE_SECURE": "true"
+  },
+  "observability": {
+    "enabled": false
+  },
+  "triggers": {
+    "crons": [
+      "17 * * * *"
+    ]
+  },
+  "alias": {
+    "#nvh-lua-compiler": "./src/compiler/worker-engine.mjs"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "MENU_COMPILER",
+        "class_name": "MenuCompiler"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1-menu-compiler",
+      "new_sqlite_classes": [
+        "MenuCompiler"
+      ]
+    }
+  ]
+}

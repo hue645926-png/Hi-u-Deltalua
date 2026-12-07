@@ -1,0 +1,19 @@
+import test from'node:test';import assert from'node:assert/strict';import{spawnSync}from'node:child_process';import{mkdtemp,readFile,writeFile,rm}from'node:fs/promises';import{tmpdir}from'node:os';import{join}from'node:path';import{createCipheriv,randomBytes}from'node:crypto';
+const lua=process.env.LUA||'lua5.3',luac=process.env.LUAC||'luac5.3';
+function run(executable,args,options={}){const r=spawnSync(executable,args,{encoding:'utf8',timeout:60000,...options});assert.equal(r.status,0,r.stdout+r.stderr);return r.stdout;}
+test('static packing matches independent ChaCha20 and preserves native Lua loading behavior',async()=>{
+ const directory=await mkdtemp(join(tmpdir(),'nvh-pack-'));try{
+  const key=randomBytes(32),nonce=randomBytes(12),plain=randomBytes(4099);const cipher=createCipheriv('chacha20',key,Buffer.concat([Buffer.from([1,0,0,0]),nonce]));
+  const vectors={key:key.toString('hex'),nonce:nonce.toString('hex'),plain:plain.toString('hex'),cipher:Buffer.concat([cipher.update(plain),cipher.final()]).toString('hex')};await writeFile(join(directory,'vectors.json'),JSON.stringify(vectors));
+  run('python3',['-c',`import pathlib,sys,json,subprocess\nsys.path.insert(0,'scripts/vendor')\nfrom static_pack import chacha20,packed_source\nfrom lua53_codec import Reader,dump,to_custom\np=pathlib.Path(sys.argv[1]);luac=sys.argv[2];v=json.loads((p/'vectors.json').read_text());assert chacha20(bytes.fromhex(v['plain']),bytes.fromhex(v['key']),bytes.fromhex(v['nonce'])).hex()==v['cipher']\nkey=bytes(range(32));nonce=bytes.fromhex('000000090000004a00000000');assert chacha20(bytes(64),key,nonce).hex()=='10f1e7e4d13b5915500fdd1fa32071c4c7d1f4c733c068030422aa9ac3d46c4ed2826446079faa0914c2d705d98b02a2b5129cd1de164eb9cbd083e8a2503c4e'\n(p/'inner.lua').write_text("local a,b=...;_G.pack_environment='retained';return a+b,nil,'Đã mở'")\nsubprocess.run([luac,'-s','-o',str(p/'inner.stock'),str(p/'inner.lua')],check=True);(p/'inner.custom').write_bytes(to_custom((p/'inner.stock').read_bytes()))\nfor kind in ['stock','custom']:\n data=(p/('inner.'+kind)).read_bytes();source=packed_source(data);assert source!=packed_source(data);(p/'outer.lua').write_text(source)\n target=p/(kind+'.packed.stock');subprocess.run([luac,'-s','-o',str(target),str(p/'outer.lua')],check=True)\n if kind=='custom':\n  c=Reader(target.read_bytes()).chunk();changed=0\n  for i,(tag,value)in enumerate(c['proto']['constants']):\n   if tag in (4,20)and len(value)==len(data):c['proto']['constants'][i]=(tag,value[:-1]+bytes([value[-1]^1]));changed+=1\n  assert changed==1;(p/'corrupt.packed.stock').write_bytes(dump(c))`,directory,luac]);
+  process.stdout.write(run(lua,['lua/tests/test_static_pack.lua',directory]));
+ }finally{await rm(directory,{recursive:true,force:true});}
+});
+test('distributed bootstrap and entry contain no readable endpoint, auth fields or application function names',async()=>{
+ const directory=await mkdtemp(join(tmpdir(),'nvh-pack-build-'));try{
+  await writeFile(join(directory,'config.json'),JSON.stringify({endpoint:'https://example-packing-test.invalid',ready:false,public_key:{kid:'test-static-key'},payload_layout:'bundle_v1',login_mode:'manual'}));
+  const report=JSON.parse(run('python3',['scripts/build-native.py','--config',join(directory,'config.json'),'--out',join(directory,'public'),'--unpacked-out',join(directory,'private'),'--luac',luac]));assert(report.static_pack);assert(report.static_pack_is_obfuscation);assert(report.local_pack_material_embedded);
+  const forbidden=['example-packing-test.invalid','endpoint','public_key','payload_layout','rsaVerify','setYield','GetFromClipboard','NVHMOD_LICENSE_KEY.txt','Xin Chào Delta force NVHMOD'];
+  for(const file of ['0','30','EntranceFlow.lua']){const data=await readFile(join(directory,'public',file));for(const value of forbidden)assert(!data.includes(Buffer.from(value)),file+' exposed '+value);}
+ }finally{await rm(directory,{recursive:true,force:true});}
+});

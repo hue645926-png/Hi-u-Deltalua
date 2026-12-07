@@ -1,0 +1,10 @@
+# V16.3 UI, scroll and performance repair — delivered
+
+Active stable: menu-af142dc9-5a42-4714-a3a2-ab39521f1db9, NVHMOD V1 - V16.3 UI SCROLL + PERF FIX. Previous menu-21980f47-5080-4d3a-a415-1fb8619eed0a preserved.
+Source 524371 bytes / SHA256 9ba064579c76444d8c555aa47ed9482eee674a0bb30b716c62e9e471512636f0; core 230525; bundle 237669 / 881efb1c9f06fa6339dec33acb73c195325d1b042d5356c1aca3a1afe0c9464d.
+
+Phone V16.2 showed magenta text, wrapped/overlapping nav, drag not scrolling and lifetime peak109ms; log had no local pawn (lobby), template Canvas3082.67x1011.90 vs viewport2312x1080. Fixed typed SlateColor (strict fixture reproduces accepted LinearColor turning magenta); native text measured/clamped with nowrap; inline toggles; old nav/selection textures with optional sliced brush. Manual clipped content/scrollbar uses actual delegate/poll drag, suppresses click after drag. Full viewport mapped to Canvas via cached affine transform; center540px with DPI.75, ignoring constrained template height. Native healthMAX/FName bindings and foot sockets. UI co1.5ms/40ops, PNG byte slices1ms, faces replace ~35Borders/button, draw<=8new widgets/tick, actor/item metadata round-robin budgets, pooled poses, rate30Hz/adaptive20. Status separates lifetime peak, recent average/max, stage CPU/native calls, scroll/color/projection.
+
+61/61 full npm tests passed. Foundation38, runtime272, viewport29, render269, interaction/performance429 assertions. WASM/server source compilation and signed production download exact hash passed using synthetic key, blocked afterwards. Native fixture verifies visible owner/menu; NOT phone validation. No user key used. Entry remains LOGIN_PROGRESS_V17 / CHANNEL_V15.
+
+Public artifacts in /workspace/output: NVHMOD_V1_ENGINE_V16_3_MENU.lua, READABLE_SOURCE.zip, TEST.zip (same Entry + new guide), FULL_PROJECT_OWNER_ONLY.zip. Preview images HOME/ESP/AIM/FPS from actual widget tree fixture sized to phone; not real game captures. File checks: NVHMOD_ENGINE_V16_3_FILE_CHECKS.json. CRC/hash/module equality/private production secret scan passed. No real phone test.

@@ -1,0 +1,2 @@
+import{readFile,writeFile}from'node:fs/promises';import{resolve}from'node:path';
+const path=resolve('.state/production/wrangler.json');const config=JSON.parse(await readFile(path,'utf8'));config.main=resolve('src/worker.mjs');config.assets.directory=resolve('public');for(const db of config.d1_databases)db.migrations_dir=resolve('migrations');await writeFile(path,JSON.stringify(config,null,2));console.log('Updated local project paths. No remote changes or secrets printed.');
