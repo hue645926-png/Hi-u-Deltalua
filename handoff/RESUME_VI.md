@@ -10,7 +10,7 @@ Repo đã push: `https://github.com/hue645926-png/Hi-u-Deltalua.git`, nhánh `ma
 
 ## Bản sao lưu truy cập riêng
 
-Ngoài GitHub, chủ được giao **NVHMOD_OWNER_PRIVATE_HANDOFF.zip**. File này chứa bí mật thật, giữ trong kho riêng an toàn, không tải lên repo/issue/chat công khai hoặc gửi người dùng key. Git không chứa OAuth token Cloudflare/GitHub.
+Theo yêu cầu trực tiếp tiếp theo của chủ, **owner-backup/NVHMOD_OWNER_PRIVATE_HANDOFF.zip đã được thêm vào repo Private này**, gồm thông tin truy cập và D1. Bản tải riêng cùng tên trong chat là cùng nội dung. Không còn cần xin lại mật khẩu/khóa dự án khi đã có quyền đọc archive trong repo. OAuth token Cloudflare/GitHub không nằm trong backup; đăng nhập lại trên máy mới.
 
 | Bên trong backup | Công dụng |
 |---|---|
@@ -22,7 +22,7 @@ Ngoài GitHub, chủ được giao **NVHMOD_OWNER_PRIVATE_HANDOFF.zip**. File n�
 | `.state/releases/*.json` | Vật liệu release legacy, cần cho khả năng khôi phục tương thích |
 | `backup/production-d1.sql` | Export read-only toàn D1 lúc bàn giao, gồm key hash/thiết bị/phiên/menu/source/artifacts/audit; dữ liệu nhạy cảm |
 
-Giải nén backup vào root clone để khôi phục `.state/`. Sau đó chạy `node handoff/prepare-production-local.mjs` để sửa đường dẫn main/assets/migrations/alias. Không in secrets ra console. Dùng mật khẩu đã có đăng nhập web để thay menu. Đăng nhập lại Cloudflare OAuth nếu cần deploy backend.
+Giải nén backup vào root clone để khôi phục `.state/`, ví dụ `unzip owner-backup/NVHMOD_OWNER_PRIVATE_HANDOFF.zip -d .`. Sau đó chạy `node handoff/prepare-production-local.mjs` để sửa đường dẫn main/assets/migrations/alias. Không in secrets ra console. Dùng mật khẩu đã có đăng nhập web để thay menu. Đăng nhập lại Cloudflare OAuth nếu cần deploy backend. `.gitignore` vẫn bỏ qua .state/ được giải nén.
 
 Server vẫn hoạt động dù không có backup này; chỉ đọc source và upload qua web nếu có mật khẩu admin cũng đủ cho menu-only. Nếu thiếu/mất mật khẩu, xử lý khôi phục qua tài khoản Cloudflare, không tự tạo bộ bí mật mới ghi đè.
 

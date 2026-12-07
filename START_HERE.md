@@ -33,7 +33,7 @@ Repo này là bản bàn giao để chủ dự án tiếp tục bằng công c�
 | `handoff/history/` | Ghi chú tiến độ cũ; tài liệu CONTEXT_VI là trạng thái mới nhất |
 | `handoff/previews/` | Ảnh UI từ fixture; không phải ảnh test điện thoại |
 
-Không có mật khẩu quản trị, key thật, khóa ký riêng, pepper, OAuth token hoặc dữ liệu D1 trong Git. Bản sao lưu riêng được giao ngoài GitHub; xem RESUME_VI. Không cần các bí mật này để đọc source, sửa engine hoặc chạy kiểm tra local.
+Theo yêu cầu bổ sung của chủ dự án, repo Private hiện có cả **[owner-backup/NVHMOD_OWNER_PRIVATE_HANDOFF.zip](owner-backup/NVHMOD_OWNER_PRIVATE_HANDOFF.zip)**: mật khẩu quản trị, key chủ, khóa ký/pepper, vật liệu release và snapshot D1. Xem handoff/RESUME_VI.md để khôi phục. OAuth token Cloudflare/GitHub không nằm trong archive; đăng nhập lại khi cần. Đọc source, sửa engine và chạy kiểm tra local không cần giải nén backup.
 
 **61/61 test đã qua ở mốc V16.5; chưa test trực tiếp trên điện thoại.** Không coi fixture là chứng nhận mọi native API/ESP/skin hoạt động đúng trong game.
 

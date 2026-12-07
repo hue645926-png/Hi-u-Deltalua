@@ -13,7 +13,7 @@ cd Hi-u-Deltalua
 
 Đọc START_HERE.md và handoff/NEXT_AGENT_PROMPT.md. Dùng tài khoản GitHub có quyền truy cập repo private; quyền GitHub không thay thế mật khẩu quản trị/Cloudflare OAuth.
 
-Bản tải NVHMOD_GITHUB_HANDOFF.zip chứa toàn cây source đã commit và NVHMOD_GIT_HANDOFF.bundle để chuyển cả commit sang máy khác. Không có bí mật production trong hai bản này. Backup truy cập/D1 là file NVHMOD_OWNER_PRIVATE_HANDOFF.zip riêng, tuyệt đối không commit.
+Bản tải NVHMOD_GITHUB_HANDOFF.zip và NVHMOD_GIT_HANDOFF.bundle ban đầu trong chat là snapshot source-only, chưa có bí mật production. Sau đó chủ yêu cầu đưa cả backup lên: repo Private hiện có **owner-backup/NVHMOD_OWNER_PRIVATE_HANDOFF.zip**, gồm credential và D1; xem owner-backup/README.md. Clone nhánh main mới nhất để nhận cả phần bổ sung này.
 
 Nếu dùng Git bundle:
 

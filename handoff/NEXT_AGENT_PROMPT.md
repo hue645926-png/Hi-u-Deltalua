@@ -8,4 +8,4 @@ Yêu cầu gần nhất đã làm: rà source theo dump; chuẩn bị đầy đ�
 
 Sửa module → build.py → test → upload Lua text qua web admin → chờ compile ready → chọn dùng. Menu-only không deploy Worker hay cài Entry. Nếu dùng script upload/activate cần đổi nhãn/report V16.5 hardcode cho build mới. Giữ rollback và không dùng key chủ để test.
 
-Bí mật nằm trong bản sao lưu riêng ngoài Git, tôi có thể khôi phục vào .state/ khi cần. Không hỏi tôi dán private key/token lên chat. Không chạy deploy.mjs first-time vào production cũ với state trống, không đổi signing identity/pepper/D1. Dùng handoff/prepare-production-local.mjs để rebase config, OAuth Cloudflare khi cần deploy backend.
+Bí mật dự án và D1 đã được tôi cho phép lưu trong owner-backup/NVHMOD_OWNER_PRIVATE_HANDOFF.zip ở repo Private này; khôi phục vào .state/ theo RESUME_VI khi cần. Không hỏi tôi dán private key/token lên chat và không in chúng ra log. Không chạy deploy.mjs first-time vào production cũ với state trống, không đổi signing identity/pepper/D1. Dùng handoff/prepare-production-local.mjs để rebase config, đăng nhập OAuth Cloudflare lại khi cần deploy backend.

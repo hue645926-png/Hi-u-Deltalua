@@ -78,7 +78,7 @@ Không chạy build/test sinh dist đồng thời với upload/compile/hash. Ho�
 | Chọn bản | POST /api/admin/menu-versions/ID/activate, JSON rỗng |
 | Đăng xuất | POST /api/admin/logout |
 
-Request thay đổi sau login dùng cookie và X-CSRF-Token; không để cookie/password/token trong log hoặc Git. Mật khẩu không nằm repo. API user challenge/login/refresh/download và quy tắc device/session nằm src/worker.mjs; dùng SDK hiện có thay vì tự bỏ kiểm tra chữ ký.
+Request thay đổi sau login dùng cookie và X-CSRF-Token; không in cookie/password/token ra log. Thông tin truy cập dự án hiện nằm trong owner-backup/NVHMOD_OWNER_PRIVATE_HANDOFF.zip theo yêu cầu của chủ; giải nén theo RESUME_VI. Cookie phiên và OAuth token vẫn không được lưu trong repo. API user challenge/login/refresh/download và quy tắc device/session nằm src/worker.mjs; dùng SDK hiện có thay vì tự bỏ kiểm tra chữ ký.
 
 ## Sửa backend/web
 
