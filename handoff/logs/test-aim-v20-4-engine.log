@@ -1,0 +1,21 @@
+Engine source PASS: 38 assertions; native calls, nil varargs, int64 IDs, local pawn/weapon, loading, scene changes and game skin catalogs.
+AIM recoil PASS: 25 assertions; trigger, ammo, lifecycle, frame-rate independence and exclusions (mock native)
+Readable engine runtime PASS: 275 assertions; all tabs, ESP/bones, aim/visibility, local projectiles, weapons, materials/scale, loot, skin select/rollback/reapply, config and cleanup.
+Readable viewport PASS: 30 assertions; UserWidget ownership, async class, readiness, scenes, failures, late callbacks, lobby and silent native tick
+Readable render PASS: 231 assertions; transformed endpoints, closed FOV, label collisions, geometry/DPI, SLua returns and legacy cyber assets
+Readable interaction/performance PASS: 760 assertions; real drag/thumb/poll, magenta struct mismatch, measured font fit, phone geometry, time/creation/metadata budgets and health/FName bindings
+Dump API regression PASS: 24 assertions
+Defense PASS: 23 assertions
+Prepared UI/audit PASS: 624 assertions; hidden preflight, seven cached tabs, zero widget allocation on open/tab/skin, fallback, failed restore retry and verified API aliases
+✔ authored engine modules expose ordinary Lua logic and pass gameplay/UMG scenarios (2503.046ms)
+Readable engine runtime PASS: 275 assertions; all tabs, ESP/bones, aim/visibility, local projectiles, weapons, materials/scale, loot, skin select/rollback/reapply, config and cleanup.
+Readable engine adapter PASS: compiled factory, real license adapter, zero menu HTTP, revocation and callback cleanup.
+✔ single readable source compiles with server WASM, runs all feature groups and obeys the real license adapter (685.5325ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3254.5487

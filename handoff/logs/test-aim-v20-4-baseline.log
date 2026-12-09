@@ -1,0 +1,82 @@
+✖ native bootstrap uses queued HTTP, signed tokens and encrypted startup: bundle_v1 (182.8115ms)
+✖ native bootstrap uses queued HTTP, signed tokens and encrypted startup: bundle_v1 + packed entry/manual paste (1582.1226ms)
+✖ native bootstrap uses queued HTTP, signed tokens and encrypted startup: bundle_v1 + packed entry/manual paste + full V1 core (2099.0849ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3939.9326
+
+✖ failing tests:
+
+test at tests\native-online.test.mjs:6:767
+✖ native bootstrap uses queued HTTP, signed tokens and encrypted startup: bundle_v1 (182.8115ms)
+  AssertionError [ERR_ASSERTION]: C:\Users\admin\AppData\Local\Temp\nvhmod-aim-recoil-tools\lua53.exe: lua/tests/test_native_online.lua:169: NATIVE_LOGIN_DID_NOT_COMPLETE:login:...baseline-9bfbe550b35142308da46097fc67ab2a/lua/native.lua:159: NVHMOD/private: corrupted precompiled chunk:nil
+  stack traceback:
+    [C]: in function 'error'
+    lua/tests/test_native_online.lua:169: in main chunk
+    [C]: in ?
+
+
+  1 !== 0
+
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/nvhmod-aim-baseline-9bfbe550b35142308da46097fc67ab2a/tests/native-online.test.mjs:32:829)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\native-online.test.mjs:6:767
+✖ native bootstrap uses queued HTTP, signed tokens and encrypted startup: bundle_v1 + packed entry/manual paste (1582.1226ms)
+  AssertionError [ERR_ASSERTION]: C:\Users\admin\AppData\Local\Temp\nvhmod-aim-recoil-tools\lua53.exe: lua/tests/test_native_online.lua:169: NATIVE_LOGIN_DID_NOT_COMPLETE:login:NVHMOD/private: corrupted precompiled chunk:nil
+  stack traceback:
+    [C]: in function 'error'
+    lua/tests/test_native_online.lua:169: in main chunk
+    [C]: in ?
+
+
+  1 !== 0
+
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/nvhmod-aim-baseline-9bfbe550b35142308da46097fc67ab2a/tests/native-online.test.mjs:32:829)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\native-online.test.mjs:6:767
+✖ native bootstrap uses queued HTTP, signed tokens and encrypted startup: bundle_v1 + packed entry/manual paste + full V1 core (2099.0849ms)
+  AssertionError [ERR_ASSERTION]: C:\Users\admin\AppData\Local\Temp\nvhmod-aim-recoil-tools\lua53.exe: lua/tests/test_native_online.lua:169: NATIVE_LOGIN_DID_NOT_COMPLETE:login:NVHMOD/30: corrupted precompiled chunk:nil
+  stack traceback:
+    [C]: in function 'error'
+    lua/tests/test_native_online.lua:169: in main chunk
+    [C]: in ?
+
+
+  1 !== 0
+
+      at TestContext.<anonymous> (file:///C:/Users/admin/AppData/Local/Temp/nvhmod-aim-baseline-9bfbe550b35142308da46097fc67ab2a/tests/native-online.test.mjs:32:829)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

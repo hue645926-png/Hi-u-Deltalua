@@ -4,6 +4,10 @@ const lua=process.env.LUA||'lua5.3';const directory=resolve('menu/engine_source'
 function run(command,args,cwd){const r=spawnSync(command,args,{cwd,encoding:'utf8',timeout:60000});assert.equal(r.status,0,r.stdout+r.stderr);return r.stdout;}
 test('authored engine modules expose ordinary Lua logic and pass gameplay/UMG scenarios',()=>{
  process.stdout.write(run(lua,['tests/engine_test.lua'],directory));
+ process.stdout.write(run(lua,['tests/aim_recoil_test.lua'],directory));
+ process.stdout.write(run(lua,['tests/aim_prediction_test.lua'],directory));
+ process.stdout.write(run(lua,['tests/aim_regions_test.lua'],directory));
+ process.stdout.write(run(lua,['tests/slider_test.lua'],directory));
  process.stdout.write(run(lua,['tests/runtime_test.lua'],directory));
  process.stdout.write(run(lua,['tests/viewport_test.lua'],directory));
  process.stdout.write(run(lua,['tests/render_test.lua'],directory));

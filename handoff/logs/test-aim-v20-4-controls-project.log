@@ -1,0 +1,199 @@
+✔ administration requires authentication and CSRF; no public key creation (134.9489ms)
+✔ license duration begins at first successful activation, not creation or failed login (91.9459ms)
+✔ signed token binds device, challenge and release; signature verifies with public RSA key (63.9702ms)
+✔ device limit is enforced atomically across competing logins (66.2925ms)
+✔ block, device reset and release disable revoke access on next renewal (146.5922ms)
+✔ refresh tokens rotate and reject replay or wrong devices (60.6711ms)
+✔ expiry, extension and reset allow controlled device changes (106.6461ms)
+✔ pre-activation extension keeps dates null; invalid input and duplicate keys fail cleanly (42.4269ms)
+✔ list filters and storage never reveal complete keys or raw release keys (53.6555ms)
+✔ rate limit and malformed request handling (130.8577ms)
+✔ bulk key management, batch creation, negative day adjust, reset, delete and platform analytics (66.9675ms)
+✔ per-key cloud config isolation, platform filter (android/ios/online) and runtime analytics (68.1687ms)
+✔ real Worker tokens, rotating sessions and encrypted payload work with Lua client (732.5162ms)
+Opt-in saved-key auto-login PASS: 33 assertions
+✔ saved-key auto-login is opt-in, waits for UI and runs once without credential logs (32.2144ms)
+Game clipboard API PASS: 36 assertions; ULuaExtension.GetFromClipboard, ULuautils out parameter, text conversion and both paste actions
+Game clipboard API PASS: 36 assertions; ULuaExtension.GetFromClipboard, ULuautils out parameter, text conversion and both paste actions
+✔ paste uses the game clipboard functions and correct FString signatures (139.1649ms)
+Crypto pulse missing PASS: 900 slices in 14.600 simulated seconds; UI remained 10Hz
+Crypto pulse silent PASS: 900 slices in 14.600 simulated seconds; UI remained 10Hz
+Crypto pulse late_pulse PASS: 900 slices in 14.900 simulated seconds; UI remained 10Hz
+✔ fallback crypto timer advances independently from the 100ms UI loop, including silent and late callbacks (59.056ms)
+Lua crypto/JSON PASS: 140 assertions
+✔ Lua primitives match independent Node crypto and standard vectors (1210.9974ms)
+✔ native device binding blocks a copied installation ID at login, refresh and menu download (189.9119ms)
+✔ legacy unbound devices remain usable, upgrade on successful login and cannot silently downgrade (84.1221ms)
+✔ native binding is enforced atomically when two machines race with the same copied installation ID (56.7661ms)
+✔ local migrations are idempotent and preserve old license/device rows (11.8341ms)
+Device information PASS: 16 assertions; Android/iOS, stable native hash, missing API, zero-argument calls, no raw identifier/serial or disk IO
+Device information PASS: 16 assertions; Android/iOS, stable native hash, missing API, zero-argument calls, no raw identifier/serial or disk IO
+✔ device collection uses only documented APIs and distinguishes engine IDs from installation IDs (86.2555ms)
+Canonical key model PASS: 15 assertions; preload, boxed clipboard, explicit clear and no native editable widget
+✔ cached or pasted key survives missing/stale native text and is not activated until submitted (68.5066ms)
+Login loading progress PASS: 28 assertions; signed version, real stages/bytes, no time-based progress, passive handoff, runtime readiness and retry
+Login loading progress PASS: 28 assertions; signed version, real stages/bytes, no time-based progress, passive handoff, runtime readiness and retry
+✔ login shows the served version and real progress, waits for runtime readiness and recovers from failed startup (112.6985ms)
+Login lifecycle PASS: event deferral, repeated taps, idle native writes, scene transitions, lazy keypad, rounding, pre-core cleanup and late callbacks
+Login lifecycle PASS: event deferral, repeated taps, idle native writes, scene transitions, lazy keypad, rounding, pre-core cleanup and late callbacks
+Crypto scheduling PASS: bounded slices, no synchronous launch, yield-hook isolation and deferred completion/error dispatch
+✔ login avoids native work in input callbacks and repeated UMG work while idle; transitions cleanly (113.5766ms)
+✔ crypto yields never leak coroutine hooks and completion is deferred from frame callbacks (20.958ms)
+Forced manual clipboard mode PASS: 9 assertions
+Forced manual clipboard mode PASS: 9 assertions
+✔ manual paste build remains empty with saved key, copied key and legacy auto flag (84.9187ms)
+✔ complete Lua assembly and high-level UI sources preserve the exact legacy core while including the maintained lease adapter (1828.9212ms)
+✔ editing an assembly constant changes only that constant and preserves every instruction (654.0391ms)
+✔ high-level launcher edits compile while non-display feature prototypes remain identical (743.9061ms)
+✔ text-only source rebuild succeeds without any original bytecode or server payload module (749.9332ms)
+✔ upload compiles/stores immutable versions, preserves source and leaves active menu unchanged on errors (161.8029ms)
+✔ stable channel switches and rolls back without changing the loader; existing sessions stay on their version (125.657ms)
+Native HTTP queue PASS: 35 assertions; callback lifetime, reentrancy, timeout, late response and cleanup
+Native HTTP queue PASS: 35 assertions; callback lifetime, reentrancy, timeout, late response and cleanup
+✔ native HTTP completion defers callbacks and never unbinds or cancels live native requests (80.5209ms)
+Full native queue integration PASS: install → challenge → signed login → authenticated decryption → licensed initializer
+✔ native bootstrap uses queued HTTP, signed tokens and encrypted startup: core_v1 (357.5248ms)
+✖ native bootstrap uses queued HTTP, signed tokens and encrypted startup: bundle_v1 (282.7492ms)
+✖ native bootstrap uses queued HTTP, signed tokens and encrypted startup: bundle_v1 + packed entry/manual paste (2216.1747ms)
+✖ native bootstrap uses queued HTTP, signed tokens and encrypted startup: bundle_v1 + packed entry/manual paste + full V1 core (2420.0582ms)
+Full native queue integration PASS: install → challenge → signed login → RAM-only download (no menu IO, no AES) → licensed initializer
+✔ native bootstrap uses queued HTTP, signed tokens and RAM-only download: bundle_v1 + packed entry/manual paste + full V1 core (2071.7123ms)
+Full native queue integration PASS: install → challenge → signed login → RAM-only download (no menu IO, no AES) → licensed initializer
+✔ native bootstrap uses queued HTTP, signed tokens and RAM-only download: bundle_v1 + packed entry/manual paste + full V1 core + single EntranceFlow (2052.7927ms)
+Full native queue integration PASS: install → challenge → signed login → RAM-only download (no menu IO, no AES) → rejected corrupt before load
+✔ native bootstrap uses queued HTTP, signed tokens and RAM-only download: bundle_v1 + packed entry/manual paste + full V1 core + single EntranceFlow + reject corrupt (2102.7284ms)
+Full native queue integration PASS: install → challenge → signed login → RAM-only download (no menu IO, no AES) → licensed initializer
+✔ native bootstrap uses queued HTTP, signed tokens and RAM-only download: bundle_v1 + packed entry/manual paste + full V1 core + single EntranceFlow + native device ID (2035.0465ms)
+Full native queue integration PASS: install → challenge → signed login → RAM-only download (no menu IO, no AES) → licensed initializer
+✔ native bootstrap uses queued HTTP, signed tokens and RAM-only download: bundle_v1 + packed entry/manual paste + full V1 core + single EntranceFlow + native device ID + uploaded Lua channel (3804.471ms)
+Full native queue integration PASS: install → challenge → signed login → RAM-only download (no menu IO, no AES) → licensed initializer
+✔ native bootstrap uses queued HTTP, signed tokens and RAM-only download: bundle_v1 + packed entry/manual paste + full V1 core + single EntranceFlow + native device ID + uploaded Lua channel + readable engine rewrite (2153.3485ms)
+Full native queue integration PASS: install → challenge → signed login → RAM-only download (no menu IO, no AES) → rejected corrupt before load
+✔ native bootstrap uses queued HTTP, signed tokens and RAM-only download: bundle_v1 + packed entry/manual paste + full V1 core + reject corrupt (1998.1006ms)
+Full native queue integration PASS: install → challenge → signed login → RAM-only download (no menu IO, no AES) → rejected truncated before load
+✔ native bootstrap uses queued HTTP, signed tokens and RAM-only download: bundle_v1 + packed entry/manual paste + full V1 core + reject truncated (1778.3633ms)
+Full native queue integration PASS: install → challenge → signed login → RAM-only download (no menu IO, no AES) → rejected network before load
+✔ native bootstrap uses queued HTTP, signed tokens and RAM-only download: bundle_v1 + packed entry/manual paste + full V1 core + reject network (2012.3552ms)
+Native login/adapter PASS: 35 assertions
+Native login/adapter PASS: 35 assertions
+V1 adapter PASS: 96 assertions (D:\FileChuaHack\PAK MODDER\DELTA FORCE LUA/lua/adapter.lua)
+✔ native login and adapter preserve game UI and stop callbacks after revocation (952.4171ms)
+Protected bundle framing PASS: 12 assertions
+Protected bundle framing PASS: 12 assertions
+✔ protected bundle rejects malformed framing in source and compiled readers (68.1599ms)
+V1 adapter PASS: 96 assertions (C:\Users\admin\AppData\Local\Temp\nvh-protection-Lpb680\adapter.luac)
+✔ protected build keeps core and game instructions with localized welcome; adapter lives only in private bundle (1707.2397ms)
+✔ RAM menu download requires a live signed license session and is never cached (179.0621ms)
+✔ RAM menu access checks revocation, device reset, release disable and replaced sessions on every download (222.936ms)
+✔ RAM release registration is pinned to the privately deployed bundle and never publishes the payload in listings (41.2033ms)
+Engine source PASS: 38 assertions; native calls, nil varargs, int64 IDs, local pawn/weapon, loading, scene changes and game skin catalogs.
+AIM recoil PASS: 25 assertions; trigger, ammo, lifecycle, frame-rate independence and exclusions (mock native)
+AIM prediction PASS: 27 assertions; strength affects aim and local projectile output, missing data is reported (mock native)
+Slider input PASS: 38 assertions; native delegates, touch polling, DPI, scroll, hidden tabs and zero widget allocation
+Readable engine runtime PASS: 280 assertions; all tabs, ESP/bones, aim/visibility, local projectiles, weapons, materials/scale, loot, skin select/rollback/reapply, config and cleanup.
+Readable viewport PASS: 30 assertions; UserWidget ownership, async class, readiness, scenes, failures, late callbacks, lobby and silent native tick
+Readable render PASS: 231 assertions; transformed endpoints, closed FOV, label collisions, geometry/DPI, SLua returns and legacy cyber assets
+Readable interaction/performance PASS: 766 assertions; real drag/thumb/poll, magenta struct mismatch, measured font fit, phone geometry, time/creation/metadata budgets and health/FName bindings
+Dump API regression PASS: 24 assertions
+Defense PASS: 23 assertions
+Prepared UI/audit PASS: 631 assertions; hidden preflight, seven cached tabs, zero widget allocation on open/tab/skin, fallback, failed restore retry and verified API aliases
+✔ authored engine modules expose ordinary Lua logic and pass gameplay/UMG scenarios (3868.6004ms)
+Readable engine runtime PASS: 280 assertions; all tabs, ESP/bones, aim/visibility, local projectiles, weapons, materials/scale, loot, skin select/rollback/reapply, config and cleanup.
+Readable engine adapter PASS: compiled factory, real license adapter, zero menu HTTP, revocation and callback cleanup.
+✔ single readable source compiles with server WASM, runs all feature groups and obeys the real license adapter (762.4695ms)
+✔ recovered pure Lua preserves closures, nil varargs, comparisons, integer/float loops and metamethods (1253.0738ms)
+Round compatibility PASS: native setter, reflected Background fallback, missing brush setter, missing texture API, empty corner pixels and active controls
+Round compatibility PASS: native setter, reflected Background fallback, missing brush setter, missing texture API, empty corner pixels and active controls
+✔ rounding paints transparent corners even without native texture or Border.SetBrush APIs (182.5556ms)
+Safe entry PASS: input tap, repeat tap, manual keypad, empty clipboard, paste/login and cleanup; zero native editable/focus calls
+Safe entry PASS: input tap, repeat tap, manual keypad, empty clipboard, paste/login and cleanup; zero native editable/focus calls
+✔ key entry works when every native editable/focus/IME API is forbidden (103.0505ms)
+✔ seller portal isolation, balance deduction, unused refund, admin full visibility and /seller route (800.402ms)
+✔ server WASM compiler matches native Lua 5.3 including int64, floats, Unicode, varargs and closures (140.593ms)
+V1 adapter PASS: 96 assertions (lua/adapter.lua)
+✔ complete recovered Lua text compiles on the server and preserves the V1 runtime fixture (3719.2473ms)
+Static loader PASS: exact bytecode, both compiler branches, environment, varargs, nil results and corruption check
+✔ static packing matches independent ChaCha20 and preserves native Lua loading behavior (213.216ms)
+✔ distributed bootstrap and entry contain no readable endpoint, auth fields or application function names (1929.338ms)
+Game touch routing PASS: 69 assertions; delegate coordinates, silent delegates, touch polling, DPI, focus, multi-touch and cleanup
+Game touch routing PASS: 69 assertions; delegate coordinates, silent delegates, touch polling, DPI, focus, multi-touch and cleanup
+✔ login accepts game pointer events and polled touches without native OnClicked (267.3421ms)
+ℹ tests 64
+ℹ suites 0
+ℹ pass 61
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25557.4479
+
+✖ failing tests:
+
+test at tests\native-online.test.mjs:6:767
+✖ native bootstrap uses queued HTTP, signed tokens and encrypted startup: bundle_v1 (282.7492ms)
+  AssertionError [ERR_ASSERTION]: C:\Users\admin\AppData\Local\Temp\nvhmod-aim-recoil-tools\lua53.exe: lua/tests/test_native_online.lua:169: NATIVE_LOGIN_DID_NOT_COMPLETE:login:D:\FileChuaHack\PAK MODDER\DELTA FORCE LUA/lua/native.lua:159: NVHMOD/private: corrupted precompiled chunk:nil
+  stack traceback:
+    [C]: in function 'error'
+    lua/tests/test_native_online.lua:169: in main chunk
+    [C]: in ?
+
+
+  1 !== 0
+
+      at TestContext.<anonymous> (file:///D:/FileChuaHack/PAK%20MODDER/DELTA%20FORCE%20LUA/tests/native-online.test.mjs:32:829)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\native-online.test.mjs:6:767
+✖ native bootstrap uses queued HTTP, signed tokens and encrypted startup: bundle_v1 + packed entry/manual paste (2216.1747ms)
+  AssertionError [ERR_ASSERTION]: C:\Users\admin\AppData\Local\Temp\nvhmod-aim-recoil-tools\lua53.exe: lua/tests/test_native_online.lua:169: NATIVE_LOGIN_DID_NOT_COMPLETE:login:NVHMOD/private: corrupted precompiled chunk:nil
+  stack traceback:
+    [C]: in function 'error'
+    lua/tests/test_native_online.lua:169: in main chunk
+    [C]: in ?
+
+
+  1 !== 0
+
+      at TestContext.<anonymous> (file:///D:/FileChuaHack/PAK%20MODDER/DELTA%20FORCE%20LUA/tests/native-online.test.mjs:32:829)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\native-online.test.mjs:6:767
+✖ native bootstrap uses queued HTTP, signed tokens and encrypted startup: bundle_v1 + packed entry/manual paste + full V1 core (2420.0582ms)
+  AssertionError [ERR_ASSERTION]: C:\Users\admin\AppData\Local\Temp\nvhmod-aim-recoil-tools\lua53.exe: lua/tests/test_native_online.lua:169: NATIVE_LOGIN_DID_NOT_COMPLETE:login:NVHMOD/30: corrupted precompiled chunk:nil
+  stack traceback:
+    [C]: in function 'error'
+    lua/tests/test_native_online.lua:169: in main chunk
+    [C]: in ?
+
+
+  1 !== 0
+
+      at TestContext.<anonymous> (file:///D:/FileChuaHack/PAK%20MODDER/DELTA%20FORCE%20LUA/tests/native-online.test.mjs:32:829)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

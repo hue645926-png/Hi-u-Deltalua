@@ -78,7 +78,7 @@ end
 function App:report()
     local open=self.engine:read(self.engine:read(self.engine.environment,"io"),"open")
     if type(open)~="function" then return end
-    local lines={"build=NVHMOD_READABLE_ENGINE_V16_9","runtime_ready="..tostring(self.runtime and self.runtime.ready),
+    local lines={"build=NVHMOD_READABLE_ENGINE_V20_5","runtime_ready="..tostring(self.runtime and self.runtime.ready),
         "frames="..self.frames,"scheduler="..tostring(self.scheduler.mode),
         "ui_phase="..tostring(self.viewport.phase),"ui_owner="..tostring(self.viewport.owner~=nil),
         "ui_viewport="..tostring(self.viewport.ready),"ui_mounts="..tostring(self.viewport.mounts),
@@ -107,6 +107,9 @@ function App:report()
         "hero_id="..tostring(self.snapshot and self.snapshot.heroId),
         "esp="..tostring(self.esp.status),"visibility_mode="..tostring(self.entities.visibilityMode or ""),"aim="..tostring(self.aim.status),
         "aim_fire_api="..tostring(self.aim.fireSource or ""),"aim_ads_api="..tostring(self.aim.adsSource or ""),
+        "aim_recoil="..tostring(self.aim.recoilStatus or ""),
+        "aim_prediction="..tostring(self.aim.predictionStatus or ""),
+        "aim_region="..tostring(self.aim.regionStatus or ""),"aim_region_queries="..tostring(self.aim.regionQueries or 0),
         "homing="..tostring(self.aim.homingStatus),"weapons="..tostring(self.weapons.status),
         "characters="..tostring(self.characters.status),"chams_xray_mode="..tostring(self.characters.xrayMode or ""),
         "esp_font="..tostring(self.viewport.fontSource or "default"),"items="..tostring(self.items.status),
@@ -188,7 +191,7 @@ function App:tick(delta)
         self:run("skins",function()self.skins:update(snapshot,delta)end)
     elseif self.hadContext then
         self:run("world_cleanup",function()
-            self.skins:stop();self.weapons:stop();self.characters:stop();self.camera:restoreView();self.camera:restoreSmoke();self.patches:restore();self:cleanupResources(false)
+            self.aim:stop();self.skins:stop();self.weapons:stop();self.characters:stop();self.camera:restoreView();self.camera:restoreSmoke();self.patches:restore();self:cleanupResources(false)
         end)
     end
     if not self.snapshot then
@@ -203,7 +206,7 @@ end
 
 function App:start()
     self.active=true
-    local runtime={ready=false,custom_build_id="NVHMOD_READABLE_ENGINE_V20_3",app=self}
+    local runtime={ready=false,custom_build_id="NVHMOD_READABLE_ENGINE_V20_5",app=self}
     runtime.save_config=function()return self.config:save()end
     runtime.load_config=function()return self.config:load()end
     runtime.cleanup=function()self:stop()end
@@ -256,7 +259,7 @@ function App:stop()
     if self.stopped then return end
     self.stopped=true;self.active=false
     self.scheduler:stop();self.menu:stop();self.viewport:stop()
-    self.skins:stop();self.weapons:stop();self.characters:stop()
+    self.aim:stop();self.skins:stop();self.weapons:stop();self.characters:stop()
     if self.camera then self.camera:stop() end
     if self.defense then self.defense:restore() end
     self.patches:restore();self.resources:stop();self:cleanupResources(true);self.widgets:destroy();self.engine:release(self.root)
@@ -1587,51 +1590,128 @@ local _ENV=environment
 local Math=require("nvhmod.engine.math3d")
 local Aim={}
 Aim.__index=Aim
+local REGIONS={
+    legs={"leftCalf","rightCalf","leftThigh","rightThigh","leftFoot","rightFoot"},
+    exposed={"head","neck","chest","abdomen","pelvis","leftUpperArm","rightUpperArm",
+        "leftForearm","rightForearm","leftHand","rightHand","leftThigh","rightThigh",
+        "leftCalf","rightCalf","leftFoot","rightFoot"},
+}
+local PART_LABELS={head="Đầu",neck="Cổ",chest="Ngực",abdomen="Bụng",pelvis="Hông",
+    leftUpperArm="Cánh tay trái",rightUpperArm="Cánh tay phải",leftForearm="Cẳng tay trái",rightForearm="Cẳng tay phải",
+    leftHand="Bàn tay trái",rightHand="Bàn tay phải",leftThigh="Đùi trái",rightThigh="Đùi phải",
+    leftCalf="Cẳng chân trái",rightCalf="Cẳng chân phải",leftFoot="Bàn chân trái",rightFoot="Bàn chân phải"}
 function Aim.new(engine,entities,projection,renderer)
     return setmetatable({engine=engine,entities=entities,projection=projection,renderer=renderer,
         status="Đã tắt",homingStatus="Đã tắt",projectiles=setmetatable({}, {__mode="k"}),
         aimCircleColor=engine:color(1,.16,.24,.78),homingCircleColor=engine:color(1,.74,.14,.78),
-        lastAmmo=nil,lastFireTime=0,baseFov=nil,clock=0},Aim)
+        lastAmmo=nil,lastFireTime=nil,baseFov=nil,clock=0,recoilStatus="Đã tắt",predictionStatus="Đã tắt",
+        regionStatus="Chưa chọn vùng",regionCursor=0,regionQueries=0,regionProjects=0},Aim)
 end
 function Aim:targetPoint(record,part)
     local point=self.entities:part(record.actor,part)
     if point then return point end
+    -- Cổ/chân/vùng tự động phải có xương thật, không đoán bằng chiều cao capsule.
+    if part~="head"then return nil end
     local p=record.position
     if not p then return nil end
     local half=record.halfHeight or 90
-    if part=="head" then return {X=p.X,Y=p.Y,Z=p.Z+half*.72}
-    elseif part=="abdomen" then return {X=p.X,Y=p.Y,Z=p.Z-half*.05}
-    else return {X=p.X,Y=p.Y,Z=p.Z+half*.28} end
+    return {X=p.X,Y=p.Y,Z=p.Z+half*.72}
 end
-function Aim:select(snapshot,records,settings)
-    local radius=settings.aim_radius
-    local part=settings.aim_part
-    local ignoreBots=settings.aim_ignore_bots
-    local best,score
-    for _,record in ipairs(records) do
-        if not record.teammate and (not ignoreBots or record.bot~=true) and record.distance<=settings.aim_distance then
-            local point=self:targetPoint(record,part)
-            local screen=point and self.projection:world(self.engine:vector(point.X,point.Y,point.Z))
-            if screen then
-                local centerDistance=math.sqrt((screen.x-self.projection.centerX)^2+(screen.y-self.projection.centerY)^2)
-                if centerDistance<=radius then
-                    local vis=true
-                    if settings.aim_visible then
-                        local v=self.entities:visible(snapshot,record.actor,point)
-                        if v==false then vis=false end
-                    end
-                    if vis then
-                        local rank=centerDistance
-                        if settings.aim_priority=="distance" then rank=record.distance
-                        elseif settings.aim_priority=="health" then rank=record.health or math.huge end
-                        if record.knocked then rank=rank+10000 end
-                        if not score or rank<score then best={record=record,point=point};score=rank end
-                    end
-                end
+function Aim:candidate(record,part,settings,exact)
+    if record.teammate or (settings.aim_ignore_bots and record.bot==true)or record.distance>settings.aim_distance then return nil end
+    local point=exact and self.entities:part(record.actor,part)or nil
+    if not exact then point=self:targetPoint(record,part)end
+    if not point then return nil end
+    local screen=self.projection:world(self.engine:vector(point.X,point.Y,point.Z))
+    self.regionProjects=self.regionProjects+1
+    if not screen then return nil end
+    local distance=math.sqrt((screen.x-self.projection.centerX)^2+(screen.y-self.projection.centerY)^2)
+    if distance>settings.aim_radius then return nil end
+    local rank=distance
+    if settings.aim_priority=="distance"then rank=record.distance
+    elseif settings.aim_priority=="health"then rank=record.health or math.huge end
+    if record.knocked then rank=rank+10000 end
+    return{record=record,point=point,part=part,screenDistance=distance,rank=rank}
+end
+function Aim:regionVisible(snapshot,target,settings,strict,origin)
+    if strict then
+        if not origin or self.regionQueries>=8 then return false end
+        self.regionQueries=self.regionQueries+1
+        -- Không dùng LineOfSightTo(actor) để kết luận một xương cụ thể đang hở.
+        local seen=self.entities:traceLine(snapshot,target.record.actor,origin,target.point)
+        if seen==nil then self.regionTraceMissing=true end
+        return seen==true
+    end
+    if not settings.aim_visible then return true end
+    if self.regionQueries>=8 then return false end
+    self.regionQueries=self.regionQueries+1
+    return self.entities:visible(snapshot,target.record.actor,target.point)~=false
+end
+local function better(a,b)
+    return not b or a.rank<b.rank or (a.rank==b.rank and a.screenDistance<b.screenDistance)
+end
+function Aim:selectRegions(snapshot,records,settings,parts)
+    local strict=settings.aim_part=="exposed"
+    local origin=strict and self.entities:cameraOrigin(snapshot)or nil
+    local saved=self.regionTarget;local best
+    -- Giữ vùng 0,12 giây để tránh đổi liên tục, nhưng kiểm tra tia lại mỗi tick.
+    if saved then
+        for _,record in ipairs(records)do if record.actor==saved.actor then
+            local candidate=self:candidate(record,saved.part,settings,true)
+            if candidate and self:regionVisible(snapshot,candidate,settings,strict,origin)then
+                best=candidate
+                if self.clock<saved.untilAt then return best end
             end
+            break
+        end end
+    end
+    local total=#records*#parts
+    -- Quét xoay vòng, tối đa 64 cặp actor/xương, 32 phép chiếu và 8 check tường.
+    -- Vùng chân/tay ở cuối danh sách vẫn được xét ở các tick tiếp theo.
+    local walked=0
+    while total>0 and walked<math.min(total,64)and self.regionProjects<32 and self.regionQueries<8 do
+        local index=self.regionCursor%total
+        self.regionCursor=index+1;walked=walked+1
+        local record=records[math.floor(index/#parts)+1];local part=parts[index%#parts+1]
+        if not(saved and record.actor==saved.actor and part==saved.part)then
+            local candidate=self:candidate(record,part,settings,true)
+            if candidate and self:regionVisible(snapshot,candidate,settings,strict,origin)and better(candidate,best)then best=candidate end
         end
     end
+    if best then self.regionTarget={actor=best.record.actor,part=best.part,untilAt=self.clock+.12}
+    else self.regionTarget=nil end
     return best
+end
+function Aim:select(snapshot,records,settings)
+    self.regionQueries=0;self.regionProjects=0;self.regionTraceMissing=false
+    -- Không giữ vùng đã chọn qua đổi chế độ/bộ lọc hoặc đổi native context.
+    local key=table.concat({tostring(settings.aim_part),tostring(settings.aim_priority),tostring(settings.aim_visible),
+        tostring(settings.aim_ignore_bots),tostring(settings.aim_radius),tostring(settings.aim_distance)},":")
+    if self.regionKey~=key or self.regionWorld~=snapshot.world or self.regionPawn~=snapshot.character or self.regionController~=snapshot.controller or self.regionWeapon~=snapshot.weapon then
+        self.regionKey=key;self.regionWorld=snapshot.world;self.regionPawn=snapshot.character
+        self.regionController=snapshot.controller;self.regionWeapon=snapshot.weapon
+        self.regionTarget=nil;self.regionCursor=0
+    end
+    local best
+    local parts=REGIONS[settings.aim_part]
+    if parts then best=self:selectRegions(snapshot,records,settings,parts)
+    else
+        for _,record in ipairs(records)do
+            local candidate=self:candidate(record,settings.aim_part,settings,false)
+            if candidate and (not settings.aim_visible or self.entities:visible(snapshot,record.actor,candidate.point)~=false)and better(candidate,best)then best=candidate end
+        end
+    end
+    self.regionStatus=best and ("Đang chọn: "..(PART_LABELS[best.part]or best.part))or
+        (settings.aim_part=="exposed" and (self.regionTraceMissing and "Chưa có API check tường từng vùng"or "Chưa xác nhận vùng nào không bị che")or "Chưa có vùng hợp lệ trong FOV")
+    return best
+end
+function Aim:stop()
+    self.regionTarget=nil;self.regionKey=nil;self.regionCursor=0
+    self.regionWorld=nil;self.regionPawn=nil;self.regionController=nil;self.regionWeapon=nil
+    self.regionStatus="Đã tắt";self.regionQueries=0;self.regionProjects=0
+    self.world=nil;self.character=nil;self.controller=nil
+    self.lastWeapon=nil;self.lastAmmo=nil;self.lastFireTime=nil;self.baseFov=nil;self.firing=nil
+    self.projectiles=setmetatable({}, {__mode="k"})
 end
 function Aim:camera(snapshot)
     local camera=self.engine:read(snapshot.controller,"PlayerCameraManager")
@@ -1650,15 +1730,21 @@ function Aim:trigger(snapshot,settings)
     if type(firing)~="boolean" then firing=e:methodValue(character,"IsFiring") end
     if type(firing)~="boolean" then firing=e:read(character,"bIsFiring") end
     if type(firing)~="boolean" then firing=e:read(bb,"bIsFiring") end
-    -- Dự phòng phát hiện bắn qua lượng đạn trong băng giảm
-    if type(firing)~="boolean" and weapon then
-        local ammo=tonumber(e:methodValue(weapon,"GetCurrentAmmo") or e:methodValue(weapon,"GetCurAmmoCount") or e:read(weapon,"CurrentAmmo"))
-        if ammo then
-            if self.lastWeapon==weapon and self.lastAmmo and ammo<self.lastAmmo then self.lastFireTime=self.clock end
-            self.lastWeapon=weapon;self.lastAmmo=ammo
-            firing=(self.clock-self.lastFireTime)<=.22
-        end
-    end
+    self.fireSource=type(firing)=="boolean" and "native_or_field" or "unavailable"
+    -- GetCurAmmoCount có lời gọi trong dump WeaponHelperTool. Mẫu đầu tiên
+    -- chỉ làm mốc; nạp đạn/đổi súng không được coi là một phát bắn.
+    if self.lastWeapon~=weapon then self.lastAmmo=nil;self.lastFireTime=nil end
+    self.lastWeapon=weapon
+    if type(firing)~="boolean" then
+        local ammo=tonumber(e:methodValue(weapon,"GetCurAmmoCount") or e:methodValue(weapon,"GetCurrentAmmo") or e:read(weapon,"CurrentAmmo"))
+        if ammo and ammo==ammo and ammo>=0 and ammo<math.huge then
+            if self.lastAmmo and ammo<self.lastAmmo then self.lastFireTime=self.clock
+            elseif self.lastAmmo and ammo>self.lastAmmo then self.lastFireTime=nil end
+            self.lastAmmo=ammo
+            firing=self.lastFireTime~=nil and self.clock-self.lastFireTime<=.22
+            self.fireSource="ammo_delta"
+        else self.lastAmmo=nil;self.lastFireTime=nil end
+    else self.lastAmmo=nil;self.lastFireTime=nil end
     -- Đọc trạng thái mở kính (ADS / Zoom) từ nhiều ABI có thể có trên DFVN
     local aiming=e:methodValue(character,"IsAiming")
     if type(aiming)~="boolean" then aiming=e:methodValue(character,"IsZooming") end
@@ -1680,7 +1766,6 @@ function Aim:trigger(snapshot,settings)
             if self.baseFov and fov<self.baseFov-6 then aiming=true end
         end
     end
-    self.fireSource=type(firing)=="boolean"and "native_or_field"or "unavailable"
     self.adsSource=type(aiming)=="boolean"and "native_or_field"or "unavailable"
     self.firing,self.aiming=firing,aiming
     -- Nếu không bật điều kiện giới hạn (tắt cả Ngắm khi bắn & Ngắm khi mở kính)
@@ -1689,20 +1774,54 @@ function Aim:trigger(snapshot,settings)
     if firing==nil and aiming==nil then return true,firing,aiming end
     return (settings.aim_fire and firing==true) or (settings.aim_ads and aiming==true),firing,aiming
 end
+function Aim:recoilOffset(settings)
+    if not settings.aim_recoil then self.recoilStatus="Đã tắt";return 0 end
+    if settings.no_recoil or settings.anti_shake then
+        self.recoilStatus="Tạm ngưng: Không giật/Chống rung đang bật";return 0
+    end
+    if self.firing~=true then
+        self.recoilStatus=self.fireSource=="unavailable" and "Chưa xác định được trạng thái bắn" or "Chờ bắn";return 0
+    end
+    local degrees=tonumber(settings.aim_recoil_degrees)
+    if not degrees or degrees~=degrees or degrees==math.huge or degrees==-math.huge then
+        self.recoilStatus="Góc bù không hợp lệ";return 0
+    end
+    degrees=math.max(0,math.min(1.5,degrees))
+    self.recoilStatus="Đang bù "..string.format("%.1f",degrees).." độ ("..tostring(self.fireSource)..")"
+    return degrees
+end
+function Aim:predictPoint(snapshot,target,settings,origin,bulletSpeed)
+    local point={X=target.point.X,Y=target.point.Y,Z=target.point.Z}
+    if not settings.prediction then self.predictionStatus="Đã tắt";return point end
+    local strength=tonumber(settings.prediction_strength)
+    if strength==nil then strength=100 end
+    if strength~=strength or math.abs(strength)==math.huge then
+        self.predictionStatus="Mức dự đoán không hợp lệ";return point
+    end
+    strength=math.max(0,math.min(200,strength))
+    if strength==0 then self.predictionStatus="Mức dự đoán 0%";return point end
+    local velocity=Math.point(self.engine:methodValue(target.record.actor,"GetVelocity"))
+    if not velocity then self.predictionStatus="Chưa đọc được vận tốc mục tiêu";return point end
+    local speed=tonumber(bulletSpeed or self.engine:methodValue(snapshot.weapon,"GetBulletSpeed"))
+    if not speed or speed~=speed or speed<=1 or speed==math.huge then
+        self.predictionStatus="Chưa đọc được tốc độ đạn";return point
+    end
+    -- Dùng cùng đơn vị world cho khoảng cách, vận tốc và tốc độ đạn;
+    -- không lấy hệ số tốc độ dự phòng từ game khác. Giới hạn thời gian 2 giây.
+    local travel=math.min(2,Math.distance(origin,point)/speed*strength/100)
+    point.X=point.X+velocity.X*travel;point.Y=point.Y+velocity.Y*travel;point.Z=point.Z+velocity.Z*travel
+    self.predictionStatus="Đang dự đoán "..string.format("%.0f%% / %.3fs",strength,travel)
+    return point
+end
 function Aim:steer(snapshot,target,settings,delta)
     local origin=self:camera(snapshot)
     local rotation=self.engine:methodValue(snapshot.controller,"GetControlRotation")
     if not origin or not rotation then return false,"Chưa đọc được camera local" end
-    local point={X=target.point.X,Y=target.point.Y,Z=target.point.Z}
-    if settings.prediction then
-        local velocity=Math.point(self.engine:methodValue(target.record.actor,"GetVelocity"))
-        local speed=tonumber(self.engine:methodValue(snapshot.weapon,"GetBulletSpeed"))
-        if velocity and speed and speed>1 then
-            local travel=math.min(2,Math.distance(origin,point)/speed)
-            point.X=point.X+velocity.X*travel;point.Y=point.Y+velocity.Y*travel;point.Z=point.Z+velocity.Z*travel
-        end
-    end
+    local point=self:predictPoint(snapshot,target,settings,origin)
     local pitch,yaw=Math.lookAt(origin,point)
+    -- Bù vào góc đích trước khi làm mượt, không cộng dồn theo frame.
+    -- Đây là góc bù do người dùng chỉnh, không phải phần trăm recoil đo được.
+    pitch=pitch-self:recoilOffset(settings)
     pitch=math.max(-85,math.min(85,pitch))
     local rawPitch,rawYaw=self.engine:read(rotation,"Pitch"),self.engine:read(rotation,"Yaw")
     if type(rawPitch)~="number" or type(rawYaw)~="number" then return false,"Không đọc được hướng camera" end
@@ -1726,17 +1845,10 @@ function Aim:steer(snapshot,target,settings,delta)
 end
 function Aim:homing(snapshot,records,settings)
     local target=self:select(snapshot,records,settings)
-    if not target then self.homingStatus="Chưa có mục tiêu hợp lệ";return end
+    if not target then self.homingStatus=self.regionStatus or "Chưa có mục tiêu hợp lệ";return end
     local bullets,supported=self.engine:actors(snapshot.world,{"GPWeaponBulletProjectile"},192)
     if not supported then self.homingStatus="API danh sách đạn chưa khả dụng";return end
     local redirected=0
-    local aimPoint={X=target.point.X,Y=target.point.Y,Z=target.point.Z}
-    if settings.prediction then
-        local velocity=Math.point(self.engine:methodValue(target.record.actor,"GetVelocity"))
-        if velocity then
-            aimPoint.X=aimPoint.X+velocity.X*.04;aimPoint.Y=aimPoint.Y+velocity.Y*.04;aimPoint.Z=aimPoint.Z+velocity.Z*.04
-        end
-    end
     for _,bullet in ipairs(bullets) do
         local owner=self.engine:methodValue(bullet,"GetCharacterOwner") or self.engine:read(bullet,"CharacterOwner")
             or self.engine:methodValue(bullet,"GetInstigator")
@@ -1750,6 +1862,7 @@ function Aim:homing(snapshot,records,settings)
                 local origin=self.entities:position(bullet)
                 if velocity and origin then
                     local speed=math.sqrt(velocity.X^2+velocity.Y^2+velocity.Z^2)
+                    local aimPoint=self:predictPoint(snapshot,target,settings,origin,speed)
                     local distance=Math.distance(origin,aimPoint)
                     if speed>1 and distance>1 then
                         local desired=self.engine:vector((aimPoint.X-origin.X)/distance*speed,
@@ -1764,10 +1877,14 @@ function Aim:homing(snapshot,records,settings)
 end
 function Aim:update(snapshot,records,settings,delta)
     self.clock=self.clock+(delta or 0)
-    if self.world~=snapshot.world then
+    if self.world~=snapshot.world or self.character~=snapshot.character or self.controller~=snapshot.controller then
         self.world=snapshot.world;self.projectiles=setmetatable({}, {__mode="k"})
-        self.baseFov=nil;self.lastAmmo=nil;self.lastWeapon=nil
+        self.character=snapshot.character;self.controller=snapshot.controller
+        self.baseFov=nil;self.lastAmmo=nil;self.lastWeapon=nil;self.lastFireTime=nil;self.firing=nil
+        self.regionTarget=nil;self.regionCursor=0
     end
+    self.recoilStatus=settings.aim_recoil and "Chờ AIM và mục tiêu hợp lệ" or "Đã tắt"
+    self.predictionStatus=settings.prediction and "Chờ AIM/đạn local và mục tiêu hợp lệ" or "Đã tắt"
     -- Đảm bảo loại trừ lẫn nhau: chỉ chạy 1 trong 2 chế độ (Hỗ trợ ngắm HOẶC Theo dõi đạn)
     if settings.aim and not settings.homing then
         self.homingStatus="Đã tắt"
@@ -1778,17 +1895,22 @@ function Aim:update(snapshot,records,settings,delta)
             if target then
                 local ok,message=self:steer(snapshot,target,settings,delta)
                 self.status=ok and "Đang hỗ trợ ngắm" or message
+                if not ok and settings.aim_recoil then self.recoilStatus="Không áp dụng: "..tostring(message) end
             else
-                self.status="Chưa có mục tiêu trong FOV"
+                self.status=self.regionStatus or "Chưa có mục tiêu trong FOV"
             end
         else
             self.status="Đang chờ thao tác bắn/mở kính"
         end
     elseif settings.homing then
+        self.lastAmmo=nil;self.lastFireTime=nil;self.firing=nil
+        self.recoilStatus="Không áp dụng cho Theo dõi đạn"
         self.status="Đã tắt"
         self.renderer:circle(self.projection.centerX,self.projection.centerY,settings.aim_radius,self.homingCircleColor)
         self:homing(snapshot,records,settings)
     else
+        self.lastAmmo=nil;self.lastFireTime=nil;self.firing=nil
+        self.regionTarget=nil;self.regionStatus="Đã tắt"
         self.status="Đã tắt";self.homingStatus="Đã tắt"
     end
 end
@@ -4709,7 +4831,8 @@ Settings.defaults = {
     radar = false, radar_range = 150, radar_size = 180, radar_x = 4, radar_y = 14,
     aim = false, aim_fire = true, aim_ads = true, aim_speed = 50, aim_radius = 90,
     aim_distance = 150, aim_part = "head", aim_priority = "crosshair",
-    aim_ignore_bots = false, aim_visible = true, prediction = false,
+    aim_ignore_bots = false, aim_visible = true, prediction = false, prediction_strength = 100,
+    aim_recoil = false, aim_recoil_degrees = .5,
     homing = false, homing_probability = 100,
     no_recoil = false, no_spread = false, anti_shake = false, no_smoke = false,
     highlight = false, xray = false, chams_wall_check = true, color_index = 2, hidden_color_index = 1, opacity = .75, brightness = 1,
@@ -4728,9 +4851,11 @@ Settings.sections = {
         {"RADAR", {"radar", "radar_range", "radar_size", "radar_x", "radar_y"}},
     },
     aim = {
+        columns = 2,
         {"CHẾ ĐỘ NGẮM", {"aim", "homing"}, {fullWidth = true}},
-        {"CÀI ĐẶT CHUNG", {"aim_radius", "aim_distance", "aim_part", "aim_priority", "aim_ignore_bots", "aim_visible", "prediction"}},
+        {"CÀI ĐẶT CHUNG", {"aim_radius", "aim_distance", "aim_part", "aim_priority", "aim_ignore_bots", "aim_visible", "prediction", "prediction_strength"}},
         {"HỖ TRỢ NGẮM & THEO DÕI ĐẠN", {"aim_speed", "aim_fire", "aim_ads", "homing_probability"}},
+        {"BÙ GIẬT KHI AIM", {"aim_recoil", "aim_recoil_degrees"}},
     },
     items = {
         {"LỌC VẬT PHẨM", {"loot", "loot_full_map", "loot_range", "loot_min_value"}},
@@ -4766,7 +4891,8 @@ Settings.labels = {
     aim="Hỗ trợ ngắm", aim_fire="Ngắm khi bắn", aim_ads="Ngắm khi mở kính", aim_speed="Tốc độ ngắm bắn",
     aim_radius="Kích cỡ FOV", aim_distance="Tầm ngắm (m)", aim_part="Vị trí ngắm",
     aim_priority="Ưu tiên mục tiêu", aim_ignore_bots="Bỏ qua bot", aim_visible="Kiểm tra vật cản",
-    prediction="Dự đoán chuyển động", homing="Theo dõi đạn", homing_probability="Tỉ lệ trúng đạn (%)",
+    prediction="Dự đoán chuyển động", prediction_strength="Mức dự đoán (%)", homing="Theo dõi đạn", homing_probability="Tỉ lệ trúng đạn (%)",
+    aim_recoil="Bù giật dọc khi bắn", aim_recoil_degrees="Góc bù giật (độ)",
     no_recoil="Không giật", no_spread="Gom đạn", anti_shake="Chống rung", no_smoke="Xóa khói",
     highlight="Bật tô màu nhân vật", xray="Hiển thị qua vật cản", chams_wall_check="Check tường tô màu", color_index="Màu khi lộ (1-6)",
     hidden_color_index="Màu khi nấp (1-6)", opacity="Độ đậm màu", brightness="Độ sáng", scale="Bật đổi kích thước",
@@ -4780,13 +4906,13 @@ Settings.labels = {
 Settings.limits = {
     draw_range={25,1000,25}, font_size={12,32,1}, ray_width={.5,5,.5}, bone_width={.5,5,.5},
     radar_range={25,500,25}, radar_size={100,300,20}, radar_x={0,100,2}, radar_y={0,100,2}, aim_speed={1,100,5}, aim_radius={10,500,10},
-    aim_distance={10,500,10}, homing_probability={0,100,5},
+    aim_distance={10,500,10}, homing_probability={0,100,5}, aim_recoil_degrees={0,1.5,.1}, prediction_strength={0,200,5},
     color_index={1,6,1}, hidden_color_index={1,6,1}, opacity={.1,1,.1}, brightness={.1,5,.1}, scale_percent={25,200,5},
     loot_range={10,500,10}, loot_min_value={0,1000000,1000}, fps={30,240,30}, fov={60,120,5},
 }
-Settings.choices = { aim_part={"head","chest","abdomen"},
+Settings.choices = { aim_part={"head","neck","legs","exposed"},
     aim_priority={"crosshair","distance","health"}, fps={60,90,120,144,165,180,240} }
-Settings.choiceLabels = {head="Đầu",chest="Ngực",abdomen="Bụng",crosshair="Gần tâm",distance="Gần nhất",health="Máu thấp"}
+Settings.choiceLabels = {head="Đầu",neck="Cổ",legs="Chân",exposed="Hở là dính",crosshair="Gần tâm",distance="Gần nhất",health="Máu thấp"}
 
 function Settings.new()
     local values = {}
@@ -4795,6 +4921,8 @@ function Settings.new()
 end
 
 function Settings.assign(values, key, value)
+    -- Cấu hình cũ chỉ có ngực/bụng: chuyển về Đầu khi nâng menu.
+    if key=="aim_part" and (value=="chest" or value=="abdomen")then value="head"end
     local default = Settings.defaults[key]
     if default == nil then return false, "Không có tùy chọn này" end
     if type(value) ~= type(default) then return false, "Sai kiểu tùy chọn" end
@@ -5031,7 +5159,7 @@ local BODY_LEFT,BODY_TOP,BODY_WIDTH,BODY_HEIGHT=24,96,1212,692
 local SCROLL_X,SCROLL_W=1248,8
 
 function Menu.new(app)
-    local self=setmetatable({app=app,engine=app.engine,widgets=Widgets.new(app.engine),targets={},actions={},
+    local self=setmetatable({app=app,engine=app.engine,widgets=Widgets.new(app.engine),targets={},sliders={},actions={},
         open=false,active=true,page="home",refreshers={},skinTab="weapon",skinTier="normal",skinCategory="gun",
         skinPage=1,variantPage=1,idText="",phase=0,fpsAccum=0,fpsFrames=0,fpsDisplay=60,stars={},
         art={},pageArt={},nav={},pages={},bodyLeft=BODY_LEFT,bodyTop=BODY_TOP,bodyWidth=BODY_WIDTH,
@@ -5384,6 +5512,8 @@ function Menu:numberControl(key,x,y,width)
     self:pageButton("−",x,y+28,btnW,btnH,function()Settings.assign(settings,key,settings[key]-bounds[3])end,{fontSize=22,padX=4})
     self:pageButton("+",x+width-btnW,y+28,btnW,btnH,function()Settings.assign(settings,key,settings[key]+bounds[3])end,{fontSize=22,padX=4})
     local trackX,trackY,trackW,trackH=x+btnW+10,y+41,math.max(24,width-btnW*2-20),10
+    -- Vùng kéo dùng cùng tọa độ nội dung như vạch vẽ; được tạo sẵn cho mọi tab.
+    self.sliders[#self.sliders+1]={key=key,pageKey=self.page,x=trackX,y=trackY-13,w=trackW,h=36}
     ui:rect(self.content,trackX,trackY,trackW,trackH,self.colors.track,2)
     local _,fillSlot=ui:rect(self.content,trackX,trackY,4,trackH,self.colors.red,3)
     local _,pipSlot=ui:rect(self.content,trackX,trackY-2,5,trackH+4,self.colors.gold,4)
@@ -5444,7 +5574,7 @@ function Menu:sections(specifications)
         local opts=section[3] or {}
         if opts.fullWidth~=true then gridCount=gridCount+1 end
     end
-    local colCount=gridCount>=3 and 3 or (gridCount==2 and 2 or 1)
+    local colCount=specifications.columns or (gridCount>=3 and 3 or (gridCount==2 and 2 or 1))
     local columns={}
     for c=1,colCount do columns[c]=10 end
     local colX=colCount==3 and {6,410,814} or (colCount==2 and {6,610} or {6})
@@ -5931,10 +6061,28 @@ function Menu:beginGesture(x,y)
             end}
         end
     end
-    if not self.open or (self.scrollMax or 0)<=0 then return end
+    if not self.open then return end
     local left=self.left+BODY_LEFT*self.scale;local top=self.top+BODY_TOP*self.scale
     local width,height=BODY_WIDTH*self.scale,BODY_HEIGHT*self.scale
     if x<left or x>self.left+(SCROLL_X+SCROLL_W+10)*self.scale or y<top or y>top+height then return end
+    -- Thanh chỉnh bắt ngang trước thao tác cuộn dọc, kể cả trang không cần cuộn.
+    for _,slider in ipairs(self.sliders)do
+        if slider.pageKey==self.page then
+            local sx=self.left+(BODY_LEFT+slider.x)*self.scale
+            local sy=self.top+(BODY_TOP+slider.y-(self.scrollOffset or 0))*self.scale
+            if x>=sx and x<=sx+slider.w*self.scale and y>=sy and y<=sy+slider.h*self.scale then
+                local page=self.page;local bounds=Settings.limits[slider.key]
+                return{immediate=true,update=function(px)
+                    if not self.open or self.page~=page or self.building then return end
+                    local ratio=math.max(0,math.min(1,(px-sx)/(slider.w*self.scale)))
+                    local raw=bounds[1]+ratio*(bounds[2]-bounds[1])
+                    local value=bounds[1]+math.floor((raw-bounds[1])/bounds[3]+.5+1e-9)*bounds[3]
+                    Settings.assign(self.app.config.values,slider.key,value)
+                end}
+            end
+        end
+    end
+    if (self.scrollMax or 0)<=0 then return end
     local start=self.pendingScroll or self.scrollOffset or 0
     if x>=self.left+(SCROLL_X-14)*self.scale then
         local thumb=(self.thumbHeight or 48)*self.scale
@@ -6120,7 +6268,7 @@ function Menu:stop()
     if self.buildingPageWidgets then self.buildingPageWidgets:destroy();self.buildingPageWidgets=nil end
     for _,state in pairs(self.pages)do state.widgets:destroy()end
     self.pages={}
-    self.widgets:destroy();self.actions={};self.targets={}
+    self.widgets:destroy();self.actions={};self.targets={};self.sliders={}
 end
 return Menu
 

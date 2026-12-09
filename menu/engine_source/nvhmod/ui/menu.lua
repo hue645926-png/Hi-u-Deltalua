@@ -11,7 +11,7 @@ local BODY_LEFT,BODY_TOP,BODY_WIDTH,BODY_HEIGHT=24,96,1212,692
 local SCROLL_X,SCROLL_W=1248,8
 
 function Menu.new(app)
-    local self=setmetatable({app=app,engine=app.engine,widgets=Widgets.new(app.engine),targets={},actions={},
+    local self=setmetatable({app=app,engine=app.engine,widgets=Widgets.new(app.engine),targets={},sliders={},actions={},
         open=false,active=true,page="home",refreshers={},skinTab="weapon",skinTier="normal",skinCategory="gun",
         skinPage=1,variantPage=1,idText="",phase=0,fpsAccum=0,fpsFrames=0,fpsDisplay=60,stars={},
         art={},pageArt={},nav={},pages={},bodyLeft=BODY_LEFT,bodyTop=BODY_TOP,bodyWidth=BODY_WIDTH,
@@ -364,6 +364,8 @@ function Menu:numberControl(key,x,y,width)
     self:pageButton("−",x,y+28,btnW,btnH,function()Settings.assign(settings,key,settings[key]-bounds[3])end,{fontSize=22,padX=4})
     self:pageButton("+",x+width-btnW,y+28,btnW,btnH,function()Settings.assign(settings,key,settings[key]+bounds[3])end,{fontSize=22,padX=4})
     local trackX,trackY,trackW,trackH=x+btnW+10,y+41,math.max(24,width-btnW*2-20),10
+    -- Vùng kéo dùng cùng tọa độ nội dung như vạch vẽ; được tạo sẵn cho mọi tab.
+    self.sliders[#self.sliders+1]={key=key,pageKey=self.page,x=trackX,y=trackY-13,w=trackW,h=36}
     ui:rect(self.content,trackX,trackY,trackW,trackH,self.colors.track,2)
     local _,fillSlot=ui:rect(self.content,trackX,trackY,4,trackH,self.colors.red,3)
     local _,pipSlot=ui:rect(self.content,trackX,trackY-2,5,trackH+4,self.colors.gold,4)
@@ -424,7 +426,7 @@ function Menu:sections(specifications)
         local opts=section[3] or {}
         if opts.fullWidth~=true then gridCount=gridCount+1 end
     end
-    local colCount=gridCount>=3 and 3 or (gridCount==2 and 2 or 1)
+    local colCount=specifications.columns or (gridCount>=3 and 3 or (gridCount==2 and 2 or 1))
     local columns={}
     for c=1,colCount do columns[c]=10 end
     local colX=colCount==3 and {6,410,814} or (colCount==2 and {6,610} or {6})
@@ -911,10 +913,28 @@ function Menu:beginGesture(x,y)
             end}
         end
     end
-    if not self.open or (self.scrollMax or 0)<=0 then return end
+    if not self.open then return end
     local left=self.left+BODY_LEFT*self.scale;local top=self.top+BODY_TOP*self.scale
     local width,height=BODY_WIDTH*self.scale,BODY_HEIGHT*self.scale
     if x<left or x>self.left+(SCROLL_X+SCROLL_W+10)*self.scale or y<top or y>top+height then return end
+    -- Thanh chỉnh bắt ngang trước thao tác cuộn dọc, kể cả trang không cần cuộn.
+    for _,slider in ipairs(self.sliders)do
+        if slider.pageKey==self.page then
+            local sx=self.left+(BODY_LEFT+slider.x)*self.scale
+            local sy=self.top+(BODY_TOP+slider.y-(self.scrollOffset or 0))*self.scale
+            if x>=sx and x<=sx+slider.w*self.scale and y>=sy and y<=sy+slider.h*self.scale then
+                local page=self.page;local bounds=Settings.limits[slider.key]
+                return{immediate=true,update=function(px)
+                    if not self.open or self.page~=page or self.building then return end
+                    local ratio=math.max(0,math.min(1,(px-sx)/(slider.w*self.scale)))
+                    local raw=bounds[1]+ratio*(bounds[2]-bounds[1])
+                    local value=bounds[1]+math.floor((raw-bounds[1])/bounds[3]+.5+1e-9)*bounds[3]
+                    Settings.assign(self.app.config.values,slider.key,value)
+                end}
+            end
+        end
+    end
+    if (self.scrollMax or 0)<=0 then return end
     local start=self.pendingScroll or self.scrollOffset or 0
     if x>=self.left+(SCROLL_X-14)*self.scale then
         local thumb=(self.thumbHeight or 48)*self.scale
@@ -1100,6 +1120,6 @@ function Menu:stop()
     if self.buildingPageWidgets then self.buildingPageWidgets:destroy();self.buildingPageWidgets=nil end
     for _,state in pairs(self.pages)do state.widgets:destroy()end
     self.pages={}
-    self.widgets:destroy();self.actions={};self.targets={}
+    self.widgets:destroy();self.actions={};self.targets={};self.sliders={}
 end
 return Menu

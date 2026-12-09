@@ -1,5 +1,86 @@
 # NVHMOD V1 — source engine đọc và sửa
 
+## V20.5 — Đầu, Cổ, Chân, Hở là dính
+
+Vị trí ngắm chỉ còn bốn mục trên. Cổ và Chân dùng điểm xương thực; Chân
+xét đùi, cẳng chân và bàn chân hai bên trong FOV. **Hở là dính** kiểm tra
+riêng các điểm đầu/cổ/thân/tay/chân qua `LineTraceSingle`; kết quả phải là
+`true` (tia xác nhận không bị che). Thiếu trace hoặc kết quả không rõ thì
+không chọn điểm đó, không dùng `LineOfSightTo` toàn nhân vật làm bằng
+chứng một vùng đang hở. Chế độ này vẫn check từng điểm khi tắt công tắc
+Kiểm tra vật cản chung. Tên chế độ không phải cam kết viên đạn luôn trúng.
+
+Quét xoay vòng tối đa 64 cặp nhân vật/xương, 32 phép chiếu và 8 truy vấn
+vật cản mỗi lần chọn đa vùng. Giữ vùng hợp lệ 0,12 giây để tránh nhảy
+liên tục, nhưng đọc lại điểm xương và check tia mỗi tick; vật cản đóng lại
+hoặc kết quả không rõ sẽ bỏ vùng đó ngay. Tôn trọng FOV, tầm, đồng đội,
+bot và ưu tiên mục tiêu hiện có. Dự đoán chuyển động dùng điểm vùng đã
+chọn. Cấu hình cũ `chest`/`abdomen` chuyển về `head` qua Settings.assign.
+
+Chẩn đoán: `aim_region`, `aim_region_queries` trong log engine. Kiểm tra
+riêng `tests/aim_regions_test.lua` dùng native fixture; chưa xác nhận
+API/kênh va chạm và hiệu quả chọn vùng trên điện thoại. Preview fixture:
+`handoff/previews/aim-v20-5-regions-preview.png` từ root repo.
+
+Đã phát trên `stable`: `menu-05f7d97d-3f29-43cf-98a9-527095ccddc9`, giữ
+V20.4 để rollback. Regions 153 assertion PASS; runtime source/WASM 286
+assertion PASS; toàn dự án 61/64 PASS với 3 lỗi bootstrap mã hóa cũ đã có
+đối chứng. Signed production smoke/visible UI fixture PASS; key thử đã
+khóa. Reports: `handoff/reports/engine-v20-5-*.json`; log project:
+`handoff/logs/test-aim-v20-5-project.log`, tính từ root repo. Chưa test chọn
+vùng trên điện thoại; đăng nhập lại để nhận V20.5, không cần thay Entry.
+
+## V20.4 — bù giật dọc, mức dự đoán và kéo thanh chỉnh
+
+Tab AIM giữ bố cục hai cột. Nút **Bù giật dọc khi bắn** và góc bù ở nhóm
+**BÙ GIẬT KHI AIM**, cột phải. Thanh **Mức dự đoán (%)** ở dưới công tắc
+**Dự đoán chuyển động**, cột trái: 0% không dẫn trước, 100% dùng thời gian
+bay tính từ khoảng cách/tốc độ đạn, 200% tăng hệ số lên hai lần; thời gian
+dẫn trước luôn chặn ở 2 giây. Đây không phải tỉ lệ trúng hay độ chính xác.
+Thiếu vận tốc mục tiêu hoặc tốc độ đạn thì giữ điểm ngắm chưa dự đoán và
+ghi lý do tại `aim_prediction` trong `NVHMOD_ENGINE_STATUS.txt`.
+
+Các thanh số dùng chung xử lý kéo/chạm, lượng tử hóa theo step của từng
+tùy chọn; giữ nút cộng/trừ. Hit-test tính cả DPI, tỷ lệ menu và vị trí cuộn,
+ưu tiên kéo thanh trước cuộn nội dung, không tạo widget khi tương tác.
+Kiểm tra riêng ở `tests/slider_test.lua` và `tests/aim_prediction_test.lua`.
+Preview fixture: `handoff/previews/aim-v20-4-controls-preview.png` từ root repo;
+đây là mô phỏng bố cục, không phải ảnh kiểm tra trên điện thoại.
+
+Thêm `aim_recoil` (mặc định tắt) và `aim_recoil_degrees` (mặc định 0,5 độ,
+giới hạn 0–1,5 độ, bước 0,1) trong tab AIM, nhóm **BÙ GIẬT KHI AIM**.
+Mức này là độ lệch pitch của góc đích trước khi làm mượt, không cộng dồn
+theo frame và không phải phần trăm recoil đã đo. Chỉ áp dụng khi AIM có
+mục tiêu và xác định đang bắn. ADS đơn thuần hoặc trạng thái bắn không rõ
+không kích hoạt bù. Không áp dụng cho Theo dõi đạn; tạm ngưng khi Không
+giật hoặc Chống rung đang bật để tránh tác động chồng nhau.
+
+Ưu tiên trạng thái bắn native hiện có. Khi thiếu trạng thái native,
+`GetCurAmmoCount` (có lời gọi trong dump WeaponHelperTool) và các đường đọc
+đạn dự phòng chỉ suy ra bắn sau một mẫu giảm đạn, giữ tối đa 0,22 giây.
+Mẫu đầu, nạp đạn, đổi súng/pawn/controller/world không kế thừa phát bắn cũ.
+`aim_recoil` và `aim_fire_api` trong `NVHMOD_ENGINE_STATUS.txt` giúp kiểm tra
+đường đang dùng. Không sử dụng dữ liệu biểu đồ recoil làm góc camera.
+
+Kiểm tra hồi quy riêng: `lua5.3 tests/aim_recoil_test.lua` từ thư mục này;
+được chạy trong `tests/readable-engine.test.mjs`. Native trong test là mock,
+chưa xác nhận mức bù, chiều góc hoặc hiệu quả trên điện thoại. V20.4 đã
+upload/activate trên `stable`, release `menu-6a3d7b38-a0d4-44a9-88f2-acd0e4a1b4b0`.
+Đăng nhập lại để nhận bản mới; giữ V20.3 để rollback, không cần thay Entry.
+
+Trên Windows, bật `PYTHONUTF8=1` khi chạy `python3 build.py` để đọc source
+tiếng Việt đúng UTF-8.
+
+Kết quả local 10/12/2026 (Node 24.22.1, Lua 5.3.6): test riêng bù giật
+25 assertion PASS; prediction 27 assertion PASS; slider 38 assertion PASS;
+runtime 280 assertion PASS trên source và bytecode WASM;
+prepared UI, renderer, interaction và adapter PASS. Bộ project 64 test:
+61 PASS, 3 FAIL tại encrypted bootstrap `bundle_v1` với lỗi
+`corrupted precompiled chunk`. Ba lỗi tái hiện trên snapshot Git HEAD chưa
+có thay đổi bù giật. Log nằm ở `handoff/logs/test-aim-v20-4-*.log` tính từ
+root repo. Signed production smoke/visible UserWidget fixture đã qua và
+key thử đã khóa; chưa chạy điện thoại. Reports ở `handoff/reports/engine-v20-4-*.json`.
+
 Bản viết lại bằng Lua cấp cao, gồm **25 module** có tên hàm, biến và luồng xử lý theo vai trò. Mỗi nhóm tính năng có triển khai riêng. Không có thanh ghi R/C/U, nhãn PC, máy ảo opcode hoặc lõi V11 dạng bytecode ẩn trong các module.
 
 V16.5 rà lại 25 module và chuẩn bị menu đầy đủ trước khi hiển thị:

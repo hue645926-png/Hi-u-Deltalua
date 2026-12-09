@@ -1,11 +1,11 @@
 # NVHMOD — đọc trước khi tiếp tục
 
-Repo này là bản bàn giao để chủ dự án tiếp tục bằng công cụ/AI khác. Mốc cập nhật mới nhất: **09/12/2026 (V20.3), giờ Việt Nam**. Không cần đọc lại toàn bộ cuộc trò chuyện.
+Repo này là bản bàn giao để chủ dự án tiếp tục bằng công cụ/AI khác. Mốc cập nhật mới nhất: **10/12/2026 (V20.5), giờ Việt Nam**. Không cần đọc lại toàn bộ cuộc trò chuyện.
 
 **GitHub riêng tư:** https://github.com/hue645926-png/Hi-u-Deltalua — nhánh `main`. Snapshot source đầu tiên: `989829541b9fae6feed5953478c78b1e07c8045d`. Xem handoff/GITHUB_BACKUP_VI.md để tiếp tục trên máy khác.
 
 **Đang chạy live trên production:**
-- **Menu channel `stable`**: `NVHMOD V1 - V20.3 FIX HAZARD RINGPOS CRASH + TABLEEXTEND RECOIL + ASSET SMOKE` — release ID `menu-1974bdcd-83e2-4877-a97f-d98e8651e9f9` (26 module Lua, 14 PNG Cosmic Purple Glassmorphism, kéo thả nút lục giác, FPS HUD góc trên trái, watermark thương hiệu góc dưới phải).
+- **Menu channel `stable`**: `NVHMOD V1 - V20.5 AIM HEAD NECK LEGS EXPOSED REGIONS` — release ID `menu-05f7d97d-3f29-43cf-98a9-527095ccddc9`. Vị trí ngắm chỉ còn **Đầu / Cổ / Chân / Hở là dính**, kiểm tra vật cản từng điểm cho chế độ tự chọn vùng. Giữ bù giật dọc, dự đoán 0–200%, thanh kéo và bố cục hai cột V20.4. Giữ V20.4 `menu-6a3d7b38-a0d4-44a9-88f2-acd0e4a1b4b0` để rollback. Source/WASM và signed production fixture đã kiểm tra; **chưa test chọn vùng trên điện thoại**. Không deploy Worker hoặc thay Entry.
 - **Cloudflare Worker (`nvhmod-license-v1`)**: Version ID `231fe0b8-8b8e-4e8f-b034-466b20f5a8d3` — gồm Admin Panel (`/`), Seller Portal tách biệt (`/seller` — quản lý đại lý, tạo key prefix riêng, upload logo 2 bước xác nhận, tải `EntranceFlow.lua` white-label ChaCha20), và giao diện Login Cosmic Purple (`lua/login_ui.lua` + `src/compiler/entrance-base-data.mjs`).
 
 **Server/web quản trị:** https://nvhmod-license-v1.nguyenhieu1842006.workers.dev/ (Admin: `/`, Seller: `/seller`)

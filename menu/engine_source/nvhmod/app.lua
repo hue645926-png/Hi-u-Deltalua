@@ -69,7 +69,7 @@ end
 function App:report()
     local open=self.engine:read(self.engine:read(self.engine.environment,"io"),"open")
     if type(open)~="function" then return end
-    local lines={"build=NVHMOD_READABLE_ENGINE_V16_9","runtime_ready="..tostring(self.runtime and self.runtime.ready),
+    local lines={"build=NVHMOD_READABLE_ENGINE_V20_5","runtime_ready="..tostring(self.runtime and self.runtime.ready),
         "frames="..self.frames,"scheduler="..tostring(self.scheduler.mode),
         "ui_phase="..tostring(self.viewport.phase),"ui_owner="..tostring(self.viewport.owner~=nil),
         "ui_viewport="..tostring(self.viewport.ready),"ui_mounts="..tostring(self.viewport.mounts),
@@ -98,6 +98,9 @@ function App:report()
         "hero_id="..tostring(self.snapshot and self.snapshot.heroId),
         "esp="..tostring(self.esp.status),"visibility_mode="..tostring(self.entities.visibilityMode or ""),"aim="..tostring(self.aim.status),
         "aim_fire_api="..tostring(self.aim.fireSource or ""),"aim_ads_api="..tostring(self.aim.adsSource or ""),
+        "aim_recoil="..tostring(self.aim.recoilStatus or ""),
+        "aim_prediction="..tostring(self.aim.predictionStatus or ""),
+        "aim_region="..tostring(self.aim.regionStatus or ""),"aim_region_queries="..tostring(self.aim.regionQueries or 0),
         "homing="..tostring(self.aim.homingStatus),"weapons="..tostring(self.weapons.status),
         "characters="..tostring(self.characters.status),"chams_xray_mode="..tostring(self.characters.xrayMode or ""),
         "esp_font="..tostring(self.viewport.fontSource or "default"),"items="..tostring(self.items.status),
@@ -179,7 +182,7 @@ function App:tick(delta)
         self:run("skins",function()self.skins:update(snapshot,delta)end)
     elseif self.hadContext then
         self:run("world_cleanup",function()
-            self.skins:stop();self.weapons:stop();self.characters:stop();self.camera:restoreView();self.camera:restoreSmoke();self.patches:restore();self:cleanupResources(false)
+            self.aim:stop();self.skins:stop();self.weapons:stop();self.characters:stop();self.camera:restoreView();self.camera:restoreSmoke();self.patches:restore();self:cleanupResources(false)
         end)
     end
     if not self.snapshot then
@@ -194,7 +197,7 @@ end
 
 function App:start()
     self.active=true
-    local runtime={ready=false,custom_build_id="NVHMOD_READABLE_ENGINE_V20_3",app=self}
+    local runtime={ready=false,custom_build_id="NVHMOD_READABLE_ENGINE_V20_5",app=self}
     runtime.save_config=function()return self.config:save()end
     runtime.load_config=function()return self.config:load()end
     runtime.cleanup=function()self:stop()end
@@ -247,7 +250,7 @@ function App:stop()
     if self.stopped then return end
     self.stopped=true;self.active=false
     self.scheduler:stop();self.menu:stop();self.viewport:stop()
-    self.skins:stop();self.weapons:stop();self.characters:stop()
+    self.aim:stop();self.skins:stop();self.weapons:stop();self.characters:stop()
     if self.camera then self.camera:stop() end
     if self.defense then self.defense:restore() end
     self.patches:restore();self.resources:stop();self:cleanupResources(true);self.widgets:destroy();self.engine:release(self.root)

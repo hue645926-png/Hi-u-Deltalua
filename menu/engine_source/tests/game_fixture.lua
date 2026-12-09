@@ -64,7 +64,7 @@ return function()
     e.makeWeapon=weapon;e.weapon=weapon()
     e.debugMaterial={bDisableDepthTest=false}
     local bones={"head","spine_03","spine_02","pelvis","upperarm_l","lowerarm_l","hand_l",
-        "upperarm_r","lowerarm_r","hand_r","thigh_l","calf_l","foot_l","thigh_r","calf_r","foot_r"}
+        "upperarm_r","lowerarm_r","hand_r","thigh_l","calf_l","foot_l","thigh_r","calf_r","foot_r","neck_01"}
     local function actor(name,x,y,bot,team)
         local result={name=name,location=e.FVector(x,y,0),scale=e.FVector(1,1,1),skin=39000000001,cameraMode=0}
         result.PlayerState={bIsABot=bot,GetPlayerName=function()return name end,GetTeamID=function()return team end}
@@ -82,7 +82,7 @@ return function()
         function result.Mesh:GetBoneName(index)return bones[index+1]end
         function result.Mesh:GetSocketLocation(name)
             local index=1;for i,bone in ipairs(bones)do if bone==name then index=i end end
-            local z=({90,60,35,0,60,40,20,60,40,20,-20,-50,-85,-20,-50,-85})[index]
+            local z=({90,60,35,0,60,40,20,60,40,20,-20,-50,-85,-20,-50,-85,75})[index]
             return e.FVector(result.location.X,result.location.Y+(index%3)*4,z)
         end
         function result:K2_GetActorLocation()return self.location end

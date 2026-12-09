@@ -213,6 +213,48 @@ Settings.assign(settings,"aim",true);check(settings.aim==true and settings.homin
 settings.aim_fire=true;e.firing=true
 app.menu:setOpen(false);frames(6)
 check((e.aimChanges or 0)>0,"aim writes a smoothed native control rotation")
+local oldSpeed,oldRecoil,oldShake=settings.aim_speed,settings.no_recoil,settings.anti_shake
+settings.aim_speed=100;settings.no_recoil=false;settings.anti_shake=false;frames(2)
+local unadjustedPitch=e.rotation.Pitch
+settings.aim_recoil=true;settings.aim_recoil_degrees=.5;frames(2)
+check(math.abs(e.rotation.Pitch-(unadjustedPitch-.5))<1e-7,"runtime applies configured recoil offset before setting camera rotation")
+frames(10)
+check(math.abs(e.rotation.Pitch-(unadjustedPitch-.5))<1e-7,"runtime recoil offset remains bounded while firing")
+settings.aim_recoil=false;frames(2)
+check(math.abs(e.rotation.Pitch-unadjustedPitch)<1e-7,"disabling runtime compensation restores normal target angle")
+local oldVelocity,oldBulletSpeed=e.enemies[1].GetVelocity,e.weapon.GetBulletSpeed
+e.enemies[1].GetVelocity=function()return e.FVector(0,100,0)end
+e.weapon.GetBulletSpeed=function()return 1000 end
+local predictedTarget={record={actor=e.enemies[1]},point={X=1000,Y=0,Z=40}}
+settings.prediction=true;settings.prediction_strength=50
+check(app.aim:steer(app.snapshot,predictedTarget,settings,.05) and math.abs(e.rotation.Yaw-math.deg(math.atan(50,1000)))<1e-7,"runtime uses prediction strength in camera output")
+settings.prediction_strength=150
+check(app.aim:steer(app.snapshot,predictedTarget,settings,.05) and math.abs(e.rotation.Yaw-math.deg(math.atan(150,1000)))<1e-7,"higher prediction strength changes compiled runtime output")
+e.enemies[1].GetVelocity=oldVelocity;e.weapon.GetBulletSpeed=oldBulletSpeed
+settings.prediction=false;settings.prediction_strength=100
+local oldPart=settings.aim_part
+settings.aim_part="neck";frames(3)
+local neckTarget=app.aim:select(app.snapshot,app.entities:update(app.snapshot,.01),settings)
+check(neckTarget and neckTarget.part=="neck" and neckTarget.point.Z==75,"runtime selects actual neck socket")
+settings.aim_part="legs";frames(3)
+local legTarget=app.aim:select(app.snapshot,app.entities:update(app.snapshot,.01),settings)
+check(legTarget and legTarget.point.Z<0,"runtime leg mode selects an actual lower-body socket")
+local kismet=e.classes.KismetSystemLibrary
+e.classes.ETraceTypeQuery={Visibility=1};e.classes.EDrawDebugTrace={None=0}
+local feetOpen=true
+kismet.LineTraceSingle=function(_,_,dest,_,_,_,_,outHit)
+    outHit.Actor=nil
+    if feetOpen and dest.Z<=-70 then return false end
+    outHit.Actor={wall=true};return true
+end
+app.entities.traceCache=nil
+settings.aim_part="exposed";frames(8)
+check(app.aim.regionTarget and (app.aim.regionTarget.part=="leftFoot" or app.aim.regionTarget.part=="rightFoot"),"runtime exposed mode selects an uncovered foot behind torso cover")
+local changes=e.aimChanges;feetOpen=false;frames(3)
+check(e.aimChanges==changes,"runtime immediately stops steering when all body points are covered")
+kismet.LineTraceSingle=nil;app.entities.traceCache=nil
+settings.aim_part=oldPart
+settings.aim_speed=oldSpeed;settings.no_recoil=oldRecoil;settings.anti_shake=oldShake
 local aimChanges=e.aimChanges;e.covered=true;frames(4)
 check(e.aimChanges==aimChanges,"visibility guard rejects covered targets")
 e.covered=false;Settings.assign(settings,"homing",true)
@@ -234,8 +276,12 @@ settings.third_person=true;settings.fov=110;frames(3)
 check(e.character.cameraMode==1 and e.controller.PlayerCameraManager.fov==110,"third-person/FOV use native APIs")
 settings.third_person=false;frames(2)
 check(e.character.cameraMode==0 and e.controller.PlayerCameraManager.fov==90,"disabling camera settings restores view")
-settings.fov=105;app.config:save();settings.fov=90;app.config:load()
+settings.fov=105;settings.aim_recoil=true;settings.aim_recoil_degrees=.7;settings.prediction_strength=135;settings.aim_part="exposed"
+app.config:save();settings.fov=90;settings.aim_recoil=false;settings.aim_recoil_degrees=0;settings.prediction_strength=0;settings.aim_part="head";app.config:load()
 check(settings.fov==105,"JSON config round-trip preserves settings")
+check(settings.aim_recoil==true and settings.aim_recoil_degrees==.7,"JSON config round-trip preserves recoil toggle and angular amount")
+check(settings.prediction_strength==135,"JSON config round-trip preserves prediction strength")
+check(settings.aim_part=="exposed","JSON config round-trip preserves exposed region choice")
 e.loading=true;frames(2)
 check(app.snapshot==nil and app.contextError=="Đang chuyển cảnh","loading clears actor context")
 check(app.renderer.used.line==0,"loading removes stale ESP primitives")

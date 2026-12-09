@@ -1,5 +1,11 @@
 # Server, kết nối và phát hành
 
+**Cập nhật 10/12/2026:** stable hiện V20.5, release
+`menu-05f7d97d-3f29-43cf-98a9-527095ccddc9`, giữ V20.4 để rollback.
+Scripts upload/activate đã hardcode V20.5 và report `engine-v20-5-*`.
+Những ví dụ V16.5 bên dưới là mốc cũ; trước candidate mới phải sửa nhãn và
+report nhất quán. Xem `NEXT_AGENT_PROMPT.md` để có trạng thái kiểm thử mới.
+
 ## Hạ tầng hiện có
 
 | Thành phần | Giá trị |

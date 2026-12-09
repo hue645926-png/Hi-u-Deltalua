@@ -1,5 +1,46 @@
 # Ngữ cảnh và tiến độ hiện tại
 
+## Cập nhật hiện tại — V20.5, 10/12/2026 giờ Việt Nam
+
+Kênh `stable` đã chọn `menu-05f7d97d-3f29-43cf-98a9-527095ccddc9`, nhãn
+`NVHMOD V1 - V20.5 AIM HEAD NECK LEGS EXPOSED REGIONS`.
+Vị trí ngắm chỉ còn Đầu, Cổ, Chân, Hở là dính. Cổ/Chân dùng xương thực;
+chế độ tự chọn vùng yêu cầu tia kiểm tra từng điểm xác nhận không bị che,
+không thay bằng LineOfSightTo toàn nhân vật, kể cả khi tắt aim_visible.
+Vùng được xác nhận lại mỗi tick; quét xoay vòng có giới hạn truy vấn.
+Giữ các sửa V20.4. Cấu hình Ngực/Bụng cũ tự chuyển về Đầu.
+
+Kiểm tra: regions 153 assertion PASS, runtime 286 assertion trên source
+và bytecode WASM PASS; UI, slider, prediction, recoil và adapter PASS.
+Toàn dự án 61/64 PASS; 3 lỗi encrypted bootstrap cũ giống đối chứng V20.4.
+Log `logs/test-aim-v20-5-project.log`. Production smoke PASS, hash source
+đúng candidate, key thử đã khóa, không dùng key chủ. Chưa test chọn vùng
+trên điện thoại. Reports `reports/engine-v20-5-*.json`. Giữ V20.4 để rollback;
+không deploy Worker hoặc thay Entry. Scripts upload/activate đã đổi đồng
+bộ sang V20.5; đổi version/report khi phát candidate tiếp theo.
+
+## Mốc trước — V20.4, 10/12/2026 giờ Việt Nam
+
+Kênh `stable` đã chọn `menu-6a3d7b38-a0d4-44a9-88f2-acd0e4a1b4b0`, nhãn
+`NVHMOD V1 - V20.4 AIM RECOIL + PREDICTION STRENGTH + TOUCH SLIDERS`.
+Thêm bù giật dọc trong AIM (mặc định tắt, góc bù 0–1,5 độ), mức dự đoán
+chuyển động 0–200%, xử lý kéo/chạm cho mọi thanh số. AIM giữ hai cột;
+nút bù giật và mức dự đoán nằm trong viewport, không cần cuộn.
+
+Kiểm tra local bằng Node 24.22.1/Lua 5.3.6: recoil 25, prediction 27,
+slider 38 assertion; runtime source/WASM 280 assertion; prepared UI,
+interaction và adapter PASS. Toàn dự án 61/64 test PASS; 3 encrypted
+bootstrap `bundle_v1` lỗi `corrupted precompiled chunk` tái hiện trên
+snapshot HEAD chưa sửa. Log mới: `logs/test-aim-v20-4-controls-*.log`.
+Production smoke xác nhận chữ ký/hash, RAM download, visible UserWidget
+fixture, refresh/device binding/revocation và key thử đã khóa. Không dùng
+key chủ; chưa kiểm tra điện thoại. Reports: `reports/engine-v20-4-*.json`.
+
+Giữ V20.3 để rollback. Không deploy Worker, đổi secret/D1 hoặc thay Entry.
+Nguồn module là 26 module hiện tại; các mục V16.5 bên dưới là lịch sử bàn
+giao, không phải release đang active. Script upload/activate đã đổi đồng
+bộ sang V20.4; phải đổi nhãn/report nếu phát candidate tiếp theo.
+
 ## Mục tiêu của chủ dự án
 
 NVHMOD V1 là menu Lua cho Delta Force bản VN (DFVN). Branding NVHMOD, logo tròn NVH, giao diện cyber đỏ/đen/vàng giống ảnh menu cũ; chữ/nhãn của menu và ESP bằng tiếng Việt. Có các nhóm ESP, AIM, vật phẩm, FPS/camera, tính năng vũ khí/nhân vật, mod skin súng/dao/nhân vật.

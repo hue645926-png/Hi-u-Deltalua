@@ -1,5 +1,9 @@
 # Tiếp tục trên máy hoặc AI khác
 
+**Mốc tiếp tục hiện tại: V20.5 (10/12/2026)**. Đọc
+`handoff/NEXT_AGENT_PROMPT.md` cùng phần cập nhật đầu CONTEXT_VI;
+các mục V16.5 trong tài liệu này mô tả snapshot bàn giao ban đầu.
+
 ## Đọc và phát triển ngay
 
 Clone repo riêng tư bằng tài khoản GitHub được cấp quyền, đọc START_HERE.md rồi CONTEXT_VI.md. Cần Node24+, Python3, Lua5.3; chạy npm ci. Kiểm tra fixture không cần mật khẩu production. Browser test cần Playwright/Chromium theo README; các đường dẫn `/workspace/...` trong log là máy cũ, không phải dependency bắt buộc.

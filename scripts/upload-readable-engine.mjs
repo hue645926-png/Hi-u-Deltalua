@@ -5,7 +5,7 @@ const build = spawnSync('python3', ['menu/engine_source/build.py'], { encoding: 
 const config = JSON.parse(await readFile('artifacts/channel-v15/PUBLIC_CONFIG.json'));
 const secret = JSON.parse(await readFile('.state/production/secrets.json'));
 const source = await readFile('menu/engine_source/dist/NVHMOD_MENU_SOURCE.lua', 'utf8');
-const version = 'NVHMOD V1 - V20.3 FIX HAZARD RINGPOS CRASH + TABLEEXTEND RECOIL + ASSET SMOKE'; const hash = createHash('sha256').update(source).digest('hex');
+const version = 'NVHMOD V1 - V20.5 AIM HEAD NECK LEGS EXPOSED REGIONS'; const hash = createHash('sha256').update(source).digest('hex');
 let cookie = '', csrf = '';
 async function request(path, data) {
     const response = await fetch(config.endpoint + path, { method: data === undefined ? 'GET' : 'POST', headers: { 'Content-Type': 'application/json', Cookie: cookie, 'X-CSRF-Token': csrf }, ...(data === undefined ? {} : { body: JSON.stringify(data) }), signal: AbortSignal.timeout(120000) });
@@ -17,7 +17,7 @@ try {
     let candidate = before.versions.find(v => v.version === version && v.source_sha256 === hash && v.status === 'ready');
     if (!candidate) candidate = (await request('/api/admin/menu-versions', {
         version, filename: 'NVHMOD_MENU_SOURCE.lua', source,
-        notes: 'V20.3: Sửa triệt để lỗi nil ringPos làm giật/mất ESP khi có bom + chạy hazard sau player ESP trong pcall; sửa Không giật/Chống rung bằng đệ quy TableExtend() + ghi ngược row vào WeaponRecoilTable theo chuẩn V11; sửa Xóa khói kiểm tra thêm tên Template/Asset của ParticleSystemComponent & NiagaraComponent + scale 0.'
+        notes: 'V20.5: Vị trí ngắm gồm Đầu, Cổ, Chân, Hở là dính. Chọn vùng tự động dùng xương thật và kiểm tra tia từng điểm, không thay bằng LineOfSightTo toàn nhân vật; giới hạn truy vấn mỗi tick và xác nhận lại vùng đang giữ. Cấu hình Ngực/Bụng cũ chuyển về Đầu. Giữ bù giật, mức dự đoán và thanh kéo V20.4. Đã kiểm tra fixture source/WASM; chưa test điện thoại.'
     })).body.version;
     assert.equal(candidate.status, 'ready', candidate.error); assert.equal(candidate.source_sha256, hash);
     const downloaded = await fetch(config.endpoint + '/api/admin/menu-versions/' + candidate.id + '/source', { headers: { Cookie: cookie }, signal: AbortSignal.timeout(30000) });
@@ -30,6 +30,6 @@ try {
         source_download_exact: true, active_release_id: after.channel.active_release_id, active_preserved: true,
         client_rebuild_required: false, user_key_used: false, real_phone_tested: false
     };
-    await writeFile('.state/production/engine-v20-3-source-report.json', JSON.stringify(report, null, 2));
+    await writeFile('.state/production/engine-v20-5-source-report.json', JSON.stringify(report, null, 2));
     console.log(JSON.stringify({ ready: true, version, id: candidate.id, source_bytes: report.source_bytes, bundle_bytes: report.bundle_bytes, active_preserved: true }));
 } finally { await request('/api/admin/logout', {}); }

@@ -30,10 +30,10 @@ espToggle.button.OnClicked:emit();e.frames(2)
 check(app.config.values.esp==true and espToggle.optionActive==true,"clicking feature-name tile toggles setting back on")
 for _,entry in ipairs(app.menu.targets)do if entry.navKey=="aim"then entry.button.OnClicked:emit();break end end
 ready(e,app)
-local chestChip;for _,entry in ipairs(app.menu.targets)do if entry.pageKey=="aim"and entry.optionKey=="aim_part"and entry.text:GetText()=="Ngực"then chestChip=entry;break end end
-check(chestChip~=nil,"segmented choice chip renders direct option label")
-chestChip.button.OnClicked:emit();e.frames(2)
-check(app.config.values.aim_part=="chest"and chestChip.optionActive==true,"clicking segmented choice selects value in one tap")
+local neckChip;for _,entry in ipairs(app.menu.targets)do if entry.pageKey=="aim"and entry.optionKey=="aim_part"and entry.text:GetText()=="Cổ"then neckChip=entry;break end end
+check(neckChip~=nil,"segmented choice chip renders direct option label")
+neckChip.button.OnClicked:emit();e.frames(2)
+check(app.config.values.aim_part=="neck"and neckChip.optionActive==true,"clicking segmented choice selects value in one tap")
 for _,entry in ipairs(app.menu.targets)do if entry.navKey=="fps"then entry.button.OnClicked:emit();break end end
 ready(e,app)
 local fpsChip;for _,entry in ipairs(app.menu.targets)do if entry.pageKey=="fps"and entry.optionKey=="fps"and entry.text:GetText()=="165"then fpsChip=entry;break end end
