@@ -61,6 +61,16 @@ function Viewport:mount(world)
     local container=engine:methodValue(owner,"GetRootWidget")
         or engine:read(engine:read(owner,"WidgetTree"),"RootWidget")
     assert(container,"VIEWPORT_OWNER_ROOT_MISSING")
+    -- Lấy FontObject đa ngôn ngữ (Việt/Trung/Hàn/Thái/Latin) từ DFTextBlock gốc của game trước khi ClearChildren.
+    if not self.fontObject then
+        local sample=engine:read(owner,"wtDFTextBlockTitle") or engine:methodValue(owner,"GetWidgetFromName","wtDFTextBlockTitle")
+        local sampleFont=sample and engine:read(sample,"Font")
+        local fontObj=sampleFont and engine:read(sampleFont,"FontObject")
+        if fontObj then
+            self.fontObject=fontObj;self.fontSource="host_title"
+            engine:retain(fontObj)
+        end
+    end
     local cleared,result=engine:method(container,"ClearChildren")
     assert(cleared and result~=false,"VIEWPORT_OWNER_ROOT_NOT_WRITABLE")
     self.container=container
@@ -108,5 +118,6 @@ end
 
 function Viewport:stop()
     self.active=false;self.ticket=self.ticket+1;self.pending=false;self:detach();self.phase="stopped"
+    if self.fontObject then self.engine:release(self.fontObject);self.fontObject=nil end
 end
 return Viewport

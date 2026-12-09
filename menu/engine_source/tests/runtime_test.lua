@@ -29,6 +29,19 @@ check(app.menu.open,"first successful mount opens the menu automatically")
 check(app.lastError==nil,"startup has no runtime error: "..tostring(app.lastError))
 check(app.esp.humans==1 and app.esp.bots==1,"human/bot counters skip teammate")
 check(app.renderer.used.line>15 and app.renderer.used.text>=2,"ESP draws real skeleton, box, ray and captions")
+app.config.values.helmet=true;app.config.values.armor=true;app.config.values.backpack=true;app.config.values.team=true
+frames(4)
+local sawCompactHead,sawCompactGear,sawVerboseGear=false,false,false
+for i=1,app.renderer.used.text do
+    local tw=app.renderer.pools.text[i] and app.renderer.pools.text[i].widget
+    local txt=tw and tw:GetText() or ""
+    if txt:find("•",1,true) and txt:find("m",1,true) then sawCompactHead=true end
+    if txt:find("M:",1,true) or txt:find("M%d") then sawCompactGear=true end
+    if txt:find("MŨ:",1,true) or txt:find("GIÁP:",1,true) then sawVerboseGear=true end
+    if tw then check(tw.Font.Size==app.config.values.font_size,"live ESP text keeps exact configured font size") end
+end
+check(sawCompactHead and sawCompactGear and not sawVerboseGear,"ESP uses minimalist head and equipment tags instead of verbose strings")
+app.config.values.helmet=false;app.config.values.armor=false;app.config.values.backpack=false;app.config.values.team=false
 check(e.projected>0,"ESP uses native world projection")
 check(app.menu.logo~=nil,"round NVH logo conversion completes in bounded slices")
 check(app.scheduler.mode=="LateUpdate","one native game tick drives app")
@@ -46,9 +59,43 @@ click("MOD SKIN")
 frames(3)
 check(app.config.skins.gun['18010000021']==nil,"opening catalog never selects a skin")
 check(e.weapon.desc.info.SkinId==54,"opening catalog never mutates weapon")
+-- Verify Normal vs Special skin separation + direct sub-skin selection + automatic gun/knife switching
+click("SKIN THƯỜNG")
+local sawNormal,sawSpecialInNormal=false,false
+for _,entry in ipairs(app.menu.targets)do
+    if entry.pageKey=="skins" then
+        local txt=entry.text:GetText()
+        if txt:find("Công Nghệ Cổ Điển",1,true) then sawNormal=true end
+        if txt:find("Đẳng Cấp Game Thủ",1,true) then sawSpecialInNormal=true end
+    end
+end
+check(sawNormal and not sawSpecialInNormal,"normal skin sub-tab shows only normal skins")
+click("SKIN ĐẶC BIỆT")
+local specialBtn
+for _,entry in ipairs(app.menu.targets)do
+    if entry.pageKey=="skins" and entry.text:GetText():find("Đẳng Cấp Game Thủ",1,true) then specialBtn=entry;break end
+end
+check(specialBtn~=nil,"special skin sub-tab shows special skins with sub-variants")
+specialBtn.button.OnClicked:emit();frames(3)
+check(e.weapon.desc.info.SkinId==28010050272,"clicking special skin applies it immediately")
+click("ĐẶC BIỆT | Mẫu gạch")
+check(e.weapon.desc.info.MysticalId==24 and e.weapon.desc.info.FancyColorID==0,"clicking direct sub-skin button applies special mystical variant")
+click("MÀU | Xanh")
+check(e.weapon.desc.info.FancyColorID==12 and e.weapon.desc.info.MysticalId==0,"clicking direct sub-skin color button applies fancy color variant")
+click("MẶC ĐỊNH (Bản gốc skin)")
+check(e.weapon.desc.info.FancyColorID==0 and e.weapon.desc.info.MysticalId==0,"default sub-skin clears variant back to base special skin")
+-- Verify holding a knife automatically switches VŨ KHÍ tab to knife skins
+local heldGun=e.weapon
+e.weapon=e.makeWeapon();e.weapon.id=18020000001;frames(4)
+click("SKIN THƯỜNG")
+local sawKnife=false
+for _,entry in ipairs(app.menu.targets)do
+    if entry.pageKey=="skins" and entry.text:GetText():find("Hắc Ưng",1,true) then sawKnife=true end
+end
+check(sawKnife and app.menu.skinCategory=="knife","holding knife automatically switches unified weapon tab to knife skins")
+e.weapon=heldGun;frames(4);click("SKIN ĐẶC BIỆT")
 e.clipboard="28010050272";click("DÁN ID")
 check(app.menu.idText=="28010050272","paste ID fills only explicit input")
-check(e.weapon.desc.info.SkinId==54,"paste alone never applies skin")
 click("ÁP DỤNG ID")
 check(e.weapon.desc.info.SkinId==28010050272,"custom ID applies to held weapon")
 check(app.config.skins.gun['18010000021'].id==28010050272,"successful skin choice persists")
@@ -86,6 +133,64 @@ check(e.tables['WeaponBase/WeaponSpreadTable'][1].Spread==0,"spread table modifi
 check(e.enemies[1].scale.X==1.5,"character scale uses original scale")
 check(e.enemies[1].Mesh.materials[0].color~=nil,"highlight sets material color")
 check(e.debugMaterial.bDisableDepthTest==true,"xray sets owned depth flag")
+-- Verify broken U+FFFD enemy name cleanup + short weapon name stripping + composite font propagation
+local itemTool=e.package.loaded['DFM.StandaloneLua.BusinessTool.StructTool.ItemConfigTool']
+local oldGetItemName=itemTool.GetItemName
+local oldEnemyWeapon=e.enemies[1].GetRealWeapon
+itemTool.GetItemName=function(id)
+    if id==18010000021 then return "AKM Assault Rifle - Đẳng Cấp Game Thủ" end
+    return oldGetItemName(id)
+end
+e.enemies[1].GetRealWeapon=function()return {GetWeaponId=function()return 18010000021 end}end
+e.enemies[1].PlayerState.GetPlayerName=function()return "\239\191\189\239\191\189\239\191\189\239\191\189" end
+app.entities.metadata={};app.esp.details={};app.catalog:clear()
+app.config.values.weapon=true;app.config.values.name=true
+frames(4)
+local sawCleanFallback,sawShortWeapon,sawBadDiamond,sawLongWeapon=false,false,false,false
+for i=1,app.renderer.used.text do
+    local tw=app.renderer.pools.text[i] and app.renderer.pools.text[i].widget
+    local txt=tw and tw:GetText() or ""
+    if txt:find("ĐỊCH",1,true) then sawCleanFallback=true end
+    if txt:find("AKM",1,true) then sawShortWeapon=true end
+    if txt:find("\239\191\189",1,true) then sawBadDiamond=true end
+    if txt:find("Assault",1,true) or txt:find("Đẳng Cấp",1,true) then sawLongWeapon=true end
+end
+check(sawCleanFallback and not sawBadDiamond,"broken U+FFFD enemy names sanitize cleanly instead of showing replacement diamonds")
+check(sawShortWeapon and not sawLongWeapon,"ESP weapon name strips class suffix and skin title down to short base name")
+itemTool.GetItemName=oldGetItemName;e.enemies[1].GetRealWeapon=oldEnemyWeapon
+e.enemies[1].PlayerState.GetPlayerName=function()return "Enemy" end
+app.entities.metadata={};app.esp.details={};app.catalog:clear();app.config.values.weapon=false
+-- Verify wall-check switches BOTH ESP and Character Chams colors between exposed (green) and covered (red) + xray bounds/stencil + strict <= 3 traces/tick budget
+local boundsApplied,customDepthApplied,stencilApplied
+e.enemies[1].Mesh.SetBoundsScale=function(_,v)boundsApplied=v;return true end
+e.enemies[1].Mesh.SetRenderCustomDepth=function(_,v)customDepthApplied=v;return true end
+e.enemies[1].Mesh.SetCustomDepthStencilValue=function(_,v)stencilApplied=v;return true end
+local chamsRec=app.characters.meshes[e.enemies[1].Mesh]
+chamsRec.signature=nil;chamsRec.boundsChanged=nil;chamsRec.customDepthChanged=nil
+e.covered=false;app.entities.visCache={};frames(3)
+local exposedChams=e.enemies[1].Mesh.materials[0].color
+local exposedEspLine=app.renderer.pools.line[1] and app.renderer.pools.line[1].color
+e.covered=true;app.entities.visCache={};frames(3)
+local coveredChams=e.enemies[1].Mesh.materials[0].color
+local coveredEspLine=app.renderer.pools.line[1] and app.renderer.pools.line[1].color
+check(exposedChams.G>exposedChams.R and coveredChams.R>coveredChams.G,"character chams wall-check swaps exposed green vs covered red color")
+check(exposedEspLine~=coveredEspLine and exposedEspLine.G>exposedEspLine.R and coveredEspLine.R>coveredEspLine.G,"ESP wall-check swaps exposed green vs covered red color")
+check(boundsApplied==10,"xray expands mesh BoundsScale to avoid mobile occlusion culling behind walls")
+check(customDepthApplied==true and stencilApplied==2,"xray enables CustomDepth + covered stencil value")
+-- Also verify LineTraceSingle primary path and strict <= 3 traces/tick budget
+local traceCalls=0
+e.classes.ETraceTypeQuery={Visibility=0};e.classes.EDrawDebugTrace={None=0};e.classes.EPropertyClass={Byte=1,Object=2}
+e.classes.KismetSystemLibrary.LineTraceSingle=function(_,startV,endV)
+    traceCalls=traceCalls+1
+    check(startV.Z==40,"LineTraceSingle starts from local camera location, not target position")
+    return e.covered==true,{}
+end
+e.covered=false;app.entities.visCache={};traceCalls=0;frames(1)
+check(traceCalls>=1 and traceCalls<=3,"wall-check obeys strict per-frame trace budget to prevent FPS lag")
+check(app.entities.visibilityMode=="LineTraceSingle" and e.enemies[1].Mesh.materials[0].color.G>e.enemies[1].Mesh.materials[0].color.R,"LineTraceSingle detects exposed enemy")
+e.covered=true;app.entities.visCache={};frames(3)
+check(e.enemies[1].Mesh.materials[0].color.R>e.enemies[1].Mesh.materials[0].color.G,"LineTraceSingle detects covered enemy behind wall")
+e.classes.KismetSystemLibrary.LineTraceSingle=nil;e.covered=false;app.entities.visCache={}
 settings.no_recoil=false;settings.no_spread=false;settings.anti_shake=false
 settings.highlight=false;settings.xray=false;settings.scale=false
 frames(4)
@@ -101,12 +206,16 @@ app.patches:set("B",restoreScope,"value",3);app.patches:restore("B")
 check(restoreScope.flag==false and restoreScope.value==0,"patch layers preserve false and zero")
 app.patches:restore("A")
 check(restoreScope.flag==true and restoreScope.value==2,"last patch removal restores base")
+local Settings=require("nvhmod.settings")
+Settings.assign(settings,"aim",true);check(settings.aim==true and settings.homing==false,"aim enables cleanly and keeps homing off")
+Settings.assign(settings,"homing",true);check(settings.homing==true and settings.aim==false,"enabling homing disables aim (mutual exclusion)")
+Settings.assign(settings,"aim",true);check(settings.aim==true and settings.homing==false,"enabling aim disables homing (mutual exclusion)")
 settings.aim_fire=true;e.firing=true
 app.menu:setOpen(false);frames(6)
 check((e.aimChanges or 0)>0,"aim writes a smoothed native control rotation")
 local aimChanges=e.aimChanges;e.covered=true;frames(4)
 check(e.aimChanges==aimChanges,"visibility guard rejects covered targets")
-e.covered=false;settings.aim_fire=false;settings.homing=true
+e.covered=false;Settings.assign(settings,"homing",true)
 local own={CharacterOwner=e.character,location=e.FVector(5,0,0),BulletMovementComp={Velocity=e.FVector(100,0,0)}}
 function own:K2_GetActorLocation()return self.location end
 local foreign={CharacterOwner=e.enemies[1],location=e.FVector(5,0,0),BulletMovementComp={Velocity=e.FVector(100,0,0)}}

@@ -4,6 +4,7 @@ local Entities=require("nvhmod.engine.entities")
 local Projection=require("nvhmod.engine.projection")
 local Catalog=require("nvhmod.engine.skin_catalog")
 local Config=require("nvhmod.runtime.config")
+local Defense=require("nvhmod.runtime.defense")
 local Patches=require("nvhmod.runtime.patches")
 local Resources=require("nvhmod.runtime.resources")
 local Scheduler=require("nvhmod.runtime.scheduler")
@@ -31,7 +32,7 @@ function App.new(environment,assets,options)
     self.config=Config.new(engine,root);self.config:load()
     self.context=Context.new(engine);self.entities=Entities.new(engine)
     self.projection=Projection.new(engine);self.catalog=Catalog.new(engine)
-    self.patches=Patches.new(engine);self.resources=Resources.new(engine,assets)
+    self.patches=Patches.new(engine);self.defense=Defense.new(engine);self.resources=Resources.new(engine,assets)
     self.widgets=Widgets.new(engine)
     self.root=self.widgets:make("CanvasPanel")
     self.widgets:hiddenForLayout(self.root)
@@ -42,7 +43,7 @@ function App.new(environment,assets,options)
     self.esp=ESP.new(engine,self.entities,self.projection,self.renderer,self.catalog)
     self.aim=Aim.new(engine,self.entities,self.projection,self.renderer)
     self.weapons=Weapons.new(engine,self.patches)
-    self.characters=Characters.new(engine,self.resources,self.patches)
+    self.characters=Characters.new(engine,self.resources,self.patches,self.entities)
     self.items=Items.new(engine,self.entities,self.projection,self.renderer,self.catalog)
     self.skins=Skins.new(engine,self.catalog,self.config)
     self.menu=Menu.new(self)
@@ -68,7 +69,7 @@ end
 function App:report()
     local open=self.engine:read(self.engine:read(self.engine.environment,"io"),"open")
     if type(open)~="function" then return end
-    local lines={"build=NVHMOD_READABLE_ENGINE_V16_5","runtime_ready="..tostring(self.runtime and self.runtime.ready),
+    local lines={"build=NVHMOD_READABLE_ENGINE_V16_9","runtime_ready="..tostring(self.runtime and self.runtime.ready),
         "frames="..self.frames,"scheduler="..tostring(self.scheduler.mode),
         "ui_phase="..tostring(self.viewport.phase),"ui_owner="..tostring(self.viewport.owner~=nil),
         "ui_viewport="..tostring(self.viewport.ready),"ui_mounts="..tostring(self.viewport.mounts),
@@ -95,11 +96,16 @@ function App:report()
         "context="..tostring(self.contextError or "Nhân vật đã sẵn sàng"),
         "held_weapon_id="..tostring(self.snapshot and self.snapshot.weaponId),
         "hero_id="..tostring(self.snapshot and self.snapshot.heroId),
-        "esp="..tostring(self.esp.status),"aim="..tostring(self.aim.status),
+        "esp="..tostring(self.esp.status),"visibility_mode="..tostring(self.entities.visibilityMode or ""),"aim="..tostring(self.aim.status),
         "aim_fire_api="..tostring(self.aim.fireSource or ""),"aim_ads_api="..tostring(self.aim.adsSource or ""),
         "homing="..tostring(self.aim.homingStatus),"weapons="..tostring(self.weapons.status),
-        "characters="..tostring(self.characters.status),"items="..tostring(self.items.status),
+        "characters="..tostring(self.characters.status),"chams_xray_mode="..tostring(self.characters.xrayMode or ""),
+        "esp_font="..tostring(self.viewport.fontSource or "default"),"items="..tostring(self.items.status),
         "skin="..tostring(self.skins.status),"camera="..tostring(self.camera and self.camera.status),
+        "defense="..tostring(self.defense and self.defense:formatStatus() or ""),
+        "defense_targets="..tostring(self.defense and self.defense.resolvedSummary or "none"),
+        "defense_last_blocked="..tostring(self.defense and self.defense.lastBlocked or ""),
+        "defense_error="..tostring(self.defense and self.defense.lastError or ""),
         "last_error="..tostring(self.lastError or "")}
     for name,stats in pairs(self.profile)do lines[#lines+1]="profile_"..name.."="..string.format("%.3f",stats.mean).."ms,"..stats.calls.."calls"end
     pcall(function()local file=open(self.rootPath.."NVHMOD_ENGINE_STATUS.txt","w");if file then file:write(table.concat(lines,"\n").."\n");file:close()end end)
@@ -114,7 +120,10 @@ function App:finishTick(started)
     local ms=(os.clock()-started)*1000;self.lastFrameMs=ms;self.maxFrameMs=math.max(self.maxFrameMs,ms)
     self.windowFrames=self.windowFrames+1;self.windowMs=self.windowMs+ms;self.windowMaxMs=math.max(self.windowMaxMs,ms)
     self.averageMs=(self.averageMs or ms)*.9+ms*.1
-    if self.clock-self.lastReport>=2 then self.lastReport=self.clock;self:report();self.windowFrames=0;self.windowMs=0;self.windowMaxMs=0 end
+    if self.clock-self.lastReport>=2 then
+        self.lastReport=self.clock;self.windowFrames=0;self.windowMs=0;self.windowMaxMs=0
+        if self.defense and self.defense.dirty then self.defense.dirty=false;self:report() end
+    end
 end
 
 function App:tick(delta)
@@ -128,6 +137,7 @@ function App:tick(delta)
     self.tickAccum=math.max(0,self.tickAccum-interval)%interval
     self.clock=self.clock+delta;self.engine.clock=self.clock;self.frames=self.frames+1
     self.fps=(self.fps or 1/delta)*.9+(1/delta)*.1
+    self:run("defense",function()self.defense:tick(self.clock)end)
     self.renderer:beginFrame()
     self:run("context",function()self.snapshot,self.contextError=self.context:update()end)
     if self.snapshot then self.projection:update(self.snapshot,self.clock)
@@ -137,6 +147,17 @@ function App:tick(delta)
     self:run("resources",function()self.resources:tick(self.menu.ready and .001 or .004)end)
     local visible=self.viewport:tick(delta)
     if not visible then self.runtime.ready=false;self:finishTick(started);return end
+    if self.viewport.fontObject then
+        self.widgets:setCompositeFont(self.viewport.fontObject)
+    elseif self.snapshot and not self.fontFallbackRequested then
+        self.fontFallbackRequested=true
+        self.resources:load("/Game/UI/Fonts/FZLTHJW_Font.FZLTHJW_Font",function(loaded)
+            if self.active and loaded then
+                self.viewport.fontSource=self.viewport.fontSource or "FZLTHJW_Font"
+                self.widgets:setCompositeFont(loaded)
+            end
+        end)
+    end
     local menuOK=self:run("menu",function()self.menu:tick(delta)end)
     if not menuOK and(not self.menu.mounted or not self.menu.ready)then
         self.engine.environment.ASGA8_20260926_ERROR=self.lastError or "MENU_BUILD_FAILED"
@@ -158,7 +179,7 @@ function App:tick(delta)
         self:run("skins",function()self.skins:update(snapshot,delta)end)
     elseif self.hadContext then
         self:run("world_cleanup",function()
-            self.skins:stop();self.weapons:stop();self.characters:stop();self.camera:restoreView();self.patches:restore()
+            self.skins:stop();self.weapons:stop();self.characters:stop();self.camera:restoreView();self.camera:restoreSmoke();self.patches:restore();self:cleanupResources(false)
         end)
     end
     if not self.snapshot then
@@ -173,7 +194,7 @@ end
 
 function App:start()
     self.active=true
-    local runtime={ready=false,custom_build_id="NVHMOD_READABLE_ENGINE_V16_5",app=self}
+    local runtime={ready=false,custom_build_id="NVHMOD_READABLE_ENGINE_V20_3",app=self}
     runtime.save_config=function()return self.config:save()end
     runtime.load_config=function()return self.config:load()end
     runtime.cleanup=function()self:stop()end
@@ -186,6 +207,7 @@ function App:start()
     local ok,errorMessage=pcall(function()
         local Camera=require("nvhmod.features.camera")
         self.camera=Camera.new(self.engine)
+        self.defense:apply()
         self.menu:mount()
         local started,message=self.scheduler:start();assert(started,message)
     end)
@@ -197,13 +219,38 @@ function App:start()
     return runtime
 end
 
+function App:cleanupResources(full)
+    local e=self.engine
+    local iconTool=e:module("DFM.StandaloneLua.BusinessTool.IconTool.RuntimeIconTool") or e:read(e.environment,"RuntimeIconTool")
+    if full and iconTool and type(e:read(iconTool,"ClearDFMImage"))=="function" and self.widgets and self.widgets.owned then
+        for _,w in ipairs(self.widgets.owned) do
+            if e:isValid(w) and e:read(w,"Brush") then pcall(e:read(iconTool,"ClearDFMImage"),w) end
+        end
+    end
+    local facade=e:read(e.environment,"Facade")
+    local memMgr=e:read(facade,"LuaMemoryManager")
+    if memMgr and type(e:read(memMgr,"ReleaseResource"))=="function" then
+        local policy=e:module("DFM.YxFramework.Plugin.Memory.LuaMemoryPolicy")
+        local groups=e:read(policy,"EReleaseResourceGroup")
+        local group=e:read(groups,"SOLMatchSuccess") or 0
+        e:method(memMgr,"ReleaseResource",group)
+    end
+    if full and self.viewport and self.viewport.owner and type(e:read(self.viewport.owner,"_ClearLuaEvent"))=="function" then
+        e:method(self.viewport.owner,"_ClearLuaEvent")
+    end
+    if type(collectgarbage)=="function" then
+        pcall(collectgarbage,full and "collect" or "step",full and nil or 64)
+    end
+end
+
 function App:stop()
     if self.stopped then return end
     self.stopped=true;self.active=false
     self.scheduler:stop();self.menu:stop();self.viewport:stop()
     self.skins:stop();self.weapons:stop();self.characters:stop()
     if self.camera then self.camera:stop() end
-    self.patches:restore();self.resources:stop();self.widgets:destroy();self.engine:release(self.root)
+    if self.defense then self.defense:restore() end
+    self.patches:restore();self.resources:stop();self:cleanupResources(true);self.widgets:destroy();self.engine:release(self.root)
     if self.runtime then self.runtime.ready=false end
     self:report()
 end

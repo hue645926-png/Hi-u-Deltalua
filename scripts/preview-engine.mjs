@@ -22,7 +22,7 @@ local function tree(w,parentWidth,parentHeight)
  local slot=w.Slot or{};local p=slot.Position or{X=0,Y=0};local size=slot.Size
  local width=type(size)=='table'and size.X or arg(w,'SetWidthOverride')or parentWidth
  local height=type(size)=='table'and size.Y or arg(w,'SetHeightOverride')or parentHeight
- local node={kind=w.kind,x=p.X,y=p.Y,w=width,h=height,text=w.text,font=w.Font and w.Font.Size,fill=arg(w,'SetBrushColor'),tint=w.textColor or arg(w,'SetColorAndOpacity'),clip=arg(w,'SetClipping')==1,center=arg(w,'SetJustification')==1,scale=w.RenderScale,pivot=arg(w,'SetRenderTransformPivot'),angle=w.angle,asset=w.Brush and w.Brush.ResourceObject and w.Brush.ResourceObject.name,sliced=w.Brush and w.Brush.DrawAs==1,children={}}
+ local node={kind=w.kind,x=p.X,y=p.Y,w=width,h=height,text=w.text,font=w.Font and w.Font.Size,fill=arg(w,'SetBrushColor'),tint=w.textColor or arg(w,'SetColorAndOpacity'),clip=arg(w,'SetClipping')==1,justify=arg(w,'SetJustification')or 0,scale=w.RenderScale,pivot=arg(w,'SetRenderTransformPivot'),angle=w.angle,asset=w.Brush and w.Brush.ResourceObject and w.Brush.ResourceObject.name,sliced=w.Brush and w.Brush.DrawAs==1,children={}}
  local children={};for _,c in ipairs(w.children or{})do children[#children+1]=c end
  table.sort(children,function(a,b)return(arg(a.Slot or{},'SetZOrder')or 0)<(arg(b.Slot or{},'SetZOrder')or 0)end)
  for _,c in ipairs(children)do local child=tree(c,width,height);if child then node.children[#node.children+1]=child end end
@@ -41,7 +41,7 @@ function draw(n){const sx=n.scale?.X??1,sy=n.scale?.Y??1,px=(n.pivot?.X||0)*n.w,
    for(let y=0;y<3;y++)for(let x=0;x<3;x++)body+=`<svg x="${destX[x]}" y="${destY[y]}" width="${destX[x+1]-destX[x]}" height="${destY[y+1]-destY[y]}" viewBox="${sourceX[x]} ${sourceY[y]} ${sourceX[x+1]-sourceX[x]} ${sourceY[y+1]-sourceY[y]}" preserveAspectRatio="none"><image width="212" height="78" href="${assets[n.asset]}"/></svg>`;
   }else body+=`<image width="${n.w}" height="${n.h}" href="${assets[n.asset]}" preserveAspectRatio="none"/>`;
  }
- if(n.kind==='TextBlock'&&n.text){const lines=n.text.split('\n');body+=lines.map((line,i)=>`<text x="${n.center?n.w/2:0}" y="${n.font*.92+i*n.font*1.15}" font-size="${n.font}" font-family="Arial,DejaVu Sans,sans-serif" font-weight="500" text-anchor="${n.center?'middle':'start'}" fill="${color(n.tint)}">${escape(line)}</text>`).join('');}
+ if(n.kind==='TextBlock'&&n.text){const anchor=n.justify===1?'middle':(n.justify===2?'end':'start');const tx=n.justify===1?n.w/2:(n.justify===2?n.w:0);const lines=n.text.split('\n');body+=lines.map((line,i)=>`<text x="${tx}" y="${n.font*.92+i*n.font*1.15}" font-size="${n.font}" font-family="Arial,DejaVu Sans,sans-serif" font-weight="500" text-anchor="${anchor}" fill="${color(n.tint)}">${escape(line)}</text>`).join('');}
  body+=(Array.isArray(n.children)?n.children:[]).map(draw).join('');
  if(n.clip){const id='clip'+(++clipSerial);body=`<defs><clipPath id="${id}"><rect width="${n.w}" height="${n.h}"/></clipPath></defs><g clip-path="url(#${id})">${body}</g>`;}
  return`<g transform="translate(${n.x},${n.y}) translate(${px},${py}) rotate(${n.angle||0}) scale(${sx},${sy}) translate(${-px},${-py})">${body}</g>`;

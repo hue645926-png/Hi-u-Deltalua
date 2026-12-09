@@ -2,28 +2,43 @@ local Math=require("nvhmod.engine.math3d")
 local Items={}
 Items.__index=Items
 local QUALITY={"white","green","blue","purple","gold","red"}
-local COLORS={{.9,.9,.9},{.1,1,.3},{.15,.6,1},{.75,.2,1},{1,.75,.1},{1,.05,.15}}
+local COLORS={{.95,.96,.98},{.18,.96,.36},{.20,.66,1},{.78,.32,1},{1,.80,.14},{1,.16,.20}}
 function Items.new(engine,entities,projection,renderer,catalog)
+    local qualityColors={}
+    for i,rgb in ipairs(COLORS)do qualityColors[i]=engine:color(rgb[1],rgb[2],rgb[3],1) end
     return setmetatable({engine=engine,entities=entities,projection=projection,renderer=renderer,catalog=catalog,
-        actors={},elapsed=1,clock=0,cache=setmetatable({}, {__mode="k"}),status="Đã tắt",visible={}},Items)
+        actors={},corpseActors={},elapsed=2.5,clock=0,cache=setmetatable({}, {__mode="k"}),
+        qualityColors=qualityColors,corpseColor=engine:color(1,.62,.14,1),
+        status="Đã tắt",visible={}},Items)
 end
 function Items:scan(snapshot,settings)
-    local classes=not settings.loot and{"InventoryPickup_DeadBody"}or(settings.loot_full_map and
-        {"PickupBase","InventoryPickup","InventoryPickup_DeadBody"}or{"InventoryPickup","InventoryPickup_DeadBody"})
+    local classes={}
+    if settings.loot then
+        if settings.loot_full_map then classes[#classes+1]="PickupBase" end
+        classes[#classes+1]="InventoryPickup"
+    end
+    if settings.corpse or settings.loot then
+        classes[#classes+1]="InventoryPickup_DeadBody"
+        classes[#classes+1]="InventoryPickup_OpenBox"
+    end
     local actors,supported=self.engine:actors(snapshot.world,classes,512)
+    local seen={};for _,actor in ipairs(actors) do seen[actor]=true end
     local server=self.engine:read(self.engine.environment,"Server")
     local looting=self.engine:read(server,"LootingServer") or self.engine:read(server,"Looting")
-    local nearby=self.engine:read(looting,"_nearbyPickupMapping")
-    local seen={};for _,actor in ipairs(actors) do seen[actor]=true end
-    if settings.loot and type(nearby)=="table" then
-        for _,actor in pairs(nearby) do
-            if #actors>=512 then break end
-            if not seen[actor] and self.engine:isValid(actor) then actors[#actors+1]=actor;seen[actor]=true end
+    for _,mapKey in ipairs({"_nearbyPickupMapping","_nearbyDeadBodyMapping","_deadBodyMapping"})do
+        local nearby=self.engine:read(looting,mapKey)
+        if type(nearby)=="table" then
+            for _,actor in pairs(nearby) do
+                if #actors>=512 then break end
+                if not seen[actor] and self.engine:isValid(actor) then actors[#actors+1]=actor;seen[actor]=true end
+            end
         end
     end
+    -- Tái sử dụng danh sách nhân vật đã chết từ Entities (0 lần GetAllActorsOfClass thừa).
+    self.corpseActors=settings.corpse and (self.entities.deadActors or {}) or {}
     self.actors=actors
     self.itemTable=self.engine:gameTable("GameItem");self.priceTable=self.engine:gameTable("ItemPriceTable")
-    self.status=(supported or #actors>0) and ("Đã quét "..#actors.." vật thể") or "API vật phẩm chưa khả dụng"
+    self.status=(supported or #actors>0 or #self.corpseActors>0) and ("Đã quét "..(#actors+#self.corpseActors).." vật thể") or "API vật phẩm chưa khả dụng"
 end
 function Items:describe(actor,info)
     local e=self.engine
@@ -34,12 +49,24 @@ function Items:describe(actor,info)
     local name=id and self.catalog:itemName(id)or ""
     if name==""then name=e:text(e:read(row,"Name")or e:read(info,"Name"))end
     local price=tonumber(e:read(info,"Price")or e:read(info,"Value"))
-    local quality=tonumber(e:read(row,"Quality")or e:read(info,"Quality")or e:read(info,"Rare"))
-    if not quality and id then quality=tonumber(e:staticValue(helper,"GetItemQuality",id))end
+    -- Ưu tiên đọc độ hiếm chuẩn (1..6) qua catalog/ItemConfigTool; không để info.Quality=0 chặn bước tra bảng!
+    local quality=id and self.catalog:itemQuality(id) or nil
+    if not quality or quality<=0 then
+        for _,cand in ipairs({e:read(row,"Quality"),e:read(info,"Quality"),e:read(info,"Rare"),id and e:staticValue(helper,"GetItemQuality",id) or nil})do
+            local q=tonumber(cand)
+            if q and q>=1 and q<=6 then quality=math.floor(q+.5);break end
+        end
+    end
     local server=e:read(e.environment,"Server");local looting=e:read(server,"LootingServer")
     local gid=e:read(info,"ItemGid")or e:read(actor,"InventoryGID")
     local item=gid and(e:methodValue(looting,"GetItemDataByGid",gid)or e:read(e:read(looting,"_slotItemMap"),gid))
-    if item and (not id or e:id(e:read(item,"id"))==id)then price=tonumber(e:methodValue(item,"GetSingleSellPrice"))or price end
+    if item and (not id or e:id(e:read(item,"id"))==id)then
+        price=tonumber(e:methodValue(item,"GetSingleSellPrice"))or price
+        if not quality or quality<=0 then
+            local iq=tonumber(e:read(item,"quality") or e:read(item,"Quality") or e:methodValue(item,"GetQuality"))
+            if iq and iq>=1 and iq<=6 then quality=math.floor(iq+.5) end
+        end
+    end
     if not price and id then
         price=tonumber(e:methodValue(e:read(server,"ShopServer"),"GetShopDynamicGuidePrice",id))
             or tonumber(e:rowField(self.itemTable,id,"InitialGuidePrice"))
@@ -47,13 +74,34 @@ function Items:describe(actor,info)
             or tonumber(e:staticValue(helper,"GetItemValueById",id))
     end
     local class=e:name(e:methodValue(actor,"GetName")):lower()
-    return{id=id,name=name,price=price,quality=quality,corpse=class:find("deadbody",1,true)~=nil}
+    local isCorpse=class:find("deadbody",1,true)~=nil or class:find("deathbox",1,true)~=nil or class:find("deadbox",1,true)~=nil or class:find("openbox",1,true)~=nil
+    local boxState,boxOwner,boxRank=nil,nil,nil
+    if isCorpse then
+        local rawState=e:read(actor,"BoxState") or e:read(actor,"OpenState") or e:methodValue(actor,"GetBoxState")
+        local opened=e:read(actor,"bIsOpened") or e:read(actor,"bOpened") or e:methodValue(actor,"IsOpened")
+        if type(opened)=="boolean" then boxState=opened and "ĐÃ MỞ" or "CHƯA MỞ"
+        elseif type(rawState)=="number" then boxState=(rawState>0) and "ĐÃ MỞ" or "CHƯA MỞ"
+        elseif type(rawState)=="string" and rawState~="" then
+            local low=rawState:lower()
+            boxState=(low:find("open",1,true) or low:find("loot",1,true)) and "ĐÃ MỞ" or "CHƯA MỞ"
+        end
+        local ps=e:read(actor,"PlayerState") or e:methodValue(actor,"GetPlayerState")
+        boxOwner=e:text(e:methodValue(ps,"GetPlayerName") or e:read(ps,"PlayerName") or e:read(actor,"OwnerName"))
+        if boxOwner=="" then boxOwner=nil end
+        local rawRank=tonumber(e:read(actor,"Rank") or e:read(actor,"BoxRank") or e:read(actor,"MaxQuality") or e:read(info,"Quality") or e:read(actor,"Quality"))
+        if rawRank and rawRank>=1 and rawRank<=6 then boxRank=math.floor(rawRank+.5);quality=boxRank end
+        price=tonumber(e:read(actor,"TotalValue") or e:read(actor,"BoxValue") or e:read(actor,"Worth") or e:methodValue(actor,"GetTotalValue")) or price
+    end
+    return{id=id,name=name,price=price,quality=quality,corpse=isCorpse,boxState=boxState,boxOwner=boxOwner,boxRank=boxRank}
 end
 function Items:describeActor(actor)
-    local result={self:describe(actor)}
+    local first=self:describe(actor)
+    local result={first}
+    -- Không giải mã 24 sub-item bên trong hòm xác mỗi lần quét (tránh khựng khi đứng gần / mở balo địch).
+    if first.corpse then return result end
     local output={}
     local subs=self.engine:methodValue(actor,"GetSubPickups",output)or output
-    for _,info in ipairs(self.engine:arrayValues(subs,24))do
+    for _,info in ipairs(self.engine:arrayValues(subs,16))do
         local item=self:describe(actor,info);if item.id then result[#result+1]=item end
     end
     return result
@@ -62,50 +110,106 @@ function Items:update(snapshot,settings,delta)
     self.clock=self.clock+delta;self.metadataUpdates=0
     self.visible={}
     if not settings.loot and not settings.corpse then self.status="Đã tắt";return end
-    if self.world~=snapshot.world then self.world=snapshot.world;self.actors={};self.elapsed=1;self.cache=setmetatable({}, {__mode="k"});self.cursor=1 end
+    if self.world~=snapshot.world then self.world=snapshot.world;self.actors={};self.corpseActors={};self.elapsed=2.5;self.cache=setmetatable({}, {__mode="k"});self.cursor=1 end
     self.elapsed=self.elapsed+delta
-    if self.elapsed>=1 then self.elapsed=0;self:scan(snapshot,settings) end
+    if self.elapsed>=2.5 then self.elapsed=0;self:scan(snapshot,settings) end
     local origin=self.entities:position(snapshot.character)
     if not origin then return end
-    local total=#self.actors;local inspected=0
+    local total=#self.actors;local inspected=0;local refreshes=0
     while total>0 and inspected<total and self.metadataUpdates<8 do
         local index=((self.cursor or 1)-1)%total+1;local actor=self.actors[index]
         self.cursor=index%total+1;inspected=inspected+1
         local record=self.cache[actor]
-        if self.engine:isValid(actor)and(not record or self.clock-record.time>=1)then
-            self.cache[actor]={time=self.clock,items=self:describeActor(actor),position=self.entities:position(actor)}
-            self.metadataUpdates=self.metadataUpdates+1
+        if self.engine:isValid(actor)then
+            if not record then
+                self.cache[actor]={time=self.clock,items=self:describeActor(actor),position=self.entities:position(actor)}
+                self.metadataUpdates=self.metadataUpdates+1
+            elseif refreshes<2 and self.clock-record.time>=6 then
+                self.cache[actor]={time=self.clock,items=self:describeActor(actor),position=self.entities:position(actor)}
+                self.metadataUpdates=self.metadataUpdates+1;refreshes=refreshes+1
+            end
         end
     end
     local unknownPrices=0
+    local drawnCorpses={}
     for _,actor in ipairs(self.actors) do
         if self.engine:isValid(actor) then
             local cached=self.cache[actor]
             local position=cached and cached.position
             if position then
                 local distance=Math.distance(origin,position)/100
-                if distance<=settings.loot_range then
-                    for _,item in ipairs(cached.items)do
-                    if not item.price then unknownPrices=unknownPrices+1 end
-                    local quality=item.quality and math.max(1,math.min(6,math.tointeger(item.quality)or 1))
-                    local allowed=item.corpse and settings.corpse or settings.loot and
-                        (quality==nil or settings["loot_"..QUALITY[quality]]) and ((item.price~=nil and item.price>=settings.loot_min_value)or settings.loot_min_value==0)
-                    if allowed then
-                        local screen=self.projection:world(self.engine:vector(position.X,position.Y,position.Z))
-                        if screen then
-                            local name=item.corpse and "HỘP XÁC" or item.name~="" and item.name or ("Vật phẩm "..tostring(item.id or "?"))
-                            local text=string.format("%s | %.0f m%s",name,distance,item.price and (" | "..tostring(item.price)) or "")
-                            local rgb=COLORS[quality or 1]
-                            self.renderer:label(text,screen.x,screen.y,self.engine:color(rgb[1],rgb[2],rgb[3],1),settings.font_size,300)
-                            self.visible[#self.visible+1]={name=name,id=item.id,price=item.price,distance=distance}
-                            if #self.visible>=32 then break end
+                for _,item in ipairs(cached.items)do
+                    local maxDist=item.corpse and math.max(settings.loot_range,settings.draw_range or 300) or settings.loot_range
+                    if distance<=maxDist then
+                        if not item.price and not item.corpse then unknownPrices=unknownPrices+1 end
+                        local rawQ=item.quality and math.tointeger(item.quality) or nil
+                        local quality=rawQ and math.max(1,math.min(6,rawQ==0 and 1 or rawQ)) or 1
+                        local allowed=item.corpse and settings.corpse or (not item.corpse and settings.loot and
+                            (item.id~=nil or item.name~="") and
+                            settings["loot_"..QUALITY[quality]]==true and
+                            ((item.price~=nil and item.price>=settings.loot_min_value) or settings.loot_min_value<=0))
+                        if allowed then
+                            local screen=self.projection.worldFast and self.projection:worldFast(position.X,position.Y,position.Z) or self.projection:world(self.engine:vector(position.X,position.Y,position.Z))
+                            if screen then
+                                local name
+                                if item.corpse then
+                                    name="HỘP XÁC"
+                                    if item.boxState then name=name.." ["..item.boxState.."]" end
+                                    if item.boxOwner then name=name.." "..item.boxOwner end
+                                else
+                                    name=item.name~="" and item.name or ("VP "..tostring(item.id or "?"))
+                                end
+                                if utf8 and utf8.len and utf8.offset then
+                                    local len=utf8.len(name)
+                                    if len and len>24 then local stop=utf8.offset(name,24);if stop and stop>1 then name=name:sub(1,stop-1).."…" end end
+                                elseif #name>24 then name=name:sub(1,23).."…" end
+                                local priceTag=""
+                                if item.price and item.price>0 then
+                                    if item.price>=1000000 then priceTag=string.format(" • %.1fM",item.price/1000000)
+                                    elseif item.price>=1000 then priceTag=string.format(" • %.0fk",item.price/1000)
+                                    else priceTag=" • "..tostring(item.price) end
+                                end
+                                local text=string.format("%s • %.0fm%s",name,distance,priceTag)
+                                local color=(item.corpse and not item.boxRank) and self.corpseColor or self.qualityColors[quality]
+                                self.renderer:label(text,screen.x,screen.y,color,settings.font_size,420,1)
+                                self.visible[#self.visible+1]={name=name,id=item.id,price=item.price,distance=distance,quality=quality,corpse=item.corpse,boxState=item.boxState,boxRank=item.boxRank}
+                                if item.corpse then drawnCorpses[#drawnCorpses+1]=position end
+                                if #self.visible>=32 then break end
+                            end
                         end
-                    end
                     end
                 end
             end
         end
         if #self.visible>=32 then break end
+    end
+    -- Vẽ thêm xác nhân vật đã chết (nếu chưa trùng vị trí Hộp xác đã vẽ)
+    if settings.corpse and #self.visible<32 then
+        local corpseMax=math.max(settings.loot_range,settings.draw_range or 300)
+        for _,actor in ipairs(self.corpseActors or {}) do
+            if #self.visible>=32 then break end
+            if self.engine:isValid(actor) then
+                local position=self.entities:position(actor)
+                if position then
+                    local distance=Math.distance(origin,position)/100
+                    if distance<=corpseMax then
+                        local dup=false
+                        for _,p in ipairs(drawnCorpses)do
+                            if Math.distance(p,position)<160 then dup=true;break end
+                        end
+                        if not dup then
+                            local screen=self.projection.worldFast and self.projection:worldFast(position.X,position.Y,position.Z+18) or self.projection:world(self.engine:vector(position.X,position.Y,position.Z+18))
+                            if screen then
+                                local text=string.format("HỘP XÁC • %.0fm",distance)
+                                self.renderer:label(text,screen.x,screen.y,self.corpseColor,settings.font_size,420,1)
+                                self.visible[#self.visible+1]={name="HỘP XÁC",distance=distance,corpse=true}
+                                drawnCorpses[#drawnCorpses+1]=position
+                            end
+                        end
+                    end
+                end
+            end
+        end
     end
     self.status="Đã vẽ "..#self.visible.." vật phẩm"..(unknownPrices>0 and ("; chưa đọc được giá "..unknownPrices.." vật thể") or "")
 end

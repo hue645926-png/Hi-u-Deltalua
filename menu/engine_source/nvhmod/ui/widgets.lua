@@ -1,7 +1,10 @@
 -- Chỉ lớp này tạo widget UE. Các tính năng vẽ gọi Renderer thay vì tự tạo UI mỗi frame.
 local Widgets={}
 Widgets.__index=Widgets
-function Widgets.new(engine) return setmetatable({engine=engine,bindings={},owned={},textValues={},fontSizes={},visibilityValues={},panels={},slateColors={},colorValues={},fitRequests={},fitSizes={},justifications={},bounds={}},Widgets) end
+function Widgets.new(engine) return setmetatable({engine=engine,bindings={},owned={},textValues={},fontSizes={},appliedFontSizes={},fontObjects={},visibilityValues={},visEnum={},linePivots={},panels={},slateColors={},colorValues={},fitRequests={},fitSizes={},justifications={},bounds={}},Widgets) end
+function Widgets:setCompositeFont(fontObject)
+    if fontObject and self.compositeFont~=fontObject then self.compositeFont=fontObject end
+end
 function Widgets:make(class)
     if self.engine.buildYield then self.engine.buildYield() end
     local widget,errorMessage=self.engine:construct(class)
@@ -14,9 +17,14 @@ function Widgets:call(object,name,...)
     return self.engine:method(object,name,...)
 end
 function Widgets:visibility(widget,visible,interactive)
-    local enum=self.engine:resolve("ESlateVisibility")
     local key=visible and (interactive and "SelfHitTestInvisible" or "HitTestInvisible") or "Collapsed"
-    local value=self.engine:read(enum,key)
+    local value=self.visEnum[key]
+    if value==nil then
+        local enum=self.visEnum._enum or self.engine:resolve("ESlateVisibility")
+        self.visEnum._enum=enum
+        value=self.engine:read(enum,key)
+        if value~=nil then self.visEnum[key]=value end
+    end
     if value~=nil and self.visibilityValues[widget]~=value then
         local ok,result=self:call(widget,"SetVisibility",value)
         if ok and result~=false then self.visibilityValues[widget]=value end
@@ -38,28 +46,47 @@ function Widgets:place(parent,widget,x,y,width,height,z)
     self.bounds[widget]={width=width,height=height}
     return slot
 end
-function Widgets:applyFont(widget,size)
-    local ok,result=self:call(widget,"SetFontSize",size)
-    if not ok or result==false then ok=pcall(function()local font=widget.Font;font.Size=size;widget:SetFont(font)end)end
-    if not ok then self.fontError="FONT_SET_FAILED"end
+function Widgets:applyFont(widget,size,useComposite)
+    local ok,result=false,nil
+    if useComposite and self.compositeFont then
+        ok=pcall(function()
+            local font=widget.Font
+            if font then
+                font.FontObject=self.compositeFont
+                font.Size=size
+                widget:SetFont(font)
+            else error("no_font") end
+        end)
+        if ok then self.fontObjects[widget]=self.compositeFont end
+    end
+    if not ok then
+        ok,result=self:call(widget,"SetFontSize",size)
+        if not ok or result==false then ok=pcall(function()local font=widget.Font;font.Size=size;widget:SetFont(font)end)end
+    end
+    if ok then self.appliedFontSizes[widget]=size else self.fontError="FONT_SET_FAILED"end
     return ok
 end
-function Widgets:font(widget,size)
-    size=math.floor((tonumber(size)or 23)+.5)
-    if self.fontSizes[widget]==size then return end
-    self:applyFont(widget,size)
+function Widgets:font(widget,size,useComposite)
+    size=math.floor((tonumber(size)or 20)+.5)
+    local needsComposite=useComposite and self.compositeFont~=nil and self.fontObjects[widget]~=self.compositeFont
+    if self.fontSizes[widget]==size and self.appliedFontSizes[widget]==size and not needsComposite then return end
+    self:applyFont(widget,size,useComposite)
     self.fontSizes[widget]=size
     self.fitSizes[widget]=nil
 end
-function Widgets:setText(widget,value)
+function Widgets:setText(widget,value,skipFit)
     value=tostring(value or "")
     if self.textValues[widget]==value then return end
     local converted=self.engine:staticValue(self.engine:resolve("KismetTextLibrary"),"Conv_StringToText",value) or value
     local ok,result=self:call(widget,"SetText",converted)
     if ok and result~=false then
         self.textValues[widget]=value;self.fitSizes[widget]=nil
-        if self.fontSizes[widget]then self:applyFont(widget,self.fontSizes[widget])end
-        local bounds=self.bounds[widget];if bounds then self:fitText(widget,bounds.width,bounds.height)end
+        if self.fontSizes[widget]and self.appliedFontSizes[widget]~=self.fontSizes[widget]then
+            self:applyFont(widget,self.fontSizes[widget])
+        end
+        if not skipFit then
+            local bounds=self.bounds[widget];if bounds then self:fitText(widget,bounds.width,bounds.height)end
+        end
     else self.textError="TEXT_SET_FAILED"end
 end
 function Widgets:textColor(widget,color)
@@ -99,7 +126,9 @@ function Widgets:flushFits(limit)
         local width,height=self.engine:read(desired,"X"),self.engine:read(desired,"Y")
         if type(width)=="number"and type(height)=="number"and width>0 and height>0 then
             local scale=math.min(1,request.width/width,request.height/height)
-            self:call(widget,"SetRenderTransformPivot",self.engine:vector2(self.justifications[widget]==1 and .5 or 0,0))
+            local justify=self.justifications[widget]
+            local pivotX=justify==1 and .5 or (justify==2 and 1 or 0)
+            self:call(widget,"SetRenderTransformPivot",self.engine:vector2(pivotX,0))
             local current=self.engine:read(self.engine:read(widget,"Font"),"Size")or self.fontSizes[widget]
             if scale<.99 and current then
                 local reduced=math.max(8,math.floor(current*scale))
@@ -133,7 +162,10 @@ function Widgets:transformSegment(widget,slot,x1,y1,x2,y2,thickness)
     end
     required(slot,"SetPosition",self.engine:vector2(x1,y1-thickness/2))
     required(slot,"SetSize",self.engine:vector2(length,thickness))
-    required(widget,"SetRenderTransformPivot",self.engine:vector2(0,.5))
+    if not self.linePivots[widget] then
+        required(widget,"SetRenderTransformPivot",self.engine:vector2(0,.5))
+        self.linePivots[widget]=true
+    end
     -- This is UWidget's real API. SetRenderAngle does not exist in the game.
     required(widget,"SetRenderTransformAngle",math.deg(math.atan(dy,dx)))
 end
@@ -209,6 +241,6 @@ end
 function Widgets:destroy()
     self:clearBindings()
     for index=#self.owned,1,-1 do self:call(self.owned[index],"RemoveFromParent");if self.engine.buildYield then self.engine.buildYield()end end
-    self.owned={};self.textValues={};self.fontSizes={};self.visibilityValues={};self.panels={};self.colorValues={};self.slateColors={};self.fitRequests={};self.fitSizes={};self.bounds={};self.justifications={}
+    self.owned={};self.textValues={};self.fontSizes={};self.appliedFontSizes={};self.fontObjects={};self.visibilityValues={};self.panels={};self.colorValues={};self.slateColors={};self.fitRequests={};self.fitSizes={};self.bounds={};self.justifications={}
 end
 return Widgets

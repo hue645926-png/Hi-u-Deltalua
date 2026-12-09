@@ -9,6 +9,7 @@ test('authored engine modules expose ordinary Lua logic and pass gameplay/UMG sc
  process.stdout.write(run(lua,['tests/render_test.lua'],directory));
  process.stdout.write(run(lua,['tests/interaction_test.lua'],directory));
  process.stdout.write(run(lua,['tests/dump_api_test.lua'],directory));
+ process.stdout.write(run(lua,['tests/defense_test.lua'],directory));
  process.stdout.write(run(lua,['tests/prepared_ui_test.lua'],directory));
 });
 test('single readable source compiles with server WASM, runs all feature groups and obeys the real license adapter',async()=>{

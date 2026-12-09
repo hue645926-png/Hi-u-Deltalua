@@ -22,7 +22,8 @@ function Resources:load(path,callback)
 end
 function Resources:texture(name)
     if self.loaded[name] or self.errors[name] or self.tasks[name] then return self.loaded[name] end
-    local bytes=self.assets[name]
+    local customLogo=(name=="logo") and self.engine:read(self.engine.environment,"NVHMOD_BRAND_LOGO")
+    local bytes=(type(customLogo)=="string" and #customLogo>24) and customLogo or self.assets[name]
     if type(bytes)~="string" then self.errors[name]="Thiếu ảnh "..name;return end
     self.tasks[name]=coroutine.create(function()
         local slua=self.engine:read(self.engine.environment,"slua")

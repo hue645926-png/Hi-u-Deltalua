@@ -32,11 +32,20 @@ for index=1,count do
     check(near(math.sqrt((x1-640)^2+(y1-360)^2),145),"FOV vertex stays on requested radius")
 end
 renderer:beginFrame()
-for i=1,8 do renderer:label("BOT | 34 m",600,300,e.FLinearColor(1,1,1,1),20)end
+for i=1,8 do renderer:label("BOT • 34m",600,300,e.FLinearColor(1,1,1,1),20)end
 for i,a in ipairs(renderer.labelRects)do for j,b in ipairs(renderer.labelRects)do
     if i~=j then check(not(a.x<b.x+b.w and a.x+a.w>b.x and a.y<b.y+b.h and a.y+a.h>b.y),"label placement never overlaps an accepted label")end
 end end
 check(renderer.labelsSkipped>0,"dense labels have a bounded stack instead of unlimited overdraw")
+-- Verify fixed uniform font size, identical row height, RenderScale=(1,1), and upward head stacking across short & long labels.
+renderer:beginFrame()
+local okShort,yShort,hShort=renderer:label("45m",300,200,e.FLinearColor(1,1,1,1),18,420,-1)
+local okLong,yLong,hLong=renderer:label("[2] ChiếnBinhDài • 185m",300,200,e.FLinearColor(1,1,1,1),18,420,-1)
+renderer:endFrame()
+check(okShort and okLong and hShort==hLong and yLong<yShort,"above-head labels stack upward with identical row height")
+local w1,w2=renderer.pools.text[1].widget,renderer.pools.text[2].widget
+check(w1.Font.Size==18 and w2.Font.Size==18,"near/far and short/long ESP labels lock identical font size without shrinking")
+check(w1.RenderScale.X==1 and w1.RenderScale.Y==1 and w2.RenderScale.X==1 and w2.RenderScale.Y==1,"ESP labels stay at 1:1 RenderScale")
 
 local projection=Projection.new(engine)
 local geometry={GetLocalSize=function()return e.FVector2D(800,400)end,
@@ -62,13 +71,13 @@ e.controller.ProjectWorldLocationToScreen=function()return true end
 check(projection:world(e.FVector(1,2,3))==nil and projection.error=="PROJECT_OUTPUT_MISSING","missing native output cannot draw all actors at a fake zero coordinate")
 
 local game=fixture();local assets={}
-for _,name in ipairs({"logo","cyber_shell","cyber_core","cyber_overview","cyber_stat","cyber_card","cyber_actions_panel","cyber_nav","cyber_selection"})do
+for _,name in ipairs({"logo","cyber_shell","cyber_core","cyber_overview","cyber_stat","cyber_card","cyber_actions_panel","cyber_nav","cyber_selection","cosmic_hex","cosmic_check_on","cosmic_check_off","cosmic_hud_pill"})do
     local f=assert(io.open("assets/"..name..".png","rb"));assets[name]=f:read("*a");f:close()
 end
 local app=App.new(game,assets);app:start();check(game.waitReady(app),"complete preflight finishes before display")
 check(app.runtime.ready and app.lastError==nil,"cyber skin mounts under the real readable runtime")
-check(app.menu.frame.Slot.Size.X==1280 and app.menu.frame.Slot.Size.Y==850,"shell uses the old menu's design dimensions")
-check(near(app.menu.scale*1280/app.projection.width,.42),"menu fills the intended viewport proportion without the old double-DPI shrink")
+check(app.menu.frame.Slot.Size.X==1280 and app.menu.frame.Slot.Size.Y==850,"shell uses the menu's design dimensions")
+check(near(app.menu.scale*1280/app.projection.width,.56),"menu fills the intended ergonomic viewport proportion without double-DPI shrink")
 local found={}
 for _,w in ipairs(game.widgets)do if w.text then found[w.text]=true end end
 for _,label in ipairs({"TỔNG QUAN TRANG CHỦ","THAO TÁC NHANH","CÀI ĐẶT VẼ","CÀI ĐẶT VẬT PHẨM","QUẢN LÝ CẤU HÌNH","ẨN CỬA SỔ NỔI"})do check(found[label],"legacy home label exists: "..label)end

@@ -49,19 +49,55 @@ function Projection:widgetPoint(value)
 end
 function Projection:pixelPoint(x,y)return self:map(x/self.scale,y/self.scale)end
 function Projection:project(position,output,variant)
-    local engine=self.engine;local pc=self.snapshot.controller;local library=engine:resolve("WidgetLayoutLibrary")
+    local engine=self.engine;local pc=self.snapshot.controller
+    local library=self.widgetLayoutLib
+    if not library then library=engine:resolve("WidgetLayoutLibrary");self.widgetLayoutLib=library end
     if variant==3 then return engine:static(library,"ProjectWorldLocationToWidgetPosition",pc,position,output)
     elseif variant==2 then return engine:static(library,"ProjectWorldLocationToWidgetPosition",pc,position)
     elseif variant==4 then return engine:static(library,"ProjectWorldLocationToWidgetPosition",pc,position,output,false)
     else return engine:method(pc,"ProjectWorldLocationToScreen",position,output,false)end
 end
+function Projection:fastWorld(x,y,z)
+    if type(x)~="number"or type(y)~="number"or type(z)~="number"then return end
+    local vec=self.scratchVec3
+    if not vec then
+        vec=self.engine:vector(x,y,z)
+        self.scratchVec3=vec
+    else
+        local ok=self.engine:write(vec,"X",x) and self.engine:write(vec,"Y",y) and self.engine:write(vec,"Z",z)
+        if not ok then vec=self.engine:vector(x,y,z);self.scratchVec3=nil end
+    end
+    return self:world(vec)
+end
+function Projection:worldFast(x,y,z)
+    if type(x)~="number" or type(y)~="number" or type(z)~="number" then return nil end
+    local v=self.scratchVec3
+    if not v then
+        v=self.engine:vector(x,y,z)
+        self.scratchVec3=v
+    else
+        local okX=self.engine:write(v,"X",x)
+        local okY=okX and self.engine:write(v,"Y",y)
+        local okZ=okY and self.engine:write(v,"Z",z)
+        if not okZ then v=self.engine:vector(x,y,z);self.scratchVec3=nil end
+    end
+    return self:world(v)
+end
 function Projection:world(position)
     if not self.snapshot or not Math.point(position)then return end
-    local output=self.engine:vector2(-1e8,-1e8)
+    local output=self.scratchVec2
+    if not output then
+        output=self.engine:vector2(-1e8,-1e8)
+        self.scratchVec2=output
+    else
+        local okX=self.engine:write(output,"X",-1e8)
+        local okY=okX and self.engine:write(output,"Y",-1e8)
+        if not okY then output=self.engine:vector2(-1e8,-1e8);self.scratchVec2=nil end
+    end
     local ok,success,returned
     if self.variant then ok,success,returned=self:project(position,output,self.variant)end
     if not ok then
-        self.variant=nil
+        self.variant=nil;self.widgetLayoutLib=nil
         for _,variant in ipairs({3,2,4,1})do
             ok,success,returned=self:project(position,output,variant)
             if ok then self.variant=variant;break end

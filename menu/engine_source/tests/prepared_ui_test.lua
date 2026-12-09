@@ -4,7 +4,7 @@ local App=require('nvhmod.app');local Engine=require('nvhmod.engine.bridge');loc
 local function check(v,m)checks=checks+1;assert(v,m)end
 local function assets()
  local result={}
- for _,name in ipairs({'logo','cyber_shell','cyber_core','cyber_overview','cyber_stat','cyber_card','cyber_actions_panel','cyber_nav','cyber_selection'})do
+ for _,name in ipairs({'logo','cyber_shell','cyber_core','cyber_overview','cyber_stat','cyber_card','cyber_actions_panel','cyber_nav','cyber_selection','cosmic_hex','cosmic_check_on','cosmic_check_off','cosmic_hud_pill'})do
   local f=assert(io.open('assets/'..name..'.png','rb'));result[name]=f:read('*a');f:close()
  end
  return result
@@ -31,15 +31,16 @@ for _,key in ipairs({'esp','aim','items','fps','features','skins','home'})do
  check(app.menu.page==key and app.runtime.ready and not app.menu.building,'tab switches to complete cached content in one tick')
  check(#e.widgets==before,'first tab visit allocates zero widgets')
 end
-local inactive;for _,entry in ipairs(app.menu.targets)do if entry.pageKey=='esp'and entry.text:GetText()=='TẮT'then inactive=entry;break end end
-if inactive then inactive.button.OnClicked:emit();e.frames(1);check(not app.config.values.esp,'hidden page controls cannot fire')end
+local inactive;for _,entry in ipairs(app.menu.targets)do if entry.pageKey=='esp'and entry.optionKey=='esp'then inactive=entry;break end end
+check(inactive~=nil,'ESP direct toggle tile exists in prepared cache')
+inactive.button.OnClicked:emit();e.frames(1);check(not app.config.values.esp,'hidden page controls cannot fire')
 app.menu:switchPage('skins');e.frames(1)
 local function click(text)
  for _,entry in ipairs(app.menu.targets)do if entry.pageKey=='skins'and entry.text:GetText()==text then entry.button.OnClicked:emit();e.frames(1);return end end
  error('missing '..text)
 end
-click('SKIN DAO');click('NHÂN VẬT');click('SKIN SÚNG');click('TRANG SAU');click('TRANG TRƯỚC')
-check(#e.widgets==before and app.menu.page=='skins','skin category/pager changes update existing rows without rebuilding')
+click('NHÂN VẬT');click('VŨ KHÍ (SÚNG & DAO)');click('SKIN ĐẶC BIỆT');click('SKIN THƯỜNG');click('TRANG SAU');click('TRANG TRƯỚC');click('MẪU SAU');click('MẪU TRƯỚC')
+check(#e.widgets==before and app.menu.page=='skins','skin tab/tier/pager changes update existing rows without rebuilding')
 app:stop();local refs=0;for _,count in pairs(e.refs)do refs=refs+count end;check(refs==0,'all prepared pages and retained feature objects release')
 
 local broken=fixture();local makeImage=broken.import('Image')

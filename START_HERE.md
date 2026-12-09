@@ -1,12 +1,14 @@
 # NVHMOD — đọc trước khi tiếp tục
 
-Repo này là bản bàn giao để chủ dự án tiếp tục bằng công cụ/AI khác. Mốc bàn giao: **08/12/2026, giờ Việt Nam**. Không cần đọc lại toàn bộ cuộc trò chuyện.
+Repo này là bản bàn giao để chủ dự án tiếp tục bằng công cụ/AI khác. Mốc cập nhật mới nhất: **09/12/2026 (V20.3), giờ Việt Nam**. Không cần đọc lại toàn bộ cuộc trò chuyện.
 
 **GitHub riêng tư:** https://github.com/hue645926-png/Hi-u-Deltalua — nhánh `main`. Snapshot source đầu tiên: `989829541b9fae6feed5953478c78b1e07c8045d`. Xem handoff/GITHUB_BACKUP_VI.md để tiếp tục trên máy khác.
 
-**Đang chạy:** `NVHMOD V1 - V16.5 READY MENU + API AUDIT`, channel `stable`, release `menu-62261968-41d4-4662-bb85-88386872c3f3`.
+**Đang chạy live trên production:**
+- **Menu channel `stable`**: `NVHMOD V1 - V20.3 FIX HAZARD RINGPOS CRASH + TABLEEXTEND RECOIL + ASSET SMOKE` — release ID `menu-1974bdcd-83e2-4877-a97f-d98e8651e9f9` (26 module Lua, 14 PNG Cosmic Purple Glassmorphism, kéo thả nút lục giác, FPS HUD góc trên trái, watermark thương hiệu góc dưới phải).
+- **Cloudflare Worker (`nvhmod-license-v1`)**: Version ID `231fe0b8-8b8e-4e8f-b034-466b20f5a8d3` — gồm Admin Panel (`/`), Seller Portal tách biệt (`/seller` — quản lý đại lý, tạo key prefix riêng, upload logo 2 bước xác nhận, tải `EntranceFlow.lua` white-label ChaCha20), và giao diện Login Cosmic Purple (`lua/login_ui.lua` + `src/compiler/entrance-base-data.mjs`).
 
-**Server/web quản trị:** https://nvhmod-license-v1.nguyenhieu1842006.workers.dev/
+**Server/web quản trị:** https://nvhmod-license-v1.nguyenhieu1842006.workers.dev/ (Admin: `/`, Seller: `/seller`)
 
 ## Đọc theo thứ tự
 
@@ -20,9 +22,9 @@ Repo này là bản bàn giao để chủ dự án tiếp tục bằng công c�
 
 | Vị trí | Nội dung |
 |---|---|
-| `menu/engine_source/` | Source engine Lua cấp cao, 25 module, 9 PNG, tests và file Lua ghép hiện tại |
-| `lua/` | SDK login, clipboard/input, HTTP queue, JSON/crypto, adapter |
-| `src/`, `migrations/`, `public/` | Backend Cloudflare, schema D1, web quản trị |
+| `menu/engine_source/` | Source engine Lua cấp cao, 26 module, 14 PNG Cosmic Purple, tests và file Lua ghép hiện tại (`V20.3`) |
+| `lua/` | SDK login Cosmic Purple (`login_ui.lua`), clipboard/input, HTTP queue, JSON/crypto, private adapter branding |
+| `src/`, `migrations/`, `public/` | Backend Cloudflare Worker, schema D1, web Admin (`/`) và Seller Portal (`/seller`, `src/sellers.mjs`) |
 | `compiler/`, `src/compiler/` | Compiler Lua 5.3/WASM và chuyển bytecode theo ABI game |
 | `client-current/` | Entry V17/CHANNEL_V15 đang phát, một file EntranceFlow.lua |
 | `client-base/`, `menu/reading/`, `menu/editable/` | Mốc nhị phân/tham chiếu cũ; không phải engine mới để phát triển |

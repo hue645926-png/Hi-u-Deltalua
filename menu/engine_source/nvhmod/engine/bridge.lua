@@ -271,6 +271,88 @@ function Engine:actors(world, classNames, maximum)
     return result, supported
 end
 
+function Engine:recentActors(world, className, tailCount)
+    local result, seen = {}, {}
+    tailCount = tailCount or 400
+    local gameplay = self:resolve("GameplayStatics") or self:resolve("UGameplayStatics")
+    local class = self:resolve(className or "Actor") or self:resolve("AActor")
+    if not gameplay or not class then return result end
+    local out = self:newArray("Actor")
+    local actorClass = self:staticValue(class, "StaticClass") or class
+    local ok, returned, extra
+    if out then ok, returned, extra = self:static(gameplay, "GetAllActorsOfClass", world, actorClass, out)
+    else ok, returned, extra = self:static(gameplay, "GetAllActorsOfClass", world, actorClass) end
+    if not ok then return result end
+    local container = (type(returned) == "table" or type(returned) == "userdata") and returned
+        or ((type(extra) == "table" or type(extra) == "userdata") and extra) or out
+    if type(container) == "table" and type(self:read(container, "Num")) ~= "function" then
+        local total = #container
+        local stop = math.max(1, total - tailCount + 1)
+        for index = total, stop, -1 do
+            local actor = container[index]
+            if actor and not seen[actor] and self:isValid(actor) then
+                seen[actor] = true; result[#result + 1] = actor
+            end
+        end
+        return result
+    end
+    local total = self:methodValue(container, "Num")
+    if type(total) ~= "number" or total <= 0 then return result end
+    total = math.floor(total)
+    local stop = math.max(0, total - tailCount)
+    for index = total - 1, stop, -1 do
+        local actor = self:methodValue(container, "Get", index) or self:read(container, index)
+        if actor and not seen[actor] and self:isValid(actor) then
+            seen[actor] = true; result[#result + 1] = actor
+        end
+    end
+    return result
+end
+
+function Engine:actorSlice(world, className, cursor, limit, tailCount)
+    local result, seen = {}, {}
+    limit = limit or 600
+    tailCount = tailCount or 200
+    local gameplay = self:resolve("GameplayStatics") or self:resolve("UGameplayStatics")
+    local class = self:resolve(className or "Actor") or self:resolve("AActor")
+    if not gameplay or not class then return result, 0, 0 end
+    local out = self:newArray("Actor")
+    local actorClass = self:staticValue(class, "StaticClass") or class
+    local ok, returned, extra
+    if out then ok, returned, extra = self:static(gameplay, "GetAllActorsOfClass", world, actorClass, out)
+    else ok, returned, extra = self:static(gameplay, "GetAllActorsOfClass", world, actorClass) end
+    if not ok then return result, 0, 0 end
+    local container = (type(returned) == "table" or type(returned) == "userdata") and returned
+        or ((type(extra) == "table" or type(extra) == "userdata") and extra) or out
+    local isLuaTable = (type(container) == "table" and type(self:read(container, "Num")) ~= "function")
+    local total = isLuaTable and #container or self:methodValue(container, "Num")
+    if type(total) ~= "number" or total <= 0 then return result, 0, 0 end
+    total = math.floor(total)
+    local function getAt(idx)
+        if isLuaTable then return container[idx + 1] end
+        return self:methodValue(container, "Get", idx) or self:read(container, idx)
+    end
+    -- 1. Luôn quét phần đuôi (actor vừa mới spawn) trước để bắt ngay lập tức.
+    local tailStart = math.max(0, total - tailCount)
+    for idx = total - 1, tailStart, -1 do
+        local actor = getAt(idx)
+        if actor and not seen[actor] and self:isValid(actor) then
+            seen[actor] = true; result[#result + 1] = actor
+        end
+    end
+    -- 2. Quét xoay vòng toàn bộ mảng Actor (bắt cả actor được object-pool ở đầu/giữa mảng).
+    local startIdx = (cursor or 0) % total
+    local endIdx = math.min(total - 1, startIdx + limit - 1)
+    for idx = startIdx, endIdx do
+        local actor = getAt(idx)
+        if actor and not seen[actor] and self:isValid(actor) then
+            seen[actor] = true; result[#result + 1] = actor
+        end
+    end
+    local nextCursor = (endIdx + 1 >= total) and 0 or (endIdx + 1)
+    return result, nextCursor, total
+end
+
 function Engine:retain(object)
     local slua = self:read(self.environment, "slua")
     local addRef = self:read(slua, "addRef")

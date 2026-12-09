@@ -16,20 +16,51 @@ local function ready(e,app)
     error(app.lastError or "UI did not finish building")
 end
 local e=fixture();local app=App.new(e,{});app:start();ready(e,app)
+for _,entry in ipairs(app.menu.targets)do
+    local caption=entry.text:GetText()
+    check(caption~="BẬT"and caption~="TẮT","direct toggle tiles never spawn side BẬT/TẮT buttons")
+end
 for _,entry in ipairs(app.menu.targets)do if entry.navKey=="esp"then entry.button.OnClicked:emit();break end end
-ready(e,app);check(app.menu.page=="esp"and app.menu.scrollMax>0,"ESP page has a real scroll extent")
+ready(e,app);check(app.menu.page=="esp","ESP tab activates")
+local espToggle;for _,entry in ipairs(app.menu.targets)do if entry.pageKey=="esp"and entry.optionKey=="esp"then espToggle=entry;break end end
+check(espToggle~=nil and espToggle.text:GetText()=="Bật ESP"and espToggle.optionActive==true,"ESP master toggle is a direct feature-name tile")
+espToggle.button.OnClicked:emit();e.frames(2)
+check(app.config.values.esp==false and espToggle.optionActive==false,"clicking feature-name tile toggles setting off directly")
+espToggle.button.OnClicked:emit();e.frames(2)
+check(app.config.values.esp==true and espToggle.optionActive==true,"clicking feature-name tile toggles setting back on")
+for _,entry in ipairs(app.menu.targets)do if entry.navKey=="aim"then entry.button.OnClicked:emit();break end end
+ready(e,app)
+local chestChip;for _,entry in ipairs(app.menu.targets)do if entry.pageKey=="aim"and entry.optionKey=="aim_part"and entry.text:GetText()=="Ngực"then chestChip=entry;break end end
+check(chestChip~=nil,"segmented choice chip renders direct option label")
+chestChip.button.OnClicked:emit();e.frames(2)
+check(app.config.values.aim_part=="chest"and chestChip.optionActive==true,"clicking segmented choice selects value in one tap")
+for _,entry in ipairs(app.menu.targets)do if entry.navKey=="fps"then entry.button.OnClicked:emit();break end end
+ready(e,app)
+local fpsChip;for _,entry in ipairs(app.menu.targets)do if entry.pageKey=="fps"and entry.optionKey=="fps"and entry.text:GetText()=="165"then fpsChip=entry;break end end
+check(fpsChip~=nil,"FPS tab renders direct numeric choice chips")
+fpsChip.button.OnClicked:emit();e.frames(2)
+check(app.config.values.fps==165 and fpsChip.optionActive==true,"FPS direct chip selects target FPS in one tap")
+local allText={};for _,widget in ipairs(e.widgets)do if widget.kind=="TextBlock"and widget.text then allText[widget.text]=true end end
+for _,heading in ipairs({"HIỂN THỊ","KÍCH THƯỚC","CHẾ ĐỘ NGẮM","TÔ MÀU NHÂN VẬT","GIỚI HẠN FPS"})do
+    check(allText[heading],"UTF-8 uppercase section heading renders cleanly: "..heading)
+end
+for _,entry in ipairs(app.menu.targets)do if entry.navKey=="skins"then entry.button.OnClicked:emit();break end end
+ready(e,app);check(app.menu.page=="skins"and app.menu.scrollMax>0,"MOD SKIN page has a real scroll extent")
 local delegates=e.classes.DFMGameHudDelegates.Get(e.instance)
 local function pointer(x,y)return{GetScreenSpacePosition=function()return e.FVector2D(x,y)end,GetPointerIndex=function()return 0 end}end
-local toggle;for _,entry in ipairs(app.menu.targets)do if entry.scrolling and entry.text:GetText()=="BẬT"then toggle=entry;break end end
-local x,y=toggle.rect.x+toggle.rect.w/2,toggle.rect.y+toggle.rect.h/2
-local before=app.config.values.esp
+local toggle;for _,entry in ipairs(app.menu.targets)do if entry.pageKey=="skins"and entry.optionKey=="skin_auto_apply"then toggle=entry;break end end
+check(toggle~=nil,"MOD SKIN auto-apply control is a direct scrolling toggle tile")
+local dragBtn;for _,entry in ipairs(app.menu.targets)do if entry.pageKey=="skins"and entry.scrolling and entry.y>100 and entry.y<550 then dragBtn=entry;break end end
+check(dragBtn~=nil,"MOD SKIN has visible scrolling buttons in initial viewport")
+local x,y=dragBtn.rect.x+dragBtn.rect.w/2,dragBtn.rect.y+dragBtn.rect.h/2
+local beforeTier=app.menu.skinTier
 delegates.OnHandleMouseButtonDownEvent:emit(pointer(x,y))
 delegates.OnHandleMouseMoveEvent:emit(pointer(x,y-75))
 check((app.menu.pendingScroll or 0)>0 and app.menu.scrollOffset==0,"native drag callback only queues scroll work")
 e.frames(1);check(app.menu.scrollOffset>0 and app.menu.contentSlot.Position.Y==-app.menu.scrollOffset,"queued drag moves the clipped content Canvas")
-delegates.OnHandleMouseButtonUpEvent:emit(pointer(x,y-75));toggle.button.OnClicked:emit();e.frames(2)
-check(app.config.values.esp==before,"dragging from a button cannot accidentally toggle an option")
-local top=app.menu.top+116*app.menu.scale;local height=658*app.menu.scale;local trackX=app.menu.left+1243*app.menu.scale
+delegates.OnHandleMouseButtonUpEvent:emit(pointer(x,y-75));dragBtn.button.OnClicked:emit();e.frames(2)
+check(app.menu.skinTier==beforeTier,"dragging from a button cannot accidentally trigger a click")
+local top=app.menu.top+app.menu.bodyTop*app.menu.scale;local height=app.menu.bodyHeight*app.menu.scale;local trackX=app.menu.left+(app.menu.scrollTrackX+4)*app.menu.scale
 delegates.OnHandleMouseButtonDownEvent:emit(pointer(trackX,top+height));e.frames(1)
 delegates.OnHandleMouseButtonUpEvent:emit(pointer(trackX,top+height));e.frames(1)
 check(math.abs(app.menu.scrollOffset-app.menu.scrollMax)<.001,"custom scrollbar reaches the bottom")

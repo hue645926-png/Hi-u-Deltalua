@@ -88,6 +88,9 @@ function Skins:applyWeapon(snapshot,category,selection)
     if not info then self.engine:release(previous);self.engine:release(candidate);return false,"Không tạo được mô tả skin mới" end
     local parameters={FancyColorID=selection.color or 0,MysticalId=selection.mystical or 0,
         MaterialRandomSeed=selection.seed or 0,Wear=selection.wear or 0}
+    if self.engine:read(info,"SkinApperanceId")~=nil then
+        parameters.SkinApperanceId=selection.mystical or 0
+    end
     for field,value in pairs(parameters) do
         if value~=0 or self.engine:read(info,field)~=nil then
             local written,errorMessage=self.engine:write(info,field,value)

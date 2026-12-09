@@ -23,10 +23,12 @@ function Renderer:acquire(kind)
         else
             self.widgets:call(widget,"SetAutoWrapText",false)
             self.widgets:call(widget,"SetClipping",1)
+            self.widgets:call(widget,"SetRenderTransformPivot",self.engine:vector2(.5,0))
+            self.widgets:call(widget,"SetRenderScale",self.engine:vector2(1,1))
             self.widgets:call(widget,"SetShadowColorAndOpacity",self.engine:color(0,0,0,1))
-            self.widgets:call(widget,"SetShadowOffset",self.engine:vector2(1,1))
+            self.widgets:call(widget,"SetShadowOffset",self.engine:vector2(1.5,1.5))
         end
-        item={widget=widget,slot=slot};pool[index]=item
+        item={widget=widget,slot=slot,scaleLocked=true};pool[index]=item
     end
     self.widgets:visibility(item.widget,true,false)
     return item
@@ -52,31 +54,41 @@ function Renderer:line(x1,y1,x2,y2,color,thickness)
 end
 function Renderer:text(value,x,y,color,size)
     local item=self:acquire("text");if not item then return end
-    self.widgets:setText(item.widget,value);self.widgets:font(item.widget,size or 18)
-    self.widgets:call(item.widget,"SetJustification",0)
-    self.widgets:textColor(item.widget,color)
-    self.widgets:call(item.slot,"SetPosition",self.engine:vector2(x,y))
-    self.widgets:call(item.slot,"SetSize",self.engine:vector2(440,50))
-    self.widgets:fitText(item.widget,440,50)
+    local fixed=math.floor((tonumber(size)or 18)+.5)
+    local height=math.ceil(fixed*1.45)+4
+    local sizeKey="440:"..height..":"..fixed
+    if item.cached_text~=value then self.widgets:setText(item.widget,value,true);item.cached_text=value end
+    if item.cached_size_key~=sizeKey then self.widgets:font(item.widget,fixed,true);item.cached_size_key=sizeKey end
+    if item.justify~=0 then self.widgets:call(item.widget,"SetJustification",0);item.justify=0 end
+    if item.cached_color~=color then self.widgets:textColor(item.widget,color);item.cached_color=color end
+    if item.x~=x or item.y~=y then self.widgets:call(item.slot,"SetPosition",self.engine:vector2(x,y));item.x,item.y=x,y end
+    if item.w~=440 or item.h~=height then self.widgets:call(item.slot,"SetSize",self.engine:vector2(440,height));item.w,item.h=440,height end
 end
-function Renderer:label(value,center,y,color,size,maxWidth)
-    size=size or 18
+function Renderer:label(value,center,y,color,size,maxWidth,direction)
+    local fixed=math.floor((tonumber(size)or 18)+.5)
     local count=(utf8 and utf8.len and utf8.len(value))or #value
-    local width=math.min(maxWidth or 240,math.max(40,count*size*.58+10))
-    local height=size+5;local x=center-width/2
+    -- Khóa cố định cỡ chữ, chiều cao dòng và RenderScale=(1,1) để nhãn xa/gần đều rõ và to bằng nhau.
+    local width=math.min(maxWidth or 420,math.max(56,math.ceil(count*fixed*.72)+28))
+    local height=math.ceil(fixed*1.45)+4
+    local step=direction==-1 and -height or height
+    local x=center-width/2
     for attempt=0,4 do
-        local top=y+attempt*height;local clear=true
+        local top=y+attempt*step;local clear=true
         for _,rect in ipairs(self.labelRects)do
             if x<rect.x+rect.w and x+width>rect.x and top<rect.y+rect.h and top+height>rect.y then clear=false;break end
         end
         if clear then
             self.labelRects[#self.labelRects+1]={x=x,y=top,w=width,h=height}
             local item=self:acquire("text");if not item then return end
-            self.widgets:setText(item.widget,value);self.widgets:font(item.widget,size);self.widgets:textColor(item.widget,color)
-            self.widgets:call(item.widget,"SetJustification",1)
-            self.widgets:call(item.slot,"SetPosition",self.engine:vector2(x,top));self.widgets:call(item.slot,"SetSize",self.engine:vector2(width,height))
-            self.widgets:fitText(item.widget,width,height)
-            return true
+            local sizeKey=width..":"..height..":"..fixed
+            if item.cached_text~=value then self.widgets:setText(item.widget,value,true);item.cached_text=value end
+            if item.cached_size_key~=sizeKey then self.widgets:font(item.widget,fixed,true);item.cached_size_key=sizeKey end
+            if item.cached_color~=color then self.widgets:textColor(item.widget,color);item.cached_color=color end
+            if item.justify~=1 then self.widgets:call(item.widget,"SetJustification",1);item.justify=1 end
+            if item.cached_scale~=1 then self.widgets:call(item.widget,"SetRenderScale",self.engine:vector2(1,1));item.cached_scale=1;item.scaleLocked=true end
+            if item.x~=x or item.y~=top then self.widgets:call(item.slot,"SetPosition",self.engine:vector2(x,top));item.x,item.y=x,top end
+            if item.w~=width or item.h~=height then self.widgets:call(item.slot,"SetSize",self.engine:vector2(width,height));item.w,item.h=width,height end
+            return true,top,height
         end
     end
     self.labelsSkipped=self.labelsSkipped+1;return false
@@ -86,17 +98,24 @@ function Renderer:box(x,y,width,height,color,thickness)
     self:rect(x,y,width,t,color);self:rect(x+width-t,y,t,height,color)
     self:rect(x,y+height-t,width,t,color);self:rect(x,y,t,height,color)
 end
-function Renderer:circle(x,y,radius,color)
+function Renderer:ring(x,y,radius,color,thickness,segments)
     local firstLine=self.used.line
-    local segments=math.max(64,math.min(128,math.ceil(radius*.7)))
-    for index=0,segments-1 do
-        local first,second=index*2*math.pi/segments,(index+1)*2*math.pi/segments
-        self:line(x+math.cos(first)*radius,y+math.sin(first)*radius,
-            x+math.cos(second)*radius,y+math.sin(second)*radius,color,1)
+    local count=segments or math.max(24,math.min(64,math.ceil(radius*.55)))
+    local step=2*math.pi/count
+    local prevX,prevY=x+radius,y
+    for index=1,count do
+        local angle=index*step
+        local nx,ny=x+math.cos(angle)*radius,y+math.sin(angle)*radius
+        self:line(prevX,prevY,nx,ny,color,thickness or 1)
+        prevX,prevY=nx,ny
     end
     local complete=true
     for i=firstLine+1,self.used.line do if not self.pools.line[i]then complete=false;break end end
     if not complete then for i=firstLine+1,self.used.line do local item=self.pools.line[i];if item then self.widgets:visibility(item.widget,false)end end end
+end
+function Renderer:circle(x,y,radius,color)
+    local segments=math.max(48,math.min(84,math.ceil(radius*.55)))
+    self:ring(x,y,radius,color,1,segments)
 end
 function Renderer:endFrame()
     for kind,pool in pairs(self.pools) do

@@ -1,9 +1,9 @@
-// Select the tested UI repair, validate the signed production flow, restore on failure.
+// Select the tested performance/ESP/xray update, validate signed production flow, restore on failure.
 import{readFile,writeFile}from'node:fs/promises';import{spawn}from'node:child_process';import assert from'node:assert/strict';
 import{createHash}from'node:crypto';
 const config=JSON.parse(await readFile('artifacts/login-progress-v17/PUBLIC_CONFIG.json'));
 const secret=JSON.parse(await readFile('.state/production/secrets.json'));
-const candidate=JSON.parse(await readFile('.state/production/engine-v16-5-source-report.json'));
+const candidate=JSON.parse(await readFile('.state/production/engine-v20-3-source-report.json'));
 assert.equal(createHash('sha256').update(await readFile('menu/engine_source/dist/NVHMOD_MENU_SOURCE.lua')).digest('hex'),candidate.source_sha256,'UPLOADED_SOURCE_MUST_MATCH');
 let cookie='',csrf='',previous,selected=false,validated=false;
 async function request(path,data){
@@ -19,15 +19,15 @@ try{
   const child=spawn(process.execPath,['scripts/smoke-channel-production.mjs'],{stdio:'inherit',env:{...process.env,
    NVH_SMOKE_CONFIG:'artifacts/login-progress-v17/PUBLIC_CONFIG.json',
    NVH_SMOKE_MENU_SOURCE:'menu/engine_source/dist/NVHMOD_MENU_SOURCE.lua',
-   NVH_SMOKE_MENU_REPORT:'.state/production/engine-v16-5-source-report.json',
-   NVH_SMOKE_REPORT:'.state/production/engine-v16-5-native-report.json'}});
+   NVH_SMOKE_MENU_REPORT:'.state/production/engine-v20-3-source-report.json',
+   NVH_SMOKE_REPORT:'.state/production/engine-v20-3-native-report.json'}});
   child.once('error',reject);child.once('exit',resolve);
  });assert.equal(code,0,'PRODUCTION_NATIVE_VALIDATION_FAILED');
  const after=(await request('/api/admin/menu-versions')).body;assert.equal(after.channel.active_release_id,candidate.id,'ACTIVE_REPAIR_REQUIRED');
- const native=JSON.parse(await readFile('.state/production/engine-v16-5-native-report.json'));
+ const native=JSON.parse(await readFile('.state/production/engine-v20-3-native-report.json'));
  assert(native.done&&native.readable_viewport_checked&&native.test_key_blocked,'VISIBLE_UI_PROOF_REQUIRED');validated=true;
  const report={done:true,at:new Date().toISOString(),previous_release_id:previous,active_release_id:candidate.id,version:candidate.version,source_sha256:candidate.source_sha256,production_native_validation:native,real_phone_tested:false,user_key_used:false};
- await writeFile('.state/production/engine-v16-5-activation-report.json',JSON.stringify(report,null,2));
+ await writeFile('.state/production/engine-v20-3-activation-report.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify({activated:true,version:candidate.version,id:candidate.id,visible_userwidget_validated:true,previous_preserved:true,user_key_used:false}));
 }finally{
  if(selected&&!validated&&previous&&previous!==candidate.id){
