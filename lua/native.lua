@@ -124,7 +124,7 @@ function N.start(config,C,J,A,UI,Input,HTTP,Bundle,Device)
   local info=Device.collect(host,C,root,state.boot_build)
   state.device_platform=info.platform;state.device_model=info.model;state.device_id_source=info.id_source;state.device_identity=info.native_hash~=''and 'engine_id'or 'installation_only'
   return info
- end,transport=transport,run=run,clock=clock,wall=os.time,status=setStatus,progress=function(stage)
+ end,transport=transport,run=run,clock=clock,wall=os.time,brand=rawget(_ENV,'NVHMOD_LOGIN_BRAND')or config.brand,status=setStatus,progress=function(stage)
   if stage=='begin'then state.load_percent=0;state.payload_percent=0;state.menu_version=nil;state.menu_release=nil
   elseif stage=='device'then advance(4)elseif stage=='challenge'then advance(8)end
  end,saveDevice=function(id)write(root..'NVHMOD_INSTALL_ID.txt',id)end,authorized=authorized,revoked=function(reason)
@@ -134,7 +134,7 @@ function N.start(config,C,J,A,UI,Input,HTTP,Bundle,Device)
  end},C,J)
  client.setDevice(read(root..'NVHMOD_INSTALL_ID.txt'))
  local manualLogin=config.login_mode=='manual';state.login_mode=manualLogin and 'manual'or 'file_flag'
- ui=UI.new(host,function(key)if config.ready==false then setStatus({phase='login',message='Bản kiểm tra chưa có API triển khai. Cần cấu hình Cloudflare trước.'});return end;client.login(key)end,function()if manualLogin then return ''end;return read(root..'NVHMOD_LICENSE_KEY.txt')end,function(key)if key then write(root..'NVHMOD_LICENSE_KEY.txt',key)else os.remove(root..'NVHMOD_LICENSE_KEY.txt')end end,Input,{manual=manualLogin,device_identity=config.device_identity==true})
+ ui=UI.new(host,function(key)if config.ready==false then setStatus({phase='login',message='Bản kiểm tra chưa có API triển khai. Cần cấu hình Cloudflare trước.'});return end;client.login(key)end,function()if manualLogin then return ''end;return read(root..'NVHMOD_LICENSE_KEY.txt')end,function(key)if key then write(root..'NVHMOD_LICENSE_KEY.txt',key)else os.remove(root..'NVHMOD_LICENSE_KEY.txt')end end,Input,{manual=manualLogin,device_identity=config.device_identity==true,brand=rawget(_ENV,'NVHMOD_LOGIN_BRAND')or config.brand})
  local autoRequested=not manualLogin and config.ready~=false and((read(root..'NVHMOD_AUTO_LOGIN.txt')or ''):match('^%s*(.-)%s*$')=='1')
  local autoTried=false;state.auto_login=autoRequested and 'waiting_for_ui'or 'disabled'
  if manualLogin then setStatus({phase='login',message='Sao chép key rồi bấm Dán key hoặc Dán và đăng nhập.',busy=false})end
@@ -161,7 +161,9 @@ function N.start(config,C,J,A,UI,Input,HTTP,Bundle,Device)
     item.stage='initialize';advance(94);return
    end
    if item.stage=='initialize'then
-    adapter=item.exports.new({root=root,host=host,factory=item.factory,isAuthorized=client.isAuthorized})
+    local tokenBrand=(client.brand and client.brand())or rawget(_ENV,'NVHMOD_LOGIN_BRAND')or config.brand
+    local liveLogo=client.brandLogo and client.brandLogo() or nil
+    adapter=item.exports.new({root=root,host=host,factory=item.factory,isAuthorized=client.isAuthorized,configScope=client.configScope and client.configScope() or nil,brand=tokenBrand,brandLogo=liveLogo})
     assert(adapter.phase~='initializer_error','CORE_INITIALIZER_FAILED')
     rawset(host,'NVHMOD_V1_STATE',adapter);item.factory=nil;item.exports=nil;item.stage='ready';item.ready_at=clock();advance(96)
    end

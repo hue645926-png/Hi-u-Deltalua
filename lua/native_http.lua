@@ -28,7 +28,7 @@ function H.new(host,J,opt)
   assert(allowed[p],'AUTH_PATH_REQUIRED');assert(type(done)=='function','CALLBACK_REQUIRED')
   if count()>=maximum then done(0,{message='Đang chờ các kết nối cũ kết thúc. Vui lòng thử lại sau.'});return end
   local body=J.encode(data);assert(#body<=8192,'REQUEST_TOO_LARGE')
-  sequence=sequence+1;local remote=p=='/api/runtime/menu';local entry={id=sequence,path=p,deadline=opt.clock()+timeout,done=done,remote=remote,max=remote and(opt.max_payload_wire or 1398110)or 32768};entries[entry.id]=entry
+  sequence=sequence+1;local remote=p=='/api/runtime/menu';local entry={id=sequence,path=p,deadline=opt.clock()+timeout,done=done,remote=remote,max=remote and(opt.max_payload_wire or 1398110)or(p=='/api/auth/login'and 131072 or 32768)};entries[entry.id]=entry
   local function received(_,response,success)
    if entry.native_done then stats.duplicates=stats.duplicates+1;return end
    -- Do not call trace/Timer, decode JSON, touch UI or release native references here.

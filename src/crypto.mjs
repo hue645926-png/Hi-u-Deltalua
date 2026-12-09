@@ -1,6 +1,6 @@
 const enc=new TextEncoder();
 export const bytes=s=>typeof s==='string'?enc.encode(s):s;
-export const b64u=v=>btoa(String.fromCharCode(...new Uint8Array(v))).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');
+export function b64u(v){const u=new Uint8Array(v);let s='';for(let i=0;i<u.length;i+=16384)s+=String.fromCharCode(...u.subarray(i,i+16384));return btoa(s).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');}
 export function unb64(s){if(typeof s!=='string'||!/^[A-Za-z0-9_-]*$/.test(s))throw Error('INVALID_BASE64');return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));}
 export const random=n=>b64u(crypto.getRandomValues(new Uint8Array(n)));
 export const sha=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes(s))),b=>b.toString(16).padStart(2,'0')).join('');
@@ -20,4 +20,4 @@ export async function verifyToken(env,token){
  if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,unb64(s),bytes(h+'.'+p)))throw Error('TOKEN_SIGNATURE');
  return JSON.parse(new TextDecoder().decode(unb64(p)));
 }
-export function newLicenseKey(){const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const values=crypto.getRandomValues(new Uint8Array(30));let s='';for(const v of values)s+=alphabet[v%alphabet.length];return 'NVH-'+s.match(/.{5}/g).join('-');}
+export function newLicenseKey(prefix='NVH'){const clean=String(prefix||'NVH').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'D').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10)||'NVH';const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const values=crypto.getRandomValues(new Uint8Array(30));let s='';for(const v of values)s+=alphabet[v%alphabet.length];return clean+'-'+s.match(/.{5}/g).join('-');}

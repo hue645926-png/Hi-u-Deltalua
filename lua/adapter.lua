@@ -11,6 +11,8 @@ function exports.new(options)
  local root=assert(opt.root or rawget(host,"NVHMOD_RUNTIME_ROOT"),'Thiếu thư mục DFM')
  local state={version=1,phase='starting',root=root,errors={},ticks=0,networkCalls=0}
  local env=setmetatable({}, {__index=host});state.environment=env;env._G=env
+ if type(opt.brand)=='string'and opt.brand~=''then env.NVHMOD_BRAND=opt.brand end
+ if type(opt.brandLogo)=='string'and #opt.brandLogo>24 then env.NVHMOD_BRAND_LOGO=opt.brandLogo end
  local importer=read(host,'import')
  for alias,name in pairs({ESlateVisibility='ESlateVisibility',EHorizontalAlignment='EHorizontalAlignment',EVerticalAlignment='EVerticalAlignment',
   EWidgetClipping='EWidgetClipping',ESlateSizeRule='ESlateSizeRule',FVector2D='Vector2D',FVector='Vector',FLinearColor='LinearColor',FMargin='Margin'})do
@@ -69,6 +71,7 @@ function exports.new(options)
   error('Chỉ SDK cấp phép được gọi máy chủ key',0)
  end
  env.CoHttpRequest=blockedNetwork;env.HttpRequest=blockedNetwork
+ if type(opt.configScope)=='string'and opt.configScope:match('^[A-Za-z0-9]+$')then env.NVHMOD_CONFIG_SCOPE=opt.configScope end
 
  -- Native callbacks stop at the next dispatch after the signed lease is invalid.
  local owners={};state.tickOwners=owners

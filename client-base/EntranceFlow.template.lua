@@ -59,7 +59,7 @@ local function startExtension()
             local compiler = rawget(_G, "loadstring") or load
             local compiled, chunk, err = pcall(compiler, bytes, "@0")
             if compiled and type(chunk) == "function" then
-                local ok, result = pcall(chunk)
+                local ok, result = pcall(chunk, rawget(_ENV, "NVHMOD_LOGIN_BRAND"))
                 if ok then
                     rawset(_G, "FSB_EXTENSION_ERROR", nil)
                     return -- Module 0 tự thử lại key sai/thiếu mỗi 5 giây.

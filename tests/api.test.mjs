@@ -22,3 +22,69 @@ test('expiry, extension and reset allow controlled device changes',async()=>{con
 test('pre-activation extension keeps dates null; invalid input and duplicate keys fail cleanly',async()=>{const f=await fixture();await f.loginAdmin();const key=await f.create(7);await f.request(`/api/admin/licenses/${key.id}/extend`,{days:3});const row=await f.env.DB.prepare('SELECT * FROM licenses WHERE id=?').bind(key.id).first();assert.equal(row.duration_seconds,10*86400);assert.equal(row.activated_at,null);assert.equal(row.expires_at,null);assert.equal((await f.request('/api/admin/licenses',{days:0,device_limit:1})).status,400);const imported={days:7,device_limit:1,custom_key:'QWJZX-73MCY-TUYCZ'};assert.equal((await f.request('/api/admin/licenses',imported)).status,201);assert.equal((await f.request('/api/admin/licenses',imported)).status,409);f.env.DB.close();});
 test('list filters and storage never reveal complete keys or raw release keys',async()=>{const f=await fixture();await f.loginAdmin();await f.release();const key=await f.create();assert.equal((await f.request('/api/admin/licenses?status=unactivated')).body.total,1);await f.authenticate(key.key);assert.equal((await f.request('/api/admin/licenses?status=active')).body.total,1);assert.equal((await f.request('/api/admin/licenses?status=unactivated')).body.total,0);const list=await f.request('/api/admin/licenses');assert(!JSON.stringify(list.body).includes(key.key));const releases=await f.request('/api/admin/releases');assert(!JSON.stringify(releases.body).includes('wrapped_keys'));const audit=await f.request('/api/admin/audit');assert(!JSON.stringify(audit.body).includes(key.key));const db=await f.env.DB.prepare('SELECT * FROM licenses').all();assert(!JSON.stringify(db).includes(key.key));f.env.DB.close();});
 test('rate limit and malformed request handling',async()=>{const f=await fixture();for(let i=0;i<5;i++)assert.equal((await f.request('/api/admin/login',{password:'incorrect'})).status,401);assert.equal((await f.request('/api/admin/login',{password:'incorrect'})).status,429);assert.equal((await f.request('/api/admin/login',{password:'x'.repeat(9000)},{ip:'other'})).status,413);f.env.DB.close();});
+
+test('bulk key management, batch creation, negative day adjust, reset, delete and platform analytics',async()=>{
+ const f=await fixture();await f.loginAdmin();await f.release();
+ const batch=await f.request('/api/admin/licenses/batch',{label:'VIP',count:4,days:10,device_limit:2});
+ assert.equal(batch.status,201);assert.equal(batch.body.keys.length,4);
+ // Simulate 1 Android and 1 iOS login on key 0
+ const c1=(await f.request('/api/auth/challenge',{device_id:'device-android-00001',release_id:'v1-test',client_nonce:random(32)})).body;
+ assert.equal((await f.request('/api/auth/login',{key:batch.body.keys[0].key,device_id:'device-android-00001',release_id:'v1-test',challenge_id:c1.challenge_id,nonce:c1.nonce,device_info:{platform:'android',model:'Pixel 8'}})).status,200);
+ const c2=(await f.request('/api/auth/challenge',{device_id:'device-ios-000000002',release_id:'v1-test',client_nonce:random(32)})).body;
+ assert.equal((await f.request('/api/auth/login',{key:batch.body.keys[0].key,device_id:'device-ios-000000002',release_id:'v1-test',challenge_id:c2.challenge_id,nonce:c2.nonce,device_info:{platform:'ios',model:'iPhone 15'}})).status,200);
+ const st=(await f.request('/api/admin/stats')).body;
+ assert.equal(st.total,4);assert.equal(st.devices,2);assert.equal(st.online_devices,2);assert.equal(st.platforms.android,1);assert.equal(st.platforms.ios,1);
+ assert.equal((await f.request('/api/admin/licenses/bulk',{action:'adjust-days',scope:'all',days:5})).body.affected,4);
+ assert.equal((await f.request('/api/admin/licenses/bulk',{action:'adjust-days',scope:'all',days:-3})).body.affected,4);
+ const listed=(await f.request('/api/admin/licenses')).body.licenses;
+ assert.equal(listed[0].duration_seconds,12*86400);
+ const sel=[batch.body.keys[0].id,batch.body.keys[1].id];
+ assert.equal((await f.request('/api/admin/licenses/bulk',{action:'block',scope:'selected',ids:sel})).body.affected,2);
+ assert.equal((await f.request('/api/admin/licenses/bulk',{action:'reset-devices',scope:'all'})).body.affected,4);
+ assert.equal((await f.request('/api/admin/licenses/bulk',{action:'reset-all',scope:'all'})).body.affected,4);
+ const st2=(await f.request('/api/admin/stats')).body;
+ assert.equal(st2.blocked,0);assert.equal(st2.devices,0);assert.equal(st2.unactivated,4);
+ assert.equal((await f.request('/api/admin/licenses/bulk',{action:'delete',scope:'selected',ids:sel})).body.affected,2);
+ assert.equal((await f.request(`/api/admin/licenses/${batch.body.keys[2].id}/delete`,{})).status,200);
+ assert.equal((await f.request('/api/admin/licenses/bulk',{action:'delete',scope:'all'})).body.affected,1);
+ assert.equal((await f.request('/api/admin/stats')).body.total,0);
+ f.env.DB.close();
+});
+
+test('per-key cloud config isolation, platform filter (android/ios/online) and runtime analytics',async()=>{
+ const f=await fixture();await f.loginAdmin();await f.release();
+ const kA=await f.create(30,2);const kB=await f.create(30,2);
+ const cA=(await f.request('/api/auth/challenge',{device_id:'device-android-keyA1',release_id:'v1-test',client_nonce:random(32)})).body;
+ const lA=await f.request('/api/auth/login',{key:kA.key,device_id:'device-android-keyA1',release_id:'v1-test',challenge_id:cA.challenge_id,nonce:cA.nonce,device_info:{platform:'android',model:'Galaxy S24',native_hash:'a'.repeat(64),id_source:'ULuaExtension.GetDeviceID'}});
+ assert.equal(lA.status,200);
+ const cB=(await f.request('/api/auth/challenge',{device_id:'device-ios-keyB00002',release_id:'v1-test',client_nonce:random(32)})).body;
+ const lB=await f.request('/api/auth/login',{key:kB.key,device_id:'device-ios-keyB00002',release_id:'v1-test',challenge_id:cB.challenge_id,nonce:cB.nonce,device_info:{platform:'ios',model:'iPhone 16 Pro',native_hash:'b'.repeat(64),id_source:'ULuaExtension.GetDeviceID'}});
+ assert.equal(lB.status,200);
+ // Platform filtering
+ const adrList=(await f.request('/api/admin/licenses?platform=android')).body;
+ assert.equal(adrList.total,1);assert.equal(adrList.licenses[0].id,kA.id);
+ const iosList=(await f.request('/api/admin/licenses?platform=ios')).body;
+ assert.equal(iosList.total,1);assert.equal(iosList.licenses[0].id,kB.id);
+ const onlineList=(await f.request('/api/admin/licenses?platform=online')).body;
+ assert.equal(onlineList.total,2);
+ // Per-key cloud config save/get/isolation
+ const saveA=await f.request('/api/runtime/config/save',{token:lA.body.token,device_id:'device-android-keyA1',device_info:{platform:'android',native_hash:'a'.repeat(64),id_source:'ULuaExtension.GetDeviceID'},config:{schema:1,values:{esp:true,fps:180},skins:{gun:{},knife:{},character:{}}}});
+ assert.equal(saveA.status,200);assert.equal(saveA.body.ok,true);
+ const getA=(await f.request('/api/runtime/config/get',{token:lA.body.token,device_id:'device-android-keyA1',device_info:{platform:'android',native_hash:'a'.repeat(64),id_source:'ULuaExtension.GetDeviceID'}})).body;
+ assert.equal(getA.config.values.fps,180);
+ const getB=(await f.request('/api/runtime/config/get',{token:lB.body.token,device_id:'device-ios-keyB00002',device_info:{platform:'ios',native_hash:'b'.repeat(64),id_source:'ULuaExtension.GetDeviceID'}})).body;
+ assert.equal(getB.config,null);
+ // Admin config inspection + delete
+ const admCfgA=(await f.request(`/api/admin/licenses/${kA.id}/config`)).body;
+ assert.equal(admCfgA.connected,true);assert.equal(admCfgA.config.values.fps,180);
+ const admCfgB=(await f.request(`/api/admin/licenses/${kB.id}/config`)).body;
+ assert.equal(admCfgB.connected,false);
+ assert.equal((await f.request(`/api/admin/licenses/${kA.id}/config`,undefined,{method:'DELETE'})).status,200);
+ assert.equal((await f.request(`/api/admin/licenses/${kA.id}/config`)).body.connected,false);
+ // Runtime analytics
+ const rt=(await f.request('/api/admin/runtime-stats')).body;
+ assert.equal(rt.online_now,2);assert.equal(rt.online_platforms.android,1);assert.equal(rt.online_platforms.ios,1);
+ assert.equal(rt.today_players,2);assert.equal(rt.week_players,2);assert.equal(rt.month_players,2);
+ assert.equal(rt.hourly.length,24);assert(rt.peak&&rt.peak.players===2);assert.equal(rt.active_sessions.length,2);
+ f.env.DB.close();
+});

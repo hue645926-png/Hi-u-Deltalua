@@ -1,7 +1,7 @@
 -- Bounded JSON parser/encoder; rejects duplicate object keys and executable syntax.
 local J={};local null={};J.null=null
 function J.decode(source)
- assert(type(source)=='string'and #source<=32768,'JSON_SIZE');local pos=1
+ assert(type(source)=='string'and #source<=131072,'JSON_SIZE');local pos=1
  local function skip()local _,last=source:find('^[ \r\n\t]*',pos);pos=(last or pos-1)+1 end
  local function utf(code)
   if code<128 then return string.char(code)elseif code<2048 then return string.char(192|(code>>6),128|(code&63))elseif code<65536 then return string.char(224|(code>>12),128|((code>>6)&63),128|(code&63))end

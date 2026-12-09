@@ -6,12 +6,14 @@ local HOST_CLASS='/Game/BluePrints/UI/UMG/Common/Library/WBP_TitleWithLine.WBP_T
 function UI.new(host,onLogin,readKey,saveKey,Input,preferences)
  preferences=preferences or {}
  assert(Input and type(Input.new)=='function','LOGIN_INPUT_ROUTER_MISSING')
- local current={phase='login',message='Nhập key để đăng nhập NVHMOD.'}
- local owner,root,field,label,hint,world,classObject,keyDisplay,versionLabel,progressTrack,progressFill,progressSlot;local t=0;local remembered=true
+ local rawBrand=preferences.brand
+ local brandName=(type(rawBrand)=='string'and rawBrand:match('^%s*(.-)%s*$')~='')and rawBrand:match('^%s*(.-)%s*$')or 'NVHMOD'
+ local current={phase='login',message='Nhập key để đăng nhập '..brandName..'.'}
+ local owner,root,field,label,hint,world,classObject,keyDisplay,versionLabel,progressTrack,progressFill,progressSlot,statusLed,statusHalo,ledState;local t=0;local remembered=true
  local closed=false;local actions={};local generation=0;local normalQueued=false;local classTicket=0
  local lastMessage,lastBusy,lastDisplay,lastVersion,lastProgress;local handedOff=false;local fitAt=0;local fitKey;local keyboardBuilt=false;local rounded=false;local roundTexture,roundGeometry=0,0;local roundError=''
  local input;local view;local bindings,buttons={},{};local lastError='';local clipboardPath='';local pending=false;local retryAt=0
- local keyboardOpen=false;local normalButtons,keyButtons={},{};local toggleKeyboard
+ local keyboardOpen=false;local normalButtons,normalDecor,keyButtons={},{},{};local toggleKeyboard
  local draft=preferences.manual and ''or(readKey()or '');local showKeyboard;local clipboardState='not_read';local clipboardApi='';local clipboardReturn='';local automaticPaste=preferences.manual==true;local self={}
  local function read(o,k)local ok,v=pcall(function()return o and o[k]end);if ok then return v end end
  local function call(o,k,...)local f=read(o,k);if type(f)~='function'then return false end;return pcall(f,o,...)end
@@ -135,7 +137,7 @@ function UI.new(host,onLogin,readKey,saveKey,Input,preferences)
  end
  local function clear()
   releaseInput()
-  buttons={};normalButtons={};keyButtons={};keyboardBuilt=false;keyboardOpen=false;keyDisplay=nil;call(owner,'RemoveFromParent');owner=nil;root=nil;field=nil;label=nil;hint=nil;versionLabel=nil;progressTrack=nil;progressFill=nil;progressSlot=nil;world=nil;lastMessage=nil;lastBusy=nil;lastDisplay=nil;lastVersion=nil;lastProgress=nil;handedOff=false;view=nil;fitKey=nil;fitAt=0
+  buttons={};normalButtons={};normalDecor={};keyButtons={};keyboardBuilt=false;keyboardOpen=false;keyDisplay=nil;statusLed=nil;statusHalo=nil;ledState=nil;call(owner,'RemoveFromParent');owner=nil;root=nil;field=nil;label=nil;hint=nil;versionLabel=nil;progressTrack=nil;progressFill=nil;progressSlot=nil;world=nil;lastMessage=nil;lastBusy=nil;lastDisplay=nil;lastVersion=nil;lastProgress=nil;handedOff=false;view=nil;fitKey=nil;fitAt=0
  end
  local function normalize(value,automatic)
   if type(value)~='string'then return end
@@ -234,17 +236,26 @@ function UI.new(host,onLogin,readKey,saveKey,Input,preferences)
     if not ok or result==false then b.WidgetStyle=style;call(b,'SynchronizeProperties')end
    end)
   end
-  local tint=primary and color(.88,.025,.12)or color(.16,.11,.18)
+  local tint=primary and color(.49,.28,.93,1)or color(.105,.082,.195,.95)
+  local borderTint=primary and color(.77,.71,1,.95)or color(.545,.361,.965,.48)
   local background=new('Border');local textured
   if kind=='keyboard'then background:SetBrushColor(tint);textured=true else textured=face(background,tint)end
-  local label=text(value,24);call(label,'SetJustification',1)
+  local label=text(value,24,primary and color(1,1,1,1)or color(.94,.93,1,1));call(label,'SetJustification',1)
   if textured then
    call(background,'SetVisibility',4);zeroPadding(background)
    local slot=background:AddChild(label);call(slot,'SetHorizontalAlignment',0);call(slot,'SetVerticalAlignment',2)
   else
    background=new('CanvasPanel');call(background,'SetVisibility',4)
-   geometry(background,0,0,width,height,tint,0,kind=='keyboard'and 8 or 14)
+   geometry(background,0,0,width,height,tint,0,kind=='keyboard'and 8 or 12)
    local slot=background:AddChildToCanvas(label);slot:SetPosition(vec(12,(height-29)/2));slot:SetSize(vec(width-24,38));slot:SetZOrder(2)
+  end
+  if kind~='keyboard'then
+   local b1=rect(x-1,y-1,width+2,height+2,borderTint,9,true)
+   local b2=rect(x+2,y+8,4,height-16,primary and color(.86,.81,1,1)or color(.62,.46,.98,.92),11)
+   if kind==nil then
+    if b1 then normalDecor[#normalDecor+1]=b1 end
+    if b2 then normalDecor[#normalDecor+1]=b2 end
+   end
   end
   local childSlot=b:AddChild(background);call(childSlot,'SetHorizontalAlignment',0);call(childSlot,'SetVerticalAlignment',0);zeroPadding(childSlot)
   place(b,x,y,width,height,10)
@@ -279,10 +290,24 @@ function UI.new(host,onLogin,readKey,saveKey,Input,preferences)
   roundTexture,roundGeometry=0,0;rounded=false
   root=new('CanvasPanel');local child=container:AddChild(root);call(child,'SetHorizontalAlignment',0);call(child,'SetVerticalAlignment',0)
   call(container,'SetVisibility',4);call(container,'SetWidthOverride',WIDTH);call(container,'SetHeightOverride',HEIGHT);call(root,'SetVisibility',4);call(owner,'SetVisibility',4)
-  rect(4,6,WIDTH-4,HEIGHT-6,color(0,0,0,.4),1,true)
-  rect(0,0,WIDTH,HEIGHT,color(.33,.15,.22,.98),2,true)
-  rect(2,2,WIDTH-4,HEIGHT-4,color(.045,.029,.055,.99),3,true)
-  rect(32,119,896,1,color(.30,.19,.27),4);rect(32,118,80,3,color(.95,.055,.19),5)
+  -- Khung Cosmic Purple Glassmorphism đồng bộ 100% với menu chính V20
+  rect(6,8,WIDTH-6,HEIGHT-6,color(.02,.01,.05,.62),1,true)
+  rect(0,0,WIDTH,HEIGHT,color(.545,.361,.965,.88),2,true)
+  rect(2,2,WIDTH-4,HEIGHT-4,color(.055,.042,.105,.96),3,true)
+  rect(4,4,WIDTH-8,108,color(.082,.062,.155,.94),4,true)
+  -- Các chấm sao nền cosmic nhẹ đồng bộ menu chính
+  for _,sc in ipairs({{58,140,2},{165,280,2},{410,128,3},{720,148,2},{895,215,2},{840,420,3},{112,510,2},{615,525,2}})do
+   rect(sc[1],sc[2],sc[3],sc[3],color(.90,.86,1,.42),5)
+  end
+  -- Thanh ánh sáng tím trên cùng + 4 góc khung lavender tinh tế
+  rect(WIDTH/2-180,2,360,3,color(.70,.56,1,1),6)
+  rect(14,14,22,2,color(.68,.52,1,.85),6);rect(14,14,2,22,color(.68,.52,1,.85),6)
+  rect(WIDTH-36,14,22,2,color(.68,.52,1,.85),6);rect(WIDTH-16,14,2,22,color(.68,.52,1,.85),6)
+  rect(14,HEIGHT-16,22,2,color(.545,.361,.965,.75),6);rect(14,HEIGHT-36,2,22,color(.545,.361,.965,.75),6)
+  rect(WIDTH-36,HEIGHT-16,22,2,color(.545,.361,.965,.75),6);rect(WIDTH-16,HEIGHT-36,2,22,color(.545,.361,.965,.75),6)
+  -- Đường phân cách header tím glass
+  rect(32,114,896,1,color(.65,.55,.98,.24),5)
+  rect(WIDTH/2-90,113,180,3,color(.545,.361,.965,1),6)
   input=Input.new(host,{active=function()return owner~=nil and current.phase~='active'and not current.busy end,root=function()return root end,world=function()return world end,
    fallbackPoint=function(point,space)
     if not view or not view.pixelScale or view.pixelScale<=0 then return end
@@ -299,22 +324,32 @@ function UI.new(host,onLogin,readKey,saveKey,Input,preferences)
     end
     return (x-view.left)/view.pixelScale,(y-view.top)/view.pixelScale
    end})
-  caption('NVHMOD // V1',32,24,600,48,36)
-  caption('KEY TRỰC TUYẾN',732,34,196,28,18,color(1,.58,.69))
-  versionLabel=caption('',34,78,860,34,19,color(.68,.63,.70))
-  caption('KEY CỦA BẠN',32,140,896,28,19,color(.78,.71,.80))
+  -- Tiêu đề thương hiệu căn giữa + phiên bản lavender ngay dưới
+  local brand=caption(brandName,160,18,640,48,40,color(.97,.96,1,1));call(brand,'SetJustification',1)
+  versionLabel=caption('',140,72,680,28,16,color(.769,.710,.992,1));call(versionLabel,'SetJustification',1)
+  -- Huy hiệu KEY TRỰC TUYẾN nhỏ gọn góc phải kèm ô đèn LED xanh/đỏ nhấp nháy
+  rect(760,24,174,30,color(.095,.072,.180,.96),6,true)
+  rect(760,24,174,1,color(.545,.361,.965,.55),7);rect(760,53,174,1,color(.545,.361,.965,.55),7)
+  statusHalo=rect(770,32,14,14,color(.10,.95,.36,.32),7)
+  statusLed=rect(772,34,10,10,color(.10,.95,.36,1),8)
+  local badge=caption('KEY TRỰC TUYẾN',790,31,138,20,13,color(.88,.86,.98,1));call(badge,'SetJustification',0)
+  rect(32,138,4,20,color(.545,.361,.965,1),6)
+  caption('KEY CỦA BẠN',44,136,400,26,17,color(.769,.710,.992,1))
   -- A non-focusable hit target only; no Android editable/IME widget is created.
   field=new('Button');call(field,'SetVisibility',0);call(field,'SetIsEnabled',true);call(field,'SetIsFocusable',false)
   call(field,'SetRenderOpacity',0);call(field,'SetBackgroundColor',color(1,1,1,0));pcall(function()field.BackgroundColor=color(1,1,1,0)end)
   call(field,'SetTouchMethod',0);call(field,'SetClickMethod',0);place(field,32,178,772,74,15);buttons[#buttons+1]=field
-  rect(32,178,772,74,color(.095,.065,.11),12,true)
-  keyDisplay=caption('',48,193,740,54,24);displayValue()
+  rect(31,177,774,76,color(.545,.361,.965,.68),11,true)
+  rect(32,178,772,74,color(.078,.058,.148,.98),12,true)
+  rect(34,188,4,54,color(.68,.52,1,1),13)
+  keyDisplay=caption('',48,193,740,52,24,color(.97,.96,1,1));displayValue()
   local buildKeyboard
   showKeyboard=function(value)
    if current.busy or value==keyboardOpen then return end
    if value and not keyboardBuilt then buildKeyboard();keyboardBuilt=true end
    keyboardOpen=value
    for _,b in ipairs(normalButtons)do call(b,'SetVisibility',keyboardOpen and 1 or 0)end
+   for _,d in ipairs(normalDecor)do call(d,'SetVisibility',keyboardOpen and 1 or 3)end
    for _,b in ipairs(keyButtons)do call(b,'SetVisibility',keyboardOpen and 0 or 1)end
    setHint(keyboardOpen and 'Nhập key, chọn XONG rồi Đăng nhập.'or 'Chọn Đăng nhập để xác thực key.')
   end
@@ -322,9 +357,9 @@ function UI.new(host,onLogin,readKey,saveKey,Input,preferences)
   button('ABC',820,178,108,74,toggleKeyboard,false,'always')
   local activate=input.add('key_field',field,{x=32,y=178,w=772,h=74},queued(openKeyboard),function()return not current.busy end)
   bind(field,'OnClicked',activate)
-  hint=caption('Sao chép key rồi chọn Dán và đăng nhập.',32,268,896,44,19,color(.75,.67,.77))
-  progressTrack=rect(32,573,896,6,color(.18,.11,.17),13)
-  progressFill,progressSlot=rect(32,573,0,6,color(.95,.055,.19),14)
+  hint=caption('Sao chép key rồi chọn Dán và đăng nhập.',32,262,896,38,17,color(.72,.69,.86,1))
+  progressTrack=rect(32,573,896,6,color(.14,.11,.25,1),13)
+  progressFill,progressSlot=rect(32,573,0,6,color(.545,.361,.965,1),14)
   button('DÁN KEY',32,326,280,62,function()paste(false)end)
   button('DÁN VÀ ĐĂNG NHẬP',328,326,600,62,function()local key=paste(false);if key then submit(key)end end)
   local remember,rememberLabel
@@ -407,6 +442,12 @@ function UI.new(host,onLogin,readKey,saveKey,Input,preferences)
    if action.stamp==generation and not current.busy then
     local good=pcall(action.run);if not good then lastError='LOGIN_ACTION_FAILED'end
    end
+  end
+  local blink=math.floor(t*1.8)%2==0
+  if statusLed and blink~=ledState then
+   ledState=blink
+   call(statusLed,'SetBrushColor',blink and color(.10,.95,.36,1)or color(.96,.10,.20,1))
+   if statusHalo then call(statusHalo,'SetBrushColor',blink and color(.10,.95,.36,.32)or color(.96,.10,.20,.32))end
   end
   if keyDisplay and not current.busy then displayValue()end
   applyStatus();if input then input.slowTick(dt or .1)end

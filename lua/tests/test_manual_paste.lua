@@ -9,7 +9,7 @@ local function label(w)if w.text then return w.text end;for _,c in ipairs(w.chil
 local function button(text)for _,w in ipairs(e.widgets)do if w.kind=='Button'and label(w)==text then return w end end end
 ui.tick(.1);e.frames(120);for i=1,20 do ui.tick(.1)end
 local field;local title=false
-for _,w in ipairs(e.widgets)do if w.kind=='TextBlock'and w.Slot and w.Slot.Position and w.Slot.Position.X==48 and w.Slot.Position.Y==193then field=w end;if w.text=='NVHMOD // V1'then title=true end end
+for _,w in ipairs(e.widgets)do if w.kind=='TextBlock'and w.Slot and w.Slot.Position and w.Slot.Position.X==48 and w.Slot.Position.Y==193 then field=w end;if w.text=='NVHMOD'then title=true end end
 check(title,'manual test has a distinct visible title')
 check(ui.diagnostics().key_length==0,'manual model starts and remains empty')
 check(savedReads==0,'cached key is not read into the field')

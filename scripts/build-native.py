@@ -32,7 +32,7 @@ assert a.config and a.out
 config=json.loads(a.config.read_text());a.out.mkdir(parents=True,exist_ok=True)
 inline=bool(config.get('inline_bootstrap'));assert not inline or(config.get('payload_delivery')=='ram_v1'and config.get('payload_layout')=='bundle_v1'),'INLINE_REQUIRES_RAM_BUNDLE'
 def block(path):return '(function()\n'+(root/'lua'/path).read_text()+'\nend)()'
-source='local C='+block('crypto.lua')+'\nlocal J='+block('json.lua')+'\nlocal A='+block('auth_client.lua')+'\nlocal Input='+block('input_router.lua')+'\nlocal UI='+block('login_ui.lua')+'\nlocal HTTP='+block('native_http.lua')+'\nlocal Bundle='+block('payload_bundle.lua')+'\nlocal Device='+block('device_info.lua')+'\nlocal N='+block('native.lua')+'\nlocal config=J.decode([====['+json.dumps(config,separators=(',',':'))+']====])\nreturn N.start(config,C,J,A,UI,Input,HTTP,Bundle,Device)\n'
+source='local _brand=...\nlocal C='+block('crypto.lua')+'\nlocal J='+block('json.lua')+'\nlocal A='+block('auth_client.lua')+'\nlocal Input='+block('input_router.lua')+'\nlocal UI='+block('login_ui.lua')+'\nlocal HTTP='+block('native_http.lua')+'\nlocal Bundle='+block('payload_bundle.lua')+'\nlocal Device='+block('device_info.lua')+'\nlocal N='+block('native.lua')+'\nlocal config=J.decode([====['+json.dumps(config,separators=(',',':'))+']====])\nif type(_brand)=="string"and _brand~=""then config.brand=_brand end\nreturn N.start(config,C,J,A,UI,Input,HTTP,Bundle,Device)\n'
 with tempfile.TemporaryDirectory()as d:
  d=Path(d)
  inner={}

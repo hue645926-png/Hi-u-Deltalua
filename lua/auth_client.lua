@@ -4,9 +4,10 @@ local A={}
 function A.new(config,deps,C,J)
  assert(config.endpoint:match('^https://[^/]+$')or(config.test_only and config.endpoint:match('^http://127%.0%.0%.1:%d+$')),'HTTPS_REQUIRED')
  assert(config.public_key.e=='AQAB','RSA_EXPONENT')
- local phase,message='login','Nhập key để đăng nhập NVHMOD.'
+ local brand=(type(deps.brand)=='string'and deps.brand:match('^%s*(.-)%s*$')~='')and deps.brand:match('^%s*(.-)%s*$')or 'NVHMOD'
+ local phase,message='login','Nhập key để đăng nhập '..brand..'.'
  local device,refresh,claims,deadline,refreshAt,busy,generation=nil,nil,nil,0,0,false,0
- local access,deviceInfo
+ local access,deviceInfo,brandLogo
  local sequence=0;local lastClock=0
  local function clock()lastClock=math.max(lastClock,deps.clock());return lastClock end
  local function emit()if deps.status then deps.status({phase=phase,message=message,license_expires_at=claims and claims.lexp or nil,busy=busy,menu_version=claims and claims.version or nil,release_id=claims and claims.rid or nil})end end
@@ -77,8 +78,13 @@ function A.new(config,deps,C,J)
      if not ok then failure(401,{message=tostring(value):find('CLOCK_SKEW',1,true)and 'Ngày giờ thiết bị chưa đúng. Bật thời gian tự động rồi thử lại.'or 'Chữ ký hoặc dữ liệu xác thực không hợp lệ.'},renewal);return end
      if type(result.refresh_token)~='string'or #result.refresh_token<32 then failure(401,{message='Máy chủ trả về phiên không hợp lệ.'},renewal);return end
      local was=claims~=nil;claims=value;access=result.token;refresh=result.refresh_token;busy=false
+     if type(result.brand_logo_b64)=='string'and #result.brand_logo_b64>24 then
+      local okLogo,decodedLogo=pcall(C.b64decode,result.brand_logo_b64)
+      if okLogo and type(decodedLogo)=='string'and #decodedLogo>24 then brandLogo=decodedLogo end
+     elseif not renewal then brandLogo=nil end
+     if type(value.brand)=='string'and value.brand:match('^%s*(.-)%s*$')~=''then brand=value.brand:match('^%s*(.-)%s*$')end
      local t=clock();local remaining=value.exp-value.iat-(t-began);if remaining<=0 then revoke('Key đã hết hạn.');return end;deadline=t+math.min(remaining,240);refreshAt=t+math.min(120,remaining)
-     status('active','Key hợp lệ. Đã mở NVHMOD.')
+     status('active','Key hợp lệ. Đã mở '..brand..'.')
      if not was and deps.authorized then deps.authorized()end
     end)
    end)
@@ -141,6 +147,17 @@ function A.new(config,deps,C,J)
     done(ok,value)
    end)
   end)
+ end
+ function client.brand()
+  return (claims and type(claims.brand)=='string'and claims.brand~='')and claims.brand or nil
+ end
+ function client.brandLogo()
+  return brandLogo
+ end
+ function client.configScope()
+  if not claims or type(claims.sub)~='string'then return nil end
+  local clean=claims.sub:gsub('[^A-Za-z0-9]',''):sub(1,16)
+  return #clean>=6 and clean or nil
  end
  return client
 end
