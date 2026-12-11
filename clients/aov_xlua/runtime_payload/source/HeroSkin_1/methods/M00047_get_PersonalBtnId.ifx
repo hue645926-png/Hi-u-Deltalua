@@ -1,0 +1,82 @@
+# HeroSkin_1 · VM 47 · tên vai trò tổng hợp: get_PersonalBtnId
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Int32 Assets.Scripts.GameSystem.PersonalButton::get_PersonalBtnId()
+.function M00047
+
+L00000:
+    StackSpace     locals=3 stack=3
+L00001:
+    CallExtern     E0032 argc=0  # Assets.Scripts.GameSystem.CHeroSelectBaseSystem Singleton`1<Assets.Scripts.GameSystem.CHeroSelectBaseSystem>::get_instance()
+L00002:
+    Stloc          0
+L00003:
+    Ldloc          0
+L00004:
+    Brfalse        L00024
+L00005:
+    Ldloc          0
+L00006:
+    Ldfld          F0231  # System.Collections.Generic.List`1<System.UInt32> Assets.Scripts.GameSystem.CHeroSelectBaseSystem::m_selectSkinIDList
+L00007:
+    Stloc          1
+L00008:
+    Ldloc          1
+L00009:
+    Brfalse        L00024
+L00010:
+    Ldloc          1
+L00011:
+    CallExtern     E0759 argc=1  # System.Int32 System.Collections.Generic.List`1<System.UInt32>::get_Count()
+L00012:
+    Brfalse        L00024
+L00013:
+    Ldloc          0
+L00014:
+    CallExtern     E0760 argc=1  # System.UInt32 Assets.Scripts.GameSystem.CHeroSelectBaseSystem::get_PvPSelectHeroID()
+L00015:
+    Stloc          2
+L00016:
+    Ldloc          2
+L00017:
+    Brfalse        L00024
+L00018:
+    Ldloc          2
+L00019:
+    Ldloc          1
+L00020:
+    Ldc_I4         0
+L00021:
+    CallExtern     E0761 argc=2  # System.UInt32 System.Collections.Generic.List`1<System.UInt32>::get_Item(System.Int32)
+L00022:
+    CallExtern     E0495 argc=2  # System.UInt32 Assets.Scripts.GameSystem.CSkinInfo::GetHeroSkinID(System.UInt32, System.UInt32)
+L00023:
+    Ret            1
+L00024:
+    CallExtern     E0005 argc=0  # Assets.Scripts.GameSystem.CRoleInfoManager Singleton`1<Assets.Scripts.GameSystem.CRoleInfoManager>::GetInstance()
+L00025:
+    CallExtern     E0006 argc=1  # Assets.Scripts.GameSystem.CRoleInfo Assets.Scripts.GameSystem.CRoleInfoManager::GetMasterRoleInfo()
+L00026:
+    Stloc          0
+L00027:
+    Ldloc          0
+L00028:
+    Brfalse        L00035
+L00029:
+    Ldloc          0
+L00030:
+    Ldfld          F0230  # System.UInt32 Assets.Scripts.GameSystem.CRoleInfo::dwShowHeroID
+L00031:
+    Ldloc          0
+L00032:
+    Ldfld          F0229  # System.UInt32 Assets.Scripts.GameSystem.CRoleInfo::dwShowSkinID
+L00033:
+    CallExtern     E0495 argc=2  # System.UInt32 Assets.Scripts.GameSystem.CSkinInfo::GetHeroSkinID(System.UInt32, System.UInt32)
+L00034:
+    Ret            1
+L00035:
+    Ldc_I4         0
+L00036:
+    Ret            1
+L00037:
+.end

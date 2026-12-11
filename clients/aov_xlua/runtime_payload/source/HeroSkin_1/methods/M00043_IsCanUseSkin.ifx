@@ -1,0 +1,26 @@
+# HeroSkin_1 · VM 43 · tên vai trò tổng hợp: IsCanUseSkin
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Boolean Assets.Scripts.GameSystem.CRoleInfo::IsCanUseSkin(System.UInt32, System.UInt32)
+.function M00043
+
+L00000:
+    StackSpace     locals=0 stack=2
+L00001:
+    Ldarg          0
+L00002:
+    Ldarg          1
+L00003:
+    Stfld          F0230  # System.UInt32 Assets.Scripts.GameSystem.CRoleInfo::dwShowHeroID
+L00004:
+    Ldarg          0
+L00005:
+    Ldarg          2
+L00006:
+    Stfld          F0229  # System.UInt32 Assets.Scripts.GameSystem.CRoleInfo::dwShowSkinID
+L00007:
+    Ldc_I4         1
+L00008:
+    Ret            1
+L00009:
+.end

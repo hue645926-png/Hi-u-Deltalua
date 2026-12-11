@@ -1,0 +1,193 @@
+# HeroSkin_2 · VM 6 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00006
+
+L00000:
+    StackSpace     locals=6 stack=4
+L00001:
+    Ldloca         5
+L00002:
+    Initobj        T0043  # UnityEngine.Vector2, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00003:
+    Ldarg          2
+L00004:
+    Ldnull         0
+L00005:
+    CallExtern     E0088 argc=2  # System.Boolean System.Type::op_Equality(System.Type, System.Type)
+L00006:
+    Ldc_I4         0
+L00007:
+    Ceq            0
+L00008:
+    Stloc          4
+L00009:
+    Ldloc          4
+L00010:
+    Brtrue         L00014
+L00011:
+    Ldtype         T0086  # UnityEngine.UI.Image, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00012:
+    Nop            0
+L00013:
+    Starg          2
+L00014:
+    Br             L00031
+L00015:
+    Ldstr          S00011  # "HiddenHeroLine"
+L00016:
+    Newobj         E0051 argc=1  # System.Void UnityEngine.GameObject::.ctor(System.String)
+L00017:
+    Stloc          0
+L00018:
+    Ldloc          0
+L00019:
+    Ldtype         T0087  # UnityEngine.RectTransform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00020:
+    Nop            0
+L00021:
+    CallExtern     E0052 argc=2  # UnityEngine.Component UnityEngine.GameObject::AddComponent(System.Type)
+L00022:
+    Pop            0
+L00023:
+    Ldloc          0
+L00024:
+    CallExtern     E0040 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L00025:
+    Ldarg          0
+L00026:
+    Ldc_I4         0
+L00027:
+    CallExtern     E0089 argc=3  # System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform, System.Boolean)
+L00028:
+    Ldloc          0
+L00029:
+    Ldc_I4         0
+L00030:
+    Call           M00004 argc=2  # Helper
+L00031:
+    Ldarg          0
+L00032:
+    CallExtern     E0044 argc=1  # System.Int32 UnityEngine.Transform::get_childCount()
+L00033:
+    Ldarg          1
+L00034:
+    Cgt            0
+L00035:
+    Ldc_I4         0
+L00036:
+    Ceq            0
+L00037:
+    Stloc          4
+L00038:
+    Ldloc          4
+L00039:
+    Brtrue         L00015
+L00040:
+    Ldarg          0
+L00041:
+    Ldarg          1
+L00042:
+    CallExtern     E0041 argc=2  # UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+L00043:
+    Castclass      T0087  # UnityEngine.RectTransform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00044:
+    Stloc          1
+L00045:
+    Ldloc          1
+L00046:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00047:
+    Ldarg          2
+L00048:
+    CallExtern     E0090 argc=2  # UnityEngine.Component UnityEngine.GameObject::GetComponent(System.Type)
+L00049:
+    Castclass      T0088  # UnityEngine.UI.Graphic, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00050:
+    Stloc          2
+L00051:
+    Ldloc          2
+L00052:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00053:
+    Stloc          4
+L00054:
+    Ldloc          4
+L00055:
+    Brtrue         L00062
+L00056:
+    Ldloc          1
+L00057:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00058:
+    Ldarg          2
+L00059:
+    CallExtern     E0052 argc=2  # UnityEngine.Component UnityEngine.GameObject::AddComponent(System.Type)
+L00060:
+    Castclass      T0088  # UnityEngine.UI.Graphic, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00061:
+    Stloc          2
+L00062:
+    Ldloc          2
+L00063:
+    Ldc_I4         0
+L00064:
+    CallExtern     E0091 argc=2  # System.Void UnityEngine.UI.Graphic::set_raycastTarget(System.Boolean)
+L00065:
+    Ldarg          2
+L00066:
+    Ldtype         T0089  # UnityEngine.UI.Text, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00067:
+    Nop            0
+L00068:
+    CallExtern     E0088 argc=2  # System.Boolean System.Type::op_Equality(System.Type, System.Type)
+L00069:
+    Ldc_I4         0
+L00070:
+    Ceq            0
+L00071:
+    Stloc          4
+L00072:
+    Ldloc          4
+L00073:
+    Brtrue         L00080
+L00074:
+    Ldloc          1
+L00075:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00076:
+    Ldc_R4         bits=0x3fa00000  # Giá trị float: 1.25
+L00077:
+    Ldtype         T0090  # UnityEngine.UI.Outline, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00078:
+    Nop            0
+L00079:
+    Call           M00007 argc=3  # Helper
+L00080:
+    Ldloc          1
+L00081:
+    Ldloc          1
+L00082:
+    CallExtern     E0096 argc=0  # UnityEngine.Vector2 UnityEngine.Vector2::get_zero()
+L00083:
+    Dup            0
+L00084:
+    Stloc          5
+L00085:
+    CallExtern     E0097 argc=2  # System.Void UnityEngine.RectTransform::set_anchorMax(UnityEngine.Vector2)
+L00086:
+    Ldloc          5
+L00087:
+    CallExtern     E0098 argc=2  # System.Void UnityEngine.RectTransform::set_anchorMin(UnityEngine.Vector2)
+L00088:
+    Ldloc          1
+L00089:
+    Stloc          3
+L00090:
+    Br             L00091
+L00091:
+    Ldloc          3
+L00092:
+    Ret            1
+L00093:
+.end

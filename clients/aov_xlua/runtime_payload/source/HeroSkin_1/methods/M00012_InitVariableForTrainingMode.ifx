@@ -1,0 +1,874 @@
+# HeroSkin_1 · VM 12 · tên vai trò tổng hợp: InitVariableForTrainingMode
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.PersonalButton::InitVariableForTrainingMode()
+.function M00012
+
+L00000:
+    StackSpace     locals=0 stack=7
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldarg          0
+L00003:
+    Ldfld          F0069  # System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>> Assets.Scripts.GameSystem.PersonalButton::sSkillButtonSprite
+L00004:
+    Brtrue         L00382
+L00005:
+    Ldarg          0
+L00006:
+    Newobj         E0205 argc=0  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::.ctor()
+L00007:
+    Dup            0
+L00008:
+    Ldc_I4         0
+L00009:
+    Newobj         E0206 argc=0  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::.ctor()
+L00010:
+    Dup            0
+L00011:
+    Ldnull         0
+L00012:
+    CallExtern     E0207 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00013:
+    Dup            0
+L00014:
+    Ldnull         0
+L00015:
+    CallExtern     E0208 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00016:
+    Dup            0
+L00017:
+    Ldnull         0
+L00018:
+    CallExtern     E0209 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00019:
+    Dup            0
+L00020:
+    Ldnull         0
+L00021:
+    CallExtern     E0210 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00022:
+    Dup            0
+L00023:
+    Ldnull         0
+L00024:
+    CallExtern     E0211 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00025:
+    Dup            0
+L00026:
+    Ldnull         0
+L00027:
+    CallExtern     E0212 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00028:
+    Dup            0
+L00029:
+    Ldnull         0
+L00030:
+    CallExtern     E0213 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00031:
+    Dup            0
+L00032:
+    Ldnull         0
+L00033:
+    CallExtern     E0214 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00034:
+    Dup            0
+L00035:
+    Ldnull         0
+L00036:
+    CallExtern     E0215 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00037:
+    Dup            0
+L00038:
+    Ldnull         0
+L00039:
+    CallExtern     E0216 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00040:
+    CallExtern     E0217 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::Add(System.Int32, System.Collections.Generic.List`1<UnityEngine.Sprite>)
+L00041:
+    Dup            0
+L00042:
+    Ldc_I4         1
+L00043:
+    Newobj         E0206 argc=0  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::.ctor()
+L00044:
+    Dup            0
+L00045:
+    Ldnull         0
+L00046:
+    CallExtern     E0218 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00047:
+    Dup            0
+L00048:
+    Ldnull         0
+L00049:
+    CallExtern     E0219 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00050:
+    Dup            0
+L00051:
+    Ldnull         0
+L00052:
+    CallExtern     E0220 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00053:
+    Dup            0
+L00054:
+    Ldnull         0
+L00055:
+    CallExtern     E0221 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00056:
+    Dup            0
+L00057:
+    Ldnull         0
+L00058:
+    CallExtern     E0222 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00059:
+    Dup            0
+L00060:
+    Ldnull         0
+L00061:
+    CallExtern     E0223 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00062:
+    Dup            0
+L00063:
+    Ldnull         0
+L00064:
+    CallExtern     E0224 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00065:
+    Dup            0
+L00066:
+    Ldnull         0
+L00067:
+    CallExtern     E0225 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00068:
+    Dup            0
+L00069:
+    Ldnull         0
+L00070:
+    CallExtern     E0226 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00071:
+    Dup            0
+L00072:
+    Ldnull         0
+L00073:
+    CallExtern     E0227 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00074:
+    CallExtern     E0228 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::Add(System.Int32, System.Collections.Generic.List`1<UnityEngine.Sprite>)
+L00075:
+    Dup            0
+L00076:
+    Ldc_I4         2
+L00077:
+    Newobj         E0206 argc=0  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::.ctor()
+L00078:
+    Dup            0
+L00079:
+    Ldnull         0
+L00080:
+    CallExtern     E0229 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00081:
+    Dup            0
+L00082:
+    Ldnull         0
+L00083:
+    CallExtern     E0230 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00084:
+    Dup            0
+L00085:
+    Ldnull         0
+L00086:
+    CallExtern     E0231 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00087:
+    Dup            0
+L00088:
+    Ldnull         0
+L00089:
+    CallExtern     E0232 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00090:
+    Dup            0
+L00091:
+    Ldnull         0
+L00092:
+    CallExtern     E0233 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00093:
+    Dup            0
+L00094:
+    Ldnull         0
+L00095:
+    CallExtern     E0234 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00096:
+    Dup            0
+L00097:
+    Ldnull         0
+L00098:
+    CallExtern     E0235 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00099:
+    Dup            0
+L00100:
+    Ldnull         0
+L00101:
+    CallExtern     E0236 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00102:
+    Dup            0
+L00103:
+    Ldnull         0
+L00104:
+    CallExtern     E0237 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00105:
+    Dup            0
+L00106:
+    Ldnull         0
+L00107:
+    CallExtern     E0238 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00108:
+    CallExtern     E0239 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::Add(System.Int32, System.Collections.Generic.List`1<UnityEngine.Sprite>)
+L00109:
+    Dup            0
+L00110:
+    Ldc_I4         3
+L00111:
+    Newobj         E0206 argc=0  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::.ctor()
+L00112:
+    Dup            0
+L00113:
+    Ldnull         0
+L00114:
+    CallExtern     E0240 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00115:
+    Dup            0
+L00116:
+    Ldnull         0
+L00117:
+    CallExtern     E0241 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00118:
+    Dup            0
+L00119:
+    Ldnull         0
+L00120:
+    CallExtern     E0242 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00121:
+    Dup            0
+L00122:
+    Ldnull         0
+L00123:
+    CallExtern     E0243 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00124:
+    Dup            0
+L00125:
+    Ldnull         0
+L00126:
+    CallExtern     E0244 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00127:
+    Dup            0
+L00128:
+    Ldnull         0
+L00129:
+    CallExtern     E0245 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00130:
+    Dup            0
+L00131:
+    Ldnull         0
+L00132:
+    CallExtern     E0246 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00133:
+    Dup            0
+L00134:
+    Ldnull         0
+L00135:
+    CallExtern     E0247 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00136:
+    Dup            0
+L00137:
+    Ldnull         0
+L00138:
+    CallExtern     E0248 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00139:
+    Dup            0
+L00140:
+    Ldnull         0
+L00141:
+    CallExtern     E0249 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00142:
+    CallExtern     E0250 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::Add(System.Int32, System.Collections.Generic.List`1<UnityEngine.Sprite>)
+L00143:
+    Dup            0
+L00144:
+    Ldc_I4         13
+L00145:
+    Newobj         E0206 argc=0  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::.ctor()
+L00146:
+    Dup            0
+L00147:
+    Ldnull         0
+L00148:
+    CallExtern     E0251 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00149:
+    Dup            0
+L00150:
+    Ldnull         0
+L00151:
+    CallExtern     E0252 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00152:
+    Dup            0
+L00153:
+    Ldnull         0
+L00154:
+    CallExtern     E0253 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00155:
+    Dup            0
+L00156:
+    Ldnull         0
+L00157:
+    CallExtern     E0254 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00158:
+    Dup            0
+L00159:
+    Ldnull         0
+L00160:
+    CallExtern     E0255 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00161:
+    Dup            0
+L00162:
+    Ldnull         0
+L00163:
+    CallExtern     E0256 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00164:
+    Dup            0
+L00165:
+    Ldnull         0
+L00166:
+    CallExtern     E0257 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00167:
+    Dup            0
+L00168:
+    Ldnull         0
+L00169:
+    CallExtern     E0258 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00170:
+    Dup            0
+L00171:
+    Ldnull         0
+L00172:
+    CallExtern     E0259 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00173:
+    Dup            0
+L00174:
+    Ldnull         0
+L00175:
+    CallExtern     E0260 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00176:
+    CallExtern     E0261 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::Add(System.Int32, System.Collections.Generic.List`1<UnityEngine.Sprite>)
+L00177:
+    Dup            0
+L00178:
+    Ldc_I4         4
+L00179:
+    Newobj         E0206 argc=0  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::.ctor()
+L00180:
+    Dup            0
+L00181:
+    Ldnull         0
+L00182:
+    CallExtern     E0262 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00183:
+    Dup            0
+L00184:
+    Ldnull         0
+L00185:
+    CallExtern     E0263 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00186:
+    Dup            0
+L00187:
+    Ldnull         0
+L00188:
+    CallExtern     E0264 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00189:
+    Dup            0
+L00190:
+    Ldnull         0
+L00191:
+    CallExtern     E0265 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00192:
+    Dup            0
+L00193:
+    Ldnull         0
+L00194:
+    CallExtern     E0266 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00195:
+    Dup            0
+L00196:
+    Ldnull         0
+L00197:
+    CallExtern     E0267 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00198:
+    Dup            0
+L00199:
+    Ldnull         0
+L00200:
+    CallExtern     E0268 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00201:
+    Dup            0
+L00202:
+    Ldnull         0
+L00203:
+    CallExtern     E0269 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00204:
+    Dup            0
+L00205:
+    Ldnull         0
+L00206:
+    CallExtern     E0270 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00207:
+    Dup            0
+L00208:
+    Ldnull         0
+L00209:
+    CallExtern     E0271 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00210:
+    CallExtern     E0272 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::Add(System.Int32, System.Collections.Generic.List`1<UnityEngine.Sprite>)
+L00211:
+    Dup            0
+L00212:
+    Ldc_I4         5
+L00213:
+    Newobj         E0206 argc=0  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::.ctor()
+L00214:
+    Dup            0
+L00215:
+    Ldnull         0
+L00216:
+    CallExtern     E0273 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00217:
+    Dup            0
+L00218:
+    Ldnull         0
+L00219:
+    CallExtern     E0274 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00220:
+    Dup            0
+L00221:
+    Ldnull         0
+L00222:
+    CallExtern     E0275 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00223:
+    Dup            0
+L00224:
+    Ldnull         0
+L00225:
+    CallExtern     E0276 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00226:
+    Dup            0
+L00227:
+    Ldnull         0
+L00228:
+    CallExtern     E0277 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00229:
+    Dup            0
+L00230:
+    Ldnull         0
+L00231:
+    CallExtern     E0278 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00232:
+    Dup            0
+L00233:
+    Ldnull         0
+L00234:
+    CallExtern     E0279 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00235:
+    Dup            0
+L00236:
+    Ldnull         0
+L00237:
+    CallExtern     E0280 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00238:
+    Dup            0
+L00239:
+    Ldnull         0
+L00240:
+    CallExtern     E0281 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00241:
+    Dup            0
+L00242:
+    Ldnull         0
+L00243:
+    CallExtern     E0282 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00244:
+    CallExtern     E0283 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::Add(System.Int32, System.Collections.Generic.List`1<UnityEngine.Sprite>)
+L00245:
+    Dup            0
+L00246:
+    Ldc_I4         6
+L00247:
+    Newobj         E0206 argc=0  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::.ctor()
+L00248:
+    Dup            0
+L00249:
+    Ldnull         0
+L00250:
+    CallExtern     E0284 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00251:
+    Dup            0
+L00252:
+    Ldnull         0
+L00253:
+    CallExtern     E0285 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00254:
+    Dup            0
+L00255:
+    Ldnull         0
+L00256:
+    CallExtern     E0286 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00257:
+    Dup            0
+L00258:
+    Ldnull         0
+L00259:
+    CallExtern     E0287 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00260:
+    Dup            0
+L00261:
+    Ldnull         0
+L00262:
+    CallExtern     E0288 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00263:
+    Dup            0
+L00264:
+    Ldnull         0
+L00265:
+    CallExtern     E0289 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00266:
+    Dup            0
+L00267:
+    Ldnull         0
+L00268:
+    CallExtern     E0290 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00269:
+    Dup            0
+L00270:
+    Ldnull         0
+L00271:
+    CallExtern     E0291 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00272:
+    Dup            0
+L00273:
+    Ldnull         0
+L00274:
+    CallExtern     E0292 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00275:
+    Dup            0
+L00276:
+    Ldnull         0
+L00277:
+    CallExtern     E0293 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00278:
+    CallExtern     E0294 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::Add(System.Int32, System.Collections.Generic.List`1<UnityEngine.Sprite>)
+L00279:
+    Dup            0
+L00280:
+    Ldc_I4         9
+L00281:
+    Newobj         E0206 argc=0  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::.ctor()
+L00282:
+    Dup            0
+L00283:
+    Ldnull         0
+L00284:
+    CallExtern     E0295 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00285:
+    Dup            0
+L00286:
+    Ldnull         0
+L00287:
+    CallExtern     E0296 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00288:
+    Dup            0
+L00289:
+    Ldnull         0
+L00290:
+    CallExtern     E0297 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00291:
+    Dup            0
+L00292:
+    Ldnull         0
+L00293:
+    CallExtern     E0298 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00294:
+    Dup            0
+L00295:
+    Ldnull         0
+L00296:
+    CallExtern     E0299 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00297:
+    Dup            0
+L00298:
+    Ldnull         0
+L00299:
+    CallExtern     E0300 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00300:
+    Dup            0
+L00301:
+    Ldnull         0
+L00302:
+    CallExtern     E0301 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00303:
+    Dup            0
+L00304:
+    Ldnull         0
+L00305:
+    CallExtern     E0302 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00306:
+    Dup            0
+L00307:
+    Ldnull         0
+L00308:
+    CallExtern     E0303 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00309:
+    Dup            0
+L00310:
+    Ldnull         0
+L00311:
+    CallExtern     E0304 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00312:
+    CallExtern     E0305 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::Add(System.Int32, System.Collections.Generic.List`1<UnityEngine.Sprite>)
+L00313:
+    Dup            0
+L00314:
+    Ldc_I4         11
+L00315:
+    Newobj         E0206 argc=0  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::.ctor()
+L00316:
+    Dup            0
+L00317:
+    Ldnull         0
+L00318:
+    CallExtern     E0306 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00319:
+    Dup            0
+L00320:
+    Ldnull         0
+L00321:
+    CallExtern     E0307 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00322:
+    Dup            0
+L00323:
+    Ldnull         0
+L00324:
+    CallExtern     E0308 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00325:
+    Dup            0
+L00326:
+    Ldnull         0
+L00327:
+    CallExtern     E0309 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00328:
+    Dup            0
+L00329:
+    Ldnull         0
+L00330:
+    CallExtern     E0310 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00331:
+    Dup            0
+L00332:
+    Ldnull         0
+L00333:
+    CallExtern     E0311 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00334:
+    Dup            0
+L00335:
+    Ldnull         0
+L00336:
+    CallExtern     E0312 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00337:
+    Dup            0
+L00338:
+    Ldnull         0
+L00339:
+    CallExtern     E0313 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00340:
+    Dup            0
+L00341:
+    Ldnull         0
+L00342:
+    CallExtern     E0314 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00343:
+    Dup            0
+L00344:
+    Ldnull         0
+L00345:
+    CallExtern     E0315 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00346:
+    CallExtern     E0316 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::Add(System.Int32, System.Collections.Generic.List`1<UnityEngine.Sprite>)
+L00347:
+    Dup            0
+L00348:
+    Ldc_I4         15
+L00349:
+    Newobj         E0206 argc=0  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::.ctor()
+L00350:
+    Dup            0
+L00351:
+    Ldnull         0
+L00352:
+    CallExtern     E0317 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00353:
+    Dup            0
+L00354:
+    Ldnull         0
+L00355:
+    CallExtern     E0318 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00356:
+    Dup            0
+L00357:
+    Ldnull         0
+L00358:
+    CallExtern     E0319 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00359:
+    Dup            0
+L00360:
+    Ldnull         0
+L00361:
+    CallExtern     E0320 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00362:
+    Dup            0
+L00363:
+    Ldnull         0
+L00364:
+    CallExtern     E0321 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00365:
+    Dup            0
+L00366:
+    Ldnull         0
+L00367:
+    CallExtern     E0322 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00368:
+    Dup            0
+L00369:
+    Ldnull         0
+L00370:
+    CallExtern     E0323 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00371:
+    Dup            0
+L00372:
+    Ldnull         0
+L00373:
+    CallExtern     E0324 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00374:
+    Dup            0
+L00375:
+    Ldnull         0
+L00376:
+    CallExtern     E0325 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00377:
+    Dup            0
+L00378:
+    Ldnull         0
+L00379:
+    CallExtern     E0326 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00380:
+    CallExtern     E0327 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::Add(System.Int32, System.Collections.Generic.List`1<UnityEngine.Sprite>)
+L00381:
+    Stfld          F0069  # System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>> Assets.Scripts.GameSystem.PersonalButton::sSkillButtonSprite
+L00382:
+    Ldarg          0
+L00383:
+    Ldfld          F0070  # System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>> Assets.Scripts.GameSystem.PersonalButton::sAttackButtonSprite
+L00384:
+    Brtrue         L00428
+L00385:
+    Ldarg          0
+L00386:
+    Newobj         E0205 argc=0  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::.ctor()
+L00387:
+    Dup            0
+L00388:
+    Ldc_I4         8
+L00389:
+    Newobj         E0206 argc=0  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::.ctor()
+L00390:
+    Dup            0
+L00391:
+    Ldnull         0
+L00392:
+    CallExtern     E0328 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00393:
+    Dup            0
+L00394:
+    Ldnull         0
+L00395:
+    CallExtern     E0329 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00396:
+    CallExtern     E0330 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::Add(System.Int32, System.Collections.Generic.List`1<UnityEngine.Sprite>)
+L00397:
+    Dup            0
+L00398:
+    Ldc_I4         15
+L00399:
+    Newobj         E0206 argc=0  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::.ctor()
+L00400:
+    Dup            0
+L00401:
+    Ldnull         0
+L00402:
+    CallExtern     E0331 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00403:
+    Dup            0
+L00404:
+    Ldnull         0
+L00405:
+    CallExtern     E0332 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00406:
+    CallExtern     E0333 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::Add(System.Int32, System.Collections.Generic.List`1<UnityEngine.Sprite>)
+L00407:
+    Dup            0
+L00408:
+    Ldc_I4         16
+L00409:
+    Newobj         E0206 argc=0  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::.ctor()
+L00410:
+    Dup            0
+L00411:
+    Ldnull         0
+L00412:
+    CallExtern     E0334 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00413:
+    Dup            0
+L00414:
+    Ldnull         0
+L00415:
+    CallExtern     E0335 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00416:
+    CallExtern     E0336 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::Add(System.Int32, System.Collections.Generic.List`1<UnityEngine.Sprite>)
+L00417:
+    Dup            0
+L00418:
+    Ldc_I4         18
+L00419:
+    Newobj         E0206 argc=0  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::.ctor()
+L00420:
+    Dup            0
+L00421:
+    Ldnull         0
+L00422:
+    CallExtern     E0337 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00423:
+    Dup            0
+L00424:
+    Ldnull         0
+L00425:
+    CallExtern     E0338 argc=2  # System.Void System.Collections.Generic.List`1<UnityEngine.Sprite>::Add(UnityEngine.Sprite)
+L00426:
+    CallExtern     E0339 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>>::Add(System.Int32, System.Collections.Generic.List`1<UnityEngine.Sprite>)
+L00427:
+    Stfld          F0070  # System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<UnityEngine.Sprite>> Assets.Scripts.GameSystem.PersonalButton::sAttackButtonSprite
+L00428:
+    Ldarg          0
+L00429:
+    Ldc_I4         2
+L00430:
+    Newarr         T0110  # UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00431:
+    Stfld          F0071  # UnityEngine.Sprite[] Assets.Scripts.GameSystem.PersonalButton::sShopEntranceSprite
+L00432:
+    Ret            0
+L00433:
+.end

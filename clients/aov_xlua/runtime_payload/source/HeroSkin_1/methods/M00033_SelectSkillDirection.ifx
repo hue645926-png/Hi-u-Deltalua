@@ -1,0 +1,189 @@
+# HeroSkin_1 · VM 33 · tên vai trò tổng hợp: SelectSkillDirection
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: VInt3 Assets.Scripts.GameLogic.DefaultAttackMode::SelectSkillDirection(Assets.Scripts.GameLogic.SkillSlot, System.Boolean&)
+.function M00033
+
+.handler kind=2 type=none try=L00044:L00074 body=L00074:L00081
+L00000:
+    StackSpace     locals=5 stack=3
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldloca         1
+L00003:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00004:
+    Ldloca         2
+L00005:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00006:
+    Ldloca         3
+L00007:
+    Initobj        T0370  # VInt3, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00008:
+    Ldarg          1
+L00009:
+    Ldfld          F0216  # Assets.Scripts.GameLogic.SkillControlIndicator Assets.Scripts.GameLogic.SkillSlot::skillIndicator
+L00010:
+    Castclass      T0362  # Assets.Scripts.GameLogic.SkillControlIndicator, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00011:
+    Stloc          0
+L00012:
+    Ldarg          2
+L00013:
+    Ldloc          0
+L00014:
+    CallExtern     E0722 argc=1  # System.Boolean Assets.Scripts.GameLogic.SkillControlIndicator::GetSkillBtnDrag()
+L00015:
+    Brtrue         L00021
+L00016:
+    Ldloc          0
+L00017:
+    CallExtern     E0723 argc=1  # Kyrios.Actor.ActorLinker Assets.Scripts.GameLogic.SkillControlIndicator::GetTargetActorBySkill()
+L00018:
+    Ldnull         0
+L00019:
+    Ceq            0
+L00020:
+    Br             L00022
+L00021:
+    Ldc_I4         0
+L00022:
+    Stind_I1       0
+L00023:
+    CallExtern     E0040 argc=0  # Assets.Scripts.GameLogic.GameInput Singleton`1<Assets.Scripts.GameLogic.GameInput>::GetInstance()
+L00024:
+    CallExtern     E0724 argc=1  # System.Boolean Assets.Scripts.GameLogic.GameInput::IsSmartUse()
+L00025:
+    Ldc_I4         0
+L00026:
+    Ceq            0
+L00027:
+    Stloc          4
+L00028:
+    Ldloc          4
+L00029:
+    Brtrue         L00038
+L00030:
+    CallExtern     E0725 argc=0  # Assets.Scripts.GameLogic.SkillSelectControl Singleton`1<Assets.Scripts.GameLogic.SkillSelectControl>::GetInstance()
+L00031:
+    Ldarg          1
+L00032:
+    Ldfld          F0227  # Assets.Scripts.GameLogic.Skill Assets.Scripts.GameLogic.SkillSlot::SkillObj
+L00033:
+    CallExtern     E0726 argc=1  # ResData.SkillTargetRule Assets.Scripts.GameLogic.Skill::get_TargetRuleType()
+L00034:
+    Ldarg          1
+L00035:
+    CallExtern     E0727 argc=3  # VInt3 Assets.Scripts.GameLogic.SkillSelectControl::SelectTargetDir(ResData.SkillTargetRule, Assets.Scripts.GameLogic.SkillSlot)
+L00036:
+    Stloc          3
+L00037:
+    Br             L00088
+L00038:
+    Ldloc          0
+L00039:
+    Ldfld          F0210  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillDirection
+L00040:
+    Stloc          1
+L00041:
+    Ldloc          0
+L00042:
+    Ldfld          F0222  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillPosition
+L00043:
+    Stloc          2
+L00044:
+    Ldarg          1
+L00045:
+    Ldflda         F0213  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.SkillSlot::Actor
+L00046:
+    CallExtern     E0479 argc=1  # System.Boolean PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_HasValue()
+L00047:
+    Brfalse        L00062
+L00048:
+    Ldarg          1
+L00049:
+    Ldflda         F0213  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.SkillSlot::Actor
+L00050:
+    CallExtern     E0480 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00051:
+    Brfalse        L00062
+L00052:
+    Ldloc          0
+L00053:
+    Ldarg          1
+L00054:
+    Ldflda         F0213  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.SkillSlot::Actor
+L00055:
+    CallExtern     E0480 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00056:
+    CallExtern     E0671 argc=1  # UnityEngine.Vector3 Kyrios.Actor.ActorLinker::get_position()
+L00057:
+    Ldc_I4         -2
+L00058:
+    Callvirt       M00032 argc=3  # UpdateUseSkillDirection
+L00059:
+    Ldc_I4         0
+L00060:
+    Ceq            0
+L00061:
+    Br             L00063
+L00062:
+    Ldc_I4         1
+L00063:
+    Stloc          4
+L00064:
+    Ldloc          4
+L00065:
+    Brtrue         L00072
+L00066:
+    Ldloc          0
+L00067:
+    Ldfld          F0210  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillDirection
+L00068:
+    CallExtern     E0728 argc=1  # VInt3 VInt3::op_Explicit(UnityEngine.Vector3)
+L00069:
+    Stloc          3
+L00070:
+    Leave          L00088  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00071:
+    Br             L00074
+L00072:
+    Leave          L00081  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00073:
+    Br             L00074
+L00074:
+    Ldloc          0
+L00075:
+    Ldloc          1
+L00076:
+    Stfld          F0210  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillDirection
+L00077:
+    Ldloc          0
+L00078:
+    Ldloc          2
+L00079:
+    Stfld          F0222  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillPosition
+L00080:
+    Endfinally     -1
+L00081:
+    Ldloc          0
+L00082:
+    Ldarg          2
+L00083:
+    Ldind_I1       0
+L00084:
+    CallExtern     E0729 argc=2  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::GetUseSkillDirection(System.Boolean)
+L00085:
+    CallExtern     E0728 argc=1  # VInt3 VInt3::op_Explicit(UnityEngine.Vector3)
+L00086:
+    Stloc          3
+L00087:
+    Br             L00088
+L00088:
+    Ldloc          3
+L00089:
+    Ret            1
+L00090:
+.end

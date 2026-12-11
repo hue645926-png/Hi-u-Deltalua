@@ -1,0 +1,1391 @@
+# HeroSkin_2 · VM 5 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00005
+
+L00000:
+    StackSpace     locals=34 stack=9
+L00001:
+    Ldloca         0
+L00002:
+    Initobj        T0044  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00003:
+    Ldloca         20
+L00004:
+    Initobj        T0043  # UnityEngine.Vector2, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00005:
+    Ldloca         31
+L00006:
+    Initobj        T0078  # UnityEngine.Color, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00007:
+    Ldarg          1
+L00008:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00009:
+    Brfalse        L00024
+L00010:
+    Ldarg          3
+L00011:
+    Ldfld          F0018  # NucleusDrive.Logic.LObjWrapper NucleusDrive.Logic.LActorRoot::ActorControl
+L00012:
+    Brfalse        L00024
+L00013:
+    Ldarg          3
+L00014:
+    Ldfld          F0018  # NucleusDrive.Logic.LObjWrapper NucleusDrive.Logic.LActorRoot::ActorControl
+L00015:
+    CallExtern     E0066 argc=1  # System.Boolean NucleusDrive.Logic.LObjWrapper::get_IsDeadState()
+L00016:
+    Brtrue         L00024
+L00017:
+    Ldarg          3
+L00018:
+    Ldfld          F0022  # NucleusDrive.Logic.LSkillComponent NucleusDrive.Logic.LActorRoot::SkillControl
+L00019:
+    Ldnull         0
+L00020:
+    Ceq            0
+L00021:
+    Ldc_I4         0
+L00022:
+    Ceq            0
+L00023:
+    Br             L00025
+L00024:
+    Ldc_I4         0
+L00025:
+    Stloc          32
+L00026:
+    Ldloc          32
+L00027:
+    Brtrue         L00029
+L00028:
+    Br             L00691
+L00029:
+    Ldarg          1
+L00030:
+    Ldarg          3
+L00031:
+    CallExtern     E0067 argc=1  # VInt3 NucleusDrive.Logic.LActorRoot::get_location()
+L00032:
+    CallExtern     E0068 argc=1  # UnityEngine.Vector3 VInt3::op_Explicit(VInt3)
+L00033:
+    CallExtern     E0078 argc=2  # UnityEngine.Vector3 UnityEngine.Camera::WorldToScreenPoint(UnityEngine.Vector3)
+L00034:
+    Stloc          0
+L00035:
+    Ldloca         0
+L00036:
+    Ldfld          F0023  # System.Single UnityEngine.Vector3::z
+L00037:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00038:
+    Ble            L00060
+L00039:
+    Ldloca         0
+L00040:
+    Ldfld          F0024  # System.Single UnityEngine.Vector3::x
+L00041:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00042:
+    Blt            L00060
+L00043:
+    Ldloca         0
+L00044:
+    Ldfld          F0025  # System.Single UnityEngine.Vector3::y
+L00045:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00046:
+    Blt            L00060
+L00047:
+    Ldloca         0
+L00048:
+    Ldfld          F0024  # System.Single UnityEngine.Vector3::x
+L00049:
+    CallExtern     E0056 argc=0  # System.Int32 UnityEngine.Screen::get_width()
+L00050:
+    Conv_R4        0
+L00051:
+    Bgt            L00060
+L00052:
+    Ldloca         0
+L00053:
+    Ldfld          F0025  # System.Single UnityEngine.Vector3::y
+L00054:
+    CallExtern     E0057 argc=0  # System.Int32 UnityEngine.Screen::get_height()
+L00055:
+    Conv_R4        0
+L00056:
+    Cgt            0
+L00057:
+    Ldc_I4         0
+L00058:
+    Ceq            0
+L00059:
+    Br             L00061
+L00060:
+    Ldc_I4         0
+L00061:
+    Stloc          32
+L00062:
+    Ldloc          32
+L00063:
+    Brtrue         L00065
+L00064:
+    Br             L00691
+L00065:
+    Ldc_I4         7
+L00066:
+    Newarr         T0007  # System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00067:
+    Stloc          1
+L00068:
+    Ldloc          1
+L00069:
+    Ldc_I4         0
+L00070:
+    Ldc_I4         5
+L00071:
+    Stelem_I4      0
+L00072:
+    Ldloc          1
+L00073:
+    Ldc_I4         1
+L00074:
+    Ldc_I4         9
+L00075:
+    Stelem_I4      0
+L00076:
+    Ldloc          1
+L00077:
+    Ldc_I4         2
+L00078:
+    Ldc_I4         13
+L00079:
+    Stelem_I4      0
+L00080:
+    Ldloc          1
+L00081:
+    Ldc_I4         3
+L00082:
+    Ldc_I4         15
+L00083:
+    Stelem_I4      0
+L00084:
+    Ldloc          1
+L00085:
+    Ldc_I4         4
+L00086:
+    Ldc_I4         1
+L00087:
+    Stelem_I4      0
+L00088:
+    Ldloc          1
+L00089:
+    Ldc_I4         5
+L00090:
+    Ldc_I4         2
+L00091:
+    Stelem_I4      0
+L00092:
+    Ldloc          1
+L00093:
+    Ldc_I4         6
+L00094:
+    Ldc_I4         3
+L00095:
+    Stelem_I4      0
+L00096:
+    Ldc_I4         7
+L00097:
+    Newarr         T0079  # NucleusDrive.Logic.SkillSlot, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00098:
+    Stloc          2
+L00099:
+    Ldc_I4         7
+L00100:
+    Newarr         T0007  # System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00101:
+    Stloc          3
+L00102:
+    Ldc_I4         0
+L00103:
+    Stloc          4
+L00104:
+    Ldc_I4         0
+L00105:
+    Stloc          5
+L00106:
+    Br             L00217
+L00107:
+    Ldloc          2
+L00108:
+    Ldloc          5
+L00109:
+    Ldarg          3
+L00110:
+    Ldfld          F0022  # NucleusDrive.Logic.LSkillComponent NucleusDrive.Logic.LActorRoot::SkillControl
+L00111:
+    Ldloc          1
+L00112:
+    Ldloc          5
+L00113:
+    Ldelem_I4      0
+L00114:
+    CallExtern     E0079 argc=2  # NucleusDrive.Logic.SkillSlot NucleusDrive.Logic.LSkillComponent::GetSkillSlot(SkillSlotType)
+L00115:
+    Stelem_Ref     0
+L00116:
+    Ldloc          2
+L00117:
+    Ldloc          5
+L00118:
+    Ldelem_Ref     0
+L00119:
+    Ldnull         0
+L00120:
+    Ceq            0
+L00121:
+    Ldc_I4         0
+L00122:
+    Ceq            0
+L00123:
+    Stloc          32
+L00124:
+    Ldloc          32
+L00125:
+    Brtrue         L00127
+L00126:
+    Br             L00213
+L00127:
+    Ldloc          2
+L00128:
+    Ldloc          5
+L00129:
+    Ldelem_Ref     0
+L00130:
+    CallExtern     E0080 argc=1  # NucleusDrive.Logic.Skill NucleusDrive.Logic.SkillSlot::get_RealSkillObj()
+L00131:
+    Stloc          6
+L00132:
+    Ldloc          3
+L00133:
+    Ldloc          5
+L00134:
+    Ldloc          6
+L00135:
+    Brtrue         L00138
+L00136:
+    Ldc_I4         0
+L00137:
+    Br             L00140
+L00138:
+    Ldloc          6
+L00139:
+    Ldfld          F0026  # System.Int32 NucleusDrive.Logic.BaseSkill::SkillID
+L00140:
+    Stelem_I4      0
+L00141:
+    Ldloc          3
+L00142:
+    Ldloc          5
+L00143:
+    Ldelem_I4      0
+L00144:
+    Ldc_I4         0
+L00145:
+    Cgt            0
+L00146:
+    Stloc          32
+L00147:
+    Ldloc          32
+L00148:
+    Brtrue         L00156
+L00149:
+    Ldloc          3
+L00150:
+    Ldloc          5
+L00151:
+    Ldloc          2
+L00152:
+    Ldloc          5
+L00153:
+    Ldelem_Ref     0
+L00154:
+    CallExtern     E0081 argc=1  # System.Int32 NucleusDrive.Logic.SkillSlot::GetCurSkillID()
+L00155:
+    Stelem_I4      0
+L00156:
+    Ldloc          3
+L00157:
+    Ldloc          5
+L00158:
+    Ldelem_I4      0
+L00159:
+    Ldc_I4         0
+L00160:
+    Cgt            0
+L00161:
+    Stloc          32
+L00162:
+    Ldloc          32
+L00163:
+    Brtrue         L00169
+L00164:
+    Ldloc          3
+L00165:
+    Ldloc          5
+L00166:
+    Ldc_I4         0
+L00167:
+    Stelem_I4      0
+L00168:
+    Br             L00213
+L00169:
+    Ldc_I4         0
+L00170:
+    Stloc          7
+L00171:
+    Ldc_I4         0
+L00172:
+    Stloc          8
+L00173:
+    Br             L00192
+L00174:
+    Ldloc          3
+L00175:
+    Ldloc          8
+L00176:
+    Ldelem_I4      0
+L00177:
+    Ldloc          3
+L00178:
+    Ldloc          5
+L00179:
+    Ldelem_I4      0
+L00180:
+    Ceq            0
+L00181:
+    Ldc_I4         0
+L00182:
+    Ceq            0
+L00183:
+    Stloc          32
+L00184:
+    Ldloc          32
+L00185:
+    Brtrue         L00188
+L00186:
+    Ldc_I4         1
+L00187:
+    Stloc          7
+L00188:
+    Ldloc          8
+L00189:
+    Ldc_I4         1
+L00190:
+    Add            0
+L00191:
+    Stloc          8
+L00192:
+    Ldloc          8
+L00193:
+    Ldloc          5
+L00194:
+    Clt            0
+L00195:
+    Stloc          32
+L00196:
+    Ldloc          32
+L00197:
+    Brtrue         L00174
+L00198:
+    Ldloc          7
+L00199:
+    Ldc_I4         0
+L00200:
+    Ceq            0
+L00201:
+    Stloc          32
+L00202:
+    Ldloc          32
+L00203:
+    Brtrue         L00209
+L00204:
+    Ldloc          3
+L00205:
+    Ldloc          5
+L00206:
+    Ldc_I4         0
+L00207:
+    Stelem_I4      0
+L00208:
+    Br             L00213
+L00209:
+    Ldloc          4
+L00210:
+    Ldc_I4         1
+L00211:
+    Add            0
+L00212:
+    Stloc          4
+L00213:
+    Ldloc          5
+L00214:
+    Ldc_I4         1
+L00215:
+    Add            0
+L00216:
+    Stloc          5
+L00217:
+    Ldloc          5
+L00218:
+    Ldloc          1
+L00219:
+    Ldlen          0
+L00220:
+    Conv_I4        0
+L00221:
+    Clt            0
+L00222:
+    Stloc          32
+L00223:
+    Ldloc          32
+L00224:
+    Brtrue         L00107
+L00225:
+    Ldloc          4
+L00226:
+    Ldc_I4         0
+L00227:
+    Ceq            0
+L00228:
+    Ldc_I4         0
+L00229:
+    Ceq            0
+L00230:
+    Stloc          32
+L00231:
+    Ldloc          32
+L00232:
+    Brtrue         L00234
+L00233:
+    Br             L00691
+L00234:
+    CallExtern     E0057 argc=0  # System.Int32 UnityEngine.Screen::get_height()
+L00235:
+    Ldc_I4         8
+L00236:
+    Div            0
+L00237:
+    Conv_R4        0
+L00238:
+    Ldc_R4         bits=0x404ccccd  # Giá trị float: 3.200000047683716
+L00239:
+    Div            0
+L00240:
+    Ldc_R4         bits=0x3f9eb852  # Giá trị float: 1.2400000095367432
+L00241:
+    Mul            0
+L00242:
+    Stloc          9
+L00243:
+    Ldloc          9
+L00244:
+    Ldc_R4         bits=0x3fa66666  # Giá trị float: 1.2999999523162842
+L00245:
+    Mul            0
+L00246:
+    Stloc          10
+L00247:
+    Ldtype         T0083  # UnityEngine.Font, UnityEngine.TextRenderingModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00248:
+    Nop            0
+L00249:
+    Ldstr          S00033  # "LegacyRuntime.ttf"
+L00250:
+    CallExtern     E0082 argc=2  # UnityEngine.Object UnityEngine.Resources::GetBuiltinResource(System.Type, System.String)
+L00251:
+    Castclass      T0083  # UnityEngine.Font, UnityEngine.TextRenderingModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00252:
+    Stloc          11
+L00253:
+    Ldc_I4         0
+L00254:
+    Stloc          12
+L00255:
+    Ldc_I4         0
+L00256:
+    Stloc          5
+L00257:
+    Br             L00683
+L00258:
+    Ldloc          3
+L00259:
+    Ldloc          5
+L00260:
+    Ldelem_I4      0
+L00261:
+    Ldc_I4         0
+L00262:
+    Cgt            0
+L00263:
+    Stloc          32
+L00264:
+    Ldloc          32
+L00265:
+    Brtrue         L00267
+L00266:
+    Br             L00679
+L00267:
+    Ldloc          2
+L00268:
+    Ldloc          5
+L00269:
+    Ldelem_Ref     0
+L00270:
+    Stloc          13
+L00271:
+    Ldloc          13
+L00272:
+    CallExtern     E0083 argc=1  # CrypticInt32 NucleusDrive.Logic.SkillSlot::get_CurSkillCD()
+L00273:
+    CallExtern     E0084 argc=1  # System.Int32 CrypticInt32::op_Implicit(CrypticInt32)
+L00274:
+    Stloc          14
+L00275:
+    Ldloc          13
+L00276:
+    CallExtern     E0085 argc=1  # System.Int32 NucleusDrive.Logic.SkillSlot::get_GetSkillBeanAmount()
+L00277:
+    Stloc          15
+L00278:
+    Ldloc          13
+L00279:
+    CallExtern     E0086 argc=1  # System.Int32 NucleusDrive.Logic.SkillSlot::GetBeanUpperLimit()
+L00280:
+    Stloc          16
+L00281:
+    Ldc_I4         0
+L00282:
+    Stloc          17
+L00283:
+    Ldc_I4         0
+L00284:
+    Stloc          18
+L00285:
+    Ldloc          16
+L00286:
+    Ldc_I4         1
+L00287:
+    Ble            L00295
+L00288:
+    Ldloc          15
+L00289:
+    Ldc_I4         0
+L00290:
+    Blt            L00295
+L00291:
+    Ldloc          15
+L00292:
+    Ldloc          16
+L00293:
+    Cgt            0
+L00294:
+    Br             L00296
+L00295:
+    Ldc_I4         1
+L00296:
+    Stloc          32
+L00297:
+    Ldloc          32
+L00298:
+    Brtrue         L00317
+L00299:
+    Ldloc          13
+L00300:
+    Ldloca         17
+L00301:
+    Ldloca         18
+L00302:
+    CallExtern     E0087 argc=3  # System.Void NucleusDrive.Logic.SkillSlot::GetSkillBeanCD(System.Int32&, System.Int32&)
+L00303:
+    Ldloc          15
+L00304:
+    Brtrue         L00311
+L00305:
+    Ldloc          17
+L00306:
+    Ldloc          14
+L00307:
+    Cgt            0
+L00308:
+    Ldc_I4         0
+L00309:
+    Ceq            0
+L00310:
+    Br             L00312
+L00311:
+    Ldc_I4         1
+L00312:
+    Stloc          32
+L00313:
+    Ldloc          32
+L00314:
+    Brtrue         L00317
+L00315:
+    Ldloc          17
+L00316:
+    Stloc          14
+L00317:
+    Ldloc          14
+L00318:
+    Ldc_I4         0
+L00319:
+    Bgt            L00322
+L00320:
+    Ldc_I4         0
+L00321:
+    Br             L00327
+L00322:
+    Ldloc          14
+L00323:
+    Ldc_I4         999
+L00324:
+    Add            0
+L00325:
+    Ldc_I4         1000
+L00326:
+    Div            0
+L00327:
+    Stloc          19
+L00328:
+    Ldloca         20
+L00329:
+    Ldloca         0
+L00330:
+    Ldfld          F0024  # System.Single UnityEngine.Vector3::x
+L00331:
+    Ldloc          4
+L00332:
+    Ldc_I4         1
+L00333:
+    Sub            0
+L00334:
+    Conv_R4        0
+L00335:
+    Ldloc          10
+L00336:
+    Mul            0
+L00337:
+    Ldc_R4         bits=0x3f000000  # Giá trị float: 0.5
+L00338:
+    Mul            0
+L00339:
+    Sub            0
+L00340:
+    Ldloc          12
+L00341:
+    Conv_R4        0
+L00342:
+    Ldloc          10
+L00343:
+    Mul            0
+L00344:
+    Add            0
+L00345:
+    Ldloca         0
+L00346:
+    Ldfld          F0025  # System.Single UnityEngine.Vector3::y
+L00347:
+    Ldc_R4         bits=0x41000000  # Giá trị float: 8.0
+L00348:
+    Sub            0
+L00349:
+    Ldloc          9
+L00350:
+    Ldc_R4         bits=0x3f266666  # Giá trị float: 0.6499999761581421
+L00351:
+    Mul            0
+L00352:
+    Sub            0
+L00353:
+    CallExtern     E0058 argc=3  # System.Void UnityEngine.Vector2::.ctor(System.Single, System.Single)
+L00354:
+    Ldarg          2
+L00355:
+    Ldc_I4         36
+L00356:
+    Mul            0
+L00357:
+    Ldc_I4         14
+L00358:
+    Add            0
+L00359:
+    Ldloc          5
+L00360:
+    Ldc_I4         3
+L00361:
+    Mul            0
+L00362:
+    Add            0
+L00363:
+    Stloc          21
+L00364:
+    Ldarg          0
+L00365:
+    Ldloc          21
+L00366:
+    Ldnull         0
+L00367:
+    Call           M00006 argc=3  # Helper
+L00368:
+    Stloc          22
+L00369:
+    Ldloc          22
+L00370:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00371:
+    Ldtype         T0086  # UnityEngine.UI.Image, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00372:
+    Nop            0
+L00373:
+    CallExtern     E0090 argc=2  # UnityEngine.Component UnityEngine.GameObject::GetComponent(System.Type)
+L00374:
+    Castclass      T0086  # UnityEngine.UI.Image, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00375:
+    Stloc          23
+L00376:
+    Ldnull         0
+L00377:
+    Stloc          24
+L00378:
+    Ldloc          13
+L00379:
+    CallExtern     E0080 argc=1  # NucleusDrive.Logic.Skill NucleusDrive.Logic.SkillSlot::get_RealSkillObj()
+L00380:
+    Stloc          6
+L00381:
+    Ldloc          6
+L00382:
+    Ldnull         0
+L00383:
+    Ceq            0
+L00384:
+    Stloc          32
+L00385:
+    Ldloc          32
+L00386:
+    Brtrue         L00405
+L00387:
+    Ldloc          6
+L00388:
+    Ldfld          F0027  # System.String NucleusDrive.Logic.Skill::IconName
+L00389:
+    Stloc          24
+L00390:
+    Ldloc          24
+L00391:
+    Brtrue         L00397
+L00392:
+    Ldloc          6
+L00393:
+    Ldfld          F0028  # ResData.ResSkillCfgInfo NucleusDrive.Logic.Skill::cfgData
+L00394:
+    Ldnull         0
+L00395:
+    Ceq            0
+L00396:
+    Br             L00398
+L00397:
+    Ldc_I4         1
+L00398:
+    Stloc          32
+L00399:
+    Ldloc          32
+L00400:
+    Brtrue         L00405
+L00401:
+    Ldloc          6
+L00402:
+    Ldfld          F0028  # ResData.ResSkillCfgInfo NucleusDrive.Logic.Skill::cfgData
+L00403:
+    Ldfld          F0029  # System.String ResData.ResSkillCfgInfo::szIconPath
+L00404:
+    Stloc          24
+L00405:
+    Ldc_I4         0
+L00406:
+    Stloc          25
+L00407:
+    Ldloc          24
+L00408:
+    Ldnull         0
+L00409:
+    Ceq            0
+L00410:
+    Stloc          32
+L00411:
+    Ldloc          32
+L00412:
+    Brtrue         L00488
+L00413:
+    Ldloc          24
+L00414:
+    Ldstr          S00031  # "/"
+L00415:
+    CallExtern     E0099 argc=2  # System.Boolean System.String::Contains(System.String)
+L00416:
+    Stloc          32
+L00417:
+    Ldloc          32
+L00418:
+    Brtrue         L00422
+L00419:
+    Ldloc          24
+L00420:
+    CallExtern     E0100 argc=1  # System.String Assets.Scripts.Common.TextCache::GetIconPath(System.String)
+L00421:
+    Stloc          24
+L00422:
+    Ldloc          24
+L00423:
+    Ldnull         0
+L00424:
+    Ceq            0
+L00425:
+    Stloc          32
+L00426:
+    Ldloc          32
+L00427:
+    Brtrue         L00488
+L00428:
+    Ldloc          23
+L00429:
+    CallExtern     E0101 argc=1  # UnityEngine.Sprite UnityEngine.UI.Image::get_sprite()
+L00430:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00431:
+    Brfalse        L00438
+L00432:
+    Ldloc          22
+L00433:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00434:
+    CallExtern     E0102 argc=1  # System.String UnityEngine.Object::get_name()
+L00435:
+    Ldloc          24
+L00436:
+    CallExtern     E0103 argc=2  # System.Boolean System.String::Equals(System.String, System.String)
+L00437:
+    Br             L00439
+L00438:
+    Ldc_I4         0
+L00439:
+    Stloc          25
+L00440:
+    Ldloc          25
+L00441:
+    Brtrue         L00453
+L00442:
+    Ldloc          24
+L00443:
+    Ldc_I4         0
+L00444:
+    CallExtern     E0104 argc=2  # System.String Assets.Scripts.GameSystem.CUICommonSystem::TryGetSkillIconPath(System.String, System.Boolean)
+L00445:
+    Ldloc          24
+L00446:
+    CallExtern     E0103 argc=2  # System.Boolean System.String::Equals(System.String, System.String)
+L00447:
+    Brfalse        L00453
+L00448:
+    Ldloc          24
+L00449:
+    CallExtern     E0105 argc=1  # System.Boolean Assets.Scripts.UI.SpriteAndMaterialUtility::IsSpriteAndMaterialReady(System.String)
+L00450:
+    Ldc_I4         0
+L00451:
+    Ceq            0
+L00452:
+    Br             L00454
+L00453:
+    Ldc_I4         1
+L00454:
+    Stloc          32
+L00455:
+    Ldloc          32
+L00456:
+    Brtrue         L00488
+L00457:
+    Ldloc          24
+L00458:
+    Ldc_I4         1
+L00459:
+    Ldc_I4         0
+L00460:
+    Ldloca         26
+L00461:
+    Ldloca         27
+L00462:
+    Ldloca         28
+L00463:
+    CallExtern     E0106 argc=6  # System.Int32 Assets.Scripts.UI.SpriteAndMaterialUtility::TryLoadSpriteAndMaterial(System.String, System.Boolean, System.Boolean, UnityEngine.Sprite&, UnityEngine.Sprite&, UnityEngine.Material&)
+L00464:
+    Stloc          29
+L00465:
+    Ldloc          29
+L00466:
+    Ldc_I4         2
+L00467:
+    And            0
+L00468:
+    Brtrue         L00475
+L00469:
+    Ldloc          26
+L00470:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00471:
+    Brfalse        L00475
+L00472:
+    Ldloc          27
+L00473:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00474:
+    Br             L00476
+L00475:
+    Ldc_I4         1
+L00476:
+    Stloc          32
+L00477:
+    Ldloc          32
+L00478:
+    Brtrue         L00488
+L00479:
+    Ldloc          23
+L00480:
+    Ldloc          26
+L00481:
+    CallExtern     E0107 argc=2  # System.Void UnityEngine.UI.Image::set_sprite(UnityEngine.Sprite)
+L00482:
+    Ldloc          22
+L00483:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00484:
+    Ldloc          24
+L00485:
+    CallExtern     E0108 argc=2  # System.Void UnityEngine.Object::set_name(System.String)
+L00486:
+    Ldc_I4         1
+L00487:
+    Stloc          25
+L00488:
+    Ldloc          25
+L00489:
+    Stloc          32
+L00490:
+    Ldloc          32
+L00491:
+    Brtrue         L00495
+L00492:
+    Ldloc          23
+L00493:
+    Ldnull         0
+L00494:
+    CallExtern     E0107 argc=2  # System.Void UnityEngine.UI.Image::set_sprite(UnityEngine.Sprite)
+L00495:
+    Ldloc          23
+L00496:
+    Ldloc          25
+L00497:
+    Brfalse        L00509
+L00498:
+    Ldloc          19
+L00499:
+    Ldc_I4         0
+L00500:
+    Bgt            L00503
+L00501:
+    CallExtern     E0109 argc=0  # UnityEngine.Color UnityEngine.Color::get_white()
+L00502:
+    Br             L00508
+L00503:
+    Ldc_R4         bits=0x3ea0a0a1  # Giá trị float: 0.3137255012989044
+L00504:
+    Ldc_R4         bits=0x3ea0a0a1  # Giá trị float: 0.3137255012989044
+L00505:
+    Ldc_R4         bits=0x3ea0a0a1  # Giá trị float: 0.3137255012989044
+L00506:
+    Ldc_R4         bits=0x3f48c8c9  # Giá trị float: 0.7843137383460999
+L00507:
+    Newobj         E0092 argc=4  # System.Void UnityEngine.Color::.ctor(System.Single, System.Single, System.Single, System.Single)
+L00508:
+    Br             L00514
+L00509:
+    Ldc_R4         bits=0x3df0f0f1  # Giá trị float: 0.11764705926179886
+L00510:
+    Ldc_R4         bits=0x3df0f0f1  # Giá trị float: 0.11764705926179886
+L00511:
+    Ldc_R4         bits=0x3df0f0f1  # Giá trị float: 0.11764705926179886
+L00512:
+    Ldc_R4         bits=0x3f48c8c9  # Giá trị float: 0.7843137383460999
+L00513:
+    Newobj         E0092 argc=4  # System.Void UnityEngine.Color::.ctor(System.Single, System.Single, System.Single, System.Single)
+L00514:
+    CallExtern     E0110 argc=2  # System.Void UnityEngine.UI.Graphic::set_color(UnityEngine.Color)
+L00515:
+    Ldloc          22
+L00516:
+    Ldloc          20
+L00517:
+    Ldloc          9
+L00518:
+    Call           M00008 argc=3  # Helper
+L00519:
+    Ldloc          22
+L00520:
+    Ldloc          23
+L00521:
+    Call           M00009 argc=2  # Helper
+L00522:
+    Ldloc          22
+L00523:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00524:
+    Ldc_I4         1
+L00525:
+    Call           M00004 argc=2  # Helper
+L00526:
+    Ldloc          11
+L00527:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00528:
+    Ldc_I4         0
+L00529:
+    Ceq            0
+L00530:
+    Stloc          32
+L00531:
+    Ldloc          32
+L00532:
+    Brtrue         L00675
+L00533:
+    Ldloc          19
+L00534:
+    Ldc_I4         0
+L00535:
+    Bgt            L00538
+L00536:
+    Ldloc          25
+L00537:
+    Br             L00539
+L00538:
+    Ldc_I4         0
+L00539:
+    Stloc          32
+L00540:
+    Ldloc          32
+L00541:
+    Brtrue         L00584
+L00542:
+    Ldloc          19
+L00543:
+    Ldc_I4         0
+L00544:
+    Bgt            L00562
+L00545:
+    Ldloc          1
+L00546:
+    Ldloc          5
+L00547:
+    Ldelem_I4      0
+L00548:
+    Ldc_I4         1
+L00549:
+    Blt            L00555
+L00550:
+    Ldloc          1
+L00551:
+    Ldloc          5
+L00552:
+    Ldelem_I4      0
+L00553:
+    Ldc_I4         3
+L00554:
+    Ble            L00557
+L00555:
+    Ldstr          S00017  # "OK"
+L00556:
+    Br             L00561
+L00557:
+    Ldloc          1
+L00558:
+    Ldloc          5
+L00559:
+    Ldelema        7
+L00560:
+    CallExtern     E0134 argc=1  # System.String System.Int32::ToString()
+L00561:
+    Br             L00564
+L00562:
+    Ldloca         19
+L00563:
+    CallExtern     E0134 argc=1  # System.String System.Int32::ToString()
+L00564:
+    Stloc          30
+L00565:
+    Ldarg          0
+L00566:
+    Ldloc          21
+L00567:
+    Ldc_I4         1
+L00568:
+    Add            0
+L00569:
+    Ldloc          20
+L00570:
+    Ldloc          9
+L00571:
+    Ldloc          11
+L00572:
+    Ldloc          30
+L00573:
+    Ldloc          19
+L00574:
+    Ldc_I4         0
+L00575:
+    Bgt            L00578
+L00576:
+    CallExtern     E0109 argc=0  # UnityEngine.Color UnityEngine.Color::get_white()
+L00577:
+    Br             L00582
+L00578:
+    Ldc_R4         bits=0x3f800000  # Giá trị float: 1.0
+L00579:
+    Ldc_R4         bits=0x3f000000  # Giá trị float: 0.5
+L00580:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00581:
+    Newobj         E0159 argc=3  # System.Void UnityEngine.Color::.ctor(System.Single, System.Single, System.Single)
+L00582:
+    Ldc_I4         18
+L00583:
+    Call           M00013 argc=8  # Helper
+L00584:
+    Ldloc          16
+L00585:
+    Ldc_I4         1
+L00586:
+    Ble            L00594
+L00587:
+    Ldloc          15
+L00588:
+    Ldc_I4         0
+L00589:
+    Blt            L00594
+L00590:
+    Ldloc          15
+L00591:
+    Ldloc          16
+L00592:
+    Cgt            0
+L00593:
+    Br             L00595
+L00594:
+    Ldc_I4         1
+L00595:
+    Stloc          32
+L00596:
+    Ldloc          32
+L00597:
+    Brtrue         L00675
+L00598:
+    Ldloca         15
+L00599:
+    CallExtern     E0134 argc=1  # System.String System.Int32::ToString()
+L00600:
+    Ldstr          S00031  # "/"
+L00601:
+    Ldloca         16
+L00602:
+    CallExtern     E0134 argc=1  # System.String System.Int32::ToString()
+L00603:
+    CallExtern     E0165 argc=3  # System.String System.String::Concat(System.String, System.String, System.String)
+L00604:
+    Stloc          30
+L00605:
+    Ldloc          15
+L00606:
+    Ldloc          16
+L00607:
+    Bge            L00618
+L00608:
+    Ldloc          18
+L00609:
+    Ldc_I4         0
+L00610:
+    Ble            L00618
+L00611:
+    Ldloc          17
+L00612:
+    Ldc_I4         0
+L00613:
+    Ble            L00618
+L00614:
+    Ldloc          17
+L00615:
+    Ldloc          18
+L00616:
+    Cgt            0
+L00617:
+    Br             L00619
+L00618:
+    Ldc_I4         1
+L00619:
+    Stloc          32
+L00620:
+    Ldloc          32
+L00621:
+    Brtrue         L00635
+L00622:
+    Ldloc          30
+L00623:
+    Ldstr          S00003  # "\n"
+L00624:
+    Ldloc          17
+L00625:
+    Ldc_I4         999
+L00626:
+    Add            0
+L00627:
+    Ldc_I4         1000
+L00628:
+    Div            0
+L00629:
+    Stloc          33
+L00630:
+    Ldloca         33
+L00631:
+    CallExtern     E0134 argc=1  # System.String System.Int32::ToString()
+L00632:
+    Ldstr          S00018  # "s"
+L00633:
+    CallExtern     E0166 argc=4  # System.String System.String::Concat(System.String, System.String, System.String, System.String)
+L00634:
+    Stloc          30
+L00635:
+    Ldloc          15
+L00636:
+    Brfalse        L00650
+L00637:
+    Ldloc          15
+L00638:
+    Ldloc          16
+L00639:
+    Bge            L00645
+L00640:
+    Ldc_R4         bits=0x3f800000  # Giá trị float: 1.0
+L00641:
+    Ldc_R4         bits=0x3f51eb85  # Giá trị float: 0.8199999928474426
+L00642:
+    Ldc_R4         bits=0x3ea3d70a  # Giá trị float: 0.3199999928474426
+L00643:
+    Newobj         E0159 argc=3  # System.Void UnityEngine.Color::.ctor(System.Single, System.Single, System.Single)
+L00644:
+    Br             L00649
+L00645:
+    Ldc_R4         bits=0x3ecccccd  # Giá trị float: 0.4000000059604645
+L00646:
+    Ldc_R4         bits=0x3f800000  # Giá trị float: 1.0
+L00647:
+    Ldc_R4         bits=0x3f266666  # Giá trị float: 0.6499999761581421
+L00648:
+    Newobj         E0159 argc=3  # System.Void UnityEngine.Color::.ctor(System.Single, System.Single, System.Single)
+L00649:
+    Br             L00654
+L00650:
+    Ldc_R4         bits=0x3f800000  # Giá trị float: 1.0
+L00651:
+    Ldc_R4         bits=0x3eb33333  # Giá trị float: 0.3499999940395355
+L00652:
+    Ldc_R4         bits=0x3eb33333  # Giá trị float: 0.3499999940395355
+L00653:
+    Newobj         E0159 argc=3  # System.Void UnityEngine.Color::.ctor(System.Single, System.Single, System.Single)
+L00654:
+    Stloc          31
+L00655:
+    Ldarg          0
+L00656:
+    Ldloc          21
+L00657:
+    Ldc_I4         2
+L00658:
+    Add            0
+L00659:
+    Ldloc          20
+L00660:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00661:
+    Ldloc          9
+L00662:
+    Neg            0
+L00663:
+    Ldc_R4         bits=0x3f59999a  # Giá trị float: 0.8500000238418579
+L00664:
+    Mul            0
+L00665:
+    Newobj         E0058 argc=2  # System.Void UnityEngine.Vector2::.ctor(System.Single, System.Single)
+L00666:
+    CallExtern     E0167 argc=2  # UnityEngine.Vector2 UnityEngine.Vector2::op_Addition(UnityEngine.Vector2, UnityEngine.Vector2)
+L00667:
+    Ldloc          9
+L00668:
+    Ldc_R4         bits=0x3f8ccccd  # Giá trị float: 1.100000023841858
+L00669:
+    Mul            0
+L00670:
+    Ldloc          11
+L00671:
+    Ldloc          30
+L00672:
+    Ldloc          31
+L00673:
+    Ldc_I4         16
+L00674:
+    Call           M00013 argc=8  # Helper
+L00675:
+    Ldloc          12
+L00676:
+    Ldc_I4         1
+L00677:
+    Add            0
+L00678:
+    Stloc          12
+L00679:
+    Ldloc          5
+L00680:
+    Ldc_I4         1
+L00681:
+    Add            0
+L00682:
+    Stloc          5
+L00683:
+    Ldloc          5
+L00684:
+    Ldloc          1
+L00685:
+    Ldlen          0
+L00686:
+    Conv_I4        0
+L00687:
+    Clt            0
+L00688:
+    Stloc          32
+L00689:
+    Ldloc          32
+L00690:
+    Brtrue         L00258
+L00691:
+    Ret            0
+L00692:
+.end

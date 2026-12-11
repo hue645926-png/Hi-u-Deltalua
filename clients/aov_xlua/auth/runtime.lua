@@ -9,6 +9,8 @@ function R.new(config,platform,A,C,J)
  local stopTimer=nil
  local attemptUntil=0
  local lastDiagnostic=nil
+ local menuPhase='idle'
+ local resetting=false
  local last={phase='login',message='Nhập key NVHMOD để đăng nhập.',busy=false}
  local policy=config.runtime or {}
  local maxResumes=policy.max_crypto_resumes or 16
@@ -18,6 +20,23 @@ function R.new(config,platform,A,C,J)
  assert(workBudget>0 and workBudget<=0.002,'NVH_CRYPTO_BUDGET')
 
  local function notify(state)
+  local authorized=client and client.isAuthorized()
+  if config.runtime_menu_required then
+   if not authorized then
+    if menuPhase~='idle'then
+     local ok,reason=platform.menuStop();if not ok then lastDiagnostic=reason end
+     menuPhase='idle'
+    end
+   elseif menuPhase=='idle'then
+    assert(platform.menuStart and platform.menuState and platform.menuStop,'NVH-MENU-PLATFORM')
+    platform.menuStart();menuPhase='loading'
+   end
+   if authorized then
+    local original=state;state={};for k,v in pairs(original)do state[k]=v end
+    if menuPhase~='ready'then state.phase='loading_menu';state.busy=true;state.message='Key hợp lệ. Đang nạp menu Liên Quân…'
+    else state.message='Menu Liên Quân đã sẵn sàng.';state.menu_ready=true end
+   end
+  end
   last=state
   platform.license(state,client and client.isAuthorized(),client and client.configScope())
   local snapshot={}
@@ -37,6 +56,7 @@ function R.new(config,platform,A,C,J)
   clock=platform.clock,wall=platform.wall,transport=platform.transport,run=enqueue,
   deviceProfile=platform.deviceProfile,saveDevice=platform.saveDevice,brand='NVHMOD',
   status=function(state)
+   if resetting then return end
    if not state.busy then attemptUntil=0 end
    if state.phase=='login'and not state.busy then jobs={}end
    notify(state)
@@ -53,10 +73,15 @@ function R.new(config,platform,A,C,J)
   local cancel=stopTimer;stopTimer=nil
   if cancel then cancel()end
  end
- local function reset()
-  platform.cancelRequests()
-  jobs={};activeCoroutine=nil;attemptUntil=0
-  client.logout()
+ local function reset(silent)
+  local previous=resetting;resetting=silent or resetting
+  local ok,reason=pcall(function()
+   platform.cancelRequests()
+   jobs={};activeCoroutine=nil;attemptUntil=0
+   client.logout()
+  end)
+  resetting=previous
+  if not ok then error(reason,0)end
  end
  local function tick()
   if closed then return end
@@ -78,8 +103,15 @@ function R.new(config,platform,A,C,J)
    end
   end
   client.poll()
+  if config.runtime_menu_required and menuPhase=='loading'and client.isAuthorized()then
+   local status=platform.menuState()
+   if status.error then
+    lastDiagnostic=status.error;reset(true)
+    notify({phase='login',message='Không mở được menu Liên Quân: '..tostring(status.error),busy=false})
+   elseif status.ready then menuPhase='ready';notify(client.state())end
+  end
   if attemptUntil>0 and platform.clock()>=attemptUntil then
-   reset()
+   reset(true)
    notify({phase='login',message='Hết thời gian kết nối panel NVHMOD. Vui lòng thử lại.',busy=false})
   end
  end
@@ -89,7 +121,7 @@ function R.new(config,platform,A,C,J)
   local ok,reason=pcall(tick)
   if not ok then
    lastDiagnostic=tostring(reason)
-   reset()
+   reset(true)
    notify({phase='login',message='Lỗi client NVHMOD. Vui lòng mở lại bảng đăng nhập.',busy=false})
   end
   processing=false
@@ -100,7 +132,7 @@ function R.new(config,platform,A,C,J)
   local ok,cancel=pcall(platform.startTick,onTick)
   if not ok or type(cancel)~='function'then
    lastDiagnostic=tostring(cancel)
-   reset()
+   reset(true)
    notify({phase='login',message='Không khởi tạo được bộ xử lý đăng nhập NVHMOD.',busy=false})
    return false
   end

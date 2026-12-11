@@ -1,3 +1,7 @@
+> Lịch sử lỗi v13. V14 đã bổ sung luồng nạp/gỡ runtime và kiểm tra widget/font,
+> dùng bộ nạp gốc + LQFull/Menu34 của chủ. Chưa thử iPad và chưa lấy lại payload
+> remote gốc. Xem `README_VI.md` ở client và `handoff/AOV_V14_RUNTIME_VI.md` ở repo.
+
 # V13: xác thực thành công nhưng không có menu
 
 Người dùng báo ngày 11/12/2026: hiện thông báo `KÍCH HOẠT NVHMOD THÀNH CÔNG`,

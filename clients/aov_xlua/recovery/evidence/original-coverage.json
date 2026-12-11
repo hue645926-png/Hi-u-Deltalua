@@ -1,0 +1,240 @@
+{
+  "original_package_sha256": "38acf5517d64f077b90f221c348bbb4c28d6ed0412f032ae10db865d2833d67e",
+  "authenticated": true,
+  "six_resources_rebuilt_byte_exact": true,
+  "rules": [
+    {
+      "name": "KernelLua.pkg.bytes",
+      "path": "Documents/Resources/1.64.1/KernelLua.pkg.bytes",
+      "bytes": 141856,
+      "sha256": "4c8cdf015464802f3b13e836fccba5431b7a3e90b1c737df63700eefd9e53740",
+      "rebuilt_byte_exact": true
+    },
+    {
+      "name": "TS.pkg.bytes",
+      "path": "Documents/Resources/1.64.1/TS.pkg.bytes",
+      "bytes": 402816,
+      "sha256": "a1e86ace496377ce4f3f80f4acb806b9c4a3b6c4c56f842f9a10c1f448980363",
+      "rebuilt_byte_exact": true
+    },
+    {
+      "name": "HeroSkin_1.bytes",
+      "path": "Documents/Resources/1.64.1/Thanos/HeroSkin_1.bytes",
+      "bytes": 105256,
+      "sha256": "31e511a897503a43eccb5f7a8f2e1c1b6853f5e394655633fa17ffa58d709b7a",
+      "rebuilt_byte_exact": true
+    },
+    {
+      "name": "HeroSkin_2.bytes",
+      "path": "Documents/Resources/1.64.1/Thanos/HeroSkin_2.bytes",
+      "bytes": 16296,
+      "sha256": "8f8b33f3571101a5b8690d605c1c041291c99176d6427368ef3aaf20445ed024",
+      "rebuilt_byte_exact": true
+    },
+    {
+      "name": "HeroSkin_3.bytes",
+      "path": "Documents/Resources/1.64.1/Thanos/HeroSkin_3.bytes",
+      "bytes": 2472,
+      "sha256": "ffa1079ce350ace36d5a420b50baf4b7a39e817083d4911bf29986ef3e6781b2",
+      "rebuilt_byte_exact": true
+    },
+    {
+      "name": "HeroSkin_4.bytes",
+      "path": "Documents/Resources/1.64.1/Thanos/HeroSkin_4.bytes",
+      "bytes": 76376,
+      "sha256": "8b0098577af416c377432fbd3658bc15cca7d7542d7f479b125bdd10aabb80af",
+      "rebuilt_byte_exact": true
+    }
+  ],
+  "ifix_modules": [
+    {
+      "name": "HeroSkin_1",
+      "methods": 42,
+      "plain_bytes": 105234,
+      "opaque_trailer_bytes": 0,
+      "instruction_count": 5192
+    },
+    {
+      "name": "HeroSkin_2",
+      "methods": 6,
+      "plain_bytes": 16283,
+      "opaque_trailer_bytes": 0,
+      "instruction_count": 749
+    },
+    {
+      "name": "HeroSkin_3",
+      "methods": 1,
+      "plain_bytes": 2452,
+      "opaque_trailer_bytes": 0,
+      "instruction_count": 45
+    },
+    {
+      "name": "HeroSkin_4",
+      "methods": 46,
+      "plain_bytes": 76353,
+      "opaque_trailer_bytes": 0,
+      "instruction_count": 4764
+    }
+  ],
+  "ifix_methods": 95,
+  "all_ifix_trailers_empty": true,
+  "packages": [
+    {
+      "name": "KernelLua.pkg.bytes",
+      "entries": 27,
+      "kinds": {
+        "lua": 26,
+        "text_source": 1
+      },
+      "text_sources": [
+        "Lua_Signed/Kernel/Util/RemoteSync_lua.bytes"
+      ]
+    },
+    {
+      "name": "TS.pkg.bytes",
+      "entries": 172,
+      "kinds": {
+        "quickjs": 169,
+        "tdr_binary": 2,
+        "text_source": 1
+      },
+      "text_sources": [
+        "JS/GameScripts/Common/SyncBridge.mjs"
+      ]
+    }
+  ],
+  "quickjs_listings": 169,
+  "quickjs_functions": 2878,
+  "quickjs_instruction_count": 122785,
+  "quickjs_high_level_recompiled": false,
+  "runtime_calls": [
+    {
+      "module": "HeroSkin_1",
+      "vm": 15,
+      "pc_slot": 191,
+      "signature": "XLua.LuaTable XLua.LuaEnv::NewTable()"
+    },
+    {
+      "module": "HeroSkin_1",
+      "vm": 41,
+      "pc_slot": 131,
+      "signature": "System.Net.WebRequest System.Net.WebRequest::Create(System.String)"
+    },
+    {
+      "module": "HeroSkin_1",
+      "vm": 41,
+      "pc_slot": 136,
+      "signature": "System.Void System.Net.WebRequest::set_Method(System.String)"
+    },
+    {
+      "module": "HeroSkin_1",
+      "vm": 41,
+      "pc_slot": 140,
+      "signature": "System.IAsyncResult System.Net.WebRequest::BeginGetResponse(System.AsyncCallback, System.Object)"
+    },
+    {
+      "module": "HeroSkin_1",
+      "vm": 41,
+      "pc_slot": 150,
+      "signature": "System.Void System.Net.WebRequest::Abort()"
+    },
+    {
+      "module": "HeroSkin_1",
+      "vm": 41,
+      "pc_slot": 155,
+      "signature": "System.Net.WebResponse System.Net.WebRequest::EndGetResponse(System.IAsyncResult)"
+    },
+    {
+      "module": "HeroSkin_4",
+      "vm": 16,
+      "pc_slot": 6,
+      "signature": "System.Net.WebRequest System.Net.WebRequest::Create(System.String)"
+    },
+    {
+      "module": "HeroSkin_4",
+      "vm": 16,
+      "pc_slot": 11,
+      "signature": "System.Void System.Net.WebRequest::set_Method(System.String)"
+    },
+    {
+      "module": "HeroSkin_4",
+      "vm": 16,
+      "pc_slot": 14,
+      "signature": "System.Void System.Net.WebRequest::set_Proxy(System.Net.IWebProxy)"
+    },
+    {
+      "module": "HeroSkin_4",
+      "vm": 16,
+      "pc_slot": 16,
+      "signature": "System.Net.WebHeaderCollection System.Net.WebRequest::get_Headers()"
+    },
+    {
+      "module": "HeroSkin_4",
+      "vm": 16,
+      "pc_slot": 24,
+      "signature": "System.IAsyncResult System.Net.WebRequest::BeginGetResponse(System.AsyncCallback, System.Object)"
+    },
+    {
+      "module": "HeroSkin_4",
+      "vm": 16,
+      "pc_slot": 34,
+      "signature": "System.Void System.Net.WebRequest::Abort()"
+    },
+    {
+      "module": "HeroSkin_4",
+      "vm": 16,
+      "pc_slot": 49,
+      "signature": "System.Net.WebResponse System.Net.WebRequest::EndGetResponse(System.IAsyncResult)"
+    },
+    {
+      "module": "HeroSkin_4",
+      "vm": 18,
+      "pc_slot": 285,
+      "signature": "System.Object[] XLua.LuaEnv::DoString(System.Byte[], System.String, XLua.LuaTable)"
+    },
+    {
+      "module": "HeroSkin_4",
+      "vm": 18,
+      "pc_slot": 291,
+      "signature": "System.Object[] XLua.LuaEnv::DoString(System.Byte[], System.String, XLua.LuaTable)"
+    },
+    {
+      "module": "HeroSkin_4",
+      "vm": 18,
+      "pc_slot": 299,
+      "signature": "System.Object[] XLua.LuaEnv::DoString(System.Byte[], System.String, XLua.LuaTable)"
+    },
+    {
+      "module": "HeroSkin_4",
+      "vm": 18,
+      "pc_slot": 360,
+      "signature": "IFix.Core.VirtualMachine IFix.Core.PatchManager::Load(System.IO.Stream, System.Boolean)"
+    },
+    {
+      "module": "HeroSkin_4",
+      "vm": 18,
+      "pc_slot": 406,
+      "signature": "IFix.Core.VirtualMachine IFix.Core.PatchManager::Load(System.IO.Stream, System.Boolean)"
+    },
+    {
+      "module": "HeroSkin_4",
+      "vm": 33,
+      "pc_slot": 69,
+      "signature": "System.Object[] XLua.LuaEnv::DoString(System.Byte[], System.String, XLua.LuaTable)"
+    },
+    {
+      "module": "HeroSkin_4",
+      "vm": 36,
+      "pc_slot": 90,
+      "signature": "System.Object[] XLua.LuaEnv::DoString(System.Byte[], System.String, XLua.LuaTable)"
+    },
+    {
+      "module": "HeroSkin_4",
+      "vm": 40,
+      "pc_slot": 95,
+      "signature": "System.Object[] XLua.LuaEnv::DoString(System.Byte[], System.String, XLua.LuaTable)"
+    }
+  ],
+  "ios_game_executed": false,
+  "scope": "byte completeness and build reproducibility; does not prove absence of arbitrary encrypted behavior or reconstruct unavailable server response bytes"
+}

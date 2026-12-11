@@ -1,0 +1,446 @@
+# HeroSkin_1 · VM 4 · tên vai trò tổng hợp: RefreshHeroInfo
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.PlayerSelectHeroItemView::RefreshHeroInfo(Assets.Scripts.GameSystem.MemberInfo)
+.function M00004
+
+L00000:
+    StackSpace     locals=6 stack=17
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldloca         0
+L00003:
+    Initobj        T0024  # ResData.RES_LANE_TYPE, AovTdr, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00004:
+    Ldc_I4         17512
+L00005:
+    CallExtern     E0013 argc=1  # System.Boolean bq.TsHotfixCommonHelper::CheckNeedHot(System.Int32)
+L00006:
+    Brfalse        L00029
+L00007:
+    Ldc_I4         17512
+L00008:
+    Ldloca         4
+L00009:
+    Ldloca         5
+L00010:
+    Ldarg          0
+L00011:
+    Ldstr          S00167  # "o"
+L00012:
+    Ldarg          1
+L00013:
+    Ldnull         0
+L00014:
+    Ldnull         0
+L00015:
+    Ldnull         0
+L00016:
+    Ldnull         0
+L00017:
+    Ldnull         0
+L00018:
+    Ldnull         0
+L00019:
+    Ldnull         0
+L00020:
+    Ldnull         0
+L00021:
+    Ldnull         0
+L00022:
+    Ldnull         0
+L00023:
+    Ldnull         0
+L00024:
+    CallExtern     E0021 argc=17  # System.Boolean bq.TsHotfixCommonHelper::TryExecuteHotUpdateUnsafe(System.Int32, System.Boolean&, System.Object&, System.Object, System.String, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object)
+L00025:
+    Brfalse        L00029
+L00026:
+    Ldloc          4
+L00027:
+    Brfalse        L00029
+L00028:
+    Ret            0
+L00029:
+    CallExtern     E0022 argc=0  # Assets.Scripts.GameSystem.CHeroSelectNormalSystem Singleton`1<Assets.Scripts.GameSystem.CHeroSelectNormalSystem>::get_instance()
+L00030:
+    Ldarg          1
+L00031:
+    CallExtern     E0023 argc=2  # ResData.RES_LANE_TYPE Assets.Scripts.GameSystem.CHeroSelectNormalSystem::GetMemberRoadType(Assets.Scripts.GameSystem.MemberInfo)
+L00032:
+    Stloc          0
+L00033:
+    Ldarg          1
+L00034:
+    Ldfld          F0003  # CSProtocol.COMDT_CHOICEHERO[] Assets.Scripts.GameSystem.MemberInfo::ChoiceHero
+L00035:
+    Ldc_I4         0
+L00036:
+    Ldelem_Ref     0
+L00037:
+    Ldfld          F0004  # CSProtocol.COMDT_HEROINFO CSProtocol.COMDT_CHOICEHERO::stBaseInfo
+L00038:
+    Ldfld          F0005  # CSProtocol.COMDT_HERO_COMMON_INFO CSProtocol.COMDT_HEROINFO::stCommonInfo
+L00039:
+    Ldfld          F0006  # System.UInt32 CSProtocol.COMDT_HERO_COMMON_INFO::dwHeroID
+L00040:
+    Stloc          1
+L00041:
+    Ldarg          0
+L00042:
+    Ldfld          F0007  # UnityEngine.GameObject Assets.Scripts.GameSystem.PlayerSelectHeroItemView::questionIcon
+L00043:
+    Ldnull         0
+L00044:
+    CallExtern     E0024 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00045:
+    Brfalse        L00052
+L00046:
+    Ldarg          0
+L00047:
+    Ldfld          F0007  # UnityEngine.GameObject Assets.Scripts.GameSystem.PlayerSelectHeroItemView::questionIcon
+L00048:
+    Ldloc          1
+L00049:
+    Ldc_I4         0
+L00050:
+    Ceq            0
+L00051:
+    CallExtern     E0025 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00052:
+    Ldarg          0
+L00053:
+    Ldfld          F0008  # UnityEngine.GameObject Assets.Scripts.GameSystem.PlayerSelectHeroItemView::LaneGo
+L00054:
+    Ldnull         0
+L00055:
+    CallExtern     E0024 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00056:
+    Brfalse        L00061
+L00057:
+    Ldarg          0
+L00058:
+    Ldfld          F0008  # UnityEngine.GameObject Assets.Scripts.GameSystem.PlayerSelectHeroItemView::LaneGo
+L00059:
+    Ldc_I4         0
+L00060:
+    CallExtern     E0025 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00061:
+    Ldarg          0
+L00062:
+    Ldfld          F0009  # UnityEngine.GameObject Assets.Scripts.GameSystem.PlayerSelectHeroItemView::LaneWithoutHeroGo
+L00063:
+    Ldnull         0
+L00064:
+    CallExtern     E0024 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00065:
+    Brfalse        L00070
+L00066:
+    Ldarg          0
+L00067:
+    Ldfld          F0009  # UnityEngine.GameObject Assets.Scripts.GameSystem.PlayerSelectHeroItemView::LaneWithoutHeroGo
+L00068:
+    Ldc_I4         0
+L00069:
+    CallExtern     E0025 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00070:
+    Ldarg          0
+L00071:
+    Ldfld          F0010  # UnityEngine.UI.Image Assets.Scripts.GameSystem.PlayerSelectHeroItemView::HeroIconImage
+L00072:
+    Ldnull         0
+L00073:
+    CallExtern     E0024 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00074:
+    Brfalse        L00082
+L00075:
+    Ldarg          0
+L00076:
+    Ldfld          F0010  # UnityEngine.UI.Image Assets.Scripts.GameSystem.PlayerSelectHeroItemView::HeroIconImage
+L00077:
+    CallExtern     E0026 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00078:
+    Ldloc          1
+L00079:
+    Ldc_I4         0
+L00080:
+    Cgt_Un         0
+L00081:
+    CallExtern     E0025 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00082:
+    Ldarg          0
+L00083:
+    Ldarg          1
+L00084:
+    CallExtern     E0027 argc=2  # System.Void Assets.Scripts.GameSystem.PlayerSelectHeroItemView::RefreshIsPrepare(Assets.Scripts.GameSystem.MemberInfo)
+L00085:
+    Ldloc          1
+L00086:
+    Brfalse        L00105
+L00087:
+    Ldarg          0
+L00088:
+    Ldarg          1
+L00089:
+    CallExtern     E0028 argc=2  # System.Boolean Assets.Scripts.GameSystem.PlayerSelectHeroItemView::SetMowen(Assets.Scripts.GameSystem.MemberInfo)
+L00090:
+    Pop            0
+L00091:
+    Ldarg          0
+L00092:
+    Ldarg          0
+L00093:
+    Ldfld          F0008  # UnityEngine.GameObject Assets.Scripts.GameSystem.PlayerSelectHeroItemView::LaneGo
+L00094:
+    Ldarg          0
+L00095:
+    Ldfld          F0011  # UnityEngine.UI.Image Assets.Scripts.GameSystem.PlayerSelectHeroItemView::LaneImage
+L00096:
+    Ldloc          0
+L00097:
+    CallExtern     E0029 argc=4  # System.Void Assets.Scripts.GameSystem.PlayerSelectHeroItemView::RefreshSelectRoadType(UnityEngine.GameObject, UnityEngine.UI.Image, ResData.RES_LANE_TYPE)
+L00098:
+    Ldarg          0
+L00099:
+    Ldfld          F0010  # UnityEngine.UI.Image Assets.Scripts.GameSystem.PlayerSelectHeroItemView::HeroIconImage
+L00100:
+    Ldarg          1
+L00101:
+    Ldarg          0
+L00102:
+    Ldfld          F0012  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.UI.OLDSYS_CUIComponent::m_belongedFormScript
+L00103:
+    CallExtern     E0030 argc=3  # System.Void Assets.Scripts.GameSystem.CHeroSelectBaseSystem::setHeroSkinImage(UnityEngine.UI.Image, Assets.Scripts.GameSystem.MemberInfo, Assets.Scripts.UI.OLDSYS_CUIFormScript)
+L00104:
+    Br             L00167
+L00105:
+    Ldarg          0
+L00106:
+    Ldfld          F0013  # Assets.LuaAdapter.CUILuaView Assets.Scripts.GameSystem.PlayerSelectHeroItemView::MowenItem
+L00107:
+    CallExtern     E0031 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00108:
+    Brfalse        L00114
+L00109:
+    Ldarg          0
+L00110:
+    Ldfld          F0013  # Assets.LuaAdapter.CUILuaView Assets.Scripts.GameSystem.PlayerSelectHeroItemView::MowenItem
+L00111:
+    CallExtern     E0026 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00112:
+    Ldc_I4         0
+L00113:
+    CallExtern     E0025 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00114:
+    CallExtern     E0032 argc=0  # Assets.Scripts.GameSystem.CHeroSelectBaseSystem Singleton`1<Assets.Scripts.GameSystem.CHeroSelectBaseSystem>::get_instance()
+L00115:
+    CallExtern     E0033 argc=1  # System.Boolean Assets.Scripts.GameSystem.CHeroSelectBaseSystem::IsMobaMode()
+L00116:
+    Brfalse        L00167
+L00117:
+    Ldstr          S00169  # "TNPC_ComputerHead"
+L00118:
+    Ldc_I4         0
+L00119:
+    Ldc_I4         0
+L00120:
+    CallExtern     E0004 argc=3  # System.Boolean bq.ccs::get_settings_value_bool(System.String, System.Boolean, System.Boolean)
+L00121:
+    Brtrue         L00130
+L00122:
+    Ldarg          0
+L00123:
+    Ldarg          0
+L00124:
+    Ldfld          F0009  # UnityEngine.GameObject Assets.Scripts.GameSystem.PlayerSelectHeroItemView::LaneWithoutHeroGo
+L00125:
+    Ldarg          0
+L00126:
+    Ldfld          F0014  # UnityEngine.UI.Image Assets.Scripts.GameSystem.PlayerSelectHeroItemView::LaneWithoutHeroImage
+L00127:
+    Ldloc          0
+L00128:
+    CallExtern     E0029 argc=4  # System.Void Assets.Scripts.GameSystem.PlayerSelectHeroItemView::RefreshSelectRoadType(UnityEngine.GameObject, UnityEngine.UI.Image, ResData.RES_LANE_TYPE)
+L00129:
+    Br             L00167
+L00130:
+    Ldarg          1
+L00131:
+    Ldfld          F0015  # System.UInt32 Assets.Scripts.GameSystem.MemberInfo::RoomMemberType
+L00132:
+    Ldc_I4         2
+L00133:
+    Bne_Un         L00160
+L00134:
+    CallExtern     E0034 argc=0  # Assets.Scripts.GameSystem.CHeroSelectBaseSystem Singleton`1<Assets.Scripts.GameSystem.CHeroSelectBaseSystem>::get_instance()
+L00135:
+    CallExtern     E0035 argc=1  # Assets.Scripts.GameSystem.RoomInfo Assets.Scripts.GameSystem.CHeroSelectBaseSystem::get_roomInfo()
+L00136:
+    Ldfld          F0016  # Assets.Scripts.GameSystem.RoomAttrib Assets.Scripts.GameSystem.RoomInfo::roomAttrib
+L00137:
+    Ldfld          F0017  # System.Boolean Assets.Scripts.GameSystem.RoomAttrib::bWarmBattle
+L00138:
+    Brtrue         L00160
+L00139:
+    Ldarg          0
+L00140:
+    Ldfld          F0010  # UnityEngine.UI.Image Assets.Scripts.GameSystem.PlayerSelectHeroItemView::HeroIconImage
+L00141:
+    Ldsfld         F0018  # System.String Assets.Scripts.UI.CUIUtility::s_Sprite_System_HeroSelect_Dir
+L00142:
+    Ldstr          S00072  # "Img_ComputerHead"
+L00143:
+    CallExtern     E0011 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00144:
+    CallExtern     E0036 argc=2  # System.Void Assets.Scripts.UI.ImageExtension::SetSprite(UnityEngine.UI.Image, System.String)
+L00145:
+    Ldarg          0
+L00146:
+    Ldfld          F0010  # UnityEngine.UI.Image Assets.Scripts.GameSystem.PlayerSelectHeroItemView::HeroIconImage
+L00147:
+    Ldnull         0
+L00148:
+    CallExtern     E0024 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00149:
+    Brfalse        L00155
+L00150:
+    Ldarg          0
+L00151:
+    Ldfld          F0010  # UnityEngine.UI.Image Assets.Scripts.GameSystem.PlayerSelectHeroItemView::HeroIconImage
+L00152:
+    CallExtern     E0026 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00153:
+    Ldc_I4         1
+L00154:
+    CallExtern     E0025 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00155:
+    Ldarg          0
+L00156:
+    Ldfld          F0007  # UnityEngine.GameObject Assets.Scripts.GameSystem.PlayerSelectHeroItemView::questionIcon
+L00157:
+    Ldc_I4         0
+L00158:
+    CallExtern     E0025 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00159:
+    Br             L00167
+L00160:
+    Ldarg          0
+L00161:
+    Ldarg          0
+L00162:
+    Ldfld          F0009  # UnityEngine.GameObject Assets.Scripts.GameSystem.PlayerSelectHeroItemView::LaneWithoutHeroGo
+L00163:
+    Ldarg          0
+L00164:
+    Ldfld          F0014  # UnityEngine.UI.Image Assets.Scripts.GameSystem.PlayerSelectHeroItemView::LaneWithoutHeroImage
+L00165:
+    Ldloc          0
+L00166:
+    CallExtern     E0029 argc=4  # System.Void Assets.Scripts.GameSystem.PlayerSelectHeroItemView::RefreshSelectRoadType(UnityEngine.GameObject, UnityEngine.UI.Image, ResData.RES_LANE_TYPE)
+L00167:
+    Ldarg          0
+L00168:
+    Ldfld          F0008  # UnityEngine.GameObject Assets.Scripts.GameSystem.PlayerSelectHeroItemView::LaneGo
+L00169:
+    Ldnull         0
+L00170:
+    CallExtern     E0024 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00171:
+    Brfalse        L00176
+L00172:
+    Ldarg          0
+L00173:
+    Ldfld          F0008  # UnityEngine.GameObject Assets.Scripts.GameSystem.PlayerSelectHeroItemView::LaneGo
+L00174:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.GameObject::get_activeSelf()
+L00175:
+    Br             L00177
+L00176:
+    Ldc_I4         0
+L00177:
+    Stloc          2
+L00178:
+    Ldarg          0
+L00179:
+    Ldfld          F0009  # UnityEngine.GameObject Assets.Scripts.GameSystem.PlayerSelectHeroItemView::LaneWithoutHeroGo
+L00180:
+    Ldnull         0
+L00181:
+    CallExtern     E0024 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00182:
+    Brfalse        L00187
+L00183:
+    Ldarg          0
+L00184:
+    Ldfld          F0009  # UnityEngine.GameObject Assets.Scripts.GameSystem.PlayerSelectHeroItemView::LaneWithoutHeroGo
+L00185:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.GameObject::get_activeSelf()
+L00186:
+    Br             L00188
+L00187:
+    Ldc_I4         0
+L00188:
+    Stloc          3
+L00189:
+    Ldarg          0
+L00190:
+    Ldfld          F0019  # System.Boolean Assets.Scripts.GameSystem.PlayerSelectHeroItemView::last_afterShow
+L00191:
+    Ldloc          2
+L00192:
+    Beq            L00201
+L00193:
+    Ldarg          0
+L00194:
+    Ldfld          F0020  # System.Boolean Assets.Scripts.GameSystem.PlayerSelectHeroItemView::last_beforeShow
+L00195:
+    Ldloc          3
+L00196:
+    Beq            L00201
+L00197:
+    Ldarg          0
+L00198:
+    Ldc_I4         1
+L00199:
+    Stfld          F0021  # System.Boolean Assets.Scripts.GameSystem.PlayerSelectHeroItemView::replayRoadConflictTag
+L00200:
+    Br             L00204
+L00201:
+    Ldarg          0
+L00202:
+    Ldc_I4         0
+L00203:
+    Stfld          F0021  # System.Boolean Assets.Scripts.GameSystem.PlayerSelectHeroItemView::replayRoadConflictTag
+L00204:
+    Ldarg          0
+L00205:
+    Ldloc          2
+L00206:
+    Stfld          F0019  # System.Boolean Assets.Scripts.GameSystem.PlayerSelectHeroItemView::last_afterShow
+L00207:
+    Ldarg          0
+L00208:
+    Ldloc          3
+L00209:
+    Stfld          F0020  # System.Boolean Assets.Scripts.GameSystem.PlayerSelectHeroItemView::last_beforeShow
+L00210:
+    Ldarg          0
+L00211:
+    Ldarg          1
+L00212:
+    CallExtern     E0038 argc=2  # System.Void Assets.Scripts.GameSystem.PlayerSelectHeroItemView::SetHeroName(Assets.Scripts.GameSystem.MemberInfo)
+L00213:
+    Ldarg          0
+L00214:
+    Ldfld          F0022  # System.Boolean Assets.Scripts.GameSystem.PlayerSelectHeroItemView::needRefreshBattleGuessIcon
+L00215:
+    Brfalse        L00218
+L00216:
+    Ldarg          0
+L00217:
+    CallExtern     E0039 argc=1  # System.Void Assets.Scripts.GameSystem.PlayerSelectHeroItemView::SetBattleGuessIconImg()
+L00218:
+    Ret            0
+L00219:
+.end

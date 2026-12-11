@@ -1,5 +1,11 @@
 # NVHMOD — đọc trước khi tiếp tục
 
+**AOV v14 hiện tại (11/12/2026):** đã dựng candidate `.5013` với VM18 gốc và
+runtime LQFull/Menu34 của chủ; 77 test và smoke production AOV đạt. Chưa thử
+iPad, chưa thu được menu remote gốc; hai tab còn placeholder. Đọc
+[handoff/AOV_V14_RUNTIME_VI.md](handoff/AOV_V14_RUNTIME_VI.md).
+Các đoạn v13 ngay bên dưới là lịch sử chẩn đoán trước khi dựng v14.
+
 **Bổ sung AOV XLua, 11/12/2026:** nhánh `aov-xlua-login-v1` có module login
 Liên Quân riêng ở `src/aov_xlua.mjs` và client v13 ở `clients/aov_xlua/`.
 Đọc [handoff/AOV_XLUA_VI.md](handoff/AOV_XLUA_VI.md) trước khi tiếp tục.

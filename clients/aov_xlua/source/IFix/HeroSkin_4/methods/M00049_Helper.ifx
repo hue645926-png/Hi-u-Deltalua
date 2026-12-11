@@ -1,0 +1,61 @@
+# HeroSkin_4 · VM 49 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00049
+
+.handler kind=0 type=T0014 try=L00007:L00013 body=L00013:L00014
+.handler kind=0 type=T0014 try=L00014:L00020 body=L00020:L00021
+L00000:
+    StackSpace     locals=1 stack=2
+L00001:
+    Ldnull         0
+L00002:
+    Stloc          0
+L00003:
+    Ldnull         0
+L00004:
+    Stsfld         A0001  # Virtual static field; slot = -(operand+1)
+L00005:
+    Ldnull         0
+L00006:
+    Stsfld         A0002  # Virtual static field; slot = -(operand+1)
+L00007:
+    Ldtype         T0087  # IFix.ILFixInterfaceBridge, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00008:
+    CallExtern     E0129 argc=1  # System.Reflection.Assembly System.Type::get_Assembly()
+L00009:
+    CallExtern     E0130 argc=1  # System.Void IFix.Core.PatchManager::Unload(System.Reflection.Assembly)
+L00010:
+    Ldstr          S00212  # "0NssDkZf1B9jSUZpeC5JTEZpeEludGVyZmFjZUJyaWRnZSwgUHJvamVjdC5QbHVnaW5zX2QsIFZlcnNpb249MS4wLjAuMCwgQ3VsdHVyZT1uZXV0cmFsLCBQdWJsaWNLZXlUb2tlbj1udWxsQwAAAGNJRml4LklMRml4SW50ZXJmYWNlQnJpZGdlLCBQcm9qZWN0LlBsdWdpbnNfZCwgVmVyc2l
+L00011:
+    Call           M00050 argc=1  # Helper
+L00012:
+    Br             L00014
+L00013:
+    Stloc          0
+L00014:
+    Ldtype         T0088  # IFix.ILFixInterfaceBridge, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00015:
+    CallExtern     E0129 argc=1  # System.Reflection.Assembly System.Type::get_Assembly()
+L00016:
+    CallExtern     E0130 argc=1  # System.Void IFix.Core.PatchManager::Unload(System.Reflection.Assembly)
+L00017:
+    Ldstr          S00213  # "0NssDkZf1B9bSUZpeC5JTEZpeEludGVyZmFjZUJyaWRnZSwgUHJvamVjdF9kLCBWZXJzaW9uPTAuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49bnVsbDcBAABbSUZpeC5JTEZpeEludGVyZmFjZUJyaWRnZSwgUHJvamVjdF9kLCBWZXJzaW9uPTAuMC4wLjAsIEN1bHR
+L00018:
+    Call           M00050 argc=1  # Helper
+L00019:
+    Br             L00021
+L00020:
+    Stloc          0
+L00021:
+    Ldloc          0
+L00022:
+    Brfalse        L00025
+L00023:
+    Ldloc          0
+L00024:
+    Throw          0
+L00025:
+    Ret            0
+L00026:
+.end

@@ -1,0 +1,366 @@
+# HeroSkin_2 · VM 12 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00012
+
+.handler kind=2 type=none try=L00034:L00172 body=L00172:L00177
+L00000:
+    StackSpace     locals=17 stack=5
+L00001:
+    Ldloca         1
+L00002:
+    Initobj        T0106  # UnityEngine.Rect, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00003:
+    Ldloca         14
+L00004:
+    Initobj        T0078  # UnityEngine.Color, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00005:
+    Ldarg          0
+L00006:
+    CallExtern     E0136 argc=1  # UnityEngine.Texture2D UnityEngine.Sprite::get_texture()
+L00007:
+    Stloc          0
+L00008:
+    Ldarg          0
+L00009:
+    CallExtern     E0137 argc=1  # UnityEngine.Rect UnityEngine.Sprite::get_textureRect()
+L00010:
+    Stloc          1
+L00011:
+    Ldc_I4         1
+L00012:
+    Ldloca         1
+L00013:
+    CallExtern     E0138 argc=1  # System.Single UnityEngine.Rect::get_width()
+L00014:
+    CallExtern     E0139 argc=1  # System.Int32 UnityEngine.Mathf::RoundToInt(System.Single)
+L00015:
+    CallExtern     E0140 argc=2  # System.Int32 UnityEngine.Mathf::Max(System.Int32, System.Int32)
+L00016:
+    Stloc          2
+L00017:
+    Ldc_I4         1
+L00018:
+    Ldloca         1
+L00019:
+    CallExtern     E0141 argc=1  # System.Single UnityEngine.Rect::get_height()
+L00020:
+    CallExtern     E0139 argc=1  # System.Int32 UnityEngine.Mathf::RoundToInt(System.Single)
+L00021:
+    CallExtern     E0140 argc=2  # System.Int32 UnityEngine.Mathf::Max(System.Int32, System.Int32)
+L00022:
+    Stloc          3
+L00023:
+    CallExtern     E0142 argc=0  # UnityEngine.RenderTexture UnityEngine.RenderTexture::get_active()
+L00024:
+    Stloc          4
+L00025:
+    Ldloc          0
+L00026:
+    CallExtern     E0143 argc=1  # System.Int32 UnityEngine.Texture::get_width()
+L00027:
+    Ldloc          0
+L00028:
+    CallExtern     E0144 argc=1  # System.Int32 UnityEngine.Texture::get_height()
+L00029:
+    Ldc_I4         0
+L00030:
+    CallExtern     E0145 argc=3  # UnityEngine.RenderTexture UnityEngine.RenderTexture::GetTemporary(System.Int32, System.Int32, System.Int32)
+L00031:
+    Stloc          5
+L00032:
+    Ldnull         0
+L00033:
+    Stloc          6
+L00034:
+    Ldloc          0
+L00035:
+    Ldloc          5
+L00036:
+    CallExtern     E0146 argc=2  # System.Void UnityEngine.Graphics::Blit(UnityEngine.Texture, UnityEngine.RenderTexture)
+L00037:
+    Ldloc          5
+L00038:
+    CallExtern     E0147 argc=1  # System.Void UnityEngine.RenderTexture::set_active(UnityEngine.RenderTexture)
+L00039:
+    Ldloc          2
+L00040:
+    Ldloc          3
+L00041:
+    Ldc_I4         4
+L00042:
+    Ldc_I4         0
+L00043:
+    Newobj         E0148 argc=4  # System.Void UnityEngine.Texture2D::.ctor(System.Int32, System.Int32, UnityEngine.TextureFormat, System.Boolean)
+L00044:
+    Stloc          6
+L00045:
+    Ldloc          6
+L00046:
+    Ldc_I4         1
+L00047:
+    CallExtern     E0119 argc=2  # System.Void UnityEngine.Texture::set_filterMode(UnityEngine.FilterMode)
+L00048:
+    Ldloc          6
+L00049:
+    Ldc_I4         1
+L00050:
+    CallExtern     E0120 argc=2  # System.Void UnityEngine.Texture::set_wrapMode(UnityEngine.TextureWrapMode)
+L00051:
+    Ldloc          6
+L00052:
+    Ldloc          1
+L00053:
+    Ldc_I4         0
+L00054:
+    Ldc_I4         0
+L00055:
+    CallExtern     E0149 argc=4  # System.Void UnityEngine.Texture2D::ReadPixels(UnityEngine.Rect, System.Int32, System.Int32)
+L00056:
+    Ldloc          6
+L00057:
+    CallExtern     E0150 argc=1  # UnityEngine.Color[] UnityEngine.Texture2D::GetPixels()
+L00058:
+    Stloc          7
+L00059:
+    Ldc_I4         0
+L00060:
+    Stloc          8
+L00061:
+    Br             L00144
+L00062:
+    Ldc_I4         0
+L00063:
+    Stloc          9
+L00064:
+    Br             L00134
+L00065:
+    Ldloc          9
+L00066:
+    Conv_R4        0
+L00067:
+    Ldc_R4         bits=0x3f000000  # Giá trị float: 0.5
+L00068:
+    Add            0
+L00069:
+    Ldc_R4         bits=0x40000000  # Giá trị float: 2.0
+L00070:
+    Mul            0
+L00071:
+    Ldloc          2
+L00072:
+    Conv_R4        0
+L00073:
+    Div            0
+L00074:
+    Ldc_R4         bits=0x3f800000  # Giá trị float: 1.0
+L00075:
+    Sub            0
+L00076:
+    Stloc          10
+L00077:
+    Ldloc          8
+L00078:
+    Conv_R4        0
+L00079:
+    Ldc_R4         bits=0x3f000000  # Giá trị float: 0.5
+L00080:
+    Add            0
+L00081:
+    Ldc_R4         bits=0x40000000  # Giá trị float: 2.0
+L00082:
+    Mul            0
+L00083:
+    Ldloc          3
+L00084:
+    Conv_R4        0
+L00085:
+    Div            0
+L00086:
+    Ldc_R4         bits=0x3f800000  # Giá trị float: 1.0
+L00087:
+    Sub            0
+L00088:
+    Stloc          11
+L00089:
+    Ldc_R4         bits=0x3f800000  # Giá trị float: 1.0
+L00090:
+    Ldloc          10
+L00091:
+    Ldloc          10
+L00092:
+    Mul            0
+L00093:
+    Ldloc          11
+L00094:
+    Ldloc          11
+L00095:
+    Mul            0
+L00096:
+    Add            0
+L00097:
+    CallExtern     E0121 argc=1  # System.Single UnityEngine.Mathf::Sqrt(System.Single)
+L00098:
+    Sub            0
+L00099:
+    Ldloc          2
+L00100:
+    Ldloc          3
+L00101:
+    CallExtern     E0151 argc=2  # System.Int32 UnityEngine.Mathf::Min(System.Int32, System.Int32)
+L00102:
+    Conv_R4        0
+L00103:
+    Mul            0
+L00104:
+    Ldc_R4         bits=0x3f000000  # Giá trị float: 0.5
+L00105:
+    Mul            0
+L00106:
+    CallExtern     E0122 argc=1  # System.Single UnityEngine.Mathf::Clamp01(System.Single)
+L00107:
+    Stloc          12
+L00108:
+    Ldloc          8
+L00109:
+    Ldloc          2
+L00110:
+    Mul            0
+L00111:
+    Ldloc          9
+L00112:
+    Add            0
+L00113:
+    Stloc          13
+L00114:
+    Ldloc          7
+L00115:
+    Ldloc          13
+L00116:
+    Ldelema        78
+L00117:
+    Ldobj          T0078  # UnityEngine.Color, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00118:
+    Stloc          14
+L00119:
+    Ldloca         14
+L00120:
+    Dup            0
+L00121:
+    Ldfld          F0030  # System.Single UnityEngine.Color::a
+L00122:
+    Ldloc          12
+L00123:
+    Mul            0
+L00124:
+    Stfld          F0030  # System.Single UnityEngine.Color::a
+L00125:
+    Ldloc          7
+L00126:
+    Ldloc          13
+L00127:
+    Ldelema        78
+L00128:
+    Ldloc          14
+L00129:
+    Stobj          T0078  # UnityEngine.Color, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00130:
+    Ldloc          9
+L00131:
+    Ldc_I4         1
+L00132:
+    Add            0
+L00133:
+    Stloc          9
+L00134:
+    Ldloc          9
+L00135:
+    Ldloc          2
+L00136:
+    Clt            0
+L00137:
+    Stloc          16
+L00138:
+    Ldloc          16
+L00139:
+    Brtrue         L00065
+L00140:
+    Ldloc          8
+L00141:
+    Ldc_I4         1
+L00142:
+    Add            0
+L00143:
+    Stloc          8
+L00144:
+    Ldloc          8
+L00145:
+    Ldloc          3
+L00146:
+    Clt            0
+L00147:
+    Stloc          16
+L00148:
+    Ldloc          16
+L00149:
+    Brtrue         L00062
+L00150:
+    Ldloc          6
+L00151:
+    Ldloc          7
+L00152:
+    CallExtern     E0152 argc=2  # System.Void UnityEngine.Texture2D::SetPixels(UnityEngine.Color[])
+L00153:
+    Ldloc          6
+L00154:
+    Ldc_I4         0
+L00155:
+    Ldc_I4         0
+L00156:
+    CallExtern     E0124 argc=3  # System.Void UnityEngine.Texture2D::Apply(System.Boolean, System.Boolean)
+L00157:
+    Ldloc          6
+L00158:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00159:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00160:
+    Ldloc          2
+L00161:
+    Conv_R4        0
+L00162:
+    Ldloc          3
+L00163:
+    Conv_R4        0
+L00164:
+    Newobj         E0125 argc=4  # System.Void UnityEngine.Rect::.ctor(System.Single, System.Single, System.Single, System.Single)
+L00165:
+    Ldc_R4         bits=0x3f000000  # Giá trị float: 0.5
+L00166:
+    Ldc_R4         bits=0x3f000000  # Giá trị float: 0.5
+L00167:
+    Newobj         E0058 argc=2  # System.Void UnityEngine.Vector2::.ctor(System.Single, System.Single)
+L00168:
+    CallExtern     E0126 argc=3  # UnityEngine.Sprite UnityEngine.Sprite::Create(UnityEngine.Texture2D, UnityEngine.Rect, UnityEngine.Vector2)
+L00169:
+    Stloc          15
+L00170:
+    Leave          L00177  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00171:
+    Br             L00172
+L00172:
+    Ldloc          4
+L00173:
+    CallExtern     E0147 argc=1  # System.Void UnityEngine.RenderTexture::set_active(UnityEngine.RenderTexture)
+L00174:
+    Ldloc          5
+L00175:
+    CallExtern     E0153 argc=1  # System.Void UnityEngine.RenderTexture::ReleaseTemporary(UnityEngine.RenderTexture)
+L00176:
+    Endfinally     -1
+L00177:
+    Ldloc          15
+L00178:
+    Ret            1
+L00179:
+.end

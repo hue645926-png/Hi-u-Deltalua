@@ -1,0 +1,156 @@
+# HeroSkin_1 · VM 22 · tên vai trò tổng hợp: ShowAllyInfo
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.BanPickPlayerItemView::ShowAllyInfo()
+.function M00022
+
+L00000:
+    StackSpace     locals=7 stack=6
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    CallExtern     E0005 argc=0  # Assets.Scripts.GameSystem.CRoleInfoManager Singleton`1<Assets.Scripts.GameSystem.CRoleInfoManager>::GetInstance()
+L00003:
+    Stloc          0
+L00004:
+    Ldloc          0
+L00005:
+    Brtrue         L00008
+L00006:
+    Ldnull         0
+L00007:
+    Br             L00010
+L00008:
+    Ldloc          0
+L00009:
+    CallExtern     E0006 argc=1  # Assets.Scripts.GameSystem.CRoleInfo Assets.Scripts.GameSystem.CRoleInfoManager::GetMasterRoleInfo()
+L00010:
+    Stloc          1
+L00011:
+    Ldloc          1
+L00012:
+    Brtrue         L00016
+L00013:
+    Ldc_I4         0
+L00014:
+    Conv_I8        0
+L00015:
+    Br             L00018
+L00016:
+    Ldloc          1
+L00017:
+    CallExtern     E0468 argc=1  # System.UInt64 Assets.Scripts.GameSystem.CRoleInfo::get_playerUllUID()
+L00018:
+    Stloc          2
+L00019:
+    Ldc_I4         0
+L00020:
+    Conv_I8        0
+L00021:
+    Stloc          3
+L00022:
+    Ldc_I4         0
+L00023:
+    Stloc          4
+L00024:
+    Ldarg          0
+L00025:
+    Ldfld          F0116  # Assets.Scripts.GameSystem.MemberInfo Assets.Scripts.GameSystem.BanPickPlayerItemView::teamMemberInfo
+L00026:
+    Ldnull         0
+L00027:
+    Ceq            0
+L00028:
+    Stloc          6
+L00029:
+    Ldloc          6
+L00030:
+    Brtrue         L00040
+L00031:
+    Ldarg          0
+L00032:
+    Ldfld          F0116  # Assets.Scripts.GameSystem.MemberInfo Assets.Scripts.GameSystem.BanPickPlayerItemView::teamMemberInfo
+L00033:
+    Ldfld          F0117  # System.UInt64 Assets.Scripts.GameSystem.MemberInfo::ullUid
+L00034:
+    Stloc          3
+L00035:
+    Ldarg          0
+L00036:
+    Ldfld          F0116  # Assets.Scripts.GameSystem.MemberInfo Assets.Scripts.GameSystem.BanPickPlayerItemView::teamMemberInfo
+L00037:
+    Ldfld          F0118  # System.Int32 Assets.Scripts.GameSystem.MemberInfo::iLogicWorldID
+L00038:
+    Stloc          4
+L00039:
+    Br             L00043
+L00040:
+    Ldarg          0
+L00041:
+    Ldfld          F0119  # System.UInt64 Assets.Scripts.GameSystem.BanPickPlayerItemView::PlayerUUid
+L00042:
+    Stloc          3
+L00043:
+    Ldloc          3
+L00044:
+    Ldc_I4         0
+L00045:
+    Conv_I8        0
+L00046:
+    Beq            L00053
+L00047:
+    Ldloc          3
+L00048:
+    Ldloc          2
+L00049:
+    Ceq            0
+L00050:
+    Ldc_I4         0
+L00051:
+    Ceq            0
+L00052:
+    Br             L00054
+L00053:
+    Ldc_I4         0
+L00054:
+    Stloc          6
+L00055:
+    Ldloc          6
+L00056:
+    Brtrue         L00058
+L00057:
+    Br             L00073
+L00058:
+    CallExtern     E0469 argc=0  # IPlayerSystem Assets.Scripts.GameSystem.UISys::get_CPlayerInfoSystems()
+L00059:
+    Stloc          5
+L00060:
+    Ldloc          5
+L00061:
+    Ldnull         0
+L00062:
+    Ceq            0
+L00063:
+    Stloc          6
+L00064:
+    Ldloc          6
+L00065:
+    Brtrue         L00073
+L00066:
+    Ldloc          5
+L00067:
+    Ldloc          3
+L00068:
+    Ldloc          4
+L00069:
+    Ldc_I4         0
+L00070:
+    Ldc_I4         99
+L00071:
+    Ldc_I4         0
+L00072:
+    CallExtern     E0470 argc=6  # System.Void IPlayerSystem::ShowPlayerDetailInfo(System.UInt64, System.Int32, Assets.Scripts.GameSystem.CPlayerInfoSystemType+DetailPlayerInfoSource, System.Int32, System.Int32)
+L00073:
+    Ret            0
+L00074:
+.end

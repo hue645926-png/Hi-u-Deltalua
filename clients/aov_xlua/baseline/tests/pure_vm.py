@@ -24,6 +24,7 @@ class PureVM:
  def initial_locals(self,count):return [None]*count
  def exception_matches(self,handler,exc):return True
  def cast(self,value,typeid):return value
+ def type_value(self,typeid):return self.patch['types'][typeid]
  def external(self,index,args):
   info=self.signatures[index];owner,name=info['owner'],info['name']
   if owner=='System.String':
@@ -61,7 +62,7 @@ class PureVM:
    return b''.join(v.to_bytes(2,'little')for v in args[0]).decode('utf-16-le',errors='surrogatepass')
   raise NotImplementedError(info.get('signature',str(info)))
  def run(self,bid,args,limit=1000000):
-  rows=records(self.patch['blocks'][bid],NAMES);code={x['pc']:x for x in rows};pc=0;stack=[];locals=[]
+  rows=records(self.patch['blocks'][bid],NAMES);code={x['pc']:x for x in rows};pc=0;stack=[];locals=[];leave_point=0
   def popargs(count):
    if not count:return []
    value=stack[-count:];del stack[-count:];return value
@@ -75,12 +76,14 @@ class PureVM:
     elif name=='Ldloc':push(locals[arg])
     elif name=='Stloc':locals[arg]=stack.pop()
     elif name=='Ldloca':push(Ref(locals,arg))
+    elif name.startswith('Ldind_'):push(stack.pop().get())
     elif name=='Initobj':stack.pop().set(None)
     elif name=='Ldsfld':
      assert arg<0;push(self.static_fields[~arg])
     elif name=='Stsfld':
      assert arg<0;self.static_fields[~arg]=stack.pop()
     elif name=='Ldstr':push(self.patch['strings'][arg])
+    elif name=='Ldtype':push(self.type_value(arg))
     elif name=='Ldnull':push(None)
     elif name=='Ldc_I4':push(arg)
     elif name=='Ldc_I8':push(row['value'])
@@ -96,6 +99,14 @@ class PureVM:
     elif name.startswith('Stind_'):
      value,ref=stack.pop(),stack.pop();ref.set(value)
     elif name=='Br':nextpc=pc+arg
+    elif name=='Leave':leave_point=arg
+    elif name=='Endfinally':
+     if leave_point==0:raise stack.pop()
+     if arg==-1:nextpc=leave_point;leave_point=0
+     else:
+      handler=self.patch['blocks'][bid]['handlers'][arg]
+      if handler[2]<=leave_point<handler[3]:nextpc=leave_point;leave_point=0
+      else:nextpc=handler[4]
     elif name=='Brtrue':
      if stack.pop():nextpc=pc+arg
     elif name=='Brfalse':
@@ -125,9 +136,9 @@ class PureVM:
      else:push(value)
     elif name=='Conv_U1':push(stack.pop()&255)
     elif name=='Conv_U4':push(stack.pop()&0xffffffff)
-    elif name=='Conv_U8':push(stack.pop()&0xffffffffffffffff)
+    elif name in ('Conv_U8','Conv_U'):push(stack.pop()&0xffffffffffffffff)
     elif name=='Conv_I8':
-     value=stack.pop()&0xffffffffffffffff;push(value if value<0x8000000000000000 else value-0x10000000000000000)
+     value=int(stack.pop())&0xffffffffffffffff;push(value if value<0x8000000000000000 else value-0x10000000000000000)
     elif name=='Castclass':push(self.cast(stack.pop(),arg))
     elif name in ('Conv_I4','Nop','Box'):pass
     elif name=='Call':
@@ -139,12 +150,13 @@ class PureVM:
      values=popargs((arg&0xffffffff)>>16);result=self.external(arg&65535,values);info=self.signatures[arg&65535]
      if name=='Newobj'or info['return_type']!='System.Void':push(result)
     elif name=='Ret':return stack.pop()if arg else None
+    elif name=='Throw':raise stack.pop()
     elif name=='Pop':stack.pop()
     else:raise NotImplementedError((bid,pc,name))
    except ManagedError as exc:
-    handlers=[h for h in self.patch['blocks'][bid]['handlers']if h[0]==0 and h[2]<=pc<h[3]and self.exception_matches(h,exc)]
+    handlers=[h for h in self.patch['blocks'][bid]['handlers']if h[2]<=pc<h[3]and(h[0]==2 or h[0]==0 and self.exception_matches(h,exc))]
     if not handlers:raise
     handler=min(handlers,key=lambda h:h[3]-h[2])
-    stack=[exc];nextpc=handler[4]
+    stack=[exc];nextpc=handler[4];leave_point=0
    pc=nextpc
   raise RuntimeError('VM_STEP_LIMIT')

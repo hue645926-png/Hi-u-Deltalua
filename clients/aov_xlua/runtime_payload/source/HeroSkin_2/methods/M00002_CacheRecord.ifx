@@ -1,0 +1,430 @@
+# HeroSkin_2 · VM 2 · tên vai trò tổng hợp: CacheRecord
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void NucleusDrive.Logic.LGameReplayModule::CacheRecord(CSProtocol.CSPkg)
+.function M00002
+
+L00000:
+    StackSpace     locals=4 stack=8
+L00001:
+    Call           M00020 argc=0  # Helper
+L00002:
+    Ldloca         1
+L00003:
+    Initobj        T0001  # tsf4g_tdr_csharp.TdrError+ErrorType, AovTdr, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00004:
+    Ldarg          0
+L00005:
+    CallExtern     E0010 argc=1  # NucleusDrive.Logic.LFramework NucleusDrive.Logic.LFrameworkModule::get_framework()
+L00006:
+    CallExtern     E0014 argc=1  # NucleusDrive.Logic.LGameReplayModule NucleusDrive.Logic.LFramework::get_lGameReplayModule()
+L00007:
+    CallExtern     E0015 argc=1  # System.Boolean NucleusDrive.Logic.LGameReplayModule::IsGameReplayOpen()
+L00008:
+    Brtrue         L00012
+L00009:
+    Ldarg          0
+L00010:
+    CallExtern     E0016 argc=1  # System.Void NucleusDrive.Logic.LGameReplayModule::ClearRecord()
+L00011:
+    Ret            0
+L00012:
+    Ldarg          0
+L00013:
+    CallExtern     E0017 argc=1  # System.Boolean NucleusDrive.Logic.LGameReplayModule::get_IsReplaying()
+L00014:
+    Brfalse        L00016
+L00015:
+    Ret            0
+L00016:
+    Ldarg          1
+L00017:
+    Ldfld          F0006  # CSProtocol.CSPkgHead CSProtocol.CSPkg::stPkgHead
+L00018:
+    Ldfld          F0007  # System.UInt32 CSProtocol.CSPkgHead::dwMsgID
+L00019:
+    Ldc_I4         1075
+L00020:
+    Bne_Un         L00027
+L00021:
+    Ldarg          0
+L00022:
+    Ldarg          1
+L00023:
+    Ldfld          F0008  # CSProtocol.CSPkgBody CSProtocol.CSPkg::stPkgData
+L00024:
+    CallExtern     E0018 argc=1  # CSProtocol.SCPKG_MULTGAME_BEGINLOAD CSProtocol.CSPkgBody::get_stMultGameBeginLoad()
+L00025:
+    CallExtern     E0019 argc=2  # System.Void NucleusDrive.Logic.LGameReplayModule::BeginRecord(CSProtocol.SCPKG_MULTGAME_BEGINLOAD)
+L00026:
+    Br             L00037
+L00027:
+    Ldarg          1
+L00028:
+    Ldfld          F0006  # CSProtocol.CSPkgHead CSProtocol.CSPkg::stPkgHead
+L00029:
+    Ldfld          F0007  # System.UInt32 CSProtocol.CSPkgHead::dwMsgID
+L00030:
+    Ldc_I4         1051
+L00031:
+    Bne_Un         L00037
+L00032:
+    Ldarg          0
+L00033:
+    Ldarg          1
+L00034:
+    Ldfld          F0008  # CSProtocol.CSPkgBody CSProtocol.CSPkg::stPkgData
+L00035:
+    CallExtern     E0020 argc=1  # CSProtocol.SCPKG_STARTSINGLEGAMERSP CSProtocol.CSPkgBody::get_stStartSingleGameRsp()
+L00036:
+    CallExtern     E0021 argc=2  # System.Void NucleusDrive.Logic.LGameReplayModule::BeginRecord(CSProtocol.SCPKG_STARTSINGLEGAMERSP)
+L00037:
+    Ldsfld         F0003  # hoklog bqlog::SGameLog
+L00038:
+    Ldstr          S00020  # "LGameReplayModule.Recorder::CacheRecord MsgID={0}, IsReplaying={1}"
+L00039:
+    Ldarg          1
+L00040:
+    Ldfld          F0006  # CSProtocol.CSPkgHead CSProtocol.CSPkg::stPkgHead
+L00041:
+    Brtrue         L00044
+L00042:
+    Ldc_I4         0
+L00043:
+    Br             L00047
+L00044:
+    Ldarg          1
+L00045:
+    Ldfld          F0006  # CSProtocol.CSPkgHead CSProtocol.CSPkg::stPkgHead
+L00046:
+    Ldfld          F0007  # System.UInt32 CSProtocol.CSPkgHead::dwMsgID
+L00047:
+    CallExtern     E0022 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.UInt32)
+L00048:
+    Ldarg          0
+L00049:
+    CallExtern     E0017 argc=1  # System.Boolean NucleusDrive.Logic.LGameReplayModule::get_IsReplaying()
+L00050:
+    CallExtern     E0023 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Boolean)
+L00051:
+    CallExtern     E0024 argc=4  # System.Boolean bq.log::verbose(System.String, bq.impl.param_wrapper, bq.impl.param_wrapper)
+L00052:
+    Pop            0
+L00053:
+    Ldarg          0
+L00054:
+    Ldfld          F0009  # System.IO.BinaryWriter NucleusDrive.Logic.LGameReplayModule::recordWriter
+L00055:
+    Brtrue         L00059
+L00056:
+    Ldstr          S00032  # "LGameReplayModule.Recorder::CacheRecord:: recordWriter is null"
+L00057:
+    CallExtern     E0025 argc=1  # System.Void SGameLog::error_ed(System.String)
+L00058:
+    Ret            0
+L00059:
+    Ldarg          1
+L00060:
+    Ldfld          F0006  # CSProtocol.CSPkgHead CSProtocol.CSPkg::stPkgHead
+L00061:
+    Ldfld          F0007  # System.UInt32 CSProtocol.CSPkgHead::dwMsgID
+L00062:
+    Ldc_I4         1006
+L00063:
+    Bne_Un         L00100
+L00064:
+    Ldarg          1
+L00065:
+    Ldfld          F0008  # CSProtocol.CSPkgBody CSProtocol.CSPkg::stPkgData
+L00066:
+    CallExtern     E0026 argc=1  # CSProtocol.CSPKG_GAMING_UPERMSG CSProtocol.CSPkgBody::get_stGamingUperMsg()
+L00067:
+    Ldfld          F0010  # CSProtocol.CSDT_GAMING_UPERMSG CSProtocol.CSPKG_GAMING_UPERMSG::stUperMsg
+L00068:
+    Stloc          2
+L00069:
+    Ldloc          2
+L00070:
+    Ldfld          F0011  # System.Byte CSProtocol.CSDT_GAMING_UPERMSG::bNum
+L00071:
+    Ldc_I4         1
+L00072:
+    Ble            L00100
+L00073:
+    Ldsfld         F0003  # hoklog bqlog::SGameLog
+L00074:
+    Ldstr          S00021  # "[SingleReplay-Dedup] bNum={0}→1, frame={1} cmdType={2}"
+L00075:
+    Ldloc          2
+L00076:
+    Ldfld          F0011  # System.Byte CSProtocol.CSDT_GAMING_UPERMSG::bNum
+L00077:
+    CallExtern     E0027 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Byte)
+L00078:
+    Ldloc          2
+L00079:
+    Ldfld          F0012  # CSProtocol.CSDT_GAMING_UPER_INFO[] CSProtocol.CSDT_GAMING_UPERMSG::astUperInfo
+L00080:
+    Ldc_I4         0
+L00081:
+    Ldelem_Ref     0
+L00082:
+    Ldfld          F0013  # System.UInt32 CSProtocol.CSDT_GAMING_UPER_INFO::dwCmdSeq
+L00083:
+    CallExtern     E0022 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.UInt32)
+L00084:
+    Ldloc          2
+L00085:
+    Ldfld          F0012  # CSProtocol.CSDT_GAMING_UPER_INFO[] CSProtocol.CSDT_GAMING_UPERMSG::astUperInfo
+L00086:
+    Ldc_I4         0
+L00087:
+    Ldelem_Ref     0
+L00088:
+    Ldfld          F0014  # CSProtocol.UN_GAMING_UPER_DT CSProtocol.CSDT_GAMING_UPER_INFO::stUperDt
+L00089:
+    CallExtern     E0028 argc=1  # CSProtocol.CSDT_GAMING_CCSYNCINFO CSProtocol.UN_GAMING_UPER_DT::get_stCCInfo()
+L00090:
+    Brtrue         L00093
+L00091:
+    Ldstr          S00034  # "CS"
+L00092:
+    Br             L00094
+L00093:
+    Ldstr          S00006  # "CC"
+L00094:
+    CallExtern     E0029 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.String)
+L00095:
+    CallExtern     E0030 argc=5  # System.Boolean bq.log::debug(System.String, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper)
+L00096:
+    Pop            0
+L00097:
+    Ldloc          2
+L00098:
+    Ldc_I4         1
+L00099:
+    Stfld          F0011  # System.Byte CSProtocol.CSDT_GAMING_UPERMSG::bNum
+L00100:
+    Ldc_I4         0
+L00101:
+    Stloc          0
+L00102:
+    Ldarg          1
+L00103:
+    Ldarg          0
+L00104:
+    Ldflda         F0002  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00105:
+    Ldarg          0
+L00106:
+    Ldfld          F0002  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00107:
+    Ldlen          0
+L00108:
+    Conv_I4        0
+L00109:
+    Ldloca         0
+L00110:
+    Ldc_I4         0
+L00111:
+    CallExtern     E0031 argc=5  # tsf4g_tdr_csharp.TdrError+ErrorType CSProtocol.CSPkg::pack(System.Byte[]&, System.Int32, System.Int32&, System.UInt32)
+L00112:
+    Stloc          1
+L00113:
+    Ldloc          1
+L00114:
+    Ldc_I4         -1
+L00115:
+    Bne_Un         L00169
+L00116:
+    Ldarg          0
+L00117:
+    Ldfld          F0002  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00118:
+    Ldlen          0
+L00119:
+    Conv_I4        0
+L00120:
+    Stloc          3
+L00121:
+    Ldarg          0
+L00122:
+    Ldflda         F0002  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00123:
+    Ldc_I4         256000
+L00124:
+    CallExtern     E0032 argc=2  # System.Void System.Array::Resize(System.Byte[]&, System.Int32)
+L00125:
+    Ldarg          1
+L00126:
+    Ldarg          0
+L00127:
+    Ldflda         F0002  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00128:
+    Ldarg          0
+L00129:
+    Ldfld          F0002  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00130:
+    Ldlen          0
+L00131:
+    Conv_I4        0
+L00132:
+    Ldloca         0
+L00133:
+    Ldc_I4         0
+L00134:
+    CallExtern     E0031 argc=5  # tsf4g_tdr_csharp.TdrError+ErrorType CSProtocol.CSPkg::pack(System.Byte[]&, System.Int32, System.Int32&, System.UInt32)
+L00135:
+    Stloc          1
+L00136:
+    Ldsfld         F0003  # hoklog bqlog::SGameLog
+L00137:
+    Ldstr          S00025  # "[SizeProbe] 大包扩容 msgID={0} seq={1} cap {2}->{3} realSize={4} ret={5}"
+L00138:
+    Ldarg          1
+L00139:
+    Ldfld          F0006  # CSProtocol.CSPkgHead CSProtocol.CSPkg::stPkgHead
+L00140:
+    Brtrue         L00143
+L00141:
+    Ldc_I4         0
+L00142:
+    Br             L00146
+L00143:
+    Ldarg          1
+L00144:
+    Ldfld          F0006  # CSProtocol.CSPkgHead CSProtocol.CSPkg::stPkgHead
+L00145:
+    Ldfld          F0007  # System.UInt32 CSProtocol.CSPkgHead::dwMsgID
+L00146:
+    CallExtern     E0022 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.UInt32)
+L00147:
+    Ldarg          1
+L00148:
+    Ldfld          F0006  # CSProtocol.CSPkgHead CSProtocol.CSPkg::stPkgHead
+L00149:
+    Brtrue         L00152
+L00150:
+    Ldc_I4         0
+L00151:
+    Br             L00155
+L00152:
+    Ldarg          1
+L00153:
+    Ldfld          F0006  # CSProtocol.CSPkgHead CSProtocol.CSPkg::stPkgHead
+L00154:
+    Ldfld          F0015  # System.UInt32 CSProtocol.CSPkgHead::dwSvrPkgSeq
+L00155:
+    CallExtern     E0022 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.UInt32)
+L00156:
+    Ldloc          3
+L00157:
+    CallExtern     E0005 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00158:
+    Ldarg          0
+L00159:
+    Ldfld          F0002  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00160:
+    Ldlen          0
+L00161:
+    Conv_I4        0
+L00162:
+    CallExtern     E0005 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00163:
+    Ldloc          0
+L00164:
+    CallExtern     E0005 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00165:
+    Ldloc          1
+L00166:
+    CallExtern     E0005 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00167:
+    CallExtern     E0033 argc=8  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper)
+L00168:
+    Pop            0
+L00169:
+    Ldloc          1
+L00170:
+    Brtrue         L00179
+L00171:
+    Ldarg          0
+L00172:
+    Ldfld          F0009  # System.IO.BinaryWriter NucleusDrive.Logic.LGameReplayModule::recordWriter
+L00173:
+    Ldarg          0
+L00174:
+    Ldfld          F0002  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00175:
+    Ldc_I4         0
+L00176:
+    Ldloc          0
+L00177:
+    CallExtern     E0034 argc=4  # System.Void System.IO.BinaryWriter::Write(System.Byte[], System.Int32, System.Int32)
+L00178:
+    Ret            0
+L00179:
+    Ldsfld         F0003  # hoklog bqlog::SGameLog
+L00180:
+    Ldstr          S00007  # "LGameReplayModule.Recorder::CacheRecord record msg failed! ret={0} msgID={1} seq={2} bufCap={3} usedSize={4}"
+L00181:
+    Ldloc          1
+L00182:
+    CallExtern     E0005 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00183:
+    Ldarg          1
+L00184:
+    Ldfld          F0006  # CSProtocol.CSPkgHead CSProtocol.CSPkg::stPkgHead
+L00185:
+    Brtrue         L00188
+L00186:
+    Ldc_I4         0
+L00187:
+    Br             L00191
+L00188:
+    Ldarg          1
+L00189:
+    Ldfld          F0006  # CSProtocol.CSPkgHead CSProtocol.CSPkg::stPkgHead
+L00190:
+    Ldfld          F0007  # System.UInt32 CSProtocol.CSPkgHead::dwMsgID
+L00191:
+    CallExtern     E0022 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.UInt32)
+L00192:
+    Ldarg          1
+L00193:
+    Ldfld          F0006  # CSProtocol.CSPkgHead CSProtocol.CSPkg::stPkgHead
+L00194:
+    Brtrue         L00197
+L00195:
+    Ldc_I4         0
+L00196:
+    Br             L00200
+L00197:
+    Ldarg          1
+L00198:
+    Ldfld          F0006  # CSProtocol.CSPkgHead CSProtocol.CSPkg::stPkgHead
+L00199:
+    Ldfld          F0015  # System.UInt32 CSProtocol.CSPkgHead::dwSvrPkgSeq
+L00200:
+    CallExtern     E0022 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.UInt32)
+L00201:
+    Ldarg          0
+L00202:
+    Ldfld          F0002  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00203:
+    Ldlen          0
+L00204:
+    Conv_I4        0
+L00205:
+    CallExtern     E0005 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00206:
+    Ldloc          0
+L00207:
+    CallExtern     E0005 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00208:
+    CallExtern     E0035 argc=7  # System.Boolean bq.log::error(System.String, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper)
+L00209:
+    Pop            0
+L00210:
+    Ret            0
+L00211:
+.end

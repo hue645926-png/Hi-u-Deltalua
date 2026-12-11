@@ -4,7 +4,7 @@
       rawset(_G,'__kr_key_gui_wait',nil);
       rawset(_G,'__kr_key_gui_pending',nil);
       rawset(_G,'__kr_key_gui_finish',nil);
-     local resOk=rawget(_G,'__kr_key_gui_ok'); local resMsg=rawget(_G,'__kr_key_gui_msg') or ''; local resTtl=rawget(_G,'__kr_key_gui_ttl') or 'XÁC THỰC BẢN QUYỀN';     busy=false;     if okCall and resOk==true then       pcall(function() local cm=uic and uic.ClipboardManager; if cm and cm.CopyToClipboard then cm.CopyToClipboard('') end end);       closeGui();       deferCall(200,function() pcall(function() if umInst and umInst.OpenMessageBoxWithTitle then umInst:OpenMessageBoxWithTitle(resMsg,resTtl,false) elseif umInst and umInst.OpenTips then umInst:OpenTips(resMsg,false,5.0) end end) end);     else       setStatus(resMsg~='' and resMsg or 'Xác thực không thành công, vui lòng thử lại.','err');     end
+     local resOk=rawget(_G,'__kr_key_gui_ok'); local resMsg=rawget(_G,'__kr_key_gui_msg') or ''; local resTtl=rawget(_G,'__kr_key_gui_ttl') or 'XÁC THỰC BẢN QUYỀN';     busy=false;     if okCall and resOk==true then       pcall(function() local cm=uic and uic.ClipboardManager; if cm and cm.CopyToClipboard then cm.CopyToClipboard('') end end);       closeGui();       pcall(function() if umInst and umInst.OpenTips then umInst:OpenTips('NVHMOD Liên Quân',false,2.0) end end);     else       setStatus(resMsg~='' and resMsg or 'Xác thực không thành công, vui lòng thử lại.','err');     end
      end;
      rawset(_G,'__kr_key_gui_finish',finishAuth);
      local okCall=pcall(function() cc:CChatNetUT_Send_Lobby_Chat('/key '..v) end);

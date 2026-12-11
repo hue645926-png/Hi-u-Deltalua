@@ -1,0 +1,167 @@
+# HeroSkin_2 · VM 16 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00016
+
+L00000:
+    StackSpace     locals=5 stack=5
+L00001:
+    Ldarga         3
+L00002:
+    Ldfld          F0031  # System.Single UnityEngine.Vector2::x
+L00003:
+    Ldarga         2
+L00004:
+    Ldfld          F0031  # System.Single UnityEngine.Vector2::x
+L00005:
+    Sub            0
+L00006:
+    Stloc          0
+L00007:
+    Ldarga         3
+L00008:
+    Ldfld          F0032  # System.Single UnityEngine.Vector2::y
+L00009:
+    Ldarga         2
+L00010:
+    Ldfld          F0032  # System.Single UnityEngine.Vector2::y
+L00011:
+    Sub            0
+L00012:
+    Stloc          1
+L00013:
+    Ldloc          0
+L00014:
+    Ldloc          0
+L00015:
+    Mul            0
+L00016:
+    Ldloc          1
+L00017:
+    Ldloc          1
+L00018:
+    Mul            0
+L00019:
+    Add            0
+L00020:
+    CallExtern     E0121 argc=1  # System.Single UnityEngine.Mathf::Sqrt(System.Single)
+L00021:
+    Stloc          2
+L00022:
+    Ldloc          2
+L00023:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00024:
+    Cgt_Un         0
+L00025:
+    Stloc          4
+L00026:
+    Ldloc          4
+L00027:
+    Brtrue         L00029
+L00028:
+    Br             L00079
+L00029:
+    Ldarg          0
+L00030:
+    Ldarg          1
+L00031:
+    Ldnull         0
+L00032:
+    Call           M00006 argc=3  # Helper
+L00033:
+    Stloc          3
+L00034:
+    Ldloc          3
+L00035:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00036:
+    Ldc_R4         bits=0x3f4ccccd  # Giá trị float: 0.800000011920929
+L00037:
+    Ldtype         T0090  # UnityEngine.UI.Outline, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00038:
+    Nop            0
+L00039:
+    Call           M00007 argc=3  # Helper
+L00040:
+    Ldloc          3
+L00041:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00042:
+    Ldtype         T0086  # UnityEngine.UI.Image, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00043:
+    Nop            0
+L00044:
+    CallExtern     E0090 argc=2  # UnityEngine.Component UnityEngine.GameObject::GetComponent(System.Type)
+L00045:
+    Castclass      T0086  # UnityEngine.UI.Image, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00046:
+    Ldc_R4         bits=0x3f0ccccd  # Giá trị float: 0.550000011920929
+L00047:
+    Ldc_R4         bits=0x3f6147ae  # Giá trị float: 0.8799999952316284
+L00048:
+    Ldc_R4         bits=0x3f800000  # Giá trị float: 1.0
+L00049:
+    Ldc_R4         bits=0x3f800000  # Giá trị float: 1.0
+L00050:
+    Newobj         E0092 argc=4  # System.Void UnityEngine.Color::.ctor(System.Single, System.Single, System.Single, System.Single)
+L00051:
+    CallExtern     E0110 argc=2  # System.Void UnityEngine.UI.Graphic::set_color(UnityEngine.Color)
+L00052:
+    Ldloc          3
+L00053:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00054:
+    Ldc_R4         bits=0x3f000000  # Giá trị float: 0.5
+L00055:
+    Newobj         E0058 argc=2  # System.Void UnityEngine.Vector2::.ctor(System.Single, System.Single)
+L00056:
+    CallExtern     E0111 argc=2  # System.Void UnityEngine.RectTransform::set_pivot(UnityEngine.Vector2)
+L00057:
+    Ldloc          3
+L00058:
+    Ldarg          2
+L00059:
+    CallExtern     E0112 argc=2  # System.Void UnityEngine.RectTransform::set_anchoredPosition(UnityEngine.Vector2)
+L00060:
+    Ldloc          3
+L00061:
+    Ldloc          2
+L00062:
+    Ldarg          4
+L00063:
+    Newobj         E0058 argc=2  # System.Void UnityEngine.Vector2::.ctor(System.Single, System.Single)
+L00064:
+    CallExtern     E0113 argc=2  # System.Void UnityEngine.RectTransform::set_sizeDelta(UnityEngine.Vector2)
+L00065:
+    Ldloc          3
+L00066:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00067:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00068:
+    Ldloc          1
+L00069:
+    Ldloc          0
+L00070:
+    CallExtern     E0176 argc=2  # System.Single UnityEngine.Mathf::Atan2(System.Single, System.Single)
+L00071:
+    Ldc_R4         bits=0x42652ee1  # Giá trị float: 57.295780181884766
+L00072:
+    Mul            0
+L00073:
+    CallExtern     E0114 argc=3  # UnityEngine.Quaternion UnityEngine.Quaternion::Euler(System.Single, System.Single, System.Single)
+L00074:
+    CallExtern     E0115 argc=2  # System.Void UnityEngine.Transform::set_localRotation(UnityEngine.Quaternion)
+L00075:
+    Ldloc          3
+L00076:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00077:
+    Ldc_I4         1
+L00078:
+    Call           M00004 argc=2  # Helper
+L00079:
+    Ret            0
+L00080:
+.end

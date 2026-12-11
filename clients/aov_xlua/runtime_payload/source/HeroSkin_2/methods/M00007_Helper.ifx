@@ -1,0 +1,73 @@
+# HeroSkin_2 · VM 7 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00007
+
+L00000:
+    StackSpace     locals=2 stack=5
+L00001:
+    Ldarg          0
+L00002:
+    Ldarg          2
+L00003:
+    CallExtern     E0090 argc=2  # UnityEngine.Component UnityEngine.GameObject::GetComponent(System.Type)
+L00004:
+    Castclass      T0091  # UnityEngine.UI.Shadow, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00005:
+    Stloc          0
+L00006:
+    Ldloc          0
+L00007:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00008:
+    Stloc          1
+L00009:
+    Ldloc          1
+L00010:
+    Brtrue         L00016
+L00011:
+    Ldarg          0
+L00012:
+    Ldarg          2
+L00013:
+    CallExtern     E0052 argc=2  # UnityEngine.Component UnityEngine.GameObject::AddComponent(System.Type)
+L00014:
+    Castclass      T0091  # UnityEngine.UI.Shadow, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00015:
+    Stloc          0
+L00016:
+    Ldloc          0
+L00017:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00018:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00019:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00020:
+    Ldc_R4         bits=0x3f666666  # Giá trị float: 0.8999999761581421
+L00021:
+    Newobj         E0092 argc=4  # System.Void UnityEngine.Color::.ctor(System.Single, System.Single, System.Single, System.Single)
+L00022:
+    CallExtern     E0093 argc=2  # System.Void UnityEngine.UI.Shadow::set_effectColor(UnityEngine.Color)
+L00023:
+    Ldloc          0
+L00024:
+    Ldarg          1
+L00025:
+    Ldarg          1
+L00026:
+    Neg            0
+L00027:
+    Newobj         E0058 argc=2  # System.Void UnityEngine.Vector2::.ctor(System.Single, System.Single)
+L00028:
+    CallExtern     E0094 argc=2  # System.Void UnityEngine.UI.Shadow::set_effectDistance(UnityEngine.Vector2)
+L00029:
+    Ldloc          0
+L00030:
+    Ldc_I4         0
+L00031:
+    CallExtern     E0095 argc=2  # System.Void UnityEngine.UI.Shadow::set_useGraphicAlpha(System.Boolean)
+L00032:
+    Ret            0
+L00033:
+.end

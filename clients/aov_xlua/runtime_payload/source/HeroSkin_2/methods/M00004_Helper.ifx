@@ -1,0 +1,41 @@
+# HeroSkin_2 · VM 4 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00004
+
+L00000:
+    StackSpace     locals=1 stack=2
+L00001:
+    Ldarg          0
+L00002:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00003:
+    Brfalse        L00009
+L00004:
+    Ldarg          0
+L00005:
+    CallExtern     E0043 argc=1  # System.Boolean UnityEngine.GameObject::get_activeSelf()
+L00006:
+    Ldarg          1
+L00007:
+    Ceq            0
+L00008:
+    Br             L00010
+L00009:
+    Ldc_I4         1
+L00010:
+    Stloc          0
+L00011:
+    Ldloc          0
+L00012:
+    Brtrue         L00016
+L00013:
+    Ldarg          0
+L00014:
+    Ldarg          1
+L00015:
+    CallExtern     E0038 argc=2  # System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+L00016:
+    Ret            0
+L00017:
+.end

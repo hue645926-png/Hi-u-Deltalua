@@ -1,0 +1,18 @@
+# HeroSkin_1 · VM 41 · tên vai trò tổng hợp: GetSkinCfgId
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.UInt32 Assets.Scripts.GameSystem.CSkinInfo::GetSkinCfgId(System.UInt32, System.UInt32)
+.function M00041
+
+L00000:
+    StackSpace     locals=0 stack=2
+L00001:
+    Ldarg          0
+L00002:
+    Ldarg          1
+L00003:
+    CallExtern     E0495 argc=2  # System.UInt32 Assets.Scripts.GameSystem.CSkinInfo::GetHeroSkinID(System.UInt32, System.UInt32)
+L00004:
+    Ret            1
+L00005:
+.end

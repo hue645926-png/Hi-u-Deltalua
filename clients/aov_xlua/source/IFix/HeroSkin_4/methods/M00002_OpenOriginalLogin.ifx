@@ -6,14 +6,20 @@
 L00000:
     StackSpace     locals=0 stack=3
 L00001:
-    Ldstr          S00004  # ""
+    Ldstr          S00156  # "리소스동기화완료표식"
 L00002:
-    Ldstr          S00004  # ""
+    CallExtern     E0015 argc=1  # UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
 L00003:
-    Ldc_I4         1200
+    Brtrue         L00008
 L00004:
-    Call           M00036 argc=3  # BuildLoginGui
+    Ldstr          S00004  # ""
 L00005:
-    Ret            0
+    Ldstr          S00004  # ""
 L00006:
+    Ldc_I4         1200
+L00007:
+    Call           M00036 argc=3  # BuildLoginGui
+L00008:
+    Ret            0
+L00009:
 .end

@@ -1,5 +1,10 @@
 # Nhánh Liên Quân XLua riêng
 
+**Hiện tại v14:** đã nối runtime từ source Bola của chủ vào bộ nạp gốc, có
+candidate `.5013`, source và 77 unit test đạt. Release mới đã đăng ký và qua
+smoke AOV thật; không deploy Worker. Chưa thử iPad, chưa lấy lại remote menu
+gốc. Đọc [AOV_V14_RUNTIME_VI.md](AOV_V14_RUNTIME_VI.md). Các mục v13 dưới là lịch sử.
+
 Module server: `src/aov_xlua.mjs`. Client được lưu tại `clients/aov_xlua/`.
 
 **V13 chưa có luồng nạp menu tính năng.** Người dùng đã báo login thành công

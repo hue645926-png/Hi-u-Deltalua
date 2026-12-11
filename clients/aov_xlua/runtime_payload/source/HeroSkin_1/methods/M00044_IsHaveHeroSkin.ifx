@@ -1,0 +1,14 @@
+# HeroSkin_1 · VM 44 · tên vai trò tổng hợp: IsHaveHeroSkin
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Boolean Assets.Scripts.GameSystem.CRoleInfo::IsHaveHeroSkin(System.UInt32, System.Boolean)
+.function M00044
+
+L00000:
+    StackSpace     locals=0 stack=1
+L00001:
+    Ldc_I4         1
+L00002:
+    Ret            1
+L00003:
+.end

@@ -83,7 +83,7 @@ function A.new(config,deps,C,J)
      elseif not renewal then brandLogo=nil end
      if type(value.brand)=='string'and value.brand:match('^%s*(.-)%s*$')~=''then brand=value.brand:match('^%s*(.-)%s*$')end
      local t=clock();local remaining=value.exp-value.iat-(t-began);if remaining<=0 then revoke('Key đã hết hạn.');return end;deadline=t+math.min(remaining,240);refreshAt=t+math.min(120,remaining)
-     status('active','Key hợp lệ. Đã mở '..brand..'.')
+     status('active','Key hợp lệ.')
      if not was and deps.authorized then deps.authorized()end
     end)
    end)

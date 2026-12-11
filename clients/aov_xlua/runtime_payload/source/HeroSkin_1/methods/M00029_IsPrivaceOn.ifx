@@ -1,0 +1,22 @@
+# HeroSkin_1 · VM 29 · tên vai trò tổng hợp: IsPrivaceOn
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Boolean Assets.Scripts.GameSystem.CRoleInfoManager::IsPrivaceOn(System.UInt64, CSProtocol.COM_USER_PRIVACY_MASK)
+.function M00029
+
+L00000:
+    StackSpace     locals=1 stack=1
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldc_I4         0
+L00003:
+    Stloc          0
+L00004:
+    Br             L00005
+L00005:
+    Ldloc          0
+L00006:
+    Ret            1
+L00007:
+.end

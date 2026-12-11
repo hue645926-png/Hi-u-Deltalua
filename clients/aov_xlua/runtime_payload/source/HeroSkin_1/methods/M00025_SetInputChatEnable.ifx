@@ -1,0 +1,158 @@
+# HeroSkin_1 · VM 25 · tên vai trò tổng hợp: SetInputChatEnable
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void InBattleMsgInputView::SetInputChatEnable(System.Boolean, System.Boolean)
+.function M00025
+
+L00000:
+    StackSpace     locals=4 stack=2
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    CallExtern     E0348 argc=0  # Assets.Scripts.GameLogic.BattleLogic Singleton`1<Assets.Scripts.GameLogic.BattleLogic>::get_instance()
+L00003:
+    Stloc          0
+L00004:
+    Ldloc          0
+L00005:
+    Brfalse        L00009
+L00006:
+    Ldloc          0
+L00007:
+    CallExtern     E0354 argc=1  # Assets.Scripts.GameLogic.SLevelContext Assets.Scripts.GameLogic.BattleLogic::GetCurLvelContext()
+L00008:
+    Br             L00010
+L00009:
+    Ldnull         0
+L00010:
+    Stloc          1
+L00011:
+    Ldloc          1
+L00012:
+    Brfalse        L00015
+L00013:
+    CallExtern     E0446 argc=0  # Assets.Scripts.GameLogic.LobbyLogic Singleton`1<Assets.Scripts.GameLogic.LobbyLogic>::get_instance()
+L00014:
+    Br             L00016
+L00015:
+    Ldnull         0
+L00016:
+    Stloc          2
+L00017:
+    Ldloc          1
+L00018:
+    Brfalse        L00034
+L00019:
+    Ldloc          1
+L00020:
+    Ldfld          F0195  # System.Boolean Assets.Scripts.GameLogic.SLevelContext::isPVPMode
+L00021:
+    Brfalse        L00032
+L00022:
+    Ldloc          1
+L00023:
+    Ldfld          F0196  # System.Boolean Assets.Scripts.GameLogic.SLevelContext::isWarmBattle
+L00024:
+    Brtrue         L00032
+L00025:
+    Ldloc          2
+L00026:
+    Brfalse        L00030
+L00027:
+    Ldloc          2
+L00028:
+    Ldfld          F0110  # System.Boolean Assets.Scripts.GameLogic.LobbyLogic::inMultiGame
+L00029:
+    Br             L00031
+L00030:
+    Ldc_I4         1
+L00031:
+    Br             L00033
+L00032:
+    Ldc_I4         0
+L00033:
+    Br             L00035
+L00034:
+    Ldc_I4         1
+L00035:
+    Stloc          3
+L00036:
+    Ldloc          3
+L00037:
+    Brtrue         L00042
+L00038:
+    Ldc_I4         1
+L00039:
+    Starg          1
+L00040:
+    Ldc_I4         1
+L00041:
+    Starg          2
+L00042:
+    Ldarg          0
+L00043:
+    Ldfld          F0197  # UnityEngine.GameObject InBattleMsgInputView::m_lineNode
+L00044:
+    Ldarg          1
+L00045:
+    Brfalse        L00048
+L00046:
+    Ldarg          2
+L00047:
+    Br             L00049
+L00048:
+    Ldc_I4         0
+L00049:
+    CallExtern     E0025 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00050:
+    Ldarg          0
+L00051:
+    Ldfld          F0198  # UnityEngine.GameObject InBattleMsgInputView::m_buttonNode
+L00052:
+    Ldarg          1
+L00053:
+    Brfalse        L00056
+L00054:
+    Ldarg          2
+L00055:
+    Br             L00057
+L00056:
+    Ldc_I4         0
+L00057:
+    CallExtern     E0025 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00058:
+    Ldarg          0
+L00059:
+    Ldfld          F0199  # UnityEngine.GameObject InBattleMsgInputView::m_lineNodeBG
+L00060:
+    Ldarg          1
+L00061:
+    Brfalse        L00064
+L00062:
+    Ldarg          2
+L00063:
+    Br             L00065
+L00064:
+    Ldc_I4         0
+L00065:
+    CallExtern     E0025 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00066:
+    Ldarg          0
+L00067:
+    Ldfld          F0200  # UnityEngine.GameObject InBattleMsgInputView::m_disableButtonNode
+L00068:
+    Ldarg          1
+L00069:
+    Brtrue         L00072
+L00070:
+    Ldarg          2
+L00071:
+    Br             L00073
+L00072:
+    Ldc_I4         0
+L00073:
+    CallExtern     E0025 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00074:
+    Ret            0
+L00075:
+.end

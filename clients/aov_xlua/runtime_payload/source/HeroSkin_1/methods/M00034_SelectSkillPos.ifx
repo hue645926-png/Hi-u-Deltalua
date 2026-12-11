@@ -1,0 +1,217 @@
+# HeroSkin_1 · VM 34 · tên vai trò tổng hợp: SelectSkillPos
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Boolean Assets.Scripts.GameLogic.DefaultAttackMode::SelectSkillPos(Assets.Scripts.GameLogic.SkillSlot, VInt3&, System.Boolean&)
+.function M00034
+
+.handler kind=2 type=none try=L00052:L00085 body=L00085:L00092
+L00000:
+    StackSpace     locals=6 stack=5
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldloca         2
+L00003:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00004:
+    Ldloca         3
+L00005:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00006:
+    Ldarg          1
+L00007:
+    Ldfld          F0216  # Assets.Scripts.GameLogic.SkillControlIndicator Assets.Scripts.GameLogic.SkillSlot::skillIndicator
+L00008:
+    Castclass      T0362  # Assets.Scripts.GameLogic.SkillControlIndicator, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00009:
+    Stloc          0
+L00010:
+    Ldarg          3
+L00011:
+    Ldloc          0
+L00012:
+    CallExtern     E0722 argc=1  # System.Boolean Assets.Scripts.GameLogic.SkillControlIndicator::GetSkillBtnDrag()
+L00013:
+    Ldc_I4         0
+L00014:
+    Ceq            0
+L00015:
+    Stind_I1       0
+L00016:
+    CallExtern     E0040 argc=0  # Assets.Scripts.GameLogic.GameInput Singleton`1<Assets.Scripts.GameLogic.GameInput>::GetInstance()
+L00017:
+    CallExtern     E0724 argc=1  # System.Boolean Assets.Scripts.GameLogic.GameInput::IsSmartUse()
+L00018:
+    Ldc_I4         0
+L00019:
+    Ceq            0
+L00020:
+    Stloc          5
+L00021:
+    Ldloc          5
+L00022:
+    Brtrue         L00035
+L00023:
+    Ldarg          2
+L00024:
+    CallExtern     E0725 argc=0  # Assets.Scripts.GameLogic.SkillSelectControl Singleton`1<Assets.Scripts.GameLogic.SkillSelectControl>::GetInstance()
+L00025:
+    Ldarg          1
+L00026:
+    Ldfld          F0227  # Assets.Scripts.GameLogic.Skill Assets.Scripts.GameLogic.SkillSlot::SkillObj
+L00027:
+    CallExtern     E0726 argc=1  # ResData.SkillTargetRule Assets.Scripts.GameLogic.Skill::get_TargetRuleType()
+L00028:
+    Ldarg          1
+L00029:
+    Ldloca         1
+L00030:
+    CallExtern     E0731 argc=4  # VInt3 Assets.Scripts.GameLogic.SkillSelectControl::SelectTargetPos(ResData.SkillTargetRule, Assets.Scripts.GameLogic.SkillSlot, System.Boolean&)
+L00031:
+    Stobj          T0370  # VInt3, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00032:
+    Ldloc          1
+L00033:
+    Stloc          4
+L00034:
+    Br             L00102
+L00035:
+    Ldloc          0
+L00036:
+    CallExtern     E0732 argc=1  # System.Boolean Assets.Scripts.GameLogic.SkillControlIndicator::IsAllowUseSkill()
+L00037:
+    Stloc          5
+L00038:
+    Ldloc          5
+L00039:
+    Brtrue         L00046
+L00040:
+    Ldarg          2
+L00041:
+    Ldsfld         F0228  # VInt3 VInt3::zero
+L00042:
+    Stobj          T0370  # VInt3, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00043:
+    Ldc_I4         0
+L00044:
+    Stloc          4
+L00045:
+    Br             L00102
+L00046:
+    Ldloc          0
+L00047:
+    Ldfld          F0210  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillDirection
+L00048:
+    Stloc          2
+L00049:
+    Ldloc          0
+L00050:
+    Ldfld          F0222  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillPosition
+L00051:
+    Stloc          3
+L00052:
+    Ldarg          1
+L00053:
+    Ldflda         F0213  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.SkillSlot::Actor
+L00054:
+    CallExtern     E0479 argc=1  # System.Boolean PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_HasValue()
+L00055:
+    Brfalse        L00070
+L00056:
+    Ldarg          1
+L00057:
+    Ldflda         F0213  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.SkillSlot::Actor
+L00058:
+    CallExtern     E0480 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00059:
+    Brfalse        L00070
+L00060:
+    Ldloc          0
+L00061:
+    Ldarg          1
+L00062:
+    Ldflda         F0213  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.SkillSlot::Actor
+L00063:
+    CallExtern     E0480 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00064:
+    CallExtern     E0671 argc=1  # UnityEngine.Vector3 Kyrios.Actor.ActorLinker::get_position()
+L00065:
+    Ldc_I4         -2
+L00066:
+    Callvirt       M00032 argc=3  # UpdateUseSkillDirection
+L00067:
+    Ldc_I4         0
+L00068:
+    Ceq            0
+L00069:
+    Br             L00071
+L00070:
+    Ldc_I4         1
+L00071:
+    Stloc          5
+L00072:
+    Ldloc          5
+L00073:
+    Brtrue         L00083
+L00074:
+    Ldarg          2
+L00075:
+    Ldloc          0
+L00076:
+    Ldfld          F0222  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillPosition
+L00077:
+    CallExtern     E0728 argc=1  # VInt3 VInt3::op_Explicit(UnityEngine.Vector3)
+L00078:
+    Stobj          T0370  # VInt3, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00079:
+    Ldc_I4         1
+L00080:
+    Stloc          4
+L00081:
+    Leave          L00102  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00082:
+    Br             L00085
+L00083:
+    Leave          L00092  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00084:
+    Br             L00085
+L00085:
+    Ldloc          0
+L00086:
+    Ldloc          2
+L00087:
+    Stfld          F0210  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillDirection
+L00088:
+    Ldloc          0
+L00089:
+    Ldloc          3
+L00090:
+    Stfld          F0222  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillPosition
+L00091:
+    Endfinally     -1
+L00092:
+    Ldarg          2
+L00093:
+    Ldloc          0
+L00094:
+    Ldarg          3
+L00095:
+    Ldind_I1       0
+L00096:
+    CallExtern     E0733 argc=2  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::GetUseSkillPosition(System.Boolean)
+L00097:
+    CallExtern     E0728 argc=1  # VInt3 VInt3::op_Explicit(UnityEngine.Vector3)
+L00098:
+    Stobj          T0370  # VInt3, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00099:
+    Ldc_I4         1
+L00100:
+    Stloc          4
+L00101:
+    Br             L00102
+L00102:
+    Ldloc          4
+L00103:
+    Ret            1
+L00104:
+.end

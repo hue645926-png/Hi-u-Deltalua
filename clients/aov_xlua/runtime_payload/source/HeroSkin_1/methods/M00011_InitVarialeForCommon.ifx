@@ -1,0 +1,586 @@
+# HeroSkin_1 · VM 11 · tên vai trò tổng hợp: InitVarialeForCommon
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.PersonalButton::InitVarialeForCommon()
+.function M00011
+
+L00000:
+    StackSpace     locals=0 stack=7
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldarg          0
+L00003:
+    Ldfld          F0065  # System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>> Assets.Scripts.GameSystem.PersonalButton::sSkillButtonSpriteName
+L00004:
+    Brtrue         L00217
+L00005:
+    Ldarg          0
+L00006:
+    Newobj         E0121 argc=0  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::.ctor()
+L00007:
+    Dup            0
+L00008:
+    Ldc_I4         0
+L00009:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00010:
+    Dup            0
+L00011:
+    Ldstr          S00012  # "CustomJoyStick_AttackBtn"
+L00012:
+    CallExtern     E0123 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00013:
+    Dup            0
+L00014:
+    Ldstr          S00095  # ""
+L00015:
+    CallExtern     E0124 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00016:
+    Dup            0
+L00017:
+    Ldstr          S00095  # ""
+L00018:
+    CallExtern     E0125 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00019:
+    Dup            0
+L00020:
+    Ldstr          S00095  # ""
+L00021:
+    CallExtern     E0126 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00022:
+    Dup            0
+L00023:
+    Ldstr          S00095  # ""
+L00024:
+    CallExtern     E0127 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00025:
+    CallExtern     E0128 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::Add(System.Int32, System.Collections.Generic.List`1<System.String>)
+L00026:
+    Dup            0
+L00027:
+    Ldc_I4         1
+L00028:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00029:
+    Dup            0
+L00030:
+    Ldstr          S00095  # ""
+L00031:
+    CallExtern     E0129 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00032:
+    Dup            0
+L00033:
+    Ldstr          S00095  # ""
+L00034:
+    CallExtern     E0130 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00035:
+    Dup            0
+L00036:
+    Ldstr          S00083  # "CustomJoyStick_Skill_FrameBg_Six"
+L00037:
+    CallExtern     E0131 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00038:
+    Dup            0
+L00039:
+    Ldstr          S00083  # "CustomJoyStick_Skill_FrameBg_Six"
+L00040:
+    CallExtern     E0132 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00041:
+    Dup            0
+L00042:
+    Ldstr          S00146  # "CustomJoyStick_Skill_Projress_Small_{0}"
+L00043:
+    CallExtern     E0133 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00044:
+    CallExtern     E0134 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::Add(System.Int32, System.Collections.Generic.List`1<System.String>)
+L00045:
+    Dup            0
+L00046:
+    Ldc_I4         2
+L00047:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00048:
+    Dup            0
+L00049:
+    Ldstr          S00095  # ""
+L00050:
+    CallExtern     E0135 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00051:
+    Dup            0
+L00052:
+    Ldstr          S00095  # ""
+L00053:
+    CallExtern     E0136 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00054:
+    Dup            0
+L00055:
+    Ldstr          S00083  # "CustomJoyStick_Skill_FrameBg_Six"
+L00056:
+    CallExtern     E0137 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00057:
+    Dup            0
+L00058:
+    Ldstr          S00083  # "CustomJoyStick_Skill_FrameBg_Six"
+L00059:
+    CallExtern     E0138 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00060:
+    Dup            0
+L00061:
+    Ldstr          S00146  # "CustomJoyStick_Skill_Projress_Small_{0}"
+L00062:
+    CallExtern     E0139 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00063:
+    CallExtern     E0140 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::Add(System.Int32, System.Collections.Generic.List`1<System.String>)
+L00064:
+    Dup            0
+L00065:
+    Ldc_I4         3
+L00066:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00067:
+    Dup            0
+L00068:
+    Ldstr          S00095  # ""
+L00069:
+    CallExtern     E0141 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00070:
+    Dup            0
+L00071:
+    Ldstr          S00095  # ""
+L00072:
+    CallExtern     E0142 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00073:
+    Dup            0
+L00074:
+    Ldstr          S00052  # "CustomJoyStick_Skill_FrameBg_xi"
+L00075:
+    CallExtern     E0143 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00076:
+    Dup            0
+L00077:
+    Ldstr          S00095  # ""
+L00078:
+    CallExtern     E0144 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00079:
+    Dup            0
+L00080:
+    Ldstr          S00031  # "CustomJoyStick_Skill_Projress_Big_{0}"
+L00081:
+    CallExtern     E0145 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00082:
+    CallExtern     E0146 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::Add(System.Int32, System.Collections.Generic.List`1<System.String>)
+L00083:
+    Dup            0
+L00084:
+    Ldc_I4         13
+L00085:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00086:
+    Dup            0
+L00087:
+    Ldstr          S00095  # ""
+L00088:
+    CallExtern     E0147 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00089:
+    Dup            0
+L00090:
+    Ldstr          S00095  # ""
+L00091:
+    CallExtern     E0148 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00092:
+    Dup            0
+L00093:
+    Ldstr          S00052  # "CustomJoyStick_Skill_FrameBg_xi"
+L00094:
+    CallExtern     E0149 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00095:
+    Dup            0
+L00096:
+    Ldstr          S00095  # ""
+L00097:
+    CallExtern     E0150 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00098:
+    Dup            0
+L00099:
+    Ldstr          S00031  # "CustomJoyStick_Skill_Projress_Big_{0}"
+L00100:
+    CallExtern     E0151 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00101:
+    CallExtern     E0152 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::Add(System.Int32, System.Collections.Generic.List`1<System.String>)
+L00102:
+    Dup            0
+L00103:
+    Ldc_I4         4
+L00104:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00105:
+    Dup            0
+L00106:
+    Ldstr          S00095  # ""
+L00107:
+    CallExtern     E0153 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00108:
+    Dup            0
+L00109:
+    Ldstr          S00045  # "CustomJoyStick_Skill_FrameBg"
+L00110:
+    CallExtern     E0154 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00111:
+    Dup            0
+L00112:
+    Ldstr          S00095  # ""
+L00113:
+    CallExtern     E0155 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00114:
+    Dup            0
+L00115:
+    Ldstr          S00095  # ""
+L00116:
+    CallExtern     E0156 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00117:
+    Dup            0
+L00118:
+    Ldstr          S00095  # ""
+L00119:
+    CallExtern     E0157 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00120:
+    CallExtern     E0158 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::Add(System.Int32, System.Collections.Generic.List`1<System.String>)
+L00121:
+    Dup            0
+L00122:
+    Ldc_I4         5
+L00123:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00124:
+    Dup            0
+L00125:
+    Ldstr          S00095  # ""
+L00126:
+    CallExtern     E0159 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00127:
+    Dup            0
+L00128:
+    Ldstr          S00045  # "CustomJoyStick_Skill_FrameBg"
+L00129:
+    CallExtern     E0160 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00130:
+    Dup            0
+L00131:
+    Ldstr          S00095  # ""
+L00132:
+    CallExtern     E0161 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00133:
+    Dup            0
+L00134:
+    Ldstr          S00095  # ""
+L00135:
+    CallExtern     E0162 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00136:
+    Dup            0
+L00137:
+    Ldstr          S00095  # ""
+L00138:
+    CallExtern     E0163 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00139:
+    CallExtern     E0164 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::Add(System.Int32, System.Collections.Generic.List`1<System.String>)
+L00140:
+    Dup            0
+L00141:
+    Ldc_I4         6
+L00142:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00143:
+    Dup            0
+L00144:
+    Ldstr          S00095  # ""
+L00145:
+    CallExtern     E0165 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00146:
+    Dup            0
+L00147:
+    Ldstr          S00045  # "CustomJoyStick_Skill_FrameBg"
+L00148:
+    CallExtern     E0166 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00149:
+    Dup            0
+L00150:
+    Ldstr          S00095  # ""
+L00151:
+    CallExtern     E0167 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00152:
+    Dup            0
+L00153:
+    Ldstr          S00095  # ""
+L00154:
+    CallExtern     E0168 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00155:
+    Dup            0
+L00156:
+    Ldstr          S00095  # ""
+L00157:
+    CallExtern     E0169 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00158:
+    CallExtern     E0170 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::Add(System.Int32, System.Collections.Generic.List`1<System.String>)
+L00159:
+    Dup            0
+L00160:
+    Ldc_I4         9
+L00161:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00162:
+    Dup            0
+L00163:
+    Ldstr          S00095  # ""
+L00164:
+    CallExtern     E0171 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00165:
+    Dup            0
+L00166:
+    Ldstr          S00045  # "CustomJoyStick_Skill_FrameBg"
+L00167:
+    CallExtern     E0172 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00168:
+    Dup            0
+L00169:
+    Ldstr          S00095  # ""
+L00170:
+    CallExtern     E0173 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00171:
+    Dup            0
+L00172:
+    Ldstr          S00095  # ""
+L00173:
+    CallExtern     E0174 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00174:
+    Dup            0
+L00175:
+    Ldstr          S00095  # ""
+L00176:
+    CallExtern     E0175 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00177:
+    CallExtern     E0176 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::Add(System.Int32, System.Collections.Generic.List`1<System.String>)
+L00178:
+    Dup            0
+L00179:
+    Ldc_I4         11
+L00180:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00181:
+    Dup            0
+L00182:
+    Ldstr          S00095  # ""
+L00183:
+    CallExtern     E0177 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00184:
+    Dup            0
+L00185:
+    Ldstr          S00045  # "CustomJoyStick_Skill_FrameBg"
+L00186:
+    CallExtern     E0178 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00187:
+    Dup            0
+L00188:
+    Ldstr          S00095  # ""
+L00189:
+    CallExtern     E0179 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00190:
+    Dup            0
+L00191:
+    Ldstr          S00095  # ""
+L00192:
+    CallExtern     E0180 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00193:
+    Dup            0
+L00194:
+    Ldstr          S00095  # ""
+L00195:
+    CallExtern     E0181 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00196:
+    CallExtern     E0182 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::Add(System.Int32, System.Collections.Generic.List`1<System.String>)
+L00197:
+    Dup            0
+L00198:
+    Ldc_I4         15
+L00199:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00200:
+    Dup            0
+L00201:
+    Ldstr          S00095  # ""
+L00202:
+    CallExtern     E0183 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00203:
+    Dup            0
+L00204:
+    Ldstr          S00045  # "CustomJoyStick_Skill_FrameBg"
+L00205:
+    CallExtern     E0184 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00206:
+    Dup            0
+L00207:
+    Ldstr          S00095  # ""
+L00208:
+    CallExtern     E0185 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00209:
+    Dup            0
+L00210:
+    Ldstr          S00095  # ""
+L00211:
+    CallExtern     E0186 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00212:
+    Dup            0
+L00213:
+    Ldstr          S00095  # ""
+L00214:
+    CallExtern     E0187 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00215:
+    CallExtern     E0188 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::Add(System.Int32, System.Collections.Generic.List`1<System.String>)
+L00216:
+    Stfld          F0065  # System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>> Assets.Scripts.GameSystem.PersonalButton::sSkillButtonSpriteName
+L00217:
+    Ldarg          0
+L00218:
+    Ldfld          F0066  # System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>> Assets.Scripts.GameSystem.PersonalButton::sAttackButtonSpriteName
+L00219:
+    Brtrue         L00263
+L00220:
+    Ldarg          0
+L00221:
+    Newobj         E0121 argc=0  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::.ctor()
+L00222:
+    Dup            0
+L00223:
+    Ldc_I4         8
+L00224:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00225:
+    Dup            0
+L00226:
+    Ldstr          S00156  # "CustomJoyStick_LockBtnBg"
+L00227:
+    CallExtern     E0189 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00228:
+    Dup            0
+L00229:
+    Ldstr          S00159  # "CustomJoyStick_LockSoldier"
+L00230:
+    CallExtern     E0190 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00231:
+    CallExtern     E0191 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::Add(System.Int32, System.Collections.Generic.List`1<System.String>)
+L00232:
+    Dup            0
+L00233:
+    Ldc_I4         15
+L00234:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00235:
+    Dup            0
+L00236:
+    Ldstr          S00156  # "CustomJoyStick_LockBtnBg"
+L00237:
+    CallExtern     E0192 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00238:
+    Dup            0
+L00239:
+    Ldstr          S00140  # "CustomJoyStick_LockHero"
+L00240:
+    CallExtern     E0193 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00241:
+    CallExtern     E0194 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::Add(System.Int32, System.Collections.Generic.List`1<System.String>)
+L00242:
+    Dup            0
+L00243:
+    Ldc_I4         16
+L00244:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00245:
+    Dup            0
+L00246:
+    Ldstr          S00044  # "CustomJoyStick_SoldierAttackBtn"
+L00247:
+    CallExtern     E0195 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00248:
+    Dup            0
+L00249:
+    Ldstr          S00095  # ""
+L00250:
+    CallExtern     E0196 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00251:
+    CallExtern     E0197 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::Add(System.Int32, System.Collections.Generic.List`1<System.String>)
+L00252:
+    Dup            0
+L00253:
+    Ldc_I4         18
+L00254:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00255:
+    Dup            0
+L00256:
+    Ldstr          S00108  # "CustomJoyStick_OrganAttackBtn"
+L00257:
+    CallExtern     E0198 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00258:
+    Dup            0
+L00259:
+    Ldstr          S00095  # ""
+L00260:
+    CallExtern     E0199 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00261:
+    CallExtern     E0200 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>>::Add(System.Int32, System.Collections.Generic.List`1<System.String>)
+L00262:
+    Stfld          F0066  # System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<System.String>> Assets.Scripts.GameSystem.PersonalButton::sAttackButtonSpriteName
+L00263:
+    Ldarg          0
+L00264:
+    Ldfld          F0067  # System.Collections.Generic.List`1<System.String> Assets.Scripts.GameSystem.PersonalButton::sJoyStickSpriteName
+L00265:
+    Brtrue         L00281
+L00266:
+    Ldarg          0
+L00267:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00268:
+    Dup            0
+L00269:
+    Ldstr          S00095  # ""
+L00270:
+    CallExtern     E0201 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00271:
+    Dup            0
+L00272:
+    Ldstr          S00138  # "CustomJoyStick_RockingBg"
+L00273:
+    CallExtern     E0202 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00274:
+    Dup            0
+L00275:
+    Ldstr          S00127  # "CustomJoyStick_RockingBar"
+L00276:
+    CallExtern     E0203 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00277:
+    Dup            0
+L00278:
+    Ldstr          S00004  # "CustomJoyStick_RockingArrow"
+L00279:
+    CallExtern     E0204 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00280:
+    Stfld          F0067  # System.Collections.Generic.List`1<System.String> Assets.Scripts.GameSystem.PersonalButton::sJoyStickSpriteName
+L00281:
+    Ldarg          0
+L00282:
+    Ldfld          F0068  # UnityEngine.Sprite[] Assets.Scripts.GameSystem.PersonalButton::sJoyStickSprite
+L00283:
+    Brtrue         L00288
+L00284:
+    Ldarg          0
+L00285:
+    Ldc_I4         4
+L00286:
+    Newarr         T0110  # UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00287:
+    Stfld          F0068  # UnityEngine.Sprite[] Assets.Scripts.GameSystem.PersonalButton::sJoyStickSprite
+L00288:
+    Ret            0
+L00289:
+.end

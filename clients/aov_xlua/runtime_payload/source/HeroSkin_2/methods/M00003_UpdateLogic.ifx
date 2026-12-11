@@ -1,0 +1,2408 @@
+# HeroSkin_2 · VM 3 · tên vai trò tổng hợp: UpdateLogic
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void NucleusDrive.Statistics.CPlayerLocationStat::UpdateLogic(System.Int32)
+.function M00003
+
+L00000:
+    StackSpace     locals=49 stack=6
+L00001:
+    Call           M00020 argc=0  # Helper
+L00002:
+    Ldloca         12
+L00003:
+    Initobj        T0043  # UnityEngine.Vector2, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00004:
+    Ldloca         15
+L00005:
+    Initobj        T0044  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00006:
+    Ldloca         20
+L00007:
+    Initobj        T0045  # PoolObjHandle`1[[NucleusDrive.Logic.LActorRoot, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], CoreLib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00008:
+    Ldloca         25
+L00009:
+    Initobj        T0046  # PoolObjHandle`1[[Kyrios.Actor.ActorLinker, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], CoreLib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00010:
+    Ldloca         46
+L00011:
+    Initobj        T0047  # VFactor, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00012:
+    Ldstr          S00008  # "iFix.HiddenHeroLines.v1"
+L00013:
+    CallExtern     E0036 argc=1  # UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+L00014:
+    Stloc          0
+L00015:
+    Ldloc          0
+L00016:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00017:
+    Ldc_I4         0
+L00018:
+    Ceq            0
+L00019:
+    Stloc          45
+L00020:
+    Ldloc          45
+L00021:
+    Brtrue         L00027
+L00022:
+    Ldloc          0
+L00023:
+    Ldc_I4         0
+L00024:
+    CallExtern     E0038 argc=2  # System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+L00025:
+    Ldloc          0
+L00026:
+    CallExtern     E0039 argc=1  # System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+L00027:
+    Ldstr          S00041  # "iFix.HiddenHeroLines.v2"
+L00028:
+    CallExtern     E0036 argc=1  # UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+L00029:
+    Stloc          1
+L00030:
+    Ldloc          1
+L00031:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00032:
+    Ldc_I4         0
+L00033:
+    Ceq            0
+L00034:
+    Stloc          45
+L00035:
+    Ldloc          45
+L00036:
+    Brtrue         L00042
+L00037:
+    Ldloc          1
+L00038:
+    Ldc_I4         0
+L00039:
+    CallExtern     E0038 argc=2  # System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+L00040:
+    Ldloc          1
+L00041:
+    CallExtern     E0039 argc=1  # System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+L00042:
+    Ldstr          S00028  # "iFix.HiddenHeroLines.v3"
+L00043:
+    CallExtern     E0036 argc=1  # UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+L00044:
+    Stloc          2
+L00045:
+    Ldloc          2
+L00046:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00047:
+    Ldc_I4         0
+L00048:
+    Ceq            0
+L00049:
+    Stloc          45
+L00050:
+    Ldloc          45
+L00051:
+    Brtrue         L00057
+L00052:
+    Ldloc          2
+L00053:
+    Ldc_I4         0
+L00054:
+    CallExtern     E0038 argc=2  # System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+L00055:
+    Ldloc          2
+L00056:
+    CallExtern     E0039 argc=1  # System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+L00057:
+    Ldstr          S00027  # "iFix.HiddenHeroLines.v4"
+L00058:
+    CallExtern     E0036 argc=1  # UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+L00059:
+    Stloc          3
+L00060:
+    Ldloc          3
+L00061:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00062:
+    Ldc_I4         0
+L00063:
+    Ceq            0
+L00064:
+    Stloc          45
+L00065:
+    Ldloc          45
+L00066:
+    Brtrue         L00089
+L00067:
+    Ldc_I4         0
+L00068:
+    Stloc          4
+L00069:
+    Br             L00081
+L00070:
+    Ldloc          3
+L00071:
+    CallExtern     E0040 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L00072:
+    Ldloc          4
+L00073:
+    CallExtern     E0041 argc=2  # UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+L00074:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00075:
+    Ldc_I4         0
+L00076:
+    Call           M00004 argc=2  # Helper
+L00077:
+    Ldloc          4
+L00078:
+    Ldc_I4         1
+L00079:
+    Add            0
+L00080:
+    Stloc          4
+L00081:
+    Ldloc          4
+L00082:
+    Ldloc          3
+L00083:
+    CallExtern     E0040 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L00084:
+    CallExtern     E0044 argc=1  # System.Int32 UnityEngine.Transform::get_childCount()
+L00085:
+    Clt            0
+L00086:
+    Stloc          45
+L00087:
+    Ldloc          45
+L00088:
+    Brtrue         L00070
+L00089:
+    Ldstr          S00015  # "iFix.ESP.Enabled.v1"
+L00090:
+    Ldc_I4         1
+L00091:
+    CallExtern     E0045 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
+L00092:
+    Ldc_I4         0
+L00093:
+    Ceq            0
+L00094:
+    Ldc_I4         0
+L00095:
+    Ceq            0
+L00096:
+    Stloc          5
+L00097:
+    CallExtern     E0046 argc=0  # Assets.Scripts.GameSystem.CBattleSystem Singleton`1<Assets.Scripts.GameSystem.CBattleSystem>::GetInstance()
+L00098:
+    Stloc          6
+L00099:
+    Ldloc          6
+L00100:
+    Brfalse        L00111
+L00101:
+    Ldloc          6
+L00102:
+    Ldfld          F0016  # System.Boolean Assets.Scripts.GameSystem.CBattleSystem::m_isInBattle
+L00103:
+    Brfalse        L00111
+L00104:
+    Ldarg          0
+L00105:
+    CallExtern     E0047 argc=1  # NucleusDrive.Logic.LBattleLogic NucleusDrive.Logic.BattleObjectBase::get_battleLogic()
+L00106:
+    Ldnull         0
+L00107:
+    Ceq            0
+L00108:
+    Ldc_I4         0
+L00109:
+    Ceq            0
+L00110:
+    Br             L00112
+L00111:
+    Ldc_I4         0
+L00112:
+    Stloc          45
+L00113:
+    Ldloc          45
+L00114:
+    Brtrue         L00116
+L00115:
+    Br             L01222
+L00116:
+    Ldarg          0
+L00117:
+    CallExtern     E0047 argc=1  # NucleusDrive.Logic.LBattleLogic NucleusDrive.Logic.BattleObjectBase::get_battleLogic()
+L00118:
+    CallExtern     E0048 argc=1  # NucleusDrive.Logic.LGameActorMgr NucleusDrive.Logic.LBattleLogic::get_gameActorMgr()
+L00119:
+    Stloc          7
+L00120:
+    CallExtern     E0049 argc=0  # Kyrios.Actor.ActorManager Kyrios.KyriosFramework::get_actorManager()
+L00121:
+    Stloc          8
+L00122:
+    CallExtern     E0050 argc=0  # Kyrios.VHostLogic Kyrios.KyriosFramework::get_hostLogic()
+L00123:
+    Stloc          9
+L00124:
+    Ldloc          7
+L00125:
+    Brfalse        L00134
+L00126:
+    Ldloc          8
+L00127:
+    Brfalse        L00134
+L00128:
+    Ldloc          9
+L00129:
+    Ldnull         0
+L00130:
+    Ceq            0
+L00131:
+    Ldc_I4         0
+L00132:
+    Ceq            0
+L00133:
+    Br             L00135
+L00134:
+    Ldc_I4         0
+L00135:
+    Stloc          45
+L00136:
+    Ldloc          45
+L00137:
+    Brtrue         L00139
+L00138:
+    Br             L01222
+L00139:
+    Nop            0
+L00140:
+    Nop            0
+L00141:
+    Ldloc          3
+L00142:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00143:
+    Br             L00145
+L00144:
+    Ldc_I4         1
+L00145:
+    Stloc          45
+L00146:
+    Ldloc          45
+L00147:
+    Brtrue         L00163
+L00148:
+    Ldstr          S00027  # "iFix.HiddenHeroLines.v4"
+L00149:
+    Newobj         E0051 argc=1  # System.Void UnityEngine.GameObject::.ctor(System.String)
+L00150:
+    Stloc          3
+L00151:
+    Ldloc          3
+L00152:
+    Ldtype         T0061  # UnityEngine.Canvas, UnityEngine.UIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00153:
+    Nop            0
+L00154:
+    CallExtern     E0052 argc=2  # UnityEngine.Component UnityEngine.GameObject::AddComponent(System.Type)
+L00155:
+    Castclass      T0061  # UnityEngine.Canvas, UnityEngine.UIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00156:
+    Stloc          10
+L00157:
+    Ldloc          10
+L00158:
+    Ldc_I4         0
+L00159:
+    CallExtern     E0053 argc=2  # System.Void UnityEngine.Canvas::set_renderMode(UnityEngine.RenderMode)
+L00160:
+    Ldloc          10
+L00161:
+    Ldc_I4         32767
+L00162:
+    CallExtern     E0054 argc=2  # System.Void UnityEngine.Canvas::set_sortingOrder(System.Int32)
+L00163:
+    CallExtern     E0055 argc=0  # UnityEngine.Camera UnityEngine.Camera::get_main()
+L00164:
+    Stloc          11
+L00165:
+    Ldloca         12
+L00166:
+    CallExtern     E0056 argc=0  # System.Int32 UnityEngine.Screen::get_width()
+L00167:
+    Conv_R4        0
+L00168:
+    Ldc_R4         bits=0x3f000000  # Giá trị float: 0.5
+L00169:
+    Mul            0
+L00170:
+    CallExtern     E0057 argc=0  # System.Int32 UnityEngine.Screen::get_height()
+L00171:
+    Conv_R4        0
+L00172:
+    Ldc_R4         bits=0x40000000  # Giá trị float: 2.0
+L00173:
+    Sub            0
+L00174:
+    CallExtern     E0058 argc=3  # System.Void UnityEngine.Vector2::.ctor(System.Single, System.Single)
+L00175:
+    Ldnull         0
+L00176:
+    Stloc          13
+L00177:
+    Ldnull         0
+L00178:
+    Stloc          14
+L00179:
+    Ldloca         15
+L00180:
+    Initobj        T0044  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00181:
+    Ldc_I4         0
+L00182:
+    Stloc          16
+L00183:
+    Ldc_I4         0
+L00184:
+    Stloc          17
+L00185:
+    Ldc_I4         0
+L00186:
+    Stloc          18
+L00187:
+    Ldloc          9
+L00188:
+    CallExtern     E0059 argc=1  # Assets.Scripts.GameLogic.GameKernal.Player Kyrios.VHostLogic::get_hostPlayer()
+L00189:
+    Stloc          19
+L00190:
+    Ldloc          19
+L00191:
+    Brfalse        L00198
+L00192:
+    Ldloc          19
+L00193:
+    Ldflda         F0017  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.GameKernal.Player::CaptainLinker
+L00194:
+    CallExtern     E0060 argc=1  # System.Boolean PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_HasValue()
+L00195:
+    Ldc_I4         0
+L00196:
+    Ceq            0
+L00197:
+    Br             L00199
+L00198:
+    Ldc_I4         1
+L00199:
+    Stloc          45
+L00200:
+    Ldloc          45
+L00201:
+    Brtrue         L00320
+L00202:
+    Ldloc          19
+L00203:
+    Ldflda         F0017  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.GameKernal.Player::CaptainLinker
+L00204:
+    CallExtern     E0061 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00205:
+    Stloc          13
+L00206:
+    Ldloc          13
+L00207:
+    Ldnull         0
+L00208:
+    Ceq            0
+L00209:
+    Stloc          45
+L00210:
+    Ldloc          45
+L00211:
+    Brtrue         L00320
+L00212:
+    Ldloc          7
+L00213:
+    Ldloc          13
+L00214:
+    CallExtern     E0062 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ObjID()
+L00215:
+    Ldc_I4         0
+L00216:
+    CallExtern     E0063 argc=3  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LGameActorMgr::GetActor(System.UInt32, System.Boolean)
+L00217:
+    Stloc          20
+L00218:
+    Ldloca         20
+L00219:
+    CallExtern     E0064 argc=1  # System.Boolean PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_HasValue()
+L00220:
+    Brfalse        L00226
+L00221:
+    Ldloca         20
+L00222:
+    CallExtern     E0065 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L00223:
+    Ldnull         0
+L00224:
+    Ceq            0
+L00225:
+    Br             L00227
+L00226:
+    Ldc_I4         1
+L00227:
+    Stloc          45
+L00228:
+    Ldloc          45
+L00229:
+    Brtrue         L00320
+L00230:
+    Ldloca         20
+L00231:
+    CallExtern     E0065 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L00232:
+    Stloc          21
+L00233:
+    Ldloc          21
+L00234:
+    Ldfld          F0018  # NucleusDrive.Logic.LObjWrapper NucleusDrive.Logic.LActorRoot::ActorControl
+L00235:
+    Brfalse        L00245
+L00236:
+    Ldloc          21
+L00237:
+    Ldfld          F0018  # NucleusDrive.Logic.LObjWrapper NucleusDrive.Logic.LActorRoot::ActorControl
+L00238:
+    CallExtern     E0066 argc=1  # System.Boolean NucleusDrive.Logic.LObjWrapper::get_IsDeadState()
+L00239:
+    Brtrue         L00245
+L00240:
+    Ldloc          13
+L00241:
+    Ldfld          F0019  # Assets.Scripts.GameLogic.SkillComponent Kyrios.Actor.ActorLinker::SkillControl
+L00242:
+    Ldnull         0
+L00243:
+    Ceq            0
+L00244:
+    Br             L00246
+L00245:
+    Ldc_I4         1
+L00246:
+    Stloc          45
+L00247:
+    Ldloc          45
+L00248:
+    Brtrue         L00320
+L00249:
+    Ldloc          21
+L00250:
+    CallExtern     E0067 argc=1  # VInt3 NucleusDrive.Logic.LActorRoot::get_location()
+L00251:
+    CallExtern     E0068 argc=1  # UnityEngine.Vector3 VInt3::op_Explicit(VInt3)
+L00252:
+    Stloc          15
+L00253:
+    Ldloc          13
+L00254:
+    Ldfld          F0019  # Assets.Scripts.GameLogic.SkillComponent Kyrios.Actor.ActorLinker::SkillControl
+L00255:
+    Ldc_I4         5
+L00256:
+    CallExtern     E0069 argc=2  # Assets.Scripts.GameLogic.SkillSlot Assets.Scripts.GameLogic.SkillComponent::GetSkillSlot(SkillSlotType)
+L00257:
+    Stloc          14
+L00258:
+    Ldloc          14
+L00259:
+    Brfalse        L00265
+L00260:
+    Ldloc          14
+L00261:
+    CallExtern     E0070 argc=1  # System.Boolean Assets.Scripts.GameLogic.SkillSlot::get_IsCDReady()
+L00262:
+    Ldc_I4         0
+L00263:
+    Ceq            0
+L00264:
+    Br             L00266
+L00265:
+    Ldc_I4         1
+L00266:
+    Stloc          45
+L00267:
+    Ldloc          45
+L00268:
+    Brtrue         L00320
+L00269:
+    Ldloc          14
+L00270:
+    CallExtern     E0071 argc=1  # System.Int32 Assets.Scripts.GameLogic.SkillSlot::get_CurSkillID()
+L00271:
+    Stloc          22
+L00272:
+    Ldloc          22
+L00273:
+    Ldc_I4         3100000
+L00274:
+    Cgt            0
+L00275:
+    Ldc_I4         0
+L00276:
+    Ceq            0
+L00277:
+    Stloc          45
+L00278:
+    Ldloc          45
+L00279:
+    Brtrue         L00284
+L00280:
+    Ldloc          22
+L00281:
+    Ldc_I4         3100000
+L00282:
+    Sub            0
+L00283:
+    Stloc          22
+L00284:
+    Ldloc          22
+L00285:
+    Ldc_I4         80108
+L00286:
+    Ceq            0
+L00287:
+    Stloc          16
+L00288:
+    Ldloc          14
+L00289:
+    CallExtern     E0072 argc=1  # Assets.Scripts.GameLogic.Skill Assets.Scripts.GameLogic.SkillSlot::get_RealSkillObj()
+L00290:
+    Ldnull         0
+L00291:
+    Ceq            0
+L00292:
+    Stloc          45
+L00293:
+    Ldloc          45
+L00294:
+    Brtrue         L00320
+L00295:
+    Ldloc          14
+L00296:
+    CallExtern     E0072 argc=1  # Assets.Scripts.GameLogic.Skill Assets.Scripts.GameLogic.SkillSlot::get_RealSkillObj()
+L00297:
+    Ldfld          F0020  # System.Int32 Assets.Scripts.GameLogic.Skill::SkillID
+L00298:
+    Stloc          23
+L00299:
+    Ldloc          23
+L00300:
+    Ldc_I4         3100000
+L00301:
+    Cgt            0
+L00302:
+    Ldc_I4         0
+L00303:
+    Ceq            0
+L00304:
+    Stloc          45
+L00305:
+    Ldloc          45
+L00306:
+    Brtrue         L00311
+L00307:
+    Ldloc          23
+L00308:
+    Ldc_I4         3100000
+L00309:
+    Sub            0
+L00310:
+    Stloc          23
+L00311:
+    Ldloc          23
+L00312:
+    Ldc_I4         80104
+L00313:
+    Beq            L00318
+L00314:
+    Ldloc          23
+L00315:
+    Ldc_I4         80116
+L00316:
+    Ceq            0
+L00317:
+    Br             L00319
+L00318:
+    Ldc_I4         1
+L00319:
+    Stloc          17
+L00320:
+    Ldloc          8
+L00321:
+    Ldloc          9
+L00322:
+    CallExtern     E0073 argc=1  # CSProtocol.COM_PLAYERCAMP Kyrios.VHostLogic::get_enemyCamp()
+L00323:
+    CallExtern     E0074 argc=2  # System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>> Kyrios.Actor.ActorManager::GetCampHeroActors(CSProtocol.COM_PLAYERCAMP)
+L00324:
+    Stloc          24
+L00325:
+    Ldloc          24
+L00326:
+    Ldnull         0
+L00327:
+    Ceq            0
+L00328:
+    Stloc          45
+L00329:
+    Ldloc          45
+L00330:
+    Brtrue         L00513
+L00331:
+    Ldc_I4         0
+L00332:
+    Stloc          4
+L00333:
+    Br             L00506
+L00334:
+    Ldloc          24
+L00335:
+    Ldloc          4
+L00336:
+    CallExtern     E0075 argc=2  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>::get_Item(System.Int32)
+L00337:
+    Stloc          25
+L00338:
+    Ldloca         25
+L00339:
+    CallExtern     E0060 argc=1  # System.Boolean PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_HasValue()
+L00340:
+    Brfalse        L00348
+L00341:
+    Ldloca         25
+L00342:
+    CallExtern     E0061 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00343:
+    Ldnull         0
+L00344:
+    Ceq            0
+L00345:
+    Ldc_I4         0
+L00346:
+    Ceq            0
+L00347:
+    Br             L00349
+L00348:
+    Ldc_I4         0
+L00349:
+    Stloc          45
+L00350:
+    Ldloc          45
+L00351:
+    Brtrue         L00353
+L00352:
+    Br             L00502
+L00353:
+    Ldloca         25
+L00354:
+    CallExtern     E0061 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00355:
+    Stloc          26
+L00356:
+    Ldloc          26
+L00357:
+    Ldfld          F0021  # System.Int32 Kyrios.Actor.ActorLinker::CopyBySrcActorID
+L00358:
+    Brtrue         L00364
+L00359:
+    Ldloc          26
+L00360:
+    CallExtern     E0076 argc=1  # System.Boolean Kyrios.Actor.ActorLinker::IsHostCamp()
+L00361:
+    Ldc_I4         0
+L00362:
+    Ceq            0
+L00363:
+    Br             L00365
+L00364:
+    Ldc_I4         0
+L00365:
+    Stloc          45
+L00366:
+    Ldloc          45
+L00367:
+    Brtrue         L00369
+L00368:
+    Br             L00502
+L00369:
+    Ldloc          7
+L00370:
+    Ldloc          26
+L00371:
+    CallExtern     E0062 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ObjID()
+L00372:
+    Ldc_I4         0
+L00373:
+    CallExtern     E0063 argc=3  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LGameActorMgr::GetActor(System.UInt32, System.Boolean)
+L00374:
+    Stloc          20
+L00375:
+    Ldloca         20
+L00376:
+    CallExtern     E0064 argc=1  # System.Boolean PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_HasValue()
+L00377:
+    Brfalse        L00385
+L00378:
+    Ldloca         20
+L00379:
+    CallExtern     E0065 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L00380:
+    Ldnull         0
+L00381:
+    Ceq            0
+L00382:
+    Ldc_I4         0
+L00383:
+    Ceq            0
+L00384:
+    Br             L00386
+L00385:
+    Ldc_I4         0
+L00386:
+    Stloc          45
+L00387:
+    Ldloc          45
+L00388:
+    Brtrue         L00390
+L00389:
+    Br             L00502
+L00390:
+    Ldloca         20
+L00391:
+    CallExtern     E0065 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L00392:
+    Stloc          21
+L00393:
+    Ldloc          5
+L00394:
+    Brfalse        L00398
+L00395:
+    Ldloc          26
+L00396:
+    CallExtern     E0077 argc=1  # System.Boolean Kyrios.Actor.ActorLinker::get_bVisible()
+L00397:
+    Br             L00399
+L00398:
+    Ldc_I4         1
+L00399:
+    Stloc          45
+L00400:
+    Ldloc          45
+L00401:
+    Brtrue         L00423
+L00402:
+    Ldloc          3
+L00403:
+    CallExtern     E0040 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L00404:
+    Ldloc          11
+L00405:
+    Ldloc          4
+L00406:
+    Ldloc          21
+L00407:
+    Call           M00005 argc=4  # Helper
+L00408:
+    Ldloc          3
+L00409:
+    CallExtern     E0040 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L00410:
+    Ldloc          11
+L00411:
+    Ldloc          4
+L00412:
+    Ldloc          26
+L00413:
+    Ldloc          21
+L00414:
+    Call           M00014 argc=5  # Helper
+L00415:
+    Ldloc          3
+L00416:
+    CallExtern     E0040 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L00417:
+    Ldloc          11
+L00418:
+    Ldloc          12
+L00419:
+    Ldloc          4
+L00420:
+    Ldloc          26
+L00421:
+    Ldloc          21
+L00422:
+    Call           M00015 argc=6  # Helper
+L00423:
+    Ldloc          26
+L00424:
+    Ldfld          F0033  # Assets.Scripts.GameLogic.HudComponent3D Kyrios.Actor.ActorLinker::HudControl
+L00425:
+    Stloc          27
+L00426:
+    Ldloc          27
+L00427:
+    Brfalse        L00432
+L00428:
+    Ldloc          27
+L00429:
+    CallExtern     E0178 argc=1  # UnityEngine.GameObject Assets.Scripts.GameLogic.HudComponent3D::get_MapPointerSmall()
+L00430:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00431:
+    Br             L00433
+L00432:
+    Ldc_I4         0
+L00433:
+    Stloc          45
+L00434:
+    Ldloc          45
+L00435:
+    Brtrue         L00437
+L00436:
+    Br             L00502
+L00437:
+    Ldloc          21
+L00438:
+    Ldfld          F0018  # NucleusDrive.Logic.LObjWrapper NucleusDrive.Logic.LActorRoot::ActorControl
+L00439:
+    Brfalse        L00446
+L00440:
+    Ldloc          21
+L00441:
+    Ldfld          F0018  # NucleusDrive.Logic.LObjWrapper NucleusDrive.Logic.LActorRoot::ActorControl
+L00442:
+    CallExtern     E0066 argc=1  # System.Boolean NucleusDrive.Logic.LObjWrapper::get_IsDeadState()
+L00443:
+    Ldc_I4         0
+L00444:
+    Ceq            0
+L00445:
+    Br             L00447
+L00446:
+    Ldc_I4         1
+L00447:
+    Stloc          45
+L00448:
+    Ldloc          45
+L00449:
+    Brtrue         L00456
+L00450:
+    Ldloc          26
+L00451:
+    Ldloc          21
+L00452:
+    Ldc_I4         1
+L00453:
+    Ldloc          5
+L00454:
+    Call           M00017 argc=4  # Helper
+L00455:
+    Br             L00502
+L00456:
+    Ldstr          S00001  # "iFix.AutoBP.Enabled.v1"
+L00457:
+    Ldc_I4         0
+L00458:
+    CallExtern     E0045 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
+L00459:
+    Brfalse        L00488
+L00460:
+    Ldloc          16
+L00461:
+    Brfalse        L00488
+L00462:
+    Ldloc          18
+L00463:
+    Brtrue         L00488
+L00464:
+    Ldloc          21
+L00465:
+    Ldfld          F0038  # NucleusDrive.Logic.ValuePropertyComponent NucleusDrive.Logic.LActorRoot::ValueComponent
+L00466:
+    Brfalse        L00488
+L00467:
+    Ldloc          21
+L00468:
+    Ldfld          F0038  # NucleusDrive.Logic.ValuePropertyComponent NucleusDrive.Logic.LActorRoot::ValueComponent
+L00469:
+    CallExtern     E0184 argc=1  # System.Int32 NucleusDrive.Logic.ValuePropertyComponent::get_actorHp()
+L00470:
+    Brfalse        L00488
+L00471:
+    Ldloc          21
+L00472:
+    Ldfld          F0038  # NucleusDrive.Logic.ValuePropertyComponent NucleusDrive.Logic.LActorRoot::ValueComponent
+L00473:
+    CallExtern     E0180 argc=1  # VFactor NucleusDrive.Logic.ValuePropertyComponent::GetHpRate()
+L00474:
+    Stloc          46
+L00475:
+    Ldloca         46
+L00476:
+    CallExtern     E0181 argc=1  # System.Single VFactor::get_single()
+L00477:
+    Ldc_R4         bits=0x3e0d013b  # Giá trị float: 0.13770000636577606
+L00478:
+    Nop            0
+L00479:
+    Bgt_Un         L00488
+L00480:
+    Ldloc          15
+L00481:
+    Ldloc          21
+L00482:
+    CallExtern     E0067 argc=1  # VInt3 NucleusDrive.Logic.LActorRoot::get_location()
+L00483:
+    CallExtern     E0068 argc=1  # UnityEngine.Vector3 VInt3::op_Explicit(VInt3)
+L00484:
+    Call           M00018 argc=2  # Helper
+L00485:
+    Ldc_R4         bits=0x41e0b853  # Giá trị float: 28.090002059936523
+L00486:
+    Cgt_Un         0
+L00487:
+    Br             L00489
+L00488:
+    Ldc_I4         1
+L00489:
+    Stloc          45
+L00490:
+    Ldloc          45
+L00491:
+    Brtrue         L00497
+L00492:
+    Ldloc          14
+L00493:
+    CallExtern     E0185 argc=1  # System.Boolean Assets.Scripts.GameLogic.SkillSlot::RequestUseSkill()
+L00494:
+    Pop            0
+L00495:
+    Ldc_I4         1
+L00496:
+    Stloc          18
+L00497:
+    Ldloc          26
+L00498:
+    Ldloc          21
+L00499:
+    Ldc_I4         1
+L00500:
+    Ldloc          5
+L00501:
+    Call           M00017 argc=4  # Helper
+L00502:
+    Ldloc          4
+L00503:
+    Ldc_I4         1
+L00504:
+    Add            0
+L00505:
+    Stloc          4
+L00506:
+    Ldloc          4
+L00507:
+    Ldloc          24
+L00508:
+    CallExtern     E0186 argc=1  # System.Int32 System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>::get_Count()
+L00509:
+    Clt            0
+L00510:
+    Stloc          45
+L00511:
+    Ldloc          45
+L00512:
+    Brtrue         L00334
+L00513:
+    Ldloc          16
+L00514:
+    Brtrue         L00945
+L00515:
+    Ldstr          S00013  # "iFix.AutoSmite.Enabled.v1"
+L00516:
+    Ldc_I4         0
+L00517:
+    CallExtern     E0045 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
+L00518:
+    Brfalse        L00945
+L00519:
+    Nop            0
+L00520:
+    Nop            0
+L00521:
+    Nop            0
+L00522:
+    Nop            0
+L00523:
+    Nop            0
+L00524:
+    Nop            0
+L00525:
+    Ldc_I4         0
+L00526:
+    Stloc          28
+L00527:
+    Ldc_I4         0
+L00528:
+    Stloc          29
+L00529:
+    Ldloc          13
+L00530:
+    Ldfld          F0039  # Assets.Scripts.GameLogic.BuffLinkerComponent Kyrios.Actor.ActorLinker::BuffControl
+L00531:
+    Stloc          30
+L00532:
+    Ldloc          30
+L00533:
+    Brtrue         L00536
+L00534:
+    Ldnull         0
+L00535:
+    Br             L00538
+L00536:
+    Ldloc          30
+L00537:
+    Ldfld          F0040  # System.Collections.Generic.List`1<Assets.Scripts.GameLogic.BuffSkill> Assets.Scripts.GameLogic.BuffLinkerComponent::SpawnedBuffList
+L00538:
+    Stloc          31
+L00539:
+    Ldloc          31
+L00540:
+    Ldnull         0
+L00541:
+    Ceq            0
+L00542:
+    Stloc          45
+L00543:
+    Ldloc          45
+L00544:
+    Brtrue         L00632
+L00545:
+    Ldc_I4         0
+L00546:
+    Stloc          4
+L00547:
+    Br             L00625
+L00548:
+    Ldloc          31
+L00549:
+    Ldloc          4
+L00550:
+    CallExtern     E0187 argc=2  # Assets.Scripts.GameLogic.BuffSkill System.Collections.Generic.List`1<Assets.Scripts.GameLogic.BuffSkill>::get_Item(System.Int32)
+L00551:
+    Stloc          32
+L00552:
+    Ldloc          32
+L00553:
+    Ldnull         0
+L00554:
+    Ceq            0
+L00555:
+    Ldc_I4         0
+L00556:
+    Ceq            0
+L00557:
+    Stloc          45
+L00558:
+    Ldloc          45
+L00559:
+    Brtrue         L00561
+L00560:
+    Br             L00621
+L00561:
+    Ldloc          32
+L00562:
+    CallExtern     E0188 argc=1  # System.Int32 Assets.Scripts.GameLogic.BuffSkill::get_SkillID()
+L00563:
+    Stloc          47
+L00564:
+    Ldloc          47
+L00565:
+    Ldc_I4         7050910
+L00566:
+    Bgt            L00591
+L00567:
+    Ldloc          47
+L00568:
+    Ldc_I4         7024910
+L00569:
+    Bgt            L00584
+L00570:
+    Ldloc          47
+L00571:
+    Ldc_I4         7012920
+L00572:
+    Sub            0
+L00573:
+    Switch         [L00615,L00615,L00615,L00615,L00615,L00621,L00621,L00621,L00621,L00621,L00618] pad=0
+L00580:
+    Ldloc          47
+L00581:
+    Ldc_I4         7024910
+L00582:
+    Beq            L00618
+L00583:
+    Br             L00621
+L00584:
+    Ldloc          47
+L00585:
+    Ldc_I4         7024930
+L00586:
+    Beq            L00618
+L00587:
+    Ldloc          47
+L00588:
+    Ldc_I4         7050910
+L00589:
+    Beq            L00615
+L00590:
+    Br             L00621
+L00591:
+    Ldloc          47
+L00592:
+    Ldc_I4         7051910
+L00593:
+    Bgt            L00608
+L00594:
+    Ldloc          47
+L00595:
+    Ldc_I4         7050920
+L00596:
+    Sub            0
+L00597:
+    Switch         [L00615,L00615,L00615,L00615,L00615,L00621,L00621,L00621,L00621,L00621,L00615] pad=0
+L00604:
+    Ldloc          47
+L00605:
+    Ldc_I4         7051910
+L00606:
+    Beq            L00618
+L00607:
+    Br             L00621
+L00608:
+    Ldloc          47
+L00609:
+    Ldc_I4         7051920
+L00610:
+    Beq            L00618
+L00611:
+    Ldloc          47
+L00612:
+    Ldc_I4         7051930
+L00613:
+    Beq            L00618
+L00614:
+    Br             L00621
+L00615:
+    Ldc_I4         1
+L00616:
+    Stloc          28
+L00617:
+    Br             L00621
+L00618:
+    Ldc_I4         1
+L00619:
+    Stloc          29
+L00620:
+    Br             L00621
+L00621:
+    Ldloc          4
+L00622:
+    Ldc_I4         1
+L00623:
+    Add            0
+L00624:
+    Stloc          4
+L00625:
+    Ldloc          4
+L00626:
+    Ldloc          31
+L00627:
+    CallExtern     E0189 argc=1  # System.Int32 System.Collections.Generic.List`1<Assets.Scripts.GameLogic.BuffSkill>::get_Count()
+L00628:
+    Clt            0
+L00629:
+    Stloc          45
+L00630:
+    Ldloc          45
+L00631:
+    Brtrue         L00548
+L00632:
+    Ldstr          S00022  # "iFix.AutoSmite.TargetMode.v1"
+L00633:
+    Ldc_I4         0
+L00634:
+    CallExtern     E0045 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
+L00635:
+    Stloc          33
+L00636:
+    Ldc_I4         0
+L00637:
+    Stloc          34
+L00638:
+    Ldc_I4         0
+L00639:
+    Stloc          35
+L00640:
+    Ldc_R4         bits=0x4223d70b  # Giá trị float: 40.96000289916992
+L00641:
+    Stloc          36
+L00642:
+    Ldloc          8
+L00643:
+    Ldfld          F0041  # System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>> Kyrios.Actor.ActorManager::MonsterActors
+L00644:
+    Stloc          37
+L00645:
+    Ldloc          37
+L00646:
+    Ldnull         0
+L00647:
+    Ceq            0
+L00648:
+    Stloc          45
+L00649:
+    Ldloc          45
+L00650:
+    Brtrue         L00928
+L00651:
+    Ldc_I4         0
+L00652:
+    Stloc          4
+L00653:
+    Br             L00921
+L00654:
+    Ldloc          37
+L00655:
+    Ldloc          4
+L00656:
+    CallExtern     E0075 argc=2  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>::get_Item(System.Int32)
+L00657:
+    Stloc          25
+L00658:
+    Ldloca         25
+L00659:
+    CallExtern     E0060 argc=1  # System.Boolean PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_HasValue()
+L00660:
+    Brfalse        L00668
+L00661:
+    Ldloca         25
+L00662:
+    CallExtern     E0061 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00663:
+    Ldnull         0
+L00664:
+    Ceq            0
+L00665:
+    Ldc_I4         0
+L00666:
+    Ceq            0
+L00667:
+    Br             L00669
+L00668:
+    Ldc_I4         0
+L00669:
+    Stloc          45
+L00670:
+    Ldloc          45
+L00671:
+    Brtrue         L00673
+L00672:
+    Br             L00917
+L00673:
+    Ldloca         25
+L00674:
+    CallExtern     E0061 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00675:
+    Stloc          38
+L00676:
+    Ldloc          38
+L00677:
+    CallExtern     E0170 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ConfigId()
+L00678:
+    Stloc          48
+L00679:
+    Ldloc          48
+L00680:
+    Ldc_I4         70504
+L00681:
+    Bgt_Un         L00715
+L00682:
+    Ldloc          48
+L00683:
+    Ldc_I4         7024
+L00684:
+    Bgt_Un         L00700
+L00685:
+    Ldloc          48
+L00686:
+    Ldc_I4         123
+L00687:
+    Sub            0
+L00688:
+    Switch         [L00750,L00750]
+L00690:
+    Ldloc          48
+L00691:
+    Ldc_I4         7009
+L00692:
+    Sub            0
+L00693:
+    Switch         [L00747,L00753,L00753,L00750]
+L00696:
+    Ldloc          48
+L00697:
+    Ldc_I4         7024
+L00698:
+    Beq            L00747
+L00699:
+    Br             L00756
+L00700:
+    Ldloc          48
+L00701:
+    Ldc_I4         7050
+L00702:
+    Sub            0
+L00703:
+    Switch         [L00750,L00747]
+L00705:
+    Ldloc          48
+L00706:
+    Ldc_I4         70092
+L00707:
+    Sub            0
+L00708:
+    Switch         [L00747,L00750,L00747] pad=0
+L00711:
+    Ldloc          48
+L00712:
+    Ldc_I4         70504
+L00713:
+    Beq            L00750
+L00714:
+    Br             L00756
+L00715:
+    Ldloc          48
+L00716:
+    Ldc_I4         34270012
+L00717:
+    Bgt_Un         L00733
+L00718:
+    Ldloc          48
+L00719:
+    Ldc_I4         70514
+L00720:
+    Beq            L00747
+L00721:
+    Ldloc          48
+L00722:
+    Ldc_I4         547010
+L00723:
+    Sub            0
+L00724:
+    Switch         [L00753,L00753]
+L00726:
+    Ldloc          48
+L00727:
+    Ldc_I4         34270009
+L00728:
+    Sub            0
+L00729:
+    Switch         [L00747,L00753,L00753,L00750]
+L00732:
+    Br             L00756
+L00733:
+    Ldloc          48
+L00734:
+    Ldc_I4         34270024
+L00735:
+    Beq            L00747
+L00736:
+    Ldloc          48
+L00737:
+    Ldc_I4         34270030
+L00738:
+    Sub            0
+L00739:
+    Switch         [L00753,L00753]
+L00741:
+    Ldloc          48
+L00742:
+    Ldc_I4         34270092
+L00743:
+    Sub            0
+L00744:
+    Switch         [L00747,L00750]
+L00746:
+    Br             L00756
+L00747:
+    Ldc_I4         3
+L00748:
+    Stloc          39
+L00749:
+    Br             L00757
+L00750:
+    Ldc_I4         2
+L00751:
+    Stloc          39
+L00752:
+    Br             L00757
+L00753:
+    Ldc_I4         1
+L00754:
+    Stloc          39
+L00755:
+    Br             L00757
+L00756:
+    Br             L00753
+L00757:
+    Ldloc          33
+L00758:
+    Ldc_I4         1
+L00759:
+    Bne_Un         L00764
+L00760:
+    Ldloc          39
+L00761:
+    Ldc_I4         3
+L00762:
+    Beq            L00917
+L00763:
+    Br             L00779
+L00764:
+    Ldloc          33
+L00765:
+    Ldc_I4         2
+L00766:
+    Bne_Un         L00771
+L00767:
+    Ldloc          39
+L00768:
+    Ldc_I4         3
+L00769:
+    Bne_Un         L00917
+L00770:
+    Br             L00779
+L00771:
+    Ldloc          39
+L00772:
+    Ldc_I4         1
+L00773:
+    Blt            L00917
+L00774:
+    Nop            0
+L00775:
+    Nop            0
+L00776:
+    Nop            0
+L00777:
+    Nop            0
+L00778:
+    Nop            0
+L00779:
+    Ldloc          7
+L00780:
+    Ldloc          38
+L00781:
+    CallExtern     E0062 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ObjID()
+L00782:
+    Ldc_I4         0
+L00783:
+    CallExtern     E0063 argc=3  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LGameActorMgr::GetActor(System.UInt32, System.Boolean)
+L00784:
+    Stloc          20
+L00785:
+    Ldloca         20
+L00786:
+    CallExtern     E0064 argc=1  # System.Boolean PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_HasValue()
+L00787:
+    Brfalse        L00795
+L00788:
+    Ldloca         20
+L00789:
+    CallExtern     E0065 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L00790:
+    Ldnull         0
+L00791:
+    Ceq            0
+L00792:
+    Ldc_I4         0
+L00793:
+    Ceq            0
+L00794:
+    Br             L00796
+L00795:
+    Ldc_I4         0
+L00796:
+    Stloc          45
+L00797:
+    Ldloc          45
+L00798:
+    Brtrue         L00800
+L00799:
+    Br             L00917
+L00800:
+    Ldloca         20
+L00801:
+    CallExtern     E0065 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L00802:
+    Stloc          21
+L00803:
+    Ldloc          21
+L00804:
+    Ldfld          F0018  # NucleusDrive.Logic.LObjWrapper NucleusDrive.Logic.LActorRoot::ActorControl
+L00805:
+    Brfalse        L00812
+L00806:
+    Ldloc          21
+L00807:
+    Ldfld          F0018  # NucleusDrive.Logic.LObjWrapper NucleusDrive.Logic.LActorRoot::ActorControl
+L00808:
+    CallExtern     E0066 argc=1  # System.Boolean NucleusDrive.Logic.LObjWrapper::get_IsDeadState()
+L00809:
+    Ldc_I4         0
+L00810:
+    Ceq            0
+L00811:
+    Br             L00813
+L00812:
+    Ldc_I4         0
+L00813:
+    Stloc          45
+L00814:
+    Ldloc          45
+L00815:
+    Brtrue         L00817
+L00816:
+    Br             L00917
+L00817:
+    Ldloc          15
+L00818:
+    Ldloc          21
+L00819:
+    CallExtern     E0067 argc=1  # VInt3 NucleusDrive.Logic.LActorRoot::get_location()
+L00820:
+    CallExtern     E0068 argc=1  # UnityEngine.Vector3 VInt3::op_Explicit(VInt3)
+L00821:
+    Call           M00018 argc=2  # Helper
+L00822:
+    Stloc          40
+L00823:
+    Ldloc          40
+L00824:
+    Ldc_R4         bits=0x4223d70b  # Giá trị float: 40.96000289916992
+L00825:
+    Bgt            L00833
+L00826:
+    Ldloc          21
+L00827:
+    Ldfld          F0038  # NucleusDrive.Logic.ValuePropertyComponent NucleusDrive.Logic.LActorRoot::ValueComponent
+L00828:
+    Ldnull         0
+L00829:
+    Ceq            0
+L00830:
+    Ldc_I4         0
+L00831:
+    Ceq            0
+L00832:
+    Br             L00834
+L00833:
+    Ldc_I4         0
+L00834:
+    Stloc          45
+L00835:
+    Ldloc          45
+L00836:
+    Brtrue         L00838
+L00837:
+    Br             L00917
+L00838:
+    Ldloc          21
+L00839:
+    Ldfld          F0038  # NucleusDrive.Logic.ValuePropertyComponent NucleusDrive.Logic.LActorRoot::ValueComponent
+L00840:
+    CallExtern     E0184 argc=1  # System.Int32 NucleusDrive.Logic.ValuePropertyComponent::get_actorHp()
+L00841:
+    Stloc          41
+L00842:
+    Ldloc          41
+L00843:
+    Ldc_I4         0
+L00844:
+    Cgt            0
+L00845:
+    Stloc          45
+L00846:
+    Ldloc          45
+L00847:
+    Brtrue         L00849
+L00848:
+    Br             L00917
+L00849:
+    Ldloc          14
+L00850:
+    Ldloc          25
+L00851:
+    CallExtern     E0190 argc=2  # System.Int32 Assets.Scripts.GameLogic.SkillSlot::GetCurrentSkillDamageValue(PoolObjHandle`1<Kyrios.Actor.ActorLinker>)
+L00852:
+    Stloc          42
+L00853:
+    Ldloc          41
+L00854:
+    Stloc          43
+L00855:
+    Ldloc          42
+L00856:
+    Ldc_I4         0
+L00857:
+    Cgt            0
+L00858:
+    Brfalse        L00917
+L00859:
+    Ldloc          42
+L00860:
+    Ldloc          43
+L00861:
+    Blt            L00917
+L00862:
+    Nop            0
+L00863:
+    Nop            0
+L00864:
+    Nop            0
+L00865:
+    Nop            0
+L00866:
+    Nop            0
+L00867:
+    Nop            0
+L00868:
+    Nop            0
+L00869:
+    Nop            0
+L00870:
+    Nop            0
+L00871:
+    Nop            0
+L00872:
+    Nop            0
+L00873:
+    Nop            0
+L00874:
+    Nop            0
+L00875:
+    Nop            0
+L00876:
+    Nop            0
+L00877:
+    Nop            0
+L00878:
+    Nop            0
+L00879:
+    Nop            0
+L00880:
+    Nop            0
+L00881:
+    Nop            0
+L00882:
+    Nop            0
+L00883:
+    Nop            0
+L00884:
+    Nop            0
+L00885:
+    Nop            0
+L00886:
+    Nop            0
+L00887:
+    Ldloc          39
+L00888:
+    Ldloc          35
+L00889:
+    Clt            0
+L00890:
+    Ldc_I4         0
+L00891:
+    Ceq            0
+L00892:
+    Br             L00894
+L00893:
+    Ldc_I4         0
+L00894:
+    Stloc          45
+L00895:
+    Ldloc          45
+L00896:
+    Brtrue         L00898
+L00897:
+    Br             L00917
+L00898:
+    Ldloc          39
+L00899:
+    Ldloc          35
+L00900:
+    Bne_Un         L00905
+L00901:
+    Ldloc          40
+L00902:
+    Ldloc          36
+L00903:
+    Clt_Un         0
+L00904:
+    Br             L00906
+L00905:
+    Ldc_I4         1
+L00906:
+    Stloc          45
+L00907:
+    Ldloc          45
+L00908:
+    Brtrue         L00910
+L00909:
+    Br             L00917
+L00910:
+    Ldloc          39
+L00911:
+    Stloc          35
+L00912:
+    Ldloc          40
+L00913:
+    Stloc          36
+L00914:
+    Ldloc          21
+L00915:
+    CallExtern     E0191 argc=1  # System.UInt32 NucleusDrive.Logic.LActorRoot::get_ObjID()
+L00916:
+    Stloc          34
+L00917:
+    Ldloc          4
+L00918:
+    Ldc_I4         1
+L00919:
+    Add            0
+L00920:
+    Stloc          4
+L00921:
+    Ldloc          4
+L00922:
+    Ldloc          37
+L00923:
+    CallExtern     E0186 argc=1  # System.Int32 System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>::get_Count()
+L00924:
+    Clt            0
+L00925:
+    Stloc          45
+L00926:
+    Ldloc          45
+L00927:
+    Brtrue         L00654
+L00928:
+    Ldloc          34
+L00929:
+    Brfalse        L00935
+L00930:
+    Ldloc          14
+L00931:
+    CallExtern     E0070 argc=1  # System.Boolean Assets.Scripts.GameLogic.SkillSlot::get_IsCDReady()
+L00932:
+    Ldc_I4         0
+L00933:
+    Ceq            0
+L00934:
+    Br             L00936
+L00935:
+    Ldc_I4         1
+L00936:
+    Stloc          45
+L00937:
+    Ldloc          45
+L00938:
+    Brtrue         L00945
+L00939:
+    Ldloc          14
+L00940:
+    Ldc_I4         1
+L00941:
+    Ldloc          34
+L00942:
+    Ldc_I4         0
+L00943:
+    CallExtern     E0192 argc=4  # System.Boolean Assets.Scripts.GameLogic.SkillSlot::RequestUseSkill(ResData.ESkillJoystickMode, System.UInt32, System.Int32)
+L00944:
+    Pop            0
+L00945:
+    Ldloc          8
+L00946:
+    Ldfld          F0042  # System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>> Kyrios.Actor.ActorManager::SoldierActors
+L00947:
+    Stloc          44
+L00948:
+    Ldloc          44
+L00949:
+    Ldnull         0
+L00950:
+    Ceq            0
+L00951:
+    Ldc_I4         0
+L00952:
+    Ceq            0
+L00953:
+    Stloc          45
+L00954:
+    Ldloc          45
+L00955:
+    Brtrue         L00957
+L00956:
+    Br             L01032
+L00957:
+    Ldc_I4         0
+L00958:
+    Stloc          4
+L00959:
+    Br             L01025
+L00960:
+    Ldloc          44
+L00961:
+    Ldloc          4
+L00962:
+    CallExtern     E0075 argc=2  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>::get_Item(System.Int32)
+L00963:
+    Stloc          25
+L00964:
+    Ldloca         25
+L00965:
+    CallExtern     E0060 argc=1  # System.Boolean PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_HasValue()
+L00966:
+    Brfalse        L00974
+L00967:
+    Ldloca         25
+L00968:
+    CallExtern     E0061 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00969:
+    Ldnull         0
+L00970:
+    Ceq            0
+L00971:
+    Ldc_I4         0
+L00972:
+    Ceq            0
+L00973:
+    Br             L00975
+L00974:
+    Ldc_I4         0
+L00975:
+    Stloc          45
+L00976:
+    Ldloc          45
+L00977:
+    Brtrue         L00979
+L00978:
+    Br             L01021
+L00979:
+    Ldloca         25
+L00980:
+    CallExtern     E0061 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00981:
+    Stloc          38
+L00982:
+    Ldloc          38
+L00983:
+    Ldfld          F0021  # System.Int32 Kyrios.Actor.ActorLinker::CopyBySrcActorID
+L00984:
+    Brtrue         L00990
+L00985:
+    Ldloc          38
+L00986:
+    CallExtern     E0076 argc=1  # System.Boolean Kyrios.Actor.ActorLinker::IsHostCamp()
+L00987:
+    Ldc_I4         0
+L00988:
+    Ceq            0
+L00989:
+    Br             L00991
+L00990:
+    Ldc_I4         0
+L00991:
+    Stloc          45
+L00992:
+    Ldloc          45
+L00993:
+    Brtrue         L00995
+L00994:
+    Br             L01021
+L00995:
+    Ldloc          7
+L00996:
+    Ldloc          38
+L00997:
+    CallExtern     E0062 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ObjID()
+L00998:
+    Ldc_I4         0
+L00999:
+    CallExtern     E0063 argc=3  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LGameActorMgr::GetActor(System.UInt32, System.Boolean)
+L01000:
+    Stloc          20
+L01001:
+    Ldloca         20
+L01002:
+    CallExtern     E0064 argc=1  # System.Boolean PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_HasValue()
+L01003:
+    Brfalse        L01010
+L01004:
+    Ldloca         20
+L01005:
+    CallExtern     E0065 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L01006:
+    Brfalse        L01010
+L01007:
+    Ldloc          20
+L01008:
+    CallExtern     E0193 argc=1  # System.Boolean NucleusDrive.Logic.LActorHelper::IsSoldierLine(PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>)
+L01009:
+    Br             L01011
+L01010:
+    Ldc_I4         0
+L01011:
+    Stloc          45
+L01012:
+    Ldloc          45
+L01013:
+    Brtrue         L01015
+L01014:
+    Br             L01021
+L01015:
+    Ldloc          38
+L01016:
+    Ldloca         20
+L01017:
+    CallExtern     E0065 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L01018:
+    Ldc_I4         0
+L01019:
+    Ldloc          5
+L01020:
+    Call           M00017 argc=4  # Helper
+L01021:
+    Ldloc          4
+L01022:
+    Ldc_I4         1
+L01023:
+    Add            0
+L01024:
+    Stloc          4
+L01025:
+    Ldloc          4
+L01026:
+    Ldloc          44
+L01027:
+    CallExtern     E0186 argc=1  # System.Int32 System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>::get_Count()
+L01028:
+    Clt            0
+L01029:
+    Stloc          45
+L01030:
+    Ldloc          45
+L01031:
+    Brtrue         L00960
+L01032:
+    Ldstr          S00089  # "iFix.ESP.Monster.v1"
+L01033:
+    Ldc_I4         0
+L01034:
+    CallExtern     E0045 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
+L01035:
+    Ldc_I4         0
+L01036:
+    Ceq            0
+L01037:
+    Ldc_I4         0
+L01038:
+    Ceq            0
+L01039:
+    Stloc          5
+L01040:
+    Ldloc          44
+L01041:
+    Brfalse        L01046
+L01042:
+    Ldstr          S00091  # "iFix.ESP.Monster.S"
+L01043:
+    Ldloc          44
+L01044:
+    CallExtern     E0186 argc=1  # System.Int32 System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>::get_Count()
+L01045:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L01046:
+    Ldloc          8
+L01047:
+    Ldfld          F0041  # System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>> Kyrios.Actor.ActorManager::MonsterActors
+L01048:
+    Stloc          37
+L01049:
+    Ldloc          37
+L01050:
+    Ldnull         0
+L01051:
+    Ceq            0
+L01052:
+    Ldc_I4         0
+L01053:
+    Ceq            0
+L01054:
+    Stloc          45
+L01055:
+    Ldloc          45
+L01056:
+    Brtrue         L01058
+L01057:
+    Br             L01163
+L01058:
+    Ldstr          S00090  # "iFix.ESP.Monster.M"
+L01059:
+    Ldloc          37
+L01060:
+    CallExtern     E0186 argc=1  # System.Int32 System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>::get_Count()
+L01061:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L01062:
+    Ldc_I4         0
+L01063:
+    Stloc          48
+L01064:
+    Ldc_I4         0
+L01065:
+    Stloc          4
+L01066:
+    Br             L01153
+L01067:
+    Ldloc          37
+L01068:
+    Ldloc          4
+L01069:
+    CallExtern     E0075 argc=2  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>::get_Item(System.Int32)
+L01070:
+    Stloc          25
+L01071:
+    Ldloca         25
+L01072:
+    CallExtern     E0060 argc=1  # System.Boolean PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_HasValue()
+L01073:
+    Brfalse        L01081
+L01074:
+    Ldloca         25
+L01075:
+    CallExtern     E0061 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L01076:
+    Ldnull         0
+L01077:
+    Ceq            0
+L01078:
+    Ldc_I4         0
+L01079:
+    Ceq            0
+L01080:
+    Br             L01082
+L01081:
+    Ldc_I4         0
+L01082:
+    Stloc          45
+L01083:
+    Ldloc          45
+L01084:
+    Brtrue         L01086
+L01085:
+    Br             L01149
+L01086:
+    Ldloca         25
+L01087:
+    CallExtern     E0061 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L01088:
+    Stloc          38
+L01089:
+    Ldloc          7
+L01090:
+    Ldloc          38
+L01091:
+    CallExtern     E0062 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ObjID()
+L01092:
+    Ldc_I4         0
+L01093:
+    CallExtern     E0063 argc=3  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LGameActorMgr::GetActor(System.UInt32, System.Boolean)
+L01094:
+    Stloc          20
+L01095:
+    Ldloca         20
+L01096:
+    CallExtern     E0064 argc=1  # System.Boolean PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_HasValue()
+L01097:
+    Brfalse        L01105
+L01098:
+    Ldloca         20
+L01099:
+    CallExtern     E0065 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L01100:
+    Ldnull         0
+L01101:
+    Ceq            0
+L01102:
+    Ldc_I4         0
+L01103:
+    Ceq            0
+L01104:
+    Br             L01106
+L01105:
+    Ldc_I4         0
+L01106:
+    Stloc          45
+L01107:
+    Ldloc          45
+L01108:
+    Brtrue         L01110
+L01109:
+    Br             L01149
+L01110:
+    Ldloca         20
+L01111:
+    CallExtern     E0065 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L01112:
+    Stloc          21
+L01113:
+    Ldloc          38
+L01114:
+    Ldloc          21
+L01115:
+    Ldc_I4         0
+L01116:
+    Ldloc          5
+L01117:
+    Call           M00017 argc=4  # Helper
+L01118:
+    Ldloc          21
+L01119:
+    Ldfld          F0018  # NucleusDrive.Logic.LObjWrapper NucleusDrive.Logic.LActorRoot::ActorControl
+L01120:
+    Brfalse        L01127
+L01121:
+    Ldloc          21
+L01122:
+    Ldfld          F0018  # NucleusDrive.Logic.LObjWrapper NucleusDrive.Logic.LActorRoot::ActorControl
+L01123:
+    CallExtern     E0066 argc=1  # System.Boolean NucleusDrive.Logic.LObjWrapper::get_IsDeadState()
+L01124:
+    Ldc_I4         0
+L01125:
+    Ceq            0
+L01126:
+    Br             L01128
+L01127:
+    Ldc_I4         0
+L01128:
+    Stloc          45
+L01129:
+    Ldloc          45
+L01130:
+    Brfalse        L01149
+L01131:
+    Ldloc          5
+L01132:
+    Brfalse        L01145
+L01133:
+    Ldloc          3
+L01134:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L01135:
+    Brfalse        L01145
+L01136:
+    Ldloc          3
+L01137:
+    CallExtern     E0040 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L01138:
+    Ldloc          11
+L01139:
+    Ldloc          48
+L01140:
+    Ldc_I4         6
+L01141:
+    Add            0
+L01142:
+    Ldloc          38
+L01143:
+    Ldloc          21
+L01144:
+    Call           M00014 argc=5  # Helper
+L01145:
+    Ldloc          48
+L01146:
+    Ldc_I4         1
+L01147:
+    Add            0
+L01148:
+    Stloc          48
+L01149:
+    Ldloc          4
+L01150:
+    Ldc_I4         1
+L01151:
+    Add            0
+L01152:
+    Stloc          4
+L01153:
+    Ldloc          4
+L01154:
+    Ldloc          37
+L01155:
+    CallExtern     E0186 argc=1  # System.Int32 System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>::get_Count()
+L01156:
+    Clt            0
+L01157:
+    Stloc          45
+L01158:
+    Ldloc          45
+L01159:
+    Brtrue         L01067
+L01160:
+    Ldstr          S00092  # "iFix.ESP.Monster.D"
+L01161:
+    Ldloc          48
+L01162:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L01163:
+    Ldstr          S00077  # "iFix.AutoIce.Enabled.v1"
+L01164:
+    Ldc_I4         0
+L01165:
+    CallExtern     E0045 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
+L01166:
+    Brfalse        L01222
+L01167:
+    Ldloc          13
+L01168:
+    Brfalse        L01222
+L01169:
+    Ldloc          13
+L01170:
+    Ldfld          F0019  # Assets.Scripts.GameLogic.SkillComponent Kyrios.Actor.ActorLinker::SkillControl
+L01171:
+    Brfalse        L01222
+L01172:
+    Ldloc          13
+L01173:
+    Ldfld          F0019  # Assets.Scripts.GameLogic.SkillComponent Kyrios.Actor.ActorLinker::SkillControl
+L01174:
+    Ldc_I4         9
+L01175:
+    CallExtern     E0069 argc=2  # Assets.Scripts.GameLogic.SkillSlot Assets.Scripts.GameLogic.SkillComponent::GetSkillSlot(SkillSlotType)
+L01176:
+    Stloc          45
+L01177:
+    Ldloc          45
+L01178:
+    Brfalse        L01222
+L01179:
+    Ldloc          45
+L01180:
+    CallExtern     E0070 argc=1  # System.Boolean Assets.Scripts.GameLogic.SkillSlot::get_IsCDReady()
+L01181:
+    Brfalse        L01222
+L01182:
+    Ldloc          7
+L01183:
+    Ldloc          13
+L01184:
+    CallExtern     E0062 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ObjID()
+L01185:
+    Ldc_I4         0
+L01186:
+    CallExtern     E0063 argc=3  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LGameActorMgr::GetActor(System.UInt32, System.Boolean)
+L01187:
+    Stloc          20
+L01188:
+    Ldloca         20
+L01189:
+    CallExtern     E0064 argc=1  # System.Boolean PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_HasValue()
+L01190:
+    Brfalse        L01222
+L01191:
+    Ldloca         20
+L01192:
+    CallExtern     E0065 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L01193:
+    Stloc          21
+L01194:
+    Ldloc          21
+L01195:
+    Brfalse        L01222
+L01196:
+    Ldloc          21
+L01197:
+    Ldfld          F0018  # NucleusDrive.Logic.LObjWrapper NucleusDrive.Logic.LActorRoot::ActorControl
+L01198:
+    Brfalse        L01222
+L01199:
+    Ldloc          21
+L01200:
+    Ldfld          F0018  # NucleusDrive.Logic.LObjWrapper NucleusDrive.Logic.LActorRoot::ActorControl
+L01201:
+    CallExtern     E0066 argc=1  # System.Boolean NucleusDrive.Logic.LObjWrapper::get_IsDeadState()
+L01202:
+    Brtrue         L01222
+L01203:
+    Ldloc          21
+L01204:
+    Ldfld          F0038  # NucleusDrive.Logic.ValuePropertyComponent NucleusDrive.Logic.LActorRoot::ValueComponent
+L01205:
+    Brfalse        L01222
+L01206:
+    Ldloc          21
+L01207:
+    Ldfld          F0038  # NucleusDrive.Logic.ValuePropertyComponent NucleusDrive.Logic.LActorRoot::ValueComponent
+L01208:
+    CallExtern     E0180 argc=1  # VFactor NucleusDrive.Logic.ValuePropertyComponent::GetHpRate()
+L01209:
+    Stloc          46
+L01210:
+    Ldloca         46
+L01211:
+    CallExtern     E0181 argc=1  # System.Single VFactor::get_single()
+L01212:
+    Ldstr          S00079  # "iFix.AutoIce.Pct.v1"
+L01213:
+    Ldc_I4         15
+L01214:
+    CallExtern     E0045 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
+L01215:
+    Conv_R4        0
+L01216:
+    Ldc_R4         bits=0x3ca3d70a  # Giá trị float: 0.019999999552965164
+L01217:
+    Mul            0
+L01218:
+    Bgt_Un         L01222
+L01219:
+    Ldloc          45
+L01220:
+    CallExtern     E0185 argc=1  # System.Boolean Assets.Scripts.GameLogic.SkillSlot::RequestUseSkill()
+L01221:
+    Pop            0
+L01222:
+    Ret            0
+L01223:
+.end

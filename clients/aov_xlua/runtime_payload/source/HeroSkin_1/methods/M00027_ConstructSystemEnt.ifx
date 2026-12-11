@@ -1,0 +1,328 @@
+# HeroSkin_1 · VM 27 · tên vai trò tổng hợp: ConstructSystemEnt
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: InBattleInputChat+InBatChatEntity InBattleInputChat::ConstructSystemEnt(System.String, System.Boolean, System.Boolean)
+.function M00027
+
+L00000:
+    StackSpace     locals=12 stack=10
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldloca         3
+L00003:
+    Initobj        T0069  # Assets.Scripts.UI.stUIEventParams, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00004:
+    Ldloca         5
+L00005:
+    Initobj        T0069  # Assets.Scripts.UI.stUIEventParams, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00006:
+    Ldarg          2
+L00007:
+    Ldc_I4         0
+L00008:
+    Ceq            0
+L00009:
+    Stloc          8
+L00010:
+    Ldloc          8
+L00011:
+    Brtrue         L00132
+L00012:
+    Ldarg          1
+L00013:
+    Ldnull         0
+L00014:
+    Ceq            0
+L00015:
+    Stloc          8
+L00016:
+    Ldloc          8
+L00017:
+    Brtrue         L00110
+L00018:
+    Ldarg          1
+L00019:
+    CallExtern     E0471 argc=1  # System.String System.String::Trim()
+L00020:
+    Stloc          0
+L00021:
+    Ldc_I4         8
+L00022:
+    Newarr         T0004  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00023:
+    Stloc          9
+L00024:
+    Ldloc          9
+L00025:
+    Ldc_I4         0
+L00026:
+    Ldstr          S00193  # "/aim"
+L00027:
+    Stelem_Ref     0
+L00028:
+    Ldloc          9
+L00029:
+    Ldc_I4         1
+L00030:
+    Ldstr          S00042  # "/line"
+L00031:
+    Stelem_Ref     0
+L00032:
+    Ldloc          9
+L00033:
+    Ldc_I4         2
+L00034:
+    Ldstr          S00179  # "/esp"
+L00035:
+    Stelem_Ref     0
+L00036:
+    Ldloc          9
+L00037:
+    Ldc_I4         3
+L00038:
+    Ldstr          S00066  # "/trungtri"
+L00039:
+    Stelem_Ref     0
+L00040:
+    Ldloc          9
+L00041:
+    Ldc_I4         4
+L00042:
+    Ldstr          S00186  # "/bocpha"
+L00043:
+    Stelem_Ref     0
+L00044:
+    Ldloc          9
+L00045:
+    Ldc_I4         5
+L00046:
+    Ldstr          S00172  # "/camera"
+L00047:
+    Stelem_Ref     0
+L00048:
+    Ldloc          9
+L00049:
+    Ldc_I4         6
+L00050:
+    Ldstr          S00016  # "/skin"
+L00051:
+    Stelem_Ref     0
+L00052:
+    Ldloc          9
+L00053:
+    Ldc_I4         7
+L00054:
+    Ldstr          S00038  # "/listskin"
+L00055:
+    Stelem_Ref     0
+L00056:
+    Ldloc          9
+L00057:
+    Stloc          10
+L00058:
+    Ldc_I4         0
+L00059:
+    Stloc          11
+L00060:
+    Br             L00102
+L00061:
+    Ldloc          10
+L00062:
+    Ldloc          11
+L00063:
+    Ldelem_Ref     0
+L00064:
+    Stloc          1
+L00065:
+    Ldloc          0
+L00066:
+    Ldloc          1
+L00067:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00068:
+    Brtrue         L00077
+L00069:
+    Ldloc          0
+L00070:
+    Ldloc          1
+L00071:
+    Ldstr          S00142  # " "
+L00072:
+    CallExtern     E0011 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00073:
+    CallExtern     E0472 argc=2  # System.Boolean System.String::StartsWith(System.String)
+L00074:
+    Ldc_I4         0
+L00075:
+    Ceq            0
+L00076:
+    Br             L00078
+L00077:
+    Ldc_I4         0
+L00078:
+    Stloc          8
+L00079:
+    Ldloc          8
+L00080:
+    Brtrue         L00098
+L00081:
+    Newobj         E0658 argc=0  # System.Void NucleusDrive.Share.MsgSendInBattleMsg_InputChat::.ctor()
+L00082:
+    Stloc          4
+L00083:
+    Ldloc          4
+L00084:
+    Ldloc          0
+L00085:
+    Stfld          F0121  # System.String NucleusDrive.Share.MsgSendInBattleMsg_InputChat::content
+L00086:
+    Ldloc          4
+L00087:
+    Stloc          2
+L00088:
+    Ldloca         5
+L00089:
+    Initobj        T0069  # Assets.Scripts.UI.stUIEventParams, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00090:
+    Ldloca         5
+L00091:
+    Ldloc          2
+L00092:
+    Stfld          F0120  # System.Object Assets.Scripts.UI.stUIEventParams::ObjParam
+L00093:
+    Ldloc          5
+L00094:
+    Stloc          3
+L00095:
+    Ldloc          3
+L00096:
+    Call           M00023 argc=1  # OnSendInBattleMsg_InputChat
+L00097:
+    Br             L00110
+L00098:
+    Ldloc          11
+L00099:
+    Ldc_I4         1
+L00100:
+    Add            0
+L00101:
+    Stloc          11
+L00102:
+    Ldloc          11
+L00103:
+    Ldloc          10
+L00104:
+    Ldlen          0
+L00105:
+    Conv_I4        0
+L00106:
+    Clt            0
+L00107:
+    Stloc          8
+L00108:
+    Ldloc          8
+L00109:
+    Brtrue         L00061
+L00110:
+    Ldarg          0
+L00111:
+    CallExtern     E0371 argc=0  # Kyrios.VHostLogic Kyrios.KyriosFramework::get_hostLogic()
+L00112:
+    CallExtern     E0478 argc=1  # Assets.Scripts.GameLogic.GameKernal.Player Kyrios.VHostLogic::get_hostPlayer()
+L00113:
+    Ldfld          F0202  # System.UInt64 LDataProvider.PlayerBase::PlayerUId
+L00114:
+    Ldnull         0
+L00115:
+    Ldarg          1
+L00116:
+    Ldnull         0
+L00117:
+    CallExtern     E0659 argc=0  # BundleIdentification+Language InternationalMgr::get_CurSingleLanguage()
+L00118:
+    Ldc_I4         1
+L00119:
+    Ldarg          0
+L00120:
+    Ldfld          F0203  # InBattleInputChat+EChatCamp InBattleInputChat::m_curChatCamp
+L00121:
+    Ldc_I4         1
+L00122:
+    Beq            L00125
+L00123:
+    Ldc_I4         0
+L00124:
+    Br             L00126
+L00125:
+    Ldc_I4         1
+L00126:
+    Conv_U1        0
+L00127:
+    Ldnull         0
+L00128:
+    Ldarg          3
+L00129:
+    CallExtern     E0660 argc=10  # InBattleInputChat+InBatChatEntity InBattleInputChat::ConstructNormalOrTranslationEnt(System.UInt64, System.String, System.String, System.String, BundleIdentification+Language, System.Boolean, System.Byte, InBattleInputChat+InBatChatEntity, System.Boolean)
+L00130:
+    Stloc          7
+L00131:
+    Br             L00158
+L00132:
+    Ldarg          0
+L00133:
+    CallExtern     E0661 argc=1  # InBattleInputChat+InBatChatEntity InBattleInputChat::GetValidChatEntity()
+L00134:
+    Stloc          6
+L00135:
+    Ldloc          6
+L00136:
+    Ldarg          1
+L00137:
+    Stfld          F0204  # System.String InBattleInputChat+InBatChatEntity::originalContent
+L00138:
+    Ldloc          6
+L00139:
+    CallExtern     E0371 argc=0  # Kyrios.VHostLogic Kyrios.KyriosFramework::get_hostLogic()
+L00140:
+    CallExtern     E0478 argc=1  # Assets.Scripts.GameLogic.GameKernal.Player Kyrios.VHostLogic::get_hostPlayer()
+L00141:
+    Ldfld          F0202  # System.UInt64 LDataProvider.PlayerBase::PlayerUId
+L00142:
+    Stfld          F0205  # System.UInt64 InBattleInputChat+InBatChatEntity::ullUid
+L00143:
+    Ldloc          6
+L00144:
+    Ldc_I4         1
+L00145:
+    Stfld          F0206  # InBattleInputChat+InBatChatEntity+EType InBattleInputChat+InBatChatEntity::type
+L00146:
+    Ldloc          6
+L00147:
+    CallExtern     E0662 argc=1  # System.Void InBattleInputChat+InBatChatEntity::ClearSegments()
+L00148:
+    Ldloc          6
+L00149:
+    Ldfld          F0207  # System.String[] InBattleInputChat+InBatChatEntity::textSegments
+L00150:
+    Ldc_I4         0
+L00151:
+    Ldstr          S00150  # "{0}"
+L00152:
+    Ldarg          1
+L00153:
+    CallExtern     E0078 argc=2  # System.String System.String::Format(System.String, System.Object)
+L00154:
+    Stelem_Ref     0
+L00155:
+    Ldloc          6
+L00156:
+    Stloc          7
+L00157:
+    Br             L00158
+L00158:
+    Ldloc          7
+L00159:
+    Ret            1
+L00160:
+.end

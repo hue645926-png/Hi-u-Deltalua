@@ -24,8 +24,8 @@ class StartupIntegrationTest(unittest.TestCase):
    for line in proc.stdout:
     if not line.startswith('{'):output.append(line);continue
     message=json.loads(line)
-    self.assertIn('native_http',message)
-    response={'native_reply':vm.rpc(message['native_http'])}
+    self.assertTrue('native_http'in message or'native_menu'in message)
+    response={'native_reply':vm.rpc(message['native_http'])if'native_http'in message else vm.menu_rpc(message['native_menu'])}
     proc.stdin.write(json.dumps(response)+'\n');proc.stdin.flush()
    proc.stdin.close();proc.wait(timeout=15)
    self.assertEqual(proc.returncode,0,proc.stderr.read())

@@ -1,0 +1,2654 @@
+# HeroSkin_1 · VM 32 · tên vai trò tổng hợp: UpdateUseSkillDirection
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Boolean Assets.Scripts.GameLogic.SkillControlIndicator::UpdateUseSkillDirection(UnityEngine.Vector3, System.Int32)
+.function M00032
+
+L00000:
+    StackSpace     locals=69 stack=5
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldloca         21
+L00003:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00004:
+    Ldloca         22
+L00005:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00006:
+    Ldloca         25
+L00007:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00008:
+    Ldloca         27
+L00009:
+    Initobj        T0215  # PoolObjHandle`1[[Kyrios.Actor.ActorLinker, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], CoreLib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00010:
+    Ldloca         29
+L00011:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00012:
+    Ldloca         30
+L00013:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00014:
+    Ldloca         35
+L00015:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00016:
+    Ldloca         38
+L00017:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00018:
+    Ldloca         39
+L00019:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00020:
+    Ldloca         49
+L00021:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00022:
+    Ldloca         50
+L00023:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00024:
+    Ldloca         51
+L00025:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00026:
+    Ldloca         53
+L00027:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00028:
+    Ldloca         55
+L00029:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00030:
+    Ldloca         56
+L00031:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00032:
+    Ldloca         57
+L00033:
+    Initobj        T0146  # UnityEngine.Vector2, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00034:
+    Ldloca         67
+L00035:
+    Initobj        T0361  # VFactor, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00036:
+    Ldloca         68
+L00037:
+    Initobj        T0147  # UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00038:
+    Ldarg          2
+L00039:
+    Ldc_I4         -2
+L00040:
+    Ceq            0
+L00041:
+    Stloc          0
+L00042:
+    Ldc_I4         0
+L00043:
+    Stloc          1
+L00044:
+    Ldarg          2
+L00045:
+    Ldc_I4         0
+L00046:
+    Clt            0
+L00047:
+    Stloc          2
+L00048:
+    Ldloc          2
+L00049:
+    Brtrue         L00053
+L00050:
+    Ldarg          0
+L00051:
+    Ldfld          F0208  # System.Boolean Assets.Scripts.GameLogic.SkillControlIndicator::bRotateFlag
+L00052:
+    Br             L00054
+L00053:
+    Ldc_I4         0
+L00054:
+    Stloc          3
+L00055:
+    Ldloc          3
+L00056:
+    Ldc_I4         0
+L00057:
+    Ceq            0
+L00058:
+    Stloc          65
+L00059:
+    Ldloc          65
+L00060:
+    Brtrue         L00068
+L00061:
+    Ldarg          0
+L00062:
+    Ldc_I4         0
+L00063:
+    Stfld          F0208  # System.Boolean Assets.Scripts.GameLogic.SkillControlIndicator::bRotateFlag
+L00064:
+    Ldarg          0
+L00065:
+    Ldarg          0
+L00066:
+    Ldfld          F0209  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::rotateDirection
+L00067:
+    Stfld          F0210  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillDirection
+L00068:
+    Ldstr          S00137  # "iFix.AIM.DrawMode.v1"
+L00069:
+    Ldc_I4         0
+L00070:
+    CallExtern     E0012 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
+L00071:
+    Stloc          4
+L00072:
+    Ldstr          S00054  # "iFix.AIM.TargetMode.v1"
+L00073:
+    Ldc_I4         0
+L00074:
+    CallExtern     E0012 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
+L00075:
+    Stloc          5
+L00076:
+    Ldarg          0
+L00077:
+    Ldfld          F0211  # Assets.Scripts.GameLogic.SkillSlot Assets.Scripts.GameLogic.SkillControlIndicator::skillSlot
+L00078:
+    Brtrue         L00081
+L00079:
+    Ldc_I4         0
+L00080:
+    Br             L00084
+L00081:
+    Ldarg          0
+L00082:
+    Ldfld          F0211  # Assets.Scripts.GameLogic.SkillSlot Assets.Scripts.GameLogic.SkillControlIndicator::skillSlot
+L00083:
+    Ldfld          F0212  # SkillSlotType Assets.Scripts.GameLogic.SkillSlot::SlotType
+L00084:
+    Stloc          6
+L00085:
+    Ldarg          0
+L00086:
+    Ldfld          F0211  # Assets.Scripts.GameLogic.SkillSlot Assets.Scripts.GameLogic.SkillControlIndicator::skillSlot
+L00087:
+    Brfalse        L00093
+L00088:
+    Ldarg          0
+L00089:
+    Ldfld          F0211  # Assets.Scripts.GameLogic.SkillSlot Assets.Scripts.GameLogic.SkillControlIndicator::skillSlot
+L00090:
+    Ldflda         F0213  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.SkillSlot::Actor
+L00091:
+    CallExtern     E0479 argc=1  # System.Boolean PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_HasValue()
+L00092:
+    Brtrue         L00095
+L00093:
+    Ldnull         0
+L00094:
+    Br             L00099
+L00095:
+    Ldarg          0
+L00096:
+    Ldfld          F0211  # Assets.Scripts.GameLogic.SkillSlot Assets.Scripts.GameLogic.SkillControlIndicator::skillSlot
+L00097:
+    Ldflda         F0213  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.SkillSlot::Actor
+L00098:
+    CallExtern     E0480 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00099:
+    Stloc          7
+L00100:
+    CallExtern     E0371 argc=0  # Kyrios.VHostLogic Kyrios.KyriosFramework::get_hostLogic()
+L00101:
+    Stloc          8
+L00102:
+    Ldloc          8
+L00103:
+    Brtrue         L00106
+L00104:
+    Ldnull         0
+L00105:
+    Br             L00108
+L00106:
+    Ldloc          8
+L00107:
+    CallExtern     E0478 argc=1  # Assets.Scripts.GameLogic.GameKernal.Player Kyrios.VHostLogic::get_hostPlayer()
+L00108:
+    Stloc          9
+L00109:
+    Ldloc          7
+L00110:
+    Brfalse        L00129
+L00111:
+    Ldloc          9
+L00112:
+    Brfalse        L00129
+L00113:
+    Ldloc          9
+L00114:
+    Ldflda         F0122  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.GameKernal.Player::CaptainLinker
+L00115:
+    CallExtern     E0479 argc=1  # System.Boolean PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_HasValue()
+L00116:
+    Brfalse        L00129
+L00117:
+    Ldloc          9
+L00118:
+    Ldflda         F0122  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.GameKernal.Player::CaptainLinker
+L00119:
+    CallExtern     E0480 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00120:
+    Brfalse        L00129
+L00121:
+    Ldloc          7
+L00122:
+    CallExtern     E0503 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ObjID()
+L00123:
+    Ldloc          9
+L00124:
+    Ldflda         F0122  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.GameKernal.Player::CaptainLinker
+L00125:
+    CallExtern     E0480 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00126:
+    CallExtern     E0503 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ObjID()
+L00127:
+    Ceq            0
+L00128:
+    Br             L00130
+L00129:
+    Ldc_I4         0
+L00130:
+    Stloc          10
+L00131:
+    Ldstr          S00152  # "iFix.AIM.Lines.v1"
+L00132:
+    CallExtern     E0457 argc=1  # UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+L00133:
+    Stloc          11
+L00134:
+    Ldloc          0
+L00135:
+    Brtrue         L00153
+L00136:
+    Ldloc          10
+L00137:
+    Brfalse        L00153
+L00138:
+    Ldloc          11
+L00139:
+    CallExtern     E0031 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00140:
+    Brfalse        L00153
+L00141:
+    Ldloc          6
+L00142:
+    Ldc_I4         1
+L00143:
+    Blt            L00153
+L00144:
+    Ldloc          6
+L00145:
+    Ldc_I4         3
+L00146:
+    Bgt            L00153
+L00147:
+    Ldloc          11
+L00148:
+    CallExtern     E0384 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L00149:
+    CallExtern     E0665 argc=1  # System.Int32 UnityEngine.Transform::get_childCount()
+L00150:
+    Ldloc          6
+L00151:
+    Clt            0
+L00152:
+    Br             L00154
+L00153:
+    Ldc_I4         1
+L00154:
+    Stloc          65
+L00155:
+    Ldloc          65
+L00156:
+    Brtrue         L00166
+L00157:
+    Ldloc          11
+L00158:
+    CallExtern     E0384 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L00159:
+    Ldloc          6
+L00160:
+    Ldc_I4         1
+L00161:
+    Sub            0
+L00162:
+    CallExtern     E0666 argc=2  # UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+L00163:
+    CallExtern     E0026 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00164:
+    Ldc_I4         0
+L00165:
+    CallExtern     E0519 argc=2  # System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+L00166:
+    Ldloc          10
+L00167:
+    Brfalse        L00193
+L00168:
+    Ldarg          0
+L00169:
+    Ldfld          F0214  # System.Boolean Assets.Scripts.GameLogic.SkillControlIndicator::bSkillBtnDrag
+L00170:
+    Brtrue         L00176
+L00171:
+    Ldloc          4
+L00172:
+    Ldc_I4         1
+L00173:
+    Beq            L00176
+L00174:
+    Ldloc          0
+L00175:
+    Brfalse        L00193
+L00176:
+    Ldarg          0
+L00177:
+    Ldfld          F0215  # System.Boolean Assets.Scripts.GameLogic.SkillControlIndicator::isSkillCursorInCancelArea
+L00178:
+    Brtrue         L00193
+L00179:
+    Ldstr          S00111  # "iFix.AIM.Enabled.v1"
+L00180:
+    Ldc_I4         0
+L00181:
+    CallExtern     E0012 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
+L00182:
+    Brfalse        L00193
+L00183:
+    Ldarg          0
+L00184:
+    Ldfld          F0211  # Assets.Scripts.GameLogic.SkillSlot Assets.Scripts.GameLogic.SkillControlIndicator::skillSlot
+L00185:
+    Brfalse        L00193
+L00186:
+    Ldarg          0
+L00187:
+    Ldfld          F0211  # Assets.Scripts.GameLogic.SkillSlot Assets.Scripts.GameLogic.SkillControlIndicator::skillSlot
+L00188:
+    Ldflda         F0213  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.SkillSlot::Actor
+L00189:
+    CallExtern     E0479 argc=1  # System.Boolean PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_HasValue()
+L00190:
+    Ldc_I4         0
+L00191:
+    Ceq            0
+L00192:
+    Br             L00194
+L00193:
+    Ldc_I4         1
+L00194:
+    Stloc          65
+L00195:
+    Ldloc          65
+L00196:
+    Brtrue         L01278
+L00197:
+    Ldarg          0
+L00198:
+    Ldfld          F0211  # Assets.Scripts.GameLogic.SkillSlot Assets.Scripts.GameLogic.SkillControlIndicator::skillSlot
+L00199:
+    Ldflda         F0213  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.SkillSlot::Actor
+L00200:
+    CallExtern     E0480 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00201:
+    Stloc          12
+L00202:
+    CallExtern     E0371 argc=0  # Kyrios.VHostLogic Kyrios.KyriosFramework::get_hostLogic()
+L00203:
+    Stloc          13
+L00204:
+    Ldloc          13
+L00205:
+    Brtrue         L00208
+L00206:
+    Ldnull         0
+L00207:
+    Br             L00210
+L00208:
+    Ldloc          13
+L00209:
+    CallExtern     E0478 argc=1  # Assets.Scripts.GameLogic.GameKernal.Player Kyrios.VHostLogic::get_hostPlayer()
+L00210:
+    Stloc          14
+L00211:
+    CallExtern     E0667 argc=0  # Kyrios.Actor.ActorManager Kyrios.KyriosFramework::get_actorManager()
+L00212:
+    Stloc          15
+L00213:
+    Ldloc          12
+L00214:
+    Brfalse        L00242
+L00215:
+    Ldloc          14
+L00216:
+    Brfalse        L00242
+L00217:
+    Ldloc          14
+L00218:
+    Ldflda         F0122  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.GameKernal.Player::CaptainLinker
+L00219:
+    CallExtern     E0479 argc=1  # System.Boolean PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_HasValue()
+L00220:
+    Brfalse        L00242
+L00221:
+    Ldloc          14
+L00222:
+    Ldflda         F0122  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.GameKernal.Player::CaptainLinker
+L00223:
+    CallExtern     E0480 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00224:
+    Brfalse        L00242
+L00225:
+    Ldloc          12
+L00226:
+    CallExtern     E0503 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ObjID()
+L00227:
+    Ldloc          14
+L00228:
+    Ldflda         F0122  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.GameKernal.Player::CaptainLinker
+L00229:
+    CallExtern     E0480 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00230:
+    CallExtern     E0503 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ObjID()
+L00231:
+    Bne_Un         L00242
+L00232:
+    Ldarg          0
+L00233:
+    Ldfld          F0211  # Assets.Scripts.GameLogic.SkillSlot Assets.Scripts.GameLogic.SkillControlIndicator::skillSlot
+L00234:
+    Ldfld          F0216  # Assets.Scripts.GameLogic.SkillControlIndicator Assets.Scripts.GameLogic.SkillSlot::skillIndicator
+L00235:
+    Ldarg          0
+L00236:
+    CallExtern     E0514 argc=2  # System.Boolean System.Object::ReferenceEquals(System.Object, System.Object)
+L00237:
+    Brfalse        L00242
+L00238:
+    Ldloc          15
+L00239:
+    Ldnull         0
+L00240:
+    Ceq            0
+L00241:
+    Br             L00243
+L00242:
+    Ldc_I4         1
+L00243:
+    Stloc          65
+L00244:
+    Ldloc          65
+L00245:
+    Brtrue         L01278
+L00246:
+    Ldarg          0
+L00247:
+    Ldfld          F0211  # Assets.Scripts.GameLogic.SkillSlot Assets.Scripts.GameLogic.SkillControlIndicator::skillSlot
+L00248:
+    Ldfld          F0212  # SkillSlotType Assets.Scripts.GameLogic.SkillSlot::SlotType
+L00249:
+    Stloc          16
+L00250:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00251:
+    Stloc          17
+L00252:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00253:
+    Stloc          18
+L00254:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00255:
+    Stloc          19
+L00256:
+    Ldloc          12
+L00257:
+    CallExtern     E0481 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ConfigId()
+L00258:
+    Ldc_I4         10
+L00259:
+    Mul            0
+L00260:
+    Conv_U8        0
+L00261:
+    Ldloc          16
+L00262:
+    Conv_I8        0
+L00263:
+    Add            0
+L00264:
+    Stloc          66
+L00265:
+    Ldloc          66
+L00266:
+    Ldc_I4         1752
+L00267:
+    Conv_I8        0
+L00268:
+    Bgt            L00325
+L00269:
+    Ldloc          66
+L00270:
+    Ldc_I4         1212
+L00271:
+    Conv_I8        0
+L00272:
+    Bgt            L00299
+L00273:
+    Ldloc          66
+L00274:
+    Ldc_I4         1082
+L00275:
+    Conv_I8        0
+L00276:
+    Bgt            L00286
+L00277:
+    Ldloc          66
+L00278:
+    Ldc_I4         1062
+L00279:
+    Conv_I8        0
+L00280:
+    Beq            L00415
+L00281:
+    Ldloc          66
+L00282:
+    Ldc_I4         1082
+L00283:
+    Conv_I8        0
+L00284:
+    Beq            L00437
+L00285:
+    Br             L00522
+L00286:
+    Ldloc          66
+L00287:
+    Ldc_I4         1113
+L00288:
+    Conv_I8        0
+L00289:
+    Beq            L00403
+L00290:
+    Ldloc          66
+L00291:
+    Ldc_I4         1181
+L00292:
+    Conv_I8        0
+L00293:
+    Beq            L00408
+L00294:
+    Ldloc          66
+L00295:
+    Ldc_I4         1212
+L00296:
+    Conv_I8        0
+L00297:
+    Beq            L00444
+L00298:
+    Br             L00522
+L00299:
+    Ldloc          66
+L00300:
+    Ldc_I4         1421
+L00301:
+    Conv_I8        0
+L00302:
+    Bgt            L00312
+L00303:
+    Ldloc          66
+L00304:
+    Ldc_I4         1301
+L00305:
+    Conv_I8        0
+L00306:
+    Beq            L00449
+L00307:
+    Ldloc          66
+L00308:
+    Ldc_I4         1421
+L00309:
+    Conv_I8        0
+L00310:
+    Beq            L00432
+L00311:
+    Br             L00522
+L00312:
+    Ldloc          66
+L00313:
+    Ldc_I4         1532
+L00314:
+    Conv_I8        0
+L00315:
+    Beq            L00461
+L00316:
+    Ldloc          66
+L00317:
+    Ldc_I4         1572
+L00318:
+    Conv_I8        0
+L00319:
+    Beq            L00454
+L00320:
+    Ldloc          66
+L00321:
+    Ldc_I4         1752
+L00322:
+    Conv_I8        0
+L00323:
+    Beq            L00466
+L00324:
+    Br             L00522
+L00325:
+    Ldloc          66
+L00326:
+    Ldc_I4         5261
+L00327:
+    Conv_I8        0
+L00328:
+    Bgt            L00355
+L00329:
+    Ldloc          66
+L00330:
+    Ldc_I4         1962
+L00331:
+    Conv_I8        0
+L00332:
+    Bgt            L00342
+L00333:
+    Ldloc          66
+L00334:
+    Ldc_I4         1952
+L00335:
+    Conv_I8        0
+L00336:
+    Beq            L00473
+L00337:
+    Ldloc          66
+L00338:
+    Ldc_I4         1962
+L00339:
+    Conv_I8        0
+L00340:
+    Beq            L00396
+L00341:
+    Br             L00522
+L00342:
+    Ldloc          66
+L00343:
+    Ldc_I4         5042
+L00344:
+    Conv_I8        0
+L00345:
+    Beq            L00478
+L00346:
+    Ldloc          66
+L00347:
+    Ldc_I4         5211
+L00348:
+    Conv_I8        0
+L00349:
+    Beq            L00485
+L00350:
+    Ldloc          66
+L00351:
+    Ldc_I4         5261
+L00352:
+    Conv_I8        0
+L00353:
+    Beq            L00492
+L00354:
+    Br             L00522
+L00355:
+    Ldloc          66
+L00356:
+    Ldc_I4         5401
+L00357:
+    Conv_I8        0
+L00358:
+    Bgt            L00372
+L00359:
+    Ldloc          66
+L00360:
+    Ldc_I4         5292
+L00361:
+    Conv_I8        0
+L00362:
+    Beq            L00497
+L00363:
+    Ldloc          66
+L00364:
+    Ldc_I4         5381
+L00365:
+    Conv_I8        0
+L00366:
+    Beq            L00502
+L00367:
+    Ldloc          66
+L00368:
+    Ldc_I4         5401
+L00369:
+    Conv_I8        0
+L00370:
+    Beq            L00507
+L00371:
+    Br             L00522
+L00372:
+    Ldloc          66
+L00373:
+    Ldc_I4         5452
+L00374:
+    Conv_I8        0
+L00375:
+    Bgt            L00387
+L00376:
+    Ldloc          66
+L00377:
+    Ldc_I4         5451
+L00378:
+    Conv_I8        0
+L00379:
+    Blt            L00522
+L00380:
+    Ldloc          66
+L00381:
+    Ldc_I4         5451
+L00382:
+    Conv_I8        0
+L00383:
+    Sub            0
+L00384:
+    Conv_I4        0
+L00385:
+    Switch         [L00422,L00427]
+L00387:
+    Ldloc          66
+L00388:
+    Ldc_I4         5631
+L00389:
+    Conv_I8        0
+L00390:
+    Beq            L00512
+L00391:
+    Ldloc          66
+L00392:
+    Ldc_I4         5671
+L00393:
+    Conv_I8        0
+L00394:
+    Beq            L00517
+L00395:
+    Br             L00522
+L00396:
+    Ldc_R4         bits=0x41c80000  # Giá trị float: 25.0
+L00397:
+    Stloc          17
+L00398:
+    Ldc_R4         bits=0x3ecccccd  # Giá trị float: 0.4000000059604645
+L00399:
+    Stloc          18
+L00400:
+    Ldc_R4         bits=0x3d088889  # Giá trị float: 0.03333333507180214
+L00401:
+    Stloc          19
+L00402:
+    Br             L00522
+L00403:
+    Ldc_R4         bits=0x41780000  # Giá trị float: 15.5
+L00404:
+    Stloc          17
+L00405:
+    Ldc_R4         bits=0x3f4ccccd  # Giá trị float: 0.800000011920929
+L00406:
+    Stloc          18
+L00407:
+    Br             L00522
+L00408:
+    Ldc_R4         bits=0x41100000  # Giá trị float: 9.0
+L00409:
+    Stloc          17
+L00410:
+    Ldc_R4         bits=0x3c23d70a  # Giá trị float: 0.009999999776482582
+L00411:
+    Stloc          18
+L00412:
+    Ldc_R4         bits=0x3f488889  # Giá trị float: 0.7833333611488342
+L00413:
+    Stloc          19
+L00414:
+    Br             L00522
+L00415:
+    Ldc_R4         bits=0x41080000  # Giá trị float: 8.5
+L00416:
+    Stloc          17
+L00417:
+    Ldc_R4         bits=0x3a83126f  # Giá trị float: 0.0010000000474974513
+L00418:
+    Stloc          18
+L00419:
+    Ldc_R4         bits=0x3ecc49ba  # Giá trị float: 0.39899998903274536
+L00420:
+    Stloc          19
+L00421:
+    Br             L00522
+L00422:
+    Ldc_R4         bits=0x41100000  # Giá trị float: 9.0
+L00423:
+    Stloc          17
+L00424:
+    Ldc_R4         bits=0x3f19999a  # Giá trị float: 0.6000000238418579
+L00425:
+    Stloc          18
+L00426:
+    Br             L00522
+L00427:
+    Ldc_R4         bits=0x41500000  # Giá trị float: 13.0
+L00428:
+    Stloc          17
+L00429:
+    Ldc_R4         bits=0x3f451eb8  # Giá trị float: 0.7699999809265137
+L00430:
+    Stloc          18
+L00431:
+    Br             L00522
+L00432:
+    Ldc_R4         bits=0x41380000  # Giá trị float: 11.5
+L00433:
+    Stloc          17
+L00434:
+    Ldc_R4         bits=0x3f570a3d  # Giá trị float: 0.8399999737739563
+L00435:
+    Stloc          18
+L00436:
+    Br             L00522
+L00437:
+    Ldc_R4         bits=0x41700000  # Giá trị float: 15.0
+L00438:
+    Stloc          17
+L00439:
+    Ldc_R4         bits=0x3ecccccd  # Giá trị float: 0.4000000059604645
+L00440:
+    Stloc          18
+L00441:
+    Ldc_R4         bits=0x3ecccccd  # Giá trị float: 0.4000000059604645
+L00442:
+    Stloc          19
+L00443:
+    Br             L00522
+L00444:
+    Ldc_R4         bits=0x410b3333  # Giá trị float: 8.699999809265137
+L00445:
+    Stloc          17
+L00446:
+    Ldc_R4         bits=0x3f11eb85  # Giá trị float: 0.5699999928474426
+L00447:
+    Stloc          18
+L00448:
+    Br             L00522
+L00449:
+    Ldc_R4         bits=0x41380000  # Giá trị float: 11.5
+L00450:
+    Stloc          17
+L00451:
+    Ldc_R4         bits=0x3f851eb8  # Giá trị float: 1.0399999618530273
+L00452:
+    Stloc          18
+L00453:
+    Br             L00522
+L00454:
+    Ldc_R4         bits=0x413b3333  # Giá trị float: 11.699999809265137
+L00455:
+    Stloc          17
+L00456:
+    Ldc_R4         bits=0x3f000000  # Giá trị float: 0.5
+L00457:
+    Stloc          18
+L00458:
+    Ldc_R4         bits=0x3e800000  # Giá trị float: 0.25
+L00459:
+    Stloc          19
+L00460:
+    Br             L00522
+L00461:
+    Ldc_R4         bits=0x41180000  # Giá trị float: 9.5
+L00462:
+    Stloc          17
+L00463:
+    Ldc_R4         bits=0x3f2b851f  # Giá trị float: 0.6700000166893005
+L00464:
+    Stloc          18
+L00465:
+    Br             L00522
+L00466:
+    Ldc_R4         bits=0x413c0000  # Giá trị float: 11.75
+L00467:
+    Stloc          17
+L00468:
+    Ldc_R4         bits=0x3ecccccd  # Giá trị float: 0.4000000059604645
+L00469:
+    Stloc          18
+L00470:
+    Ldc_R4         bits=0x3e99999a  # Giá trị float: 0.30000001192092896
+L00471:
+    Stloc          19
+L00472:
+    Br             L00522
+L00473:
+    Ldc_R4         bits=0x411b3333  # Giá trị float: 9.699999809265137
+L00474:
+    Stloc          17
+L00475:
+    Ldc_R4         bits=0x3e8a3d71  # Giá trị float: 0.27000001072883606
+L00476:
+    Stloc          18
+L00477:
+    Br             L00522
+L00478:
+    Ldc_R4         bits=0x41180000  # Giá trị float: 9.5
+L00479:
+    Stloc          17
+L00480:
+    Ldc_R4         bits=0x3ecccccd  # Giá trị float: 0.4000000059604645
+L00481:
+    Stloc          18
+L00482:
+    Ldc_R4         bits=0x3d088889  # Giá trị float: 0.03333333507180214
+L00483:
+    Stloc          19
+L00484:
+    Br             L00522
+L00485:
+    Ldc_R4         bits=0x40f66666  # Giá trị float: 7.699999809265137
+L00486:
+    Stloc          17
+L00487:
+    Ldc_R4         bits=0x3ecccccd  # Giá trị float: 0.4000000059604645
+L00488:
+    Stloc          18
+L00489:
+    Ldc_R4         bits=0x3d088889  # Giá trị float: 0.03333333507180214
+L00490:
+    Stloc          19
+L00491:
+    Br             L00522
+L00492:
+    Ldc_R4         bits=0x41180000  # Giá trị float: 9.5
+L00493:
+    Stloc          17
+L00494:
+    Ldc_R4         bits=0x3f333333  # Giá trị float: 0.699999988079071
+L00495:
+    Stloc          18
+L00496:
+    Br             L00522
+L00497:
+    Ldc_R4         bits=0x41233333  # Giá trị float: 10.199999809265137
+L00498:
+    Stloc          17
+L00499:
+    Ldc_R4         bits=0x3f400000  # Giá trị float: 0.75
+L00500:
+    Stloc          18
+L00501:
+    Br             L00522
+L00502:
+    Ldc_R4         bits=0x41400000  # Giá trị float: 12.0
+L00503:
+    Stloc          17
+L00504:
+    Ldc_R4         bits=0x3f5eb852  # Giá trị float: 0.8700000047683716
+L00505:
+    Stloc          18
+L00506:
+    Br             L00522
+L00507:
+    Ldc_R4         bits=0x412b3333  # Giá trị float: 10.699999809265137
+L00508:
+    Stloc          17
+L00509:
+    Ldc_R4         bits=0x3f400000  # Giá trị float: 0.75
+L00510:
+    Stloc          18
+L00511:
+    Br             L00522
+L00512:
+    Ldc_R4         bits=0x41480000  # Giá trị float: 12.5
+L00513:
+    Stloc          17
+L00514:
+    Ldc_R4         bits=0x3f5eb852  # Giá trị float: 0.8700000047683716
+L00515:
+    Stloc          18
+L00516:
+    Br             L00522
+L00517:
+    Ldc_R4         bits=0x41333333  # Giá trị float: 11.199999809265137
+L00518:
+    Stloc          17
+L00519:
+    Ldc_R4         bits=0x3f23d70a  # Giá trị float: 0.6399999856948853
+L00520:
+    Stloc          18
+L00521:
+    Br             L00522
+L00522:
+    Ldloc          15
+L00523:
+    Ldloc          13
+L00524:
+    CallExtern     E0668 argc=1  # CSProtocol.COM_PLAYERCAMP Kyrios.VHostLogic::get_enemyCamp()
+L00525:
+    CallExtern     E0669 argc=2  # System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>> Kyrios.Actor.ActorManager::GetCampHeroActors(CSProtocol.COM_PLAYERCAMP)
+L00526:
+    Stloc          20
+L00527:
+    Ldloc          17
+L00528:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00529:
+    Ble_Un         L00544
+L00530:
+    Ldloc          18
+L00531:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00532:
+    Ble_Un         L00544
+L00533:
+    Ldloc          12
+L00534:
+    Ldfld          F0217  # Kyrios.Actor.ObjLinkerWrapper Kyrios.Actor.ActorLinker::ActorControl
+L00535:
+    Brfalse        L00544
+L00536:
+    Ldloc          12
+L00537:
+    Ldfld          F0217  # Kyrios.Actor.ObjLinkerWrapper Kyrios.Actor.ActorLinker::ActorControl
+L00538:
+    CallExtern     E0670 argc=1  # System.Boolean Kyrios.Actor.ObjLinkerWrapper::get_IsDeadState()
+L00539:
+    Brtrue         L00544
+L00540:
+    Ldloc          20
+L00541:
+    Ldnull         0
+L00542:
+    Ceq            0
+L00543:
+    Br             L00545
+L00544:
+    Ldc_I4         1
+L00545:
+    Stloc          65
+L00546:
+    Ldloc          65
+L00547:
+    Brtrue         L01278
+L00548:
+    Ldloc          2
+L00549:
+    Brtrue         L00552
+L00550:
+    Ldarg          1
+L00551:
+    Br             L00554
+L00552:
+    Ldloc          12
+L00553:
+    CallExtern     E0671 argc=1  # UnityEngine.Vector3 Kyrios.Actor.ActorLinker::get_position()
+L00554:
+    Stloc          21
+L00555:
+    Ldarg          0
+L00556:
+    Ldfld          F0210  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillDirection
+L00557:
+    Stloc          22
+L00558:
+    Ldloca         22
+L00559:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00560:
+    Stfld          F0218  # System.Single UnityEngine.Vector3::y
+L00561:
+    Ldloca         22
+L00562:
+    CallExtern     E0672 argc=1  # UnityEngine.Vector3 UnityEngine.Vector3::get_normalized()
+L00563:
+    Stloc          22
+L00564:
+    Ldc_R4         bits=0x7f7fffff  # Giá trị float: 3.4028234663852886e+38
+L00565:
+    Stloc          23
+L00566:
+    Ldc_I4         2147483647
+L00567:
+    Stloc          24
+L00568:
+    Ldloc          21
+L00569:
+    Stloc          25
+L00570:
+    Ldc_I4         0
+L00571:
+    Stloc          26
+L00572:
+    Br             L01052
+L00573:
+    Ldloc          20
+L00574:
+    Ldloc          26
+L00575:
+    CallExtern     E0673 argc=2  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>::get_Item(System.Int32)
+L00576:
+    Stloc          27
+L00577:
+    Ldloca         27
+L00578:
+    CallExtern     E0479 argc=1  # System.Boolean PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_HasValue()
+L00579:
+    Brfalse        L00587
+L00580:
+    Ldloca         27
+L00581:
+    CallExtern     E0480 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00582:
+    Ldnull         0
+L00583:
+    Ceq            0
+L00584:
+    Ldc_I4         0
+L00585:
+    Ceq            0
+L00586:
+    Br             L00588
+L00587:
+    Ldc_I4         0
+L00588:
+    Stloc          65
+L00589:
+    Ldloc          65
+L00590:
+    Brtrue         L00592
+L00591:
+    Br             L01048
+L00592:
+    Ldloca         27
+L00593:
+    CallExtern     E0480 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00594:
+    Stloc          28
+L00595:
+    Ldloc          28
+L00596:
+    Ldfld          F0219  # System.Int32 Kyrios.Actor.ActorLinker::CopyBySrcActorID
+L00597:
+    Brtrue         L00604
+L00598:
+    Ldloc          28
+L00599:
+    CallExtern     E0674 argc=1  # System.Boolean Kyrios.Actor.ActorLinker::IsHostCamp()
+L00600:
+    Brtrue         L00604
+L00601:
+    Ldloc          28
+L00602:
+    CallExtern     E0675 argc=1  # System.Boolean Kyrios.Actor.ActorLinker::get_bVisible()
+L00603:
+    Br             L00605
+L00604:
+    Ldc_I4         0
+L00605:
+    Stloc          65
+L00606:
+    Ldloc          65
+L00607:
+    Brtrue         L00609
+L00608:
+    Br             L01048
+L00609:
+    Ldloc          28
+L00610:
+    Ldfld          F0217  # Kyrios.Actor.ObjLinkerWrapper Kyrios.Actor.ActorLinker::ActorControl
+L00611:
+    Brfalse        L00625
+L00612:
+    Ldloc          28
+L00613:
+    Ldfld          F0217  # Kyrios.Actor.ObjLinkerWrapper Kyrios.Actor.ActorLinker::ActorControl
+L00614:
+    CallExtern     E0670 argc=1  # System.Boolean Kyrios.Actor.ObjLinkerWrapper::get_IsDeadState()
+L00615:
+    Brtrue         L00625
+L00616:
+    Ldloc          28
+L00617:
+    Ldfld          F0220  # Kyrios.Actor.ValueLinkerComponent Kyrios.Actor.ActorLinker::ValueComponent
+L00618:
+    Brfalse        L00625
+L00619:
+    Ldloc          28
+L00620:
+    Ldfld          F0220  # Kyrios.Actor.ValueLinkerComponent Kyrios.Actor.ActorLinker::ValueComponent
+L00621:
+    CallExtern     E0676 argc=1  # System.Int32 Kyrios.Actor.ValueLinkerComponent::get_actorHp()
+L00622:
+    Ldc_I4         0
+L00623:
+    Cgt            0
+L00624:
+    Br             L00626
+L00625:
+    Ldc_I4         0
+L00626:
+    Stloc          65
+L00627:
+    Ldloc          65
+L00628:
+    Brtrue         L00630
+L00629:
+    Br             L01048
+L00630:
+    Ldloc          28
+L00631:
+    CallExtern     E0671 argc=1  # UnityEngine.Vector3 Kyrios.Actor.ActorLinker::get_position()
+L00632:
+    Stloc          29
+L00633:
+    Ldloc          29
+L00634:
+    Ldloc          21
+L00635:
+    CallExtern     E0677 argc=2  # UnityEngine.Vector3 UnityEngine.Vector3::op_Subtraction(UnityEngine.Vector3, UnityEngine.Vector3)
+L00636:
+    Stloc          30
+L00637:
+    Ldloca         30
+L00638:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00639:
+    Stfld          F0218  # System.Single UnityEngine.Vector3::y
+L00640:
+    Ldloca         30
+L00641:
+    CallExtern     E0678 argc=1  # System.Single UnityEngine.Vector3::get_magnitude()
+L00642:
+    Stloc          31
+L00643:
+    Ldloc          31
+L00644:
+    CallExtern     E0653 argc=1  # System.Boolean System.Single::IsNaN(System.Single)
+L00645:
+    Brtrue         L00658
+L00646:
+    Ldloc          31
+L00647:
+    CallExtern     E0679 argc=1  # System.Boolean System.Single::IsInfinity(System.Single)
+L00648:
+    Brtrue         L00658
+L00649:
+    Ldloc          31
+L00650:
+    Ldc_R4         bits=0x3a83126f  # Giá trị float: 0.0010000000474974513
+L00651:
+    Ble            L00658
+L00652:
+    Ldloc          31
+L00653:
+    Ldloc          17
+L00654:
+    Cgt            0
+L00655:
+    Ldc_I4         0
+L00656:
+    Ceq            0
+L00657:
+    Br             L00659
+L00658:
+    Ldc_I4         0
+L00659:
+    Stloc          65
+L00660:
+    Ldloc          65
+L00661:
+    Brtrue         L00663
+L00662:
+    Br             L01048
+L00663:
+    Ldloc          28
+L00664:
+    Ldfld          F0220  # Kyrios.Actor.ValueLinkerComponent Kyrios.Actor.ActorLinker::ValueComponent
+L00665:
+    CallExtern     E0676 argc=1  # System.Int32 Kyrios.Actor.ValueLinkerComponent::get_actorHp()
+L00666:
+    Stloc          32
+L00667:
+    Ldloc          5
+L00668:
+    Ldc_I4         1
+L00669:
+    Ceq            0
+L00670:
+    Ldc_I4         0
+L00671:
+    Ceq            0
+L00672:
+    Stloc          65
+L00673:
+    Ldloc          65
+L00674:
+    Brtrue         L00683
+L00675:
+    Ldloc          28
+L00676:
+    Ldfld          F0220  # Kyrios.Actor.ValueLinkerComponent Kyrios.Actor.ActorLinker::ValueComponent
+L00677:
+    CallExtern     E0680 argc=1  # VFactor Kyrios.Actor.ValueLinkerComponent::GetHpRate()
+L00678:
+    Stloc          67
+L00679:
+    Ldloca         67
+L00680:
+    CallExtern     E0681 argc=1  # System.Single VFactor::get_single()
+L00681:
+    Stloc          33
+L00682:
+    Br             L00729
+L00683:
+    Ldloc          5
+L00684:
+    Ldc_I4         2
+L00685:
+    Ceq            0
+L00686:
+    Ldc_I4         0
+L00687:
+    Ceq            0
+L00688:
+    Stloc          65
+L00689:
+    Ldloc          65
+L00690:
+    Brtrue         L00694
+L00691:
+    Ldloc          31
+L00692:
+    Stloc          33
+L00693:
+    Br             L00729
+L00694:
+    Ldloc          5
+L00695:
+    Ldc_I4         3
+L00696:
+    Ceq            0
+L00697:
+    Ldc_I4         0
+L00698:
+    Ceq            0
+L00699:
+    Stloc          65
+L00700:
+    Ldloc          65
+L00701:
+    Brtrue         L00726
+L00702:
+    Ldloca         22
+L00703:
+    CallExtern     E0682 argc=1  # System.Single UnityEngine.Vector3::get_sqrMagnitude()
+L00704:
+    Ldc_R4         bits=0x358637bd  # Giá trị float: 9.999999974752427e-07
+L00705:
+    Cgt_Un         0
+L00706:
+    Stloc          65
+L00707:
+    Ldloc          65
+L00708:
+    Brtrue         L00710
+L00709:
+    Br             L01048
+L00710:
+    Ldloc          30
+L00711:
+    Ldloc          22
+L00712:
+    CallExtern     E0683 argc=2  # System.Single UnityEngine.Vector3::Dot(UnityEngine.Vector3, UnityEngine.Vector3)
+L00713:
+    Stloc          34
+L00714:
+    Ldloc          30
+L00715:
+    Ldloc          22
+L00716:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00717:
+    Ldloc          34
+L00718:
+    CallExtern     E0684 argc=2  # System.Single UnityEngine.Mathf::Max(System.Single, System.Single)
+L00719:
+    CallExtern     E0685 argc=2  # UnityEngine.Vector3 UnityEngine.Vector3::op_Multiply(UnityEngine.Vector3, System.Single)
+L00720:
+    CallExtern     E0677 argc=2  # UnityEngine.Vector3 UnityEngine.Vector3::op_Subtraction(UnityEngine.Vector3, UnityEngine.Vector3)
+L00721:
+    Stloc          68
+L00722:
+    Ldloca         68
+L00723:
+    CallExtern     E0678 argc=1  # System.Single UnityEngine.Vector3::get_magnitude()
+L00724:
+    Stloc          33
+L00725:
+    Br             L00729
+L00726:
+    Ldloc          32
+L00727:
+    Conv_R4        0
+L00728:
+    Stloc          33
+L00729:
+    Ldloc          33
+L00730:
+    CallExtern     E0653 argc=1  # System.Boolean System.Single::IsNaN(System.Single)
+L00731:
+    Brtrue         L00737
+L00732:
+    Ldloc          33
+L00733:
+    CallExtern     E0679 argc=1  # System.Boolean System.Single::IsInfinity(System.Single)
+L00734:
+    Ldc_I4         0
+L00735:
+    Ceq            0
+L00736:
+    Br             L00738
+L00737:
+    Ldc_I4         0
+L00738:
+    Stloc          65
+L00739:
+    Ldloc          65
+L00740:
+    Brtrue         L00742
+L00741:
+    Br             L01048
+L00742:
+    Ldloc          33
+L00743:
+    Ldloc          23
+L00744:
+    Bgt            L00754
+L00745:
+    Ldloc          33
+L00746:
+    Ldloc          23
+L00747:
+    Bne_Un         L00752
+L00748:
+    Ldloc          32
+L00749:
+    Ldloc          24
+L00750:
+    Clt            0
+L00751:
+    Br             L00753
+L00752:
+    Ldc_I4         1
+L00753:
+    Br             L00755
+L00754:
+    Ldc_I4         0
+L00755:
+    Stloc          65
+L00756:
+    Ldloc          65
+L00757:
+    Brtrue         L00759
+L00758:
+    Br             L01048
+L00759:
+    Ldloc          28
+L00760:
+    CallExtern     E0686 argc=1  # VInt3 Kyrios.Actor.ActorLinker::get_forward()
+L00761:
+    CallExtern     E0687 argc=1  # UnityEngine.Vector3 VInt3::op_Explicit(VInt3)
+L00762:
+    Stloc          35
+L00763:
+    Ldloca         35
+L00764:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00765:
+    Stfld          F0218  # System.Single UnityEngine.Vector3::y
+L00766:
+    Ldloc          28
+L00767:
+    Ldfld          F0221  # Kyrios.Actor.VActorMovementComponent Kyrios.Actor.ActorLinker::MovementComponent
+L00768:
+    Stloc          36
+L00769:
+    Ldloc          36
+L00770:
+    Brfalse        L00775
+L00771:
+    Ldloc          28
+L00772:
+    Ldfld          F0217  # Kyrios.Actor.ObjLinkerWrapper Kyrios.Actor.ActorLinker::ActorControl
+L00773:
+    CallExtern     E0688 argc=1  # System.Boolean Kyrios.Actor.ObjLinkerWrapper::get_IsMoveState()
+L00774:
+    Brtrue         L00777
+L00775:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00776:
+    Br             L00782
+L00777:
+    Ldloc          36
+L00778:
+    CallExtern     E0689 argc=1  # System.Int32 Kyrios.Actor.VActorMovementComponent::get_maxSpeed()
+L00779:
+    Conv_R4        0
+L00780:
+    Ldc_R4         bits=0x447a0000  # Giá trị float: 1000.0
+L00781:
+    Div            0
+L00782:
+    Stloc          37
+L00783:
+    Ldloc          37
+L00784:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00785:
+    Bgt            L00788
+L00786:
+    CallExtern     E0690 argc=0  # UnityEngine.Vector3 UnityEngine.Vector3::get_zero()
+L00787:
+    Br             L00792
+L00788:
+    Ldloca         35
+L00789:
+    CallExtern     E0672 argc=1  # UnityEngine.Vector3 UnityEngine.Vector3::get_normalized()
+L00790:
+    Ldloc          37
+L00791:
+    CallExtern     E0685 argc=2  # UnityEngine.Vector3 UnityEngine.Vector3::op_Multiply(UnityEngine.Vector3, System.Single)
+L00792:
+    Stloc          35
+L00793:
+    Ldloc          29
+L00794:
+    Ldloc          35
+L00795:
+    Ldloc          19
+L00796:
+    CallExtern     E0685 argc=2  # UnityEngine.Vector3 UnityEngine.Vector3::op_Multiply(UnityEngine.Vector3, System.Single)
+L00797:
+    CallExtern     E0691 argc=2  # UnityEngine.Vector3 UnityEngine.Vector3::op_Addition(UnityEngine.Vector3, UnityEngine.Vector3)
+L00798:
+    Stloc          38
+L00799:
+    Ldloc          38
+L00800:
+    Ldloc          21
+L00801:
+    CallExtern     E0677 argc=2  # UnityEngine.Vector3 UnityEngine.Vector3::op_Subtraction(UnityEngine.Vector3, UnityEngine.Vector3)
+L00802:
+    Stloc          39
+L00803:
+    Ldloc          17
+L00804:
+    Ldloc          18
+L00805:
+    Div            0
+L00806:
+    Conv_R8        0
+L00807:
+    Stloc          40
+L00808:
+    Ldloc          35
+L00809:
+    Ldloc          35
+L00810:
+    CallExtern     E0683 argc=2  # System.Single UnityEngine.Vector3::Dot(UnityEngine.Vector3, UnityEngine.Vector3)
+L00811:
+    Conv_R8        0
+L00812:
+    Ldloc          40
+L00813:
+    Ldloc          40
+L00814:
+    Mul            0
+L00815:
+    Sub            0
+L00816:
+    Stloc          41
+L00817:
+    Ldc_R8         bits=0x4000000000000000 arg=0  # Giá trị: 2.0
+L00819:
+    Ldloc          39
+L00820:
+    Ldloc          35
+L00821:
+    CallExtern     E0683 argc=2  # System.Single UnityEngine.Vector3::Dot(UnityEngine.Vector3, UnityEngine.Vector3)
+L00822:
+    Conv_R8        0
+L00823:
+    Mul            0
+L00824:
+    Stloc          42
+L00825:
+    Ldloc          39
+L00826:
+    Ldloc          39
+L00827:
+    CallExtern     E0683 argc=2  # System.Single UnityEngine.Vector3::Dot(UnityEngine.Vector3, UnityEngine.Vector3)
+L00828:
+    Conv_R8        0
+L00829:
+    Stloc          43
+L00830:
+    Ldloc          43
+L00831:
+    Ldc_R8         bits=0x3d719799812dea11 arg=0  # Giá trị: 1e-12
+L00833:
+    Ble            L00836
+L00834:
+    Ldc_I4         -1
+L00835:
+    Br             L00837
+L00836:
+    Ldc_I4         0
+L00837:
+    Conv_R8        0
+L00838:
+    Stloc          44
+L00839:
+    Ldloc          41
+L00840:
+    CallExtern     E0692 argc=1  # System.Double System.Math::Abs(System.Double)
+L00841:
+    Ldc_R8         bits=0x3ddb7cdfd9d7bdbb arg=0  # Giá trị: 1e-10
+L00843:
+    Ldloc          35
+L00844:
+    Ldloc          35
+L00845:
+    CallExtern     E0683 argc=2  # System.Single UnityEngine.Vector3::Dot(UnityEngine.Vector3, UnityEngine.Vector3)
+L00846:
+    Conv_R8        0
+L00847:
+    Ldloc          40
+L00848:
+    Ldloc          40
+L00849:
+    Mul            0
+L00850:
+    Add            0
+L00851:
+    Mul            0
+L00852:
+    Cgt_Un         0
+L00853:
+    Stloc          65
+L00854:
+    Ldloc          65
+L00855:
+    Brtrue         L00872
+L00856:
+    Ldloc          42
+L00857:
+    CallExtern     E0692 argc=1  # System.Double System.Math::Abs(System.Double)
+L00858:
+    Ldc_R8         bits=0x3d719799812dea11 arg=0  # Giá trị: 1e-12
+L00860:
+    Cgt            0
+L00861:
+    Ldc_I4         0
+L00862:
+    Ceq            0
+L00863:
+    Stloc          65
+L00864:
+    Ldloc          65
+L00865:
+    Brtrue         L00871
+L00866:
+    Ldloc          43
+L00867:
+    Neg            0
+L00868:
+    Ldloc          42
+L00869:
+    Div            0
+L00870:
+    Stloc          44
+L00871:
+    Br             L00963
+L00872:
+    Ldloc          42
+L00873:
+    Ldloc          42
+L00874:
+    Mul            0
+L00875:
+    Ldc_R8         bits=0x4010000000000000 arg=0  # Giá trị: 4.0
+L00877:
+    Ldloc          41
+L00878:
+    Mul            0
+L00879:
+    Ldloc          43
+L00880:
+    Mul            0
+L00881:
+    Sub            0
+L00882:
+    Stloc          45
+L00883:
+    Ldloc          45
+L00884:
+    Ldc_R8         bits=0x0000000000000000 arg=0  # Giá trị: 0.0
+L00886:
+    Clt_Un         0
+L00887:
+    Stloc          65
+L00888:
+    Ldloc          65
+L00889:
+    Brtrue         L00963
+L00890:
+    Ldc_R8         bits=0xbfe0000000000000 arg=0  # Giá trị: -0.5
+L00892:
+    Ldloc          42
+L00893:
+    Ldloc          42
+L00894:
+    Ldc_R8         bits=0x0000000000000000 arg=0  # Giá trị: 0.0
+L00896:
+    Bge            L00901
+L00897:
+    Ldloc          45
+L00898:
+    CallExtern     E0693 argc=1  # System.Double System.Math::Sqrt(System.Double)
+L00899:
+    Neg            0
+L00900:
+    Br             L00903
+L00901:
+    Ldloc          45
+L00902:
+    CallExtern     E0693 argc=1  # System.Double System.Math::Sqrt(System.Double)
+L00903:
+    Add            0
+L00904:
+    Mul            0
+L00905:
+    Stloc          46
+L00906:
+    Ldloc          46
+L00907:
+    Ldloc          41
+L00908:
+    Div            0
+L00909:
+    Stloc          47
+L00910:
+    Ldloc          46
+L00911:
+    Ldc_R8         bits=0x0000000000000000 arg=0  # Giá trị: 0.0
+L00913:
+    Bne_Un         L00916
+L00914:
+    Ldloc          47
+L00915:
+    Br             L00919
+L00916:
+    Ldloc          43
+L00917:
+    Ldloc          46
+L00918:
+    Div            0
+L00919:
+    Stloc          48
+L00920:
+    Ldloc          47
+L00921:
+    Ldc_R8         bits=0x0000000000000000 arg=0  # Giá trị: 0.0
+L00923:
+    Ble_Un         L00931
+L00924:
+    Ldloc          48
+L00925:
+    Ldc_R8         bits=0x0000000000000000 arg=0  # Giá trị: 0.0
+L00927:
+    Cgt            0
+L00928:
+    Ldc_I4         0
+L00929:
+    Ceq            0
+L00930:
+    Br             L00932
+L00931:
+    Ldc_I4         1
+L00932:
+    Stloc          65
+L00933:
+    Ldloc          65
+L00934:
+    Brtrue         L00940
+L00935:
+    Ldloc          47
+L00936:
+    Ldloc          48
+L00937:
+    CallExtern     E0694 argc=2  # System.Double System.Math::Min(System.Double, System.Double)
+L00938:
+    Stloc          44
+L00939:
+    Br             L00963
+L00940:
+    Ldloc          47
+L00941:
+    Ldc_R8         bits=0x0000000000000000 arg=0  # Giá trị: 0.0
+L00943:
+    Cgt            0
+L00944:
+    Ldc_I4         0
+L00945:
+    Ceq            0
+L00946:
+    Stloc          65
+L00947:
+    Ldloc          65
+L00948:
+    Brtrue         L00952
+L00949:
+    Ldloc          47
+L00950:
+    Stloc          44
+L00951:
+    Br             L00963
+L00952:
+    Ldloc          48
+L00953:
+    Ldc_R8         bits=0x0000000000000000 arg=0  # Giá trị: 0.0
+L00955:
+    Cgt            0
+L00956:
+    Ldc_I4         0
+L00957:
+    Ceq            0
+L00958:
+    Stloc          65
+L00959:
+    Ldloc          65
+L00960:
+    Brtrue         L00963
+L00961:
+    Ldloc          48
+L00962:
+    Stloc          44
+L00963:
+    Ldloc          38
+L00964:
+    Stloc          49
+L00965:
+    Ldloc          44
+L00966:
+    CallExtern     E0695 argc=1  # System.Boolean System.Double::IsNaN(System.Double)
+L00967:
+    Brtrue         L00980
+L00968:
+    Ldloc          44
+L00969:
+    CallExtern     E0696 argc=1  # System.Boolean System.Double::IsInfinity(System.Double)
+L00970:
+    Brtrue         L00980
+L00971:
+    Ldloc          44
+L00972:
+    Ldc_R8         bits=0x0000000000000000 arg=0  # Giá trị: 0.0
+L00974:
+    Blt_Un         L00980
+L00975:
+    Ldloc          44
+L00976:
+    Ldloc          18
+L00977:
+    Conv_R8        0
+L00978:
+    Cgt_Un         0
+L00979:
+    Br             L00981
+L00980:
+    Ldc_I4         1
+L00981:
+    Stloc          65
+L00982:
+    Ldloc          65
+L00983:
+    Brtrue         L01004
+L00984:
+    Ldloc          38
+L00985:
+    Ldloc          35
+L00986:
+    Ldloc          44
+L00987:
+    Conv_R4        0
+L00988:
+    CallExtern     E0685 argc=2  # UnityEngine.Vector3 UnityEngine.Vector3::op_Multiply(UnityEngine.Vector3, System.Single)
+L00989:
+    CallExtern     E0691 argc=2  # UnityEngine.Vector3 UnityEngine.Vector3::op_Addition(UnityEngine.Vector3, UnityEngine.Vector3)
+L00990:
+    Stloc          50
+L00991:
+    Ldloc          50
+L00992:
+    Ldloc          21
+L00993:
+    CallExtern     E0677 argc=2  # UnityEngine.Vector3 UnityEngine.Vector3::op_Subtraction(UnityEngine.Vector3, UnityEngine.Vector3)
+L00994:
+    Stloc          68
+L00995:
+    Ldloca         68
+L00996:
+    CallExtern     E0678 argc=1  # System.Single UnityEngine.Vector3::get_magnitude()
+L00997:
+    Ldloc          17
+L00998:
+    Cgt_Un         0
+L00999:
+    Stloc          65
+L01000:
+    Ldloc          65
+L01001:
+    Brtrue         L01004
+L01002:
+    Ldloc          50
+L01003:
+    Stloc          49
+L01004:
+    Ldloc          49
+L01005:
+    Ldloc          21
+L01006:
+    CallExtern     E0677 argc=2  # UnityEngine.Vector3 UnityEngine.Vector3::op_Subtraction(UnityEngine.Vector3, UnityEngine.Vector3)
+L01007:
+    Stloc          51
+L01008:
+    Ldloca         51
+L01009:
+    CallExtern     E0678 argc=1  # System.Single UnityEngine.Vector3::get_magnitude()
+L01010:
+    Stloc          52
+L01011:
+    Ldloc          52
+L01012:
+    CallExtern     E0653 argc=1  # System.Boolean System.Single::IsNaN(System.Single)
+L01013:
+    Brtrue         L01021
+L01014:
+    Ldloc          52
+L01015:
+    CallExtern     E0679 argc=1  # System.Boolean System.Single::IsInfinity(System.Single)
+L01016:
+    Brtrue         L01021
+L01017:
+    Ldloc          52
+L01018:
+    Ldc_R4         bits=0x3a83126f  # Giá trị float: 0.0010000000474974513
+L01019:
+    Cgt_Un         0
+L01020:
+    Br             L01022
+L01021:
+    Ldc_I4         0
+L01022:
+    Stloc          65
+L01023:
+    Ldloc          65
+L01024:
+    Brtrue         L01026
+L01025:
+    Br             L01048
+L01026:
+    Ldloc          52
+L01027:
+    Ldloc          17
+L01028:
+    Cgt            0
+L01029:
+    Ldc_I4         0
+L01030:
+    Ceq            0
+L01031:
+    Stloc          65
+L01032:
+    Ldloc          65
+L01033:
+    Brtrue         L01042
+L01034:
+    Ldloc          21
+L01035:
+    Ldloc          51
+L01036:
+    Ldloc          17
+L01037:
+    Ldloc          52
+L01038:
+    Div            0
+L01039:
+    CallExtern     E0685 argc=2  # UnityEngine.Vector3 UnityEngine.Vector3::op_Multiply(UnityEngine.Vector3, System.Single)
+L01040:
+    CallExtern     E0691 argc=2  # UnityEngine.Vector3 UnityEngine.Vector3::op_Addition(UnityEngine.Vector3, UnityEngine.Vector3)
+L01041:
+    Stloc          49
+L01042:
+    Ldloc          49
+L01043:
+    Stloc          25
+L01044:
+    Ldloc          33
+L01045:
+    Stloc          23
+L01046:
+    Ldloc          32
+L01047:
+    Stloc          24
+L01048:
+    Ldloc          26
+L01049:
+    Ldc_I4         1
+L01050:
+    Add            0
+L01051:
+    Stloc          26
+L01052:
+    Ldloc          26
+L01053:
+    Ldloc          20
+L01054:
+    CallExtern     E0697 argc=1  # System.Int32 System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>::get_Count()
+L01055:
+    Clt            0
+L01056:
+    Stloc          65
+L01057:
+    Ldloc          65
+L01058:
+    Brtrue         L00573
+L01059:
+    Ldloc          23
+L01060:
+    Ldc_R4         bits=0x7f7fffff  # Giá trị float: 3.4028234663852886e+38
+L01061:
+    Clt            0
+L01062:
+    Ldc_I4         0
+L01063:
+    Ceq            0
+L01064:
+    Stloc          65
+L01065:
+    Ldloc          65
+L01066:
+    Brtrue         L01278
+L01067:
+    Ldloc          0
+L01068:
+    Ldc_I4         0
+L01069:
+    Ceq            0
+L01070:
+    Stloc          65
+L01071:
+    Ldloc          65
+L01072:
+    Brtrue         L01098
+L01073:
+    Ldloc          25
+L01074:
+    Ldloc          21
+L01075:
+    CallExtern     E0677 argc=2  # UnityEngine.Vector3 UnityEngine.Vector3::op_Subtraction(UnityEngine.Vector3, UnityEngine.Vector3)
+L01076:
+    Stloc          53
+L01077:
+    Ldloca         53
+L01078:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L01079:
+    Stfld          F0218  # System.Single UnityEngine.Vector3::y
+L01080:
+    Ldloca         53
+L01081:
+    CallExtern     E0682 argc=1  # System.Single UnityEngine.Vector3::get_sqrMagnitude()
+L01082:
+    Ldc_R4         bits=0x358637bd  # Giá trị float: 9.999999974752427e-07
+L01083:
+    Cgt            0
+L01084:
+    Ldc_I4         0
+L01085:
+    Ceq            0
+L01086:
+    Stloc          65
+L01087:
+    Ldloc          65
+L01088:
+    Brtrue         L01098
+L01089:
+    Ldarg          0
+L01090:
+    Ldloc          25
+L01091:
+    Stfld          F0222  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillPosition
+L01092:
+    Ldarg          0
+L01093:
+    Ldloca         53
+L01094:
+    CallExtern     E0672 argc=1  # UnityEngine.Vector3 UnityEngine.Vector3::get_normalized()
+L01095:
+    Stfld          F0210  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillDirection
+L01096:
+    Ldc_I4         1
+L01097:
+    Stloc          1
+L01098:
+    Ldloc          0
+L01099:
+    Brtrue         L01115
+L01100:
+    Ldloc          4
+L01101:
+    Ldc_I4         1
+L01102:
+    Beq            L01113
+L01103:
+    Ldloc          4
+L01104:
+    Ldc_I4         2
+L01105:
+    Bne_Un         L01111
+L01106:
+    Ldarg          0
+L01107:
+    Ldfld          F0214  # System.Boolean Assets.Scripts.GameLogic.SkillControlIndicator::bSkillBtnDrag
+L01108:
+    Ldc_I4         0
+L01109:
+    Ceq            0
+L01110:
+    Br             L01112
+L01111:
+    Ldc_I4         1
+L01112:
+    Br             L01114
+L01113:
+    Ldc_I4         0
+L01114:
+    Br             L01116
+L01115:
+    Ldc_I4         1
+L01116:
+    Stloc          65
+L01117:
+    Ldloc          65
+L01118:
+    Brtrue         L01278
+L01119:
+    CallExtern     E0698 argc=0  # UnityEngine.Camera UnityEngine.Camera::get_main()
+L01120:
+    Stloc          54
+L01121:
+    Ldloc          54
+L01122:
+    CallExtern     E0031 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L01123:
+    Ldc_I4         0
+L01124:
+    Ceq            0
+L01125:
+    Stloc          65
+L01126:
+    Ldloc          65
+L01127:
+    Brtrue         L01278
+L01128:
+    Ldloc          54
+L01129:
+    Ldloc          21
+L01130:
+    CallExtern     E0699 argc=2  # UnityEngine.Vector3 UnityEngine.Camera::WorldToScreenPoint(UnityEngine.Vector3)
+L01131:
+    Stloc          55
+L01132:
+    Ldloc          54
+L01133:
+    Ldloc          25
+L01134:
+    CallExtern     E0699 argc=2  # UnityEngine.Vector3 UnityEngine.Camera::WorldToScreenPoint(UnityEngine.Vector3)
+L01135:
+    Stloc          56
+L01136:
+    Ldloca         57
+L01137:
+    Ldloca         56
+L01138:
+    Ldfld          F0223  # System.Single UnityEngine.Vector3::x
+L01139:
+    Ldloca         55
+L01140:
+    Ldfld          F0223  # System.Single UnityEngine.Vector3::x
+L01141:
+    Sub            0
+L01142:
+    Ldloca         56
+L01143:
+    Ldfld          F0218  # System.Single UnityEngine.Vector3::y
+L01144:
+    Ldloca         55
+L01145:
+    Ldfld          F0218  # System.Single UnityEngine.Vector3::y
+L01146:
+    Sub            0
+L01147:
+    CallExtern     E0700 argc=3  # System.Void UnityEngine.Vector2::.ctor(System.Single, System.Single)
+L01148:
+    Ldloca         55
+L01149:
+    Ldfld          F0224  # System.Single UnityEngine.Vector3::z
+L01150:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L01151:
+    Ble_Un         L01163
+L01152:
+    Ldloca         56
+L01153:
+    Ldfld          F0224  # System.Single UnityEngine.Vector3::z
+L01154:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L01155:
+    Ble_Un         L01163
+L01156:
+    Ldloca         57
+L01157:
+    CallExtern     E0701 argc=1  # System.Single UnityEngine.Vector2::get_sqrMagnitude()
+L01158:
+    Ldc_R4         bits=0x3a83126f  # Giá trị float: 0.0010000000474974513
+L01159:
+    Cgt            0
+L01160:
+    Ldc_I4         0
+L01161:
+    Ceq            0
+L01162:
+    Br             L01164
+L01163:
+    Ldc_I4         1
+L01164:
+    Stloc          65
+L01165:
+    Ldloc          65
+L01166:
+    Brtrue         L01278
+L01167:
+    Ldloc          11
+L01168:
+    CallExtern     E0031 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L01169:
+    Stloc          65
+L01170:
+    Ldloc          65
+L01171:
+    Brtrue         L01187
+L01172:
+    Ldstr          S00152  # "iFix.AIM.Lines.v1"
+L01173:
+    Newobj         E0702 argc=1  # System.Void UnityEngine.GameObject::.ctor(System.String)
+L01174:
+    Stloc          11
+L01175:
+    Ldloc          11
+L01176:
+    Ldtype         T0374  # UnityEngine.Canvas, UnityEngine.UIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L01177:
+    Nop            0
+L01178:
+    CallExtern     E0703 argc=2  # UnityEngine.Component UnityEngine.GameObject::AddComponent(System.Type)
+L01179:
+    Castclass      T0374  # UnityEngine.Canvas, UnityEngine.UIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L01180:
+    Stloc          58
+L01181:
+    Ldloc          58
+L01182:
+    Ldc_I4         0
+L01183:
+    CallExtern     E0704 argc=2  # System.Void UnityEngine.Canvas::set_renderMode(UnityEngine.RenderMode)
+L01184:
+    Ldloc          58
+L01185:
+    Ldc_I4         32766
+L01186:
+    CallExtern     E0705 argc=2  # System.Void UnityEngine.Canvas::set_sortingOrder(System.Int32)
+L01187:
+    Br             L01217
+L01188:
+    Ldstr          S00123  # "AimLine"
+L01189:
+    Newobj         E0702 argc=1  # System.Void UnityEngine.GameObject::.ctor(System.String)
+L01190:
+    Stloc          59
+L01191:
+    Ldloc          59
+L01192:
+    Ldtype         T0121  # UnityEngine.RectTransform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L01193:
+    Nop            0
+L01194:
+    CallExtern     E0703 argc=2  # UnityEngine.Component UnityEngine.GameObject::AddComponent(System.Type)
+L01195:
+    Pop            0
+L01196:
+    Ldloc          59
+L01197:
+    CallExtern     E0384 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L01198:
+    Ldloc          11
+L01199:
+    CallExtern     E0384 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L01200:
+    Ldc_I4         0
+L01201:
+    CallExtern     E0614 argc=3  # System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform, System.Boolean)
+L01202:
+    Ldloc          59
+L01203:
+    Ldtype         T0036  # UnityEngine.UI.Image, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L01204:
+    Nop            0
+L01205:
+    CallExtern     E0703 argc=2  # UnityEngine.Component UnityEngine.GameObject::AddComponent(System.Type)
+L01206:
+    Castclass      T0036  # UnityEngine.UI.Image, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L01207:
+    Stloc          60
+L01208:
+    Ldloc          60
+L01209:
+    CallExtern     E0706 argc=0  # UnityEngine.Color UnityEngine.Color::get_white()
+L01210:
+    CallExtern     E0707 argc=2  # System.Void UnityEngine.UI.Graphic::set_color(UnityEngine.Color)
+L01211:
+    Ldloc          60
+L01212:
+    Ldc_I4         0
+L01213:
+    CallExtern     E0708 argc=2  # System.Void UnityEngine.UI.Graphic::set_raycastTarget(System.Boolean)
+L01214:
+    Ldloc          59
+L01215:
+    Ldc_I4         0
+L01216:
+    CallExtern     E0519 argc=2  # System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+L01217:
+    Ldloc          11
+L01218:
+    CallExtern     E0384 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L01219:
+    CallExtern     E0665 argc=1  # System.Int32 UnityEngine.Transform::get_childCount()
+L01220:
+    Ldc_I4         3
+L01221:
+    Clt            0
+L01222:
+    Stloc          65
+L01223:
+    Ldloc          65
+L01224:
+    Brtrue         L01188
+L01225:
+    Ldloc          11
+L01226:
+    CallExtern     E0384 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L01227:
+    Ldloc          6
+L01228:
+    Ldc_I4         1
+L01229:
+    Sub            0
+L01230:
+    CallExtern     E0666 argc=2  # UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+L01231:
+    CallExtern     E0026 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L01232:
+    Stloc          61
+L01233:
+    Ldloc          61
+L01234:
+    Ldtype         T0121  # UnityEngine.RectTransform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L01235:
+    Nop            0
+L01236:
+    CallExtern     E0709 argc=2  # UnityEngine.Component UnityEngine.GameObject::GetComponent(System.Type)
+L01237:
+    Castclass      T0121  # UnityEngine.RectTransform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L01238:
+    Stloc          62
+L01239:
+    Ldloc          62
+L01240:
+    CallExtern     E0386 argc=0  # UnityEngine.Vector2 UnityEngine.Vector2::get_zero()
+L01241:
+    CallExtern     E0387 argc=2  # System.Void UnityEngine.RectTransform::set_anchorMin(UnityEngine.Vector2)
+L01242:
+    Ldloc          62
+L01243:
+    CallExtern     E0386 argc=0  # UnityEngine.Vector2 UnityEngine.Vector2::get_zero()
+L01244:
+    CallExtern     E0389 argc=2  # System.Void UnityEngine.RectTransform::set_anchorMax(UnityEngine.Vector2)
+L01245:
+    Ldloc          62
+L01246:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L01247:
+    Ldc_R4         bits=0x3f000000  # Giá trị float: 0.5
+L01248:
+    Newobj         E0700 argc=2  # System.Void UnityEngine.Vector2::.ctor(System.Single, System.Single)
+L01249:
+    CallExtern     E0710 argc=2  # System.Void UnityEngine.RectTransform::set_pivot(UnityEngine.Vector2)
+L01250:
+    Ldloc          62
+L01251:
+    Ldloca         55
+L01252:
+    Ldfld          F0223  # System.Single UnityEngine.Vector3::x
+L01253:
+    Ldloca         55
+L01254:
+    Ldfld          F0218  # System.Single UnityEngine.Vector3::y
+L01255:
+    Newobj         E0700 argc=2  # System.Void UnityEngine.Vector2::.ctor(System.Single, System.Single)
+L01256:
+    CallExtern     E0711 argc=2  # System.Void UnityEngine.RectTransform::set_anchoredPosition(UnityEngine.Vector2)
+L01257:
+    Ldloc          62
+L01258:
+    Ldloca         57
+L01259:
+    CallExtern     E0712 argc=1  # System.Single UnityEngine.Vector2::get_magnitude()
+L01260:
+    Ldc_R4         bits=0x3fc00000  # Giá trị float: 1.5
+L01261:
+    Newobj         E0700 argc=2  # System.Void UnityEngine.Vector2::.ctor(System.Single, System.Single)
+L01262:
+    CallExtern     E0713 argc=2  # System.Void UnityEngine.RectTransform::set_sizeDelta(UnityEngine.Vector2)
+L01263:
+    Ldloc          62
+L01264:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L01265:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L01266:
+    Ldloca         57
+L01267:
+    Ldfld          F0225  # System.Single UnityEngine.Vector2::y
+L01268:
+    Ldloca         57
+L01269:
+    Ldfld          F0226  # System.Single UnityEngine.Vector2::x
+L01270:
+    CallExtern     E0714 argc=2  # System.Single UnityEngine.Mathf::Atan2(System.Single, System.Single)
+L01271:
+    Ldc_R4         bits=0x42652ee1  # Giá trị float: 57.295780181884766
+L01272:
+    Mul            0
+L01273:
+    CallExtern     E0715 argc=3  # UnityEngine.Quaternion UnityEngine.Quaternion::Euler(System.Single, System.Single, System.Single)
+L01274:
+    CallExtern     E0716 argc=2  # System.Void UnityEngine.Transform::set_localRotation(UnityEngine.Quaternion)
+L01275:
+    Ldloc          61
+L01276:
+    Ldc_I4         1
+L01277:
+    CallExtern     E0519 argc=2  # System.Void UnityEngine.GameObject::SetActive(System.Boolean)
+L01278:
+    Ldloc          0
+L01279:
+    Ldc_I4         0
+L01280:
+    Ceq            0
+L01281:
+    Stloc          65
+L01282:
+    Ldloc          65
+L01283:
+    Brtrue         L01287
+L01284:
+    Ldloc          1
+L01285:
+    Stloc          64
+L01286:
+    Br             L01336
+L01287:
+    Ldloc          2
+L01288:
+    Ldc_I4         0
+L01289:
+    Ceq            0
+L01290:
+    Stloc          65
+L01291:
+    Ldloc          65
+L01292:
+    Brtrue         L01296
+L01293:
+    Ldc_I4         0
+L01294:
+    Stloc          64
+L01295:
+    Br             L01336
+L01296:
+    Ldarg          0
+L01297:
+    CallExtern     E0717 argc=1  # CPooledGameObjectScript Assets.Scripts.GameLogic.SkillControlIndicator::GetEffectPrefab()
+L01298:
+    Stloc          63
+L01299:
+    Ldloc          63
+L01300:
+    Brfalse        L01324
+L01301:
+    Ldloc          63
+L01302:
+    CallExtern     E0718 argc=1  # UnityEngine.Transform CPooledGameObjectScript::get_transform()
+L01303:
+    Ldnull         0
+L01304:
+    CallExtern     E0024 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L01305:
+    Brfalse        L01324
+L01306:
+    Ldarg          0
+L01307:
+    Ldfld          F0210  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillDirection
+L01308:
+    CallExtern     E0690 argc=0  # UnityEngine.Vector3 UnityEngine.Vector3::get_zero()
+L01309:
+    CallExtern     E0719 argc=2  # System.Boolean UnityEngine.Vector3::op_Inequality(UnityEngine.Vector3, UnityEngine.Vector3)
+L01310:
+    Brfalse        L01324
+L01311:
+    Ldloc          3
+L01312:
+    Brtrue         L01322
+L01313:
+    Ldloc          63
+L01314:
+    CallExtern     E0718 argc=1  # UnityEngine.Transform CPooledGameObjectScript::get_transform()
+L01315:
+    CallExtern     E0720 argc=1  # UnityEngine.Vector3 UnityEngine.Transform::get_forward()
+L01316:
+    Ldarg          0
+L01317:
+    Ldfld          F0210  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillDirection
+L01318:
+    CallExtern     E0719 argc=2  # System.Boolean UnityEngine.Vector3::op_Inequality(UnityEngine.Vector3, UnityEngine.Vector3)
+L01319:
+    Ldc_I4         0
+L01320:
+    Ceq            0
+L01321:
+    Br             L01323
+L01322:
+    Ldc_I4         0
+L01323:
+    Br             L01325
+L01324:
+    Ldc_I4         1
+L01325:
+    Stloc          65
+L01326:
+    Ldloc          65
+L01327:
+    Brtrue         L01333
+L01328:
+    Ldloc          63
+L01329:
+    CallExtern     E0718 argc=1  # UnityEngine.Transform CPooledGameObjectScript::get_transform()
+L01330:
+    Ldarg          0
+L01331:
+    Ldfld          F0210  # UnityEngine.Vector3 Assets.Scripts.GameLogic.SkillControlIndicator::useSkillDirection
+L01332:
+    CallExtern     E0721 argc=2  # System.Void UnityEngine.Transform::set_forward(UnityEngine.Vector3)
+L01333:
+    Ldloc          3
+L01334:
+    Stloc          64
+L01335:
+    Br             L01336
+L01336:
+    Ldloc          64
+L01337:
+    Ret            1
+L01338:
+.end

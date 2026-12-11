@@ -1,0 +1,49 @@
+# HeroSkin_2 · VM 8 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00008
+
+L00000:
+    StackSpace     locals=0 stack=4
+L00001:
+    Ldarg          0
+L00002:
+    Ldc_R4         bits=0x3f000000  # Giá trị float: 0.5
+L00003:
+    Ldc_R4         bits=0x3f000000  # Giá trị float: 0.5
+L00004:
+    Newobj         E0058 argc=2  # System.Void UnityEngine.Vector2::.ctor(System.Single, System.Single)
+L00005:
+    CallExtern     E0111 argc=2  # System.Void UnityEngine.RectTransform::set_pivot(UnityEngine.Vector2)
+L00006:
+    Ldarg          0
+L00007:
+    Ldarg          1
+L00008:
+    CallExtern     E0112 argc=2  # System.Void UnityEngine.RectTransform::set_anchoredPosition(UnityEngine.Vector2)
+L00009:
+    Ldarg          0
+L00010:
+    Ldarg          2
+L00011:
+    Ldarg          2
+L00012:
+    Newobj         E0058 argc=2  # System.Void UnityEngine.Vector2::.ctor(System.Single, System.Single)
+L00013:
+    CallExtern     E0113 argc=2  # System.Void UnityEngine.RectTransform::set_sizeDelta(UnityEngine.Vector2)
+L00014:
+    Ldarg          0
+L00015:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00016:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00017:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00018:
+    CallExtern     E0114 argc=3  # UnityEngine.Quaternion UnityEngine.Quaternion::Euler(System.Single, System.Single, System.Single)
+L00019:
+    CallExtern     E0115 argc=2  # System.Void UnityEngine.Transform::set_localRotation(UnityEngine.Quaternion)
+L00020:
+    Ret            0
+L00021:
+.end

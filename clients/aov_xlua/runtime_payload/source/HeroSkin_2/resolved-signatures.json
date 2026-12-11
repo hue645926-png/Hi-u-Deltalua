@@ -1,0 +1,5402 @@
+{
+  "methods": [
+    {
+      "resolved": true,
+      "metadata_method_index": 118780,
+      "token": "0x6006d8a",
+      "owner": "NucleusDrive.Logic.NativeConnector",
+      "name": "IsEOF",
+      "return_type": "System.Boolean",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean NucleusDrive.Logic.NativeConnector::IsEOF()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 118647,
+      "token": "0x6006d05",
+      "owner": "NucleusDrive.Logic.LGameReplayModule",
+      "name": "get_replayReader",
+      "return_type": "System.IO.BinaryReader",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x881",
+      "return_type_index": 29376,
+      "generic_arguments": [],
+      "signature": "System.IO.BinaryReader NucleusDrive.Logic.LGameReplayModule::get_replayReader()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 195885,
+      "token": "0x60028a4",
+      "owner": "System.IO.BinaryReader",
+      "name": "Read",
+      "return_type": "System.Int32",
+      "parameters": [
+        "System.Byte[]",
+        "System.Int32",
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "buffer",
+        "index",
+        "count"
+      ],
+      "is_static": false,
+      "flags": "0x1c6",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 System.IO.BinaryReader::Read(System.Byte[], System.Int32, System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 182781,
+      "token": "0x60082bc",
+      "owner": "CSProtocol.CSPkg",
+      "name": "New",
+      "return_type": "CSProtocol.CSPkg",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 36535,
+      "generic_arguments": [],
+      "signature": "CSProtocol.CSPkg CSProtocol.CSPkg::New()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 182778,
+      "token": "0x60082b9",
+      "owner": "CSProtocol.CSPkg",
+      "name": "unpack",
+      "return_type": "tsf4g_tdr_csharp.TdrError+ErrorType",
+      "parameters": [
+        "System.Byte[]&",
+        "System.Int32",
+        "System.Int32&",
+        "System.UInt32"
+      ],
+      "parameter_names": [
+        "buffer",
+        "size",
+        "usedSize",
+        "cutVer"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 77106,
+      "generic_arguments": [],
+      "signature": "tsf4g_tdr_csharp.TdrError+ErrorType CSProtocol.CSPkg::unpack(System.Byte[]&, System.Int32, System.Int32&, System.UInt32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 250000,
+      "token": "0x600040b",
+      "owner": "bq.impl.param_wrapper",
+      "name": "op_Implicit",
+      "return_type": "bq.impl.param_wrapper",
+      "parameters": [
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "obj"
+      ],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 65931,
+      "generic_arguments": [],
+      "signature": "bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 249787,
+      "token": "0x6000336",
+      "owner": "bq.log",
+      "name": "info",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.String",
+        "bq.impl.param_wrapper",
+        "bq.impl.param_wrapper"
+      ],
+      "parameter_names": [
+        "log_format_content",
+        "p1",
+        "p2"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean bq.log::info(System.String, bq.impl.param_wrapper, bq.impl.param_wrapper)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 188715,
+      "token": "0x6000ca2",
+      "owner": "System.Array",
+      "name": "Resize",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Byte[]&",
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "array",
+        "newSize"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 64009,
+      "generic_arguments": [
+        "System.Byte"
+      ],
+      "signature": "System.Void System.Array::Resize(System.Byte[]&, System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 188976,
+      "token": "0x6000da7",
+      "owner": "System.Buffer",
+      "name": "BlockCopy",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Array",
+        "System.Int32",
+        "System.Array",
+        "System.Int32",
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "src",
+        "srcOffset",
+        "dst",
+        "dstOffset",
+        "count"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void System.Buffer::BlockCopy(System.Array, System.Int32, System.Array, System.Int32, System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 249782,
+      "token": "0x6000331",
+      "owner": "bq.log",
+      "name": "error",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.String",
+        "bq.impl.param_wrapper"
+      ],
+      "parameter_names": [
+        "log_format_content",
+        "p1"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean bq.log::error(System.String, bq.impl.param_wrapper)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 118863,
+      "token": "0x6006ddd",
+      "owner": "NucleusDrive.Logic.LFrameworkModule",
+      "name": "get_framework",
+      "return_type": "NucleusDrive.Logic.LFramework",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 46691,
+      "generic_arguments": [],
+      "signature": "NucleusDrive.Logic.LFramework NucleusDrive.Logic.LFrameworkModule::get_framework()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 141131,
+      "token": "0x600c4d9",
+      "owner": "NucleusDrive.Share.LVPipe",
+      "name": "GetCmd",
+      "return_type": "NucleusDrive.Share.NtfOpenTipsProto",
+      "parameters": [
+        "NucleusDrive.Share.NtfPriority"
+      ],
+      "parameter_names": [
+        "priority"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 827,
+      "generic_arguments": [
+        "NucleusDrive.Share.NtfOpenTipsProto"
+      ],
+      "signature": "NucleusDrive.Share.NtfOpenTipsProto NucleusDrive.Share.LVPipe::GetCmd(NucleusDrive.Share.NtfPriority)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 141119,
+      "token": "0x600c4cd",
+      "owner": "NucleusDrive.Share.LPipeConnector",
+      "name": "PushNotify",
+      "return_type": "System.Void",
+      "parameters": [
+        "NucleusDrive.Share.EnginePipeCmd"
+      ],
+      "parameter_names": [
+        "obj"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void NucleusDrive.Share.LPipeConnector::PushNotify(NucleusDrive.Share.EnginePipeCmd)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 141131,
+      "token": "0x600c4d9",
+      "owner": "NucleusDrive.Share.LVPipe",
+      "name": "GetCmd",
+      "return_type": "NucleusDrive.Share.NtfOpenTipsProto",
+      "parameters": [
+        "NucleusDrive.Share.NtfPriority"
+      ],
+      "parameter_names": [
+        "priority"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 827,
+      "generic_arguments": [
+        "NucleusDrive.Share.NtfOpenTipsProto"
+      ],
+      "signature": "NucleusDrive.Share.NtfOpenTipsProto NucleusDrive.Share.LVPipe::GetCmd(NucleusDrive.Share.NtfPriority)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 118875,
+      "token": "0x6006de9",
+      "owner": "NucleusDrive.Logic.LFramework",
+      "name": "get_lGameReplayModule",
+      "return_type": "NucleusDrive.Logic.LGameReplayModule",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 46737,
+      "generic_arguments": [],
+      "signature": "NucleusDrive.Logic.LGameReplayModule NucleusDrive.Logic.LFramework::get_lGameReplayModule()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 118671,
+      "token": "0x6006d1d",
+      "owner": "NucleusDrive.Logic.LGameReplayModule",
+      "name": "IsGameReplayOpen",
+      "return_type": "System.Boolean",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean NucleusDrive.Logic.LGameReplayModule::IsGameReplayOpen()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 118680,
+      "token": "0x6006d26",
+      "owner": "NucleusDrive.Logic.LGameReplayModule",
+      "name": "ClearRecord",
+      "return_type": "System.Void",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void NucleusDrive.Logic.LGameReplayModule::ClearRecord()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 118639,
+      "token": "0x6006cfd",
+      "owner": "NucleusDrive.Logic.LGameReplayModule",
+      "name": "get_IsReplaying",
+      "return_type": "System.Boolean",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean NucleusDrive.Logic.LGameReplayModule::get_IsReplaying()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 181372,
+      "token": "0x6007d3b",
+      "owner": "CSProtocol.CSPkgBody",
+      "name": "get_stMultGameBeginLoad",
+      "return_type": "CSProtocol.SCPKG_MULTGAME_BEGINLOAD",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 57860,
+      "generic_arguments": [],
+      "signature": "CSProtocol.SCPKG_MULTGAME_BEGINLOAD CSProtocol.CSPkgBody::get_stMultGameBeginLoad()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 118676,
+      "token": "0x6006d22",
+      "owner": "NucleusDrive.Logic.LGameReplayModule",
+      "name": "BeginRecord",
+      "return_type": "System.Void",
+      "parameters": [
+        "CSProtocol.SCPKG_MULTGAME_BEGINLOAD"
+      ],
+      "parameter_names": [
+        "beginLoadPkg"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void NucleusDrive.Logic.LGameReplayModule::BeginRecord(CSProtocol.SCPKG_MULTGAME_BEGINLOAD)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 181357,
+      "token": "0x6007d2c",
+      "owner": "CSProtocol.CSPkgBody",
+      "name": "get_stStartSingleGameRsp",
+      "return_type": "CSProtocol.SCPKG_STARTSINGLEGAMERSP",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 58159,
+      "generic_arguments": [],
+      "signature": "CSProtocol.SCPKG_STARTSINGLEGAMERSP CSProtocol.CSPkgBody::get_stStartSingleGameRsp()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 118677,
+      "token": "0x6006d23",
+      "owner": "NucleusDrive.Logic.LGameReplayModule",
+      "name": "BeginRecord",
+      "return_type": "System.Void",
+      "parameters": [
+        "CSProtocol.SCPKG_STARTSINGLEGAMERSP"
+      ],
+      "parameter_names": [
+        "beginLoadPkg"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void NucleusDrive.Logic.LGameReplayModule::BeginRecord(CSProtocol.SCPKG_STARTSINGLEGAMERSP)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 250001,
+      "token": "0x600040c",
+      "owner": "bq.impl.param_wrapper",
+      "name": "op_Implicit",
+      "return_type": "bq.impl.param_wrapper",
+      "parameters": [
+        "System.UInt32"
+      ],
+      "parameter_names": [
+        "obj"
+      ],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 65931,
+      "generic_arguments": [],
+      "signature": "bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.UInt32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 249991,
+      "token": "0x6000402",
+      "owner": "bq.impl.param_wrapper",
+      "name": "op_Implicit",
+      "return_type": "bq.impl.param_wrapper",
+      "parameters": [
+        "System.Boolean"
+      ],
+      "parameter_names": [
+        "obj"
+      ],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 65931,
+      "generic_arguments": [],
+      "signature": "bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Boolean)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 249785,
+      "token": "0x6000334",
+      "owner": "bq.log",
+      "name": "verbose",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.String",
+        "bq.impl.param_wrapper",
+        "bq.impl.param_wrapper"
+      ],
+      "parameter_names": [
+        "log_format_content",
+        "p1",
+        "p2"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean bq.log::verbose(System.String, bq.impl.param_wrapper, bq.impl.param_wrapper)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 249175,
+      "token": "0x60000d2",
+      "owner": "SGameLog",
+      "name": "error_ed",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "msg"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void SGameLog::error_ed(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 181317,
+      "token": "0x6007d04",
+      "owner": "CSProtocol.CSPkgBody",
+      "name": "get_stGamingUperMsg",
+      "return_type": "CSProtocol.CSPKG_GAMING_UPERMSG",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 36167,
+      "generic_arguments": [],
+      "signature": "CSProtocol.CSPKG_GAMING_UPERMSG CSProtocol.CSPkgBody::get_stGamingUperMsg()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 249997,
+      "token": "0x6000408",
+      "owner": "bq.impl.param_wrapper",
+      "name": "op_Implicit",
+      "return_type": "bq.impl.param_wrapper",
+      "parameters": [
+        "System.Byte"
+      ],
+      "parameter_names": [
+        "obj"
+      ],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 65931,
+      "generic_arguments": [],
+      "signature": "bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Byte)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 172650,
+      "token": "0x6005b29",
+      "owner": "CSProtocol.UN_GAMING_UPER_DT",
+      "name": "get_stCCInfo",
+      "return_type": "CSProtocol.CSDT_GAMING_CCSYNCINFO",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 35648,
+      "generic_arguments": [],
+      "signature": "CSProtocol.CSDT_GAMING_CCSYNCINFO CSProtocol.UN_GAMING_UPER_DT::get_stCCInfo()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 249992,
+      "token": "0x6000403",
+      "owner": "bq.impl.param_wrapper",
+      "name": "op_Implicit",
+      "return_type": "bq.impl.param_wrapper",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "obj"
+      ],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 65931,
+      "generic_arguments": [],
+      "signature": "bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 249793,
+      "token": "0x600033c",
+      "owner": "bq.log",
+      "name": "debug",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.String",
+        "bq.impl.param_wrapper",
+        "bq.impl.param_wrapper",
+        "bq.impl.param_wrapper"
+      ],
+      "parameter_names": [
+        "log_format_content",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean bq.log::debug(System.String, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 182776,
+      "token": "0x60082b7",
+      "owner": "CSProtocol.CSPkg",
+      "name": "pack",
+      "return_type": "tsf4g_tdr_csharp.TdrError+ErrorType",
+      "parameters": [
+        "System.Byte[]&",
+        "System.Int32",
+        "System.Int32&",
+        "System.UInt32"
+      ],
+      "parameter_names": [
+        "buffer",
+        "size",
+        "usedSize",
+        "cutVer"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 77106,
+      "generic_arguments": [],
+      "signature": "tsf4g_tdr_csharp.TdrError+ErrorType CSProtocol.CSPkg::pack(System.Byte[]&, System.Int32, System.Int32&, System.UInt32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 188715,
+      "token": "0x6000ca2",
+      "owner": "System.Array",
+      "name": "Resize",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Byte[]&",
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "array",
+        "newSize"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 64009,
+      "generic_arguments": [
+        "System.Byte"
+      ],
+      "signature": "System.Void System.Array::Resize(System.Byte[]&, System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 249815,
+      "token": "0x6000352",
+      "owner": "bq.log",
+      "name": "info",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.String",
+        "bq.impl.param_wrapper",
+        "bq.impl.param_wrapper",
+        "bq.impl.param_wrapper",
+        "bq.impl.param_wrapper",
+        "bq.impl.param_wrapper",
+        "bq.impl.param_wrapper"
+      ],
+      "parameter_names": [
+        "log_format_content",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean bq.log::info(System.String, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 195901,
+      "token": "0x60028b4",
+      "owner": "System.IO.BinaryWriter",
+      "name": "Write",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Byte[]",
+        "System.Int32",
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "buffer",
+        "index",
+        "count"
+      ],
+      "is_static": false,
+      "flags": "0x1c6",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void System.IO.BinaryWriter::Write(System.Byte[], System.Int32, System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 249810,
+      "token": "0x600034d",
+      "owner": "bq.log",
+      "name": "error",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.String",
+        "bq.impl.param_wrapper",
+        "bq.impl.param_wrapper",
+        "bq.impl.param_wrapper",
+        "bq.impl.param_wrapper",
+        "bq.impl.param_wrapper"
+      ],
+      "parameter_names": [
+        "log_format_content",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean bq.log::error(System.String, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234668,
+      "token": "0x6000b07",
+      "owner": "UnityEngine.GameObject",
+      "name": "Find",
+      "return_type": "UnityEngine.GameObject",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "name"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 42854,
+      "generic_arguments": [],
+      "signature": "UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234765,
+      "token": "0x6000b68",
+      "owner": "UnityEngine.Object",
+      "name": "op_Implicit",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "UnityEngine.Object"
+      ],
+      "parameter_names": [
+        "exists"
+      ],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234642,
+      "token": "0x6000aed",
+      "owner": "UnityEngine.GameObject",
+      "name": "SetActive",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Boolean"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.GameObject::SetActive(System.Boolean)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234784,
+      "token": "0x6000b7b",
+      "owner": "UnityEngine.Object",
+      "name": "Destroy",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Object"
+      ],
+      "parameter_names": [
+        "obj"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Object::Destroy(UnityEngine.Object)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234637,
+      "token": "0x6000ae8",
+      "owner": "UnityEngine.GameObject",
+      "name": "get_transform",
+      "return_type": "UnityEngine.Transform",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 61981,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Transform UnityEngine.GameObject::get_transform()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 235231,
+      "token": "0x6000d3a",
+      "owner": "UnityEngine.Transform",
+      "name": "GetChild",
+      "return_type": "UnityEngine.Transform",
+      "parameters": [
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "index"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 61981,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234520,
+      "token": "0x6000a73",
+      "owner": "UnityEngine.Component",
+      "name": "get_gameObject",
+      "return_type": "UnityEngine.GameObject",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 42854,
+      "generic_arguments": [],
+      "signature": "UnityEngine.GameObject UnityEngine.Component::get_gameObject()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234643,
+      "token": "0x6000aee",
+      "owner": "UnityEngine.GameObject",
+      "name": "get_activeSelf",
+      "return_type": "System.Boolean",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean UnityEngine.GameObject::get_activeSelf()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 235217,
+      "token": "0x6000d2c",
+      "owner": "UnityEngine.Transform",
+      "name": "get_childCount",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 UnityEngine.Transform::get_childCount()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234389,
+      "token": "0x60009f0",
+      "owner": "UnityEngine.PlayerPrefs",
+      "name": "GetInt",
+      "return_type": "System.Int32",
+      "parameters": [
+        "System.String",
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "key",
+        "defaultValue"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 265051,
+      "token": "0x60000bb",
+      "owner": "Singleton`1<Assets.Scripts.GameSystem.CBattleSystem>",
+      "name": "GetInstance",
+      "return_type": "Assets.Scripts.GameSystem.CBattleSystem",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 2114,
+      "generic_arguments": [],
+      "signature": "Assets.Scripts.GameSystem.CBattleSystem Singleton`1<Assets.Scripts.GameSystem.CBattleSystem>::GetInstance()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 112984,
+      "token": "0x60056e6",
+      "owner": "NucleusDrive.Logic.BattleObjectBase",
+      "name": "get_battleLogic",
+      "return_type": "NucleusDrive.Logic.LBattleLogic",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x9e6",
+      "return_type_index": 46423,
+      "generic_arguments": [],
+      "signature": "NucleusDrive.Logic.LBattleLogic NucleusDrive.Logic.BattleObjectBase::get_battleLogic()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 112859,
+      "token": "0x6005669",
+      "owner": "NucleusDrive.Logic.LBattleLogic",
+      "name": "get_gameActorMgr",
+      "return_type": "NucleusDrive.Logic.LGameActorMgr",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 46706,
+      "generic_arguments": [],
+      "signature": "NucleusDrive.Logic.LGameActorMgr NucleusDrive.Logic.LBattleLogic::get_gameActorMgr()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 20201,
+      "token": "0x6004eea",
+      "owner": "Kyrios.KyriosFramework",
+      "name": "get_actorManager",
+      "return_type": "Kyrios.Actor.ActorManager",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 26936,
+      "generic_arguments": [],
+      "signature": "Kyrios.Actor.ActorManager Kyrios.KyriosFramework::get_actorManager()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 20206,
+      "token": "0x6004eef",
+      "owner": "Kyrios.KyriosFramework",
+      "name": "get_hostLogic",
+      "return_type": "Kyrios.VHostLogic",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 63469,
+      "generic_arguments": [],
+      "signature": "Kyrios.VHostLogic Kyrios.KyriosFramework::get_hostLogic()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234664,
+      "token": "0x6000b03",
+      "owner": "UnityEngine.GameObject",
+      "name": ".ctor",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "name"
+      ],
+      "is_static": false,
+      "flags": "0x1886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.GameObject::.ctor(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234635,
+      "token": "0x6000ae6",
+      "owner": "UnityEngine.GameObject",
+      "name": "AddComponent",
+      "return_type": "UnityEngine.Component",
+      "parameters": [
+        "System.Type"
+      ],
+      "parameter_names": [
+        "componentType"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 38761,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Component UnityEngine.GameObject::AddComponent(System.Type)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 268347,
+      "token": "0x6000044",
+      "owner": "UnityEngine.Canvas",
+      "name": "set_renderMode",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.RenderMode"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Canvas::set_renderMode(UnityEngine.RenderMode)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 268360,
+      "token": "0x6000051",
+      "owner": "UnityEngine.Canvas",
+      "name": "set_sortingOrder",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Canvas::set_sortingOrder(System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 232387,
+      "token": "0x600021e",
+      "owner": "UnityEngine.Camera",
+      "name": "get_main",
+      "return_type": "UnityEngine.Camera",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 37647,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Camera UnityEngine.Camera::get_main()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 232769,
+      "token": "0x600039c",
+      "owner": "UnityEngine.Screen",
+      "name": "get_width",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 UnityEngine.Screen::get_width()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 232770,
+      "token": "0x600039d",
+      "owner": "UnityEngine.Screen",
+      "name": "get_height",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 UnityEngine.Screen::get_height()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234159,
+      "token": "0x600090a",
+      "owner": "UnityEngine.Vector2",
+      "name": ".ctor",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Single",
+        "System.Single"
+      ],
+      "parameter_names": [
+        "x",
+        "y"
+      ],
+      "is_static": false,
+      "flags": "0x1886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Vector2::.ctor(System.Single, System.Single)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 20117,
+      "token": "0x6004e96",
+      "owner": "Kyrios.VHostLogic",
+      "name": "get_hostPlayer",
+      "return_type": "Assets.Scripts.GameLogic.GameKernal.Player",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 53976,
+      "generic_arguments": [],
+      "signature": "Assets.Scripts.GameLogic.GameKernal.Player Kyrios.VHostLogic::get_hostPlayer()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 265201,
+      "token": "0x6000151",
+      "owner": "PoolObjHandle`1<Kyrios.Actor.ActorLinker>",
+      "name": "get_HasValue",
+      "return_type": "System.Boolean",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_HasValue()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 265208,
+      "token": "0x6000158",
+      "owner": "PoolObjHandle`1<Kyrios.Actor.ActorLinker>",
+      "name": "get_handle",
+      "return_type": "Kyrios.Actor.ActorLinker",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 2045,
+      "generic_arguments": [],
+      "signature": "Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 24356,
+      "token": "0x6005f25",
+      "owner": "Kyrios.Actor.ActorLinker",
+      "name": "get_ObjID",
+      "return_type": "System.UInt32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 62772,
+      "generic_arguments": [],
+      "signature": "System.UInt32 Kyrios.Actor.ActorLinker::get_ObjID()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 109209,
+      "token": "0x6004827",
+      "owner": "NucleusDrive.Logic.LGameActorMgr",
+      "name": "GetActor",
+      "return_type": "PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>",
+      "parameters": [
+        "System.UInt32",
+        "System.Boolean"
+      ],
+      "parameter_names": [
+        "InActorID",
+        "hasNotGameActor"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 18644,
+      "generic_arguments": [],
+      "signature": "PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LGameActorMgr::GetActor(System.UInt32, System.Boolean)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 265201,
+      "token": "0x6000151",
+      "owner": "PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>",
+      "name": "get_HasValue",
+      "return_type": "System.Boolean",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_HasValue()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 265208,
+      "token": "0x6000158",
+      "owner": "PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>",
+      "name": "get_handle",
+      "return_type": "NucleusDrive.Logic.LActorRoot",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 2045,
+      "generic_arguments": [],
+      "signature": "NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 107555,
+      "token": "0x60041b1",
+      "owner": "NucleusDrive.Logic.LObjWrapper",
+      "name": "get_IsDeadState",
+      "return_type": "System.Boolean",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean NucleusDrive.Logic.LObjWrapper::get_IsDeadState()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 109031,
+      "token": "0x6004775",
+      "owner": "NucleusDrive.Logic.LActorRoot",
+      "name": "get_location",
+      "return_type": "VInt3",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 63489,
+      "generic_arguments": [],
+      "signature": "VInt3 NucleusDrive.Logic.LActorRoot::get_location()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 94480,
+      "token": "0x6000e9e",
+      "owner": "VInt3",
+      "name": "op_Explicit",
+      "return_type": "UnityEngine.Vector3",
+      "parameters": [
+        "VInt3"
+      ],
+      "parameter_names": [
+        "ob"
+      ],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 63726,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Vector3 VInt3::op_Explicit(VInt3)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 79982,
+      "token": "0x601386f",
+      "owner": "Assets.Scripts.GameLogic.SkillComponent",
+      "name": "GetSkillSlot",
+      "return_type": "Assets.Scripts.GameLogic.SkillSlot",
+      "parameters": [
+        "SkillSlotType"
+      ],
+      "parameter_names": [
+        "slot"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 59722,
+      "generic_arguments": [],
+      "signature": "Assets.Scripts.GameLogic.SkillSlot Assets.Scripts.GameLogic.SkillComponent::GetSkillSlot(SkillSlotType)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 77898,
+      "token": "0x601304b",
+      "owner": "Assets.Scripts.GameLogic.SkillSlot",
+      "name": "get_IsCDReady",
+      "return_type": "System.Boolean",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean Assets.Scripts.GameLogic.SkillSlot::get_IsCDReady()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 77899,
+      "token": "0x601304c",
+      "owner": "Assets.Scripts.GameLogic.SkillSlot",
+      "name": "get_CurSkillID",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 Assets.Scripts.GameLogic.SkillSlot::get_CurSkillID()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 77923,
+      "token": "0x6013064",
+      "owner": "Assets.Scripts.GameLogic.SkillSlot",
+      "name": "get_RealSkillObj",
+      "return_type": "Assets.Scripts.GameLogic.Skill",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 59468,
+      "generic_arguments": [],
+      "signature": "Assets.Scripts.GameLogic.Skill Assets.Scripts.GameLogic.SkillSlot::get_RealSkillObj()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 20124,
+      "token": "0x6004e9d",
+      "owner": "Kyrios.VHostLogic",
+      "name": "get_enemyCamp",
+      "return_type": "CSProtocol.COM_PLAYERCAMP",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 34790,
+      "generic_arguments": [],
+      "signature": "CSProtocol.COM_PLAYERCAMP Kyrios.VHostLogic::get_enemyCamp()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 24662,
+      "token": "0x6006057",
+      "owner": "Kyrios.Actor.ActorManager",
+      "name": "GetCampHeroActors",
+      "return_type": "System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>",
+      "parameters": [
+        "CSProtocol.COM_PLAYERCAMP"
+      ],
+      "parameter_names": [
+        "camp"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 14286,
+      "generic_arguments": [],
+      "signature": "System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>> Kyrios.Actor.ActorManager::GetCampHeroActors(CSProtocol.COM_PLAYERCAMP)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 197937,
+      "token": "0x60030a8",
+      "owner": "System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>",
+      "name": "get_Item",
+      "return_type": "PoolObjHandle`1<Kyrios.Actor.ActorLinker>",
+      "parameters": [
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "index"
+      ],
+      "is_static": false,
+      "flags": "0x9e6",
+      "return_type_index": 1956,
+      "generic_arguments": [],
+      "signature": "PoolObjHandle`1<Kyrios.Actor.ActorLinker> System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>::get_Item(System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 24469,
+      "token": "0x6005f96",
+      "owner": "Kyrios.Actor.ActorLinker",
+      "name": "IsHostCamp",
+      "return_type": "System.Boolean",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean Kyrios.Actor.ActorLinker::IsHostCamp()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 24371,
+      "token": "0x6005f34",
+      "owner": "Kyrios.Actor.ActorLinker",
+      "name": "get_bVisible",
+      "return_type": "System.Boolean",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean Kyrios.Actor.ActorLinker::get_bVisible()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 232374,
+      "token": "0x6000211",
+      "owner": "UnityEngine.Camera",
+      "name": "WorldToScreenPoint",
+      "return_type": "UnityEngine.Vector3",
+      "parameters": [
+        "UnityEngine.Vector3"
+      ],
+      "parameter_names": [
+        "position"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 63726,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Vector3 UnityEngine.Camera::WorldToScreenPoint(UnityEngine.Vector3)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 106695,
+      "token": "0x6003e55",
+      "owner": "NucleusDrive.Logic.LSkillComponent",
+      "name": "GetSkillSlot",
+      "return_type": "NucleusDrive.Logic.SkillSlot",
+      "parameters": [
+        "SkillSlotType"
+      ],
+      "parameter_names": [
+        "slot"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 59725,
+      "generic_arguments": [],
+      "signature": "NucleusDrive.Logic.SkillSlot NucleusDrive.Logic.LSkillComponent::GetSkillSlot(SkillSlotType)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 115965,
+      "token": "0x600628b",
+      "owner": "NucleusDrive.Logic.SkillSlot",
+      "name": "get_RealSkillObj",
+      "return_type": "NucleusDrive.Logic.Skill",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 59470,
+      "generic_arguments": [],
+      "signature": "NucleusDrive.Logic.Skill NucleusDrive.Logic.SkillSlot::get_RealSkillObj()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 115959,
+      "token": "0x6006285",
+      "owner": "NucleusDrive.Logic.SkillSlot",
+      "name": "GetCurSkillID",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 NucleusDrive.Logic.SkillSlot::GetCurSkillID()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234464,
+      "token": "0x6000a3b",
+      "owner": "UnityEngine.Resources",
+      "name": "GetBuiltinResource",
+      "return_type": "UnityEngine.Object",
+      "parameters": [
+        "System.Type",
+        "System.String"
+      ],
+      "parameter_names": [
+        "type",
+        "path"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 52850,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Object UnityEngine.Resources::GetBuiltinResource(System.Type, System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 115952,
+      "token": "0x600627e",
+      "owner": "NucleusDrive.Logic.SkillSlot",
+      "name": "get_CurSkillCD",
+      "return_type": "CrypticInt32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 39180,
+      "generic_arguments": [],
+      "signature": "CrypticInt32 NucleusDrive.Logic.SkillSlot::get_CurSkillCD()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 94192,
+      "token": "0x6000d7e",
+      "owner": "CrypticInt32",
+      "name": "op_Implicit",
+      "return_type": "System.Int32",
+      "parameters": [
+        "CrypticInt32"
+      ],
+      "parameter_names": [
+        "inData"
+      ],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 CrypticInt32::op_Implicit(CrypticInt32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 115944,
+      "token": "0x6006276",
+      "owner": "NucleusDrive.Logic.SkillSlot",
+      "name": "get_GetSkillBeanAmount",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 NucleusDrive.Logic.SkillSlot::get_GetSkillBeanAmount()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 115948,
+      "token": "0x600627a",
+      "owner": "NucleusDrive.Logic.SkillSlot",
+      "name": "GetBeanUpperLimit",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 NucleusDrive.Logic.SkillSlot::GetBeanUpperLimit()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 115941,
+      "token": "0x6006273",
+      "owner": "NucleusDrive.Logic.SkillSlot",
+      "name": "GetSkillBeanCD",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Int32&",
+        "System.Int32&"
+      ],
+      "parameter_names": [
+        "_curTime",
+        "_maxCD"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void NucleusDrive.Logic.SkillSlot::GetSkillBeanCD(System.Int32&, System.Int32&)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 188373,
+      "token": "0x6000b4c",
+      "owner": "System.Type",
+      "name": "op_Equality",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.Type",
+        "System.Type"
+      ],
+      "parameter_names": [
+        "left",
+        "right"
+      ],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean System.Type::op_Equality(System.Type, System.Type)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 235176,
+      "token": "0x6000d03",
+      "owner": "UnityEngine.Transform",
+      "name": "SetParent",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Transform",
+        "System.Boolean"
+      ],
+      "parameter_names": [
+        "parent",
+        "worldPositionStays"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform, System.Boolean)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234597,
+      "token": "0x6000ac0",
+      "owner": "UnityEngine.GameObject",
+      "name": "GetComponent",
+      "return_type": "UnityEngine.Component",
+      "parameters": [
+        "System.Type"
+      ],
+      "parameter_names": [
+        "type"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 38761,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Component UnityEngine.GameObject::GetComponent(System.Type)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 247293,
+      "token": "0x60000e7",
+      "owner": "UnityEngine.UI.Graphic",
+      "name": "set_raycastTarget",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Boolean"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x9c6",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Graphic::set_raycastTarget(System.Boolean)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233852,
+      "token": "0x60007d7",
+      "owner": "UnityEngine.Color",
+      "name": ".ctor",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Single",
+        "System.Single",
+        "System.Single",
+        "System.Single"
+      ],
+      "parameter_names": [
+        "r",
+        "g",
+        "b",
+        "a"
+      ],
+      "is_static": false,
+      "flags": "0x1886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Color::.ctor(System.Single, System.Single, System.Single, System.Single)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 248406,
+      "token": "0x6000540",
+      "owner": "UnityEngine.UI.Shadow",
+      "name": "set_effectColor",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Color"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Shadow::set_effectColor(UnityEngine.Color)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 248408,
+      "token": "0x6000542",
+      "owner": "UnityEngine.UI.Shadow",
+      "name": "set_effectDistance",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Vector2"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Shadow::set_effectDistance(UnityEngine.Vector2)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 248410,
+      "token": "0x6000544",
+      "owner": "UnityEngine.UI.Shadow",
+      "name": "set_useGraphicAlpha",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Boolean"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Shadow::set_useGraphicAlpha(System.Boolean)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234202,
+      "token": "0x6000935",
+      "owner": "UnityEngine.Vector2",
+      "name": "get_zero",
+      "return_type": "UnityEngine.Vector2",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 63700,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Vector2 UnityEngine.Vector2::get_zero()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 235112,
+      "token": "0x6000cc3",
+      "owner": "UnityEngine.RectTransform",
+      "name": "set_anchorMax",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Vector2"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.RectTransform::set_anchorMax(UnityEngine.Vector2)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 235110,
+      "token": "0x6000cc1",
+      "owner": "UnityEngine.RectTransform",
+      "name": "set_anchorMin",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Vector2"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.RectTransform::set_anchorMin(UnityEngine.Vector2)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186166,
+      "token": "0x60002ad",
+      "owner": "System.String",
+      "name": "Contains",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean System.String::Contains(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 37148,
+      "token": "0x600911d",
+      "owner": "Assets.Scripts.Common.TextCache",
+      "name": "GetIconPath",
+      "return_type": "System.String",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "tIconName"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String Assets.Scripts.Common.TextCache::GetIconPath(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 247379,
+      "token": "0x600013d",
+      "owner": "UnityEngine.UI.Image",
+      "name": "get_sprite",
+      "return_type": "UnityEngine.Sprite",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 60186,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Sprite UnityEngine.UI.Image::get_sprite()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234769,
+      "token": "0x6000b6c",
+      "owner": "UnityEngine.Object",
+      "name": "get_name",
+      "return_type": "System.String",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String UnityEngine.Object::get_name()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186070,
+      "token": "0x600024d",
+      "owner": "System.String",
+      "name": "Equals",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.String",
+        "System.String"
+      ],
+      "parameter_names": [
+        "a",
+        "b"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean System.String::Equals(System.String, System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 48495,
+      "token": "0x600bd70",
+      "owner": "Assets.Scripts.GameSystem.CUICommonSystem",
+      "name": "TryGetSkillIconPath",
+      "return_type": "System.String",
+      "parameters": [
+        "System.String",
+        "System.Boolean"
+      ],
+      "parameter_names": [
+        "skillIconPath",
+        "needDownloadDLC"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String Assets.Scripts.GameSystem.CUICommonSystem::TryGetSkillIconPath(System.String, System.Boolean)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 44826,
+      "token": "0x600af1b",
+      "owner": "Assets.Scripts.UI.SpriteAndMaterialUtility",
+      "name": "IsSpriteAndMaterialReady",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "prefabPath"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean Assets.Scripts.UI.SpriteAndMaterialUtility::IsSpriteAndMaterialReady(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 44828,
+      "token": "0x600af1d",
+      "owner": "Assets.Scripts.UI.SpriteAndMaterialUtility",
+      "name": "TryLoadSpriteAndMaterial",
+      "return_type": "System.Int32",
+      "parameters": [
+        "System.String",
+        "System.Boolean",
+        "System.Boolean",
+        "UnityEngine.Sprite&",
+        "UnityEngine.Sprite&",
+        "UnityEngine.Material&"
+      ],
+      "parameter_names": [
+        "prefabPath",
+        "needCached",
+        "unloadAB",
+        "sprite",
+        "alphaSprite",
+        "material"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 Assets.Scripts.UI.SpriteAndMaterialUtility::TryLoadSpriteAndMaterial(System.String, System.Boolean, System.Boolean, UnityEngine.Sprite&, UnityEngine.Sprite&, UnityEngine.Material&)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 247380,
+      "token": "0x600013e",
+      "owner": "UnityEngine.UI.Image",
+      "name": "set_sprite",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Sprite"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Image::set_sprite(UnityEngine.Sprite)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234770,
+      "token": "0x6000b6d",
+      "owner": "UnityEngine.Object",
+      "name": "set_name",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Object::set_name(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233874,
+      "token": "0x60007ed",
+      "owner": "UnityEngine.Color",
+      "name": "get_white",
+      "return_type": "UnityEngine.Color",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 38469,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Color UnityEngine.Color::get_white()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 247291,
+      "token": "0x60000e5",
+      "owner": "UnityEngine.UI.Graphic",
+      "name": "set_color",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Color"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x9c6",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Graphic::set_color(UnityEngine.Color)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 235118,
+      "token": "0x6000cc9",
+      "owner": "UnityEngine.RectTransform",
+      "name": "set_pivot",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Vector2"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.RectTransform::set_pivot(UnityEngine.Vector2)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 235114,
+      "token": "0x6000cc5",
+      "owner": "UnityEngine.RectTransform",
+      "name": "set_anchoredPosition",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Vector2"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.RectTransform::set_anchoredPosition(UnityEngine.Vector2)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 235116,
+      "token": "0x6000cc7",
+      "owner": "UnityEngine.RectTransform",
+      "name": "set_sizeDelta",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Vector2"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.RectTransform::set_sizeDelta(UnityEngine.Vector2)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234066,
+      "token": "0x60008ad",
+      "owner": "UnityEngine.Quaternion",
+      "name": "Euler",
+      "return_type": "UnityEngine.Quaternion",
+      "parameters": [
+        "System.Single",
+        "System.Single",
+        "System.Single"
+      ],
+      "parameter_names": [
+        "x",
+        "y",
+        "z"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 54854,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Quaternion UnityEngine.Quaternion::Euler(System.Single, System.Single, System.Single)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 235167,
+      "token": "0x6000cfa",
+      "owner": "UnityEngine.Transform",
+      "name": "set_localRotation",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Quaternion"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Transform::set_localRotation(UnityEngine.Quaternion)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 235170,
+      "token": "0x6000cfd",
+      "owner": "UnityEngine.Transform",
+      "name": "get_parent",
+      "return_type": "UnityEngine.Transform",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 61981,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Transform UnityEngine.Transform::get_parent()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234503,
+      "token": "0x6000a62",
+      "owner": "UnityEngine.Behaviour",
+      "name": "set_enabled",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Boolean"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233565,
+      "token": "0x60006b8",
+      "owner": "UnityEngine.Texture2D",
+      "name": ".ctor",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Int32",
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "width",
+        "height"
+      ],
+      "is_static": false,
+      "flags": "0x1886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Texture2D::.ctor(System.Int32, System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233508,
+      "token": "0x600067f",
+      "owner": "UnityEngine.Texture",
+      "name": "set_filterMode",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.FilterMode"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Texture::set_filterMode(UnityEngine.FilterMode)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233500,
+      "token": "0x6000677",
+      "owner": "UnityEngine.Texture",
+      "name": "set_wrapMode",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.TextureWrapMode"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Texture::set_wrapMode(UnityEngine.TextureWrapMode)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234106,
+      "token": "0x60008d5",
+      "owner": "UnityEngine.Mathf",
+      "name": "Sqrt",
+      "return_type": "System.Single",
+      "parameters": [
+        "System.Single"
+      ],
+      "parameter_names": [
+        "f"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 59365,
+      "generic_arguments": [],
+      "signature": "System.Single UnityEngine.Mathf::Sqrt(System.Single)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234131,
+      "token": "0x60008ee",
+      "owner": "UnityEngine.Mathf",
+      "name": "Clamp01",
+      "return_type": "System.Single",
+      "parameters": [
+        "System.Single"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 59365,
+      "generic_arguments": [],
+      "signature": "System.Single UnityEngine.Mathf::Clamp01(System.Single)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233567,
+      "token": "0x60006ba",
+      "owner": "UnityEngine.Texture2D",
+      "name": "SetPixel",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Int32",
+        "System.Int32",
+        "UnityEngine.Color"
+      ],
+      "parameter_names": [
+        "x",
+        "y",
+        "color"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Texture2D::SetPixel(System.Int32, System.Int32, UnityEngine.Color)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233577,
+      "token": "0x60006c4",
+      "owner": "UnityEngine.Texture2D",
+      "name": "Apply",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Boolean",
+        "System.Boolean"
+      ],
+      "parameter_names": [
+        "updateMipmaps",
+        "makeNoLongerReadable"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Texture2D::Apply(System.Boolean, System.Boolean)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 232636,
+      "token": "0x6000317",
+      "owner": "UnityEngine.Rect",
+      "name": ".ctor",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Single",
+        "System.Single",
+        "System.Single",
+        "System.Single"
+      ],
+      "parameter_names": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "is_static": false,
+      "flags": "0x1886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Rect::.ctor(System.Single, System.Single, System.Single, System.Single)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 235325,
+      "token": "0x6000d98",
+      "owner": "UnityEngine.Sprite",
+      "name": "Create",
+      "return_type": "UnityEngine.Sprite",
+      "parameters": [
+        "UnityEngine.Texture2D",
+        "UnityEngine.Rect",
+        "UnityEngine.Vector2"
+      ],
+      "parameter_names": [
+        "texture",
+        "rect",
+        "pivot"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 60186,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Sprite UnityEngine.Sprite::Create(UnityEngine.Texture2D, UnityEngine.Rect, UnityEngine.Vector2)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 247386,
+      "token": "0x6000144",
+      "owner": "UnityEngine.UI.Image",
+      "name": "set_type",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.UI.Image+Type"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Image::set_type(UnityEngine.UI.Image+Type)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 247314,
+      "token": "0x60000fc",
+      "owner": "UnityEngine.UI.Graphic",
+      "name": "set_material",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Material"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x9c6",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Graphic::set_material(UnityEngine.Material)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 247903,
+      "token": "0x6000349",
+      "owner": "UnityEngine.UI.MaskableGraphic",
+      "name": "set_maskable",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Boolean"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.MaskableGraphic::set_maskable(System.Boolean)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234203,
+      "token": "0x6000936",
+      "owner": "UnityEngine.Vector2",
+      "name": "get_one",
+      "return_type": "UnityEngine.Vector2",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 63700,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Vector2 UnityEngine.Vector2::get_one()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 247889,
+      "token": "0x600033b",
+      "owner": "UnityEngine.UI.Mask",
+      "name": "set_showMaskGraphic",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Boolean"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Mask::set_showMaskGraphic(System.Boolean)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234519,
+      "token": "0x6000a72",
+      "owner": "UnityEngine.Component",
+      "name": "get_transform",
+      "return_type": "UnityEngine.Transform",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 61981,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Transform UnityEngine.Component::get_transform()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234762,
+      "token": "0x6000b65",
+      "owner": "UnityEngine.Object",
+      "name": "GetInstanceID",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 UnityEngine.Object::GetInstanceID()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 187540,
+      "token": "0x600080b",
+      "owner": "System.Int32",
+      "name": "ToString",
+      "return_type": "System.String",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0xc6",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String System.Int32::ToString()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186073,
+      "token": "0x6000250",
+      "owner": "System.String",
+      "name": "op_Inequality",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.String",
+        "System.String"
+      ],
+      "parameter_names": [
+        "a",
+        "b"
+      ],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean System.String::op_Inequality(System.String, System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 235308,
+      "token": "0x6000d87",
+      "owner": "UnityEngine.Sprite",
+      "name": "get_texture",
+      "return_type": "UnityEngine.Texture2D",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 61504,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Texture2D UnityEngine.Sprite::get_texture()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 235315,
+      "token": "0x6000d8e",
+      "owner": "UnityEngine.Sprite",
+      "name": "get_textureRect",
+      "return_type": "UnityEngine.Rect",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 55603,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Rect UnityEngine.Sprite::get_textureRect()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 232654,
+      "token": "0x6000329",
+      "owner": "UnityEngine.Rect",
+      "name": "get_width",
+      "return_type": "System.Single",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 59365,
+      "generic_arguments": [],
+      "signature": "System.Single UnityEngine.Rect::get_width()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234127,
+      "token": "0x60008ea",
+      "owner": "UnityEngine.Mathf",
+      "name": "RoundToInt",
+      "return_type": "System.Int32",
+      "parameters": [
+        "System.Single"
+      ],
+      "parameter_names": [
+        "f"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 UnityEngine.Mathf::RoundToInt(System.Single)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234115,
+      "token": "0x60008de",
+      "owner": "UnityEngine.Mathf",
+      "name": "Max",
+      "return_type": "System.Int32",
+      "parameters": [
+        "System.Int32",
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "a",
+        "b"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 UnityEngine.Mathf::Max(System.Int32, System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 232656,
+      "token": "0x600032b",
+      "owner": "UnityEngine.Rect",
+      "name": "get_height",
+      "return_type": "System.Single",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 59365,
+      "generic_arguments": [],
+      "signature": "System.Single UnityEngine.Rect::get_height()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233702,
+      "token": "0x6000741",
+      "owner": "UnityEngine.RenderTexture",
+      "name": "get_active",
+      "return_type": "UnityEngine.RenderTexture",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 55995,
+      "generic_arguments": [],
+      "signature": "UnityEngine.RenderTexture UnityEngine.RenderTexture::get_active()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233491,
+      "token": "0x600066e",
+      "owner": "UnityEngine.Texture",
+      "name": "get_width",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x9c6",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 UnityEngine.Texture::get_width()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233493,
+      "token": "0x6000670",
+      "owner": "UnityEngine.Texture",
+      "name": "get_height",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x9c6",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 UnityEngine.Texture::get_height()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233746,
+      "token": "0x600076d",
+      "owner": "UnityEngine.RenderTexture",
+      "name": "GetTemporary",
+      "return_type": "UnityEngine.RenderTexture",
+      "parameters": [
+        "System.Int32",
+        "System.Int32",
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "width",
+        "height",
+        "depthBuffer"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 55995,
+      "generic_arguments": [],
+      "signature": "UnityEngine.RenderTexture UnityEngine.RenderTexture::GetTemporary(System.Int32, System.Int32, System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 232812,
+      "token": "0x60003c7",
+      "owner": "UnityEngine.Graphics",
+      "name": "Blit",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Texture",
+        "UnityEngine.RenderTexture"
+      ],
+      "parameter_names": [
+        "source",
+        "dest"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Graphics::Blit(UnityEngine.Texture, UnityEngine.RenderTexture)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233703,
+      "token": "0x6000742",
+      "owner": "UnityEngine.RenderTexture",
+      "name": "set_active",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.RenderTexture"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.RenderTexture::set_active(UnityEngine.RenderTexture)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233564,
+      "token": "0x60006b7",
+      "owner": "UnityEngine.Texture2D",
+      "name": ".ctor",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Int32",
+        "System.Int32",
+        "UnityEngine.TextureFormat",
+        "System.Boolean"
+      ],
+      "parameter_names": [
+        "width",
+        "height",
+        "textureFormat",
+        "mipChain"
+      ],
+      "is_static": false,
+      "flags": "0x1886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Texture2D::.ctor(System.Int32, System.Int32, UnityEngine.TextureFormat, System.Boolean)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233583,
+      "token": "0x60006ca",
+      "owner": "UnityEngine.Texture2D",
+      "name": "ReadPixels",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Rect",
+        "System.Int32",
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "source",
+        "destX",
+        "destY"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Texture2D::ReadPixels(UnityEngine.Rect, System.Int32, System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233590,
+      "token": "0x60006d1",
+      "owner": "UnityEngine.Texture2D",
+      "name": "GetPixels",
+      "return_type": "UnityEngine.Color[]",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 24952,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Color[] UnityEngine.Texture2D::GetPixels()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234111,
+      "token": "0x60008da",
+      "owner": "UnityEngine.Mathf",
+      "name": "Min",
+      "return_type": "System.Int32",
+      "parameters": [
+        "System.Int32",
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "a",
+        "b"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 UnityEngine.Mathf::Min(System.Int32, System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233570,
+      "token": "0x60006bd",
+      "owner": "UnityEngine.Texture2D",
+      "name": "SetPixels",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Color[]"
+      ],
+      "parameter_names": [
+        "colors"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Texture2D::SetPixels(UnityEngine.Color[])"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233720,
+      "token": "0x6000753",
+      "owner": "UnityEngine.RenderTexture",
+      "name": "ReleaseTemporary",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.RenderTexture"
+      ],
+      "parameter_names": [
+        "temp"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.RenderTexture::ReleaseTemporary(UnityEngine.RenderTexture)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234810,
+      "token": "0x6000b95",
+      "owner": "UnityEngine.Object",
+      "name": "op_Inequality",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "UnityEngine.Object",
+        "UnityEngine.Object"
+      ],
+      "parameter_names": [
+        "x",
+        "y"
+      ],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 247290,
+      "token": "0x60000e4",
+      "owner": "UnityEngine.UI.Graphic",
+      "name": "get_color",
+      "return_type": "UnityEngine.Color",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x9c6",
+      "return_type_index": 38469,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Color UnityEngine.UI.Graphic::get_color()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 247388,
+      "token": "0x6000146",
+      "owner": "UnityEngine.UI.Image",
+      "name": "set_preserveAspect",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Boolean"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Image::set_preserveAspect(System.Boolean)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 247919,
+      "token": "0x6000359",
+      "owner": "UnityEngine.UI.MaskableGraphic",
+      "name": "RecalculateMasking",
+      "return_type": "System.Void",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x1c6",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.MaskableGraphic::RecalculateMasking()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 247302,
+      "token": "0x60000f0",
+      "owner": "UnityEngine.UI.Graphic",
+      "name": "SetMaterialDirty",
+      "return_type": "System.Void",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x1c6",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Graphic::SetMaterialDirty()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233853,
+      "token": "0x60007d8",
+      "owner": "UnityEngine.Color",
+      "name": ".ctor",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Single",
+        "System.Single",
+        "System.Single"
+      ],
+      "parameter_names": [
+        "r",
+        "g",
+        "b"
+      ],
+      "is_static": false,
+      "flags": "0x1886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Color::.ctor(System.Single, System.Single, System.Single)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 248258,
+      "token": "0x60004ac",
+      "owner": "UnityEngine.UI.Text",
+      "name": "set_font",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Font"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Text::set_font(UnityEngine.Font)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 248274,
+      "token": "0x60004bc",
+      "owner": "UnityEngine.UI.Text",
+      "name": "set_fontSize",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Text::set_fontSize(System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 248282,
+      "token": "0x60004c4",
+      "owner": "UnityEngine.UI.Text",
+      "name": "set_fontStyle",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.FontStyle"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Text::set_fontStyle(UnityEngine.FontStyle)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 248270,
+      "token": "0x60004b8",
+      "owner": "UnityEngine.UI.Text",
+      "name": "set_alignment",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.TextAnchor"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Text::set_alignment(UnityEngine.TextAnchor)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 248260,
+      "token": "0x60004ae",
+      "owner": "UnityEngine.UI.Text",
+      "name": "set_text",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x9c6",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Text::set_text(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186090,
+      "token": "0x6000261",
+      "owner": "System.String",
+      "name": "Concat",
+      "return_type": "System.String",
+      "parameters": [
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "parameter_names": [
+        "str0",
+        "str1",
+        "str2"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String System.String::Concat(System.String, System.String, System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186091,
+      "token": "0x6000262",
+      "owner": "System.String",
+      "name": "Concat",
+      "return_type": "System.String",
+      "parameters": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "parameter_names": [
+        "str0",
+        "str1",
+        "str2",
+        "str3"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String System.String::Concat(System.String, System.String, System.String, System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234190,
+      "token": "0x6000929",
+      "owner": "UnityEngine.Vector2",
+      "name": "op_Addition",
+      "return_type": "UnityEngine.Vector2",
+      "parameters": [
+        "UnityEngine.Vector2",
+        "UnityEngine.Vector2"
+      ],
+      "parameter_names": [
+        "a",
+        "b"
+      ],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 63700,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Vector2 UnityEngine.Vector2::op_Addition(UnityEngine.Vector2, UnityEngine.Vector2)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 233986,
+      "token": "0x600085d",
+      "owner": "UnityEngine.Vector3",
+      "name": ".ctor",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Single",
+        "System.Single",
+        "System.Single"
+      ],
+      "parameter_names": [
+        "x",
+        "y",
+        "z"
+      ],
+      "is_static": false,
+      "flags": "0x1886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Vector3::.ctor(System.Single, System.Single, System.Single)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234022,
+      "token": "0x6000881",
+      "owner": "UnityEngine.Vector3",
+      "name": "op_Addition",
+      "return_type": "UnityEngine.Vector3",
+      "parameters": [
+        "UnityEngine.Vector3",
+        "UnityEngine.Vector3"
+      ],
+      "parameter_names": [
+        "a",
+        "b"
+      ],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 63726,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Vector3 UnityEngine.Vector3::op_Addition(UnityEngine.Vector3, UnityEngine.Vector3)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 24378,
+      "token": "0x6005f3b",
+      "owner": "Kyrios.Actor.ActorLinker",
+      "name": "get_ConfigId",
+      "return_type": "System.UInt32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 62772,
+      "generic_arguments": [],
+      "signature": "System.UInt32 Kyrios.Actor.ActorLinker::get_ConfigId()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 52941,
+      "token": "0x600cece",
+      "owner": "Assets.Scripts.GameSystem.CHeroInfo",
+      "name": "GetHeroName",
+      "return_type": "System.String",
+      "parameters": [
+        "System.UInt32"
+      ],
+      "parameter_names": [
+        "heroId"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String Assets.Scripts.GameSystem.CHeroInfo::GetHeroName(System.UInt32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186225,
+      "token": "0x60002e8",
+      "owner": "System.String",
+      "name": "IsNullOrEmpty",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean System.String::IsNullOrEmpty(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234109,
+      "token": "0x60008d8",
+      "owner": "UnityEngine.Mathf",
+      "name": "Min",
+      "return_type": "System.Single",
+      "parameters": [
+        "System.Single",
+        "System.Single"
+      ],
+      "parameter_names": [
+        "a",
+        "b"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 59365,
+      "generic_arguments": [],
+      "signature": "System.Single UnityEngine.Mathf::Min(System.Single, System.Single)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234113,
+      "token": "0x60008dc",
+      "owner": "UnityEngine.Mathf",
+      "name": "Max",
+      "return_type": "System.Single",
+      "parameters": [
+        "System.Single",
+        "System.Single"
+      ],
+      "parameter_names": [
+        "a",
+        "b"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 59365,
+      "generic_arguments": [],
+      "signature": "System.Single UnityEngine.Mathf::Max(System.Single, System.Single)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234129,
+      "token": "0x60008ec",
+      "owner": "UnityEngine.Mathf",
+      "name": "Clamp",
+      "return_type": "System.Single",
+      "parameters": [
+        "System.Single",
+        "System.Single",
+        "System.Single"
+      ],
+      "parameter_names": [
+        "value",
+        "min",
+        "max"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 59365,
+      "generic_arguments": [],
+      "signature": "System.Single UnityEngine.Mathf::Clamp(System.Single, System.Single, System.Single)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234105,
+      "token": "0x60008d4",
+      "owner": "UnityEngine.Mathf",
+      "name": "Atan2",
+      "return_type": "System.Single",
+      "parameters": [
+        "System.Single",
+        "System.Single"
+      ],
+      "parameter_names": [
+        "y",
+        "x"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 59365,
+      "generic_arguments": [],
+      "signature": "System.Single UnityEngine.Mathf::Atan2(System.Single, System.Single)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 48450,
+      "token": "0x600bd43",
+      "owner": "Assets.Scripts.GameSystem.CUICommonSystem",
+      "name": "GetHeroHeadImagePath",
+      "return_type": "System.String",
+      "parameters": [
+        "System.UInt32",
+        "System.UInt32",
+        "Assets.Scripts.GameSystem.enHeroHeadType",
+        "System.Byte"
+      ],
+      "parameter_names": [
+        "heroID",
+        "skinID",
+        "headType",
+        "gender"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String Assets.Scripts.GameSystem.CUICommonSystem::GetHeroHeadImagePath(System.UInt32, System.UInt32, Assets.Scripts.GameSystem.enHeroHeadType, System.Byte)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 79219,
+      "token": "0x6013574",
+      "owner": "Assets.Scripts.GameLogic.HudComponent3D",
+      "name": "get_MapPointerSmall",
+      "return_type": "UnityEngine.GameObject",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 42854,
+      "generic_arguments": [],
+      "signature": "UnityEngine.GameObject Assets.Scripts.GameLogic.HudComponent3D::get_MapPointerSmall()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 79227,
+      "token": "0x601357c",
+      "owner": "Assets.Scripts.GameLogic.HudComponent3D",
+      "name": "UpdatePosInMiniMap",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Vector3&"
+      ],
+      "parameter_names": [
+        "curActorPos"
+      ],
+      "is_static": false,
+      "flags": "0x81",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void Assets.Scripts.GameLogic.HudComponent3D::UpdatePosInMiniMap(UnityEngine.Vector3&)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 107065,
+      "token": "0x6003fc7",
+      "owner": "NucleusDrive.Logic.ValuePropertyComponent",
+      "name": "GetHpRate",
+      "return_type": "VFactor",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 63443,
+      "generic_arguments": [],
+      "signature": "VFactor NucleusDrive.Logic.ValuePropertyComponent::GetHpRate()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 94654,
+      "token": "0x6000f4c",
+      "owner": "VFactor",
+      "name": "get_single",
+      "return_type": "System.Single",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 59365,
+      "generic_arguments": [],
+      "signature": "System.Single VFactor::get_single()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 3100,
+      "token": "0x6000c1d",
+      "owner": "Sprite3D",
+      "name": "get_fillAmount",
+      "return_type": "System.Single",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 59365,
+      "generic_arguments": [],
+      "signature": "System.Single Sprite3D::get_fillAmount()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 3101,
+      "token": "0x6000c1e",
+      "owner": "Sprite3D",
+      "name": "set_fillAmount",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Single"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void Sprite3D::set_fillAmount(System.Single)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 107015,
+      "token": "0x6003f95",
+      "owner": "NucleusDrive.Logic.ValuePropertyComponent",
+      "name": "get_actorHp",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 NucleusDrive.Logic.ValuePropertyComponent::get_actorHp()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 77944,
+      "token": "0x6013079",
+      "owner": "Assets.Scripts.GameLogic.SkillSlot",
+      "name": "RequestUseSkill",
+      "return_type": "System.Boolean",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean Assets.Scripts.GameLogic.SkillSlot::RequestUseSkill()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 197931,
+      "token": "0x60030a2",
+      "owner": "System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>",
+      "name": "get_Count",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x9e6",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>::get_Count()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 197937,
+      "token": "0x60030a8",
+      "owner": "System.Collections.Generic.List`1<Assets.Scripts.GameLogic.BuffSkill>",
+      "name": "get_Item",
+      "return_type": "Assets.Scripts.GameLogic.BuffSkill",
+      "parameters": [
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "index"
+      ],
+      "is_static": false,
+      "flags": "0x9e6",
+      "return_type_index": 1956,
+      "generic_arguments": [],
+      "signature": "Assets.Scripts.GameLogic.BuffSkill System.Collections.Generic.List`1<Assets.Scripts.GameLogic.BuffSkill>::get_Item(System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 77094,
+      "token": "0x6012d27",
+      "owner": "Assets.Scripts.GameLogic.BuffSkill",
+      "name": "get_SkillID",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 Assets.Scripts.GameLogic.BuffSkill::get_SkillID()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 197931,
+      "token": "0x60030a2",
+      "owner": "System.Collections.Generic.List`1<Assets.Scripts.GameLogic.BuffSkill>",
+      "name": "get_Count",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x9e6",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 System.Collections.Generic.List`1<Assets.Scripts.GameLogic.BuffSkill>::get_Count()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 77959,
+      "token": "0x6013088",
+      "owner": "Assets.Scripts.GameLogic.SkillSlot",
+      "name": "GetCurrentSkillDamageValue",
+      "return_type": "System.Int32",
+      "parameters": [
+        "PoolObjHandle`1<Kyrios.Actor.ActorLinker>"
+      ],
+      "parameter_names": [
+        "target"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 Assets.Scripts.GameLogic.SkillSlot::GetCurrentSkillDamageValue(PoolObjHandle`1<Kyrios.Actor.ActorLinker>)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 109022,
+      "token": "0x600476c",
+      "owner": "NucleusDrive.Logic.LActorRoot",
+      "name": "get_ObjID",
+      "return_type": "System.UInt32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 62772,
+      "generic_arguments": [],
+      "signature": "System.UInt32 NucleusDrive.Logic.LActorRoot::get_ObjID()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 77951,
+      "token": "0x6013080",
+      "owner": "Assets.Scripts.GameLogic.SkillSlot",
+      "name": "RequestUseSkill",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "ResData.ESkillJoystickMode",
+        "System.UInt32",
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "mode",
+        "objID",
+        "subSkillID"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean Assets.Scripts.GameLogic.SkillSlot::RequestUseSkill(ResData.ESkillJoystickMode, System.UInt32, System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 108961,
+      "token": "0x600472f",
+      "owner": "NucleusDrive.Logic.LActorHelper",
+      "name": "IsSoldierLine",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>"
+      ],
+      "parameter_names": [
+        "actor"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean NucleusDrive.Logic.LActorHelper::IsSoldierLine(PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 232223,
+      "token": "0x600017a",
+      "owner": "UnityEngine.Application",
+      "name": "get_persistentDataPath",
+      "return_type": "System.String",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String UnityEngine.Application::get_persistentDataPath()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186285,
+      "token": "0x6000324",
+      "owner": "System.String",
+      "name": "Intern",
+      "return_type": "System.String",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "str"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String System.String::Intern(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 190191,
+      "token": "0x6001266",
+      "owner": "System.Threading.Monitor",
+      "name": "Enter",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Object"
+      ],
+      "parameter_names": [
+        "obj"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void System.Threading.Monitor::Enter(System.Object)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 190194,
+      "token": "0x6001269",
+      "owner": "System.Threading.Monitor",
+      "name": "Exit",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Object"
+      ],
+      "parameter_names": [
+        "obj"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void System.Threading.Monitor::Exit(System.Object)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 196030,
+      "token": "0x6002935",
+      "owner": "System.IO.Path",
+      "name": "Combine",
+      "return_type": "System.String",
+      "parameters": [
+        "System.String",
+        "System.String"
+      ],
+      "parameter_names": [
+        "path1",
+        "path2"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String System.IO.Path::Combine(System.String, System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 195641,
+      "token": "0x60027b0",
+      "owner": "System.IO.File",
+      "name": "Exists",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "path"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean System.IO.File::Exists(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 195655,
+      "token": "0x60027be",
+      "owner": "System.IO.File",
+      "name": "ReadAllBytes",
+      "return_type": "System.Byte[]",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "path"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 24206,
+      "generic_arguments": [],
+      "signature": "System.Byte[] System.IO.File::ReadAllBytes(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 191990,
+      "token": "0x600196d",
+      "owner": "System.Security.Cryptography.SHA256Managed",
+      "name": ".ctor",
+      "return_type": "System.Void",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x1886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void System.Security.Cryptography.SHA256Managed::.ctor()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 191735,
+      "token": "0x600186e",
+      "owner": "System.Security.Cryptography.HashAlgorithm",
+      "name": "ComputeHash",
+      "return_type": "System.Byte[]",
+      "parameters": [
+        "System.Byte[]"
+      ],
+      "parameter_names": [
+        "buffer"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 24206,
+      "generic_arguments": [],
+      "signature": "System.Byte[] System.Security.Cryptography.HashAlgorithm::ComputeHash(System.Byte[])"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 191740,
+      "token": "0x6001873",
+      "owner": "System.Security.Cryptography.HashAlgorithm",
+      "name": "Dispose",
+      "return_type": "System.Void",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x1e6",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void System.Security.Cryptography.HashAlgorithm::Dispose()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186600,
+      "token": "0x600045f",
+      "owner": "System.BitConverter",
+      "name": "ToString",
+      "return_type": "System.String",
+      "parameters": [
+        "System.Byte[]"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String System.BitConverter::ToString(System.Byte[])"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186125,
+      "token": "0x6000284",
+      "owner": "System.String",
+      "name": "Replace",
+      "return_type": "System.String",
+      "parameters": [
+        "System.String",
+        "System.String"
+      ],
+      "parameter_names": [
+        "oldValue",
+        "newValue"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String System.String::Replace(System.String, System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186150,
+      "token": "0x600029d",
+      "owner": "System.String",
+      "name": "ToLowerInvariant",
+      "return_type": "System.String",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String System.String::ToLowerInvariant()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186089,
+      "token": "0x6000260",
+      "owner": "System.String",
+      "name": "Concat",
+      "return_type": "System.String",
+      "parameters": [
+        "System.String",
+        "System.String"
+      ],
+      "parameter_names": [
+        "str0",
+        "str1"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String System.String::Concat(System.String, System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186993,
+      "token": "0x60005e8",
+      "owner": "System.Convert",
+      "name": "FromBase64String",
+      "return_type": "System.Byte[]",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "s"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 24206,
+      "generic_arguments": [],
+      "signature": "System.Byte[] System.Convert::FromBase64String(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 191499,
+      "token": "0x6001782",
+      "owner": "System.Text.Encoding",
+      "name": "get_UTF8",
+      "return_type": "System.Text.Encoding",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 41110,
+      "generic_arguments": [],
+      "signature": "System.Text.Encoding System.Text.Encoding::get_UTF8()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 191494,
+      "token": "0x600177d",
+      "owner": "System.Text.Encoding",
+      "name": "GetString",
+      "return_type": "System.String",
+      "parameters": [
+        "System.Byte[]"
+      ],
+      "parameter_names": [
+        "bytes"
+      ],
+      "is_static": false,
+      "flags": "0x1c6",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String System.Text.Encoding::GetString(System.Byte[])"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 185916,
+      "token": "0x60001b3",
+      "owner": "Mono.Math.BigInteger",
+      "declaring_assembly": "mscorlib",
+      "name": ".ctor",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Byte[]"
+      ],
+      "parameter_names": [
+        "inData"
+      ],
+      "is_static": false,
+      "flags": "0x1886",
+      "generic_arguments": [],
+      "signature": "System.Void Mono.Math.BigInteger::.ctor(System.Byte[])"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 185917,
+      "token": "0x60001b4",
+      "owner": "Mono.Math.BigInteger",
+      "declaring_assembly": "mscorlib",
+      "name": ".ctor",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.UInt32"
+      ],
+      "parameter_names": [
+        "ui"
+      ],
+      "is_static": false,
+      "flags": "0x1886",
+      "generic_arguments": [],
+      "signature": "System.Void Mono.Math.BigInteger::.ctor(System.UInt32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 185946,
+      "token": "0x60001d1",
+      "owner": "Mono.Math.BigInteger",
+      "declaring_assembly": "mscorlib",
+      "name": "op_GreaterThanOrEqual",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "Mono.Math.BigInteger",
+        "Mono.Math.BigInteger"
+      ],
+      "parameter_names": [
+        "bi1",
+        "bi2"
+      ],
+      "is_static": true,
+      "flags": "0x896",
+      "generic_arguments": [],
+      "signature": "System.Boolean Mono.Math.BigInteger::op_GreaterThanOrEqual(Mono.Math.BigInteger, Mono.Math.BigInteger)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 185956,
+      "token": "0x60001db",
+      "owner": "Mono.Math.BigInteger",
+      "declaring_assembly": "mscorlib",
+      "name": "ModPow",
+      "return_type": "Mono.Math.BigInteger",
+      "parameters": [
+        "Mono.Math.BigInteger",
+        "Mono.Math.BigInteger"
+      ],
+      "parameter_names": [
+        "exp",
+        "n"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "generic_arguments": [],
+      "signature": "Mono.Math.BigInteger Mono.Math.BigInteger::ModPow(Mono.Math.BigInteger, Mono.Math.BigInteger)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 185939,
+      "token": "0x60001ca",
+      "owner": "Mono.Math.BigInteger",
+      "declaring_assembly": "mscorlib",
+      "name": "GetBytes",
+      "return_type": "System.Byte[]",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "generic_arguments": [],
+      "signature": "System.Byte[] Mono.Math.BigInteger::GetBytes()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 187606,
+      "token": "0x600084d",
+      "owner": "System.InvalidOperationException",
+      "name": ".ctor",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "message"
+      ],
+      "is_static": false,
+      "flags": "0x1886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void System.InvalidOperationException::.ctor(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 52970,
+      "token": "0x600ceeb",
+      "owner": "Assets.Scripts.GameSystem.CSkinInfo",
+      "name": "GetWearSkinID",
+      "return_type": "System.UInt32",
+      "parameters": [
+        "System.UInt32"
+      ],
+      "parameter_names": [
+        "heroId"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 62772,
+      "generic_arguments": [],
+      "signature": "System.UInt32 Assets.Scripts.GameSystem.CSkinInfo::GetWearSkinID(System.UInt32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 97002,
+      "token": "0x6001878",
+      "owner": "LDataProvider.ActorServerDataProvider",
+      "name": "GetActorSkinID",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "ActorMeta&",
+        "System.Int32&"
+      ],
+      "parameter_names": [
+        "actorMeta",
+        "skinId"
+      ],
+      "is_static": false,
+      "flags": "0xc6",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean LDataProvider.ActorServerDataProvider::GetActorSkinID(ActorMeta&, System.Int32&)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 189379,
+      "token": "0x6000f3a",
+      "owner": "System.Environment",
+      "name": "GetEnvironmentVariable",
+      "return_type": "System.String",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "variable"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String System.Environment::GetEnvironmentVariable(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186257,
+      "token": "0x6000308",
+      "owner": "System.String",
+      "name": "get_Length",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 System.String::get_Length()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 195653,
+      "token": "0x60027bc",
+      "owner": "System.IO.File",
+      "name": "WriteAllText",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.String",
+        "System.String"
+      ],
+      "parameter_names": [
+        "path",
+        "contents"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void System.IO.File::WriteAllText(System.String, System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 195650,
+      "token": "0x60027b9",
+      "owner": "System.IO.File",
+      "name": "ReadAllText",
+      "return_type": "System.String",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "path"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String System.IO.File::ReadAllText(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186184,
+      "token": "0x60002bf",
+      "owner": "System.String",
+      "name": "IndexOf",
+      "return_type": "System.Int32",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 System.String::IndexOf(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186171,
+      "token": "0x60002b2",
+      "owner": "System.String",
+      "name": "IndexOf",
+      "return_type": "System.Int32",
+      "parameters": [
+        "System.Char",
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "value",
+        "startIndex"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 System.String::IndexOf(System.Char, System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186145,
+      "token": "0x6000298",
+      "owner": "System.String",
+      "name": "Substring",
+      "return_type": "System.String",
+      "parameters": [
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "startIndex"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String System.String::Substring(System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186146,
+      "token": "0x6000299",
+      "owner": "System.String",
+      "name": "Substring",
+      "return_type": "System.String",
+      "parameters": [
+        "System.Int32",
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "startIndex",
+        "length"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String System.String::Substring(System.Int32, System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186154,
+      "token": "0x60002a1",
+      "owner": "System.String",
+      "name": "Trim",
+      "return_type": "System.String",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String System.String::Trim()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 187550,
+      "token": "0x6000815",
+      "owner": "System.Int32",
+      "name": "TryParse",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.String",
+        "System.Int32&"
+      ],
+      "parameter_names": [
+        "s",
+        "result"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean System.Int32::TryParse(System.String, System.Int32&)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234388,
+      "token": "0x60009ef",
+      "owner": "UnityEngine.PlayerPrefs",
+      "name": "SetInt",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.String",
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "key",
+        "value"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 188019,
+      "token": "0x60009ea",
+      "owner": "System.Single",
+      "name": "TryParse",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.String",
+        "System.Single&"
+      ],
+      "parameter_names": [
+        "s",
+        "result"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean System.Single::TryParse(System.String, System.Single&)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234391,
+      "token": "0x60009f2",
+      "owner": "UnityEngine.PlayerPrefs",
+      "name": "SetFloat",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.String",
+        "System.Single"
+      ],
+      "parameter_names": [
+        "key",
+        "value"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.PlayerPrefs::SetFloat(System.String, System.Single)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234400,
+      "token": "0x60009fb",
+      "owner": "UnityEngine.PlayerPrefs",
+      "name": "Save",
+      "return_type": "System.Void",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.PlayerPrefs::Save()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 20119,
+      "token": "0x6004e98",
+      "owner": "Kyrios.VHostLogic",
+      "name": "get_HostPlayerId",
+      "return_type": "System.UInt32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 62772,
+      "generic_arguments": [],
+      "signature": "System.UInt32 Kyrios.VHostLogic::get_HostPlayerId()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 197951,
+      "token": "0x60030b6",
+      "owner": "System.Collections.Generic.List`1<System.UInt32>",
+      "name": "Contains",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.UInt32"
+      ],
+      "parameter_names": [
+        "item"
+      ],
+      "is_static": false,
+      "flags": "0x1e6",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean System.Collections.Generic.List`1<System.UInt32>::Contains(System.UInt32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 52965,
+      "token": "0x600cee6",
+      "owner": "Assets.Scripts.GameSystem.CSkinInfo",
+      "name": "GetHeroSkinID",
+      "return_type": "System.UInt32",
+      "parameters": [
+        "System.UInt32",
+        "System.UInt32"
+      ],
+      "parameter_names": [
+        "heroId",
+        "skinId"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 62772,
+      "generic_arguments": [],
+      "signature": "System.UInt32 Assets.Scripts.GameSystem.CSkinInfo::GetHeroSkinID(System.UInt32, System.UInt32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 118872,
+      "token": "0x6006de6",
+      "owner": "NucleusDrive.Logic.LFramework",
+      "name": "get_frameSynchr",
+      "return_type": "NucleusDrive.Logic.LFrameSynchr",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 46689,
+      "generic_arguments": [],
+      "signature": "NucleusDrive.Logic.LFrameSynchr NucleusDrive.Logic.LFramework::get_frameSynchr()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 97175,
+      "token": "0x6001925",
+      "owner": "LDataProvider.PlayerBase",
+      "name": "IsAtMyTeam",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.Int32",
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "playerId",
+        "configId"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean LDataProvider.PlayerBase::IsAtMyTeam(System.Int32, System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 268245,
+      "token": "0x600004f",
+      "owner": "UnityEngine.Input",
+      "name": "get_touchCount",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 UnityEngine.Input::get_touchCount()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234809,
+      "token": "0x6000b94",
+      "owner": "UnityEngine.Object",
+      "name": "op_Equality",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "UnityEngine.Object",
+        "UnityEngine.Object"
+      ],
+      "parameter_names": [
+        "x",
+        "y"
+      ],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234666,
+      "token": "0x6000b05",
+      "owner": "UnityEngine.GameObject",
+      "name": ".ctor",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.String",
+        "System.Type[]"
+      ],
+      "parameter_names": [
+        "name",
+        "components"
+      ],
+      "is_static": false,
+      "flags": "0x1886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.GameObject::.ctor(System.String, System.Type[])"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234596,
+      "token": "0x6000abf",
+      "owner": "UnityEngine.GameObject",
+      "name": "GetComponent",
+      "return_type": "UnityEngine.Canvas",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 569,
+      "generic_arguments": [
+        "UnityEngine.Canvas"
+      ],
+      "signature": "UnityEngine.Canvas UnityEngine.GameObject::GetComponent()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234636,
+      "token": "0x6000ae7",
+      "owner": "UnityEngine.GameObject",
+      "name": "AddComponent",
+      "return_type": "UnityEngine.UI.CanvasScaler",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 568,
+      "generic_arguments": [
+        "UnityEngine.UI.CanvasScaler"
+      ],
+      "signature": "UnityEngine.UI.CanvasScaler UnityEngine.GameObject::AddComponent()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 247666,
+      "token": "0x600025c",
+      "owner": "UnityEngine.UI.CanvasScaler",
+      "name": "set_uiScaleMode",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.UI.CanvasScaler+ScaleMode"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.CanvasScaler::set_uiScaleMode(UnityEngine.UI.CanvasScaler+ScaleMode)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234596,
+      "token": "0x6000abf",
+      "owner": "UnityEngine.GameObject",
+      "name": "GetComponent",
+      "return_type": "UnityEngine.RectTransform",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 569,
+      "generic_arguments": [
+        "UnityEngine.RectTransform"
+      ],
+      "signature": "UnityEngine.RectTransform UnityEngine.GameObject::GetComponent()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234392,
+      "token": "0x60009f3",
+      "owner": "UnityEngine.PlayerPrefs",
+      "name": "GetFloat",
+      "return_type": "System.Single",
+      "parameters": [
+        "System.String",
+        "System.Single"
+      ],
+      "parameter_names": [
+        "key",
+        "defaultValue"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 59365,
+      "generic_arguments": [],
+      "signature": "System.Single UnityEngine.PlayerPrefs::GetFloat(System.String, System.Single)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234596,
+      "token": "0x6000abf",
+      "owner": "UnityEngine.GameObject",
+      "name": "GetComponent",
+      "return_type": "UnityEngine.UI.Image",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 569,
+      "generic_arguments": [
+        "UnityEngine.UI.Image"
+      ],
+      "signature": "UnityEngine.UI.Image UnityEngine.GameObject::GetComponent()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234596,
+      "token": "0x6000abf",
+      "owner": "UnityEngine.GameObject",
+      "name": "GetComponent",
+      "return_type": "UnityEngine.UI.Text",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 569,
+      "generic_arguments": [
+        "UnityEngine.UI.Text"
+      ],
+      "signature": "UnityEngine.UI.Text UnityEngine.GameObject::GetComponent()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 248276,
+      "token": "0x60004be",
+      "owner": "UnityEngine.UI.Text",
+      "name": "set_horizontalOverflow",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.HorizontalWrapMode"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Text::set_horizontalOverflow(UnityEngine.HorizontalWrapMode)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 248278,
+      "token": "0x60004c0",
+      "owner": "UnityEngine.UI.Text",
+      "name": "set_verticalOverflow",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.VerticalWrapMode"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Text::set_verticalOverflow(UnityEngine.VerticalWrapMode)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 248262,
+      "token": "0x60004b0",
+      "owner": "UnityEngine.UI.Text",
+      "name": "set_supportRichText",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Boolean"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.UI.Text::set_supportRichText(System.Boolean)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234791,
+      "token": "0x6000b82",
+      "owner": "UnityEngine.Object",
+      "name": "DontDestroyOnLoad",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Object"
+      ],
+      "parameter_names": [
+        "target"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Object::DontDestroyOnLoad(UnityEngine.Object)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 268230,
+      "token": "0x6000040",
+      "owner": "UnityEngine.Input",
+      "name": "GetTouch",
+      "return_type": "UnityEngine.Touch",
+      "parameters": [
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "index"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 61883,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Touch UnityEngine.Input::GetTouch(System.Int32)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 268176,
+      "token": "0x600000a",
+      "owner": "UnityEngine.Touch",
+      "name": "get_phase",
+      "return_type": "UnityEngine.TouchPhase",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 61895,
+      "generic_arguments": [],
+      "signature": "UnityEngine.TouchPhase UnityEngine.Touch::get_phase()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 235038,
+      "token": "0x6000c79",
+      "owner": "UnityEngine.Time",
+      "name": "get_frameCount",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": true,
+      "flags": "0x896",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 UnityEngine.Time::get_frameCount()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 268168,
+      "token": "0x6000002",
+      "owner": "UnityEngine.Touch",
+      "name": "get_position",
+      "return_type": "UnityEngine.Vector2",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 63700,
+      "generic_arguments": [],
+      "signature": "UnityEngine.Vector2 UnityEngine.Touch::get_position()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 234596,
+      "token": "0x6000abf",
+      "owner": "UnityEngine.GameObject",
+      "name": "GetComponent",
+      "return_type": "UnityEngine.UI.CanvasScaler",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 569,
+      "generic_arguments": [
+        "UnityEngine.UI.CanvasScaler"
+      ],
+      "signature": "UnityEngine.UI.CanvasScaler UnityEngine.GameObject::GetComponent()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 186084,
+      "token": "0x600025b",
+      "owner": "System.String",
+      "name": "Concat",
+      "return_type": "System.String",
+      "parameters": [
+        "System.Object",
+        "System.Object"
+      ],
+      "parameter_names": [
+        "arg0",
+        "arg1"
+      ],
+      "is_static": true,
+      "flags": "0x96",
+      "return_type_index": 60484,
+      "generic_arguments": [],
+      "signature": "System.String System.String::Concat(System.Object, System.Object)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 235169,
+      "token": "0x6000cfc",
+      "owner": "UnityEngine.Transform",
+      "name": "set_localScale",
+      "return_type": "System.Void",
+      "parameters": [
+        "UnityEngine.Vector3"
+      ],
+      "parameter_names": [
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void UnityEngine.Transform::set_localScale(UnityEngine.Vector3)"
+    }
+  ],
+  "hooks": [
+    {
+      "resolved": true,
+      "metadata_method_index": 118662,
+      "token": "0x6006d14",
+      "owner": "NucleusDrive.Logic.LGameReplayModule",
+      "name": "LoadMsg",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "CSProtocol.CSPkg&"
+      ],
+      "parameter_names": [
+        "replayMsg"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean NucleusDrive.Logic.LGameReplayModule::LoadMsg(CSProtocol.CSPkg&)",
+      "vm": 0
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 118675,
+      "token": "0x6006d21",
+      "owner": "NucleusDrive.Logic.LGameReplayModule",
+      "name": "CacheRecord",
+      "return_type": "System.Void",
+      "parameters": [
+        "CSProtocol.CSPkg"
+      ],
+      "parameter_names": [
+        "replayMsg"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void NucleusDrive.Logic.LGameReplayModule::CacheRecord(CSProtocol.CSPkg)",
+      "vm": 2
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 103891,
+      "token": "0x6003361",
+      "owner": "NucleusDrive.Statistics.CPlayerLocationStat",
+      "name": "UpdateLogic",
+      "return_type": "System.Void",
+      "parameters": [
+        "System.Int32"
+      ],
+      "parameter_names": [
+        "DeltaTime"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 64009,
+      "generic_arguments": [],
+      "signature": "System.Void NucleusDrive.Statistics.CPlayerLocationStat::UpdateLogic(System.Int32)",
+      "vm": 3
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 97002,
+      "token": "0x6001878",
+      "owner": "LDataProvider.ActorServerDataProvider",
+      "name": "GetActorSkinID",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "ActorMeta&",
+        "System.Int32&"
+      ],
+      "parameter_names": [
+        "actorMeta",
+        "skinId"
+      ],
+      "is_static": false,
+      "flags": "0xc6",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean LDataProvider.ActorServerDataProvider::GetActorSkinID(ActorMeta&, System.Int32&)",
+      "vm": 21
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 118872,
+      "token": "0x6006de6",
+      "owner": "NucleusDrive.Logic.LFramework",
+      "name": "get_frameSynchr",
+      "return_type": "NucleusDrive.Logic.LFrameSynchr",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x886",
+      "return_type_index": 46689,
+      "generic_arguments": [],
+      "signature": "NucleusDrive.Logic.LFrameSynchr NucleusDrive.Logic.LFramework::get_frameSynchr()",
+      "vm": 22
+    }
+  ],
+  "fields": [
+    {
+      "resolved": true,
+      "owner": "NucleusDrive.Logic.LGameReplayModule",
+      "name": "nativeConnector",
+      "field_type": "NucleusDrive.Logic.NativeConnector",
+      "metadata_field_index": 146758,
+      "token": "0x4005138",
+      "is_static": false,
+      "signature": "NucleusDrive.Logic.NativeConnector NucleusDrive.Logic.LGameReplayModule::nativeConnector"
+    },
+    {
+      "resolved": true,
+      "owner": "NucleusDrive.Logic.LGameReplayModule",
+      "name": "bufferUsedSize",
+      "field_type": "System.Int32",
+      "metadata_field_index": 146751,
+      "token": "0x4005131",
+      "is_static": false,
+      "signature": "System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize"
+    },
+    {
+      "resolved": true,
+      "owner": "NucleusDrive.Logic.LGameReplayModule",
+      "name": "streamBuffer",
+      "field_type": "System.Byte[]",
+      "metadata_field_index": 146750,
+      "token": "0x4005130",
+      "is_static": false,
+      "signature": "System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer"
+    },
+    {
+      "resolved": true,
+      "owner": "bqlog",
+      "name": "SGameLog",
+      "field_type": "hoklog",
+      "metadata_field_index": 309853,
+      "token": "0x4000025",
+      "is_static": true,
+      "signature": "hoklog bqlog::SGameLog"
+    },
+    {
+      "resolved": true,
+      "owner": "NucleusDrive.Logic.LDeskBase",
+      "name": "<LvPipe>k__BackingField",
+      "field_type": "NucleusDrive.Share.LVPipe",
+      "metadata_field_index": 146837,
+      "token": "0x4005187",
+      "is_static": false,
+      "signature": "NucleusDrive.Share.LVPipe NucleusDrive.Logic.LDeskBase::<LvPipe>k__BackingField"
+    },
+    {
+      "resolved": true,
+      "owner": "NucleusDrive.Share.NtfOpenTipsProto",
+      "name": "key",
+      "field_type": "System.String",
+      "metadata_field_index": 158985,
+      "token": "0x40080fb",
+      "is_static": false,
+      "signature": "System.String NucleusDrive.Share.NtfOpenTipsProto::key"
+    },
+    {
+      "resolved": true,
+      "owner": "CSProtocol.CSPkg",
+      "name": "stPkgHead",
+      "field_type": "CSProtocol.CSPkgHead",
+      "metadata_field_index": 236321,
+      "token": "0x400b076",
+      "is_static": false,
+      "signature": "CSProtocol.CSPkgHead CSProtocol.CSPkg::stPkgHead"
+    },
+    {
+      "resolved": true,
+      "owner": "CSProtocol.CSPkgHead",
+      "name": "dwMsgID",
+      "field_type": "System.UInt32",
+      "metadata_field_index": 236314,
+      "token": "0x400b06f",
+      "is_static": false,
+      "signature": "System.UInt32 CSProtocol.CSPkgHead::dwMsgID"
+    },
+    {
+      "resolved": true,
+      "owner": "CSProtocol.CSPkg",
+      "name": "stPkgData",
+      "field_type": "CSProtocol.CSPkgBody",
+      "metadata_field_index": 236322,
+      "token": "0x400b077",
+      "is_static": false,
+      "signature": "CSProtocol.CSPkgBody CSProtocol.CSPkg::stPkgData"
+    },
+    {
+      "resolved": true,
+      "owner": "NucleusDrive.Logic.LGameReplayModule",
+      "name": "recordWriter",
+      "field_type": "System.IO.BinaryWriter",
+      "metadata_field_index": 146766,
+      "token": "0x4005140",
+      "is_static": false,
+      "signature": "System.IO.BinaryWriter NucleusDrive.Logic.LGameReplayModule::recordWriter"
+    },
+    {
+      "resolved": true,
+      "owner": "CSProtocol.CSPKG_GAMING_UPERMSG",
+      "name": "stUperMsg",
+      "field_type": "CSProtocol.CSDT_GAMING_UPERMSG",
+      "metadata_field_index": 229984,
+      "token": "0x40097b5",
+      "is_static": false,
+      "signature": "CSProtocol.CSDT_GAMING_UPERMSG CSProtocol.CSPKG_GAMING_UPERMSG::stUperMsg"
+    },
+    {
+      "resolved": true,
+      "owner": "CSProtocol.CSDT_GAMING_UPERMSG",
+      "name": "bNum",
+      "field_type": "System.Byte",
+      "metadata_field_index": 229979,
+      "token": "0x40097b0",
+      "is_static": false,
+      "signature": "System.Byte CSProtocol.CSDT_GAMING_UPERMSG::bNum"
+    },
+    {
+      "resolved": true,
+      "owner": "CSProtocol.CSDT_GAMING_UPERMSG",
+      "name": "astUperInfo",
+      "field_type": "CSProtocol.CSDT_GAMING_UPER_INFO[]",
+      "metadata_field_index": 229980,
+      "token": "0x40097b1",
+      "is_static": false,
+      "signature": "CSProtocol.CSDT_GAMING_UPER_INFO[] CSProtocol.CSDT_GAMING_UPERMSG::astUperInfo"
+    },
+    {
+      "resolved": true,
+      "owner": "CSProtocol.CSDT_GAMING_UPER_INFO",
+      "name": "dwCmdSeq",
+      "field_type": "System.UInt32",
+      "metadata_field_index": 229972,
+      "token": "0x40097a9",
+      "is_static": false,
+      "signature": "System.UInt32 CSProtocol.CSDT_GAMING_UPER_INFO::dwCmdSeq"
+    },
+    {
+      "resolved": true,
+      "owner": "CSProtocol.CSDT_GAMING_UPER_INFO",
+      "name": "stUperDt",
+      "field_type": "CSProtocol.UN_GAMING_UPER_DT",
+      "metadata_field_index": 229974,
+      "token": "0x40097ab",
+      "is_static": false,
+      "signature": "CSProtocol.UN_GAMING_UPER_DT CSProtocol.CSDT_GAMING_UPER_INFO::stUperDt"
+    },
+    {
+      "resolved": true,
+      "owner": "CSProtocol.CSPkgHead",
+      "name": "dwSvrPkgSeq",
+      "field_type": "System.UInt32",
+      "metadata_field_index": 236316,
+      "token": "0x400b071",
+      "is_static": false,
+      "signature": "System.UInt32 CSProtocol.CSPkgHead::dwSvrPkgSeq"
+    },
+    {
+      "resolved": true,
+      "owner": "Assets.Scripts.GameSystem.CBattleSystem",
+      "name": "m_isInBattle",
+      "field_type": "System.Boolean",
+      "metadata_field_index": 57737,
+      "token": "0x400e18a",
+      "is_static": false,
+      "signature": "System.Boolean Assets.Scripts.GameSystem.CBattleSystem::m_isInBattle"
+    },
+    {
+      "resolved": true,
+      "owner": "Assets.Scripts.GameLogic.GameKernal.Player",
+      "name": "CaptainLinker",
+      "field_type": "PoolObjHandle`1<Kyrios.Actor.ActorLinker>",
+      "metadata_field_index": 74140,
+      "token": "0x401219d",
+      "is_static": false,
+      "signature": "PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.GameKernal.Player::CaptainLinker"
+    },
+    {
+      "resolved": true,
+      "owner": "NucleusDrive.Logic.LActorRoot",
+      "name": "ActorControl",
+      "field_type": "NucleusDrive.Logic.LObjWrapper",
+      "metadata_field_index": 141081,
+      "token": "0x4003b0b",
+      "is_static": false,
+      "signature": "NucleusDrive.Logic.LObjWrapper NucleusDrive.Logic.LActorRoot::ActorControl"
+    },
+    {
+      "resolved": true,
+      "owner": "Kyrios.Actor.ActorLinker",
+      "name": "SkillControl",
+      "field_type": "Assets.Scripts.GameLogic.SkillComponent",
+      "metadata_field_index": 13734,
+      "token": "0x40035a7",
+      "is_static": false,
+      "signature": "Assets.Scripts.GameLogic.SkillComponent Kyrios.Actor.ActorLinker::SkillControl"
+    },
+    {
+      "resolved": true,
+      "owner": "Assets.Scripts.GameLogic.Skill",
+      "name": "SkillID",
+      "field_type": "System.Int32",
+      "metadata_field_index": 69542,
+      "token": "0x4010fa7",
+      "is_static": false,
+      "signature": "System.Int32 Assets.Scripts.GameLogic.Skill::SkillID"
+    },
+    {
+      "resolved": true,
+      "owner": "Kyrios.Actor.ActorLinker",
+      "name": "CopyBySrcActorID",
+      "field_type": "System.Int32",
+      "metadata_field_index": 13776,
+      "token": "0x40035d1",
+      "is_static": false,
+      "signature": "System.Int32 Kyrios.Actor.ActorLinker::CopyBySrcActorID"
+    },
+    {
+      "resolved": true,
+      "owner": "NucleusDrive.Logic.LActorRoot",
+      "name": "SkillControl",
+      "field_type": "NucleusDrive.Logic.LSkillComponent",
+      "metadata_field_index": 141085,
+      "token": "0x4003b0f",
+      "is_static": false,
+      "signature": "NucleusDrive.Logic.LSkillComponent NucleusDrive.Logic.LActorRoot::SkillControl"
+    },
+    {
+      "resolved": true,
+      "owner": "UnityEngine.Vector3",
+      "name": "z",
+      "field_type": "System.Single",
+      "metadata_field_index": 300518,
+      "token": "0x400055b",
+      "is_static": false,
+      "signature": "System.Single UnityEngine.Vector3::z"
+    },
+    {
+      "resolved": true,
+      "owner": "UnityEngine.Vector3",
+      "name": "x",
+      "field_type": "System.Single",
+      "metadata_field_index": 300516,
+      "token": "0x4000559",
+      "is_static": false,
+      "signature": "System.Single UnityEngine.Vector3::x"
+    },
+    {
+      "resolved": true,
+      "owner": "UnityEngine.Vector3",
+      "name": "y",
+      "field_type": "System.Single",
+      "metadata_field_index": 300517,
+      "token": "0x400055a",
+      "is_static": false,
+      "signature": "System.Single UnityEngine.Vector3::y"
+    },
+    {
+      "resolved": true,
+      "owner": "NucleusDrive.Logic.BaseSkill",
+      "name": "SkillID",
+      "field_type": "System.Int32",
+      "metadata_field_index": 144700,
+      "token": "0x400492e",
+      "is_static": false,
+      "signature": "System.Int32 NucleusDrive.Logic.BaseSkill::SkillID"
+    },
+    {
+      "resolved": true,
+      "owner": "NucleusDrive.Logic.Skill",
+      "name": "IconName",
+      "field_type": "System.String",
+      "metadata_field_index": 144731,
+      "token": "0x400494d",
+      "is_static": false,
+      "signature": "System.String NucleusDrive.Logic.Skill::IconName"
+    },
+    {
+      "resolved": true,
+      "owner": "NucleusDrive.Logic.Skill",
+      "name": "cfgData",
+      "field_type": "ResData.ResSkillCfgInfo",
+      "metadata_field_index": 144722,
+      "token": "0x4004944",
+      "is_static": false,
+      "signature": "ResData.ResSkillCfgInfo NucleusDrive.Logic.Skill::cfgData"
+    },
+    {
+      "resolved": true,
+      "owner": "ResData.ResSkillCfgInfo",
+      "name": "szIconPath",
+      "field_type": "System.String",
+      "metadata_field_index": 239105,
+      "token": "0x400bb56",
+      "is_static": false,
+      "signature": "System.String ResData.ResSkillCfgInfo::szIconPath"
+    },
+    {
+      "resolved": true,
+      "owner": "UnityEngine.Color",
+      "name": "a",
+      "field_type": "System.Single",
+      "metadata_field_index": 300481,
+      "token": "0x4000536",
+      "is_static": false,
+      "signature": "System.Single UnityEngine.Color::a"
+    },
+    {
+      "resolved": true,
+      "owner": "UnityEngine.Vector2",
+      "name": "x",
+      "field_type": "System.Single",
+      "metadata_field_index": 300536,
+      "token": "0x400056d",
+      "is_static": false,
+      "signature": "System.Single UnityEngine.Vector2::x"
+    },
+    {
+      "resolved": true,
+      "owner": "UnityEngine.Vector2",
+      "name": "y",
+      "field_type": "System.Single",
+      "metadata_field_index": 300537,
+      "token": "0x400056e",
+      "is_static": false,
+      "signature": "System.Single UnityEngine.Vector2::y"
+    },
+    {
+      "resolved": true,
+      "owner": "Kyrios.Actor.ActorLinker",
+      "name": "HudControl",
+      "field_type": "Assets.Scripts.GameLogic.HudComponent3D",
+      "metadata_field_index": 13745,
+      "token": "0x40035b2",
+      "is_static": false,
+      "signature": "Assets.Scripts.GameLogic.HudComponent3D Kyrios.Actor.ActorLinker::HudControl"
+    },
+    {
+      "resolved": true,
+      "owner": "Assets.Scripts.GameLogic.HudComponent3D",
+      "name": "m_smallHeroHeadSpt3D",
+      "field_type": "Sprite3D",
+      "metadata_field_index": 71164,
+      "token": "0x40115fd",
+      "is_static": false,
+      "signature": "Sprite3D Assets.Scripts.GameLogic.HudComponent3D::m_smallHeroHeadSpt3D"
+    },
+    {
+      "resolved": true,
+      "owner": "Assets.Scripts.GameLogic.HudComponent3D",
+      "name": "m_heroIconBgSpt3D",
+      "field_type": "Sprite3D",
+      "metadata_field_index": 71156,
+      "token": "0x40115f5",
+      "is_static": false,
+      "signature": "Sprite3D Assets.Scripts.GameLogic.HudComponent3D::m_heroIconBgSpt3D"
+    },
+    {
+      "resolved": true,
+      "owner": "Assets.Scripts.GameLogic.HudComponent3D",
+      "name": "m_pointerLogicVisible",
+      "field_type": "System.Boolean",
+      "metadata_field_index": 71207,
+      "token": "0x4011628",
+      "is_static": false,
+      "signature": "System.Boolean Assets.Scripts.GameLogic.HudComponent3D::m_pointerLogicVisible"
+    },
+    {
+      "resolved": true,
+      "owner": "Assets.Scripts.GameLogic.HudComponent3D",
+      "name": "m_actorPos",
+      "field_type": "UnityEngine.Vector3",
+      "metadata_field_index": 71149,
+      "token": "0x40115ee",
+      "is_static": false,
+      "signature": "UnityEngine.Vector3 Assets.Scripts.GameLogic.HudComponent3D::m_actorPos"
+    },
+    {
+      "resolved": true,
+      "owner": "NucleusDrive.Logic.LActorRoot",
+      "name": "ValueComponent",
+      "field_type": "NucleusDrive.Logic.ValuePropertyComponent",
+      "metadata_field_index": 141087,
+      "token": "0x4003b11",
+      "is_static": false,
+      "signature": "NucleusDrive.Logic.ValuePropertyComponent NucleusDrive.Logic.LActorRoot::ValueComponent"
+    },
+    {
+      "resolved": true,
+      "owner": "Kyrios.Actor.ActorLinker",
+      "name": "BuffControl",
+      "field_type": "Assets.Scripts.GameLogic.BuffLinkerComponent",
+      "metadata_field_index": 13739,
+      "token": "0x40035ac",
+      "is_static": false,
+      "signature": "Assets.Scripts.GameLogic.BuffLinkerComponent Kyrios.Actor.ActorLinker::BuffControl"
+    },
+    {
+      "resolved": true,
+      "owner": "Assets.Scripts.GameLogic.BuffLinkerComponent",
+      "name": "SpawnedBuffList",
+      "field_type": "System.Collections.Generic.List`1<Assets.Scripts.GameLogic.BuffSkill>",
+      "metadata_field_index": 69364,
+      "token": "0x4010ef5",
+      "is_static": false,
+      "signature": "System.Collections.Generic.List`1<Assets.Scripts.GameLogic.BuffSkill> Assets.Scripts.GameLogic.BuffLinkerComponent::SpawnedBuffList"
+    },
+    {
+      "resolved": true,
+      "owner": "Kyrios.Actor.ActorManager",
+      "name": "MonsterActors",
+      "field_type": "System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>",
+      "metadata_field_index": 13917,
+      "token": "0x400365e",
+      "is_static": false,
+      "signature": "System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>> Kyrios.Actor.ActorManager::MonsterActors"
+    },
+    {
+      "resolved": true,
+      "owner": "Kyrios.Actor.ActorManager",
+      "name": "SoldierActors",
+      "field_type": "System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>>",
+      "metadata_field_index": 13915,
+      "token": "0x400365c",
+      "is_static": false,
+      "signature": "System.Collections.Generic.List`1<PoolObjHandle`1<Kyrios.Actor.ActorLinker>> Kyrios.Actor.ActorManager::SoldierActors"
+    },
+    {
+      "resolved": true,
+      "owner": "ActorMeta",
+      "name": "ConfigId",
+      "field_type": "System.Int32",
+      "metadata_field_index": 132805,
+      "token": "0x4001ab7",
+      "is_static": false,
+      "signature": "System.Int32 ActorMeta::ConfigId"
+    },
+    {
+      "resolved": true,
+      "owner": "NucleusDrive.Logic.LFramework",
+      "name": "_frameSynchr",
+      "field_type": "NucleusDrive.Logic.LFrameSynchr",
+      "metadata_field_index": 146852,
+      "token": "0x4005196",
+      "is_static": false,
+      "signature": "NucleusDrive.Logic.LFrameSynchr NucleusDrive.Logic.LFramework::_frameSynchr"
+    },
+    {
+      "resolved": true,
+      "is_new": true,
+      "name": "__mCalls"
+    },
+    {
+      "resolved": true,
+      "owner": "LDataProvider.PlayerBase",
+      "name": "PlayerId",
+      "field_type": "System.UInt32",
+      "metadata_field_index": 133190,
+      "token": "0x4001c38",
+      "is_static": false,
+      "signature": "System.UInt32 LDataProvider.PlayerBase::PlayerId"
+    },
+    {
+      "resolved": true,
+      "owner": "LDataProvider.PlayerBase",
+      "name": "_heroIds",
+      "field_type": "System.Collections.Generic.List`1<System.UInt32>",
+      "metadata_field_index": 133261,
+      "token": "0x4001c7f",
+      "is_static": false,
+      "signature": "System.Collections.Generic.List`1<System.UInt32> LDataProvider.PlayerBase::_heroIds"
+    },
+    {
+      "resolved": true,
+      "owner": "LDataProvider.PlayerBase",
+      "name": "GameStartSkin",
+      "field_type": "System.UInt32",
+      "metadata_field_index": 133256,
+      "token": "0x4001c7a",
+      "is_static": false,
+      "signature": "System.UInt32 LDataProvider.PlayerBase::GameStartSkin"
+    },
+    {
+      "resolved": true,
+      "owner": "LDataProvider.PlayerBase",
+      "name": "PersonalButtonID",
+      "field_type": "System.Int32",
+      "metadata_field_index": 133241,
+      "token": "0x4001c6b",
+      "is_static": false,
+      "signature": "System.Int32 LDataProvider.PlayerBase::PersonalButtonID"
+    },
+    {
+      "resolved": true,
+      "owner": "LDataProvider.PlayerBase",
+      "name": "broadcastID",
+      "field_type": "System.Int32",
+      "metadata_field_index": 133239,
+      "token": "0x4001c69",
+      "is_static": false,
+      "signature": "System.Int32 LDataProvider.PlayerBase::broadcastID"
+    }
+  ]
+}

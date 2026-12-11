@@ -1,0 +1,55 @@
+# HeroSkin_2 · VM 18 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00018
+
+L00000:
+    StackSpace     locals=3 stack=3
+L00001:
+    Ldarga         0
+L00002:
+    Ldfld          F0024  # System.Single UnityEngine.Vector3::x
+L00003:
+    Ldarga         1
+L00004:
+    Ldfld          F0024  # System.Single UnityEngine.Vector3::x
+L00005:
+    Sub            0
+L00006:
+    Stloc          0
+L00007:
+    Ldarga         0
+L00008:
+    Ldfld          F0023  # System.Single UnityEngine.Vector3::z
+L00009:
+    Ldarga         1
+L00010:
+    Ldfld          F0023  # System.Single UnityEngine.Vector3::z
+L00011:
+    Sub            0
+L00012:
+    Stloc          1
+L00013:
+    Ldloc          0
+L00014:
+    Ldloc          0
+L00015:
+    Mul            0
+L00016:
+    Ldloc          1
+L00017:
+    Ldloc          1
+L00018:
+    Mul            0
+L00019:
+    Add            0
+L00020:
+    Stloc          2
+L00021:
+    Br             L00022
+L00022:
+    Ldloc          2
+L00023:
+    Ret            1
+L00024:
+.end

@@ -1,0 +1,302 @@
+# HeroSkin_1 · VM 13 · tên vai trò tổng hợp: RefreshPersonalButtonForSkillButton
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.PersonalButton::RefreshPersonalButtonForSkillButton(System.Boolean)
+.function M00013
+
+L00000:
+    StackSpace     locals=16 stack=4
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldarg          0
+L00003:
+    Ldfld          F0072  # Assets.Scripts.GameSystem.FightForm Assets.Scripts.GameSystem.PersonalButton::m_refFightForm
+L00004:
+    CallExtern     E0340 argc=1  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.FightForm::GetSkillBtnFormScript()
+L00005:
+    Stloc          0
+L00006:
+    Ldnull         0
+L00007:
+    Ldloc          0
+L00008:
+    CallExtern     E0053 argc=2  # System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)
+L00009:
+    Brfalse        L00015
+L00010:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00011:
+    Ldstr          S00100  # "PresonalButton::RefreshPersonalButtonForSkillButton:: Failed, _formSkillBtnScript is null"
+L00012:
+    CallExtern     E0019 argc=2  # System.Boolean bq.log::error(System.String)
+L00013:
+    Pop            0
+L00014:
+    Ret            0
+L00015:
+    Ldarg          0
+L00016:
+    Ldfld          F0072  # Assets.Scripts.GameSystem.FightForm Assets.Scripts.GameSystem.PersonalButton::m_refFightForm
+L00017:
+    Callvirt       M00014 argc=1  # Helper
+L00018:
+    Dup            0
+L00019:
+    Ldc_I4         0
+L00020:
+    CallExtern     E0341 argc=2  # Assets.Scripts.GameSystem.SkillButton Assets.Scripts.GameSystem.CSkillButtonManager::GetButton(SkillSlotType)
+L00021:
+    Stloc          1
+L00022:
+    Ldarg          0
+L00023:
+    Ldloc          1
+L00024:
+    Ldarg          1
+L00025:
+    CallExtern     E0342 argc=3  # System.Void Assets.Scripts.GameSystem.PersonalButton::RefreshPersonalButtonForSkillButton(Assets.Scripts.GameSystem.SkillButton, System.Boolean)
+L00026:
+    Ldarg          1
+L00027:
+    Brfalse        L00031
+L00028:
+    Ldloc          1
+L00029:
+    Ldc_I4         1
+L00030:
+    CallExtern     E0343 argc=2  # System.Void Assets.Scripts.GameSystem.SkillButton::PreloadPersonalButton(System.Boolean)
+L00031:
+    Dup            0
+L00032:
+    Ldloc          0
+L00033:
+    Ldc_I4         8
+L00034:
+    CallExtern     E0344 argc=3  # Assets.Scripts.GameSystem.AttackButton Assets.Scripts.GameSystem.CSkillButtonManager::GetAttackButton(Assets.Scripts.UI.OLDSYS_CUIFormScript, Assets.Scripts.GameSystem.enSkillButtonFormWidget)
+L00035:
+    Stloc          2
+L00036:
+    Ldarg          0
+L00037:
+    Ldloc          2
+L00038:
+    Ldarg          1
+L00039:
+    CallExtern     E0345 argc=3  # System.Void Assets.Scripts.GameSystem.PersonalButton::RefreshPersonalButtonForSkillButton(Assets.Scripts.GameSystem.AttackButton, System.Boolean)
+L00040:
+    Dup            0
+L00041:
+    Ldloc          0
+L00042:
+    Ldc_I4         15
+L00043:
+    CallExtern     E0344 argc=3  # Assets.Scripts.GameSystem.AttackButton Assets.Scripts.GameSystem.CSkillButtonManager::GetAttackButton(Assets.Scripts.UI.OLDSYS_CUIFormScript, Assets.Scripts.GameSystem.enSkillButtonFormWidget)
+L00044:
+    Stloc          3
+L00045:
+    Ldarg          0
+L00046:
+    Ldloc          3
+L00047:
+    Ldarg          1
+L00048:
+    CallExtern     E0345 argc=3  # System.Void Assets.Scripts.GameSystem.PersonalButton::RefreshPersonalButtonForSkillButton(Assets.Scripts.GameSystem.AttackButton, System.Boolean)
+L00049:
+    Dup            0
+L00050:
+    Ldloc          0
+L00051:
+    Ldc_I4         16
+L00052:
+    CallExtern     E0344 argc=3  # Assets.Scripts.GameSystem.AttackButton Assets.Scripts.GameSystem.CSkillButtonManager::GetAttackButton(Assets.Scripts.UI.OLDSYS_CUIFormScript, Assets.Scripts.GameSystem.enSkillButtonFormWidget)
+L00053:
+    Stloc          4
+L00054:
+    Ldarg          0
+L00055:
+    Ldloc          4
+L00056:
+    Ldarg          1
+L00057:
+    CallExtern     E0345 argc=3  # System.Void Assets.Scripts.GameSystem.PersonalButton::RefreshPersonalButtonForSkillButton(Assets.Scripts.GameSystem.AttackButton, System.Boolean)
+L00058:
+    Dup            0
+L00059:
+    Ldloc          0
+L00060:
+    Ldc_I4         18
+L00061:
+    CallExtern     E0344 argc=3  # Assets.Scripts.GameSystem.AttackButton Assets.Scripts.GameSystem.CSkillButtonManager::GetAttackButton(Assets.Scripts.UI.OLDSYS_CUIFormScript, Assets.Scripts.GameSystem.enSkillButtonFormWidget)
+L00062:
+    Stloc          5
+L00063:
+    Ldarg          0
+L00064:
+    Ldloc          5
+L00065:
+    Ldarg          1
+L00066:
+    CallExtern     E0345 argc=3  # System.Void Assets.Scripts.GameSystem.PersonalButton::RefreshPersonalButtonForSkillButton(Assets.Scripts.GameSystem.AttackButton, System.Boolean)
+L00067:
+    Dup            0
+L00068:
+    Ldc_I4         1
+L00069:
+    CallExtern     E0341 argc=2  # Assets.Scripts.GameSystem.SkillButton Assets.Scripts.GameSystem.CSkillButtonManager::GetButton(SkillSlotType)
+L00070:
+    Stloc          6
+L00071:
+    Ldarg          0
+L00072:
+    Ldloc          6
+L00073:
+    Ldarg          1
+L00074:
+    CallExtern     E0342 argc=3  # System.Void Assets.Scripts.GameSystem.PersonalButton::RefreshPersonalButtonForSkillButton(Assets.Scripts.GameSystem.SkillButton, System.Boolean)
+L00075:
+    Dup            0
+L00076:
+    Ldc_I4         2
+L00077:
+    CallExtern     E0341 argc=2  # Assets.Scripts.GameSystem.SkillButton Assets.Scripts.GameSystem.CSkillButtonManager::GetButton(SkillSlotType)
+L00078:
+    Stloc          7
+L00079:
+    Ldarg          0
+L00080:
+    Ldloc          7
+L00081:
+    Ldarg          1
+L00082:
+    CallExtern     E0342 argc=3  # System.Void Assets.Scripts.GameSystem.PersonalButton::RefreshPersonalButtonForSkillButton(Assets.Scripts.GameSystem.SkillButton, System.Boolean)
+L00083:
+    Dup            0
+L00084:
+    Ldc_I4         3
+L00085:
+    CallExtern     E0341 argc=2  # Assets.Scripts.GameSystem.SkillButton Assets.Scripts.GameSystem.CSkillButtonManager::GetButton(SkillSlotType)
+L00086:
+    Stloc          8
+L00087:
+    Ldarg          0
+L00088:
+    Ldloc          8
+L00089:
+    Ldarg          1
+L00090:
+    CallExtern     E0342 argc=3  # System.Void Assets.Scripts.GameSystem.PersonalButton::RefreshPersonalButtonForSkillButton(Assets.Scripts.GameSystem.SkillButton, System.Boolean)
+L00091:
+    Dup            0
+L00092:
+    Ldc_I4         13
+L00093:
+    CallExtern     E0341 argc=2  # Assets.Scripts.GameSystem.SkillButton Assets.Scripts.GameSystem.CSkillButtonManager::GetButton(SkillSlotType)
+L00094:
+    Stloc          9
+L00095:
+    Ldarg          0
+L00096:
+    Ldloc          9
+L00097:
+    Ldarg          1
+L00098:
+    CallExtern     E0342 argc=3  # System.Void Assets.Scripts.GameSystem.PersonalButton::RefreshPersonalButtonForSkillButton(Assets.Scripts.GameSystem.SkillButton, System.Boolean)
+L00099:
+    Dup            0
+L00100:
+    Ldc_I4         4
+L00101:
+    CallExtern     E0341 argc=2  # Assets.Scripts.GameSystem.SkillButton Assets.Scripts.GameSystem.CSkillButtonManager::GetButton(SkillSlotType)
+L00102:
+    Stloc          10
+L00103:
+    Ldarg          0
+L00104:
+    Ldloc          10
+L00105:
+    Ldarg          1
+L00106:
+    CallExtern     E0342 argc=3  # System.Void Assets.Scripts.GameSystem.PersonalButton::RefreshPersonalButtonForSkillButton(Assets.Scripts.GameSystem.SkillButton, System.Boolean)
+L00107:
+    Dup            0
+L00108:
+    Ldc_I4         5
+L00109:
+    CallExtern     E0341 argc=2  # Assets.Scripts.GameSystem.SkillButton Assets.Scripts.GameSystem.CSkillButtonManager::GetButton(SkillSlotType)
+L00110:
+    Stloc          11
+L00111:
+    Ldarg          0
+L00112:
+    Ldloc          11
+L00113:
+    Ldarg          1
+L00114:
+    CallExtern     E0342 argc=3  # System.Void Assets.Scripts.GameSystem.PersonalButton::RefreshPersonalButtonForSkillButton(Assets.Scripts.GameSystem.SkillButton, System.Boolean)
+L00115:
+    Dup            0
+L00116:
+    Ldc_I4         6
+L00117:
+    CallExtern     E0341 argc=2  # Assets.Scripts.GameSystem.SkillButton Assets.Scripts.GameSystem.CSkillButtonManager::GetButton(SkillSlotType)
+L00118:
+    Stloc          12
+L00119:
+    Ldarg          0
+L00120:
+    Ldloc          12
+L00121:
+    Ldarg          1
+L00122:
+    CallExtern     E0342 argc=3  # System.Void Assets.Scripts.GameSystem.PersonalButton::RefreshPersonalButtonForSkillButton(Assets.Scripts.GameSystem.SkillButton, System.Boolean)
+L00123:
+    Dup            0
+L00124:
+    Ldc_I4         9
+L00125:
+    CallExtern     E0341 argc=2  # Assets.Scripts.GameSystem.SkillButton Assets.Scripts.GameSystem.CSkillButtonManager::GetButton(SkillSlotType)
+L00126:
+    Stloc          13
+L00127:
+    Ldarg          0
+L00128:
+    Ldloc          13
+L00129:
+    Ldarg          1
+L00130:
+    CallExtern     E0342 argc=3  # System.Void Assets.Scripts.GameSystem.PersonalButton::RefreshPersonalButtonForSkillButton(Assets.Scripts.GameSystem.SkillButton, System.Boolean)
+L00131:
+    Dup            0
+L00132:
+    Ldc_I4         11
+L00133:
+    CallExtern     E0341 argc=2  # Assets.Scripts.GameSystem.SkillButton Assets.Scripts.GameSystem.CSkillButtonManager::GetButton(SkillSlotType)
+L00134:
+    Stloc          14
+L00135:
+    Ldarg          0
+L00136:
+    Ldloc          14
+L00137:
+    Ldarg          1
+L00138:
+    CallExtern     E0342 argc=3  # System.Void Assets.Scripts.GameSystem.PersonalButton::RefreshPersonalButtonForSkillButton(Assets.Scripts.GameSystem.SkillButton, System.Boolean)
+L00139:
+    Ldc_I4         15
+L00140:
+    CallExtern     E0341 argc=2  # Assets.Scripts.GameSystem.SkillButton Assets.Scripts.GameSystem.CSkillButtonManager::GetButton(SkillSlotType)
+L00141:
+    Stloc          15
+L00142:
+    Ldarg          0
+L00143:
+    Ldloc          15
+L00144:
+    Ldarg          1
+L00145:
+    CallExtern     E0342 argc=3  # System.Void Assets.Scripts.GameSystem.PersonalButton::RefreshPersonalButtonForSkillButton(Assets.Scripts.GameSystem.SkillButton, System.Boolean)
+L00146:
+    Ret            0
+L00147:
+.end

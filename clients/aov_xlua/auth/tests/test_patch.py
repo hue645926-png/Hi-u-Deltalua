@@ -24,8 +24,8 @@ class PatchTest(unittest.TestCase):
   cls.patch=json.loads((HERE/'build/IFix/HeroSkin_4/patch.json').read_text())
  def test_scope(self):
   self.assertEqual([i for i,(a,b)in enumerate(zip(self.original['blocks'],self.patch['blocks']))if a!=b],[2,7,32,38])
-  self.assertEqual(len(self.patch['blocks']),48)
-  self.assertEqual(self.patch['fsvm'],[[68,-1]])
+  self.assertEqual(len(self.patch['blocks']),51)
+  self.assertEqual(self.patch['fsvm'],[[68,-1],[14,-1],[14,-1]])
   for name in ('HeroSkin_1','HeroSkin_2','HeroSkin_3'):
    self.assertEqual(builder.jsonable(builder.assemble_module(builder.SOURCE/name)[0]),json.loads((HERE/'build/IFix'/name/'patch.json').read_text()))
   for k in self.original:
@@ -40,7 +40,7 @@ class PatchTest(unittest.TestCase):
   self.assertNotIn(18,targets7)
  def test_vm_stacks_and_capacities(self):
   sig=json.loads((HERE.parent/'source/IFix/HeroSkin_4/resolved-signatures.json').read_text())['methods']
-  for bid in (2,7,32,38,36,46,47):
+  for bid in (2,7,32,38,36,46,47,48,49,50):
    report=validate(self.patch,bid,sig,builder.NAMES);self.assertEqual(report['errors'],[])
    capacity=self.patch['blocks'][bid]['instrs'][1]&65535
    self.assertLessEqual(max(s['stack_height']for s in report['states']),capacity)
@@ -54,6 +54,16 @@ class PatchTest(unittest.TestCase):
   self.assertNotIn('rsaVerify',startup[0]['source'])
   submit=capture_command();self.assertEqual(len(submit),2)
   self.assertEqual(submit[0]['source'],builder.bootstrap(json.loads((HERE/'client-config.json').read_text())))
+ def test_scene_start_does_not_reopen_key_board_for_an_active_marker(self):
+  from capture_startup import StartupVM
+  from ifix_source import restore
+  class LicensedVM(StartupVM):
+   def external(self,index,args):
+    info=self.signatures[index]
+    if info['owner']=='UnityEngine.GameObject'and info['name']=='Find':return object()
+    return super().external(index,args)
+  sig=json.loads((HERE.parent/'source/IFix/HeroSkin_4/resolved-signatures.json').read_text())['methods']
+  vm=LicensedVM(restore(self.patch),sig);vm.run(2,[]);self.assertEqual(vm.program,[])
  def test_original_logout_calls_new_client_cleanup(self):
   from capture_startup import capture_command
   program=capture_command('/key off')

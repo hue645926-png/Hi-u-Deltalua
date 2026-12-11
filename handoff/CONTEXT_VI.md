@@ -1,5 +1,12 @@
 # Ngữ cảnh và tiến độ hiện tại
 
+## AOV v14 hiện tại — 11/12/2026
+
+Đã dựng candidate bằng bộ nạp gốc và runtime LQFull/Menu34 của chủ. Xác thực
+NVHMOD → nạp/gỡ IFix → kiểm tra widget/font đã có source và test; 77 unit test
+và smoke AOV production đạt. Chưa thử iPad và chưa khôi phục remote menu gốc.
+Đọc [AOV_V14_RUNTIME_VI.md](AOV_V14_RUNTIME_VI.md); các mục v13 dưới là lịch sử.
+
 ## AOV XLua riêng — 11/12/2026, nhánh aov-xlua-login-v1
 
 **Báo lỗi sau test v13:** người dùng thấy kích hoạt thành công nhưng không

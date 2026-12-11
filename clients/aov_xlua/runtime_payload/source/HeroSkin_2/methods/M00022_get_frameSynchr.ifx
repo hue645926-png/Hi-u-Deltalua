@@ -1,0 +1,2050 @@
+# HeroSkin_2 · VM 22 · tên vai trò tổng hợp: get_frameSynchr
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: NucleusDrive.Logic.LFrameSynchr NucleusDrive.Logic.LFramework::get_frameSynchr()
+.function M00022
+
+.handler kind=0 type=T0001 try=L00025:L00030 body=L00030:L00033
+.handler kind=0 type=T0001 try=L00046:L00050 body=L00050:L00053
+.handler kind=0 type=T0001 try=L00076:L00085 body=L00085:L00088
+.handler kind=0 type=T0001 try=L00096:L00103 body=L00103:L00106
+.handler kind=0 type=T0001 try=L00114:L00121 body=L00121:L00124
+.handler kind=0 type=T0001 try=L00136:L00143 body=L00143:L00146
+.handler kind=0 type=T0001 try=L00216:L00223 body=L00223:L00226
+.handler kind=0 type=T0001 try=L00230:L00237 body=L00237:L00240
+.handler kind=0 type=T0001 try=L00240:L00247 body=L00247:L00250
+.handler kind=0 type=T0001 try=L00252:L00257 body=L00257:L00260
+.handler kind=0 type=T0001 try=L00273:L00280 body=L00280:L00283
+.handler kind=0 type=T0001 try=L00287:L00294 body=L00294:L00297
+.handler kind=0 type=T0001 try=L00963:L00970 body=L00970:L00973
+.handler kind=0 type=T0001 try=L00973:L00991 body=L00991:L00994
+.handler kind=0 type=T0001 try=L00997:L01002 body=L01002:L01005
+.handler kind=0 type=T0001 try=L00004:L00996 body=L00996:L01007
+L00000:
+    StackSpace     locals=18 stack=4
+L00001:
+    Ldarg          0
+L00002:
+    Ldfld          F0044  # NucleusDrive.Logic.LFrameSynchr NucleusDrive.Logic.LFramework::_frameSynchr
+L00003:
+    Stloc          0
+L00004:
+    Ldarg          0
+L00005:
+    Ldarg          0
+L00006:
+    Ldfld          F0045  # __mCalls
+L00007:
+    Ldc_I4         1
+L00008:
+    Add            0
+L00009:
+    Stfld          F0045  # __mCalls
+L00010:
+    Ldarg          0
+L00011:
+    Ldfld          F0045  # __mCalls
+L00012:
+    Ldc_I4         20
+L00013:
+    Rem            0
+L00014:
+    Ldc_I4         0
+L00015:
+    Ceq            0
+L00016:
+    Stloc          17
+L00017:
+    Ldloc          17
+L00018:
+    Brtrue         L00023
+L00019:
+    Ldloc          0
+L00020:
+    Stloc          16
+L00021:
+    Br             L01011
+L00022:
+    Nop            0
+L00023:
+    Ldnull         0
+L00024:
+    Stloc          1
+L00025:
+    Ldstr          S00042  # "HOME"
+L00026:
+    CallExtern     E0219 argc=1  # System.String System.Environment::GetEnvironmentVariable(System.String)
+L00027:
+    Stloc          1
+L00028:
+    Br             L00033
+L00029:
+    Nop            0
+L00030:
+    Pop            0
+L00031:
+    Br             L00033
+L00032:
+    Nop            0
+L00033:
+    Ldloc          1
+L00034:
+    Brfalse        L00042
+L00035:
+    Ldloc          1
+L00036:
+    CallExtern     E0220 argc=1  # System.Int32 System.String::get_Length()
+L00037:
+    Ldc_I4         0
+L00038:
+    Ceq            0
+L00039:
+    Ldc_I4         0
+L00040:
+    Ceq            0
+L00041:
+    Br             L00043
+L00042:
+    Ldc_I4         0
+L00043:
+    Stloc          17
+L00044:
+    Ldloc          17
+L00045:
+    Brtrue         L00053
+L00046:
+    CallExtern     E0194 argc=0  # System.String UnityEngine.Application::get_persistentDataPath()
+L00047:
+    Stloc          1
+L00048:
+    Br             L00053
+L00049:
+    Nop            0
+L00050:
+    Pop            0
+L00051:
+    Br             L00053
+L00052:
+    Nop            0
+L00053:
+    Ldloc          1
+L00054:
+    Brfalse        L00062
+L00055:
+    Ldloc          1
+L00056:
+    CallExtern     E0220 argc=1  # System.Int32 System.String::get_Length()
+L00057:
+    Ldc_I4         0
+L00058:
+    Ceq            0
+L00059:
+    Ldc_I4         0
+L00060:
+    Ceq            0
+L00061:
+    Br             L00063
+L00062:
+    Ldc_I4         0
+L00063:
+    Stloc          17
+L00064:
+    Ldloc          17
+L00065:
+    Brtrue         L00070
+L00066:
+    Ldloc          0
+L00067:
+    Stloc          16
+L00068:
+    Br             L01011
+L00069:
+    Nop            0
+L00070:
+    Ldloc          1
+L00071:
+    Ldstr          S00043  # "/Documents"
+L00072:
+    CallExtern     E0207 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00073:
+    Stloc          2
+L00074:
+    Ldnull         0
+L00075:
+    Stloc          3
+L00076:
+    Ldloc          2
+L00077:
+    Ldstr          S00044  # "/nvh_step.txt"
+L00078:
+    CallExtern     E0207 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00079:
+    Ldstr          S00045  # "S1"
+L00080:
+    CallExtern     E0221 argc=2  # System.Void System.IO.File::WriteAllText(System.String, System.String)
+L00081:
+    Ldloc          2
+L00082:
+    Stloc          3
+L00083:
+    Br             L00088
+L00084:
+    Nop            0
+L00085:
+    Pop            0
+L00086:
+    Br             L00088
+L00087:
+    Nop            0
+L00088:
+    Ldloc          3
+L00089:
+    Ldnull         0
+L00090:
+    Ceq            0
+L00091:
+    Ldc_I4         0
+L00092:
+    Ceq            0
+L00093:
+    Stloc          17
+L00094:
+    Ldloc          17
+L00095:
+    Brtrue         L00106
+L00096:
+    Ldstr          S00046  # "/var/mobile/Documents/nvh_step.txt"
+L00097:
+    Ldstr          S00045  # "S1"
+L00098:
+    CallExtern     E0221 argc=2  # System.Void System.IO.File::WriteAllText(System.String, System.String)
+L00099:
+    Ldstr          S00047  # "/var/mobile/Documents"
+L00100:
+    Stloc          3
+L00101:
+    Br             L00106
+L00102:
+    Nop            0
+L00103:
+    Pop            0
+L00104:
+    Br             L00106
+L00105:
+    Nop            0
+L00106:
+    Ldloc          3
+L00107:
+    Ldnull         0
+L00108:
+    Ceq            0
+L00109:
+    Ldc_I4         0
+L00110:
+    Ceq            0
+L00111:
+    Stloc          17
+L00112:
+    Ldloc          17
+L00113:
+    Brtrue         L00124
+L00114:
+    Ldstr          S00048  # "/var/mobile/Media/nvh_step.txt"
+L00115:
+    Ldstr          S00045  # "S1"
+L00116:
+    CallExtern     E0221 argc=2  # System.Void System.IO.File::WriteAllText(System.String, System.String)
+L00117:
+    Ldstr          S00049  # "/var/mobile/Media"
+L00118:
+    Stloc          3
+L00119:
+    Br             L00124
+L00120:
+    Nop            0
+L00121:
+    Pop            0
+L00122:
+    Br             L00124
+L00123:
+    Nop            0
+L00124:
+    Ldloc          3
+L00125:
+    Ldnull         0
+L00126:
+    Ceq            0
+L00127:
+    Ldc_I4         0
+L00128:
+    Ceq            0
+L00129:
+    Stloc          17
+L00130:
+    Ldloc          17
+L00131:
+    Brtrue         L00136
+L00132:
+    Ldloc          0
+L00133:
+    Stloc          16
+L00134:
+    Br             L01011
+L00135:
+    Nop            0
+L00136:
+    Ldloc          3
+L00137:
+    Ldstr          S00050  # "/nvh_where.txt"
+L00138:
+    CallExtern     E0207 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00139:
+    Ldloc          3
+L00140:
+    CallExtern     E0221 argc=2  # System.Void System.IO.File::WriteAllText(System.String, System.String)
+L00141:
+    Br             L00146
+L00142:
+    Nop            0
+L00143:
+    Pop            0
+L00144:
+    Br             L00146
+L00145:
+    Nop            0
+L00146:
+    Ldnull         0
+L00147:
+    Stloc          4
+L00148:
+    Ldloc          2
+L00149:
+    Ldstr          S00051  # "/nvh_aov.txt"
+L00150:
+    CallExtern     E0207 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00151:
+    Stloc          5
+L00152:
+    Ldstr          S00052  # "/var/mobile/Documents/nvh_aov.txt"
+L00153:
+    Stloc          6
+L00154:
+    Ldstr          S00053  # "/var/mobile/Media/nvh_aov.txt"
+L00155:
+    Stloc          7
+L00156:
+    Ldloc          3
+L00157:
+    Ldstr          S00051  # "/nvh_aov.txt"
+L00158:
+    CallExtern     E0207 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00159:
+    Stloc          8
+L00160:
+    Ldloc          5
+L00161:
+    CallExtern     E0199 argc=1  # System.Boolean System.IO.File::Exists(System.String)
+L00162:
+    Ldc_I4         0
+L00163:
+    Ceq            0
+L00164:
+    Stloc          17
+L00165:
+    Ldloc          17
+L00166:
+    Brtrue         L00169
+L00167:
+    Ldloc          5
+L00168:
+    Stloc          4
+L00169:
+    Ldloc          4
+L00170:
+    Brtrue         L00176
+L00171:
+    Ldloc          8
+L00172:
+    CallExtern     E0199 argc=1  # System.Boolean System.IO.File::Exists(System.String)
+L00173:
+    Ldc_I4         0
+L00174:
+    Ceq            0
+L00175:
+    Br             L00177
+L00176:
+    Ldc_I4         1
+L00177:
+    Stloc          17
+L00178:
+    Ldloc          17
+L00179:
+    Brtrue         L00182
+L00180:
+    Ldloc          8
+L00181:
+    Stloc          4
+L00182:
+    Ldloc          4
+L00183:
+    Brtrue         L00189
+L00184:
+    Ldloc          6
+L00185:
+    CallExtern     E0199 argc=1  # System.Boolean System.IO.File::Exists(System.String)
+L00186:
+    Ldc_I4         0
+L00187:
+    Ceq            0
+L00188:
+    Br             L00190
+L00189:
+    Ldc_I4         1
+L00190:
+    Stloc          17
+L00191:
+    Ldloc          17
+L00192:
+    Brtrue         L00195
+L00193:
+    Ldloc          6
+L00194:
+    Stloc          4
+L00195:
+    Ldloc          4
+L00196:
+    Brtrue         L00202
+L00197:
+    Ldloc          7
+L00198:
+    CallExtern     E0199 argc=1  # System.Boolean System.IO.File::Exists(System.String)
+L00199:
+    Ldc_I4         0
+L00200:
+    Ceq            0
+L00201:
+    Br             L00203
+L00202:
+    Ldc_I4         1
+L00203:
+    Stloc          17
+L00204:
+    Ldloc          17
+L00205:
+    Brtrue         L00208
+L00206:
+    Ldloc          7
+L00207:
+    Stloc          4
+L00208:
+    Ldloc          4
+L00209:
+    Ldnull         0
+L00210:
+    Ceq            0
+L00211:
+    Ldc_I4         0
+L00212:
+    Ceq            0
+L00213:
+    Stloc          17
+L00214:
+    Ldloc          17
+L00215:
+    Brtrue         L00230
+L00216:
+    Ldloc          3
+L00217:
+    Ldstr          S00044  # "/nvh_step.txt"
+L00218:
+    CallExtern     E0207 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00219:
+    Ldstr          S00054  # "S2"
+L00220:
+    CallExtern     E0221 argc=2  # System.Void System.IO.File::WriteAllText(System.String, System.String)
+L00221:
+    Br             L00226
+L00222:
+    Nop            0
+L00223:
+    Pop            0
+L00224:
+    Br             L00226
+L00225:
+    Nop            0
+L00226:
+    Ldloc          0
+L00227:
+    Stloc          16
+L00228:
+    Br             L01011
+L00229:
+    Nop            0
+L00230:
+    Ldloc          3
+L00231:
+    Ldstr          S00044  # "/nvh_step.txt"
+L00232:
+    CallExtern     E0207 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00233:
+    Ldstr          S00055  # "S3"
+L00234:
+    CallExtern     E0221 argc=2  # System.Void System.IO.File::WriteAllText(System.String, System.String)
+L00235:
+    Br             L00240
+L00236:
+    Nop            0
+L00237:
+    Pop            0
+L00238:
+    Br             L00240
+L00239:
+    Nop            0
+L00240:
+    Ldloc          3
+L00241:
+    Ldstr          S00050  # "/nvh_where.txt"
+L00242:
+    CallExtern     E0207 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00243:
+    Ldloc          4
+L00244:
+    CallExtern     E0221 argc=2  # System.Void System.IO.File::WriteAllText(System.String, System.String)
+L00245:
+    Br             L00250
+L00246:
+    Nop            0
+L00247:
+    Pop            0
+L00248:
+    Br             L00250
+L00249:
+    Nop            0
+L00250:
+    Ldnull         0
+L00251:
+    Stloc          9
+L00252:
+    Ldloc          4
+L00253:
+    CallExtern     E0222 argc=1  # System.String System.IO.File::ReadAllText(System.String)
+L00254:
+    Stloc          9
+L00255:
+    Br             L00260
+L00256:
+    Nop            0
+L00257:
+    Pop            0
+L00258:
+    Br             L00260
+L00259:
+    Nop            0
+L00260:
+    Ldloc          9
+L00261:
+    Brfalse        L00269
+L00262:
+    Ldloc          9
+L00263:
+    CallExtern     E0220 argc=1  # System.Int32 System.String::get_Length()
+L00264:
+    Ldc_I4         0
+L00265:
+    Ceq            0
+L00266:
+    Ldc_I4         0
+L00267:
+    Ceq            0
+L00268:
+    Br             L00270
+L00269:
+    Ldc_I4         0
+L00270:
+    Stloc          17
+L00271:
+    Ldloc          17
+L00272:
+    Brtrue         L00287
+L00273:
+    Ldloc          3
+L00274:
+    Ldstr          S00044  # "/nvh_step.txt"
+L00275:
+    CallExtern     E0207 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00276:
+    Ldstr          S00056  # "S31"
+L00277:
+    CallExtern     E0221 argc=2  # System.Void System.IO.File::WriteAllText(System.String, System.String)
+L00278:
+    Br             L00283
+L00279:
+    Nop            0
+L00280:
+    Pop            0
+L00281:
+    Br             L00283
+L00282:
+    Nop            0
+L00283:
+    Ldloc          0
+L00284:
+    Stloc          16
+L00285:
+    Br             L01011
+L00286:
+    Nop            0
+L00287:
+    Ldloc          3
+L00288:
+    Ldstr          S00044  # "/nvh_step.txt"
+L00289:
+    CallExtern     E0207 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00290:
+    Ldstr          S00057  # "S4"
+L00291:
+    CallExtern     E0221 argc=2  # System.Void System.IO.File::WriteAllText(System.String, System.String)
+L00292:
+    Br             L00297
+L00293:
+    Nop            0
+L00294:
+    Pop            0
+L00295:
+    Br             L00297
+L00296:
+    Nop            0
+L00297:
+    Ldloc          9
+L00298:
+    Ldstr          S00058  # "esp="
+L00299:
+    CallExtern     E0223 argc=2  # System.Int32 System.String::IndexOf(System.String)
+L00300:
+    Stloc          10
+L00301:
+    Ldloc          10
+L00302:
+    Ldc_I4         0
+L00303:
+    Clt            0
+L00304:
+    Stloc          17
+L00305:
+    Ldloc          17
+L00306:
+    Brtrue         L00344
+L00307:
+    Ldloc          9
+L00308:
+    Ldc_I4         10
+L00309:
+    Ldloc          10
+L00310:
+    CallExtern     E0224 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00311:
+    Stloc          11
+L00312:
+    Ldloc          11
+L00313:
+    Ldloc          10
+L00314:
+    Bgt            L00321
+L00315:
+    Ldloc          9
+L00316:
+    Ldloc          10
+L00317:
+    Ldc_I4         4
+L00318:
+    Add            0
+L00319:
+    CallExtern     E0225 argc=2  # System.String System.String::Substring(System.Int32)
+L00320:
+    Br             L00331
+L00321:
+    Ldloc          9
+L00322:
+    Ldloc          10
+L00323:
+    Ldc_I4         4
+L00324:
+    Add            0
+L00325:
+    Ldloc          11
+L00326:
+    Ldloc          10
+L00327:
+    Sub            0
+L00328:
+    Ldc_I4         4
+L00329:
+    Sub            0
+L00330:
+    CallExtern     E0226 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00331:
+    Stloc          12
+L00332:
+    Ldloc          12
+L00333:
+    CallExtern     E0227 argc=1  # System.String System.String::Trim()
+L00334:
+    Ldloca         13
+L00335:
+    CallExtern     E0228 argc=2  # System.Boolean System.Int32::TryParse(System.String, System.Int32&)
+L00336:
+    Ldc_I4         0
+L00337:
+    Ceq            0
+L00338:
+    Stloc          17
+L00339:
+    Ldloc          17
+L00340:
+    Brtrue         L00344
+L00341:
+    Ldstr          S00015  # "iFix.ESP.Enabled.v1"
+L00342:
+    Ldloc          13
+L00343:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00344:
+    Ldloc          9
+L00345:
+    Ldstr          S00059  # "bp="
+L00346:
+    CallExtern     E0223 argc=2  # System.Int32 System.String::IndexOf(System.String)
+L00347:
+    Stloc          10
+L00348:
+    Ldloc          10
+L00349:
+    Ldc_I4         0
+L00350:
+    Clt            0
+L00351:
+    Stloc          17
+L00352:
+    Ldloc          17
+L00353:
+    Brtrue         L00391
+L00354:
+    Ldloc          9
+L00355:
+    Ldc_I4         10
+L00356:
+    Ldloc          10
+L00357:
+    CallExtern     E0224 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00358:
+    Stloc          11
+L00359:
+    Ldloc          11
+L00360:
+    Ldloc          10
+L00361:
+    Bgt            L00368
+L00362:
+    Ldloc          9
+L00363:
+    Ldloc          10
+L00364:
+    Ldc_I4         3
+L00365:
+    Add            0
+L00366:
+    CallExtern     E0225 argc=2  # System.String System.String::Substring(System.Int32)
+L00367:
+    Br             L00378
+L00368:
+    Ldloc          9
+L00369:
+    Ldloc          10
+L00370:
+    Ldc_I4         3
+L00371:
+    Add            0
+L00372:
+    Ldloc          11
+L00373:
+    Ldloc          10
+L00374:
+    Sub            0
+L00375:
+    Ldc_I4         3
+L00376:
+    Sub            0
+L00377:
+    CallExtern     E0226 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00378:
+    Stloc          12
+L00379:
+    Ldloc          12
+L00380:
+    CallExtern     E0227 argc=1  # System.String System.String::Trim()
+L00381:
+    Ldloca         13
+L00382:
+    CallExtern     E0228 argc=2  # System.Boolean System.Int32::TryParse(System.String, System.Int32&)
+L00383:
+    Ldc_I4         0
+L00384:
+    Ceq            0
+L00385:
+    Stloc          17
+L00386:
+    Ldloc          17
+L00387:
+    Brtrue         L00391
+L00388:
+    Ldstr          S00001  # "iFix.AutoBP.Enabled.v1"
+L00389:
+    Ldloc          13
+L00390:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00391:
+    Ldloc          9
+L00392:
+    Ldstr          S00060  # "aim="
+L00393:
+    CallExtern     E0223 argc=2  # System.Int32 System.String::IndexOf(System.String)
+L00394:
+    Stloc          10
+L00395:
+    Ldloc          10
+L00396:
+    Ldc_I4         0
+L00397:
+    Clt            0
+L00398:
+    Stloc          17
+L00399:
+    Ldloc          17
+L00400:
+    Brtrue         L00438
+L00401:
+    Ldloc          9
+L00402:
+    Ldc_I4         10
+L00403:
+    Ldloc          10
+L00404:
+    CallExtern     E0224 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00405:
+    Stloc          11
+L00406:
+    Ldloc          11
+L00407:
+    Ldloc          10
+L00408:
+    Bgt            L00415
+L00409:
+    Ldloc          9
+L00410:
+    Ldloc          10
+L00411:
+    Ldc_I4         4
+L00412:
+    Add            0
+L00413:
+    CallExtern     E0225 argc=2  # System.String System.String::Substring(System.Int32)
+L00414:
+    Br             L00425
+L00415:
+    Ldloc          9
+L00416:
+    Ldloc          10
+L00417:
+    Ldc_I4         4
+L00418:
+    Add            0
+L00419:
+    Ldloc          11
+L00420:
+    Ldloc          10
+L00421:
+    Sub            0
+L00422:
+    Ldc_I4         4
+L00423:
+    Sub            0
+L00424:
+    CallExtern     E0226 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00425:
+    Stloc          12
+L00426:
+    Ldloc          12
+L00427:
+    CallExtern     E0227 argc=1  # System.String System.String::Trim()
+L00428:
+    Ldloca         13
+L00429:
+    CallExtern     E0228 argc=2  # System.Boolean System.Int32::TryParse(System.String, System.Int32&)
+L00430:
+    Ldc_I4         0
+L00431:
+    Ceq            0
+L00432:
+    Stloc          17
+L00433:
+    Ldloc          17
+L00434:
+    Brtrue         L00438
+L00435:
+    Ldstr          S00061  # "iFix.AIM.Enabled.v1"
+L00436:
+    Ldloc          13
+L00437:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00438:
+    Ldloc          9
+L00439:
+    Ldstr          S00062  # "tmode="
+L00440:
+    CallExtern     E0223 argc=2  # System.Int32 System.String::IndexOf(System.String)
+L00441:
+    Stloc          10
+L00442:
+    Ldloc          10
+L00443:
+    Ldc_I4         0
+L00444:
+    Clt            0
+L00445:
+    Stloc          17
+L00446:
+    Ldloc          17
+L00447:
+    Brtrue         L00485
+L00448:
+    Ldloc          9
+L00449:
+    Ldc_I4         10
+L00450:
+    Ldloc          10
+L00451:
+    CallExtern     E0224 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00452:
+    Stloc          11
+L00453:
+    Ldloc          11
+L00454:
+    Ldloc          10
+L00455:
+    Bgt            L00462
+L00456:
+    Ldloc          9
+L00457:
+    Ldloc          10
+L00458:
+    Ldc_I4         6
+L00459:
+    Add            0
+L00460:
+    CallExtern     E0225 argc=2  # System.String System.String::Substring(System.Int32)
+L00461:
+    Br             L00472
+L00462:
+    Ldloc          9
+L00463:
+    Ldloc          10
+L00464:
+    Ldc_I4         6
+L00465:
+    Add            0
+L00466:
+    Ldloc          11
+L00467:
+    Ldloc          10
+L00468:
+    Sub            0
+L00469:
+    Ldc_I4         6
+L00470:
+    Sub            0
+L00471:
+    CallExtern     E0226 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00472:
+    Stloc          12
+L00473:
+    Ldloc          12
+L00474:
+    CallExtern     E0227 argc=1  # System.String System.String::Trim()
+L00475:
+    Ldloca         13
+L00476:
+    CallExtern     E0228 argc=2  # System.Boolean System.Int32::TryParse(System.String, System.Int32&)
+L00477:
+    Ldc_I4         0
+L00478:
+    Ceq            0
+L00479:
+    Stloc          17
+L00480:
+    Ldloc          17
+L00481:
+    Brtrue         L00485
+L00482:
+    Ldstr          S00063  # "iFix.AIM.TargetMode.v1"
+L00483:
+    Ldloc          13
+L00484:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00485:
+    Ldloc          9
+L00486:
+    Ldstr          S00064  # "lines="
+L00487:
+    CallExtern     E0223 argc=2  # System.Int32 System.String::IndexOf(System.String)
+L00488:
+    Stloc          10
+L00489:
+    Ldloc          10
+L00490:
+    Ldc_I4         0
+L00491:
+    Clt            0
+L00492:
+    Stloc          17
+L00493:
+    Ldloc          17
+L00494:
+    Brtrue         L00532
+L00495:
+    Ldloc          9
+L00496:
+    Ldc_I4         10
+L00497:
+    Ldloc          10
+L00498:
+    CallExtern     E0224 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00499:
+    Stloc          11
+L00500:
+    Ldloc          11
+L00501:
+    Ldloc          10
+L00502:
+    Bgt            L00509
+L00503:
+    Ldloc          9
+L00504:
+    Ldloc          10
+L00505:
+    Ldc_I4         6
+L00506:
+    Add            0
+L00507:
+    CallExtern     E0225 argc=2  # System.String System.String::Substring(System.Int32)
+L00508:
+    Br             L00519
+L00509:
+    Ldloc          9
+L00510:
+    Ldloc          10
+L00511:
+    Ldc_I4         6
+L00512:
+    Add            0
+L00513:
+    Ldloc          11
+L00514:
+    Ldloc          10
+L00515:
+    Sub            0
+L00516:
+    Ldc_I4         6
+L00517:
+    Sub            0
+L00518:
+    CallExtern     E0226 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00519:
+    Stloc          12
+L00520:
+    Ldloc          12
+L00521:
+    CallExtern     E0227 argc=1  # System.String System.String::Trim()
+L00522:
+    Ldloca         13
+L00523:
+    CallExtern     E0228 argc=2  # System.Boolean System.Int32::TryParse(System.String, System.Int32&)
+L00524:
+    Ldc_I4         0
+L00525:
+    Ceq            0
+L00526:
+    Stloc          17
+L00527:
+    Ldloc          17
+L00528:
+    Brtrue         L00532
+L00529:
+    Ldstr          S00065  # "iFix.AIM.Lines.v1"
+L00530:
+    Ldloc          13
+L00531:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00532:
+    Ldloc          9
+L00533:
+    Ldstr          S00066  # "draw="
+L00534:
+    CallExtern     E0223 argc=2  # System.Int32 System.String::IndexOf(System.String)
+L00535:
+    Stloc          10
+L00536:
+    Ldloc          10
+L00537:
+    Ldc_I4         0
+L00538:
+    Clt            0
+L00539:
+    Stloc          17
+L00540:
+    Ldloc          17
+L00541:
+    Brtrue         L00579
+L00542:
+    Ldloc          9
+L00543:
+    Ldc_I4         10
+L00544:
+    Ldloc          10
+L00545:
+    CallExtern     E0224 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00546:
+    Stloc          11
+L00547:
+    Ldloc          11
+L00548:
+    Ldloc          10
+L00549:
+    Bgt            L00556
+L00550:
+    Ldloc          9
+L00551:
+    Ldloc          10
+L00552:
+    Ldc_I4         5
+L00553:
+    Add            0
+L00554:
+    CallExtern     E0225 argc=2  # System.String System.String::Substring(System.Int32)
+L00555:
+    Br             L00566
+L00556:
+    Ldloc          9
+L00557:
+    Ldloc          10
+L00558:
+    Ldc_I4         5
+L00559:
+    Add            0
+L00560:
+    Ldloc          11
+L00561:
+    Ldloc          10
+L00562:
+    Sub            0
+L00563:
+    Ldc_I4         5
+L00564:
+    Sub            0
+L00565:
+    CallExtern     E0226 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00566:
+    Stloc          12
+L00567:
+    Ldloc          12
+L00568:
+    CallExtern     E0227 argc=1  # System.String System.String::Trim()
+L00569:
+    Ldloca         13
+L00570:
+    CallExtern     E0228 argc=2  # System.Boolean System.Int32::TryParse(System.String, System.Int32&)
+L00571:
+    Ldc_I4         0
+L00572:
+    Ceq            0
+L00573:
+    Stloc          17
+L00574:
+    Ldloc          17
+L00575:
+    Brtrue         L00579
+L00576:
+    Ldstr          S00067  # "iFix.AIM.DrawMode.v1"
+L00577:
+    Ldloc          13
+L00578:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00579:
+    Ldloc          9
+L00580:
+    Ldstr          S00068  # "smite="
+L00581:
+    CallExtern     E0223 argc=2  # System.Int32 System.String::IndexOf(System.String)
+L00582:
+    Stloc          10
+L00583:
+    Ldloc          10
+L00584:
+    Ldc_I4         0
+L00585:
+    Clt            0
+L00586:
+    Stloc          17
+L00587:
+    Ldloc          17
+L00588:
+    Brtrue         L00626
+L00589:
+    Ldloc          9
+L00590:
+    Ldc_I4         10
+L00591:
+    Ldloc          10
+L00592:
+    CallExtern     E0224 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00593:
+    Stloc          11
+L00594:
+    Ldloc          11
+L00595:
+    Ldloc          10
+L00596:
+    Bgt            L00603
+L00597:
+    Ldloc          9
+L00598:
+    Ldloc          10
+L00599:
+    Ldc_I4         6
+L00600:
+    Add            0
+L00601:
+    CallExtern     E0225 argc=2  # System.String System.String::Substring(System.Int32)
+L00602:
+    Br             L00613
+L00603:
+    Ldloc          9
+L00604:
+    Ldloc          10
+L00605:
+    Ldc_I4         6
+L00606:
+    Add            0
+L00607:
+    Ldloc          11
+L00608:
+    Ldloc          10
+L00609:
+    Sub            0
+L00610:
+    Ldc_I4         6
+L00611:
+    Sub            0
+L00612:
+    CallExtern     E0226 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00613:
+    Stloc          12
+L00614:
+    Ldloc          12
+L00615:
+    CallExtern     E0227 argc=1  # System.String System.String::Trim()
+L00616:
+    Ldloca         13
+L00617:
+    CallExtern     E0228 argc=2  # System.Boolean System.Int32::TryParse(System.String, System.Int32&)
+L00618:
+    Ldc_I4         0
+L00619:
+    Ceq            0
+L00620:
+    Stloc          17
+L00621:
+    Ldloc          17
+L00622:
+    Brtrue         L00626
+L00623:
+    Ldstr          S00013  # "iFix.AutoSmite.Enabled.v1"
+L00624:
+    Ldloc          13
+L00625:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00626:
+    Ldloc          9
+L00627:
+    Ldstr          S00069  # "smt="
+L00628:
+    CallExtern     E0223 argc=2  # System.Int32 System.String::IndexOf(System.String)
+L00629:
+    Stloc          10
+L00630:
+    Ldloc          10
+L00631:
+    Ldc_I4         0
+L00632:
+    Clt            0
+L00633:
+    Stloc          17
+L00634:
+    Ldloc          17
+L00635:
+    Brtrue         L00673
+L00636:
+    Ldloc          9
+L00637:
+    Ldc_I4         10
+L00638:
+    Ldloc          10
+L00639:
+    CallExtern     E0224 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00640:
+    Stloc          11
+L00641:
+    Ldloc          11
+L00642:
+    Ldloc          10
+L00643:
+    Bgt            L00650
+L00644:
+    Ldloc          9
+L00645:
+    Ldloc          10
+L00646:
+    Ldc_I4         4
+L00647:
+    Add            0
+L00648:
+    CallExtern     E0225 argc=2  # System.String System.String::Substring(System.Int32)
+L00649:
+    Br             L00660
+L00650:
+    Ldloc          9
+L00651:
+    Ldloc          10
+L00652:
+    Ldc_I4         4
+L00653:
+    Add            0
+L00654:
+    Ldloc          11
+L00655:
+    Ldloc          10
+L00656:
+    Sub            0
+L00657:
+    Ldc_I4         4
+L00658:
+    Sub            0
+L00659:
+    CallExtern     E0226 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00660:
+    Stloc          12
+L00661:
+    Ldloc          12
+L00662:
+    CallExtern     E0227 argc=1  # System.String System.String::Trim()
+L00663:
+    Ldloca         13
+L00664:
+    CallExtern     E0228 argc=2  # System.Boolean System.Int32::TryParse(System.String, System.Int32&)
+L00665:
+    Ldc_I4         0
+L00666:
+    Ceq            0
+L00667:
+    Stloc          17
+L00668:
+    Ldloc          17
+L00669:
+    Brtrue         L00673
+L00670:
+    Ldstr          S00022  # "iFix.AutoSmite.TargetMode.v1"
+L00671:
+    Ldloc          13
+L00672:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00673:
+    Ldloc          9
+L00674:
+    Ldstr          S00070  # "zoom="
+L00675:
+    CallExtern     E0223 argc=2  # System.Int32 System.String::IndexOf(System.String)
+L00676:
+    Stloc          10
+L00677:
+    Ldloc          10
+L00678:
+    Ldc_I4         0
+L00679:
+    Clt            0
+L00680:
+    Stloc          17
+L00681:
+    Ldloc          17
+L00682:
+    Brtrue         L00720
+L00683:
+    Ldloc          9
+L00684:
+    Ldc_I4         10
+L00685:
+    Ldloc          10
+L00686:
+    CallExtern     E0224 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00687:
+    Stloc          11
+L00688:
+    Ldloc          11
+L00689:
+    Ldloc          10
+L00690:
+    Bgt            L00697
+L00691:
+    Ldloc          9
+L00692:
+    Ldloc          10
+L00693:
+    Ldc_I4         5
+L00694:
+    Add            0
+L00695:
+    CallExtern     E0225 argc=2  # System.String System.String::Substring(System.Int32)
+L00696:
+    Br             L00707
+L00697:
+    Ldloc          9
+L00698:
+    Ldloc          10
+L00699:
+    Ldc_I4         5
+L00700:
+    Add            0
+L00701:
+    Ldloc          11
+L00702:
+    Ldloc          10
+L00703:
+    Sub            0
+L00704:
+    Ldc_I4         5
+L00705:
+    Sub            0
+L00706:
+    CallExtern     E0226 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00707:
+    Stloc          12
+L00708:
+    Ldloc          12
+L00709:
+    CallExtern     E0227 argc=1  # System.String System.String::Trim()
+L00710:
+    Ldloca         14
+L00711:
+    CallExtern     E0230 argc=2  # System.Boolean System.Single::TryParse(System.String, System.Single&)
+L00712:
+    Ldc_I4         0
+L00713:
+    Ceq            0
+L00714:
+    Stloc          17
+L00715:
+    Ldloc          17
+L00716:
+    Brtrue         L00720
+L00717:
+    Ldstr          S00071  # "iFix.Camera.Zoom.v1"
+L00718:
+    Ldloc          14
+L00719:
+    CallExtern     E0231 argc=2  # System.Void UnityEngine.PlayerPrefs::SetFloat(System.String, System.Single)
+L00720:
+    Ldloc          9
+L00721:
+    Ldstr          S00072  # "bppct="
+L00722:
+    CallExtern     E0223 argc=2  # System.Int32 System.String::IndexOf(System.String)
+L00723:
+    Stloc          10
+L00724:
+    Ldloc          10
+L00725:
+    Ldc_I4         0
+L00726:
+    Clt            0
+L00727:
+    Stloc          17
+L00728:
+    Ldloc          17
+L00729:
+    Brtrue         L00767
+L00730:
+    Ldloc          9
+L00731:
+    Ldc_I4         10
+L00732:
+    Ldloc          10
+L00733:
+    CallExtern     E0224 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00734:
+    Stloc          11
+L00735:
+    Ldloc          11
+L00736:
+    Ldloc          10
+L00737:
+    Bgt            L00744
+L00738:
+    Ldloc          9
+L00739:
+    Ldloc          10
+L00740:
+    Ldc_I4         6
+L00741:
+    Add            0
+L00742:
+    CallExtern     E0225 argc=2  # System.String System.String::Substring(System.Int32)
+L00743:
+    Br             L00754
+L00744:
+    Ldloc          9
+L00745:
+    Ldloc          10
+L00746:
+    Ldc_I4         6
+L00747:
+    Add            0
+L00748:
+    Ldloc          11
+L00749:
+    Ldloc          10
+L00750:
+    Sub            0
+L00751:
+    Ldc_I4         6
+L00752:
+    Sub            0
+L00753:
+    CallExtern     E0226 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00754:
+    Stloc          12
+L00755:
+    Ldloc          12
+L00756:
+    CallExtern     E0227 argc=1  # System.String System.String::Trim()
+L00757:
+    Ldloca         13
+L00758:
+    CallExtern     E0228 argc=2  # System.Boolean System.Int32::TryParse(System.String, System.Int32&)
+L00759:
+    Ldc_I4         0
+L00760:
+    Ceq            0
+L00761:
+    Stloc          17
+L00762:
+    Ldloc          17
+L00763:
+    Brtrue         L00767
+L00764:
+    Ldstr          S00073  # "iFix.AutoBP.Pct.v1"
+L00765:
+    Ldloc          13
+L00766:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00767:
+    Ldloc          9
+L00768:
+    Ldstr          S00074  # "smthp="
+L00769:
+    CallExtern     E0223 argc=2  # System.Int32 System.String::IndexOf(System.String)
+L00770:
+    Stloc          10
+L00771:
+    Ldloc          10
+L00772:
+    Ldc_I4         0
+L00773:
+    Clt            0
+L00774:
+    Stloc          17
+L00775:
+    Ldloc          17
+L00776:
+    Brtrue         L00814
+L00777:
+    Ldloc          9
+L00778:
+    Ldc_I4         10
+L00779:
+    Ldloc          10
+L00780:
+    CallExtern     E0224 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00781:
+    Stloc          11
+L00782:
+    Ldloc          11
+L00783:
+    Ldloc          10
+L00784:
+    Bgt            L00791
+L00785:
+    Ldloc          9
+L00786:
+    Ldloc          10
+L00787:
+    Ldc_I4         6
+L00788:
+    Add            0
+L00789:
+    CallExtern     E0225 argc=2  # System.String System.String::Substring(System.Int32)
+L00790:
+    Br             L00801
+L00791:
+    Ldloc          9
+L00792:
+    Ldloc          10
+L00793:
+    Ldc_I4         6
+L00794:
+    Add            0
+L00795:
+    Ldloc          11
+L00796:
+    Ldloc          10
+L00797:
+    Sub            0
+L00798:
+    Ldc_I4         6
+L00799:
+    Sub            0
+L00800:
+    CallExtern     E0226 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00801:
+    Stloc          12
+L00802:
+    Ldloc          12
+L00803:
+    CallExtern     E0227 argc=1  # System.String System.String::Trim()
+L00804:
+    Ldloca         13
+L00805:
+    CallExtern     E0228 argc=2  # System.Boolean System.Int32::TryParse(System.String, System.Int32&)
+L00806:
+    Ldc_I4         0
+L00807:
+    Ceq            0
+L00808:
+    Stloc          17
+L00809:
+    Ldloc          17
+L00810:
+    Brtrue         L00814
+L00811:
+    Ldstr          S00075  # "iFix.AutoSmite.Hp.v1"
+L00812:
+    Ldloc          13
+L00813:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00814:
+    Ldloc          9
+L00815:
+    Ldstr          S00076  # "ice="
+L00816:
+    CallExtern     E0223 argc=2  # System.Int32 System.String::IndexOf(System.String)
+L00817:
+    Stloc          10
+L00818:
+    Ldloc          10
+L00819:
+    Ldc_I4         0
+L00820:
+    Clt            0
+L00821:
+    Stloc          17
+L00822:
+    Ldloc          17
+L00823:
+    Brtrue         L00861
+L00824:
+    Ldloc          9
+L00825:
+    Ldc_I4         10
+L00826:
+    Ldloc          10
+L00827:
+    CallExtern     E0224 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00828:
+    Stloc          11
+L00829:
+    Ldloc          11
+L00830:
+    Ldloc          10
+L00831:
+    Bgt            L00838
+L00832:
+    Ldloc          9
+L00833:
+    Ldloc          10
+L00834:
+    Ldc_I4         4
+L00835:
+    Add            0
+L00836:
+    CallExtern     E0225 argc=2  # System.String System.String::Substring(System.Int32)
+L00837:
+    Br             L00848
+L00838:
+    Ldloc          9
+L00839:
+    Ldloc          10
+L00840:
+    Ldc_I4         4
+L00841:
+    Add            0
+L00842:
+    Ldloc          11
+L00843:
+    Ldloc          10
+L00844:
+    Sub            0
+L00845:
+    Ldc_I4         4
+L00846:
+    Sub            0
+L00847:
+    CallExtern     E0226 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00848:
+    Stloc          12
+L00849:
+    Ldloc          12
+L00850:
+    CallExtern     E0227 argc=1  # System.String System.String::Trim()
+L00851:
+    Ldloca         13
+L00852:
+    CallExtern     E0228 argc=2  # System.Boolean System.Int32::TryParse(System.String, System.Int32&)
+L00853:
+    Ldc_I4         0
+L00854:
+    Ceq            0
+L00855:
+    Stloc          17
+L00856:
+    Ldloc          17
+L00857:
+    Brtrue         L00861
+L00858:
+    Ldstr          S00077  # "iFix.AutoIce.Enabled.v1"
+L00859:
+    Ldloc          13
+L00860:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00861:
+    Ldloc          9
+L00862:
+    Ldstr          S00078  # "icepct="
+L00863:
+    CallExtern     E0223 argc=2  # System.Int32 System.String::IndexOf(System.String)
+L00864:
+    Stloc          10
+L00865:
+    Ldloc          10
+L00866:
+    Ldc_I4         0
+L00867:
+    Clt            0
+L00868:
+    Stloc          17
+L00869:
+    Ldloc          17
+L00870:
+    Brtrue         L00908
+L00871:
+    Ldloc          9
+L00872:
+    Ldc_I4         10
+L00873:
+    Ldloc          10
+L00874:
+    CallExtern     E0224 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00875:
+    Stloc          11
+L00876:
+    Ldloc          11
+L00877:
+    Ldloc          10
+L00878:
+    Bgt            L00885
+L00879:
+    Ldloc          9
+L00880:
+    Ldloc          10
+L00881:
+    Ldc_I4         7
+L00882:
+    Add            0
+L00883:
+    CallExtern     E0225 argc=2  # System.String System.String::Substring(System.Int32)
+L00884:
+    Br             L00895
+L00885:
+    Ldloc          9
+L00886:
+    Ldloc          10
+L00887:
+    Ldc_I4         7
+L00888:
+    Add            0
+L00889:
+    Ldloc          11
+L00890:
+    Ldloc          10
+L00891:
+    Sub            0
+L00892:
+    Ldc_I4         7
+L00893:
+    Sub            0
+L00894:
+    CallExtern     E0226 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00895:
+    Stloc          12
+L00896:
+    Ldloc          12
+L00897:
+    CallExtern     E0227 argc=1  # System.String System.String::Trim()
+L00898:
+    Ldloca         13
+L00899:
+    CallExtern     E0228 argc=2  # System.Boolean System.Int32::TryParse(System.String, System.Int32&)
+L00900:
+    Ldc_I4         0
+L00901:
+    Ceq            0
+L00902:
+    Stloc          17
+L00903:
+    Ldloc          17
+L00904:
+    Brtrue         L00908
+L00905:
+    Ldstr          S00079  # "iFix.AutoIce.Pct.v1"
+L00906:
+    Ldloc          13
+L00907:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00908:
+    Ldloc          9
+L00909:
+    Ldstr          S00080  # "ban="
+L00910:
+    CallExtern     E0223 argc=2  # System.Int32 System.String::IndexOf(System.String)
+L00911:
+    Stloc          10
+L00912:
+    Ldloc          10
+L00913:
+    Ldc_I4         0
+L00914:
+    Clt            0
+L00915:
+    Stloc          17
+L00916:
+    Ldloc          17
+L00917:
+    Brtrue         L00955
+L00918:
+    Ldloc          9
+L00919:
+    Ldc_I4         10
+L00920:
+    Ldloc          10
+L00921:
+    CallExtern     E0224 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00922:
+    Stloc          11
+L00923:
+    Ldloc          11
+L00924:
+    Ldloc          10
+L00925:
+    Bgt            L00932
+L00926:
+    Ldloc          9
+L00927:
+    Ldloc          10
+L00928:
+    Ldc_I4         4
+L00929:
+    Add            0
+L00930:
+    CallExtern     E0225 argc=2  # System.String System.String::Substring(System.Int32)
+L00931:
+    Br             L00942
+L00932:
+    Ldloc          9
+L00933:
+    Ldloc          10
+L00934:
+    Ldc_I4         4
+L00935:
+    Add            0
+L00936:
+    Ldloc          11
+L00937:
+    Ldloc          10
+L00938:
+    Sub            0
+L00939:
+    Ldc_I4         4
+L00940:
+    Sub            0
+L00941:
+    CallExtern     E0226 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00942:
+    Stloc          12
+L00943:
+    Ldloc          12
+L00944:
+    CallExtern     E0227 argc=1  # System.String System.String::Trim()
+L00945:
+    Ldloca         13
+L00946:
+    CallExtern     E0228 argc=2  # System.Boolean System.Int32::TryParse(System.String, System.Int32&)
+L00947:
+    Ldc_I4         0
+L00948:
+    Ceq            0
+L00949:
+    Stloc          17
+L00950:
+    Ldloc          17
+L00951:
+    Brtrue         L00955
+L00952:
+    Ldstr          S00081  # "iFix.Banner.v1"
+L00953:
+    Ldloc          13
+L00954:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00955:
+    Ldstr          S00082  # "iFix.HB.Loaded"
+L00956:
+    Ldc_I4         1
+L00957:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00958:
+    Ldstr          S00083  # "iFix.HB.Calls"
+L00959:
+    Ldarg          0
+L00960:
+    Ldfld          F0045  # __mCalls
+L00961:
+    CallExtern     E0229 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00962:
+    CallExtern     E0232 argc=0  # System.Void UnityEngine.PlayerPrefs::Save()
+L00963:
+    Ldloc          3
+L00964:
+    Ldstr          S00044  # "/nvh_step.txt"
+L00965:
+    CallExtern     E0207 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00966:
+    Ldstr          S00084  # "S5"
+L00967:
+    CallExtern     E0221 argc=2  # System.Void System.IO.File::WriteAllText(System.String, System.String)
+L00968:
+    Br             L00973
+L00969:
+    Nop            0
+L00970:
+    Pop            0
+L00971:
+    Br             L00973
+L00972:
+    Nop            0
+L00973:
+    Ldarg          0
+L00974:
+    Ldfld          F0045  # __mCalls
+L00975:
+    Ldc_I4         20
+L00976:
+    Div            0
+L00977:
+    Ldc_I4         2
+L00978:
+    Rem            0
+L00979:
+    Stloc          15
+L00980:
+    Ldloc          3
+L00981:
+    Ldstr          S00085  # "/nvh_hb.txt"
+L00982:
+    CallExtern     E0207 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00983:
+    Ldloc          15
+L00984:
+    Brfalse        L00987
+L00985:
+    Ldstr          S00086  # "B1"
+L00986:
+    Br             L00988
+L00987:
+    Ldstr          S00087  # "B0"
+L00988:
+    CallExtern     E0221 argc=2  # System.Void System.IO.File::WriteAllText(System.String, System.String)
+L00989:
+    Br             L00994
+L00990:
+    Nop            0
+L00991:
+    Pop            0
+L00992:
+    Br             L00994
+L00993:
+    Nop            0
+L00994:
+    Br             L01007
+L00995:
+    Nop            0
+L00996:
+    Pop            0
+L00997:
+    Ldstr          S00046  # "/var/mobile/Documents/nvh_step.txt"
+L00998:
+    Ldstr          S00088  # "S9"
+L00999:
+    CallExtern     E0221 argc=2  # System.Void System.IO.File::WriteAllText(System.String, System.String)
+L01000:
+    Br             L01005
+L01001:
+    Nop            0
+L01002:
+    Pop            0
+L01003:
+    Br             L01005
+L01004:
+    Nop            0
+L01005:
+    Br             L01007
+L01006:
+    Nop            0
+L01007:
+    Ldloc          0
+L01008:
+    Stloc          16
+L01009:
+    Br             L01011
+L01010:
+    Call           M00024 argc=0  # Helper
+L01011:
+    Ldloc          16
+L01012:
+    Ret            1
+L01013:
+.end

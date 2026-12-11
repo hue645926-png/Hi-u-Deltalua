@@ -19,29 +19,32 @@ class Asm:
  def block(self,handlers=()):
   code=[]
   for pc,(name,arg)in enumerate(self.code):
-   if isinstance(arg,str):arg=self.labels[arg]-pc
+   if isinstance(arg,str):arg=self.labels[arg]if name=='Leave'else self.labels[arg]-pc
    code.extend([OPS[name],arg])
   return {'instrs':code,'handlers':list(handlers)}
 def core_manifest(settings):
- files=['vendor/auth_client.lua','vendor/crypto.lua','vendor/json.lua','runtime.lua','unity.lua','direct_client.lua','native_transport.lua','native_http.py','native-http-proof.json','build_login_patch.py']
+ files=['vendor/auth_client.lua','vendor/crypto.lua','vendor/json.lua','runtime.lua','unity.lua','direct_client.lua','native_transport.lua','native_http.py','native-http-proof.json','native_menu.py','native-menu-proof.json','menu_lifecycle.lua','build_login_patch.py']
  public={k:settings[k]for k in ('endpoint','issuer','audience','public_key')}
  public.update(game='aov',client_abi='aov-xlua-5013-v1')
+ public['runtime_menu_required']=True
  if settings.get('test_only'):public['test_only']=True
  core={'format':'aov5013-dedicated-server-v7','game_build':'1.64.1.1810130',
   'original_package_sha256':'38acf5517d64f077b90f221c348bbb4c28d6ed0412f032ae10db865d2833d67e',
   'baseline_hs4_ir_sha256':digest(assemble_module(SOURCE/'HeroSkin_4')[1]),
   'files':{name:digest((HERE/name).read_bytes())for name in files},'public':public,
   'runtime':{'tick_ms':50,'max_crypto_resumes':16,'work_budget_ms':1.5,'lazy_timer':True}}
+ core['runtime_payload_files']={p.relative_to(HERE.parent).as_posix():digest(p.read_bytes())for p in sorted((HERE.parent/'runtime_payload').rglob('*'))if p.is_file()and('__pycache__'not in p.parts)and(p.name=='manifest.json'or 'source'in p.parts or p.name=='bundle.py')}
+ core['runtime_codec_files']={name:digest((HERE.parent/name).read_bytes())for name in ['recovery/original_runtime.py','recovery/measured-build.json']}
  return core,digest(json.dumps(core,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode())
 def bootstrap(config):
- body='\n'.join('local '+name+'='+lua_module(HERE/file)for name,file in [('C','vendor/crypto.lua'),('J','vendor/json.lua'),('A','vendor/auth_client.lua'),('H','native_transport.lua'),('U','unity.lua'),('R','runtime.lua'),('B','direct_client.lua')])
+ body='\n'.join('local '+name+'='+lua_module(HERE/file)for name,file in [('C','vendor/crypto.lua'),('J','vendor/json.lua'),('A','vendor/auth_client.lua'),('H','native_transport.lua'),('M','menu_lifecycle.lua'),('U','unity.lua'),('R','runtime.lua'),('B','direct_client.lua')])
  encoded=json.dumps(config,sort_keys=True,separators=(',',':'))
  return "do\nif rawget(_G,'NVH_AOV_DIRECT_TAG')~="+json.dumps(config['payload_sha256'])+" then\n"+"""
  local old=rawget(_G,'NVH_AOV_AUTH')
  if old and type(old.shutdown)=='function' then old.shutdown() end
  rawset(_G,'NVH_AOV_AUTH',nil);rawset(_G,'NVH_AOV_DIRECT',nil)
 """+body+"\nlocal config=J.decode("+json.dumps(encoded)+")\n"+"""
- local client=R.new(config,U.new(config,J,C,H),A,C,J)
+ local client=R.new(config,U.new(config,J,C,H,M),A,C,J)
  rawset(_G,'NVH_AOV_AUTH',client);rawset(_G,'NVH_AOV_DIRECT',B.new(client))
 """+"rawset(_G,'NVH_AOV_DIRECT_TAG',"+json.dumps(config['payload_sha256'])+")\nend\nend\n"
 def relocate(block,insertions,replacements=None):
@@ -64,6 +67,9 @@ def gui_tail(original):
  finish_end=result.index("end   end);",finish_begin)
  finish_body=result[finish_begin:finish_end+3]
  assert 'closeGui();'in finish_body and "resMsg~=''"in finish_body
+ popup=finish_body.index('deferCall(200,')
+ after_popup=finish_body.index('     else',popup)
+ finish_body=finish_body[:popup]+"pcall(function() if umInst and umInst.OpenTips then umInst:OpenTips('NVHMOD Liên Quân',false,2.0) end end);"+finish_body[after_popup:]
  header="""     local completed=false;
      local function finishAuth(okCall)
       if completed then return end; completed=true;
@@ -94,7 +100,10 @@ def build(settings,dest,ir_dest,config_dest):
   ext(a,12);a.emit('Ldstr',index);ext(a,24,2)
   a.emit('Ldstr',string('@nvh_original_client')).emit('Ldnull');ext(a,101,4);a.emit('Pop')
  # Startup only invokes the original GUI: no SDK, network or legacy auto-login.
- a=Asm(stack=3);a.emit('Ldstr',4).emit('Ldstr',4).emit('Ldc_I4',1200);call(a,36,3);a.emit('Ret',0)
+ a=Asm(stack=3)
+ find_object=next(i for i,v in enumerate(signatures['methods'])if v.get('owner')=='UnityEngine.GameObject'and v.get('name')=='Find')
+ a.emit('Ldstr',string('리소스동기화완료표식'));ext(a,find_object,1);a.emit('Brtrue','done')
+ a.emit('Ldstr',4).emit('Ldstr',4).emit('Ldc_I4',1200);call(a,36,3);a.label('done').emit('Ret',0)
  x['blocks'][2]=a.block()
  # Replace original VM7, without new native externs, types, hooks or helpers.
  boot=bootstrap(config);a=Asm(locals=3,stack=5)
@@ -128,6 +137,13 @@ def build(settings,dest,ir_dest,config_dest):
  from native_http import generate,COMMAND
  original_methods=len(x['methods']);original_types=len(x['types'])
  native_methods,proof=generate(x,signatures['methods'],Asm,OPS,string,config['endpoint'])
+ from native_menu import generate_menu,PREFIX
+ runtime_bundle=generate_menu(x,signatures['methods'],Asm,OPS,string)
+ g=Asm(stack=3)
+ g.emit('Ldarg',0);ext(g,9,1);g.emit('Brtrue','original')
+ g.emit('Ldarg',0).emit('Ldstr',string(PREFIX)).emit('Ldc_I4',4);ext(g,startswith,3);g.emit('Brfalse','original')
+ g.emit('Ldarg',0);call(g,48,1);g.emit('Ldc_I4',1).emit('Ret',1).label('original')
+ x['blocks'][38]=relocate(x['blocks'][38],{1:g.block()['instrs'][2:]})
  # Private local command is consumed before ordinary chat parsing. No key or
  # HTTP payload is put into the command or sent to the game's chat service.
  h=Asm(stack=3)
@@ -139,13 +155,13 @@ def build(settings,dest,ir_dest,config_dest):
  x['strings'][123]=x['strings'][123].replace('AOV-XXXX-XXXX-XXXX','NVH-XXXX-XXXX-XXXX')
  x['strings'][130]=gui_tail(x['strings'][130]).replace('Tự động ghi nhớ thiết bị cho những lần đăng nhập tiếp theo.','Đăng nhập bằng key NVHMOD; phiên được kiểm tra trực tuyến.')
  assert x['blocks'][36]==source['blocks'][36]
- assert len(x['blocks'])==48 and x['nextAlloc']==48
+ assert len(x['blocks'])==51 and x['nextAlloc']==51
  assert all(x[k]==source[k]for k in x if k not in ('strings','blocks','types','methods','nextAlloc','fsvm'))
  changed=[i for i,(a,b)in enumerate(zip(source['blocks'],x['blocks']))if a!=b]
  assert changed==[2,7,32,38],changed
- assert x['fsvm']==[[68,-1]]
+ assert x['fsvm']==[[68,-1],[14,-1],[14,-1]]
  from ifix_stack_cfg import validate
- checks=[validate(x,i,signatures['methods'],NAMES)for i in changed+[46,47]]
+ checks=[validate(x,i,signatures['methods'],NAMES)for i in changed+[46,47,48,49,50]]
  assert not any(c['errors']for c in checks),checks
  dest.mkdir(parents=True,exist_ok=True);ir_dest.mkdir(parents=True,exist_ok=True)
  from ifix_source import ROLES_HS4
@@ -160,7 +176,7 @@ def build(settings,dest,ir_dest,config_dest):
  config_dest.write_text(json.dumps(config,indent=2)+'\n')
  report={'core':core,'release_id':config['release_id'],'auth_manifest_sha256':sha,'changed_blocks':changed,
   'changed_strings':[i for i,(a,b)in enumerate(zip(source['strings'],s))if a!=b],
-  'added_blocks':[46,47],'native_gui_constructor_byte_exact':True,'existing_native_signatures_unchanged':True,'added_native_signatures':len(x['methods'])-original_methods,'added_native_types':len(x['types'])-original_types,'network_constructed_in_ifix':True,'xlua_userdata_transport':False,'lua_state_reads':False,'aov_server_module_required':True,
+  'added_blocks':[46,47,48,49,50],'runtime_sha256':runtime_bundle['runtime_sha256'],'native_gui_constructor_byte_exact':True,'existing_native_signatures_unchanged':True,'added_native_signatures':len(x['methods'])-original_methods,'added_native_types':len(x['types'])-original_types,'network_constructed_in_ifix':True,'xlua_userdata_transport':False,'lua_state_reads':False,'aov_server_module_required':True,
   'startup_sdk_scripts':0,'sdk_loaded_only_from_original_vm7':True,
   'gui_utf8_bytes':len((gui+s[131]).encode()),'stack_checks':checks,'game_runtime_verified':False}
  (dest/'patch-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

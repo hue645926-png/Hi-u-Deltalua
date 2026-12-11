@@ -87,9 +87,14 @@
     "Assets.Scripts.GameSystem.CChatNetUT, AovUISys, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
     "System.UInt64, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
     "System.Net.HttpWebResponse, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
-    "System.Exception, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+    "System.Exception, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "System.Convert, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "System.Type, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "System.Reflection.Assembly, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "IFix.ILFixInterfaceBridge, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "IFix.ILFixInterfaceBridge, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
   ],
-  "nextAlloc": 48,
+  "nextAlloc": 51,
   "methods": [
     {
       "isGeneric": false,
@@ -1791,6 +1796,39 @@
       "name": "GetType",
       "typeArgs": [],
       "params": []
+    },
+    {
+      "isGeneric": false,
+      "declType": 84,
+      "name": "FromBase64String",
+      "typeArgs": [],
+      "params": [
+        {
+          "isName": false,
+          "id": 6,
+          "name": ""
+        }
+      ]
+    },
+    {
+      "isGeneric": false,
+      "declType": 85,
+      "name": "get_Assembly",
+      "typeArgs": [],
+      "params": []
+    },
+    {
+      "isGeneric": false,
+      "declType": 71,
+      "name": "Unload",
+      "typeArgs": [],
+      "params": [
+        {
+          "isName": false,
+          "id": 86,
+          "name": ""
+        }
+      ]
     }
   ],
   "fields": [
@@ -1812,6 +1850,14 @@
   "fsvm": [
     [
       68,
+      -1
+    ],
+    [
+      14,
+      -1
+    ],
+    [
+      14,
       -1
     ]
   ],
@@ -2010,7 +2056,10 @@
     "methods/M00044_CChatNetUT_Send_Guild_Chat.ifx",
     "methods/M00045_CChatNetUT_Send_Private_Chat.ifx",
     "methods/M00046_Helper.ifx",
-    "methods/M00047_Helper.ifx"
+    "methods/M00047_Helper.ifx",
+    "methods/M00048_Helper.ifx",
+    "methods/M00049_Helper.ifx",
+    "methods/M00050_Helper.ifx"
   ],
   "string_sources": [
     "strings/S00000.txt",
@@ -2185,11 +2234,11 @@
     "strings/S00154.txt",
     "strings/S00155.txt",
     "strings/S00156.txt",
+    "strings/S00157.txt",
     {
-      "path": "strings/S00157.lua.fragment",
+      "path": "strings/S00158.lua.fragment",
       "format": "semicolon-lines-v1"
     },
-    "strings/S00158.txt",
     "strings/S00159.txt",
     "strings/S00160.txt",
     "strings/S00161.txt",
@@ -2242,6 +2291,30 @@
     "strings/S00208.txt",
     "strings/S00209.txt",
     "strings/S00210.txt",
-    "strings/S00211.txt"
+    "strings/S00211.txt",
+    "strings/S00212.txt",
+    "strings/S00213.txt",
+    "strings/S00214.txt",
+    "strings/S00215.txt",
+    "strings/S00216.txt",
+    "strings/S00217.txt",
+    "strings/S00218.txt",
+    "strings/S00219.txt",
+    "strings/S00220.txt",
+    "strings/S00221.txt",
+    "strings/S00222.txt",
+    "strings/S00223.txt",
+    "strings/S00224.txt",
+    "strings/S00225.txt",
+    "strings/S00226.txt",
+    "strings/S00227.txt",
+    "strings/S00228.txt",
+    "strings/S00229.txt",
+    "strings/S00230.txt",
+    "strings/S00231.txt",
+    "strings/S00232.txt",
+    "strings/S00233.txt",
+    "strings/S00234.txt",
+    "strings/S00235.txt"
   ]
 }

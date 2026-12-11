@@ -1,0 +1,112 @@
+# HeroSkin_1 · VM 6 · tên vai trò tổng hợp: IsReturnBattleLobbyTips
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Boolean Assets.Scripts.GameSystem.CLobbySystem::IsReturnBattleLobbyTips()
+.function M00006
+
+L00000:
+    StackSpace     locals=3 stack=3
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    CallExtern     E0047 argc=0  # Assets.Scripts.GameSystem.CLobbyReturnFlowSystem Singleton`1<Assets.Scripts.GameSystem.CLobbyReturnFlowSystem>::get_instance()
+L00003:
+    CallExtern     E0048 argc=1  # System.Boolean Assets.Scripts.GameSystem.CLobbyReturnFlowSystem::get_IsReturnFlowPlayer()
+L00004:
+    Brtrue         L00007
+L00005:
+    Ldc_I4         0
+L00006:
+    Ret            1
+L00007:
+    Ldstr          S00019  # "AOV.NewReturnFlow.NewReturnFlowSys"
+L00008:
+    Stloc          0
+L00009:
+    Ldloc          0
+L00010:
+    Ldstr          S00131  # "GetBattleNum"
+L00011:
+    CallExtern     E0049 argc=2  # System.Int32 Assets.LuaAdapter.LuaInteraction::CallStatic(System.String, System.String)
+L00012:
+    Stloc          1
+L00013:
+    Ldloc          1
+L00014:
+    Ldc_I4         2
+L00015:
+    Ble            L00018
+L00016:
+    Ldc_I4         0
+L00017:
+    Ret            1
+L00018:
+    Ldloc          0
+L00019:
+    Ldstr          S00027  # "IsCshapBattleOutOfTime"
+L00020:
+    CallExtern     E0050 argc=2  # System.Boolean Assets.LuaAdapter.LuaInteraction::CallStatic(System.String, System.String)
+L00021:
+    Stloc          2
+L00022:
+    Ldloc          1
+L00023:
+    Ldc_I4         1
+L00024:
+    Ceq            0
+L00025:
+    Ldloc          2
+L00026:
+    And            0
+L00027:
+    Brfalse        L00030
+L00028:
+    Ldc_I4         0
+L00029:
+    Ret            1
+L00030:
+    CallExtern     E0051 argc=0  # ResCore.DLC.DLCDownloaderMgrImp ResCore.DLC.DLCDownloaderMgrImp::get_instance()
+L00031:
+    Ldstr          S00112  # "ActivityCommon"
+L00032:
+    Ldc_I4         0
+L00033:
+    CallExtern     E0052 argc=3  # System.Boolean Assets.Scripts.GameSystem.DLCDowloanderMgrExten::IsTypedDLCDownload(ResCore.DLC.DLCDownloaderMgr, System.String, System.Int32)
+L00034:
+    Brfalse        L00040
+L00035:
+    CallExtern     E0051 argc=0  # ResCore.DLC.DLCDownloaderMgrImp ResCore.DLC.DLCDownloaderMgrImp::get_instance()
+L00036:
+    Ldstr          S00145  # "Ilua_Sound"
+L00037:
+    Ldc_I4         0
+L00038:
+    CallExtern     E0052 argc=3  # System.Boolean Assets.Scripts.GameSystem.DLCDowloanderMgrExten::IsTypedDLCDownload(ResCore.DLC.DLCDownloaderMgr, System.String, System.Int32)
+L00039:
+    Brtrue         L00046
+L00040:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00041:
+    Ldstr          S00114  # "[ghostban LobbySystem] IsReturnBattleLobbyTips not download Ilua_Sound dlc or not download ActivityCommon dlc"
+L00042:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00043:
+    Pop            0
+L00044:
+    Ldc_I4         0
+L00045:
+    Ret            1
+L00046:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00047:
+    Ldstr          S00076  # "[ghostban LobbySystem] IsReturnBattleLobbyTips isReturnPlayer battleNum <= 2"
+L00048:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00049:
+    Pop            0
+L00050:
+    Ldc_I4         1
+L00051:
+    Ret            1
+L00052:
+.end

@@ -1,0 +1,2322 @@
+# HeroSkin_1 · VM 23 · tên vai trò tổng hợp: OnSendInBattleMsg_InputChat
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.InBattleMsgNetCore::OnSendInBattleMsg_InputChat(Assets.Scripts.UI.stUIEventParams)
+.function M00023
+
+.handler kind=0 type=T0154 try=L00041:L00343 body=L00343:L00366
+.handler kind=0 type=T0154 try=L00381:L00718 body=L00718:L00741
+L00000:
+    StackSpace     locals=50 stack=7
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldloca         4
+L00003:
+    Initobj        T0215  # PoolObjHandle`1[[Kyrios.Actor.ActorLinker, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], CoreLib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00004:
+    Ldloca         22
+L00005:
+    Initobj        T0215  # PoolObjHandle`1[[Kyrios.Actor.ActorLinker, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], CoreLib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00006:
+    Ldloca         44
+L00007:
+    Initobj        T0215  # PoolObjHandle`1[[Kyrios.Actor.ActorLinker, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], CoreLib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00008:
+    Ldarga         0
+L00009:
+    Ldfld          F0120  # System.Object Assets.Scripts.UI.stUIEventParams::ObjParam
+L00010:
+    Isinst         T0216  # NucleusDrive.Share.MsgSendInBattleMsg_InputChat, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00011:
+    Stloc          0
+L00012:
+    Ldloc          0
+L00013:
+    Brfalse        L00019
+L00014:
+    Ldloc          0
+L00015:
+    Ldfld          F0121  # System.String NucleusDrive.Share.MsgSendInBattleMsg_InputChat::content
+L00016:
+    Ldnull         0
+L00017:
+    Ceq            0
+L00018:
+    Br             L00020
+L00019:
+    Ldc_I4         1
+L00020:
+    Stloc          43
+L00021:
+    Ldloc          43
+L00022:
+    Brtrue         L01153
+L00023:
+    Ldloc          0
+L00024:
+    Ldfld          F0121  # System.String NucleusDrive.Share.MsgSendInBattleMsg_InputChat::content
+L00025:
+    CallExtern     E0471 argc=1  # System.String System.String::Trim()
+L00026:
+    Stloc          1
+L00027:
+    Ldloc          1
+L00028:
+    Ldstr          S00038  # "/listskin"
+L00029:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00030:
+    Brtrue         L00037
+L00031:
+    Ldloc          1
+L00032:
+    Ldstr          S00155  # "/listskin "
+L00033:
+    CallExtern     E0472 argc=2  # System.Boolean System.String::StartsWith(System.String)
+L00034:
+    Ldc_I4         0
+L00035:
+    Ceq            0
+L00036:
+    Br             L00038
+L00037:
+    Ldc_I4         0
+L00038:
+    Stloc          43
+L00039:
+    Ldloc          43
+L00040:
+    Brtrue         L00367
+L00041:
+    Ldc_I4         1
+L00042:
+    Stloc          2
+L00043:
+    Ldloc          1
+L00044:
+    CallExtern     E0473 argc=1  # System.Int32 System.String::get_Length()
+L00045:
+    Ldc_I4         9
+L00046:
+    Ble            L00064
+L00047:
+    Ldloc          1
+L00048:
+    Ldc_I4         9
+L00049:
+    CallExtern     E0474 argc=2  # System.String System.String::Substring(System.Int32)
+L00050:
+    CallExtern     E0471 argc=1  # System.String System.String::Trim()
+L00051:
+    Ldc_I4         0
+L00052:
+    CallExtern     E0475 argc=0  # System.Globalization.CultureInfo System.Globalization.CultureInfo::get_InvariantCulture()
+L00053:
+    Ldloca         2
+L00054:
+    CallExtern     E0476 argc=4  # System.Boolean System.Int32::TryParse(System.String, System.Globalization.NumberStyles, System.IFormatProvider, System.Int32&)
+L00055:
+    Brfalse        L00062
+L00056:
+    Ldloc          2
+L00057:
+    Ldc_I4         1
+L00058:
+    Clt            0
+L00059:
+    Ldc_I4         0
+L00060:
+    Ceq            0
+L00061:
+    Br             L00063
+L00062:
+    Ldc_I4         0
+L00063:
+    Br             L00065
+L00064:
+    Ldc_I4         1
+L00065:
+    Stloc          43
+L00066:
+    Ldloc          43
+L00067:
+    Brtrue         L00071
+L00068:
+    Ldstr          S00062  # "Dung /listskin 1, /listskin 2..."
+L00069:
+    Newobj         E0477 argc=1  # System.Void System.InvalidOperationException::.ctor(System.String)
+L00070:
+    Throw          0
+L00071:
+    CallExtern     E0371 argc=0  # Kyrios.VHostLogic Kyrios.KyriosFramework::get_hostLogic()
+L00072:
+    Stloc          3
+L00073:
+    Ldloc          3
+L00074:
+    Brfalse        L00078
+L00075:
+    Ldloc          3
+L00076:
+    CallExtern     E0478 argc=1  # Assets.Scripts.GameLogic.GameKernal.Player Kyrios.VHostLogic::get_hostPlayer()
+L00077:
+    Brtrue         L00082
+L00078:
+    Ldloca         44
+L00079:
+    Initobj        T0215  # PoolObjHandle`1[[Kyrios.Actor.ActorLinker, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], CoreLib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00080:
+    Ldloc          44
+L00081:
+    Br             L00085
+L00082:
+    Ldloc          3
+L00083:
+    CallExtern     E0478 argc=1  # Assets.Scripts.GameLogic.GameKernal.Player Kyrios.VHostLogic::get_hostPlayer()
+L00084:
+    Ldfld          F0122  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.GameKernal.Player::CaptainLinker
+L00085:
+    Stloc          4
+L00086:
+    Ldloca         4
+L00087:
+    CallExtern     E0479 argc=1  # System.Boolean PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_HasValue()
+L00088:
+    Stloc          43
+L00089:
+    Ldloc          43
+L00090:
+    Brtrue         L00094
+L00091:
+    Ldstr          S00029  # "CaptainLinker khong hop le"
+L00092:
+    Newobj         E0477 argc=1  # System.Void System.InvalidOperationException::.ctor(System.String)
+L00093:
+    Throw          0
+L00094:
+    Ldloca         4
+L00095:
+    CallExtern     E0480 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00096:
+    CallExtern     E0481 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ConfigId()
+L00097:
+    Stloc          5
+L00098:
+    Newobj         E0122 argc=0  # System.Void System.Collections.Generic.List`1<System.String>::.ctor()
+L00099:
+    Stloc          6
+L00100:
+    Ldloc          6
+L00101:
+    Ldstr          S00141  # "ID 0: Mặc định"
+L00102:
+    CallExtern     E0123 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00103:
+    Ldc_I4         1
+L00104:
+    Stloc          7
+L00105:
+    Br             L00175
+L00106:
+    Ldloc          5
+L00107:
+    Ldloc          7
+L00108:
+    CallExtern     E0482 argc=2  # ResData.ResHeroSkin Assets.Scripts.GameSystem.CSkinInfo::GetHeroSkin(System.UInt32, System.UInt32)
+L00109:
+    Stloc          8
+L00110:
+    Ldloc          8
+L00111:
+    Brfalse        L00119
+L00112:
+    Ldloc          8
+L00113:
+    Ldfld          F0123  # System.Byte ResData.ResHeroSkin::bHideUI
+L00114:
+    Ldc_I4         0
+L00115:
+    Ceq            0
+L00116:
+    Ldc_I4         0
+L00117:
+    Ceq            0
+L00118:
+    Br             L00120
+L00119:
+    Ldc_I4         1
+L00120:
+    Stloc          43
+L00121:
+    Ldloc          43
+L00122:
+    Brtrue         L00171
+L00123:
+    Ldloc          8
+L00124:
+    Ldfld          F0124  # System.String ResData.ResHeroSkin::szSkinName
+L00125:
+    Stloc          9
+L00126:
+    CallExtern     E0405 argc=0  # CTextManager Singleton`1<CTextManager>::get_instance()
+L00127:
+    Stloc          10
+L00128:
+    Ldloc          10
+L00129:
+    Brfalse        L00133
+L00130:
+    Ldloc          9
+L00131:
+    CallExtern     E0076 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00132:
+    Br             L00134
+L00133:
+    Ldc_I4         1
+L00134:
+    Stloc          43
+L00135:
+    Ldloc          43
+L00136:
+    Brtrue         L00141
+L00137:
+    Ldloc          10
+L00138:
+    Ldloc          9
+L00139:
+    CallExtern     E0356 argc=2  # System.String CTextManager::GetText(System.String)
+L00140:
+    Stloc          9
+L00141:
+    Ldloc          9
+L00142:
+    CallExtern     E0076 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00143:
+    Ldc_I4         0
+L00144:
+    Ceq            0
+L00145:
+    Stloc          43
+L00146:
+    Ldloc          43
+L00147:
+    Brtrue         L00153
+L00148:
+    Ldstr          S00104  # "Skin "
+L00149:
+    Ldloca         7
+L00150:
+    CallExtern     E0106 argc=1  # System.String System.UInt32::ToString()
+L00151:
+    CallExtern     E0011 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00152:
+    Stloc          9
+L00153:
+    Ldloc          9
+L00154:
+    Ldstr          S00069  # "[ex]"
+L00155:
+    Ldc_I4         5
+L00156:
+    CallExtern     E0483 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00157:
+    Ldc_I4         0
+L00158:
+    Clt            0
+L00159:
+    Stloc          43
+L00160:
+    Ldloc          43
+L00161:
+    Brtrue         L00163
+L00162:
+    Br             L00171
+L00163:
+    Ldloc          6
+L00164:
+    Ldstr          S00043  # "<color=#FFD966>ID "
+L00165:
+    Ldloca         7
+L00166:
+    CallExtern     E0106 argc=1  # System.String System.UInt32::ToString()
+L00167:
+    Ldstr          S00122  # ":</color> "
+L00168:
+    Ldloc          9
+L00169:
+    CallExtern     E0484 argc=4  # System.String System.String::Concat(System.String, System.String, System.String, System.String)
+L00170:
+    CallExtern     E0123 argc=2  # System.Void System.Collections.Generic.List`1<System.String>::Add(System.String)
+L00171:
+    Ldloc          7
+L00172:
+    Ldc_I4         1
+L00173:
+    Add            0
+L00174:
+    Stloc          7
+L00175:
+    Ldloc          7
+L00176:
+    Ldc_I4         99
+L00177:
+    Cgt_Un         0
+L00178:
+    Ldc_I4         0
+L00179:
+    Ceq            0
+L00180:
+    Stloc          43
+L00181:
+    Ldloc          43
+L00182:
+    Brtrue         L00106
+L00183:
+    CallExtern     E0485 argc=0  # Assets.Scripts.GameSystem.InBattleMsgMgr Singleton`1<Assets.Scripts.GameSystem.InBattleMsgMgr>::get_instance()
+L00184:
+    Ldfld          F0125  # InBattleInputChat Assets.Scripts.GameSystem.InBattleMsgMgr::m_InputChat
+L00185:
+    Stloc          11
+L00186:
+    Ldloc          11
+L00187:
+    Ldnull         0
+L00188:
+    Ceq            0
+L00189:
+    Stloc          43
+L00190:
+    Ldloc          43
+L00191:
+    Brtrue         L00341
+L00192:
+    Ldc_I4         1
+L00193:
+    Ldloc          6
+L00194:
+    CallExtern     E0486 argc=1  # System.Int32 System.Collections.Generic.List`1<System.String>::get_Count()
+L00195:
+    Ldc_I4         8
+L00196:
+    Add            0
+L00197:
+    Ldc_I4         1
+L00198:
+    Sub            0
+L00199:
+    Ldc_I4         8
+L00200:
+    Div            0
+L00201:
+    CallExtern     E0487 argc=2  # System.Int32 System.Math::Max(System.Int32, System.Int32)
+L00202:
+    Stloc          12
+L00203:
+    Ldloc          2
+L00204:
+    Ldloc          12
+L00205:
+    Cgt            0
+L00206:
+    Ldc_I4         0
+L00207:
+    Ceq            0
+L00208:
+    Stloc          43
+L00209:
+    Ldloc          43
+L00210:
+    Brtrue         L00213
+L00211:
+    Ldloc          12
+L00212:
+    Stloc          2
+L00213:
+    Ldloc          2
+L00214:
+    Ldc_I4         1
+L00215:
+    Sub            0
+L00216:
+    Ldc_I4         8
+L00217:
+    Mul            0
+L00218:
+    Stloc          13
+L00219:
+    Ldloc          11
+L00220:
+    Ldloc          11
+L00221:
+    Ldc_I4         9
+L00222:
+    Newarr         T0004  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00223:
+    Stloc          45
+L00224:
+    Ldloc          45
+L00225:
+    Ldc_I4         0
+L00226:
+    Ldstr          S00010  # "<color=#66CCFF>[skin v4] Hero "
+L00227:
+    Stelem_Ref     0
+L00228:
+    Ldloc          45
+L00229:
+    Ldc_I4         1
+L00230:
+    Ldloca         5
+L00231:
+    CallExtern     E0106 argc=1  # System.String System.UInt32::ToString()
+L00232:
+    Stelem_Ref     0
+L00233:
+    Ldloc          45
+L00234:
+    Ldc_I4         2
+L00235:
+    Ldstr          S00088  # " — "
+L00236:
+    Stelem_Ref     0
+L00237:
+    Ldloc          45
+L00238:
+    Ldc_I4         3
+L00239:
+    Ldloca         2
+L00240:
+    CallExtern     E0003 argc=1  # System.String System.Int32::ToString()
+L00241:
+    Stelem_Ref     0
+L00242:
+    Ldloc          45
+L00243:
+    Ldc_I4         4
+L00244:
+    Ldstr          S00143  # "/"
+L00245:
+    Stelem_Ref     0
+L00246:
+    Ldloc          45
+L00247:
+    Ldc_I4         5
+L00248:
+    Ldloca         12
+L00249:
+    CallExtern     E0003 argc=1  # System.String System.Int32::ToString()
+L00250:
+    Stelem_Ref     0
+L00251:
+    Ldloc          45
+L00252:
+    Ldc_I4         6
+L00253:
+    Ldstr          S00006  # " | /listskin "
+L00254:
+    Stelem_Ref     0
+L00255:
+    Ldloc          45
+L00256:
+    Ldc_I4         7
+L00257:
+    Ldloc          2
+L00258:
+    Ldloc          12
+L00259:
+    Blt            L00262
+L00260:
+    Ldc_I4         1
+L00261:
+    Br             L00265
+L00262:
+    Ldloc          2
+L00263:
+    Ldc_I4         1
+L00264:
+    Add            0
+L00265:
+    Stloc          46
+L00266:
+    Ldloca         46
+L00267:
+    CallExtern     E0003 argc=1  # System.String System.Int32::ToString()
+L00268:
+    Stelem_Ref     0
+L00269:
+    Ldloc          45
+L00270:
+    Ldc_I4         8
+L00271:
+    Ldstr          S00015  # "</color>"
+L00272:
+    Stelem_Ref     0
+L00273:
+    Ldloc          45
+L00274:
+    CallExtern     E0488 argc=1  # System.String System.String::Concat(System.String[])
+L00275:
+    Ldc_I4         0
+L00276:
+    Ldc_I4         0
+L00277:
+    CallExtern     E0489 argc=4  # InBattleInputChat+InBatChatEntity InBattleInputChat::ConstructSystemEnt(System.String, System.Boolean, System.Boolean)
+L00278:
+    Ldc_I4         1
+L00279:
+    CallExtern     E0490 argc=3  # System.Void InBattleInputChat::Add(InBattleInputChat+InBatChatEntity, System.Boolean)
+L00280:
+    Ldloc          6
+L00281:
+    CallExtern     E0486 argc=1  # System.Int32 System.Collections.Generic.List`1<System.String>::get_Count()
+L00282:
+    Ldloc          13
+L00283:
+    Ldc_I4         8
+L00284:
+    Add            0
+L00285:
+    CallExtern     E0491 argc=2  # System.Int32 System.Math::Min(System.Int32, System.Int32)
+L00286:
+    Stloc          14
+L00287:
+    Ldloc          13
+L00288:
+    Stloc          15
+L00289:
+    Br             L00335
+L00290:
+    Ldloc          6
+L00291:
+    Ldloc          15
+L00292:
+    CallExtern     E0492 argc=2  # System.String System.Collections.Generic.List`1<System.String>::get_Item(System.Int32)
+L00293:
+    Stloc          16
+L00294:
+    Ldloc          15
+L00295:
+    Ldc_I4         1
+L00296:
+    Add            0
+L00297:
+    Stloc          17
+L00298:
+    Br             L00310
+L00299:
+    Ldloc          16
+L00300:
+    Ldstr          S00139  # "\n"
+L00301:
+    Ldloc          6
+L00302:
+    Ldloc          17
+L00303:
+    CallExtern     E0492 argc=2  # System.String System.Collections.Generic.List`1<System.String>::get_Item(System.Int32)
+L00304:
+    CallExtern     E0493 argc=3  # System.String System.String::Concat(System.String, System.String, System.String)
+L00305:
+    Stloc          16
+L00306:
+    Ldloc          17
+L00307:
+    Ldc_I4         1
+L00308:
+    Add            0
+L00309:
+    Stloc          17
+L00310:
+    Ldloc          17
+L00311:
+    Ldloc          14
+L00312:
+    Bge            L00319
+L00313:
+    Ldloc          17
+L00314:
+    Ldloc          15
+L00315:
+    Ldc_I4         3
+L00316:
+    Add            0
+L00317:
+    Clt            0
+L00318:
+    Br             L00320
+L00319:
+    Ldc_I4         0
+L00320:
+    Stloc          43
+L00321:
+    Ldloc          43
+L00322:
+    Brtrue         L00299
+L00323:
+    Ldloc          11
+L00324:
+    Ldloc          11
+L00325:
+    Ldloc          16
+L00326:
+    Ldc_I4         0
+L00327:
+    Ldc_I4         0
+L00328:
+    CallExtern     E0489 argc=4  # InBattleInputChat+InBatChatEntity InBattleInputChat::ConstructSystemEnt(System.String, System.Boolean, System.Boolean)
+L00329:
+    Ldc_I4         1
+L00330:
+    CallExtern     E0490 argc=3  # System.Void InBattleInputChat::Add(InBattleInputChat+InBatChatEntity, System.Boolean)
+L00331:
+    Ldloc          15
+L00332:
+    Ldc_I4         3
+L00333:
+    Add            0
+L00334:
+    Stloc          15
+L00335:
+    Ldloc          15
+L00336:
+    Ldloc          14
+L00337:
+    Clt            0
+L00338:
+    Stloc          43
+L00339:
+    Ldloc          43
+L00340:
+    Brtrue         L00290
+L00341:
+    Br             L00366
+L00342:
+    Nop            0
+L00343:
+    Stloc          18
+L00344:
+    CallExtern     E0485 argc=0  # Assets.Scripts.GameSystem.InBattleMsgMgr Singleton`1<Assets.Scripts.GameSystem.InBattleMsgMgr>::get_instance()
+L00345:
+    Ldfld          F0125  # InBattleInputChat Assets.Scripts.GameSystem.InBattleMsgMgr::m_InputChat
+L00346:
+    Stloc          11
+L00347:
+    Ldloc          11
+L00348:
+    Ldnull         0
+L00349:
+    Ceq            0
+L00350:
+    Stloc          43
+L00351:
+    Ldloc          43
+L00352:
+    Brtrue         L00364
+L00353:
+    Ldloc          11
+L00354:
+    Ldloc          11
+L00355:
+    Ldstr          S00173  # "[skin v4] Loi: "
+L00356:
+    Ldloc          18
+L00357:
+    CallExtern     E0427 argc=1  # System.String System.Exception::get_Message()
+L00358:
+    CallExtern     E0011 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00359:
+    Ldc_I4         0
+L00360:
+    Ldc_I4         0
+L00361:
+    CallExtern     E0489 argc=4  # InBattleInputChat+InBatChatEntity InBattleInputChat::ConstructSystemEnt(System.String, System.Boolean, System.Boolean)
+L00362:
+    Ldc_I4         1
+L00363:
+    CallExtern     E0490 argc=3  # System.Void InBattleInputChat::Add(InBattleInputChat+InBatChatEntity, System.Boolean)
+L00364:
+    Br             L00366
+L00365:
+    Nop            0
+L00366:
+    Br             L01155
+L00367:
+    Ldloc          1
+L00368:
+    Ldstr          S00016  # "/skin"
+L00369:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00370:
+    Brtrue         L00377
+L00371:
+    Ldloc          1
+L00372:
+    Ldstr          S00124  # "/skin "
+L00373:
+    CallExtern     E0472 argc=2  # System.Boolean System.String::StartsWith(System.String)
+L00374:
+    Ldc_I4         0
+L00375:
+    Ceq            0
+L00376:
+    Br             L00378
+L00377:
+    Ldc_I4         0
+L00378:
+    Stloc          43
+L00379:
+    Ldloc          43
+L00380:
+    Brtrue         L00742
+L00381:
+    CallExtern     E0485 argc=0  # Assets.Scripts.GameSystem.InBattleMsgMgr Singleton`1<Assets.Scripts.GameSystem.InBattleMsgMgr>::get_instance()
+L00382:
+    Ldfld          F0125  # InBattleInputChat Assets.Scripts.GameSystem.InBattleMsgMgr::m_InputChat
+L00383:
+    Stloc          11
+L00384:
+    Ldloc          11
+L00385:
+    Ldnull         0
+L00386:
+    Ceq            0
+L00387:
+    Stloc          43
+L00388:
+    Ldloc          43
+L00389:
+    Brtrue         L00398
+L00390:
+    Ldloc          11
+L00391:
+    Ldloc          11
+L00392:
+    Ldstr          S00183  # "[skin v4] Dang doi model..."
+L00393:
+    Ldc_I4         0
+L00394:
+    Ldc_I4         0
+L00395:
+    CallExtern     E0489 argc=4  # InBattleInputChat+InBatChatEntity InBattleInputChat::ConstructSystemEnt(System.String, System.Boolean, System.Boolean)
+L00396:
+    Ldc_I4         1
+L00397:
+    CallExtern     E0490 argc=3  # System.Void InBattleInputChat::Add(InBattleInputChat+InBatChatEntity, System.Boolean)
+L00398:
+    Ldloc          1
+L00399:
+    CallExtern     E0473 argc=1  # System.Int32 System.String::get_Length()
+L00400:
+    Ldc_I4         6
+L00401:
+    Ble            L00420
+L00402:
+    Ldloc          1
+L00403:
+    Ldc_I4         6
+L00404:
+    CallExtern     E0474 argc=2  # System.String System.String::Substring(System.Int32)
+L00405:
+    CallExtern     E0471 argc=1  # System.String System.String::Trim()
+L00406:
+    Ldc_I4         0
+L00407:
+    CallExtern     E0475 argc=0  # System.Globalization.CultureInfo System.Globalization.CultureInfo::get_InvariantCulture()
+L00408:
+    Ldloca         19
+L00409:
+    CallExtern     E0476 argc=4  # System.Boolean System.Int32::TryParse(System.String, System.Globalization.NumberStyles, System.IFormatProvider, System.Int32&)
+L00410:
+    Brfalse        L00420
+L00411:
+    Ldloc          19
+L00412:
+    Ldc_I4         0
+L00413:
+    Blt            L00420
+L00414:
+    Ldloc          19
+L00415:
+    Ldc_I4         99
+L00416:
+    Cgt            0
+L00417:
+    Ldc_I4         0
+L00418:
+    Ceq            0
+L00419:
+    Br             L00421
+L00420:
+    Ldc_I4         0
+L00421:
+    Stloc          43
+L00422:
+    Ldloc          43
+L00423:
+    Brtrue         L00427
+L00424:
+    Ldstr          S00117  # "Dung /skin 0..99"
+L00425:
+    Newobj         E0477 argc=1  # System.Void System.InvalidOperationException::.ctor(System.String)
+L00426:
+    Throw          0
+L00427:
+    CallExtern     E0494 argc=0  # Assets.Scripts.GameSystem.CBattleSystem Singleton`1<Assets.Scripts.GameSystem.CBattleSystem>::GetInstance()
+L00428:
+    Stloc          20
+L00429:
+    CallExtern     E0371 argc=0  # Kyrios.VHostLogic Kyrios.KyriosFramework::get_hostLogic()
+L00430:
+    Stloc          21
+L00431:
+    Ldloc          20
+L00432:
+    Brfalse        L00445
+L00433:
+    Ldloc          20
+L00434:
+    Ldfld          F0126  # System.Boolean Assets.Scripts.GameSystem.CBattleSystem::m_isInBattle
+L00435:
+    Brfalse        L00445
+L00436:
+    Ldloc          21
+L00437:
+    Brfalse        L00445
+L00438:
+    Ldloc          21
+L00439:
+    CallExtern     E0478 argc=1  # Assets.Scripts.GameLogic.GameKernal.Player Kyrios.VHostLogic::get_hostPlayer()
+L00440:
+    Ldnull         0
+L00441:
+    Ceq            0
+L00442:
+    Ldc_I4         0
+L00443:
+    Ceq            0
+L00444:
+    Br             L00446
+L00445:
+    Ldc_I4         0
+L00446:
+    Stloc          43
+L00447:
+    Ldloc          43
+L00448:
+    Brtrue         L00452
+L00449:
+    Ldstr          S00158  # "Battle/host player chua san sang"
+L00450:
+    Newobj         E0477 argc=1  # System.Void System.InvalidOperationException::.ctor(System.String)
+L00451:
+    Throw          0
+L00452:
+    Ldloc          21
+L00453:
+    CallExtern     E0478 argc=1  # Assets.Scripts.GameLogic.GameKernal.Player Kyrios.VHostLogic::get_hostPlayer()
+L00454:
+    Ldfld          F0122  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Assets.Scripts.GameLogic.GameKernal.Player::CaptainLinker
+L00455:
+    Stloc          22
+L00456:
+    Ldloca         22
+L00457:
+    CallExtern     E0479 argc=1  # System.Boolean PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_HasValue()
+L00458:
+    Stloc          43
+L00459:
+    Ldloc          43
+L00460:
+    Brtrue         L00464
+L00461:
+    Ldstr          S00029  # "CaptainLinker khong hop le"
+L00462:
+    Newobj         E0477 argc=1  # System.Void System.InvalidOperationException::.ctor(System.String)
+L00463:
+    Throw          0
+L00464:
+    Ldloca         22
+L00465:
+    CallExtern     E0480 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00466:
+    Stloc          23
+L00467:
+    Ldloc          23
+L00468:
+    Brfalse        L00476
+L00469:
+    Ldloc          23
+L00470:
+    Ldfld          F0127  # Assets.Scripts.GameLogic.CActorInfo Kyrios.Actor.ActorLinker::CharInfo
+L00471:
+    Ldnull         0
+L00472:
+    CallExtern     E0053 argc=2  # System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)
+L00473:
+    Ldc_I4         0
+L00474:
+    Ceq            0
+L00475:
+    Br             L00477
+L00476:
+    Ldc_I4         0
+L00477:
+    Stloc          43
+L00478:
+    Ldloc          43
+L00479:
+    Brtrue         L00483
+L00480:
+    Ldstr          S00050  # "Thieu actor/CharInfo"
+L00481:
+    Newobj         E0477 argc=1  # System.Void System.InvalidOperationException::.ctor(System.String)
+L00482:
+    Throw          0
+L00483:
+    Ldloc          19
+L00484:
+    Ldc_I4         0
+L00485:
+    Ceq            0
+L00486:
+    Stloc          43
+L00487:
+    Ldloc          43
+L00488:
+    Brtrue         L00560
+L00489:
+    Ldloc          23
+L00490:
+    CallExtern     E0481 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ConfigId()
+L00491:
+    Ldloc          19
+L00492:
+    CallExtern     E0495 argc=2  # System.UInt32 Assets.Scripts.GameSystem.CSkinInfo::GetHeroSkinID(System.UInt32, System.UInt32)
+L00493:
+    Stloc          24
+L00494:
+    CallExtern     E0496 argc=0  # NucleusDrive.DataCenter.TableManager Assets.Scripts.Framework.GameDataMgr::get_tableManager()
+L00495:
+    Stloc          25
+L00496:
+    Ldloc          25
+L00497:
+    Ldfld          F0128  # NucleusDrive.DataCenter.Table.Generic.KeyValueDataMap`2<System.UInt32,ResData.ResHeroSkin> NucleusDrive.DataCenter.TableManager::heroSkinDatabin
+L00498:
+    Stloc          26
+L00499:
+    Ldloc          26
+L00500:
+    Ldloc          24
+L00501:
+    CallExtern     E0497 argc=2  # ResData.ResHeroSkin NucleusDrive.DataCenter.Table.Generic.KeyValueDataMap`2<System.UInt32,ResData.ResHeroSkin>::GetDataByKey(System.UInt32)
+L00502:
+    Ldnull         0
+L00503:
+    Ceq            0
+L00504:
+    Ldc_I4         0
+L00505:
+    Ceq            0
+L00506:
+    Stloc          43
+L00507:
+    Ldloc          43
+L00508:
+    Brtrue         L00513
+L00509:
+    Ldloc          25
+L00510:
+    Ldloc          26
+L00511:
+    Ldc_I4         1
+L00512:
+    CallExtern     E0498 argc=3  # System.Void NucleusDrive.DataCenter.TableManager::Reload(NucleusDrive.DataCenter.Table.ITableDataMap, System.Boolean)
+L00513:
+    Ldloc          26
+L00514:
+    Ldloc          24
+L00515:
+    CallExtern     E0497 argc=2  # ResData.ResHeroSkin NucleusDrive.DataCenter.Table.Generic.KeyValueDataMap`2<System.UInt32,ResData.ResHeroSkin>::GetDataByKey(System.UInt32)
+L00516:
+    Ldnull         0
+L00517:
+    Ceq            0
+L00518:
+    Ldc_I4         0
+L00519:
+    Ceq            0
+L00520:
+    Stloc          43
+L00521:
+    Ldloc          43
+L00522:
+    Brtrue         L00560
+L00523:
+    Ldc_I4         6
+L00524:
+    Newarr         T0004  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00525:
+    Stloc          45
+L00526:
+    Ldloc          45
+L00527:
+    Ldc_I4         0
+L00528:
+    Ldstr          S00075  # "Khong co skin "
+L00529:
+    Stelem_Ref     0
+L00530:
+    Ldloc          45
+L00531:
+    Ldc_I4         1
+L00532:
+    Ldloca         19
+L00533:
+    CallExtern     E0003 argc=1  # System.String System.Int32::ToString()
+L00534:
+    Stelem_Ref     0
+L00535:
+    Ldloc          45
+L00536:
+    Ldc_I4         2
+L00537:
+    Ldstr          S00174  # " (ID "
+L00538:
+    Stelem_Ref     0
+L00539:
+    Ldloc          45
+L00540:
+    Ldc_I4         3
+L00541:
+    Ldloca         24
+L00542:
+    CallExtern     E0106 argc=1  # System.String System.UInt32::ToString()
+L00543:
+    Stelem_Ref     0
+L00544:
+    Ldloc          45
+L00545:
+    Ldc_I4         4
+L00546:
+    Ldstr          S00168  # ") cho hero "
+L00547:
+    Stelem_Ref     0
+L00548:
+    Ldloc          45
+L00549:
+    Ldc_I4         5
+L00550:
+    Ldloc          23
+L00551:
+    CallExtern     E0481 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ConfigId()
+L00552:
+    Stloc          47
+L00553:
+    Ldloca         47
+L00554:
+    CallExtern     E0106 argc=1  # System.String System.UInt32::ToString()
+L00555:
+    Stelem_Ref     0
+L00556:
+    Ldloc          45
+L00557:
+    CallExtern     E0488 argc=1  # System.String System.String::Concat(System.String[])
+L00558:
+    Newobj         E0477 argc=1  # System.Void System.InvalidOperationException::.ctor(System.String)
+L00559:
+    Throw          0
+L00560:
+    Ldloc          23
+L00561:
+    Ldfld          F0127  # Assets.Scripts.GameLogic.CActorInfo Kyrios.Actor.ActorLinker::CharInfo
+L00562:
+    Ldloc          19
+L00563:
+    Ldc_I4         -1
+L00564:
+    Ldloc          23
+L00565:
+    Ldflda         F0129  # ActorMeta Kyrios.Actor.ActorLinker::TheActorMeta
+L00566:
+    Ldfld          F0130  # ActorTypeDef ActorMeta::ActorType
+L00567:
+    Ldc_I4         0
+L00568:
+    CallExtern     E0499 argc=5  # System.String Assets.Scripts.GameLogic.CActorInfo::GetConfigArtPrefabName(System.Int32, System.Int32, ActorTypeDef, System.Boolean)
+L00569:
+    Stloc          27
+L00570:
+    Ldloc          19
+L00571:
+    Brfalse        L00579
+L00572:
+    Ldloc          23
+L00573:
+    CallExtern     E0481 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ConfigId()
+L00574:
+    Ldloc          19
+L00575:
+    CallExtern     E0500 argc=2  # System.Boolean Assets.Scripts.GameSystem.CSkinInfo::IsAwakeSkin(System.UInt32, System.UInt32)
+L00576:
+    Ldc_I4         0
+L00577:
+    Ceq            0
+L00578:
+    Br             L00580
+L00579:
+    Ldc_I4         1
+L00580:
+    Stloc          43
+L00581:
+    Ldloc          43
+L00582:
+    Brtrue         L00615
+L00583:
+    Ldloc          23
+L00584:
+    CallExtern     E0481 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ConfigId()
+L00585:
+    Ldloc          19
+L00586:
+    Ldloca         28
+L00587:
+    CallExtern     E0501 argc=3  # System.UInt32 Assets.Scripts.GameSystem.AwakeSkinHelper::GetAwakeSkinUnlockFeatures(System.UInt32, System.UInt32, System.UInt32[]&)
+L00588:
+    Stloc          29
+L00589:
+    Ldloc          29
+L00590:
+    Ldc_I4         0
+L00591:
+    Ceq            0
+L00592:
+    Stloc          43
+L00593:
+    Ldloc          43
+L00594:
+    Brtrue         L00615
+L00595:
+    Ldloc          29
+L00596:
+    Ldc_I4         5
+L00597:
+    Bne_Un         L00602
+L00598:
+    Ldstr          S00164  # "UnlockEvo5"
+L00599:
+    Ldc_I4         1
+L00600:
+    CallExtern     E0012 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
+L00601:
+    Brtrue         L00604
+L00602:
+    Ldloc          29
+L00603:
+    Br             L00605
+L00604:
+    Ldc_I4         6
+L00605:
+    Stloc          30
+L00606:
+    Ldloc          27
+L00607:
+    Ldloc          23
+L00608:
+    CallExtern     E0481 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ConfigId()
+L00609:
+    Ldloc          19
+L00610:
+    Ldc_I4         1
+L00611:
+    Ldloc          30
+L00612:
+    Ldloc          28
+L00613:
+    CallExtern     E0502 argc=6  # System.String Assets.Scripts.GameSystem.AwakeSkinHelper::GetAwakenReplacePrefab(System.String, System.UInt32, System.Int32, Assets.Scripts.GameLogic.enHeroPrefabType, System.UInt32, System.UInt32[])
+L00614:
+    Stloc          27
+L00615:
+    Ldloc          27
+L00616:
+    CallExtern     E0076 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00617:
+    Ldc_I4         0
+L00618:
+    Ceq            0
+L00619:
+    Stloc          43
+L00620:
+    Ldloc          43
+L00621:
+    Brtrue         L00625
+L00622:
+    Ldstr          S00163  # "Prefab rong"
+L00623:
+    Newobj         E0477 argc=1  # System.Void System.InvalidOperationException::.ctor(System.String)
+L00624:
+    Throw          0
+L00625:
+    Ldc_I4         5
+L00626:
+    Newarr         T0004  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00627:
+    Stloc          45
+L00628:
+    Ldloc          45
+L00629:
+    Ldc_I4         0
+L00630:
+    Ldstr          S00018  # "iFix.RuntimeSkin.Request.v1."
+L00631:
+    Stelem_Ref     0
+L00632:
+    Ldloc          45
+L00633:
+    Ldc_I4         1
+L00634:
+    Ldloc          23
+L00635:
+    CallExtern     E0503 argc=1  # System.UInt32 Kyrios.Actor.ActorLinker::get_ObjID()
+L00636:
+    Stloc          47
+L00637:
+    Ldloca         47
+L00638:
+    CallExtern     E0106 argc=1  # System.String System.UInt32::ToString()
+L00639:
+    Stelem_Ref     0
+L00640:
+    Ldloc          45
+L00641:
+    Ldc_I4         2
+L00642:
+    Ldstr          S00002  # "."
+L00643:
+    Stelem_Ref     0
+L00644:
+    Ldloc          45
+L00645:
+    Ldc_I4         3
+L00646:
+    Ldloca         22
+L00647:
+    Ldflda         F0131  # System.UInt32 PoolObjHandle`1<Kyrios.Actor.ActorLinker>::_handleSeq
+L00648:
+    CallExtern     E0106 argc=1  # System.String System.UInt32::ToString()
+L00649:
+    Stelem_Ref     0
+L00650:
+    Ldloc          45
+L00651:
+    Ldc_I4         4
+L00652:
+    Ldstr          S00002  # "."
+L00653:
+    Stelem_Ref     0
+L00654:
+    Ldloc          45
+L00655:
+    CallExtern     E0488 argc=1  # System.String System.String::Concat(System.String[])
+L00656:
+    Stloc          31
+L00657:
+    Ldloc          31
+L00658:
+    Ldloc          27
+L00659:
+    CallExtern     E0011 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00660:
+    Ldloc          19
+L00661:
+    CallExtern     E0017 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00662:
+    Ldloc          31
+L00663:
+    Ldstr          S00190  # "latest"
+L00664:
+    CallExtern     E0011 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00665:
+    Ldloc          27
+L00666:
+    CallExtern     E0504 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00667:
+    CallExtern     E0505 argc=0  # Kyrios.VAGE.ChangeActorMeshDuration+ActorMeshContext ClassObjPool`1<Kyrios.VAGE.ChangeActorMeshDuration+ActorMeshContext>::Get()
+L00668:
+    Stloc          32
+L00669:
+    Ldloc          32
+L00670:
+    Ldloc          22
+L00671:
+    Stfld          F0132  # PoolObjHandle`1<Kyrios.Actor.ActorLinker> Kyrios.VAGE.ChangeActorMeshDuration+ActorMeshContext::srcActor
+L00672:
+    Ldloc          32
+L00673:
+    Ldloc          27
+L00674:
+    Stfld          F0133  # System.String Kyrios.VAGE.ChangeActorMeshDuration+ActorMeshContext::prefabName
+L00675:
+    Ldloc          32
+L00676:
+    Ldc_I4         1
+L00677:
+    Stfld          F0134  # System.Boolean Kyrios.VAGE.ChangeActorMeshDuration+ActorMeshContext::inNeedRefreshTranslucent
+L00678:
+    Ldloc          32
+L00679:
+    Ldc_I4         1
+L00680:
+    Stfld          F0135  # System.Boolean Kyrios.VAGE.ChangeActorMeshDuration+ActorMeshContext::bForceAddAnimEventTrigger
+L00681:
+    CallExtern     E0506 argc=0  # AssetManager Singleton`1<AssetManager>::GetInstance()
+L00682:
+    Stloc          33
+L00683:
+    Ldloc          33
+L00684:
+    CallExtern     E0507 argc=1  # WorkMode AssetManager::GetMode()
+L00685:
+    Ldc_I4         0
+L00686:
+    Ceq            0
+L00687:
+    Ldc_I4         0
+L00688:
+    Ceq            0
+L00689:
+    Stloc          43
+L00690:
+    Ldloc          43
+L00691:
+    Brtrue         L00705
+L00692:
+    Ldloc          32
+L00693:
+    CallExtern     E0508 argc=1  # System.Void PooledClassObjectBase::Release()
+L00694:
+    Ldloc          31
+L00695:
+    Ldloc          27
+L00696:
+    CallExtern     E0011 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00697:
+    CallExtern     E0509 argc=1  # System.Void UnityEngine.PlayerPrefs::DeleteKey(System.String)
+L00698:
+    Ldloc          31
+L00699:
+    Ldstr          S00190  # "latest"
+L00700:
+    CallExtern     E0011 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00701:
+    CallExtern     E0509 argc=1  # System.Void UnityEngine.PlayerPrefs::DeleteKey(System.String)
+L00702:
+    Ldstr          S00119  # "AssetManager dang StopMode"
+L00703:
+    Newobj         E0477 argc=1  # System.Void System.InvalidOperationException::.ctor(System.String)
+L00704:
+    Throw          0
+L00705:
+    Ldloc          33
+L00706:
+    Ldloc          27
+L00707:
+    Ldc_I4         0
+L00708:
+    Ldnull         0
+L00709:
+    Ldftn          649
+L00710:
+    Newobj         E0650 argc=2  # System.Void AssetManager+LoadCallback`1<PooledClassObject>::.ctor(System.Object, System.IntPtr)
+L00711:
+    Ldc_I4         2
+L00712:
+    Ldloc          32
+L00713:
+    Ldc_I4         0
+L00714:
+    CallExtern     E0651 argc=7  # System.UInt32 AssetManager::Load(System.String, ResCore.enResourceType, AssetManager+LoadCallback`1<PooledClassObject>, AssetPriority, PooledClassObject, System.Boolean)
+L00715:
+    Pop            0
+L00716:
+    Br             L00741
+L00717:
+    Nop            0
+L00718:
+    Stloc          18
+L00719:
+    CallExtern     E0485 argc=0  # Assets.Scripts.GameSystem.InBattleMsgMgr Singleton`1<Assets.Scripts.GameSystem.InBattleMsgMgr>::get_instance()
+L00720:
+    Ldfld          F0125  # InBattleInputChat Assets.Scripts.GameSystem.InBattleMsgMgr::m_InputChat
+L00721:
+    Stloc          11
+L00722:
+    Ldloc          11
+L00723:
+    Ldnull         0
+L00724:
+    Ceq            0
+L00725:
+    Stloc          43
+L00726:
+    Ldloc          43
+L00727:
+    Brtrue         L00739
+L00728:
+    Ldloc          11
+L00729:
+    Ldloc          11
+L00730:
+    Ldstr          S00173  # "[skin v4] Loi: "
+L00731:
+    Ldloc          18
+L00732:
+    CallExtern     E0427 argc=1  # System.String System.Exception::get_Message()
+L00733:
+    CallExtern     E0011 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00734:
+    Ldc_I4         0
+L00735:
+    Ldc_I4         0
+L00736:
+    CallExtern     E0489 argc=4  # InBattleInputChat+InBatChatEntity InBattleInputChat::ConstructSystemEnt(System.String, System.Boolean, System.Boolean)
+L00737:
+    Ldc_I4         1
+L00738:
+    CallExtern     E0490 argc=3  # System.Void InBattleInputChat::Add(InBattleInputChat+InBatChatEntity, System.Boolean)
+L00739:
+    Br             L00741
+L00740:
+    Nop            0
+L00741:
+    Br             L01155
+L00742:
+    Ldloc          1
+L00743:
+    Ldstr          S00110  # "/aim on"
+L00744:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00745:
+    Ldc_I4         0
+L00746:
+    Ceq            0
+L00747:
+    Stloc          43
+L00748:
+    Ldloc          43
+L00749:
+    Brtrue         L00753
+L00750:
+    Ldstr          S00021  # "/aim enable"
+L00751:
+    Stloc          1
+L00752:
+    Br             L00763
+L00753:
+    Ldloc          1
+L00754:
+    Ldstr          S00144  # "/aim off"
+L00755:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00756:
+    Ldc_I4         0
+L00757:
+    Ceq            0
+L00758:
+    Stloc          43
+L00759:
+    Ldloc          43
+L00760:
+    Brtrue         L00763
+L00761:
+    Ldstr          S00030  # "/aim disable"
+L00762:
+    Stloc          1
+L00763:
+    Ldnull         0
+L00764:
+    Stloc          34
+L00765:
+    Ldc_I4         -1
+L00766:
+    Stloc          35
+L00767:
+    Ldloc          1
+L00768:
+    Ldstr          S00091  # "/aim target hp"
+L00769:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00770:
+    Brtrue         L00777
+L00771:
+    Ldloc          1
+L00772:
+    Ldstr          S00051  # "/aim hp"
+L00773:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00774:
+    Ldc_I4         0
+L00775:
+    Ceq            0
+L00776:
+    Br             L00778
+L00777:
+    Ldc_I4         0
+L00778:
+    Stloc          43
+L00779:
+    Ldloc          43
+L00780:
+    Brtrue         L00786
+L00781:
+    Ldstr          S00054  # "iFix.AIM.TargetMode.v1"
+L00782:
+    Stloc          34
+L00783:
+    Ldc_I4         0
+L00784:
+    Stloc          35
+L00785:
+    Br             L00899
+L00786:
+    Ldloc          1
+L00787:
+    Ldstr          S00192  # "/aim target percent"
+L00788:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00789:
+    Brtrue         L00796
+L00790:
+    Ldloc          1
+L00791:
+    Ldstr          S00165  # "/aim %"
+L00792:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00793:
+    Ldc_I4         0
+L00794:
+    Ceq            0
+L00795:
+    Br             L00797
+L00796:
+    Ldc_I4         0
+L00797:
+    Stloc          43
+L00798:
+    Ldloc          43
+L00799:
+    Brtrue         L00805
+L00800:
+    Ldstr          S00054  # "iFix.AIM.TargetMode.v1"
+L00801:
+    Stloc          34
+L00802:
+    Ldc_I4         1
+L00803:
+    Stloc          35
+L00804:
+    Br             L00899
+L00805:
+    Ldloc          1
+L00806:
+    Ldstr          S00009  # "/aim target near"
+L00807:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00808:
+    Brtrue         L00815
+L00809:
+    Ldloc          1
+L00810:
+    Ldstr          S00148  # "/aim near"
+L00811:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00812:
+    Ldc_I4         0
+L00813:
+    Ceq            0
+L00814:
+    Br             L00816
+L00815:
+    Ldc_I4         0
+L00816:
+    Stloc          43
+L00817:
+    Ldloc          43
+L00818:
+    Brtrue         L00824
+L00819:
+    Ldstr          S00054  # "iFix.AIM.TargetMode.v1"
+L00820:
+    Stloc          34
+L00821:
+    Ldc_I4         2
+L00822:
+    Stloc          35
+L00823:
+    Br             L00899
+L00824:
+    Ldloc          1
+L00825:
+    Ldstr          S00128  # "/aim target ray"
+L00826:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00827:
+    Brtrue         L00834
+L00828:
+    Ldloc          1
+L00829:
+    Ldstr          S00166  # "/aim ray"
+L00830:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00831:
+    Ldc_I4         0
+L00832:
+    Ceq            0
+L00833:
+    Br             L00835
+L00834:
+    Ldc_I4         0
+L00835:
+    Stloc          43
+L00836:
+    Ldloc          43
+L00837:
+    Brtrue         L00843
+L00838:
+    Ldstr          S00054  # "iFix.AIM.TargetMode.v1"
+L00839:
+    Stloc          34
+L00840:
+    Ldc_I4         3
+L00841:
+    Stloc          35
+L00842:
+    Br             L00899
+L00843:
+    Ldloc          1
+L00844:
+    Ldstr          S00037  # "/aim line off"
+L00845:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00846:
+    Brtrue         L00853
+L00847:
+    Ldloc          1
+L00848:
+    Ldstr          S00070  # "/line off"
+L00849:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00850:
+    Ldc_I4         0
+L00851:
+    Ceq            0
+L00852:
+    Br             L00854
+L00853:
+    Ldc_I4         0
+L00854:
+    Stloc          43
+L00855:
+    Ldloc          43
+L00856:
+    Brtrue         L00862
+L00857:
+    Ldstr          S00137  # "iFix.AIM.DrawMode.v1"
+L00858:
+    Stloc          34
+L00859:
+    Ldc_I4         0
+L00860:
+    Stloc          35
+L00861:
+    Br             L00899
+L00862:
+    Ldloc          1
+L00863:
+    Ldstr          S00001  # "/aim line always"
+L00864:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00865:
+    Brtrue         L00872
+L00866:
+    Ldloc          1
+L00867:
+    Ldstr          S00175  # "/line all"
+L00868:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00869:
+    Ldc_I4         0
+L00870:
+    Ceq            0
+L00871:
+    Br             L00873
+L00872:
+    Ldc_I4         0
+L00873:
+    Stloc          43
+L00874:
+    Ldloc          43
+L00875:
+    Brtrue         L00881
+L00876:
+    Ldstr          S00137  # "iFix.AIM.DrawMode.v1"
+L00877:
+    Stloc          34
+L00878:
+    Ldc_I4         1
+L00879:
+    Stloc          35
+L00880:
+    Br             L00899
+L00881:
+    Ldloc          1
+L00882:
+    Ldstr          S00157  # "/aim line skill"
+L00883:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00884:
+    Brtrue         L00891
+L00885:
+    Ldloc          1
+L00886:
+    Ldstr          S00026  # "/line skill"
+L00887:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00888:
+    Ldc_I4         0
+L00889:
+    Ceq            0
+L00890:
+    Br             L00892
+L00891:
+    Ldc_I4         0
+L00892:
+    Stloc          43
+L00893:
+    Ldloc          43
+L00894:
+    Brtrue         L00899
+L00895:
+    Ldstr          S00137  # "iFix.AIM.DrawMode.v1"
+L00896:
+    Stloc          34
+L00897:
+    Ldc_I4         2
+L00898:
+    Stloc          35
+L00899:
+    Ldloc          34
+L00900:
+    Ldnull         0
+L00901:
+    Ceq            0
+L00902:
+    Stloc          43
+L00903:
+    Ldloc          43
+L00904:
+    Brtrue         L00910
+L00905:
+    Ldloc          34
+L00906:
+    Ldloc          35
+L00907:
+    CallExtern     E0017 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00908:
+    CallExtern     E0018 argc=0  # System.Void UnityEngine.PlayerPrefs::Save()
+L00909:
+    Br             L01155
+L00910:
+    Ldloc          1
+L00911:
+    Ldstr          S00042  # "/line"
+L00912:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00913:
+    Brtrue         L00920
+L00914:
+    Ldloc          1
+L00915:
+    Ldstr          S00017  # "/line "
+L00916:
+    CallExtern     E0472 argc=2  # System.Boolean System.String::StartsWith(System.String)
+L00917:
+    Ldc_I4         0
+L00918:
+    Ceq            0
+L00919:
+    Br             L00921
+L00920:
+    Ldc_I4         0
+L00921:
+    Stloc          43
+L00922:
+    Ldloc          43
+L00923:
+    Brtrue         L00925
+L00924:
+    Br             L01155
+L00925:
+    Ldloc          1
+L00926:
+    Ldstr          S00036  # "/trungtri boss"
+L00927:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00928:
+    Brtrue         L00939
+L00929:
+    Ldloc          1
+L00930:
+    Ldstr          S00079  # "/trungtri buff"
+L00931:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00932:
+    Brtrue         L00939
+L00933:
+    Ldloc          1
+L00934:
+    Ldstr          S00048  # "/trungtri all"
+L00935:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00936:
+    Ldc_I4         0
+L00937:
+    Ceq            0
+L00938:
+    Br             L00940
+L00939:
+    Ldc_I4         0
+L00940:
+    Stloc          43
+L00941:
+    Ldloc          43
+L00942:
+    Brtrue         L00965
+L00943:
+    Ldloc          1
+L00944:
+    Ldstr          S00036  # "/trungtri boss"
+L00945:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00946:
+    Brtrue         L00955
+L00947:
+    Ldloc          1
+L00948:
+    Ldstr          S00079  # "/trungtri buff"
+L00949:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00950:
+    Brtrue         L00953
+L00951:
+    Ldc_I4         0
+L00952:
+    Br             L00954
+L00953:
+    Ldc_I4         2
+L00954:
+    Br             L00956
+L00955:
+    Ldc_I4         1
+L00956:
+    Stloc          36
+L00957:
+    Ldstr          S00154  # "iFix.AutoSmite.TargetMode.v1"
+L00958:
+    Ldloc          36
+L00959:
+    CallExtern     E0017 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00960:
+    Ldstr          S00178  # "iFix.AutoSmite.Enabled.v1"
+L00961:
+    Ldc_I4         1
+L00962:
+    CallExtern     E0017 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00963:
+    CallExtern     E0018 argc=0  # System.Void UnityEngine.PlayerPrefs::Save()
+L00964:
+    Br             L01155
+L00965:
+    Ldc_I4         4
+L00966:
+    Newarr         T0004  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00967:
+    Stloc          45
+L00968:
+    Ldloc          45
+L00969:
+    Ldc_I4         0
+L00970:
+    Ldstr          S00005  # "aim"
+L00971:
+    Stelem_Ref     0
+L00972:
+    Ldloc          45
+L00973:
+    Ldc_I4         1
+L00974:
+    Ldstr          S00132  # "esp"
+L00975:
+    Stelem_Ref     0
+L00976:
+    Ldloc          45
+L00977:
+    Ldc_I4         2
+L00978:
+    Ldstr          S00053  # "trungtri"
+L00979:
+    Stelem_Ref     0
+L00980:
+    Ldloc          45
+L00981:
+    Ldc_I4         3
+L00982:
+    Ldstr          S00085  # "bocpha"
+L00983:
+    Stelem_Ref     0
+L00984:
+    Ldloc          45
+L00985:
+    Stloc          48
+L00986:
+    Ldc_I4         0
+L00987:
+    Stloc          49
+L00988:
+    Br             L01089
+L00989:
+    Ldloc          48
+L00990:
+    Ldloc          49
+L00991:
+    Ldelem_Ref     0
+L00992:
+    Stloc          37
+L00993:
+    Ldstr          S00143  # "/"
+L00994:
+    Ldloc          37
+L00995:
+    CallExtern     E0011 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00996:
+    Stloc          38
+L00997:
+    Ldloc          37
+L00998:
+    Ldstr          S00005  # "aim"
+L00999:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L01000:
+    Brtrue         L01015
+L01001:
+    Ldloc          37
+L01002:
+    Ldstr          S00132  # "esp"
+L01003:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L01004:
+    Brtrue         L01013
+L01005:
+    Ldloc          37
+L01006:
+    Ldstr          S00053  # "trungtri"
+L01007:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L01008:
+    Brtrue         L01011
+L01009:
+    Ldstr          S00022  # "iFix.AutoBP.Enabled.v1"
+L01010:
+    Br             L01012
+L01011:
+    Ldstr          S00178  # "iFix.AutoSmite.Enabled.v1"
+L01012:
+    Br             L01014
+L01013:
+    Ldstr          S00028  # "iFix.ESP.Enabled.v1"
+L01014:
+    Br             L01016
+L01015:
+    Ldstr          S00111  # "iFix.AIM.Enabled.v1"
+L01016:
+    Stloc          39
+L01017:
+    Ldloc          1
+L01018:
+    Ldloc          38
+L01019:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L01020:
+    Brtrue         L01035
+L01021:
+    Ldloc          1
+L01022:
+    Ldloc          38
+L01023:
+    Ldstr          S00120  # " enable"
+L01024:
+    CallExtern     E0011 argc=2  # System.String System.String::Concat(System.String, System.String)
+L01025:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L01026:
+    Brtrue         L01035
+L01027:
+    Ldloc          1
+L01028:
+    Ldloc          38
+L01029:
+    Ldstr          S00059  # " disable"
+L01030:
+    CallExtern     E0011 argc=2  # System.String System.String::Concat(System.String, System.String)
+L01031:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L01032:
+    Ldc_I4         0
+L01033:
+    Ceq            0
+L01034:
+    Br             L01036
+L01035:
+    Ldc_I4         0
+L01036:
+    Stloc          43
+L01037:
+    Ldloc          43
+L01038:
+    Brtrue         L01073
+L01039:
+    Ldloc          1
+L01040:
+    Ldloc          38
+L01041:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L01042:
+    Brtrue         L01053
+L01043:
+    Ldloc          1
+L01044:
+    Ldloc          38
+L01045:
+    Ldstr          S00120  # " enable"
+L01046:
+    CallExtern     E0011 argc=2  # System.String System.String::Concat(System.String, System.String)
+L01047:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L01048:
+    Brtrue         L01051
+L01049:
+    Ldc_I4         0
+L01050:
+    Br             L01052
+L01051:
+    Ldc_I4         1
+L01052:
+    Br             L01066
+L01053:
+    Ldloc          39
+L01054:
+    Ldloc          37
+L01055:
+    Ldstr          S00005  # "aim"
+L01056:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L01057:
+    Brtrue         L01060
+L01058:
+    Ldc_I4         1
+L01059:
+    Br             L01061
+L01060:
+    Ldc_I4         0
+L01061:
+    CallExtern     E0012 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
+L01062:
+    Brfalse        L01065
+L01063:
+    Ldc_I4         0
+L01064:
+    Br             L01066
+L01065:
+    Ldc_I4         1
+L01066:
+    Stloc          40
+L01067:
+    Ldloc          39
+L01068:
+    Ldloc          40
+L01069:
+    CallExtern     E0017 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L01070:
+    CallExtern     E0018 argc=0  # System.Void UnityEngine.PlayerPrefs::Save()
+L01071:
+    Br             L01155
+L01072:
+    Nop            0
+L01073:
+    Ldloc          1
+L01074:
+    Ldloc          38
+L01075:
+    Ldstr          S00142  # " "
+L01076:
+    CallExtern     E0011 argc=2  # System.String System.String::Concat(System.String, System.String)
+L01077:
+    CallExtern     E0472 argc=2  # System.Boolean System.String::StartsWith(System.String)
+L01078:
+    Ldc_I4         0
+L01079:
+    Ceq            0
+L01080:
+    Stloc          43
+L01081:
+    Ldloc          43
+L01082:
+    Brtrue         L01085
+L01083:
+    Br             L01155
+L01084:
+    Nop            0
+L01085:
+    Ldloc          49
+L01086:
+    Ldc_I4         1
+L01087:
+    Add            0
+L01088:
+    Stloc          49
+L01089:
+    Ldloc          49
+L01090:
+    Ldloc          48
+L01091:
+    Ldlen          0
+L01092:
+    Conv_I4        0
+L01093:
+    Clt            0
+L01094:
+    Stloc          43
+L01095:
+    Ldloc          43
+L01096:
+    Brtrue         L00989
+L01097:
+    Ldloc          1
+L01098:
+    Ldstr          S00172  # "/camera"
+L01099:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L01100:
+    Ldc_I4         0
+L01101:
+    Ceq            0
+L01102:
+    Stloc          43
+L01103:
+    Ldloc          43
+L01104:
+    Brtrue         L01106
+L01105:
+    Br             L01155
+L01106:
+    Ldloc          1
+L01107:
+    Ldstr          S00080  # "/camera "
+L01108:
+    CallExtern     E0472 argc=2  # System.Boolean System.String::StartsWith(System.String)
+L01109:
+    Ldc_I4         0
+L01110:
+    Ceq            0
+L01111:
+    Stloc          43
+L01112:
+    Ldloc          43
+L01113:
+    Brtrue         L01153
+L01114:
+    Ldloc          1
+L01115:
+    Ldc_I4         8
+L01116:
+    CallExtern     E0474 argc=2  # System.String System.String::Substring(System.Int32)
+L01117:
+    Ldc_I4         231
+L01118:
+    CallExtern     E0475 argc=0  # System.Globalization.CultureInfo System.Globalization.CultureInfo::get_InvariantCulture()
+L01119:
+    Ldloca         41
+L01120:
+    CallExtern     E0652 argc=4  # System.Boolean System.Single::TryParse(System.String, System.Globalization.NumberStyles, System.IFormatProvider, System.Single&)
+L01121:
+    Brfalse        L01132
+L01122:
+    Ldloc          41
+L01123:
+    CallExtern     E0653 argc=1  # System.Boolean System.Single::IsNaN(System.Single)
+L01124:
+    Brtrue         L01132
+L01125:
+    Ldloc          41
+L01126:
+    Ldc_R4         bits=0x3f000000  # Giá trị float: 0.5
+L01127:
+    Blt_Un         L01132
+L01128:
+    Ldloc          41
+L01129:
+    Ldc_R4         bits=0x40a00000  # Giá trị float: 5.0
+L01130:
+    Cgt_Un         0
+L01131:
+    Br             L01133
+L01132:
+    Ldc_I4         1
+L01133:
+    Stloc          43
+L01134:
+    Ldloc          43
+L01135:
+    Brtrue         L01152
+L01136:
+    Ldstr          S00040  # "iFix.Camera.Zoom.v1"
+L01137:
+    Ldloc          41
+L01138:
+    CallExtern     E0654 argc=2  # System.Void UnityEngine.PlayerPrefs::SetFloat(System.String, System.Single)
+L01139:
+    CallExtern     E0018 argc=0  # System.Void UnityEngine.PlayerPrefs::Save()
+L01140:
+    CallExtern     E0454 argc=0  # CameraSystem MonoSingleton`1<CameraSystem>::GetInstance()
+L01141:
+    Stloc          42
+L01142:
+    Ldloc          42
+L01143:
+    Ldnull         0
+L01144:
+    CallExtern     E0024 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L01145:
+    Ldc_I4         0
+L01146:
+    Ceq            0
+L01147:
+    Stloc          43
+L01148:
+    Ldloc          43
+L01149:
+    Brtrue         L01152
+L01150:
+    Ldloc          42
+L01151:
+    CallExtern     E0655 argc=1  # System.Void CameraSystem::OnCameraHeightChanged()
+L01152:
+    Br             L01155
+L01153:
+    Ldloc          0
+L01154:
+    CallExtern     E0656 argc=1  # System.Void Kyrios.KyriosFramework::PushMsg(NucleusDrive.Share.MsgV2LPipeCmd)
+L01155:
+    Ret            0
+L01156:
+.end

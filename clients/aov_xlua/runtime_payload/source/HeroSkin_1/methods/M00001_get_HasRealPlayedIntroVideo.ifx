@@ -1,0 +1,130 @@
+# HeroSkin_1 · VM 1 · tên vai trò tổng hợp: get_HasRealPlayedIntroVideo
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Boolean Assets.Scripts.GameSystem.CLiveEventSystem::get_HasRealPlayedIntroVideo()
+.function M00001
+
+L00000:
+    StackSpace     locals=4 stack=3
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldstr          S00060  # "LobbyLiveEventVideo.ForcePlayed"
+L00003:
+    Ldc_I4         0
+L00004:
+    Ldc_I4         0
+L00005:
+    CallExtern     E0004 argc=3  # System.Boolean bq.ccs::get_settings_value_bool(System.String, System.Boolean, System.Boolean)
+L00006:
+    Brfalse        L00013
+L00007:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00008:
+    Ldstr          S00093  # "[LiveEvent] HasPlayedIntroVideo: force played by cloud ctrl"
+L00009:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00010:
+    Pop            0
+L00011:
+    Ldc_I4         1
+L00012:
+    Ret            1
+L00013:
+    CallExtern     E0005 argc=0  # Assets.Scripts.GameSystem.CRoleInfoManager Singleton`1<Assets.Scripts.GameSystem.CRoleInfoManager>::GetInstance()
+L00014:
+    CallExtern     E0006 argc=1  # Assets.Scripts.GameSystem.CRoleInfo Assets.Scripts.GameSystem.CRoleInfoManager::GetMasterRoleInfo()
+L00015:
+    Stloc          0
+L00016:
+    Ldloc          0
+L00017:
+    Brtrue         L00024
+L00018:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00019:
+    Ldstr          S00049  # "[LiveEvent] HasPlayedIntroVideo: roleInfo is null, return false"
+L00020:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00021:
+    Pop            0
+L00022:
+    Ldc_I4         0
+L00023:
+    Ret            1
+L00024:
+    Ldstr          S00153  # "LiveEventSystem.UseServerPlayedFlag"
+L00025:
+    Ldc_I4         0
+L00026:
+    Ldc_I4         0
+L00027:
+    CallExtern     E0004 argc=3  # System.Boolean bq.ccs::get_settings_value_bool(System.String, System.Boolean, System.Boolean)
+L00028:
+    Brfalse        L00041
+L00029:
+    Ldloc          0
+L00030:
+    Ldc_I4         180
+L00031:
+    CallExtern     E0007 argc=2  # System.Boolean Assets.Scripts.GameSystem.CRoleInfo::IsClientBitsSet(System.Int32)
+L00032:
+    Stloc          2
+L00033:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00034:
+    Ldstr          S00096  # "[LiveEvent][IFix] HasRealPlayedIntroVideo: server bits played={0}"
+L00035:
+    Ldloc          2
+L00036:
+    CallExtern     E0008 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Boolean)
+L00037:
+    CallExtern     E0009 argc=3  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper)
+L00038:
+    Pop            0
+L00039:
+    Ldloc          2
+L00040:
+    Ret            1
+L00041:
+    Ldloc          0
+L00042:
+    Callvirt       M00002 argc=1  # Helper
+L00043:
+    Stloc          3
+L00044:
+    Ldloca         3
+L00045:
+    CallExtern     E0010 argc=1  # System.String System.UInt64::ToString()
+L00046:
+    Ldstr          S00033  # "_LiveEventVideo_Anniversary10"
+L00047:
+    CallExtern     E0011 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00048:
+    Ldc_I4         0
+L00049:
+    CallExtern     E0012 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
+L00050:
+    Ldc_I4         0
+L00051:
+    Cgt_Un         0
+L00052:
+    Stloc          1
+L00053:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00054:
+    Ldstr          S00065  # "[LiveEvent][IFix] HasRealPlayedIntroVideo: local prefs played={0}"
+L00055:
+    Ldloc          1
+L00056:
+    CallExtern     E0008 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Boolean)
+L00057:
+    CallExtern     E0009 argc=3  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper)
+L00058:
+    Pop            0
+L00059:
+    Ldloc          1
+L00060:
+    Ret            1
+L00061:
+.end

@@ -1,50 +1,94 @@
-# AOV XLua client v13 — backend module riêng
+# Liên Quân .5013 v14 — source dựng lại và runtime menu
 
-**Lỗi đã xác nhận:** v13 xác thực key thành công rồi chỉ đóng GUI key và
-hiện thông báo; chưa nạp menu tính năng AOV. Câu `Đã mở NVHMOD` không chứng
-minh có menu. Cần source/payload Lua/IFix server gốc để nối phần còn thiếu.
-Chưa có bản sửa menu; xem báo cáo `known-menu-issue.json`.
+Target: `com.garena.game.kgvn`, iOS arm64, build `1.64.1.1810130`, Unity `2022.3.5f1`.
+ABI `aov-xlua-5013-v1`; backend NVHMOD `/api/aov/v1/auth/*` riêng với DFM.
 
-Target: com.garena.game.kgvn, iOS arm64, build 1.64.1.1810130.
-ABI: `aov-xlua-5013-v1`. Cần server module `src/aov_xlua.mjs` trong repo NVHMOD.
+V14 nối xác thực có chữ ký → bộ nạp VM18 gốc → hai module IFix → kiểm tra
+widget/font trước khi đóng bảng key. V13 chỉ xác thực và chưa nạp menu.
+Nếu nạp lỗi hoặc quá 15 giây chưa đủ widget, trả lỗi và gỡ runtime, khôi phục
+hai patch gốc. Không dùng thông báo thành công để kết luận menu đã mở.
 
-V13 giữ bảng login gốc, tách client AOV khỏi DFM. API `/api/aov/v1/auth/*` dùng GET/header JSON cho WebRequest gốc; key và token không đặt trong URL. SDK chỉ chấp nhận claim ký game=aov, đúng ABI/release/hash/nonce/device/time. ID cài đặt riêng AOV1_… và Unity native hash khi lấy được ID hợp lệ.
+## Nguồn và độ đầy đủ
 
-Không còn đọc input `_G` qua DoString hoặc LuaFunction.Call/userdata. Native request, async và stream nằm trong một virtual static Object[] slot IFix. Slot/constructor/opcode được đối chiếu native trong auth/native-runtime-evidence.json; các extern mới được ghi ở native-http-proof/resolution. Output chỉ là Lua chuỗi được escape bằng helper gốc; không trả object C# sang Lua. PlayerPrefs chỉ giữ trace/loại exception, không lưu key/token/body.
+| Vị trí | Nội dung và nguồn |
+|---|---|
+| `inputs/original.5013` | File người dùng gửi, SHA256 `38acf5517d64f077b90f221c348bbb4c28d6ed0412f032ae10db865d2833d67e` |
+| `baseline/source/` | IFix có nhãn, Lua và QuickJS bytecode của sáu tài nguyên gốc; dựng lại trùng từng byte |
+| `baseline/reading/` | C# để đọc và bảng lệnh QuickJS; không phải source C#/JS cấp cao gốc có thể biên dịch |
+| `recovery/original_runtime.py` | Giao thức gốc dựng thành Python dễ đọc: RSA/HMAC, KRX1/AES, chia vùng và thứ tự nạp |
+| `runtime_payload/source/` | IFix có nhãn để sửa/build, nhập từ `LQFullMenu34.bytes` trong repo Bola của chủ |
+| `runtime_payload/reference/Menu34Full.cs` | C# menu của chủ để đọc/đối chiếu; không phải đầu vào compiler của project này |
+| `auth/` | Lua/Python cho NVHMOD, HTTP native, nạp/gỡ menu và kiểm tra GUI |
+| `source/` | Snapshot tài nguyên sau khi sinh client; không sửa trực tiếp phần sinh tự động của HS4 |
 
-Chỉ HeroSkin_4.bytes thay đổi. Năm tài nguyên còn lại trùng gốc. VM36 dựng GUI giữ nguyên. Client AOV không dùng channel/menu runtime của DFM.
+**Chưa lấy lại được payload menu mà server cũ trả.** V14 dùng bộ nạp gốc và
+runtime LQFull/Menu34 của chủ; chưa chứng minh giống menu remote gốc 100%.
+Menu34 có hai tab còn placeholder, nền phẳng thay bộ sprite gốc. QuickJS giữ
+bytecode và bảng lệnh đủ để dựng lại; chưa có toàn bộ JS cấp cao tương đương.
 
-## Build
+Kiểm toán gốc xác thực GCM, dựng đúng cả sáu tài nguyên, 95 method IFix,
+26 Lua source và 169 module QuickJS/2.878 function. Không có trailer IFix
+chưa phân loại. Xem `recovery/evidence/original-coverage.json`.
+Runtime nhập có 74 method/47 hook; 1.030 extern và toàn bộ hook/field đã
+phân giải với metadata build đích. Bỏ hook `IsAtMyTeam` để tránh đưa lại lỗi
+banner, đổi font built-in sang `LegacyRuntime.ttf` theo Unity 2022.
 
-Python3.12 + Java21; dependencies pin trong requirements.txt; Lua5.3.6 source và unluac1.2.3.569 kèm theo.
+## Build và sửa source
+
+Python 3.12, Java 21, make/C compiler; dependency pin trong `requirements.txt`.
+Lua 5.3.6 và unluac 1.2.3.569 đi kèm. Chạy từ thư mục này:
 
 ```sh
 python3 -m pip install -r requirements.txt
 make -C vendor/lua-5.3.6/src generic
-python3 -m unittest discover -s auth/tests -p 'test_*.py' -v
-python3 -m unittest discover -s baseline/tests -p 'test_*.py' -v
-python3 -m unittest discover -s baseline/tools -p 'test_codec5013.py' -v
-python3 build.py --output /path/to/AOV-v13.5013
+python3 auth/build_login_patch.py
+python3 -m unittest discover -s auth/tests -p 'test_*.py' -q
+python3 -m unittest discover -s recovery/tests -p 'test_*.py' -q
+python3 -m unittest discover -s baseline/tests -p 'test_*.py' -q
+python3 -m unittest discover -s baseline/tools -p 'test_codec5013.py' -q
+python3 build.py --output /path/to/AOV-v14.5013
 ```
 
-Build hỏi mật khẩu gói. Sửa auth core phải regenerate bằng `python3 auth/build_login_patch.py` rồi kiểm tra/đăng ký release mới.
+Build hỏi mật khẩu gói; giữ mật khẩu gốc `bannei.ai.vn`. Chỉ dữ liệu và digest
+`HeroSkin_4.bytes` thay đổi; năm tài nguyên còn lại giữ đúng gốc. GUI constructor
+VM36 giữ nguyên. Đầu ra được giải mã/xác thực và đối chiếu lại ngay sau build.
 
-Tích hợp module server cục bộ:
+Sửa login/vòng đời trong `auth/*.lua` hoặc generator Python. Sửa menu/logic trong
+`runtime_payload/source/*/methods/*.ifx` và `strings/`, rồi chạy:
+
+```sh
+python3 runtime_payload/accept_source_edits.py
+python3 auth/build_login_patch.py
+```
+
+Tool kiểm tra CFG/stack và cấm thay native binding chưa đối chiếu lại. Mỗi thay
+core tạo release/hash mới, cần đăng ký trên backend trước khi thử thiết bị.
+Xem `runtime_payload/README_VI.md` để nhập và đối chiếu lại module từ binary.
+
+Tích hợp cục bộ với repo server, dùng Worker/D1 thật và license test riêng:
 
 ```sh
 python3 auth/local_integration.py --server-root /path/to/Hi-u-Deltalua
 ```
 
-Script dùng Worker/D1 thật ở loopback và key test riêng. Native IFix được interpreter diễn giải, API C# mô phỏng; output Lua chạy bằng interpreter Lua5.3. Không gọi đây là test Unity/iPad.
+Đăng ký release và smoke server hiện có, không deploy Worker:
 
-Sau khi server mới đã deploy, chạy `auth/smoke_aov.py --owner-backup /path/to/private-backup.zip --lua /path/to/lua53`. Script kiểm tra config/ABI/public key trước khi đăng ký release, khóa key test và logout admin sau kiểm tra. Không có backup/private signing key/OAuth token trong client source.
+```sh
+python3 auth/smoke_aov.py --owner-backup /path/to/private-backup.zip --lua vendor/lua-5.3.6/src/lua
+```
 
-## Giới hạn
+Client source không chứa mật khẩu admin, key thật, private signing key hoặc
+OAuth token. Key smoke được khóa và admin logout sau kiểm tra. Không đổi DFM.
 
-Server đã deploy module AOV, version `c1ba4206-e4b8-48f1-91f5-dd41dd8b2333`; release v13 đã đăng ký. Smoke production đã qua login/chữ ký, đổi key, refresh và revoke; DFM stable V20.10 giữ nguyên. Xem verification.json, deployment.json và auth/production-smoke-report.json. Người dùng báo đã thấy thông báo kích hoạt trên thiết bị nhưng không có menu sau OK. V13 hiện chỉ xác minh luồng auth; chưa có luồng nạp menu và chưa có bản sửa menu.
+## Kiểm chứng và thử iPad
 
-Preflight trước deploy: Python urllib mặc định nhận Cloudflare 403/1010; User-Agent ứng dụng `NVHMOD-AOV-XLua/1.0` nhận JSON 404 của Worker khi chưa có module. Sau deploy, cùng công cụ đi hết AOV API trên HTTPS. Metadata game không có `HttpWebRequest.set_UserAgent`, nên không thêm extern thiếu; kết nối edge từ WebRequest native phải xác minh trên thiết bị.
+Kết quả cụ thể ở `verification.json`, `deployment.json` và report `auth/`.
+77 unit test và tích hợp Worker/D1 đã qua. IFix được interpreter diễn giải;
+API C#/Unity và frame dựng widget còn mô phỏng. **V14 chưa thử trên iPad**;
+không coi các kiểm tra này là xác nhận ESP/AIM/skin hay UI thật hoạt động.
 
-Code source thật ở source/IFix và auth/*.lua/*.py. baseline/reading/CSharp chỉ là góc nhìn để đọc, không phải source C# gốc compilable. Phần Lua tính năng server cũ từng tải về không có trong đầu vào, chưa khôi phục.
-
-Đóng hẳn game trước khi nhập gói. Mật khẩu gói giữ nguyên. Mã mới có prefix NVH-AOV-*; nếu lỗi cần lưu nguyên dòng mã/loại exception. Không gửi key/token trong log.
+Đóng hẳn game trước khi nhập candidate đúng build và giữ bản gốc để quay lại.
+Vào sảnh → nhập key NVHMOD → đợi đủ menu → mở/đóng menu, đổi cảnh, đăng xuất.
+Nếu lỗi, ghi nguyên mã `NVH-MENU-*`/`NVH-AOV-*` và thời điểm; không gửi key/token.
+Không xóa toàn bộ dữ liệu game. Trở lại gói gốc và khởi động lại game là cách
+rollback bên ngoài khi native runtime bị lỗi.

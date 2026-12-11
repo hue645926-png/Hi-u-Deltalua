@@ -13,6 +13,27 @@ class NativeVM(StartupVM):
   sig=json.loads((ROOT/'source/IFix/HeroSkin_4/resolved-signatures.json').read_text())['methods']
   super().__init__(patch,sig)
   self.on_send=on_send;self.handles=[];self.prefs={};self.scripts=[];self.fail=None;self.game_messages=[]
+  self.loaded_modules={};self.menu_events=[];self.menu_fail_once=False
+  self.menu_authorized=True
+ def register_module(self,raw):
+  from verify_swift_logic import lqmb_parse
+  module=lqmb_parse(bytes(raw));assembly=module['bridge'].split(',')[1].strip()
+  self.loaded_modules[assembly]=bytes(raw);self.menu_events.append(('load',assembly))
+ def run(self,bid,args,limit=1000000):
+  if bid==18:
+   import sys
+   sys.path.insert(0,str(ROOT/'recovery/tests'))
+   from vm_oracle import OriginalVM
+   model=OriginalVM();original_external=model.external
+   def external(index,values):
+    method=model.signatures[index]
+    if method['owner']=='IFix.Core.PatchManager'and method['name']=='Load':
+     if self.menu_fail_once:self.menu_fail_once=False;raise ManagedError('System.InvalidOperationException')
+     self.register_module(values[0].values['bytes'])
+    return original_external(index,values)
+   model.external=external
+   return model.run(bid,args,limit)
+  return super().run(bid,args,limit)
  def initial_locals(self,count):return [object()for _ in range(count)]
  def exception_matches(self,h,e):return h[1]!=42 or e.native_type=='System.Net.WebException'
  def cast(self,value,index):
@@ -37,9 +58,14 @@ class NativeVM(StartupVM):
    if name=='ToString':return args[0].get()if isinstance(args[0],Ref)else args[0]
   if owner=='XLua.LuaEnv'and name=='DoString':
    code=bytes(args[1]).decode()
-   assert code.startswith("rawset(_G,'NVH_AOV_RESULT',"),'No Lua reads, returned functions or userdata allowed'
+   assert code.startswith(("rawset(_G,'NVH_AOV_RESULT',","rawset(_G,'NVH_AOV_MENU_RESULT',","do local c=rawget(_G,'NVH_AOV_AUTH');")),'No returned C# objects or userdata allowed'
    self.scripts.append({'source':code,'chunk':args[2]});return None
   assert not owner.startswith('XLua.LuaFunction')
+  if owner=='System.Convert'and name=='FromBase64String':return list(base64.b64decode(args[0],validate=True))
+  if owner=='System.Type'and name=='get_Assembly':return args[0].split(',')[1].strip()
+  if owner=='IFix.Core.PatchManager':
+   if name=='Unload':self.loaded_modules.pop(args[0],None);self.menu_events.append(('unload',args[0]));return None
+   if name=='Load':self.register_module(args[0].data);return object()
   if owner=='Assets.Scripts.GameSystem.CChatNetUT'and name=='Send_Lobby_Chat':self.game_messages.append(args[0]);return None
   if owner=='System.Net.WebRequest':
    if name=='Create':
@@ -75,7 +101,7 @@ class NativeVM(StartupVM):
    if name=='Write':args[0].data.extend(args[1][args[2]:args[2]+args[3]]);return None
   if owner=='System.IO.MemoryStream':
    if name=='.ctor':
-    h=Handle('memory');h.data=bytearray();self.handles.append(h);return h
+    h=Handle('memory');h.data=bytearray(args[0])if args else bytearray();self.handles.append(h);return h
    if name=='get_Length':return len(args[0].data)
    if name=='ToArray':return list(args[0].data)
    if name=='Write':args[0].data.extend(args[1][args[2]:args[2]+args[3]]);return None
@@ -87,11 +113,18 @@ class NativeVM(StartupVM):
   assert not self.game_messages,'Private payload must never be sent to game chat'
   return {'scripts':self.scripts,'trace':self.prefs.get('NVHMOD.AOV.http.trace',''),'error':self.prefs.get('NVHMOD.AOV.http.error','')}
  def rpc(self,data):return self.step(data['operation'],data['payload'])
- def parse(self,packet):
+ def menu_rpc(self,data):
+  self.scripts=[];self.prefs.pop('NVHMOD.AOV.menu.error',None)
+  self.run(42,[object(),'/__nvh_aov_menu_v1:'+data['operation']])
+  assert not self.game_messages
+  return {'scripts':self.scripts,'error':self.prefs.get('NVHMOD.AOV.menu.error','')}
+ def parse(self,packet,global_name='NVH_AOV_RESULT'):
   # Execute the EXACT generated output chunk in real Lua. No mock publisher.
   code="local J=dofile("+json.dumps(str(ROOT/'auth/vendor/json.lua'))+");"
+  if global_name=='NVH_AOV_MENU_RESULT':code+='NVH_AOV_AUTH={isAuthorized=function()return '+('true'if self.menu_authorized else'false')+' end};'
   code+=''.join(x['source']+'\n'for x in packet['scripts'])
-  code+='print(J.encode(NVH_AOV_RESULT))'
+  assert global_name in ('NVH_AOV_RESULT','NVH_AOV_MENU_RESULT')
+  code+='print(J.encode('+global_name+'))'
   p=subprocess.run([str(ROOT/'vendor/lua-5.3.6/src/lua'),'-'],input=code,text=True,capture_output=True,timeout=5)
   assert p.returncode==0,p.stderr
   return json.loads(p.stdout)

@@ -1,0 +1,32 @@
+# HeroSkin_1 · VM 0 · tên vai trò tổng hợp: GetHOKDeviceDefaultLevel
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.String com.tencent.pandora.Pandora::GetHOKDeviceDefaultLevel()
+.function M00000
+
+L00000:
+    StackSpace     locals=1 stack=2
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00003:
+    Ldstr          S00129  # "GetHOKDeviceDefaultLevel Fix"
+L00004:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00005:
+    Pop            0
+L00006:
+    CallExtern     E0001 argc=0  # Assets.Scripts.GameSystem.PandoraSys MonoSingleton`1<Assets.Scripts.GameSystem.PandoraSys>::get_instance()
+L00007:
+    CallExtern     E0002 argc=1  # System.Int32 Assets.Scripts.GameSystem.PandoraSys::GetPandoraDeviceLevel()
+L00008:
+    Stloc          0
+L00009:
+    Ldloca         0
+L00010:
+    CallExtern     E0003 argc=1  # System.String System.Int32::ToString()
+L00011:
+    Ret            1
+L00012:
+.end

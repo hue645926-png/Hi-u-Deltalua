@@ -1,0 +1,383 @@
+# HeroSkin_2 · VM 17 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00017
+
+L00000:
+    StackSpace     locals=7 stack=2
+L00001:
+    Ldloca         6
+L00002:
+    Initobj        T0047  # VFactor, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00003:
+    Ldarg          0
+L00004:
+    Ldfld          F0033  # Assets.Scripts.GameLogic.HudComponent3D Kyrios.Actor.ActorLinker::HudControl
+L00005:
+    Stloc          0
+L00006:
+    Ldloc          0
+L00007:
+    Brfalse        L00012
+L00008:
+    Ldloc          0
+L00009:
+    CallExtern     E0178 argc=1  # UnityEngine.GameObject Assets.Scripts.GameLogic.HudComponent3D::get_MapPointerSmall()
+L00010:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00011:
+    Br             L00013
+L00012:
+    Ldc_I4         0
+L00013:
+    Stloc          5
+L00014:
+    Ldloc          5
+L00015:
+    Brtrue         L00017
+L00016:
+    Br             L00187
+L00017:
+    Ldarg          2
+L00018:
+    Brtrue         L00021
+L00019:
+    Ldnull         0
+L00020:
+    Br             L00023
+L00021:
+    Ldloc          0
+L00022:
+    Ldfld          F0034  # Sprite3D Assets.Scripts.GameLogic.HudComponent3D::m_smallHeroHeadSpt3D
+L00023:
+    Stloc          1
+L00024:
+    Ldarg          2
+L00025:
+    Brtrue         L00028
+L00026:
+    Ldnull         0
+L00027:
+    Br             L00030
+L00028:
+    Ldloc          0
+L00029:
+    Ldfld          F0035  # Sprite3D Assets.Scripts.GameLogic.HudComponent3D::m_heroIconBgSpt3D
+L00030:
+    Stloc          2
+L00031:
+    Ldarg          1
+L00032:
+    Ldfld          F0018  # NucleusDrive.Logic.LObjWrapper NucleusDrive.Logic.LActorRoot::ActorControl
+L00033:
+    Brfalse        L00038
+L00034:
+    Ldarg          1
+L00035:
+    Ldfld          F0018  # NucleusDrive.Logic.LObjWrapper NucleusDrive.Logic.LActorRoot::ActorControl
+L00036:
+    CallExtern     E0066 argc=1  # System.Boolean NucleusDrive.Logic.LObjWrapper::get_IsDeadState()
+L00037:
+    Br             L00039
+L00038:
+    Ldc_I4         0
+L00039:
+    Stloc          3
+L00040:
+    Ldloc          3
+L00041:
+    Ldc_I4         0
+L00042:
+    Ceq            0
+L00043:
+    Stloc          5
+L00044:
+    Ldloc          5
+L00045:
+    Brtrue         L00076
+L00046:
+    Ldloc          0
+L00047:
+    Ldc_I4         0
+L00048:
+    Stfld          F0036  # System.Boolean Assets.Scripts.GameLogic.HudComponent3D::m_pointerLogicVisible
+L00049:
+    Ldloc          0
+L00050:
+    CallExtern     E0178 argc=1  # UnityEngine.GameObject Assets.Scripts.GameLogic.HudComponent3D::get_MapPointerSmall()
+L00051:
+    Ldc_I4         0
+L00052:
+    Call           M00004 argc=2  # Helper
+L00053:
+    Ldloc          1
+L00054:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00055:
+    Ldc_I4         0
+L00056:
+    Ceq            0
+L00057:
+    Stloc          5
+L00058:
+    Ldloc          5
+L00059:
+    Brtrue         L00064
+L00060:
+    Ldloc          1
+L00061:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00062:
+    Ldc_I4         0
+L00063:
+    Call           M00004 argc=2  # Helper
+L00064:
+    Ldloc          2
+L00065:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00066:
+    Ldc_I4         0
+L00067:
+    Ceq            0
+L00068:
+    Stloc          5
+L00069:
+    Ldloc          5
+L00070:
+    Brtrue         L00075
+L00071:
+    Ldloc          2
+L00072:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00073:
+    Ldc_I4         0
+L00074:
+    Call           M00004 argc=2  # Helper
+L00075:
+    Br             L00187
+L00076:
+    Ldarg          3
+L00077:
+    Stloc          5
+L00078:
+    Ldloc          5
+L00079:
+    Brtrue         L00115
+L00080:
+    Ldarg          0
+L00081:
+    CallExtern     E0077 argc=1  # System.Boolean Kyrios.Actor.ActorLinker::get_bVisible()
+L00082:
+    Stloc          5
+L00083:
+    Ldloc          5
+L00084:
+    Brtrue         L00114
+L00085:
+    Ldloc          0
+L00086:
+    Ldc_I4         0
+L00087:
+    Stfld          F0036  # System.Boolean Assets.Scripts.GameLogic.HudComponent3D::m_pointerLogicVisible
+L00088:
+    Ldloc          0
+L00089:
+    CallExtern     E0178 argc=1  # UnityEngine.GameObject Assets.Scripts.GameLogic.HudComponent3D::get_MapPointerSmall()
+L00090:
+    Ldc_I4         0
+L00091:
+    Call           M00004 argc=2  # Helper
+L00092:
+    Ldloc          1
+L00093:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00094:
+    Ldc_I4         0
+L00095:
+    Ceq            0
+L00096:
+    Stloc          5
+L00097:
+    Ldloc          5
+L00098:
+    Brtrue         L00103
+L00099:
+    Ldloc          1
+L00100:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00101:
+    Ldc_I4         0
+L00102:
+    Call           M00004 argc=2  # Helper
+L00103:
+    Ldloc          2
+L00104:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00105:
+    Ldc_I4         0
+L00106:
+    Ceq            0
+L00107:
+    Stloc          5
+L00108:
+    Ldloc          5
+L00109:
+    Brtrue         L00114
+L00110:
+    Ldloc          2
+L00111:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00112:
+    Ldc_I4         0
+L00113:
+    Call           M00004 argc=2  # Helper
+L00114:
+    Br             L00187
+L00115:
+    Ldarg          0
+L00116:
+    CallExtern     E0077 argc=1  # System.Boolean Kyrios.Actor.ActorLinker::get_bVisible()
+L00117:
+    Stloc          5
+L00118:
+    Ldloc          5
+L00119:
+    Brtrue         L00158
+L00120:
+    Ldloc          0
+L00121:
+    Ldc_I4         1
+L00122:
+    Stfld          F0036  # System.Boolean Assets.Scripts.GameLogic.HudComponent3D::m_pointerLogicVisible
+L00123:
+    Ldloc          0
+L00124:
+    Ldarg          1
+L00125:
+    CallExtern     E0067 argc=1  # VInt3 NucleusDrive.Logic.LActorRoot::get_location()
+L00126:
+    CallExtern     E0068 argc=1  # UnityEngine.Vector3 VInt3::op_Explicit(VInt3)
+L00127:
+    Stfld          F0037  # UnityEngine.Vector3 Assets.Scripts.GameLogic.HudComponent3D::m_actorPos
+L00128:
+    Ldloc          0
+L00129:
+    Ldloc          0
+L00130:
+    Ldflda         F0037  # UnityEngine.Vector3 Assets.Scripts.GameLogic.HudComponent3D::m_actorPos
+L00131:
+    CallExtern     E0179 argc=2  # System.Void Assets.Scripts.GameLogic.HudComponent3D::UpdatePosInMiniMap(UnityEngine.Vector3&)
+L00132:
+    Ldloc          0
+L00133:
+    CallExtern     E0178 argc=1  # UnityEngine.GameObject Assets.Scripts.GameLogic.HudComponent3D::get_MapPointerSmall()
+L00134:
+    Ldc_I4         1
+L00135:
+    Call           M00004 argc=2  # Helper
+L00136:
+    Ldloc          1
+L00137:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00138:
+    Ldc_I4         0
+L00139:
+    Ceq            0
+L00140:
+    Stloc          5
+L00141:
+    Ldloc          5
+L00142:
+    Brtrue         L00147
+L00143:
+    Ldloc          1
+L00144:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00145:
+    Ldc_I4         1
+L00146:
+    Call           M00004 argc=2  # Helper
+L00147:
+    Ldloc          2
+L00148:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00149:
+    Ldc_I4         0
+L00150:
+    Ceq            0
+L00151:
+    Stloc          5
+L00152:
+    Ldloc          5
+L00153:
+    Brtrue         L00158
+L00154:
+    Ldloc          2
+L00155:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00156:
+    Ldc_I4         1
+L00157:
+    Call           M00004 argc=2  # Helper
+L00158:
+    Ldloc          2
+L00159:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00160:
+    Brfalse        L00166
+L00161:
+    Ldarg          1
+L00162:
+    Ldfld          F0038  # NucleusDrive.Logic.ValuePropertyComponent NucleusDrive.Logic.LActorRoot::ValueComponent
+L00163:
+    Ldnull         0
+L00164:
+    Ceq            0
+L00165:
+    Br             L00167
+L00166:
+    Ldc_I4         1
+L00167:
+    Stloc          5
+L00168:
+    Ldloc          5
+L00169:
+    Brtrue         L00187
+L00170:
+    Ldarg          1
+L00171:
+    Ldfld          F0038  # NucleusDrive.Logic.ValuePropertyComponent NucleusDrive.Logic.LActorRoot::ValueComponent
+L00172:
+    CallExtern     E0180 argc=1  # VFactor NucleusDrive.Logic.ValuePropertyComponent::GetHpRate()
+L00173:
+    Stloc          6
+L00174:
+    Ldloca         6
+L00175:
+    CallExtern     E0181 argc=1  # System.Single VFactor::get_single()
+L00176:
+    Stloc          4
+L00177:
+    Ldloc          2
+L00178:
+    CallExtern     E0182 argc=1  # System.Single Sprite3D::get_fillAmount()
+L00179:
+    Ldloc          4
+L00180:
+    Ceq            0
+L00181:
+    Stloc          5
+L00182:
+    Ldloc          5
+L00183:
+    Brtrue         L00187
+L00184:
+    Ldloc          2
+L00185:
+    Ldloc          4
+L00186:
+    CallExtern     E0183 argc=2  # System.Void Sprite3D::set_fillAmount(System.Single)
+L00187:
+    Ret            0
+L00188:
+.end

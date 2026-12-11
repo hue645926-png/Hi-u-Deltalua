@@ -1,0 +1,134 @@
+# HeroSkin_1 · VM 3 · tên vai trò tổng hợp: FinishIntroVideo
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.CLiveEventSystem::FinishIntroVideo()
+.function M00003
+
+L00000:
+    StackSpace     locals=4 stack=4
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldc_I4         25223
+L00003:
+    CallExtern     E0013 argc=1  # System.Boolean bq.TsHotfixCommonHelper::CheckNeedHot(System.Int32)
+L00004:
+    Brfalse        L00014
+L00005:
+    Ldc_I4         25223
+L00006:
+    Ldloca         1
+L00007:
+    Ldloca         2
+L00008:
+    Ldarg          0
+L00009:
+    CallExtern     E0014 argc=4  # System.Boolean bq.TsHotfixCommonHelper::TryExecuteHotUpdateUnsafe(System.Int32, System.Boolean&, System.Object&, System.Object)
+L00010:
+    Brfalse        L00014
+L00011:
+    Ldloc          1
+L00012:
+    Brfalse        L00014
+L00013:
+    Ret            0
+L00014:
+    CallExtern     E0015 argc=0  # Assets.Scripts.GameSystem.CRoleInfoManager Singleton`1<Assets.Scripts.GameSystem.CRoleInfoManager>::GetInstance()
+L00015:
+    CallExtern     E0006 argc=1  # Assets.Scripts.GameSystem.CRoleInfo Assets.Scripts.GameSystem.CRoleInfoManager::GetMasterRoleInfo()
+L00016:
+    Stloc          0
+L00017:
+    Ldloc          0
+L00018:
+    Brfalse        L00049
+L00019:
+    Ldstr          S00153  # "LiveEventSystem.UseServerPlayedFlag"
+L00020:
+    Ldc_I4         0
+L00021:
+    Ldc_I4         0
+L00022:
+    CallExtern     E0004 argc=3  # System.Boolean bq.ccs::get_settings_value_bool(System.String, System.Boolean, System.Boolean)
+L00023:
+    Brfalse        L00034
+L00024:
+    Ldloc          0
+L00025:
+    Ldc_I4         180
+L00026:
+    Ldc_I4         1
+L00027:
+    Ldc_I4         1
+L00028:
+    CallExtern     E0016 argc=4  # System.Void Assets.Scripts.GameSystem.CRoleInfo::SetClientBits(System.Int32, System.Boolean, System.Boolean)
+L00029:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00030:
+    Ldstr          S00181  # "[LiveEvent][IFix] FinishIntroVideo: persisted played flag to server bits"
+L00031:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00032:
+    Pop            0
+L00033:
+    Br             L00053
+L00034:
+    Ldloc          0
+L00035:
+    Callvirt       M00002 argc=1  # Helper
+L00036:
+    Stloc          3
+L00037:
+    Ldloca         3
+L00038:
+    CallExtern     E0010 argc=1  # System.String System.UInt64::ToString()
+L00039:
+    Ldstr          S00033  # "_LiveEventVideo_Anniversary10"
+L00040:
+    CallExtern     E0011 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00041:
+    Ldc_I4         1
+L00042:
+    CallExtern     E0017 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00043:
+    CallExtern     E0018 argc=0  # System.Void UnityEngine.PlayerPrefs::Save()
+L00044:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00045:
+    Ldstr          S00107  # "[LiveEvent][IFix] FinishIntroVideo: persisted played flag to local prefs"
+L00046:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00047:
+    Pop            0
+L00048:
+    Br             L00053
+L00049:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00050:
+    Ldstr          S00011  # "[LiveEvent] FinishIntroVideo: roleInfo is null, played flag NOT persisted"
+L00051:
+    CallExtern     E0019 argc=2  # System.Boolean bq.log::error(System.String)
+L00052:
+    Pop            0
+L00053:
+    Ldsfld         F0002  # FEvent EventID::LOBBY_INTRO_VIDEO_FINISHED
+L00054:
+    CallExtern     E0020 argc=1  # System.Void FEvent::BroadCastEvent()
+L00055:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00056:
+    Ldstr          S00003  # "[LiveEvent][IFix] FinishIntroVideo done, HasRealPlayedIntroVideo = {0}"
+L00057:
+    Ldarg          0
+L00058:
+    Call           M00001 argc=1  # get_HasRealPlayedIntroVideo
+L00059:
+    CallExtern     E0008 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Boolean)
+L00060:
+    CallExtern     E0009 argc=3  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper)
+L00061:
+    Pop            0
+L00062:
+    Ret            0
+L00063:
+.end

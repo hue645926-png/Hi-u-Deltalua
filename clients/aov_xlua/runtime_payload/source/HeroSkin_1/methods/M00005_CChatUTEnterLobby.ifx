@@ -1,0 +1,86 @@
+# HeroSkin_1 · VM 5 · tên vai trò tổng hợp: CChatUTEnterLobby
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.CLobbySystem::CChatUTEnterLobby()
+.function M00005
+
+L00000:
+    StackSpace     locals=2 stack=9
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldc_I4         21416
+L00003:
+    CallExtern     E0013 argc=1  # System.Boolean bq.TsHotfixCommonHelper::CheckNeedHot(System.Int32)
+L00004:
+    Brfalse        L00014
+L00005:
+    Ldc_I4         21416
+L00006:
+    Ldloca         0
+L00007:
+    Ldloca         1
+L00008:
+    Ldarg          0
+L00009:
+    CallExtern     E0014 argc=4  # System.Boolean bq.TsHotfixCommonHelper::TryExecuteHotUpdateUnsafe(System.Int32, System.Boolean&, System.Object&, System.Object)
+L00010:
+    Brfalse        L00014
+L00011:
+    Ldloc          0
+L00012:
+    Brfalse        L00014
+L00013:
+    Ret            0
+L00014:
+    CallExtern     E0040 argc=0  # Assets.Scripts.GameLogic.GameInput Singleton`1<Assets.Scripts.GameLogic.GameInput>::GetInstance()
+L00015:
+    CallExtern     E0041 argc=1  # System.Void Assets.Scripts.GameLogic.GameInput::ChangeLobbyMode()
+L00016:
+    CallExtern     E0042 argc=0  # Assets.Scripts.GameSystem.IChatController Assets.Scripts.GameSystem.UISys::get_CChatSystem()
+L00017:
+    CallExtern     E0043 argc=1  # System.Void Assets.Scripts.GameSystem.IChatController::CChatUT_EnterLobby()
+L00018:
+    Ldstr          S00188  # "ConnectionRate_isuse"
+L00019:
+    Ldc_I4         1
+L00020:
+    Ldc_I4         0
+L00021:
+    CallExtern     E0004 argc=3  # System.Boolean bq.ccs::get_settings_value_bool(System.String, System.Boolean, System.Boolean)
+L00022:
+    Brfalse        L00038
+L00023:
+    CallExtern     E0044 argc=0  # Assets.Scripts.GameLogic.TLogReport.TLogReportMgr Singleton`1<Assets.Scripts.GameLogic.TLogReport.TLogReportMgr>::get_instance()
+L00024:
+    Ldc_I4         9821
+L00025:
+    Ldstr          S00025  # "ConnectionRate"
+L00026:
+    Ldc_I4         0
+L00027:
+    Conv_I8        0
+L00028:
+    Ldc_I4         0
+L00029:
+    CallExtern     E0045 argc=3  # System.Int64 bq.ccs::get_settings_value_integer(System.String, System.Int64, System.Boolean)
+L00030:
+    Conv_U4        0
+L00031:
+    Ldc_I4         0
+L00032:
+    Ldc_I4         0
+L00033:
+    Ldstr          S00095  # ""
+L00034:
+    Ldstr          S00095  # ""
+L00035:
+    Ldstr          S00095  # ""
+L00036:
+    Ldstr          S00095  # ""
+L00037:
+    CallExtern     E0046 argc=9  # System.Void Assets.Scripts.GameLogic.TLogReport.TLogReportMgr::ReportCustomEvent(Assets.Scripts.GameLogic.TLogReport.TLogReportMgr+TLOG_CLIENT_CUSTOM_EVENT_ID, System.UInt32, System.UInt32, System.UInt32, System.String, System.String, System.String, System.String)
+L00038:
+    Ret            0
+L00039:
+.end

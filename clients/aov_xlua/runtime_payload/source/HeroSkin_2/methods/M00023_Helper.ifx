@@ -1,0 +1,3610 @@
+# HeroSkin_2 · VM 23 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00023
+
+.handler kind=0 type=T0001 try=L00001:L01756 body=L01756:L01759
+L00000:
+    StackSpace     locals=10 stack=2
+L00001:
+    Ldstr          S00081  # "iFix.Banner.v1"
+L00002:
+    Ldc_I4         1
+L00003:
+    CallExtern     E0045 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
+L00004:
+    Ldc_I4         0
+L00005:
+    Ceq            0
+L00006:
+    Stloc          9
+L00007:
+    Ldloc          9
+L00008:
+    Brtrue         L01754
+L00009:
+    Ldarg          0
+L00010:
+    Ldfld          F0046  # System.UInt32 LDataProvider.PlayerBase::PlayerId
+L00011:
+    Ldarg          1
+L00012:
+    Bne_Un         L00019
+L00013:
+    Ldarg          2
+L00014:
+    Ldc_I4         0
+L00015:
+    Cgt            0
+L00016:
+    Ldc_I4         0
+L00017:
+    Ceq            0
+L00018:
+    Br             L00020
+L00019:
+    Ldc_I4         1
+L00020:
+    Stloc          9
+L00021:
+    Ldloc          9
+L00022:
+    Brtrue         L01754
+L00023:
+    CallExtern     E0050 argc=0  # Kyrios.VHostLogic Kyrios.KyriosFramework::get_hostLogic()
+L00024:
+    Stloc          0
+L00025:
+    Ldloc          0
+L00026:
+    Brfalse        L00038
+L00027:
+    Ldloc          0
+L00028:
+    CallExtern     E0059 argc=1  # Assets.Scripts.GameLogic.GameKernal.Player Kyrios.VHostLogic::get_hostPlayer()
+L00029:
+    Brfalse        L00038
+L00030:
+    Ldarg          0
+L00031:
+    Ldfld          F0046  # System.UInt32 LDataProvider.PlayerBase::PlayerId
+L00032:
+    Ldloc          0
+L00033:
+    CallExtern     E0233 argc=1  # System.UInt32 Kyrios.VHostLogic::get_HostPlayerId()
+L00034:
+    Ceq            0
+L00035:
+    Ldc_I4         0
+L00036:
+    Ceq            0
+L00037:
+    Br             L00039
+L00038:
+    Ldc_I4         1
+L00039:
+    Stloc          9
+L00040:
+    Ldloc          9
+L00041:
+    Brtrue         L01754
+L00042:
+    Ldarg          2
+L00043:
+    Stloc          1
+L00044:
+    Ldarg          0
+L00045:
+    Ldfld          F0047  # System.Collections.Generic.List`1<System.UInt32> LDataProvider.PlayerBase::_heroIds
+L00046:
+    Stloc          2
+L00047:
+    Ldloc          2
+L00048:
+    Brfalse        L00055
+L00049:
+    Ldloc          2
+L00050:
+    Ldloc          1
+L00051:
+    CallExtern     E0234 argc=2  # System.Boolean System.Collections.Generic.List`1<System.UInt32>::Contains(System.UInt32)
+L00052:
+    Ldc_I4         0
+L00053:
+    Ceq            0
+L00054:
+    Br             L00056
+L00055:
+    Ldc_I4         1
+L00056:
+    Stloc          9
+L00057:
+    Ldloc          9
+L00058:
+    Brtrue         L01754
+L00059:
+    Ldloc          1
+L00060:
+    CallExtern     E0217 argc=1  # System.UInt32 Assets.Scripts.GameSystem.CSkinInfo::GetWearSkinID(System.UInt32)
+L00061:
+    Stloc          3
+L00062:
+    Ldloc          3
+L00063:
+    Ldc_I4         0
+L00064:
+    Cgt_Un         0
+L00065:
+    Ldc_I4         0
+L00066:
+    Ceq            0
+L00067:
+    Stloc          9
+L00068:
+    Ldloc          9
+L00069:
+    Brtrue         L01754
+L00070:
+    Ldloc          1
+L00071:
+    Ldloc          3
+L00072:
+    CallExtern     E0235 argc=2  # System.UInt32 Assets.Scripts.GameSystem.CSkinInfo::GetHeroSkinID(System.UInt32, System.UInt32)
+L00073:
+    Stloc          4
+L00074:
+    Ldloc          4
+L00075:
+    Ldc_I4         0
+L00076:
+    Cgt_Un         0
+L00077:
+    Ldc_I4         0
+L00078:
+    Ceq            0
+L00079:
+    Stloc          9
+L00080:
+    Ldloc          9
+L00081:
+    Brtrue         L01754
+L00082:
+    Ldc_I4         0
+L00083:
+    Stloc          5
+L00084:
+    Ldc_I4         0
+L00085:
+    Stloc          6
+L00086:
+    Ldloc          4
+L00087:
+    Ldc_I4         14111
+L00088:
+    Ceq            0
+L00089:
+    Ldc_I4         0
+L00090:
+    Ceq            0
+L00091:
+    Stloc          9
+L00092:
+    Ldloc          9
+L00093:
+    Brtrue         L00097
+L00094:
+    Ldc_I4         1
+L00095:
+    Stloc          6
+L00096:
+    Br             L01031
+L00097:
+    Ldloc          4
+L00098:
+    Ldc_I4         15212
+L00099:
+    Ceq            0
+L00100:
+    Ldc_I4         0
+L00101:
+    Ceq            0
+L00102:
+    Stloc          9
+L00103:
+    Ldloc          9
+L00104:
+    Brtrue         L00108
+L00105:
+    Ldc_I4         2
+L00106:
+    Stloc          6
+L00107:
+    Br             L01031
+L00108:
+    Ldloc          4
+L00109:
+    Ldc_I4         19906
+L00110:
+    Ceq            0
+L00111:
+    Ldc_I4         0
+L00112:
+    Ceq            0
+L00113:
+    Stloc          9
+L00114:
+    Ldloc          9
+L00115:
+    Brtrue         L00119
+L00116:
+    Ldc_I4         3
+L00117:
+    Stloc          6
+L00118:
+    Br             L01031
+L00119:
+    Ldloc          4
+L00120:
+    Ldc_I4         11115
+L00121:
+    Ceq            0
+L00122:
+    Ldc_I4         0
+L00123:
+    Ceq            0
+L00124:
+    Stloc          9
+L00125:
+    Ldloc          9
+L00126:
+    Brtrue         L00130
+L00127:
+    Ldc_I4         4
+L00128:
+    Stloc          6
+L00129:
+    Br             L01031
+L00130:
+    Ldloc          4
+L00131:
+    Ldc_I4         11812
+L00132:
+    Ceq            0
+L00133:
+    Ldc_I4         0
+L00134:
+    Ceq            0
+L00135:
+    Stloc          9
+L00136:
+    Ldloc          9
+L00137:
+    Brtrue         L00141
+L00138:
+    Ldc_I4         5
+L00139:
+    Stloc          6
+L00140:
+    Br             L01031
+L00141:
+    Ldloc          4
+L00142:
+    Ldc_I4         11614
+L00143:
+    Ceq            0
+L00144:
+    Ldc_I4         0
+L00145:
+    Ceq            0
+L00146:
+    Stloc          9
+L00147:
+    Ldloc          9
+L00148:
+    Brtrue         L00152
+L00149:
+    Ldc_I4         6
+L00150:
+    Stloc          6
+L00151:
+    Br             L01031
+L00152:
+    Ldloc          4
+L00153:
+    Ldc_I4         11616
+L00154:
+    Ceq            0
+L00155:
+    Ldc_I4         0
+L00156:
+    Ceq            0
+L00157:
+    Stloc          9
+L00158:
+    Ldloc          9
+L00159:
+    Brtrue         L00163
+L00160:
+    Ldc_I4         7
+L00161:
+    Stloc          6
+L00162:
+    Br             L01031
+L00163:
+    Ldloc          4
+L00164:
+    Ldc_I4         15711
+L00165:
+    Ceq            0
+L00166:
+    Ldc_I4         0
+L00167:
+    Ceq            0
+L00168:
+    Stloc          9
+L00169:
+    Ldloc          9
+L00170:
+    Brtrue         L00174
+L00171:
+    Ldc_I4         8
+L00172:
+    Stloc          6
+L00173:
+    Br             L01031
+L00174:
+    Ldloc          4
+L00175:
+    Ldc_I4         19508
+L00176:
+    Ceq            0
+L00177:
+    Ldc_I4         0
+L00178:
+    Ceq            0
+L00179:
+    Stloc          9
+L00180:
+    Ldloc          9
+L00181:
+    Brtrue         L00185
+L00182:
+    Ldc_I4         9
+L00183:
+    Stloc          6
+L00184:
+    Br             L01031
+L00185:
+    Ldloc          4
+L00186:
+    Ldc_I4         15012
+L00187:
+    Ceq            0
+L00188:
+    Ldc_I4         0
+L00189:
+    Ceq            0
+L00190:
+    Stloc          9
+L00191:
+    Ldloc          9
+L00192:
+    Brtrue         L00196
+L00193:
+    Ldc_I4         10
+L00194:
+    Stloc          6
+L00195:
+    Br             L01031
+L00196:
+    Ldloc          4
+L00197:
+    Ldc_I4         13116
+L00198:
+    Ceq            0
+L00199:
+    Ldc_I4         0
+L00200:
+    Ceq            0
+L00201:
+    Stloc          9
+L00202:
+    Ldloc          9
+L00203:
+    Brtrue         L00207
+L00204:
+    Ldc_I4         11
+L00205:
+    Stloc          6
+L00206:
+    Br             L01031
+L00207:
+    Ldloc          4
+L00208:
+    Ldc_I4         13015
+L00209:
+    Ceq            0
+L00210:
+    Ldc_I4         0
+L00211:
+    Ceq            0
+L00212:
+    Stloc          9
+L00213:
+    Ldloc          9
+L00214:
+    Brtrue         L00218
+L00215:
+    Ldc_I4         12
+L00216:
+    Stloc          6
+L00217:
+    Br             L01031
+L00218:
+    Ldloc          4
+L00219:
+    Ldc_I4         15412
+L00220:
+    Ceq            0
+L00221:
+    Ldc_I4         0
+L00222:
+    Ceq            0
+L00223:
+    Stloc          9
+L00224:
+    Ldloc          9
+L00225:
+    Brtrue         L00229
+L00226:
+    Ldc_I4         13
+L00227:
+    Stloc          6
+L00228:
+    Br             L01031
+L00229:
+    Ldloc          4
+L00230:
+    Ldc_I4         52011
+L00231:
+    Ceq            0
+L00232:
+    Ldc_I4         0
+L00233:
+    Ceq            0
+L00234:
+    Stloc          9
+L00235:
+    Ldloc          9
+L00236:
+    Brtrue         L00240
+L00237:
+    Ldc_I4         14
+L00238:
+    Stloc          6
+L00239:
+    Br             L01031
+L00240:
+    Ldloc          4
+L00241:
+    Ldc_I4         15013
+L00242:
+    Ceq            0
+L00243:
+    Ldc_I4         0
+L00244:
+    Ceq            0
+L00245:
+    Stloc          9
+L00246:
+    Ldloc          9
+L00247:
+    Brtrue         L00251
+L00248:
+    Ldc_I4         15
+L00249:
+    Stloc          6
+L00250:
+    Br             L01031
+L00251:
+    Ldloc          4
+L00252:
+    Ldc_I4         54307
+L00253:
+    Ceq            0
+L00254:
+    Ldc_I4         0
+L00255:
+    Ceq            0
+L00256:
+    Stloc          9
+L00257:
+    Ldloc          9
+L00258:
+    Brtrue         L00262
+L00259:
+    Ldc_I4         16
+L00260:
+    Stloc          6
+L00261:
+    Br             L01031
+L00262:
+    Ldloc          4
+L00263:
+    Ldc_I4         15015
+L00264:
+    Ceq            0
+L00265:
+    Ldc_I4         0
+L00266:
+    Ceq            0
+L00267:
+    Stloc          9
+L00268:
+    Ldloc          9
+L00269:
+    Brtrue         L00273
+L00270:
+    Ldc_I4         17
+L00271:
+    Stloc          6
+L00272:
+    Br             L01031
+L00273:
+    Ldloc          4
+L00274:
+    Ldc_I4         10620
+L00275:
+    Ceq            0
+L00276:
+    Ldc_I4         0
+L00277:
+    Ceq            0
+L00278:
+    Stloc          9
+L00279:
+    Ldloc          9
+L00280:
+    Brtrue         L00284
+L00281:
+    Ldc_I4         19
+L00282:
+    Stloc          6
+L00283:
+    Br             L01031
+L00284:
+    Ldloc          4
+L00285:
+    Ldc_I4         13118
+L00286:
+    Ceq            0
+L00287:
+    Ldc_I4         0
+L00288:
+    Ceq            0
+L00289:
+    Stloc          9
+L00290:
+    Ldloc          9
+L00291:
+    Brtrue         L00295
+L00292:
+    Ldc_I4         20
+L00293:
+    Stloc          6
+L00294:
+    Br             L01031
+L00295:
+    Ldloc          4
+L00296:
+    Ldc_I4         51015
+L00297:
+    Ceq            0
+L00298:
+    Ldc_I4         0
+L00299:
+    Ceq            0
+L00300:
+    Stloc          9
+L00301:
+    Ldloc          9
+L00302:
+    Brtrue         L00306
+L00303:
+    Ldc_I4         21
+L00304:
+    Stloc          6
+L00305:
+    Br             L01031
+L00306:
+    Ldloc          4
+L00307:
+    Ldc_I4         59702
+L00308:
+    Ceq            0
+L00309:
+    Ldc_I4         0
+L00310:
+    Ceq            0
+L00311:
+    Stloc          9
+L00312:
+    Ldloc          9
+L00313:
+    Brtrue         L00317
+L00314:
+    Ldc_I4         22
+L00315:
+    Stloc          6
+L00316:
+    Br             L01031
+L00317:
+    Ldloc          4
+L00318:
+    Ldc_I4         19015
+L00319:
+    Ceq            0
+L00320:
+    Ldc_I4         0
+L00321:
+    Ceq            0
+L00322:
+    Stloc          9
+L00323:
+    Ldloc          9
+L00324:
+    Brtrue         L00328
+L00325:
+    Ldc_I4         23
+L00326:
+    Stloc          6
+L00327:
+    Br             L01031
+L00328:
+    Ldloc          4
+L00329:
+    Ldc_I4         13613
+L00330:
+    Ceq            0
+L00331:
+    Ldc_I4         0
+L00332:
+    Ceq            0
+L00333:
+    Stloc          9
+L00334:
+    Ldloc          9
+L00335:
+    Brtrue         L00339
+L00336:
+    Ldc_I4         24
+L00337:
+    Stloc          6
+L00338:
+    Br             L01031
+L00339:
+    Ldloc          4
+L00340:
+    Ldc_I4         13314
+L00341:
+    Ceq            0
+L00342:
+    Ldc_I4         0
+L00343:
+    Ceq            0
+L00344:
+    Stloc          9
+L00345:
+    Ldloc          9
+L00346:
+    Brtrue         L00350
+L00347:
+    Ldc_I4         25
+L00348:
+    Stloc          6
+L00349:
+    Br             L01031
+L00350:
+    Ldloc          4
+L00351:
+    Ldc_I4         11107
+L00352:
+    Ceq            0
+L00353:
+    Ldc_I4         0
+L00354:
+    Ceq            0
+L00355:
+    Stloc          9
+L00356:
+    Ldloc          9
+L00357:
+    Brtrue         L00361
+L00358:
+    Ldc_I4         26
+L00359:
+    Stloc          6
+L00360:
+    Br             L01031
+L00361:
+    Ldloc          4
+L00362:
+    Ldc_I4         52414
+L00363:
+    Ceq            0
+L00364:
+    Ldc_I4         0
+L00365:
+    Ceq            0
+L00366:
+    Stloc          9
+L00367:
+    Ldloc          9
+L00368:
+    Brtrue         L00372
+L00369:
+    Ldc_I4         27
+L00370:
+    Stloc          6
+L00371:
+    Br             L01031
+L00372:
+    Ldloc          4
+L00373:
+    Ldc_I4         59901
+L00374:
+    Ceq            0
+L00375:
+    Ldc_I4         0
+L00376:
+    Ceq            0
+L00377:
+    Stloc          9
+L00378:
+    Ldloc          9
+L00379:
+    Brtrue         L00383
+L00380:
+    Ldc_I4         28
+L00381:
+    Stloc          6
+L00382:
+    Br             L01031
+L00383:
+    Ldloc          4
+L00384:
+    Ldc_I4         59802
+L00385:
+    Ceq            0
+L00386:
+    Ldc_I4         0
+L00387:
+    Ceq            0
+L00388:
+    Stloc          9
+L00389:
+    Ldloc          9
+L00390:
+    Brtrue         L00394
+L00391:
+    Ldc_I4         29
+L00392:
+    Stloc          6
+L00393:
+    Br             L01031
+L00394:
+    Ldloc          4
+L00395:
+    Ldc_I4         10915
+L00396:
+    Ceq            0
+L00397:
+    Ldc_I4         0
+L00398:
+    Ceq            0
+L00399:
+    Stloc          9
+L00400:
+    Ldloc          9
+L00401:
+    Brtrue         L00405
+L00402:
+    Ldc_I4         30
+L00403:
+    Stloc          6
+L00404:
+    Br             L01031
+L00405:
+    Ldloc          4
+L00406:
+    Ldc_I4         15413
+L00407:
+    Ceq            0
+L00408:
+    Ldc_I4         0
+L00409:
+    Ceq            0
+L00410:
+    Stloc          9
+L00411:
+    Ldloc          9
+L00412:
+    Brtrue         L00416
+L00413:
+    Ldc_I4         31
+L00414:
+    Stloc          6
+L00415:
+    Br             L01031
+L00416:
+    Ldloc          4
+L00417:
+    Ldc_I4         50119
+L00418:
+    Ceq            0
+L00419:
+    Ldc_I4         0
+L00420:
+    Ceq            0
+L00421:
+    Stloc          9
+L00422:
+    Ldloc          9
+L00423:
+    Brtrue         L00427
+L00424:
+    Ldc_I4         32
+L00425:
+    Stloc          6
+L00426:
+    Br             L01031
+L00427:
+    Ldloc          4
+L00428:
+    Ldc_I4         11620
+L00429:
+    Ceq            0
+L00430:
+    Ldc_I4         0
+L00431:
+    Ceq            0
+L00432:
+    Stloc          9
+L00433:
+    Ldloc          9
+L00434:
+    Brtrue         L00438
+L00435:
+    Ldc_I4         33
+L00436:
+    Stloc          6
+L00437:
+    Br             L01031
+L00438:
+    Ldloc          4
+L00439:
+    Ldc_I4         11120
+L00440:
+    Ceq            0
+L00441:
+    Ldc_I4         0
+L00442:
+    Ceq            0
+L00443:
+    Stloc          9
+L00444:
+    Ldloc          9
+L00445:
+    Brtrue         L00449
+L00446:
+    Ldc_I4         34
+L00447:
+    Stloc          6
+L00448:
+    Br             L01031
+L00449:
+    Ldloc          4
+L00450:
+    Ldc_I4         13706
+L00451:
+    Ceq            0
+L00452:
+    Ldc_I4         0
+L00453:
+    Ceq            0
+L00454:
+    Stloc          9
+L00455:
+    Ldloc          9
+L00456:
+    Brtrue         L00460
+L00457:
+    Ldc_I4         35
+L00458:
+    Stloc          6
+L00459:
+    Br             L01031
+L00460:
+    Ldloc          4
+L00461:
+    Ldc_I4         10714
+L00462:
+    Ceq            0
+L00463:
+    Ldc_I4         0
+L00464:
+    Ceq            0
+L00465:
+    Stloc          9
+L00466:
+    Ldloc          9
+L00467:
+    Brtrue         L00471
+L00468:
+    Ldc_I4         36
+L00469:
+    Stloc          6
+L00470:
+    Br             L01031
+L00471:
+    Ldloc          4
+L00472:
+    Ldc_I4         52113
+L00473:
+    Ceq            0
+L00474:
+    Ldc_I4         0
+L00475:
+    Ceq            0
+L00476:
+    Stloc          9
+L00477:
+    Ldloc          9
+L00478:
+    Brtrue         L00482
+L00479:
+    Ldc_I4         37
+L00480:
+    Stloc          6
+L00481:
+    Br             L01031
+L00482:
+    Ldloc          4
+L00483:
+    Ldc_I4         50120
+L00484:
+    Ceq            0
+L00485:
+    Ldc_I4         0
+L00486:
+    Ceq            0
+L00487:
+    Stloc          9
+L00488:
+    Ldloc          9
+L00489:
+    Brtrue         L00493
+L00490:
+    Ldc_I4         38
+L00491:
+    Stloc          6
+L00492:
+    Br             L01031
+L00493:
+    Ldloc          4
+L00494:
+    Ldc_I4         54805
+L00495:
+    Ceq            0
+L00496:
+    Ldc_I4         0
+L00497:
+    Ceq            0
+L00498:
+    Stloc          9
+L00499:
+    Ldloc          9
+L00500:
+    Brtrue         L00504
+L00501:
+    Ldc_I4         39
+L00502:
+    Stloc          6
+L00503:
+    Br             L01031
+L00504:
+    Ldloc          4
+L00505:
+    Ldc_I4         19109
+L00506:
+    Ceq            0
+L00507:
+    Ldc_I4         0
+L00508:
+    Ceq            0
+L00509:
+    Stloc          9
+L00510:
+    Ldloc          9
+L00511:
+    Brtrue         L00515
+L00512:
+    Ldc_I4         40
+L00513:
+    Stloc          6
+L00514:
+    Br             L01031
+L00515:
+    Ldloc          4
+L00516:
+    Ldc_I4         17408
+L00517:
+    Ceq            0
+L00518:
+    Ldc_I4         0
+L00519:
+    Ceq            0
+L00520:
+    Stloc          9
+L00521:
+    Ldloc          9
+L00522:
+    Brtrue         L00526
+L00523:
+    Ldc_I4         42
+L00524:
+    Stloc          6
+L00525:
+    Br             L01031
+L00526:
+    Ldloc          4
+L00527:
+    Ldc_I4         12913
+L00528:
+    Ceq            0
+L00529:
+    Ldc_I4         0
+L00530:
+    Ceq            0
+L00531:
+    Stloc          9
+L00532:
+    Ldloc          9
+L00533:
+    Brtrue         L00537
+L00534:
+    Ldc_I4         43
+L00535:
+    Stloc          6
+L00536:
+    Br             L01031
+L00537:
+    Ldloc          4
+L00538:
+    Ldc_I4         50108
+L00539:
+    Ceq            0
+L00540:
+    Ldc_I4         0
+L00541:
+    Ceq            0
+L00542:
+    Stloc          9
+L00543:
+    Ldloc          9
+L00544:
+    Brtrue         L00548
+L00545:
+    Ldc_I4         44
+L00546:
+    Stloc          6
+L00547:
+    Br             L01031
+L00548:
+    Ldloc          4
+L00549:
+    Ldc_I4         11215
+L00550:
+    Ceq            0
+L00551:
+    Ldc_I4         0
+L00552:
+    Ceq            0
+L00553:
+    Stloc          9
+L00554:
+    Ldloc          9
+L00555:
+    Brtrue         L00559
+L00556:
+    Ldc_I4         45
+L00557:
+    Stloc          6
+L00558:
+    Br             L01031
+L00559:
+    Ldloc          4
+L00560:
+    Ldc_I4         13213
+L00561:
+    Ceq            0
+L00562:
+    Ldc_I4         0
+L00563:
+    Ceq            0
+L00564:
+    Stloc          9
+L00565:
+    Ldloc          9
+L00566:
+    Brtrue         L00570
+L00567:
+    Ldc_I4         46
+L00568:
+    Stloc          6
+L00569:
+    Br             L01031
+L00570:
+    Ldloc          4
+L00571:
+    Ldc_I4         15903
+L00572:
+    Ceq            0
+L00573:
+    Ldc_I4         0
+L00574:
+    Ceq            0
+L00575:
+    Stloc          9
+L00576:
+    Ldloc          9
+L00577:
+    Brtrue         L00581
+L00578:
+    Ldc_I4         47
+L00579:
+    Stloc          6
+L00580:
+    Br             L01031
+L00581:
+    Ldloc          4
+L00582:
+    Ldc_I4         54507
+L00583:
+    Ceq            0
+L00584:
+    Ldc_I4         0
+L00585:
+    Ceq            0
+L00586:
+    Stloc          9
+L00587:
+    Ldloc          9
+L00588:
+    Brtrue         L00592
+L00589:
+    Ldc_I4         48
+L00590:
+    Stloc          6
+L00591:
+    Br             L01031
+L00592:
+    Ldloc          4
+L00593:
+    Ldc_I4         52415
+L00594:
+    Ceq            0
+L00595:
+    Ldc_I4         0
+L00596:
+    Ceq            0
+L00597:
+    Stloc          9
+L00598:
+    Ldloc          9
+L00599:
+    Brtrue         L00603
+L00600:
+    Ldc_I4         49
+L00601:
+    Stloc          6
+L00602:
+    Br             L01031
+L00603:
+    Ldloc          4
+L00604:
+    Ldc_I4         52908
+L00605:
+    Ceq            0
+L00606:
+    Ldc_I4         0
+L00607:
+    Ceq            0
+L00608:
+    Stloc          9
+L00609:
+    Ldloc          9
+L00610:
+    Brtrue         L00614
+L00611:
+    Ldc_I4         50
+L00612:
+    Stloc          6
+L00613:
+    Br             L01031
+L00614:
+    Ldloc          4
+L00615:
+    Ldc_I4         15009
+L00616:
+    Ceq            0
+L00617:
+    Ldc_I4         0
+L00618:
+    Ceq            0
+L00619:
+    Stloc          9
+L00620:
+    Ldloc          9
+L00621:
+    Brtrue         L00625
+L00622:
+    Ldc_I4         52
+L00623:
+    Stloc          6
+L00624:
+    Br             L01031
+L00625:
+    Ldloc          4
+L00626:
+    Ldc_I4         19908
+L00627:
+    Ceq            0
+L00628:
+    Ldc_I4         0
+L00629:
+    Ceq            0
+L00630:
+    Stloc          9
+L00631:
+    Ldloc          9
+L00632:
+    Brtrue         L00636
+L00633:
+    Ldc_I4         53
+L00634:
+    Stloc          6
+L00635:
+    Br             L01031
+L00636:
+    Ldloc          4
+L00637:
+    Ldc_I4         53806
+L00638:
+    Ceq            0
+L00639:
+    Ldc_I4         0
+L00640:
+    Ceq            0
+L00641:
+    Stloc          9
+L00642:
+    Ldloc          9
+L00643:
+    Brtrue         L00647
+L00644:
+    Ldc_I4         54
+L00645:
+    Stloc          6
+L00646:
+    Br             L01031
+L00647:
+    Ldloc          4
+L00648:
+    Ldc_I4         52809
+L00649:
+    Ceq            0
+L00650:
+    Ldc_I4         0
+L00651:
+    Ceq            0
+L00652:
+    Stloc          9
+L00653:
+    Ldloc          9
+L00654:
+    Brtrue         L00658
+L00655:
+    Ldc_I4         55
+L00656:
+    Stloc          6
+L00657:
+    Br             L01031
+L00658:
+    Ldloc          4
+L00659:
+    Ldc_I4         59902
+L00660:
+    Ceq            0
+L00661:
+    Ldc_I4         0
+L00662:
+    Ceq            0
+L00663:
+    Stloc          9
+L00664:
+    Ldloc          9
+L00665:
+    Brtrue         L00669
+L00666:
+    Ldc_I4         56
+L00667:
+    Stloc          6
+L00668:
+    Br             L01031
+L00669:
+    Ldloc          4
+L00670:
+    Ldc_I4         10713
+L00671:
+    Ceq            0
+L00672:
+    Ldc_I4         0
+L00673:
+    Ceq            0
+L00674:
+    Stloc          9
+L00675:
+    Ldloc          9
+L00676:
+    Brtrue         L00680
+L00677:
+    Ldc_I4         57
+L00678:
+    Stloc          6
+L00679:
+    Br             L01031
+L00680:
+    Ldloc          4
+L00681:
+    Ldc_I4         16612
+L00682:
+    Ceq            0
+L00683:
+    Ldc_I4         0
+L00684:
+    Ceq            0
+L00685:
+    Stloc          9
+L00686:
+    Ldloc          9
+L00687:
+    Brtrue         L00691
+L00688:
+    Ldc_I4         58
+L00689:
+    Stloc          6
+L00690:
+    Br             L01031
+L00691:
+    Ldloc          4
+L00692:
+    Ldc_I4         14214
+L00693:
+    Ceq            0
+L00694:
+    Ldc_I4         0
+L00695:
+    Ceq            0
+L00696:
+    Stloc          9
+L00697:
+    Ldloc          9
+L00698:
+    Brtrue         L00702
+L00699:
+    Ldc_I4         59
+L00700:
+    Stloc          6
+L00701:
+    Br             L01031
+L00702:
+    Ldloc          4
+L00703:
+    Ldc_I4         54309
+L00704:
+    Ceq            0
+L00705:
+    Ldc_I4         0
+L00706:
+    Ceq            0
+L00707:
+    Stloc          9
+L00708:
+    Ldloc          9
+L00709:
+    Brtrue         L00713
+L00710:
+    Ldc_I4         60
+L00711:
+    Stloc          6
+L00712:
+    Br             L01031
+L00713:
+    Ldloc          4
+L00714:
+    Ldc_I4         10916
+L00715:
+    Ceq            0
+L00716:
+    Ldc_I4         0
+L00717:
+    Ceq            0
+L00718:
+    Stloc          9
+L00719:
+    Ldloc          9
+L00720:
+    Brtrue         L00724
+L00721:
+    Ldc_I4         61
+L00722:
+    Stloc          6
+L00723:
+    Br             L01031
+L00724:
+    Ldloc          4
+L00725:
+    Ldc_I4         12107
+L00726:
+    Ceq            0
+L00727:
+    Ldc_I4         0
+L00728:
+    Ceq            0
+L00729:
+    Stloc          9
+L00730:
+    Ldloc          9
+L00731:
+    Brtrue         L00735
+L00732:
+    Ldc_I4         62
+L00733:
+    Stloc          6
+L00734:
+    Br             L01031
+L00735:
+    Ldloc          4
+L00736:
+    Ldc_I4         50613
+L00737:
+    Ceq            0
+L00738:
+    Ldc_I4         0
+L00739:
+    Ceq            0
+L00740:
+    Stloc          9
+L00741:
+    Ldloc          9
+L00742:
+    Brtrue         L00746
+L00743:
+    Ldc_I4         63
+L00744:
+    Stloc          6
+L00745:
+    Br             L01031
+L00746:
+    Ldloc          4
+L00747:
+    Ldc_I4         15217
+L00748:
+    Ceq            0
+L00749:
+    Ldc_I4         0
+L00750:
+    Ceq            0
+L00751:
+    Stloc          9
+L00752:
+    Ldloc          9
+L00753:
+    Brtrue         L00757
+L00754:
+    Ldc_I4         64
+L00755:
+    Stloc          6
+L00756:
+    Br             L01031
+L00757:
+    Ldloc          4
+L00758:
+    Ldc_I4         14120
+L00759:
+    Ceq            0
+L00760:
+    Ldc_I4         0
+L00761:
+    Ceq            0
+L00762:
+    Stloc          9
+L00763:
+    Ldloc          9
+L00764:
+    Brtrue         L00768
+L00765:
+    Ldc_I4         65
+L00766:
+    Stloc          6
+L00767:
+    Br             L01031
+L00768:
+    Ldloc          4
+L00769:
+    Ldc_I4         15905
+L00770:
+    Ceq            0
+L00771:
+    Ldc_I4         0
+L00772:
+    Ceq            0
+L00773:
+    Stloc          9
+L00774:
+    Ldloc          9
+L00775:
+    Brtrue         L00779
+L00776:
+    Ldc_I4         67
+L00777:
+    Stloc          6
+L00778:
+    Br             L01031
+L00779:
+    Ldloc          4
+L00780:
+    Ldc_I4         13316
+L00781:
+    Ceq            0
+L00782:
+    Ldc_I4         0
+L00783:
+    Ceq            0
+L00784:
+    Stloc          9
+L00785:
+    Ldloc          9
+L00786:
+    Brtrue         L00790
+L00787:
+    Ldc_I4         68
+L00788:
+    Stloc          6
+L00789:
+    Br             L01031
+L00790:
+    Ldloc          4
+L00791:
+    Ldc_I4         10618
+L00792:
+    Ceq            0
+L00793:
+    Ldc_I4         0
+L00794:
+    Ceq            0
+L00795:
+    Stloc          9
+L00796:
+    Ldloc          9
+L00797:
+    Brtrue         L00801
+L00798:
+    Ldc_I4         69
+L00799:
+    Stloc          6
+L00800:
+    Br             L01031
+L00801:
+    Ldloc          4
+L00802:
+    Ldc_I4         53612
+L00803:
+    Ceq            0
+L00804:
+    Ldc_I4         0
+L00805:
+    Ceq            0
+L00806:
+    Stloc          9
+L00807:
+    Ldloc          9
+L00808:
+    Brtrue         L00812
+L00809:
+    Ldc_I4         70
+L00810:
+    Stloc          6
+L00811:
+    Br             L01031
+L00812:
+    Ldloc          4
+L00813:
+    Ldc_I4         17108
+L00814:
+    Ceq            0
+L00815:
+    Ldc_I4         0
+L00816:
+    Ceq            0
+L00817:
+    Stloc          9
+L00818:
+    Ldloc          9
+L00819:
+    Brtrue         L00823
+L00820:
+    Ldc_I4         71
+L00821:
+    Stloc          6
+L00822:
+    Br             L01031
+L00823:
+    Ldloc          4
+L00824:
+    Ldc_I4         15016
+L00825:
+    Ceq            0
+L00826:
+    Ldc_I4         0
+L00827:
+    Ceq            0
+L00828:
+    Stloc          9
+L00829:
+    Ldloc          9
+L00830:
+    Brtrue         L00834
+L00831:
+    Ldc_I4         72
+L00832:
+    Stloc          6
+L00833:
+    Br             L01031
+L00834:
+    Ldloc          4
+L00835:
+    Ldc_I4         52810
+L00836:
+    Ceq            0
+L00837:
+    Ldc_I4         0
+L00838:
+    Ceq            0
+L00839:
+    Stloc          9
+L00840:
+    Ldloc          9
+L00841:
+    Brtrue         L00845
+L00842:
+    Ldc_I4         73
+L00843:
+    Stloc          6
+L00844:
+    Br             L01031
+L00845:
+    Ldloc          4
+L00846:
+    Ldc_I4         13707
+L00847:
+    Ceq            0
+L00848:
+    Ldc_I4         0
+L00849:
+    Ceq            0
+L00850:
+    Stloc          9
+L00851:
+    Ldloc          9
+L00852:
+    Brtrue         L00856
+L00853:
+    Ldc_I4         74
+L00854:
+    Stloc          6
+L00855:
+    Br             L01031
+L00856:
+    Ldloc          4
+L00857:
+    Ldc_I4         19016
+L00858:
+    Ceq            0
+L00859:
+    Ldc_I4         0
+L00860:
+    Ceq            0
+L00861:
+    Stloc          9
+L00862:
+    Ldloc          9
+L00863:
+    Brtrue         L00867
+L00864:
+    Ldc_I4         75
+L00865:
+    Stloc          6
+L00866:
+    Br             L01031
+L00867:
+    Ldloc          4
+L00868:
+    Ldc_I4         13215
+L00869:
+    Ceq            0
+L00870:
+    Ldc_I4         0
+L00871:
+    Ceq            0
+L00872:
+    Stloc          9
+L00873:
+    Ldloc          9
+L00874:
+    Brtrue         L00878
+L00875:
+    Ldc_I4         76
+L00876:
+    Stloc          6
+L00877:
+    Br             L01031
+L00878:
+    Ldloc          4
+L00879:
+    Ldc_I4         14215
+L00880:
+    Ceq            0
+L00881:
+    Ldc_I4         0
+L00882:
+    Ceq            0
+L00883:
+    Stloc          9
+L00884:
+    Ldloc          9
+L00885:
+    Brtrue         L00889
+L00886:
+    Ldc_I4         77
+L00887:
+    Stloc          6
+L00888:
+    Br             L01031
+L00889:
+    Ldloc          4
+L00890:
+    Ldc_I4         59602
+L00891:
+    Ceq            0
+L00892:
+    Ldc_I4         0
+L00893:
+    Ceq            0
+L00894:
+    Stloc          9
+L00895:
+    Ldloc          9
+L00896:
+    Brtrue         L00900
+L00897:
+    Ldc_I4         78
+L00898:
+    Stloc          6
+L00899:
+    Br             L01031
+L00900:
+    Ldloc          4
+L00901:
+    Ldc_I4         59703
+L00902:
+    Ceq            0
+L00903:
+    Ldc_I4         0
+L00904:
+    Ceq            0
+L00905:
+    Stloc          9
+L00906:
+    Ldloc          9
+L00907:
+    Brtrue         L00911
+L00908:
+    Ldc_I4         79
+L00909:
+    Stloc          6
+L00910:
+    Br             L01031
+L00911:
+    Ldloc          4
+L00912:
+    Ldc_I4         59903
+L00913:
+    Ceq            0
+L00914:
+    Ldc_I4         0
+L00915:
+    Ceq            0
+L00916:
+    Stloc          9
+L00917:
+    Ldloc          9
+L00918:
+    Brtrue         L00922
+L00919:
+    Ldc_I4         80
+L00920:
+    Stloc          6
+L00921:
+    Br             L01031
+L00922:
+    Ldloc          4
+L00923:
+    Ldc_I4         10812
+L00924:
+    Ceq            0
+L00925:
+    Ldc_I4         0
+L00926:
+    Ceq            0
+L00927:
+    Stloc          9
+L00928:
+    Ldloc          9
+L00929:
+    Brtrue         L00933
+L00930:
+    Ldc_I4         81
+L00931:
+    Stloc          6
+L00932:
+    Br             L01031
+L00933:
+    Ldloc          4
+L00934:
+    Ldc_I4         10917
+L00935:
+    Ceq            0
+L00936:
+    Ldc_I4         0
+L00937:
+    Ceq            0
+L00938:
+    Stloc          9
+L00939:
+    Ldloc          9
+L00940:
+    Brtrue         L00944
+L00941:
+    Ldc_I4         82
+L00942:
+    Stloc          6
+L00943:
+    Br             L01031
+L00944:
+    Ldloc          4
+L00945:
+    Ldc_I4         54807
+L00946:
+    Ceq            0
+L00947:
+    Ldc_I4         0
+L00948:
+    Ceq            0
+L00949:
+    Stloc          9
+L00950:
+    Ldloc          9
+L00951:
+    Brtrue         L00955
+L00952:
+    Ldc_I4         83
+L00953:
+    Stloc          6
+L00954:
+    Br             L01031
+L00955:
+    Ldloc          4
+L00956:
+    Ldc_I4         19111
+L00957:
+    Ceq            0
+L00958:
+    Ldc_I4         0
+L00959:
+    Ceq            0
+L00960:
+    Stloc          9
+L00961:
+    Ldloc          9
+L00962:
+    Brtrue         L00966
+L00963:
+    Ldc_I4         84
+L00964:
+    Stloc          6
+L00965:
+    Br             L01031
+L00966:
+    Ldloc          4
+L00967:
+    Ldc_I4         12313
+L00968:
+    Ceq            0
+L00969:
+    Ldc_I4         0
+L00970:
+    Ceq            0
+L00971:
+    Stloc          9
+L00972:
+    Ldloc          9
+L00973:
+    Brtrue         L00977
+L00974:
+    Ldc_I4         85
+L00975:
+    Stloc          6
+L00976:
+    Br             L01031
+L00977:
+    Ldloc          4
+L00978:
+    Ldc_I4         11122
+L00979:
+    Ceq            0
+L00980:
+    Ldc_I4         0
+L00981:
+    Ceq            0
+L00982:
+    Stloc          9
+L00983:
+    Ldloc          9
+L00984:
+    Brtrue         L00988
+L00985:
+    Ldc_I4         89
+L00986:
+    Stloc          6
+L00987:
+    Br             L01031
+L00988:
+    Ldloc          4
+L00989:
+    Ldc_I4         52016
+L00990:
+    Ceq            0
+L00991:
+    Ldc_I4         0
+L00992:
+    Ceq            0
+L00993:
+    Stloc          9
+L00994:
+    Ldloc          9
+L00995:
+    Brtrue         L00999
+L00996:
+    Ldc_I4         90
+L00997:
+    Stloc          6
+L00998:
+    Br             L01031
+L00999:
+    Ldloc          4
+L01000:
+    Ldc_I4         54508
+L01001:
+    Ceq            0
+L01002:
+    Ldc_I4         0
+L01003:
+    Ceq            0
+L01004:
+    Stloc          9
+L01005:
+    Ldloc          9
+L01006:
+    Brtrue         L01010
+L01007:
+    Ldc_I4         91
+L01008:
+    Stloc          6
+L01009:
+    Br             L01031
+L01010:
+    Ldloc          4
+L01011:
+    Ldc_I4         52417
+L01012:
+    Ceq            0
+L01013:
+    Ldc_I4         0
+L01014:
+    Ceq            0
+L01015:
+    Stloc          9
+L01016:
+    Ldloc          9
+L01017:
+    Brtrue         L01021
+L01018:
+    Ldc_I4         92
+L01019:
+    Stloc          6
+L01020:
+    Br             L01031
+L01021:
+    Ldloc          4
+L01022:
+    Ldc_I4         59501
+L01023:
+    Ceq            0
+L01024:
+    Ldc_I4         0
+L01025:
+    Ceq            0
+L01026:
+    Stloc          9
+L01027:
+    Ldloc          9
+L01028:
+    Brtrue         L01031
+L01029:
+    Ldc_I4         93
+L01030:
+    Stloc          6
+L01031:
+    Ldloc          4
+L01032:
+    Ldc_I4         12910
+L01033:
+    Ceq            0
+L01034:
+    Ldc_I4         0
+L01035:
+    Ceq            0
+L01036:
+    Stloc          9
+L01037:
+    Ldloc          9
+L01038:
+    Brtrue         L01042
+L01039:
+    Ldc_I4         1
+L01040:
+    Stloc          5
+L01041:
+    Br             L01745
+L01042:
+    Ldloc          4
+L01043:
+    Ldc_I4         13210
+L01044:
+    Ceq            0
+L01045:
+    Ldc_I4         0
+L01046:
+    Ceq            0
+L01047:
+    Stloc          9
+L01048:
+    Ldloc          9
+L01049:
+    Brtrue         L01053
+L01050:
+    Ldc_I4         2
+L01051:
+    Stloc          5
+L01052:
+    Br             L01745
+L01053:
+    Ldloc          4
+L01054:
+    Ldc_I4         16710
+L01055:
+    Ceq            0
+L01056:
+    Ldc_I4         0
+L01057:
+    Ceq            0
+L01058:
+    Stloc          9
+L01059:
+    Ldloc          9
+L01060:
+    Brtrue         L01064
+L01061:
+    Ldc_I4         3
+L01062:
+    Stloc          5
+L01063:
+    Br             L01745
+L01064:
+    Ldloc          4
+L01065:
+    Ldc_I4         15212
+L01066:
+    Ceq            0
+L01067:
+    Ldc_I4         0
+L01068:
+    Ceq            0
+L01069:
+    Stloc          9
+L01070:
+    Ldloc          9
+L01071:
+    Brtrue         L01075
+L01072:
+    Ldc_I4         4
+L01073:
+    Stloc          5
+L01074:
+    Br             L01745
+L01075:
+    Ldloc          4
+L01076:
+    Ldc_I4         11812
+L01077:
+    Ceq            0
+L01078:
+    Ldc_I4         0
+L01079:
+    Ceq            0
+L01080:
+    Stloc          9
+L01081:
+    Ldloc          9
+L01082:
+    Brtrue         L01086
+L01083:
+    Ldc_I4         5
+L01084:
+    Stloc          5
+L01085:
+    Br             L01745
+L01086:
+    Ldloc          4
+L01087:
+    Ldc_I4         19906
+L01088:
+    Ceq            0
+L01089:
+    Ldc_I4         0
+L01090:
+    Ceq            0
+L01091:
+    Stloc          9
+L01092:
+    Ldloc          9
+L01093:
+    Brtrue         L01097
+L01094:
+    Ldc_I4         6
+L01095:
+    Stloc          5
+L01096:
+    Br             L01745
+L01097:
+    Ldloc          4
+L01098:
+    Ldc_I4         11616
+L01099:
+    Ceq            0
+L01100:
+    Ldc_I4         0
+L01101:
+    Ceq            0
+L01102:
+    Stloc          9
+L01103:
+    Ldloc          9
+L01104:
+    Brtrue         L01108
+L01105:
+    Ldc_I4         7
+L01106:
+    Stloc          5
+L01107:
+    Br             L01745
+L01108:
+    Ldloc          4
+L01109:
+    Ldc_I4         19508
+L01110:
+    Ceq            0
+L01111:
+    Ldc_I4         0
+L01112:
+    Ceq            0
+L01113:
+    Stloc          9
+L01114:
+    Ldloc          9
+L01115:
+    Brtrue         L01119
+L01116:
+    Ldc_I4         8
+L01117:
+    Stloc          5
+L01118:
+    Br             L01745
+L01119:
+    Ldloc          4
+L01120:
+    Ldc_I4         15012
+L01121:
+    Ceq            0
+L01122:
+    Ldc_I4         0
+L01123:
+    Ceq            0
+L01124:
+    Stloc          9
+L01125:
+    Ldloc          9
+L01126:
+    Brtrue         L01130
+L01127:
+    Ldc_I4         9
+L01128:
+    Stloc          5
+L01129:
+    Br             L01745
+L01130:
+    Ldloc          4
+L01131:
+    Ldc_I4         15711
+L01132:
+    Ceq            0
+L01133:
+    Ldc_I4         0
+L01134:
+    Ceq            0
+L01135:
+    Stloc          9
+L01136:
+    Ldloc          9
+L01137:
+    Brtrue         L01141
+L01138:
+    Ldc_I4         10
+L01139:
+    Stloc          5
+L01140:
+    Br             L01745
+L01141:
+    Ldloc          4
+L01142:
+    Ldc_I4         15412
+L01143:
+    Ceq            0
+L01144:
+    Ldc_I4         0
+L01145:
+    Ceq            0
+L01146:
+    Stloc          9
+L01147:
+    Ldloc          9
+L01148:
+    Brtrue         L01152
+L01149:
+    Ldc_I4         11
+L01150:
+    Stloc          5
+L01151:
+    Br             L01745
+L01152:
+    Ldloc          4
+L01153:
+    Ldc_I4         13015
+L01154:
+    Ceq            0
+L01155:
+    Ldc_I4         0
+L01156:
+    Ceq            0
+L01157:
+    Stloc          9
+L01158:
+    Ldloc          9
+L01159:
+    Brtrue         L01163
+L01160:
+    Ldc_I4         12
+L01161:
+    Stloc          5
+L01162:
+    Br             L01745
+L01163:
+    Ldloc          4
+L01164:
+    Ldc_I4         13116
+L01165:
+    Ceq            0
+L01166:
+    Ldc_I4         0
+L01167:
+    Ceq            0
+L01168:
+    Stloc          9
+L01169:
+    Ldloc          9
+L01170:
+    Brtrue         L01174
+L01171:
+    Ldc_I4         13
+L01172:
+    Stloc          5
+L01173:
+    Br             L01745
+L01174:
+    Ldloc          4
+L01175:
+    Ldc_I4         17517
+L01176:
+    Ceq            0
+L01177:
+    Ldc_I4         0
+L01178:
+    Ceq            0
+L01179:
+    Stloc          9
+L01180:
+    Ldloc          9
+L01181:
+    Brtrue         L01185
+L01182:
+    Ldc_I4         14
+L01183:
+    Stloc          5
+L01184:
+    Br             L01745
+L01185:
+    Ldloc          4
+L01186:
+    Ldc_I4         52011
+L01187:
+    Ceq            0
+L01188:
+    Ldc_I4         0
+L01189:
+    Ceq            0
+L01190:
+    Stloc          9
+L01191:
+    Ldloc          9
+L01192:
+    Brtrue         L01196
+L01193:
+    Ldc_I4         15
+L01194:
+    Stloc          5
+L01195:
+    Br             L01745
+L01196:
+    Ldloc          4
+L01197:
+    Ldc_I4         15013
+L01198:
+    Ceq            0
+L01199:
+    Ldc_I4         0
+L01200:
+    Ceq            0
+L01201:
+    Stloc          9
+L01202:
+    Ldloc          9
+L01203:
+    Brtrue         L01207
+L01204:
+    Ldc_I4         16
+L01205:
+    Stloc          5
+L01206:
+    Br             L01745
+L01207:
+    Ldloc          4
+L01208:
+    Ldc_I4         54307
+L01209:
+    Ceq            0
+L01210:
+    Ldc_I4         0
+L01211:
+    Ceq            0
+L01212:
+    Stloc          9
+L01213:
+    Ldloc          9
+L01214:
+    Brtrue         L01218
+L01215:
+    Ldc_I4         17
+L01216:
+    Stloc          5
+L01217:
+    Br             L01745
+L01218:
+    Ldloc          4
+L01219:
+    Ldc_I4         15014
+L01220:
+    Ceq            0
+L01221:
+    Ldc_I4         0
+L01222:
+    Ceq            0
+L01223:
+    Stloc          9
+L01224:
+    Ldloc          9
+L01225:
+    Brtrue         L01229
+L01226:
+    Ldc_I4         18
+L01227:
+    Stloc          5
+L01228:
+    Br             L01745
+L01229:
+    Ldloc          4
+L01230:
+    Ldc_I4         10620
+L01231:
+    Ceq            0
+L01232:
+    Ldc_I4         0
+L01233:
+    Ceq            0
+L01234:
+    Stloc          9
+L01235:
+    Ldloc          9
+L01236:
+    Brtrue         L01240
+L01237:
+    Ldc_I4         19
+L01238:
+    Stloc          5
+L01239:
+    Br             L01745
+L01240:
+    Ldloc          4
+L01241:
+    Ldc_I4         15015
+L01242:
+    Ceq            0
+L01243:
+    Ldc_I4         0
+L01244:
+    Ceq            0
+L01245:
+    Stloc          9
+L01246:
+    Ldloc          9
+L01247:
+    Brtrue         L01251
+L01248:
+    Ldc_I4         20
+L01249:
+    Stloc          5
+L01250:
+    Br             L01745
+L01251:
+    Ldloc          4
+L01252:
+    Ldc_I4         13118
+L01253:
+    Ceq            0
+L01254:
+    Ldc_I4         0
+L01255:
+    Ceq            0
+L01256:
+    Stloc          9
+L01257:
+    Ldloc          9
+L01258:
+    Brtrue         L01262
+L01259:
+    Ldc_I4         21
+L01260:
+    Stloc          5
+L01261:
+    Br             L01745
+L01262:
+    Ldloc          4
+L01263:
+    Ldc_I4         10914
+L01264:
+    Ceq            0
+L01265:
+    Ldc_I4         0
+L01266:
+    Ceq            0
+L01267:
+    Stloc          9
+L01268:
+    Ldloc          9
+L01269:
+    Brtrue         L01273
+L01270:
+    Ldc_I4         22
+L01271:
+    Stloc          5
+L01272:
+    Br             L01745
+L01273:
+    Ldloc          4
+L01274:
+    Ldc_I4         51015
+L01275:
+    Ceq            0
+L01276:
+    Ldc_I4         0
+L01277:
+    Ceq            0
+L01278:
+    Stloc          9
+L01279:
+    Ldloc          9
+L01280:
+    Brtrue         L01284
+L01281:
+    Ldc_I4         23
+L01282:
+    Stloc          5
+L01283:
+    Br             L01745
+L01284:
+    Ldloc          4
+L01285:
+    Ldc_I4         59702
+L01286:
+    Ceq            0
+L01287:
+    Ldc_I4         0
+L01288:
+    Ceq            0
+L01289:
+    Stloc          9
+L01290:
+    Ldloc          9
+L01291:
+    Brtrue         L01295
+L01292:
+    Ldc_I4         24
+L01293:
+    Stloc          5
+L01294:
+    Br             L01745
+L01295:
+    Ldloc          4
+L01296:
+    Ldc_I4         19015
+L01297:
+    Ceq            0
+L01298:
+    Ldc_I4         0
+L01299:
+    Ceq            0
+L01300:
+    Stloc          9
+L01301:
+    Ldloc          9
+L01302:
+    Brtrue         L01306
+L01303:
+    Ldc_I4         25
+L01304:
+    Stloc          5
+L01305:
+    Br             L01745
+L01306:
+    Ldloc          4
+L01307:
+    Ldc_I4         13613
+L01308:
+    Ceq            0
+L01309:
+    Ldc_I4         0
+L01310:
+    Ceq            0
+L01311:
+    Stloc          9
+L01312:
+    Ldloc          9
+L01313:
+    Brtrue         L01317
+L01314:
+    Ldc_I4         26
+L01315:
+    Stloc          5
+L01316:
+    Br             L01745
+L01317:
+    Ldloc          4
+L01318:
+    Ldc_I4         13314
+L01319:
+    Ceq            0
+L01320:
+    Ldc_I4         0
+L01321:
+    Ceq            0
+L01322:
+    Stloc          9
+L01323:
+    Ldloc          9
+L01324:
+    Brtrue         L01328
+L01325:
+    Ldc_I4         27
+L01326:
+    Stloc          5
+L01327:
+    Br             L01745
+L01328:
+    Ldloc          4
+L01329:
+    Ldc_I4         11107
+L01330:
+    Ceq            0
+L01331:
+    Ldc_I4         0
+L01332:
+    Ceq            0
+L01333:
+    Stloc          9
+L01334:
+    Ldloc          9
+L01335:
+    Brtrue         L01339
+L01336:
+    Ldc_I4         28
+L01337:
+    Stloc          5
+L01338:
+    Br             L01745
+L01339:
+    Ldloc          4
+L01340:
+    Ldc_I4         52414
+L01341:
+    Ceq            0
+L01342:
+    Ldc_I4         0
+L01343:
+    Ceq            0
+L01344:
+    Stloc          9
+L01345:
+    Ldloc          9
+L01346:
+    Brtrue         L01350
+L01347:
+    Ldc_I4         29
+L01348:
+    Stloc          5
+L01349:
+    Br             L01745
+L01350:
+    Ldloc          4
+L01351:
+    Ldc_I4         53708
+L01352:
+    Ceq            0
+L01353:
+    Ldc_I4         0
+L01354:
+    Ceq            0
+L01355:
+    Stloc          9
+L01356:
+    Ldloc          9
+L01357:
+    Brtrue         L01361
+L01358:
+    Ldc_I4         30
+L01359:
+    Stloc          5
+L01360:
+    Br             L01745
+L01361:
+    Ldloc          4
+L01362:
+    Ldc_I4         50119
+L01363:
+    Ceq            0
+L01364:
+    Ldc_I4         0
+L01365:
+    Ceq            0
+L01366:
+    Stloc          9
+L01367:
+    Ldloc          9
+L01368:
+    Brtrue         L01372
+L01369:
+    Ldc_I4         31
+L01370:
+    Stloc          5
+L01371:
+    Br             L01745
+L01372:
+    Ldloc          4
+L01373:
+    Ldc_I4         11620
+L01374:
+    Ceq            0
+L01375:
+    Ldc_I4         0
+L01376:
+    Ceq            0
+L01377:
+    Stloc          9
+L01378:
+    Ldloc          9
+L01379:
+    Brtrue         L01383
+L01380:
+    Ldc_I4         32
+L01381:
+    Stloc          5
+L01382:
+    Br             L01745
+L01383:
+    Ldloc          4
+L01384:
+    Ldc_I4         11120
+L01385:
+    Ceq            0
+L01386:
+    Ldc_I4         0
+L01387:
+    Ceq            0
+L01388:
+    Stloc          9
+L01389:
+    Ldloc          9
+L01390:
+    Brtrue         L01394
+L01391:
+    Ldc_I4         33
+L01392:
+    Stloc          5
+L01393:
+    Br             L01745
+L01394:
+    Ldloc          4
+L01395:
+    Ldc_I4         13706
+L01396:
+    Ceq            0
+L01397:
+    Ldc_I4         0
+L01398:
+    Ceq            0
+L01399:
+    Stloc          9
+L01400:
+    Ldloc          9
+L01401:
+    Brtrue         L01405
+L01402:
+    Ldc_I4         34
+L01403:
+    Stloc          5
+L01404:
+    Br             L01745
+L01405:
+    Ldloc          4
+L01406:
+    Ldc_I4         11215
+L01407:
+    Ceq            0
+L01408:
+    Ldc_I4         0
+L01409:
+    Ceq            0
+L01410:
+    Stloc          9
+L01411:
+    Ldloc          9
+L01412:
+    Brtrue         L01416
+L01413:
+    Ldc_I4         35
+L01414:
+    Stloc          5
+L01415:
+    Br             L01745
+L01416:
+    Ldloc          4
+L01417:
+    Ldc_I4         13213
+L01418:
+    Ceq            0
+L01419:
+    Ldc_I4         0
+L01420:
+    Ceq            0
+L01421:
+    Stloc          9
+L01422:
+    Ldloc          9
+L01423:
+    Brtrue         L01427
+L01424:
+    Ldc_I4         36
+L01425:
+    Stloc          5
+L01426:
+    Br             L01745
+L01427:
+    Ldloc          4
+L01428:
+    Ldc_I4         15306
+L01429:
+    Ceq            0
+L01430:
+    Ldc_I4         0
+L01431:
+    Ceq            0
+L01432:
+    Stloc          9
+L01433:
+    Ldloc          9
+L01434:
+    Brtrue         L01438
+L01435:
+    Ldc_I4         37
+L01436:
+    Stloc          5
+L01437:
+    Br             L01745
+L01438:
+    Ldloc          4
+L01439:
+    Ldc_I4         50108
+L01440:
+    Ceq            0
+L01441:
+    Ldc_I4         0
+L01442:
+    Ceq            0
+L01443:
+    Stloc          9
+L01444:
+    Ldloc          9
+L01445:
+    Brtrue         L01449
+L01446:
+    Ldc_I4         38
+L01447:
+    Stloc          5
+L01448:
+    Br             L01745
+L01449:
+    Ldloc          4
+L01450:
+    Ldc_I4         17408
+L01451:
+    Ceq            0
+L01452:
+    Ldc_I4         0
+L01453:
+    Ceq            0
+L01454:
+    Stloc          9
+L01455:
+    Ldloc          9
+L01456:
+    Brtrue         L01460
+L01457:
+    Ldc_I4         42
+L01458:
+    Stloc          5
+L01459:
+    Br             L01745
+L01460:
+    Ldloc          4
+L01461:
+    Ldc_I4         52415
+L01462:
+    Ceq            0
+L01463:
+    Ldc_I4         0
+L01464:
+    Ceq            0
+L01465:
+    Stloc          9
+L01466:
+    Ldloc          9
+L01467:
+    Brtrue         L01471
+L01468:
+    Ldc_I4         43
+L01469:
+    Stloc          5
+L01470:
+    Br             L01745
+L01471:
+    Ldloc          4
+L01472:
+    Ldc_I4         54805
+L01473:
+    Ceq            0
+L01474:
+    Ldc_I4         0
+L01475:
+    Ceq            0
+L01476:
+    Stloc          9
+L01477:
+    Ldloc          9
+L01478:
+    Brtrue         L01482
+L01479:
+    Ldc_I4         44
+L01480:
+    Stloc          5
+L01481:
+    Br             L01745
+L01482:
+    Ldloc          4
+L01483:
+    Ldc_I4         15009
+L01484:
+    Ceq            0
+L01485:
+    Ldc_I4         0
+L01486:
+    Ceq            0
+L01487:
+    Stloc          9
+L01488:
+    Ldloc          9
+L01489:
+    Brtrue         L01493
+L01490:
+    Ldc_I4         45
+L01491:
+    Stloc          5
+L01492:
+    Br             L01745
+L01493:
+    Ldloc          4
+L01494:
+    Ldc_I4         19614
+L01495:
+    Ceq            0
+L01496:
+    Ldc_I4         0
+L01497:
+    Ceq            0
+L01498:
+    Stloc          9
+L01499:
+    Ldloc          9
+L01500:
+    Brtrue         L01504
+L01501:
+    Ldc_I4         46
+L01502:
+    Stloc          5
+L01503:
+    Br             L01745
+L01504:
+    Ldloc          4
+L01505:
+    Ldc_I4         19908
+L01506:
+    Ceq            0
+L01507:
+    Ldc_I4         0
+L01508:
+    Ceq            0
+L01509:
+    Stloc          9
+L01510:
+    Ldloc          9
+L01511:
+    Brtrue         L01515
+L01512:
+    Ldc_I4         47
+L01513:
+    Stloc          5
+L01514:
+    Br             L01745
+L01515:
+    Ldloc          4
+L01516:
+    Ldc_I4         54507
+L01517:
+    Ceq            0
+L01518:
+    Ldc_I4         0
+L01519:
+    Ceq            0
+L01520:
+    Stloc          9
+L01521:
+    Ldloc          9
+L01522:
+    Brtrue         L01526
+L01523:
+    Ldc_I4         48
+L01524:
+    Stloc          5
+L01525:
+    Br             L01745
+L01526:
+    Ldloc          4
+L01527:
+    Ldc_I4         14111
+L01528:
+    Ceq            0
+L01529:
+    Ldc_I4         0
+L01530:
+    Ceq            0
+L01531:
+    Stloc          9
+L01532:
+    Ldloc          9
+L01533:
+    Brtrue         L01537
+L01534:
+    Ldc_I4         49
+L01535:
+    Stloc          5
+L01536:
+    Br             L01745
+L01537:
+    Ldloc          4
+L01538:
+    Ldc_I4         53806
+L01539:
+    Ceq            0
+L01540:
+    Ldc_I4         0
+L01541:
+    Ceq            0
+L01542:
+    Stloc          9
+L01543:
+    Ldloc          9
+L01544:
+    Brtrue         L01548
+L01545:
+    Ldc_I4         50
+L01546:
+    Stloc          5
+L01547:
+    Br             L01745
+L01548:
+    Ldloc          4
+L01549:
+    Ldc_I4         52809
+L01550:
+    Ceq            0
+L01551:
+    Ldc_I4         0
+L01552:
+    Ceq            0
+L01553:
+    Stloc          9
+L01554:
+    Ldloc          9
+L01555:
+    Brtrue         L01559
+L01556:
+    Ldc_I4         51
+L01557:
+    Stloc          5
+L01558:
+    Br             L01745
+L01559:
+    Ldloc          4
+L01560:
+    Ldc_I4         54309
+L01561:
+    Ceq            0
+L01562:
+    Ldc_I4         0
+L01563:
+    Ceq            0
+L01564:
+    Stloc          9
+L01565:
+    Ldloc          9
+L01566:
+    Brtrue         L01570
+L01567:
+    Ldc_I4         52
+L01568:
+    Stloc          5
+L01569:
+    Br             L01745
+L01570:
+    Ldloc          4
+L01571:
+    Ldc_I4         16612
+L01572:
+    Ceq            0
+L01573:
+    Ldc_I4         0
+L01574:
+    Ceq            0
+L01575:
+    Stloc          9
+L01576:
+    Ldloc          9
+L01577:
+    Brtrue         L01581
+L01578:
+    Ldc_I4         53
+L01579:
+    Stloc          5
+L01580:
+    Br             L01745
+L01581:
+    Ldloc          4
+L01582:
+    Ldc_I4         14214
+L01583:
+    Ceq            0
+L01584:
+    Ldc_I4         0
+L01585:
+    Ceq            0
+L01586:
+    Stloc          9
+L01587:
+    Ldloc          9
+L01588:
+    Brtrue         L01592
+L01589:
+    Ldc_I4         54
+L01590:
+    Stloc          5
+L01591:
+    Br             L01745
+L01592:
+    Ldloc          4
+L01593:
+    Ldc_I4         10916
+L01594:
+    Ceq            0
+L01595:
+    Ldc_I4         0
+L01596:
+    Ceq            0
+L01597:
+    Stloc          9
+L01598:
+    Ldloc          9
+L01599:
+    Brtrue         L01603
+L01600:
+    Ldc_I4         55
+L01601:
+    Stloc          5
+L01602:
+    Br             L01745
+L01603:
+    Ldloc          4
+L01604:
+    Ldc_I4         12107
+L01605:
+    Ceq            0
+L01606:
+    Ldc_I4         0
+L01607:
+    Ceq            0
+L01608:
+    Stloc          9
+L01609:
+    Ldloc          9
+L01610:
+    Brtrue         L01614
+L01611:
+    Ldc_I4         56
+L01612:
+    Stloc          5
+L01613:
+    Br             L01745
+L01614:
+    Ldloc          4
+L01615:
+    Ldc_I4         13119
+L01616:
+    Ceq            0
+L01617:
+    Ldc_I4         0
+L01618:
+    Ceq            0
+L01619:
+    Stloc          9
+L01620:
+    Ldloc          9
+L01621:
+    Brtrue         L01625
+L01622:
+    Ldc_I4         57
+L01623:
+    Stloc          5
+L01624:
+    Br             L01745
+L01625:
+    Ldloc          4
+L01626:
+    Ldc_I4         15217
+L01627:
+    Ceq            0
+L01628:
+    Ldc_I4         0
+L01629:
+    Ceq            0
+L01630:
+    Stloc          9
+L01631:
+    Ldloc          9
+L01632:
+    Brtrue         L01636
+L01633:
+    Ldc_I4         58
+L01634:
+    Stloc          5
+L01635:
+    Br             L01745
+L01636:
+    Ldloc          4
+L01637:
+    Ldc_I4         19016
+L01638:
+    Ceq            0
+L01639:
+    Ldc_I4         0
+L01640:
+    Ceq            0
+L01641:
+    Stloc          9
+L01642:
+    Ldloc          9
+L01643:
+    Brtrue         L01647
+L01644:
+    Ldc_I4         59
+L01645:
+    Stloc          5
+L01646:
+    Br             L01745
+L01647:
+    Ldloc          4
+L01648:
+    Ldc_I4         53612
+L01649:
+    Ceq            0
+L01650:
+    Ldc_I4         0
+L01651:
+    Ceq            0
+L01652:
+    Stloc          9
+L01653:
+    Ldloc          9
+L01654:
+    Brtrue         L01658
+L01655:
+    Ldc_I4         60
+L01656:
+    Stloc          5
+L01657:
+    Br             L01745
+L01658:
+    Ldloc          4
+L01659:
+    Ldc_I4         15016
+L01660:
+    Ceq            0
+L01661:
+    Ldc_I4         0
+L01662:
+    Ceq            0
+L01663:
+    Stloc          9
+L01664:
+    Ldloc          9
+L01665:
+    Brtrue         L01669
+L01666:
+    Ldc_I4         61
+L01667:
+    Stloc          5
+L01668:
+    Br             L01745
+L01669:
+    Ldloc          4
+L01670:
+    Ldc_I4         17108
+L01671:
+    Ceq            0
+L01672:
+    Ldc_I4         0
+L01673:
+    Ceq            0
+L01674:
+    Stloc          9
+L01675:
+    Ldloc          9
+L01676:
+    Brtrue         L01680
+L01677:
+    Ldc_I4         62
+L01678:
+    Stloc          5
+L01679:
+    Br             L01745
+L01680:
+    Ldloc          4
+L01681:
+    Ldc_I4         12312
+L01682:
+    Ceq            0
+L01683:
+    Ldc_I4         0
+L01684:
+    Ceq            0
+L01685:
+    Stloc          9
+L01686:
+    Ldloc          9
+L01687:
+    Brtrue         L01691
+L01688:
+    Ldc_I4         63
+L01689:
+    Stloc          5
+L01690:
+    Br             L01745
+L01691:
+    Ldloc          4
+L01692:
+    Ldc_I4         13215
+L01693:
+    Ceq            0
+L01694:
+    Ldc_I4         0
+L01695:
+    Ceq            0
+L01696:
+    Stloc          9
+L01697:
+    Ldloc          9
+L01698:
+    Brtrue         L01702
+L01699:
+    Ldc_I4         64
+L01700:
+    Stloc          5
+L01701:
+    Br             L01745
+L01702:
+    Ldloc          4
+L01703:
+    Ldc_I4         12313
+L01704:
+    Ceq            0
+L01705:
+    Ldc_I4         0
+L01706:
+    Ceq            0
+L01707:
+    Stloc          9
+L01708:
+    Ldloc          9
+L01709:
+    Brtrue         L01713
+L01710:
+    Ldc_I4         65
+L01711:
+    Stloc          5
+L01712:
+    Br             L01745
+L01713:
+    Ldloc          4
+L01714:
+    Ldc_I4         59903
+L01715:
+    Ceq            0
+L01716:
+    Ldc_I4         0
+L01717:
+    Ceq            0
+L01718:
+    Stloc          9
+L01719:
+    Ldloc          9
+L01720:
+    Brtrue         L01724
+L01721:
+    Ldc_I4         66
+L01722:
+    Stloc          5
+L01723:
+    Br             L01745
+L01724:
+    Ldloc          4
+L01725:
+    Ldc_I4         10812
+L01726:
+    Ceq            0
+L01727:
+    Ldc_I4         0
+L01728:
+    Ceq            0
+L01729:
+    Stloc          9
+L01730:
+    Ldloc          9
+L01731:
+    Brtrue         L01735
+L01732:
+    Ldc_I4         67
+L01733:
+    Stloc          5
+L01734:
+    Br             L01745
+L01735:
+    Ldloc          4
+L01736:
+    Ldc_I4         52417
+L01737:
+    Ceq            0
+L01738:
+    Ldc_I4         0
+L01739:
+    Ceq            0
+L01740:
+    Stloc          9
+L01741:
+    Ldloc          9
+L01742:
+    Brtrue         L01745
+L01743:
+    Ldc_I4         68
+L01744:
+    Stloc          5
+L01745:
+    Ldarg          0
+L01746:
+    Ldloc          4
+L01747:
+    Stfld          F0048  # System.UInt32 LDataProvider.PlayerBase::GameStartSkin
+L01748:
+    Ldarg          0
+L01749:
+    Ldloc          6
+L01750:
+    Stfld          F0049  # System.Int32 LDataProvider.PlayerBase::PersonalButtonID
+L01751:
+    Ldarg          0
+L01752:
+    Ldloc          5
+L01753:
+    Stfld          F0050  # System.Int32 LDataProvider.PlayerBase::broadcastID
+L01754:
+    Br             L01759
+L01755:
+    Nop            0
+L01756:
+    Pop            0
+L01757:
+    Br             L01759
+L01758:
+    Nop            0
+L01759:
+    Ldarg          0
+L01760:
+    Ldfld          F0046  # System.UInt32 LDataProvider.PlayerBase::PlayerId
+L01761:
+    Ldarg          1
+L01762:
+    Ceq            0
+L01763:
+    Stloc          9
+L01764:
+    Ldloc          9
+L01765:
+    Brtrue         L01769
+L01766:
+    Ldc_I4         0
+L01767:
+    Stloc          8
+L01768:
+    Br             L01799
+L01769:
+    Ldarg          2
+L01770:
+    Ldc_I4         0
+L01771:
+    Ceq            0
+L01772:
+    Ldc_I4         0
+L01773:
+    Ceq            0
+L01774:
+    Stloc          9
+L01775:
+    Ldloc          9
+L01776:
+    Brtrue         L01780
+L01777:
+    Ldc_I4         1
+L01778:
+    Stloc          8
+L01779:
+    Br             L01799
+L01780:
+    Ldarg          0
+L01781:
+    Ldfld          F0047  # System.Collections.Generic.List`1<System.UInt32> LDataProvider.PlayerBase::_heroIds
+L01782:
+    Stloc          7
+L01783:
+    Ldloc          7
+L01784:
+    Ldnull         0
+L01785:
+    Ceq            0
+L01786:
+    Ldc_I4         0
+L01787:
+    Ceq            0
+L01788:
+    Stloc          9
+L01789:
+    Ldloc          9
+L01790:
+    Brtrue         L01794
+L01791:
+    Ldc_I4         0
+L01792:
+    Stloc          8
+L01793:
+    Br             L01799
+L01794:
+    Ldloc          7
+L01795:
+    Ldarg          2
+L01796:
+    CallExtern     E0234 argc=2  # System.Boolean System.Collections.Generic.List`1<System.UInt32>::Contains(System.UInt32)
+L01797:
+    Stloc          8
+L01798:
+    Br             L01799
+L01799:
+    Ldloc          8
+L01800:
+    Ret            1
+L01801:
+.end

@@ -1,6 +1,6 @@
 -- Native API names are checked against UnityFramework/metadata for build 1.64.1.1810130.
 local U={}
-function U.new(config,J,C,H)
+function U.new(config,J,C,H,M)
  local cs=assert(rawget(_G,'CS'),'NVH_NO_CS')
  local ue=assert(cs.UnityEngine,'NVH_NO_UNITY')
  local pp=assert(ue.PlayerPrefs,'NVH_NO_PREFS')
@@ -41,7 +41,10 @@ function U.new(config,J,C,H)
   end
  end
  local http=assert(H,'NVH_NO_NATIVE_HTTP_MODULE').new(J,cs,p.clock,C)
- p.transport=http.transport;p.pump=http.pump;p.cancelRequests=http.cancelRequests
+ local menu=config.runtime_menu_required and assert(M,'NVH_NO_MENU_MODULE').new(cs,p.clock)or nil
+ p.transport=http.transport;p.cancelRequests=http.cancelRequests
+ function p.pump()http.pump();if menu then menu.pump()end end
+ if menu then p.menuStart=menu.start;p.menuStop=menu.stop;p.menuState=menu.state end
  function p.startTick(callback)
   local n=rawget(_G,'N')
   local cls=(n and n.OLDSYS_CTimerManager)or cs.OLDSYS_CTimerManager

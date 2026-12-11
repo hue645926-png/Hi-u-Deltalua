@@ -1,0 +1,417 @@
+# HeroSkin_1 · VM 17 · tên vai trò tổng hợp: LoadMsgNewWay
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Boolean Assets.Scripts.GameSystem.WatchController::LoadMsgNewWay(CSProtocol.CSPkg&, System.IO.BinaryReader, System.IO.FileStream)
+.function M00017
+
+.handler kind=0 type=T0154 try=L00010:L00187 body=L00187:L00202
+L00000:
+    StackSpace     locals=6 stack=9
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldloca         2
+L00003:
+    Initobj        T0153  # tsf4g_tdr_csharp.TdrError+ErrorType, AovTdr, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00004:
+    Ldarg          1
+L00005:
+    Ldnull         0
+L00006:
+    Stind_Ref      0
+L00007:
+    Ldc_I4         256000
+L00008:
+    Newarr         T0155  # System.Byte, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00009:
+    Stloc          0
+L00010:
+    Ldarg          3
+L00011:
+    Brfalse        L00033
+L00012:
+    Ldarg          3
+L00013:
+    CallExtern     E0418 argc=1  # System.Int64 System.IO.Stream::get_Position()
+L00014:
+    Ldarg          3
+L00015:
+    CallExtern     E0419 argc=1  # System.Int64 System.IO.Stream::get_Length()
+L00016:
+    Bge            L00033
+L00017:
+    Ldarg          0
+L00018:
+    Ldarg          0
+L00019:
+    Ldfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00020:
+    Ldarg          2
+L00021:
+    Ldloc          0
+L00022:
+    Ldarg          0
+L00023:
+    Ldfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00024:
+    Ldloc          0
+L00025:
+    Ldlen          0
+L00026:
+    Conv_I4        0
+L00027:
+    Ldarg          0
+L00028:
+    Ldfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00029:
+    Sub            0
+L00030:
+    CallExtern     E0420 argc=4  # System.Int32 System.IO.BinaryReader::Read(System.Byte[], System.Int32, System.Int32)
+L00031:
+    Add            0
+L00032:
+    Stfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00033:
+    Ldarg          0
+L00034:
+    Ldfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00035:
+    Ldc_I4         0
+L00036:
+    Bgt            L00053
+L00037:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00038:
+    Ldstr          S00115  # "LoadMsgNewWay 未读到任何数据，录像文件可能为空。streamLen={0}"
+L00039:
+    Ldarg          3
+L00040:
+    Brtrue         L00044
+L00041:
+    Ldc_I4         -1
+L00042:
+    Conv_I8        0
+L00043:
+    Br             L00046
+L00044:
+    Ldarg          3
+L00045:
+    CallExtern     E0419 argc=1  # System.Int64 System.IO.Stream::get_Length()
+L00046:
+    CallExtern     E0421 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int64)
+L00047:
+    CallExtern     E0422 argc=3  # System.Boolean bq.log::error(System.String, bq.impl.param_wrapper)
+L00048:
+    Pop            0
+L00049:
+    Ldc_I4         0
+L00050:
+    Stloc          3
+L00051:
+    Br             L00202
+L00052:
+    Nop            0
+L00053:
+    Ldarg          1
+L00054:
+    CallExtern     E0423 argc=0  # CSProtocol.CSPkg CSProtocol.CSPkg::New()
+L00055:
+    Stind_Ref      0
+L00056:
+    Ldc_I4         0
+L00057:
+    Stloc          1
+L00058:
+    Ldarg          1
+L00059:
+    Ldind_Ref      0
+L00060:
+    Ldloca         0
+L00061:
+    Ldarg          0
+L00062:
+    Ldfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00063:
+    Ldloca         1
+L00064:
+    Ldc_I4         0
+L00065:
+    CallExtern     E0424 argc=5  # tsf4g_tdr_csharp.TdrError+ErrorType CSProtocol.CSPkg::unpack(System.Byte[]&, System.Int32, System.Int32&, System.UInt32)
+L00066:
+    Stloc          2
+L00067:
+    Ldloc          2
+L00068:
+    Ldc_I4         -2
+L00069:
+    Bne_Un         L00115
+L00070:
+    Ldarg          3
+L00071:
+    Brfalse        L00115
+L00072:
+    Ldarg          3
+L00073:
+    CallExtern     E0418 argc=1  # System.Int64 System.IO.Stream::get_Position()
+L00074:
+    Ldarg          3
+L00075:
+    CallExtern     E0419 argc=1  # System.Int64 System.IO.Stream::get_Length()
+L00076:
+    Bge            L00115
+L00077:
+    Ldarg          0
+L00078:
+    Ldfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00079:
+    Ldloc          0
+L00080:
+    Ldlen          0
+L00081:
+    Conv_I4        0
+L00082:
+    Bge            L00115
+L00083:
+    Ldarg          2
+L00084:
+    Ldloc          0
+L00085:
+    Ldarg          0
+L00086:
+    Ldfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00087:
+    Ldloc          0
+L00088:
+    Ldlen          0
+L00089:
+    Conv_I4        0
+L00090:
+    Ldarg          0
+L00091:
+    Ldfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00092:
+    Sub            0
+L00093:
+    CallExtern     E0420 argc=4  # System.Int32 System.IO.BinaryReader::Read(System.Byte[], System.Int32, System.Int32)
+L00094:
+    Stloc          4
+L00095:
+    Ldloc          4
+L00096:
+    Ldc_I4         0
+L00097:
+    Ble            L00115
+L00098:
+    Ldarg          0
+L00099:
+    Ldarg          0
+L00100:
+    Ldfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00101:
+    Ldloc          4
+L00102:
+    Add            0
+L00103:
+    Stfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00104:
+    Ldc_I4         0
+L00105:
+    Stloc          1
+L00106:
+    Ldarg          1
+L00107:
+    Ldind_Ref      0
+L00108:
+    Ldloca         0
+L00109:
+    Ldarg          0
+L00110:
+    Ldfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00111:
+    Ldloca         1
+L00112:
+    Ldc_I4         0
+L00113:
+    CallExtern     E0424 argc=5  # tsf4g_tdr_csharp.TdrError+ErrorType CSProtocol.CSPkg::unpack(System.Byte[]&, System.Int32, System.Int32&, System.UInt32)
+L00114:
+    Stloc          2
+L00115:
+    Ldloc          2
+L00116:
+    Brtrue         L00141
+L00117:
+    Ldc_I4         0
+L00118:
+    Ldloc          1
+L00119:
+    Bge            L00141
+L00120:
+    Ldloc          1
+L00121:
+    Ldarg          0
+L00122:
+    Ldfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00123:
+    Bgt            L00141
+L00124:
+    Ldarg          0
+L00125:
+    Ldarg          0
+L00126:
+    Ldfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00127:
+    Ldloc          1
+L00128:
+    Sub            0
+L00129:
+    Stfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00130:
+    Ldloc          0
+L00131:
+    Ldloc          1
+L00132:
+    Ldloc          0
+L00133:
+    Ldc_I4         0
+L00134:
+    Ldarg          0
+L00135:
+    Ldfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00136:
+    CallExtern     E0425 argc=5  # System.Void System.Buffer::BlockCopy(System.Array, System.Int32, System.Array, System.Int32, System.Int32)
+L00137:
+    Ldc_I4         1
+L00138:
+    Stloc          3
+L00139:
+    Br             L00202
+L00140:
+    Nop            0
+L00141:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00142:
+    Ldstr          S00020  # "LoadMsgNewWay unpack 失败 err={0} msgID={1} bufUsed={2} usedSize={3} bufCap={4} streamPos={5}/{6}"
+L00143:
+    Ldloc          2
+L00144:
+    CallExtern     E0094 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00145:
+    Ldarg          1
+L00146:
+    Ldind_Ref      0
+L00147:
+    Ldfld          F0100  # CSProtocol.CSPkgHead CSProtocol.CSPkg::stPkgHead
+L00148:
+    Brtrue         L00151
+L00149:
+    Ldc_I4         0
+L00150:
+    Br             L00155
+L00151:
+    Ldarg          1
+L00152:
+    Ldind_Ref      0
+L00153:
+    Ldfld          F0100  # CSProtocol.CSPkgHead CSProtocol.CSPkg::stPkgHead
+L00154:
+    Ldfld          F0101  # System.UInt32 CSProtocol.CSPkgHead::dwMsgID
+L00155:
+    CallExtern     E0100 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.UInt32)
+L00156:
+    Ldarg          0
+L00157:
+    Ldfld          F0099  # System.Int32 Assets.Scripts.GameSystem.WatchController::bufferUsedSize
+L00158:
+    CallExtern     E0094 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00159:
+    Ldloc          1
+L00160:
+    CallExtern     E0094 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00161:
+    Ldloc          0
+L00162:
+    Ldlen          0
+L00163:
+    Conv_I4        0
+L00164:
+    CallExtern     E0094 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00165:
+    Ldarg          3
+L00166:
+    Brtrue         L00170
+L00167:
+    Ldc_I4         -1
+L00168:
+    Conv_I8        0
+L00169:
+    Br             L00172
+L00170:
+    Ldarg          3
+L00171:
+    CallExtern     E0418 argc=1  # System.Int64 System.IO.Stream::get_Position()
+L00172:
+    CallExtern     E0421 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int64)
+L00173:
+    Ldarg          3
+L00174:
+    Brtrue         L00178
+L00175:
+    Ldc_I4         -1
+L00176:
+    Conv_I8        0
+L00177:
+    Br             L00180
+L00178:
+    Ldarg          3
+L00179:
+    CallExtern     E0419 argc=1  # System.Int64 System.IO.Stream::get_Length()
+L00180:
+    CallExtern     E0421 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int64)
+L00181:
+    CallExtern     E0426 argc=9  # System.Boolean bq.log::error(System.String, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper)
+L00182:
+    Pop            0
+L00183:
+    Ldc_I4         0
+L00184:
+    Stloc          3
+L00185:
+    Br             L00202
+L00186:
+    Nop            0
+L00187:
+    Stloc          5
+L00188:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00189:
+    Ldstr          S00126  # "LoadMsgNewWay 解析 abs/abc 异常: {0}\n{1}"
+L00190:
+    Ldloc          5
+L00191:
+    CallExtern     E0427 argc=1  # System.String System.Exception::get_Message()
+L00192:
+    CallExtern     E0101 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.String)
+L00193:
+    Ldloc          5
+L00194:
+    CallExtern     E0428 argc=1  # System.String System.Exception::get_StackTrace()
+L00195:
+    CallExtern     E0101 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.String)
+L00196:
+    CallExtern     E0429 argc=4  # System.Boolean bq.log::error(System.String, bq.impl.param_wrapper, bq.impl.param_wrapper)
+L00197:
+    Pop            0
+L00198:
+    Ldc_I4         0
+L00199:
+    Stloc          3
+L00200:
+    Br             L00202
+L00201:
+    Nop            0
+L00202:
+    Ldloc          3
+L00203:
+    Ret            1
+L00204:
+.end

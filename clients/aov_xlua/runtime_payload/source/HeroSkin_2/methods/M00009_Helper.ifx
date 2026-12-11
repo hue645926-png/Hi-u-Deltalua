@@ -1,0 +1,383 @@
+# HeroSkin_2 · VM 9 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00009
+
+L00000:
+    StackSpace     locals=11 stack=5
+L00001:
+    Ldarg          0
+L00002:
+    CallExtern     E0116 argc=1  # UnityEngine.Transform UnityEngine.Transform::get_parent()
+L00003:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00004:
+    Call           M00010 argc=1  # Helper
+L00005:
+    Stloc          0
+L00006:
+    Ldloc          0
+L00007:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00008:
+    Stloc          9
+L00009:
+    Ldloc          9
+L00010:
+    Brtrue         L00012
+L00011:
+    Br             L00187
+L00012:
+    Ldarg          1
+L00013:
+    Ldc_I4         0
+L00014:
+    CallExtern     E0117 argc=2  # System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+L00015:
+    Ldarg          0
+L00016:
+    CallExtern     E0044 argc=1  # System.Int32 UnityEngine.Transform::get_childCount()
+L00017:
+    Ldc_I4         2
+L00018:
+    Clt            0
+L00019:
+    Ldc_I4         0
+L00020:
+    Ceq            0
+L00021:
+    Stloc          9
+L00022:
+    Ldloc          9
+L00023:
+    Brtrue         L00060
+L00024:
+    Ldarg          0
+L00025:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00026:
+    Call           M00011 argc=2  # Helper
+L00027:
+    Stloc          1
+L00028:
+    Ldloc          1
+L00029:
+    Ldloc          0
+L00030:
+    CallExtern     E0107 argc=2  # System.Void UnityEngine.UI.Image::set_sprite(UnityEngine.Sprite)
+L00031:
+    Ldloc          1
+L00032:
+    Ldc_R4         bits=0x3f0ccccd  # Giá trị float: 0.550000011920929
+L00033:
+    Ldc_R4         bits=0x3f51eb85  # Giá trị float: 0.8199999928474426
+L00034:
+    Ldc_R4         bits=0x3f800000  # Giá trị float: 1.0
+L00035:
+    Ldc_R4         bits=0x3f733333  # Giá trị float: 0.949999988079071
+L00036:
+    Newobj         E0092 argc=4  # System.Void UnityEngine.Color::.ctor(System.Single, System.Single, System.Single, System.Single)
+L00037:
+    CallExtern     E0110 argc=2  # System.Void UnityEngine.UI.Graphic::set_color(UnityEngine.Color)
+L00038:
+    Ldarg          0
+L00039:
+    Ldc_R4         bits=0x40800000  # Giá trị float: 4.0
+L00040:
+    Call           M00011 argc=2  # Helper
+L00041:
+    Stloc          2
+L00042:
+    Ldloc          2
+L00043:
+    Ldloc          0
+L00044:
+    CallExtern     E0107 argc=2  # System.Void UnityEngine.UI.Image::set_sprite(UnityEngine.Sprite)
+L00045:
+    Ldloc          2
+L00046:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00047:
+    Ldtype         T0110  # UnityEngine.UI.Mask, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00048:
+    Nop            0
+L00049:
+    CallExtern     E0052 argc=2  # UnityEngine.Component UnityEngine.GameObject::AddComponent(System.Type)
+L00050:
+    Castclass      T0110  # UnityEngine.UI.Mask, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00051:
+    Stloc          3
+L00052:
+    Ldloc          3
+L00053:
+    Ldc_I4         0
+L00054:
+    CallExtern     E0131 argc=2  # System.Void UnityEngine.UI.Mask::set_showMaskGraphic(System.Boolean)
+L00055:
+    Ldloc          2
+L00056:
+    CallExtern     E0132 argc=1  # UnityEngine.Transform UnityEngine.Component::get_transform()
+L00057:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00058:
+    Call           M00011 argc=2  # Helper
+L00059:
+    Pop            0
+L00060:
+    Ldarg          0
+L00061:
+    Ldc_I4         1
+L00062:
+    CallExtern     E0041 argc=2  # UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+L00063:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00064:
+    Ldtype         T0086  # UnityEngine.UI.Image, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00065:
+    Nop            0
+L00066:
+    CallExtern     E0090 argc=2  # UnityEngine.Component UnityEngine.GameObject::GetComponent(System.Type)
+L00067:
+    Castclass      T0086  # UnityEngine.UI.Image, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00068:
+    Stloc          4
+L00069:
+    Ldloc          4
+L00070:
+    Ldc_I4         1
+L00071:
+    CallExtern     E0117 argc=2  # System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+L00072:
+    Ldloc          4
+L00073:
+    Ldloc          0
+L00074:
+    CallExtern     E0107 argc=2  # System.Void UnityEngine.UI.Image::set_sprite(UnityEngine.Sprite)
+L00075:
+    Ldloc          4
+L00076:
+    Ldc_I4         0
+L00077:
+    CallExtern     E0127 argc=2  # System.Void UnityEngine.UI.Image::set_type(UnityEngine.UI.Image+Type)
+L00078:
+    Ldloc          4
+L00079:
+    Ldnull         0
+L00080:
+    CallExtern     E0128 argc=2  # System.Void UnityEngine.UI.Graphic::set_material(UnityEngine.Material)
+L00081:
+    Ldloc          4
+L00082:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00083:
+    Ldtype         T0110  # UnityEngine.UI.Mask, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00084:
+    Nop            0
+L00085:
+    CallExtern     E0090 argc=2  # UnityEngine.Component UnityEngine.GameObject::GetComponent(System.Type)
+L00086:
+    Castclass      T0110  # UnityEngine.UI.Mask, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00087:
+    Stloc          5
+L00088:
+    Ldloc          5
+L00089:
+    Ldc_I4         1
+L00090:
+    CallExtern     E0117 argc=2  # System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+L00091:
+    Ldloc          5
+L00092:
+    Ldc_I4         0
+L00093:
+    CallExtern     E0131 argc=2  # System.Void UnityEngine.UI.Mask::set_showMaskGraphic(System.Boolean)
+L00094:
+    Ldarg          0
+L00095:
+    Ldc_I4         1
+L00096:
+    CallExtern     E0041 argc=2  # UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+L00097:
+    Ldc_I4         0
+L00098:
+    CallExtern     E0041 argc=2  # UnityEngine.Transform UnityEngine.Transform::GetChild(System.Int32)
+L00099:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00100:
+    Ldtype         T0086  # UnityEngine.UI.Image, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00101:
+    Nop            0
+L00102:
+    CallExtern     E0090 argc=2  # UnityEngine.Component UnityEngine.GameObject::GetComponent(System.Type)
+L00103:
+    Castclass      T0086  # UnityEngine.UI.Image, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00104:
+    Stloc          6
+L00105:
+    Ldloc          6
+L00106:
+    Ldc_I4         1
+L00107:
+    CallExtern     E0117 argc=2  # System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+L00108:
+    Ldloc          6
+L00109:
+    Ldc_I4         0
+L00110:
+    CallExtern     E0127 argc=2  # System.Void UnityEngine.UI.Image::set_type(UnityEngine.UI.Image+Type)
+L00111:
+    Ldloc          6
+L00112:
+    Ldnull         0
+L00113:
+    CallExtern     E0128 argc=2  # System.Void UnityEngine.UI.Graphic::set_material(UnityEngine.Material)
+L00114:
+    Ldarg          1
+L00115:
+    CallExtern     E0101 argc=1  # UnityEngine.Sprite UnityEngine.UI.Image::get_sprite()
+L00116:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00117:
+    Brtrue         L00120
+L00118:
+    Ldstr          S00000  # "empty"
+L00119:
+    Br             L00126
+L00120:
+    Ldarg          1
+L00121:
+    CallExtern     E0101 argc=1  # UnityEngine.Sprite UnityEngine.UI.Image::get_sprite()
+L00122:
+    CallExtern     E0133 argc=1  # System.Int32 UnityEngine.Object::GetInstanceID()
+L00123:
+    Stloc          10
+L00124:
+    Ldloca         10
+L00125:
+    CallExtern     E0134 argc=1  # System.String System.Int32::ToString()
+L00126:
+    Stloc          7
+L00127:
+    Ldloc          6
+L00128:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00129:
+    CallExtern     E0102 argc=1  # System.String UnityEngine.Object::get_name()
+L00130:
+    Ldloc          7
+L00131:
+    CallExtern     E0135 argc=2  # System.Boolean System.String::op_Inequality(System.String, System.String)
+L00132:
+    Ldc_I4         0
+L00133:
+    Ceq            0
+L00134:
+    Stloc          9
+L00135:
+    Ldloc          9
+L00136:
+    Brtrue         L00173
+L00137:
+    Ldloc          6
+L00138:
+    CallExtern     E0101 argc=1  # UnityEngine.Sprite UnityEngine.UI.Image::get_sprite()
+L00139:
+    Stloc          8
+L00140:
+    Ldloc          6
+L00141:
+    Ldarg          1
+L00142:
+    CallExtern     E0101 argc=1  # UnityEngine.Sprite UnityEngine.UI.Image::get_sprite()
+L00143:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00144:
+    Brtrue         L00147
+L00145:
+    Ldloc          0
+L00146:
+    Br             L00150
+L00147:
+    Ldarg          1
+L00148:
+    CallExtern     E0101 argc=1  # UnityEngine.Sprite UnityEngine.UI.Image::get_sprite()
+L00149:
+    Call           M00012 argc=1  # Helper
+L00150:
+    CallExtern     E0107 argc=2  # System.Void UnityEngine.UI.Image::set_sprite(UnityEngine.Sprite)
+L00151:
+    Ldloc          6
+L00152:
+    CallExtern     E0042 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00153:
+    Ldloc          7
+L00154:
+    CallExtern     E0108 argc=2  # System.Void UnityEngine.Object::set_name(System.String)
+L00155:
+    Ldloc          8
+L00156:
+    CallExtern     E0037 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00157:
+    Brfalse        L00164
+L00158:
+    Ldloc          8
+L00159:
+    Ldloc          0
+L00160:
+    CallExtern     E0154 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00161:
+    Ldc_I4         0
+L00162:
+    Ceq            0
+L00163:
+    Br             L00165
+L00164:
+    Ldc_I4         1
+L00165:
+    Stloc          9
+L00166:
+    Ldloc          9
+L00167:
+    Brtrue         L00173
+L00168:
+    Ldloc          8
+L00169:
+    CallExtern     E0136 argc=1  # UnityEngine.Texture2D UnityEngine.Sprite::get_texture()
+L00170:
+    CallExtern     E0039 argc=1  # System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+L00171:
+    Ldloc          8
+L00172:
+    CallExtern     E0039 argc=1  # System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+L00173:
+    Ldloc          6
+L00174:
+    Ldarg          1
+L00175:
+    CallExtern     E0155 argc=1  # UnityEngine.Color UnityEngine.UI.Graphic::get_color()
+L00176:
+    CallExtern     E0110 argc=2  # System.Void UnityEngine.UI.Graphic::set_color(UnityEngine.Color)
+L00177:
+    Ldloc          6
+L00178:
+    Ldc_I4         0
+L00179:
+    CallExtern     E0156 argc=2  # System.Void UnityEngine.UI.Image::set_preserveAspect(System.Boolean)
+L00180:
+    Ldloc          6
+L00181:
+    Ldc_I4         1
+L00182:
+    CallExtern     E0129 argc=2  # System.Void UnityEngine.UI.MaskableGraphic::set_maskable(System.Boolean)
+L00183:
+    Ldloc          6
+L00184:
+    CallExtern     E0157 argc=1  # System.Void UnityEngine.UI.MaskableGraphic::RecalculateMasking()
+L00185:
+    Ldloc          6
+L00186:
+    CallExtern     E0158 argc=1  # System.Void UnityEngine.UI.Graphic::SetMaterialDirty()
+L00187:
+    Ret            0
+L00188:
+.end

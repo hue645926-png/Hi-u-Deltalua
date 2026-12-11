@@ -1,25 +1,25 @@
 {
-  "candidate": "AOV XLua v13",
+  "candidate": "AOV XLua v14 runtime rebuild",
   "target": {
     "package": "com.garena.game.kgvn",
     "build": "1.64.1.1810130",
     "architecture": "arm64",
-    "os": "iOS"
+    "os": "iOS",
+    "unity": "2022.3.5f1"
   },
   "abi": "aov-xlua-5013-v1",
-  "release_id": "aov-5013-auth-v7-2b00350c18df",
-  "artifact_sha256": "0f6ea665f62c06fb1341f2cc4be975a87a436f09b6cf7fd326e41b3bcba3beb9",
+  "release_id": "aov-5013-auth-v7-fad5f972ab1b",
+  "payload_sha256": "fad5f972ab1b3dcbcfee6623056641fee24212d38d6d2882df6aa23b9fd35f6c",
+  "artifact": "LIEN-QUAN-NVHMOD-v14-runtime-rebuild.5013",
+  "artifact_bytes": 1375304,
+  "artifact_sha256": "14389e73d5d3a7c252a68d766e41d78d854030df45dceda8531beee04e3b93e6",
   "tests": {
-    "server": {
-      "passed": 69,
+    "client_auth_native_menu_gui": {
+      "passed": 32,
       "failed": 0
     },
-    "server_api_final": {
-      "passed": 21,
-      "failed": 0
-    },
-    "client_auth_native_gui": {
-      "passed": 23,
+    "original_protocol_recovery": {
+      "passed": 13,
       "failed": 0
     },
     "baseline": {
@@ -31,24 +31,41 @@
       "failed": 0
     }
   },
-  "swift_foundation_structure": "passed",
   "authenticated_codec_roundtrip": "passed",
+  "swift_foundation_structure": "passed",
+  "original_six_resources_byte_exact": true,
+  "changed_resources": [
+    "HeroSkin_4.bytes"
+  ],
+  "original_gui_vm36_byte_exact": true,
+  "only_hs4_data_and_digest_changed": true,
   "local_worker_d1_signed_login_refresh_revocation": "passed",
-  "native_ifix_execution": "interpreter with modeled C# APIs; Lua output executed by Lua 5.3",
-  "worker_dry_run": "passed",
-  "worker_deployed": true,
-  "production_release_registered": true,
-  "ios_game_tested": false,
-  "deployment_blocker": null,
-  "phone_test_ready": false,
-  "clean_source_build": "passed: six resources compiled; only HeroSkin_4.bytes changed",
   "production_aov_smoke": "passed",
-  "production_dfm_regression": "passed",
-  "worker_version": "c1ba4206-e4b8-48f1-91f5-dd41dd8b2333",
-  "auth_server_test_passed": true,
-  "menu_implemented": false,
-  "menu_test_passed": false,
-  "user_reported_activation_dialog": true,
-  "user_reported_menu_visible": false,
-  "menu_blocker": "Original AOV runtime menu Lua/IFix source or response payload from a valid original login"
+  "native_ifix_execution": "interpreter with modeled C# APIs; Lua output executed by Lua 5.3",
+  "menu_widget_lifecycle_test": "mocked Unity frame and widgets; does not execute C# UI body",
+  "clean_source_build": "passed: extracted source, compiled bundled Lua, 77 tests, same release and all six resource hashes",
+  "runtime_menu_implemented": true,
+  "runtime_source": "owner Bola LQFull/Menu34, original 5013 VM18 loader",
+  "original_remote_menu_recovered": false,
+  "runtime_methods": 74,
+  "runtime_hooks": 47,
+  "runtime_resolved_externs": 1030,
+  "removed_runtime_hooks": [
+    "IsAtMyTeam"
+  ],
+  "runtime_ui_limitations": [
+    "Two tabs are placeholders; flat background without original chrome sprites."
+  ],
+  "original_quickjs_high_level_recovered": false,
+  "ios_game_tested": false,
+  "phone_test_ready": true,
+  "game_behavior_verified": false,
+  "production_release_registered": true,
+  "worker_redeployed_for_v14": false,
+  "stable_channel_changed": false,
+  "unresolved": [
+    "Original server-returned Lua/IFix menu not recovered.",
+    "Actual v14 UI, native bindings and feature behavior require iPad verification.",
+    "QuickJS remains editable bytecode source, not complete high-level JavaScript."
+  ]
 }

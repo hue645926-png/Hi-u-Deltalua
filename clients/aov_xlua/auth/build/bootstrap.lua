@@ -1,5 +1,5 @@
 do
-if rawget(_G,'NVH_AOV_DIRECT_TAG')~="2b00350c18df5bbfcb7479c472cc8679502c75e05f16ddc0ee669c7afe545211" then
+if rawget(_G,'NVH_AOV_DIRECT_TAG')~="fad5f972ab1b3dcbcfee6623056641fee24212d38d6d2882df6aa23b9fd35f6c" then
 
  local old=rawget(_G,'NVH_AOV_AUTH')
  if old and type(old.shutdown)=='function' then old.shutdown() end
@@ -304,7 +304,7 @@ function A.new(config,deps,C,J)
      elseif not renewal then brandLogo=nil end
      if type(value.brand)=='string'and value.brand:match('^%s*(.-)%s*$')~=''then brand=value.brand:match('^%s*(.-)%s*$')end
      local t=clock();local remaining=value.exp-value.iat-(t-began);if remaining<=0 then revoke('Key đã hết hạn.');return end;deadline=t+math.min(remaining,240);refreshAt=t+math.min(120,remaining)
-     status('active','Key hợp lệ. Đã mở '..brand..'.')
+     status('active','Key hợp lệ.')
      if not was and deps.authorized then deps.authorized()end
     end)
    end)
@@ -414,10 +414,124 @@ end
 return H
 
 end)()
+local M=(function()
+-- Mount the rebuilt runtime only after signed authorization; verify its canvas.
+local M={}
+function M.new(cs,clock)
+ local ue=assert(cs.UnityEngine);local pp=assert(ue.PlayerPrefs)
+ local pending,loaded,ready,reason=nil,false,false,nil
+ local roots={}
+ local names={'__nvhMenuCanvas','__nvhOpenerCv'}
+ local required={'__nvhMenuCanvas','__nvhPanel','__nvhHeaderTx','__nvhClose','__nvhTab0','__nvhSw0'}
+ local errorSlot='NVHMOD.AOV.menu.error'
+ local fontChecked=false
+ local function textReady()
+  local ok,valid=pcall(function()
+   local root=ue.GameObject.Find('__nvhMenuCanvas')
+   local header=ue.GameObject.Find('__nvhHeaderTx')
+   if root==nil or header==nil then return false end
+   local kind=typeof(ue.UI.Text);local title=header:GetComponent(kind)
+   if title==nil then return false end
+   if title.font==nil and not fontChecked then
+    local font=nil
+    pcall(function()local all=ue.Resources.FindObjectsOfTypeAll(typeof(ue.Font));if all and all.Length>0 then font=all[0]end end)
+    for _,name in ipairs({'LegacyRuntime.ttf','Arial.ttf'})do
+     if font==nil then pcall(function()font=ue.Resources.GetBuiltinResource(typeof(ue.Font),name)end)end
+    end
+    if font~=nil then
+     local labels=root:GetComponentsInChildren(kind,true)
+     for i=0,labels.Length-1 do if labels[i].font==nil then labels[i].font=font end end
+    end
+    fontChecked=true
+   end
+   return title.font~=nil and type(title.text)=='string'and title.text~=''
+  end)
+  return ok and valid==true
+ end
+ local function remember()
+  for _,name in ipairs(names)do
+   local current=ue.GameObject.Find(name)
+   if current~=nil then
+    local previous=roots[name]
+    if previous~=nil and previous~=current then pcall(function()previous:SetActive(false);ue.Object.Destroy(previous)end)end
+    roots[name]=current
+   end
+  end
+ end
+ local function hide()
+  remember()
+  for name,g in pairs(roots)do pcall(function()g:SetActive(false);ue.Object.Destroy(g)end);roots[name]=nil end
+ end
+ local function send(operation)
+  rawset(_G,'NVH_AOV_MENU_RESULT',nil);pp.DeleteKey(errorSlot)
+  local cls=cs.Assets.Scripts.GameSystem.CChatController
+  local cc=cls.instance or(cls.GetInstance and cls.GetInstance())
+  assert(cc and cc.CChatNetUT_Send_Lobby_Chat,'NVH-MENU-CHAT')
+  cc:CChatNetUT_Send_Lobby_Chat('/__nvh_aov_menu_v1:'..operation)
+  local reply=rawget(_G,'NVH_AOV_MENU_RESULT')
+  if operation=='mount'and type(reply)=='table'and type(reply.challenge)=='string'then
+   local client=rawget(_G,'NVH_AOV_AUTH')
+   if not client or not client.isAuthorized()then return false,'NVH-MENU-NOT-AUTHORIZED'end
+   rawset(_G,'NVH_AOV_MENU_RESULT',nil)
+   cc:CChatNetUT_Send_Lobby_Chat('/__nvh_aov_menu_v1:mount_ok:'..reply.challenge)
+   reply=rawget(_G,'NVH_AOV_MENU_RESULT')
+  end
+  if type(reply)~='table'then return false,pp.GetString(errorSlot,'NVH-MENU-NO-REPLY')end
+  if reply.ok~=true then return false,tostring(reply.error or 'NVH-MENU-LOAD')end
+  return true
+ end
+ local api={}
+ function api.start()
+  if pending or loaded then return true end
+  reason=nil;ready=false;fontChecked=false
+  pp.SetInt('__nvhMenuOpen',1);pp.SetInt('__nvhTab',0)
+  pending={phase='queued',untilTime=clock()+15}
+  return true
+ end
+ function api.stop()
+  local needsNative=loaded or(pending and pending.phase~='queued')
+  pending=nil;loaded=false;ready=false
+  local ok,error=true,nil
+  if needsNative then
+   local called,a,b=pcall(send,'unmount')
+   ok=called and a==true;error=called and b or 'NVH-MENU-UNMOUNT'
+  end
+  hide()
+  if not ok then reason=error or 'NVH-MENU-ROLLBACK'end
+  return ok,reason
+ end
+ function api.pump()
+  if loaded then remember()end
+  if not pending then return end
+  if pending.phase=='queued'then
+   pending.phase='sent'
+   local called,ok,error=pcall(send,'mount')
+   if not called or not ok then
+    reason=called and(error or 'NVH-MENU-LOAD')or 'NVH-MENU-BRIDGE'
+    api.stop();return
+   end
+   loaded=true;pending.phase='canvas'
+  end
+  remember()
+  local missing=nil
+  for _,name in ipairs(required)do
+   local g=ue.GameObject.Find(name)
+   if g==nil or not g.activeInHierarchy then missing=name;break end
+  end
+  if not missing and not textReady()then missing='menu_text_or_font'end
+  if not missing then ready=true;pending=nil;return end
+  if clock()>=pending.untilTime then reason='NVH-MENU-UI-TIMEOUT: '..missing;api.stop()end
+ end
+ function api.state()return{loading=pending~=nil,loaded=loaded,ready=ready,error=reason}end
+ return api
+end
+return M
+
+end)()
 local U=(function()
 -- Native API names are checked against UnityFramework/metadata for build 1.64.1.1810130.
 local U={}
-function U.new(config,J,C,H)
+function U.new(config,J,C,H,M)
  local cs=assert(rawget(_G,'CS'),'NVH_NO_CS')
  local ue=assert(cs.UnityEngine,'NVH_NO_UNITY')
  local pp=assert(ue.PlayerPrefs,'NVH_NO_PREFS')
@@ -458,7 +572,10 @@ function U.new(config,J,C,H)
   end
  end
  local http=assert(H,'NVH_NO_NATIVE_HTTP_MODULE').new(J,cs,p.clock,C)
- p.transport=http.transport;p.pump=http.pump;p.cancelRequests=http.cancelRequests
+ local menu=config.runtime_menu_required and assert(M,'NVH_NO_MENU_MODULE').new(cs,p.clock)or nil
+ p.transport=http.transport;p.cancelRequests=http.cancelRequests
+ function p.pump()http.pump();if menu then menu.pump()end end
+ if menu then p.menuStart=menu.start;p.menuStop=menu.stop;p.menuState=menu.state end
  function p.startTick(callback)
   local n=rawget(_G,'N')
   local cls=(n and n.OLDSYS_CTimerManager)or cs.OLDSYS_CTimerManager
@@ -500,6 +617,8 @@ function R.new(config,platform,A,C,J)
  local stopTimer=nil
  local attemptUntil=0
  local lastDiagnostic=nil
+ local menuPhase='idle'
+ local resetting=false
  local last={phase='login',message='Nhập key NVHMOD để đăng nhập.',busy=false}
  local policy=config.runtime or {}
  local maxResumes=policy.max_crypto_resumes or 16
@@ -509,6 +628,23 @@ function R.new(config,platform,A,C,J)
  assert(workBudget>0 and workBudget<=0.002,'NVH_CRYPTO_BUDGET')
 
  local function notify(state)
+  local authorized=client and client.isAuthorized()
+  if config.runtime_menu_required then
+   if not authorized then
+    if menuPhase~='idle'then
+     local ok,reason=platform.menuStop();if not ok then lastDiagnostic=reason end
+     menuPhase='idle'
+    end
+   elseif menuPhase=='idle'then
+    assert(platform.menuStart and platform.menuState and platform.menuStop,'NVH-MENU-PLATFORM')
+    platform.menuStart();menuPhase='loading'
+   end
+   if authorized then
+    local original=state;state={};for k,v in pairs(original)do state[k]=v end
+    if menuPhase~='ready'then state.phase='loading_menu';state.busy=true;state.message='Key hợp lệ. Đang nạp menu Liên Quân…'
+    else state.message='Menu Liên Quân đã sẵn sàng.';state.menu_ready=true end
+   end
+  end
   last=state
   platform.license(state,client and client.isAuthorized(),client and client.configScope())
   local snapshot={}
@@ -528,6 +664,7 @@ function R.new(config,platform,A,C,J)
   clock=platform.clock,wall=platform.wall,transport=platform.transport,run=enqueue,
   deviceProfile=platform.deviceProfile,saveDevice=platform.saveDevice,brand='NVHMOD',
   status=function(state)
+   if resetting then return end
    if not state.busy then attemptUntil=0 end
    if state.phase=='login'and not state.busy then jobs={}end
    notify(state)
@@ -544,10 +681,15 @@ function R.new(config,platform,A,C,J)
   local cancel=stopTimer;stopTimer=nil
   if cancel then cancel()end
  end
- local function reset()
-  platform.cancelRequests()
-  jobs={};activeCoroutine=nil;attemptUntil=0
-  client.logout()
+ local function reset(silent)
+  local previous=resetting;resetting=silent or resetting
+  local ok,reason=pcall(function()
+   platform.cancelRequests()
+   jobs={};activeCoroutine=nil;attemptUntil=0
+   client.logout()
+  end)
+  resetting=previous
+  if not ok then error(reason,0)end
  end
  local function tick()
   if closed then return end
@@ -569,8 +711,15 @@ function R.new(config,platform,A,C,J)
    end
   end
   client.poll()
+  if config.runtime_menu_required and menuPhase=='loading'and client.isAuthorized()then
+   local status=platform.menuState()
+   if status.error then
+    lastDiagnostic=status.error;reset(true)
+    notify({phase='login',message='Không mở được menu Liên Quân: '..tostring(status.error),busy=false})
+   elseif status.ready then menuPhase='ready';notify(client.state())end
+  end
   if attemptUntil>0 and platform.clock()>=attemptUntil then
-   reset()
+   reset(true)
    notify({phase='login',message='Hết thời gian kết nối panel NVHMOD. Vui lòng thử lại.',busy=false})
   end
  end
@@ -580,7 +729,7 @@ function R.new(config,platform,A,C,J)
   local ok,reason=pcall(tick)
   if not ok then
    lastDiagnostic=tostring(reason)
-   reset()
+   reset(true)
    notify({phase='login',message='Lỗi client NVHMOD. Vui lòng mở lại bảng đăng nhập.',busy=false})
   end
   processing=false
@@ -591,7 +740,7 @@ function R.new(config,platform,A,C,J)
   local ok,cancel=pcall(platform.startTick,onTick)
   if not ok or type(cancel)~='function'then
    lastDiagnostic=tostring(cancel)
-   reset()
+   reset(true)
    notify({phase='login',message='Không khởi tạo được bộ xử lý đăng nhập NVHMOD.',busy=false})
    return false
   end
@@ -655,7 +804,7 @@ function B.new(client)
   end
   if state.busy then return end
   terminal=true;active=false
-  local authorized=client.isAuthorized()
+  local authorized=client.isAuthorized()and state.menu_ready~=false
   rawset(_G,'__kr_key_gui_ok',authorized)
   rawset(_G,'__kr_key_gui_msg',state.message or '')
   rawset(_G,'__kr_key_gui_ttl',authorized and 'KÍCH HOẠT NVHMOD THÀNH CÔNG' or 'XÁC THỰC NVHMOD THẤT BẠI')
@@ -667,7 +816,9 @@ function B.new(client)
     local n=rawget(_G,'N');local cls=n and n.OLDSYS_CUIManager
     if not cls then cls=CS.Assets.Scripts.UI.OLDSYS_CUIManager end
     local ui=cls and (cls.instance or (cls.GetInstance and cls.GetInstance()))
-    if ui and ui.OpenMessageBoxWithTitle then ui:OpenMessageBoxWithTitle(state.message or '',rawget(_G,'__kr_key_gui_ttl'),false) end
+    if authorized then
+     if ui and ui.OpenTips then ui:OpenTips('NVHMOD Liên Quân',false,2.0)end
+    elseif ui and ui.OpenMessageBoxWithTitle then ui:OpenMessageBoxWithTitle(state.message or '',rawget(_G,'__kr_key_gui_ttl'),false)end
    end)
   end
  end
@@ -694,10 +845,10 @@ end
 return B
 
 end)()
-local config=J.decode("{\"audience\":\"NVHMOD\",\"client_abi\":\"aov-xlua-5013-v1\",\"endpoint\":\"https://nvhmod-license-v1.nguyenhieu1842006.workers.dev\",\"game\":\"aov\",\"issuer\":\"nvhmod-license\",\"payload_sha256\":\"2b00350c18df5bbfcb7479c472cc8679502c75e05f16ddc0ee669c7afe545211\",\"public_key\":{\"e\":\"AQAB\",\"kid\":\"nvh-BWTp3xachqs\",\"kty\":\"RSA\",\"n\":\"xxK5_mP_ZKHclxywy6dHQiJCxUWEgRNJuYRfa_xEzcjnDXqN4H8qQcFYxQ0mdZTrrUPETUsApiH77xzGh4FuxByBQaetL5nIRwFqpLsGkQh0TMXBGTKZns0sgyPgvlu4QF4HRPyO3VO9fOW96Lfzd3KJhxuozDMxXjqnPsS-bnM_1Ski4DW5CY9Jok8nMvun9ZozqJEiZ-bLtHxVPfZxRBB084i03MspXtFx8NRF96ALYROkfI3VFlPJywBq2-Sw_n0Zd5lKG-9ifRIr9tW9aPUX6Fxu-Ay__ewDqeUuPZVQkZqLrZg-jHvJ-a750yD-23fi6CwcpdFdYebVaDII9Q\"},\"release_id\":\"aov-5013-auth-v7-2b00350c18df\",\"runtime\":{\"lazy_timer\":true,\"max_crypto_resumes\":16,\"tick_ms\":50,\"work_budget_ms\":1.5}}")
+local config=J.decode("{\"audience\":\"NVHMOD\",\"client_abi\":\"aov-xlua-5013-v1\",\"endpoint\":\"https://nvhmod-license-v1.nguyenhieu1842006.workers.dev\",\"game\":\"aov\",\"issuer\":\"nvhmod-license\",\"payload_sha256\":\"fad5f972ab1b3dcbcfee6623056641fee24212d38d6d2882df6aa23b9fd35f6c\",\"public_key\":{\"e\":\"AQAB\",\"kid\":\"nvh-BWTp3xachqs\",\"kty\":\"RSA\",\"n\":\"xxK5_mP_ZKHclxywy6dHQiJCxUWEgRNJuYRfa_xEzcjnDXqN4H8qQcFYxQ0mdZTrrUPETUsApiH77xzGh4FuxByBQaetL5nIRwFqpLsGkQh0TMXBGTKZns0sgyPgvlu4QF4HRPyO3VO9fOW96Lfzd3KJhxuozDMxXjqnPsS-bnM_1Ski4DW5CY9Jok8nMvun9ZozqJEiZ-bLtHxVPfZxRBB084i03MspXtFx8NRF96ALYROkfI3VFlPJywBq2-Sw_n0Zd5lKG-9ifRIr9tW9aPUX6Fxu-Ay__ewDqeUuPZVQkZqLrZg-jHvJ-a750yD-23fi6CwcpdFdYebVaDII9Q\"},\"release_id\":\"aov-5013-auth-v7-fad5f972ab1b\",\"runtime\":{\"lazy_timer\":true,\"max_crypto_resumes\":16,\"tick_ms\":50,\"work_budget_ms\":1.5},\"runtime_menu_required\":true}")
 
- local client=R.new(config,U.new(config,J,C,H),A,C,J)
+ local client=R.new(config,U.new(config,J,C,H,M),A,C,J)
  rawset(_G,'NVH_AOV_AUTH',client);rawset(_G,'NVH_AOV_DIRECT',B.new(client))
-rawset(_G,'NVH_AOV_DIRECT_TAG',"2b00350c18df5bbfcb7479c472cc8679502c75e05f16ddc0ee669c7afe545211")
+rawset(_G,'NVH_AOV_DIRECT_TAG',"fad5f972ab1b3dcbcfee6623056641fee24212d38d6d2882df6aa23b9fd35f6c")
 end
 end

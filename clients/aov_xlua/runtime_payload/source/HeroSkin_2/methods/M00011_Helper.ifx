@@ -1,0 +1,119 @@
+# HeroSkin_2 · VM 11 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00011
+
+L00000:
+    StackSpace     locals=4 stack=3
+L00001:
+    Ldstr          S00011  # "HiddenHeroLine"
+L00002:
+    Newobj         E0051 argc=1  # System.Void UnityEngine.GameObject::.ctor(System.String)
+L00003:
+    Stloc          0
+L00004:
+    Ldloc          0
+L00005:
+    Ldtype         T0086  # UnityEngine.UI.Image, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00006:
+    Nop            0
+L00007:
+    CallExtern     E0052 argc=2  # UnityEngine.Component UnityEngine.GameObject::AddComponent(System.Type)
+L00008:
+    Castclass      T0086  # UnityEngine.UI.Image, UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00009:
+    Stloc          1
+L00010:
+    Ldloc          1
+L00011:
+    Ldc_I4         0
+L00012:
+    CallExtern     E0091 argc=2  # System.Void UnityEngine.UI.Graphic::set_raycastTarget(System.Boolean)
+L00013:
+    Ldloc          1
+L00014:
+    Ldc_I4         0
+L00015:
+    CallExtern     E0127 argc=2  # System.Void UnityEngine.UI.Image::set_type(UnityEngine.UI.Image+Type)
+L00016:
+    Ldloc          1
+L00017:
+    Ldnull         0
+L00018:
+    CallExtern     E0128 argc=2  # System.Void UnityEngine.UI.Graphic::set_material(UnityEngine.Material)
+L00019:
+    Ldloc          1
+L00020:
+    Ldc_I4         1
+L00021:
+    CallExtern     E0129 argc=2  # System.Void UnityEngine.UI.MaskableGraphic::set_maskable(System.Boolean)
+L00022:
+    Ldloc          0
+L00023:
+    CallExtern     E0040 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L00024:
+    Castclass      T0087  # UnityEngine.RectTransform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00025:
+    Stloc          2
+L00026:
+    Ldloc          2
+L00027:
+    Ldarg          0
+L00028:
+    Ldc_I4         0
+L00029:
+    CallExtern     E0089 argc=3  # System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform, System.Boolean)
+L00030:
+    Ldloc          2
+L00031:
+    CallExtern     E0096 argc=0  # UnityEngine.Vector2 UnityEngine.Vector2::get_zero()
+L00032:
+    CallExtern     E0098 argc=2  # System.Void UnityEngine.RectTransform::set_anchorMin(UnityEngine.Vector2)
+L00033:
+    Ldloc          2
+L00034:
+    CallExtern     E0130 argc=0  # UnityEngine.Vector2 UnityEngine.Vector2::get_one()
+L00035:
+    CallExtern     E0097 argc=2  # System.Void UnityEngine.RectTransform::set_anchorMax(UnityEngine.Vector2)
+L00036:
+    Ldloc          2
+L00037:
+    Ldc_R4         bits=0x3f000000  # Giá trị float: 0.5
+L00038:
+    Ldc_R4         bits=0x3f000000  # Giá trị float: 0.5
+L00039:
+    Newobj         E0058 argc=2  # System.Void UnityEngine.Vector2::.ctor(System.Single, System.Single)
+L00040:
+    CallExtern     E0111 argc=2  # System.Void UnityEngine.RectTransform::set_pivot(UnityEngine.Vector2)
+L00041:
+    Ldloc          2
+L00042:
+    CallExtern     E0096 argc=0  # UnityEngine.Vector2 UnityEngine.Vector2::get_zero()
+L00043:
+    CallExtern     E0112 argc=2  # System.Void UnityEngine.RectTransform::set_anchoredPosition(UnityEngine.Vector2)
+L00044:
+    Ldloc          2
+L00045:
+    Ldarg          1
+L00046:
+    Neg            0
+L00047:
+    Ldarg          1
+L00048:
+    Neg            0
+L00049:
+    Newobj         E0058 argc=2  # System.Void UnityEngine.Vector2::.ctor(System.Single, System.Single)
+L00050:
+    CallExtern     E0113 argc=2  # System.Void UnityEngine.RectTransform::set_sizeDelta(UnityEngine.Vector2)
+L00051:
+    Ldloc          1
+L00052:
+    Stloc          3
+L00053:
+    Br             L00054
+L00054:
+    Ldloc          3
+L00055:
+    Ret            1
+L00056:
+.end

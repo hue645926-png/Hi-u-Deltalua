@@ -5,6 +5,7 @@ local f=assert(io.open(programFile,'rb'));local program=J.decode(f:read('*a'));f
 local nativeCompile=load
 local objects,buttons,prefs={},{},{}
 local t,requests,nativeLoads=0,0,0
+local menuDue=nil
 local rootName='키인증인터페이스루트'
 local markerName='리소스동기화완료표식'
 local manager=dofile(root..'/tests/fake_timer.lua').new()
@@ -29,7 +30,7 @@ local ue={GameObject=go,Object={DontDestroyOnLoad=function()end,Destroy=function
  RenderMode={ScreenSpaceOverlay=0},FontStyle={Bold=1,Normal=0},TextAnchor={MiddleLeft=0,MiddleCenter=1},
  Time=setmetatable({},{__index=function()return t end}),SystemInfo={deviceModel='NVH full startup synthetic test',operatingSystem='mock iOS'},
  Resources={FindObjectsOfTypeAll=function()return{Length=0}end,GetBuiltinResource=function()return'font'end},
- PlayerPrefs={GetString=function(k,d)return prefs[k]or d end,SetString=function(k,v)prefs[k]=v end,DeleteKey=function(k)prefs[k]=nil end,Save=function()end},
+ PlayerPrefs={GetString=function(k,d)return prefs[k]or d end,GetInt=function(k,d)return prefs[k]or d end,SetInt=function(k,v)prefs[k]=v end,SetString=function(k,v)prefs[k]=v end,DeleteKey=function(k)prefs[k]=nil end,Save=function()end},
 }
 _G.typeof=function(value)return value end
 _G.CS={UnityEngine=ue,OLDSYS_CTimerManager={instance=manager},
@@ -40,6 +41,18 @@ _G.CS={UnityEngine=ue,OLDSYS_CTimerManager={instance=manager},
 local function execute(item)assert(nativeCompile(item.source,item.chunk))()end
 local cc={}
 function cc:CChatNetUT_Send_Lobby_Chat(command)
+ if command:sub(1,#'/__nvh_aov_menu_v1:')=='/__nvh_aov_menu_v1:'then
+  local operation=command:sub(#'/__nvh_aov_menu_v1:'+1)
+  io.write(J.encode({native_menu={operation=operation}}),'\n');io.flush()
+  local packet=J.decode(assert(io.read('*l')));local reply=assert(packet.native_reply)
+  for _,item in ipairs(reply.scripts or {})do assert(nativeCompile(item.source,item.chunk))()end
+  prefs['NVHMOD.AOV.menu.error']=reply.error or ''
+  if NVH_AOV_MENU_RESULT and NVH_AOV_MENU_RESULT.ok then
+   if operation:sub(1,9)=='mount_ok:'then menuDue=t+0.15
+   else menuDue=nil;if objects.__nvhMenuCanvas then objects.__nvhMenuCanvas.activeInHierarchy=false end end
+  end
+  return
+ end
  if command:sub(1,#'/__nvh_aov_v1:')=='/__nvh_aov_v1:'then
   local operation,payload=command:sub(#'/__nvh_aov_v1:'+1):match('^(%a+):(.*)$')
   assert(operation)
@@ -64,7 +77,16 @@ assert(#program.startup==1 and #program.submit==2)
 execute(program.startup[1])
 assert(not objects[rootName],'The measured 1200ms GUI delay must be exercised')
 local function advance(frames,ms)
- for _=1,frames do t=t+(ms or 50)/1000;manager:frame(ms or 50,5)end
+ for _=1,frames do
+  t=t+(ms or 50)/1000
+  -- Modeled Unity frame callback after the actual IFix payload was loaded.
+  if menuDue and t>=menuDue then
+   for _,name in ipairs({'__nvhMenuCanvas','__nvhPanel','__nvhHeaderTx','__nvhClose','__nvhTab0','__nvhSw0'})do go(name)end
+   local text=objects.__nvhHeaderTx:AddComponent('Text');text.font='modeled Unity font';text.text='NVHMOD'
+   menuDue=nil
+  end
+  manager:frame(ms or 50,5)
+ end
 end
 advance(24,50)
 assert(objects[rootName]and objects[rootName].activeInHierarchy and buttons.Act)
@@ -110,6 +132,7 @@ elseif scenario=='live'then
  advance(600,50)
  assert(NVH_AOV_AUTH and NVH_AOV_AUTH.isAuthorized(),NVH_AOV_AUTH and NVH_AOV_AUTH.state().message or 'client absent')
  assert(not objects[rootName].activeInHierarchy and objects[markerName],'Only verified success may close GUI and create marker')
+ assert(objects.__nvhMenuCanvas and objects.__nvhMenuCanvas.activeInHierarchy,'Key GUI must remain open until the menu canvas is ready')
  local function control(path)
   io.write(J.encode({path=path,data={}}),'\n');io.flush()
   local response=J.decode(assert(io.read('*l')));assert(response.status==200)
@@ -125,9 +148,10 @@ elseif scenario=='live'then
  assert(NVH_AOV_AUTH.isAuthorized())
  control('/test/block');advance(2600,50)
  assert(not NVH_AOV_AUTH.isAuthorized()and not go.Find(markerName)and manager:active()==0)
+ assert(not go.Find('__nvhMenuCanvas'),'Revocation must remove the feature menu')
  NVH_AOV_AUTH.shutdown()
  io.write(J.encode({done=true,signature_verified=true,refresh_verified=true,revocation_verified=true,
   startup_gui_verified=true,login_gui_closed_on_verified_success=true,original_vm7_path_verified=true,native_ifix_http_interpreted=true,
-  change_key_while_authorized_verified=true,unity_runtime='mock'}),'\n');io.flush()
+  change_key_while_authorized_verified=true,menu_canvas_lifecycle_mock=true,menu_runtime_loaded=true,unity_runtime='mock'}),'\n');io.flush()
 else error('unknown scenario')end
 if scenario~='live'then print('Original client path passed: '..scenario..' (mock Unity)')end

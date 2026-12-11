@@ -1,0 +1,32 @@
+# HeroSkin_1 · VM 28 · tên vai trò tổng hợp: GetZoomRate
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Single CameraSystem::GetZoomRate()
+.function M00028
+
+L00000:
+    StackSpace     locals=1 stack=3
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldarg          0
+L00003:
+    CallExtern     E0663 argc=1  # System.Single CameraSystem::get_ZoomRateFromAge()
+L00004:
+    Ldstr          S00040  # "iFix.Camera.Zoom.v1"
+L00005:
+    Ldc_R4         bits=0x3fcccccd  # Giá trị float: 1.600000023841858
+L00006:
+    CallExtern     E0664 argc=2  # System.Single UnityEngine.PlayerPrefs::GetFloat(System.String, System.Single)
+L00007:
+    Mul            0
+L00008:
+    Stloc          0
+L00009:
+    Br             L00010
+L00010:
+    Ldloc          0
+L00011:
+    Ret            1
+L00012:
+.end

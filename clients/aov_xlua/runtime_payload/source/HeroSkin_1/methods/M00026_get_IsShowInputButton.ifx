@@ -1,0 +1,136 @@
+# HeroSkin_1 · VM 26 · tên vai trò tổng hợp: get_IsShowInputButton
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Boolean InBattleShortcut::get_IsShowInputButton()
+.function M00026
+
+L00000:
+    StackSpace     locals=5 stack=2
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    CallExtern     E0348 argc=0  # Assets.Scripts.GameLogic.BattleLogic Singleton`1<Assets.Scripts.GameLogic.BattleLogic>::get_instance()
+L00003:
+    Stloc          0
+L00004:
+    Ldloc          0
+L00005:
+    Brfalse        L00009
+L00006:
+    Ldloc          0
+L00007:
+    CallExtern     E0354 argc=1  # Assets.Scripts.GameLogic.SLevelContext Assets.Scripts.GameLogic.BattleLogic::GetCurLvelContext()
+L00008:
+    Br             L00010
+L00009:
+    Ldnull         0
+L00010:
+    Stloc          1
+L00011:
+    Ldloc          1
+L00012:
+    Ldnull         0
+L00013:
+    Ceq            0
+L00014:
+    Ldc_I4         0
+L00015:
+    Ceq            0
+L00016:
+    Stloc          4
+L00017:
+    Ldloc          4
+L00018:
+    Brtrue         L00022
+L00019:
+    Ldc_I4         0
+L00020:
+    Stloc          3
+L00021:
+    Br             L00062
+L00022:
+    Ldloc          1
+L00023:
+    Ldfld          F0195  # System.Boolean Assets.Scripts.GameLogic.SLevelContext::isPVPMode
+L00024:
+    Brfalse        L00030
+L00025:
+    Ldloc          1
+L00026:
+    Ldfld          F0196  # System.Boolean Assets.Scripts.GameLogic.SLevelContext::isWarmBattle
+L00027:
+    Ldc_I4         0
+L00028:
+    Ceq            0
+L00029:
+    Br             L00031
+L00030:
+    Ldc_I4         0
+L00031:
+    Stloc          4
+L00032:
+    Ldloc          4
+L00033:
+    Brtrue         L00037
+L00034:
+    Ldc_I4         1
+L00035:
+    Stloc          3
+L00036:
+    Br             L00062
+L00037:
+    CallExtern     E0446 argc=0  # Assets.Scripts.GameLogic.LobbyLogic Singleton`1<Assets.Scripts.GameLogic.LobbyLogic>::get_instance()
+L00038:
+    Stloc          2
+L00039:
+    Ldloc          2
+L00040:
+    Ldnull         0
+L00041:
+    Ceq            0
+L00042:
+    Ldc_I4         0
+L00043:
+    Ceq            0
+L00044:
+    Stloc          4
+L00045:
+    Ldloc          4
+L00046:
+    Brtrue         L00050
+L00047:
+    Ldc_I4         0
+L00048:
+    Stloc          3
+L00049:
+    Br             L00062
+L00050:
+    Ldloc          2
+L00051:
+    Ldfld          F0110  # System.Boolean Assets.Scripts.GameLogic.LobbyLogic::inMultiGame
+L00052:
+    Stloc          4
+L00053:
+    Ldloc          4
+L00054:
+    Brtrue         L00058
+L00055:
+    Ldc_I4         1
+L00056:
+    Stloc          3
+L00057:
+    Br             L00062
+L00058:
+    Ldsfld         F0201  # Assets.Scripts.Framework.ConfigBoolSvrSync Assets.Scripts.Framework.GameSettings::InBattleInputChatEnable
+L00059:
+    CallExtern     E0657 argc=1  # System.Boolean Assets.Scripts.Framework.ConfigBool::op_Implicit(Assets.Scripts.Framework.ConfigBool)
+L00060:
+    Stloc          3
+L00061:
+    Br             L00062
+L00062:
+    Ldloc          3
+L00063:
+    Ret            1
+L00064:
+.end

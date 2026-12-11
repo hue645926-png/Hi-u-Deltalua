@@ -1,0 +1,290 @@
+# HeroSkin_4 · VM 48 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00048
+
+.handler kind=0 type=T0014 try=L00023:L00096 body=L00096:L00110
+.handler kind=0 type=T0014 try=L00105:L00107 body=L00107:L00110
+.handler kind=0 type=T0014 try=L00125:L00134 body=L00134:L00139
+L00000:
+    StackSpace     locals=7 stack=10
+L00001:
+    Ldnull         0
+L00002:
+    Stloc          0
+L00003:
+    Ldnull         0
+L00004:
+    Stloc          1
+L00005:
+    Ldnull         0
+L00006:
+    Stloc          2
+L00007:
+    Ldnull         0
+L00008:
+    Stloc          3
+L00009:
+    Ldnull         0
+L00010:
+    Stloc          4
+L00011:
+    Ldnull         0
+L00012:
+    Stloc          5
+L00013:
+    Ldnull         0
+L00014:
+    Stloc          6
+L00015:
+    Ldstr          S00004  # ""
+L00016:
+    Stloc          1
+L00017:
+    Ldc_I4         0
+L00018:
+    Stloc          2
+L00019:
+    Ldarg          0
+L00020:
+    Ldc_I4         19
+L00021:
+    CallExtern     E0112 argc=2  # System.String System.String::Substring(System.Int32)
+L00022:
+    Stloc          0
+L00023:
+    Ldloc          0
+L00024:
+    Ldstr          S00214  # "mount"
+L00025:
+    Ldc_I4         4
+L00026:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00027:
+    Brtrue         L00049
+L00028:
+    Ldloc          0
+L00029:
+    Ldstr          S00215  # "unmount"
+L00030:
+    Ldc_I4         4
+L00031:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00032:
+    Brtrue         L00092
+L00033:
+    Ldsfld         A0002  # Virtual static field; slot = -(operand+1)
+L00034:
+    Brfalse        L00046
+L00035:
+    Ldstr          S00216  # "mount_ok:"
+L00036:
+    Ldsfld         A0002  # Virtual static field; slot = -(operand+1)
+L00037:
+    Castclass      T0006  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00038:
+    Ldstr          S00004  # ""
+L00039:
+    CallExtern     E0045 argc=3  # System.String System.String::Concat(System.String, System.String, System.String)
+L00040:
+    Stloc          5
+L00041:
+    Ldloc          0
+L00042:
+    Ldloc          5
+L00043:
+    Ldc_I4         4
+L00044:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00045:
+    Brtrue         L00072
+L00046:
+    Ldstr          S00217  # "NVH-MENU-OP"
+L00047:
+    Stloc          1
+L00048:
+    Br             L00110
+L00049:
+    Ldloca         6
+L00050:
+    Initobj        T0028  # System.Guid, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00051:
+    CallExtern     E0028 argc=0  # System.Guid System.Guid::NewGuid()
+L00052:
+    Stloc          6
+L00053:
+    Ldloca         6
+L00054:
+    Ldstr          S00009  # "N"
+L00055:
+    CallExtern     E0029 argc=2  # System.String System.Guid::ToString(System.String)
+L00056:
+    Stsfld         A0002  # Virtual static field; slot = -(operand+1)
+L00057:
+    Ldstr          S00218  # "do local c=rawget(_G,'NVH_AOV_AUTH');if c and c.isAuthorized() then rawset(_G,'NVH_AOV_MENU_RESULT',{challenge='"
+L00058:
+    Ldsfld         A0002  # Virtual static field; slot = -(operand+1)
+L00059:
+    Castclass      T0006  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00060:
+    Ldstr          S00219  # "'}) else rawset(_G,'NVH_AOV_MENU_RESULT',{ok=false,error='NVH-MENU-NOT-AUTHORIZED'}) end end"
+L00061:
+    CallExtern     E0045 argc=3  # System.String System.String::Concat(System.String, System.String, System.String)
+L00062:
+    Stloc          5
+L00063:
+    CallExtern     E0099 argc=0  # XLua.LuaEnv Assets.LuaAdapter.LuaRoot::get_LuaEnv()
+L00064:
+    CallExtern     E0012 argc=0  # System.Text.Encoding System.Text.Encoding::get_UTF8()
+L00065:
+    Ldloc          5
+L00066:
+    CallExtern     E0024 argc=2  # System.Byte[] System.Text.Encoding::GetBytes(System.String)
+L00067:
+    Ldstr          S00220  # "@nvh_menu_authorize"
+L00068:
+    Ldnull         0
+L00069:
+    CallExtern     E0101 argc=4  # System.Object[] XLua.LuaEnv::DoString(System.Byte[], System.String, XLua.LuaTable)
+L00070:
+    Pop            0
+L00071:
+    Br             L00139
+L00072:
+    Ldnull         0
+L00073:
+    Stsfld         A0002  # Virtual static field; slot = -(operand+1)
+L00074:
+    Ldsfld         A0001  # Virtual static field; slot = -(operand+1)
+L00075:
+    Brtrue         L00093
+L00076:
+    Ldstr          S00221  # "S1JYMQNYJ5sOrIlo4W714OnXziQhILgEAFj/cqB9hBIskBXYIfjXa0NiL3ddFgm4l8Sjtxfism7i6ZAwp72IsuQEJDuzjL61633XblyLjWgm4z5QJVRCgLbYS+uhOFZUj9HMZsxp50kEYSN3eokGFlzWPBzzcYTTKKmEvLsdbZpORiGQo3LYSFpxswcyecb5CaKmgtm2DzM8No5HajpZFifZMJq
+L00077:
+    CallExtern     E0128 argc=1  # System.Byte[] System.Convert::FromBase64String(System.String)
+L00078:
+    Stloc          3
+L00079:
+    Ldloc          3
+L00080:
+    Ldstr          S00222  # "58a54a89cd7f18d6472c2f8af8cf2b0b6fa77a80ef062fc99d0dc0a4cead0fe6"
+L00081:
+    Ldstr          S00223  # "01b0ff1e980fd1f6ef51788f72574cda"
+L00082:
+    Ldstr          S00224  # "NVHMOD-AOV-runtime-v14"
+L00083:
+    Call           M00018 argc=4  # DecodeResponseAndRunLua
+L00084:
+    Brfalse        L00088
+L00085:
+    Ldstr          S00225  # "mounted"
+L00086:
+    Stsfld         A0001  # Virtual static field; slot = -(operand+1)
+L00087:
+    Br             L00093
+L00088:
+    Ldstr          S00226  # "NVH-MENU-PAYLOAD"
+L00089:
+    Stloc          1
+L00090:
+    Call           M00049 argc=0  # Helper
+L00091:
+    Br             L00110
+L00092:
+    Call           M00049 argc=0  # Helper
+L00093:
+    Ldc_I4         1
+L00094:
+    Stloc          2
+L00095:
+    Br             L00110
+L00096:
+    Stloc          4
+L00097:
+    Ldstr          S00227  # "NVH-MENU-LOAD: "
+L00098:
+    Ldloc          4
+L00099:
+    CallExtern     E0126 argc=1  # System.Exception System.Exception::GetBaseException()
+L00100:
+    CallExtern     E0127 argc=1  # System.Type System.Object::GetType()
+L00101:
+    CallExtern     E0051 argc=1  # System.String System.Object::ToString()
+L00102:
+    Ldstr          S00004  # ""
+L00103:
+    CallExtern     E0045 argc=3  # System.String System.String::Concat(System.String, System.String, System.String)
+L00104:
+    Stloc          1
+L00105:
+    Call           M00049 argc=0  # Helper
+L00106:
+    Br             L00110
+L00107:
+    Pop            0
+L00108:
+    Ldstr          S00228  # "NVH-MENU-ROLLBACK"
+L00109:
+    Stloc          1
+L00110:
+    Ldstr          S00229  # "rawset(_G,'NVH_AOV_MENU_RESULT',{ok="
+L00111:
+    Ldloc          2
+L00112:
+    Brtrue         L00115
+L00113:
+    Ldstr          S00066  # "false"
+L00114:
+    Br             L00116
+L00115:
+    Ldstr          S00065  # "true"
+L00116:
+    Ldstr          S00230  # ",error='"
+L00117:
+    CallExtern     E0045 argc=3  # System.String System.String::Concat(System.String, System.String, System.String)
+L00118:
+    Stloc          5
+L00119:
+    Ldloc          5
+L00120:
+    Ldloc          1
+L00121:
+    Call           M00034 argc=1  # EscapeLuaString
+L00122:
+    Ldstr          S00209  # "'})"
+L00123:
+    CallExtern     E0045 argc=3  # System.String System.String::Concat(System.String, System.String, System.String)
+L00124:
+    Stloc          5
+L00125:
+    CallExtern     E0099 argc=0  # XLua.LuaEnv Assets.LuaAdapter.LuaRoot::get_LuaEnv()
+L00126:
+    CallExtern     E0012 argc=0  # System.Text.Encoding System.Text.Encoding::get_UTF8()
+L00127:
+    Ldloc          5
+L00128:
+    CallExtern     E0024 argc=2  # System.Byte[] System.Text.Encoding::GetBytes(System.String)
+L00129:
+    Ldstr          S00231  # "@nvh_menu_result"
+L00130:
+    Ldnull         0
+L00131:
+    CallExtern     E0101 argc=4  # System.Object[] XLua.LuaEnv::DoString(System.Byte[], System.String, XLua.LuaTable)
+L00132:
+    Pop            0
+L00133:
+    Br             L00139
+L00134:
+    Pop            0
+L00135:
+    Ldstr          S00232  # "NVHMOD.AOV.menu.error"
+L00136:
+    Ldstr          S00233  # "NVH-MENU-WRITE"
+L00137:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00138:
+    Call           M00049 argc=0  # Helper
+L00139:
+    Ret            0
+L00140:
+.end

@@ -1,0 +1,290 @@
+# HeroSkin_1 · VM 18 · tên vai trò tổng hợp: FackSendChat
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.PatSystem::FackSendChat(System.UInt64, System.UInt32, System.UInt64, System.UInt32, System.UInt32)
+.function M00018
+
+L00000:
+    StackSpace     locals=6 stack=7
+L00001:
+    Call           M00038 argc=0  # Helper
+L00002:
+    Ldc_I4         28
+L00003:
+    Ldarg          5
+L00004:
+    Ldc_I4         0
+L00005:
+    Ldc_I4         0
+L00006:
+    Ldc_I4         0
+L00007:
+    Ldc_I4         0
+L00008:
+    Ldc_I4         0
+L00009:
+    Conv_I8        0
+L00010:
+    CallExtern     E0430 argc=7  # Assets.Scripts.GameSystem.CUseable Assets.Scripts.GameSystem.CUseableManager::CreateUseable(CSProtocol.COM_ITEM_TYPE, System.UInt32, System.Int32, System.Boolean, System.UInt32, System.Int32, System.UInt64)
+L00011:
+    Stloc          0
+L00012:
+    CallExtern     E0431 argc=0  # Assets.Scripts.GameSystem.CRoleInfoManager Singleton`1<Assets.Scripts.GameSystem.CRoleInfoManager>::GetInstance()
+L00013:
+    CallExtern     E0006 argc=1  # Assets.Scripts.GameSystem.CRoleInfo Assets.Scripts.GameSystem.CRoleInfoManager::GetMasterRoleInfo()
+L00014:
+    Brtrue         L00016
+L00015:
+    Ret            0
+L00016:
+    Ldc_I4         0
+L00017:
+    Stloc          1
+L00018:
+    Ldstr          S00095  # ""
+L00019:
+    Stloc          2
+L00020:
+    Ldc_I4         0
+L00021:
+    Stloc          4
+L00022:
+    Br             L00048
+L00023:
+    Ldarg          0
+L00024:
+    Ldfld          F0102  # Assets.Scripts.GameSystem.CPatFlyViewData Assets.Scripts.GameSystem.PatSystem::m_viewFlyData
+L00025:
+    Ldfld          F0103  # System.UInt64[] Assets.Scripts.GameSystem.CPatFlyViewData::m_allPlayerUids
+L00026:
+    Ldloc          4
+L00027:
+    Ldelem_I8      0
+L00028:
+    Ldarg          3
+L00029:
+    Bne_Un         L00044
+L00030:
+    Ldarg          0
+L00031:
+    Ldfld          F0102  # Assets.Scripts.GameSystem.CPatFlyViewData Assets.Scripts.GameSystem.PatSystem::m_viewFlyData
+L00032:
+    Ldfld          F0104  # System.UInt32[] Assets.Scripts.GameSystem.CPatFlyViewData::m_allPlayerWorldIds
+L00033:
+    Ldloc          4
+L00034:
+    Ldelem_U4      0
+L00035:
+    Ldarg          4
+L00036:
+    Bne_Un         L00044
+L00037:
+    Ldarg          0
+L00038:
+    Ldfld          F0102  # Assets.Scripts.GameSystem.CPatFlyViewData Assets.Scripts.GameSystem.PatSystem::m_viewFlyData
+L00039:
+    Ldfld          F0105  # System.String[] Assets.Scripts.GameSystem.CPatFlyViewData::m_allPlayerNickName
+L00040:
+    Ldloc          4
+L00041:
+    Ldelem_Ref     0
+L00042:
+    Stloc          2
+L00043:
+    Br             L00055
+L00044:
+    Ldloc          4
+L00045:
+    Ldc_I4         1
+L00046:
+    Add            0
+L00047:
+    Stloc          4
+L00048:
+    Ldloc          4
+L00049:
+    Ldarg          0
+L00050:
+    Ldfld          F0102  # Assets.Scripts.GameSystem.CPatFlyViewData Assets.Scripts.GameSystem.PatSystem::m_viewFlyData
+L00051:
+    Ldfld          F0103  # System.UInt64[] Assets.Scripts.GameSystem.CPatFlyViewData::m_allPlayerUids
+L00052:
+    Ldlen          0
+L00053:
+    Conv_I4        0
+L00054:
+    Blt            L00023
+L00055:
+    Ldarg          0
+L00056:
+    Ldfld          F0102  # Assets.Scripts.GameSystem.CPatFlyViewData Assets.Scripts.GameSystem.PatSystem::m_viewFlyData
+L00057:
+    Ldfld          F0106  # System.UInt64[] Assets.Scripts.GameSystem.CPatFlyViewData::m_targetPlayerUids
+L00058:
+    Brfalse        L00096
+L00059:
+    Ldc_I4         0
+L00060:
+    Stloc          5
+L00061:
+    Br             L00089
+L00062:
+    Ldarg          0
+L00063:
+    Ldfld          F0102  # Assets.Scripts.GameSystem.CPatFlyViewData Assets.Scripts.GameSystem.PatSystem::m_viewFlyData
+L00064:
+    Ldfld          F0106  # System.UInt64[] Assets.Scripts.GameSystem.CPatFlyViewData::m_targetPlayerUids
+L00065:
+    Ldloc          5
+L00066:
+    Ldelem_I8      0
+L00067:
+    Ldarg          3
+L00068:
+    Bne_Un         L00085
+L00069:
+    Ldarg          0
+L00070:
+    Ldfld          F0102  # Assets.Scripts.GameSystem.CPatFlyViewData Assets.Scripts.GameSystem.PatSystem::m_viewFlyData
+L00071:
+    Ldfld          F0107  # System.UInt32[] Assets.Scripts.GameSystem.CPatFlyViewData::m_targetlPlayerWorldIds
+L00072:
+    Ldloc          5
+L00073:
+    Ldelem_U4      0
+L00074:
+    Ldarg          4
+L00075:
+    Bne_Un         L00085
+L00076:
+    Ldarg          0
+L00077:
+    Ldfld          F0102  # Assets.Scripts.GameSystem.CPatFlyViewData Assets.Scripts.GameSystem.PatSystem::m_viewFlyData
+L00078:
+    Ldfld          F0108  # System.String[] Assets.Scripts.GameSystem.CPatFlyViewData::m_targetPlayerNickName
+L00079:
+    Ldloc          5
+L00080:
+    Ldelem_Ref     0
+L00081:
+    Stloc          2
+L00082:
+    Ldc_I4         1
+L00083:
+    Stloc          1
+L00084:
+    Br             L00096
+L00085:
+    Ldloc          5
+L00086:
+    Ldc_I4         1
+L00087:
+    Add            0
+L00088:
+    Stloc          5
+L00089:
+    Ldloc          5
+L00090:
+    Ldarg          0
+L00091:
+    Ldfld          F0102  # Assets.Scripts.GameSystem.CPatFlyViewData Assets.Scripts.GameSystem.PatSystem::m_viewFlyData
+L00092:
+    Ldfld          F0106  # System.UInt64[] Assets.Scripts.GameSystem.CPatFlyViewData::m_targetPlayerUids
+L00093:
+    Ldlen          0
+L00094:
+    Conv_I4        0
+L00095:
+    Blt            L00062
+L00096:
+    Ldloc          2
+L00097:
+    Ldstr          S00095  # ""
+L00098:
+    CallExtern     E0432 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00099:
+    Brfalse        L00105
+L00100:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00101:
+    Ldstr          S00125  # "找不到目标玩家"
+L00102:
+    CallExtern     E0019 argc=2  # System.Boolean bq.log::error(System.String)
+L00103:
+    Pop            0
+L00104:
+    Ret            0
+L00105:
+    CallExtern     E0433 argc=0  # CTextManager Singleton`1<CTextManager>::GetInstance()
+L00106:
+    Ldstr          S00061  # "Pat_Chat_Effect_Dec"
+L00107:
+    CallExtern     E0356 argc=2  # System.String CTextManager::GetText(System.String)
+L00108:
+    Ldloc          2
+L00109:
+    Ldloc          0
+L00110:
+    Ldfld          F0109  # System.String Assets.Scripts.GameSystem.CUseable::m_name
+L00111:
+    CallExtern     E0366 argc=3  # System.String System.String::Format(System.String, System.Object, System.Object)
+L00112:
+    Stloc          3
+L00113:
+    CallExtern     E0434 argc=0  # Assets.Scripts.GameSystem.CRoomSystem Singleton`1<Assets.Scripts.GameSystem.CRoomSystem>::get_instance()
+L00114:
+    CallExtern     E0435 argc=1  # System.Boolean Assets.Scripts.GameSystem.CRoomSystem::get_IsInRoom()
+L00115:
+    Brfalse        L00120
+L00116:
+    CallExtern     E0042 argc=0  # Assets.Scripts.GameSystem.IChatController Assets.Scripts.GameSystem.UISys::get_CChatSystem()
+L00117:
+    Ldloc          3
+L00118:
+    CallExtern     E0436 argc=2  # System.Void Assets.Scripts.GameSystem.IChatController::CChatNetUT_Send_Room_Chat(System.String)
+L00119:
+    Ret            0
+L00120:
+    CallExtern     E0437 argc=0  # Assets.Scripts.GameSystem.CMatchingSystem Singleton`1<Assets.Scripts.GameSystem.CMatchingSystem>::get_instance()
+L00121:
+    CallExtern     E0438 argc=1  # System.Boolean Assets.Scripts.GameSystem.CMatchingSystem::get_IsInMatchingTeam()
+L00122:
+    Brfalse        L00128
+L00123:
+    CallExtern     E0042 argc=0  # Assets.Scripts.GameSystem.IChatController Assets.Scripts.GameSystem.UISys::get_CChatSystem()
+L00124:
+    Ldloc          3
+L00125:
+    Ldc_I4         1
+L00126:
+    CallExtern     E0439 argc=3  # System.Void Assets.Scripts.GameSystem.IChatController::CChatNetUT_Send_Team_Chat(System.String, CSProtocol.COM_BATTLE_CHAT_TYPE)
+L00127:
+    Ret            0
+L00128:
+    Ldloc          1
+L00129:
+    Brfalse        L00137
+L00130:
+    CallExtern     E0440 argc=0  # CTextManager Singleton`1<CTextManager>::GetInstance()
+L00131:
+    Ldstr          S00170  # "Pat_Chat_Opp_Dec_team1"
+L00132:
+    CallExtern     E0356 argc=2  # System.String CTextManager::GetText(System.String)
+L00133:
+    Ldloc          0
+L00134:
+    Ldfld          F0109  # System.String Assets.Scripts.GameSystem.CUseable::m_name
+L00135:
+    CallExtern     E0078 argc=2  # System.String System.String::Format(System.String, System.Object)
+L00136:
+    Stloc          3
+L00137:
+    CallExtern     E0042 argc=0  # Assets.Scripts.GameSystem.IChatController Assets.Scripts.GameSystem.UISys::get_CChatSystem()
+L00138:
+    Ldloc          3
+L00139:
+    CallExtern     E0441 argc=2  # System.Void Assets.Scripts.GameSystem.IChatController::CChatUT_Send_SelectHero_Chat(System.String)
+L00140:
+    Ret            0
+L00141:
+.end

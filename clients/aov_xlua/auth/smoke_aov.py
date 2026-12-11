@@ -77,7 +77,8 @@ def main():
    assert existing['payload_sha256']==config['payload_sha256']and existing.get('enabled'),'RELEASE_CONFLICT'
   else:
    def random_key():return base64.urlsafe_b64encode(secrets.token_bytes(32)).decode().rstrip('=')
-   status,body=request('/api/admin/releases',{'id':config['release_id'],'version':'AOV-XLUA-V1','payload_sha256':config['payload_sha256'],'enc':random_key(),'mac':random_key()},admin=True)
+   version='AOV-XLUA-V14-RUNTIME-REBUILD'if config.get('runtime_menu_required')else 'AOV-XLUA-V1'
+   status,body=request('/api/admin/releases',{'id':config['release_id'],'version':version,'payload_sha256':config['payload_sha256'],'enc':random_key(),'mac':random_key()},admin=True)
    require(status,body,201);created=True
   status,body=request('/api/admin/licenses',{'days':1,'device_limit':1,'label':'AOV5013 auth smoke '+config['release_id']},admin=True)
   require(status,body,201);license_id=body['id'];test_key=body['key'];body=None
@@ -105,6 +106,9 @@ def main():
     reply={'native_reply':native_vm.rpc(message['native_http'])}
     proc.stdin.write(json.dumps(reply,ensure_ascii=False)+'\n');proc.stdin.flush()
     continue
+   if 'native_menu'in message:
+    reply={'native_reply':native_vm.menu_rpc(message['native_menu'])}
+    proc.stdin.write(json.dumps(reply,ensure_ascii=False)+'\n');proc.stdin.flush();continue
    path=message['path']
    if path=='/test/authorized':authenticated=True;status,body=200,{'ok':True}
    elif path=='/test/block':

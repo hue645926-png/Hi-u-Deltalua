@@ -1,0 +1,24 @@
+# HeroSkin_2 · VM 21 · tên vai trò tổng hợp: GetActorSkinID
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Boolean LDataProvider.ActorServerDataProvider::GetActorSkinID(ActorMeta&, System.Int32&)
+.function M00021
+
+L00000:
+    StackSpace     locals=0 stack=2
+L00001:
+    Ldarg          2
+L00002:
+    Ldarg          1
+L00003:
+    Ldfld          F0043  # System.Int32 ActorMeta::ConfigId
+L00004:
+    CallExtern     E0217 argc=1  # System.UInt32 Assets.Scripts.GameSystem.CSkinInfo::GetWearSkinID(System.UInt32)
+L00005:
+    Stind_I4       0
+L00006:
+    Ldc_I4         1
+L00007:
+    Ret            1
+L00008:
+.end

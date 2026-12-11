@@ -11,7 +11,7 @@ function B.new(client)
   end
   if state.busy then return end
   terminal=true;active=false
-  local authorized=client.isAuthorized()
+  local authorized=client.isAuthorized()and state.menu_ready~=false
   rawset(_G,'__kr_key_gui_ok',authorized)
   rawset(_G,'__kr_key_gui_msg',state.message or '')
   rawset(_G,'__kr_key_gui_ttl',authorized and 'KÍCH HOẠT NVHMOD THÀNH CÔNG' or 'XÁC THỰC NVHMOD THẤT BẠI')
@@ -23,7 +23,9 @@ function B.new(client)
     local n=rawget(_G,'N');local cls=n and n.OLDSYS_CUIManager
     if not cls then cls=CS.Assets.Scripts.UI.OLDSYS_CUIManager end
     local ui=cls and (cls.instance or (cls.GetInstance and cls.GetInstance()))
-    if ui and ui.OpenMessageBoxWithTitle then ui:OpenMessageBoxWithTitle(state.message or '',rawget(_G,'__kr_key_gui_ttl'),false) end
+    if authorized then
+     if ui and ui.OpenTips then ui:OpenTips('NVHMOD Liên Quân',false,2.0)end
+    elseif ui and ui.OpenMessageBoxWithTitle then ui:OpenMessageBoxWithTitle(state.message or '',rawget(_G,'__kr_key_gui_ttl'),false)end
    end)
   end
  end

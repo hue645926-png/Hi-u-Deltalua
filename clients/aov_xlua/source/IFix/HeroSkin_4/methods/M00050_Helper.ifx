@@ -1,0 +1,70 @@
+# HeroSkin_4 · VM 50 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00050
+
+.handler kind=2 type=none try=L00005:L00017 body=L00017:L00030
+L00000:
+    StackSpace     locals=2 stack=5
+L00001:
+    Ldnull         0
+L00002:
+    Stloc          0
+L00003:
+    Ldnull         0
+L00004:
+    Stloc          1
+L00005:
+    Ldarg          0
+L00006:
+    CallExtern     E0128 argc=1  # System.Byte[] System.Convert::FromBase64String(System.String)
+L00007:
+    Stloc          0
+L00008:
+    Ldloc          0
+L00009:
+    Ldc_I4         0
+L00010:
+    Newobj         E0102 argc=2  # System.Void System.IO.MemoryStream::.ctor(System.Byte[], System.Boolean)
+L00011:
+    Stloc          1
+L00012:
+    Ldloc          1
+L00013:
+    Ldc_I4         0
+L00014:
+    CallExtern     E0103 argc=2  # IFix.Core.VirtualMachine IFix.Core.PatchManager::Load(System.IO.Stream, System.Boolean)
+L00015:
+    Pop            0
+L00016:
+    Leave          L00030  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00017:
+    Ldloc          1
+L00018:
+    Brfalse        L00021
+L00019:
+    Ldloc          1
+L00020:
+    CallExtern     E0026 argc=1  # System.Void System.IDisposable::Dispose()
+L00021:
+    Ldloc          0
+L00022:
+    Brfalse        L00029
+L00023:
+    Ldloc          0
+L00024:
+    Ldc_I4         0
+L00025:
+    Ldloc          0
+L00026:
+    Ldlen          0
+L00027:
+    Conv_I4        0
+L00028:
+    CallExtern     E0014 argc=3  # System.Void System.Array::Clear(System.Array, System.Int32, System.Int32)
+L00029:
+    Endfinally     -1
+L00030:
+    Ret            0
+L00031:
+.end
