@@ -36,9 +36,9 @@ Sau khi server mới đã deploy, chạy `auth/smoke_aov.py --owner-backup /path
 
 ## Giới hạn
 
-Chưa xác nhận v13 trên thiết bị. Server mới phải có `/api/aov/v1/config` và release client phải được đăng ký trước khi test trên iPad. Source và build thành công không đồng nghĩa module đã deploy. Xem verification.json và báo cáo deployment riêng.
+Server đã deploy module AOV, version `c1ba4206-e4b8-48f1-91f5-dd41dd8b2333`; release v13 đã đăng ký. Smoke production đã qua login/chữ ký, đổi key, refresh và revoke; DFM stable V20.10 giữ nguyên. Xem verification.json, deployment.json và auth/production-smoke-report.json. Chưa xác nhận v13 trên thiết bị; gói sẵn sàng để chủ thử trên iPad, chưa coi là đã chạy đúng Unity/XLua thực tế.
 
-Preflight server: Python urllib mặc định nhận Cloudflare 403/1010; User-Agent ứng dụng `NVHMOD-AOV-XLua/1.0` nhận JSON 404 của Worker chưa có module. Smoke dùng tên ứng dụng này. Metadata game không có `HttpWebRequest.set_UserAgent`, nên không thêm extern thiếu; kết nối edge từ WebRequest native phải xác minh trên thiết bị.
+Preflight trước deploy: Python urllib mặc định nhận Cloudflare 403/1010; User-Agent ứng dụng `NVHMOD-AOV-XLua/1.0` nhận JSON 404 của Worker khi chưa có module. Sau deploy, cùng công cụ đi hết AOV API trên HTTPS. Metadata game không có `HttpWebRequest.set_UserAgent`, nên không thêm extern thiếu; kết nối edge từ WebRequest native phải xác minh trên thiết bị.
 
 Code source thật ở source/IFix và auth/*.lua/*.py. baseline/reading/CSharp chỉ là góc nhìn để đọc, không phải source C# gốc compilable. Phần Lua tính năng server cũ từng tải về không có trong đầu vào, chưa khôi phục.
 

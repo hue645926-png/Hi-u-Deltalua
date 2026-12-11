@@ -13,9 +13,15 @@ không trao đổi userdata/function/object array qua XLua.
 Kiểm thử: server 69/69; client 23; baseline 18; codec 14; Swift Foundation
 đọc cấu trúc gói đạt. Worker/D1 loopback thật đi hết signed login, đổi key,
 refresh và revoke với key test riêng đã khóa. Native C#/IFix vẫn mô hình hóa,
-không phải test game/iPad. Dry-run Worker đạt. **Chưa deploy production hoặc
-đăng ký release AOV**, do chưa có phiên Cloudflare OAuth; không dùng lại mã
-device hết hạn. Không đổi stable DFM, database hoặc secret production.
+không phải test game/iPad. Dry-run Worker đạt. **Đã deploy production** version
+`c1ba4206-e4b8-48f1-91f5-dd41dd8b2333`, đăng ký release
+`aov-5013-auth-v7-2b00350c18df` và qua smoke AOV thật: login/chữ ký, đổi key,
+refresh, revoke. Smoke DFM thật qua chữ ký/download/hash/device binding,
+refresh/revoke; stable giữ V20.10 `menu-09ef7d61-0312-4987-ab7a-3d1c9082408f`,
+source SHA256 `2ed8584c693434988a702b868ebbc9af0acf00ee42b1362dab2fdb77642fde59`.
+Hai key test đã khóa, các phiên admin đã logout; không đổi schema/secrets.
+Các section V20.5 bên dưới là snapshot source cũ, không phải stable hiện tại.
+Xem `reports/aov-xlua-v13-deployment.json` và hai báo cáo smoke đi kèm.
 
 ## Cập nhật hiện tại — V20.5, 10/12/2026 giờ Việt Nam
 

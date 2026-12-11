@@ -122,7 +122,7 @@ def main():
   assert result and result['signature_verified']and result['revocation_verified']and result['startup_gui_verified']and result['login_gui_closed_on_verified_success']and refresh_count>=1
   assert all(h.disposes==1 for h in native_vm.handles if h.kind!='request')and all(h.aborted for h in native_vm.handles if h.kind=='request'),'NATIVE_REQUEST_NOT_DISPOSED'
   successful=True
-  report={'endpoint':base,'release_id':config['release_id'],'payload_sha256':config['payload_sha256'],'release_created':created,'synthetic_license_id':license_id,'synthetic_license_blocked':blocked,'observed':result,'successful_refreshes':refresh_count,'requests':events,'worker_deployed':False,'dedicated_aov_api':True,'test_only':config.get('test_only',False),'stable_channel_changed':False,'ios_game_tested':False}
+  report={'endpoint':base,'release_id':config['release_id'],'payload_sha256':config['payload_sha256'],'release_created':created,'synthetic_license_id':license_id,'synthetic_license_blocked':blocked,'observed':result,'successful_refreshes':refresh_count,'requests':events,'worker_deployed_by_this_script':False,'production_aov_api_reachable':not config.get('test_only',False),'dedicated_aov_api':True,'test_only':config.get('test_only',False),'stable_channel_changed':False,'ios_game_tested':False}
   args.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
   print(json.dumps({k:report[k]for k in ('release_id','release_created','synthetic_license_blocked','successful_refreshes','ios_game_tested')}))
  finally:

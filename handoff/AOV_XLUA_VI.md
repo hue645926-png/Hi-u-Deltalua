@@ -2,6 +2,15 @@
 
 Module server: `src/aov_xlua.mjs`. Client được lưu tại `clients/aov_xlua/`.
 
+Đã deploy ngày 11/12/2026, Worker version
+`c1ba4206-e4b8-48f1-91f5-dd41dd8b2333`. Release v13
+`aov-5013-auth-v7-2b00350c18df` đã đăng ký; smoke production AOV đạt login,
+RS256, đổi key, refresh và revoke. DFM cũng qua regression HTTPS/signature,
+bundle hash, device binding, refresh và revoke; stable giữ V20.10 cùng hash
+source trước deploy. Hai key test đều đã khóa và admin đã logout.
+Xem `reports/aov-xlua-v13-deployment.json`; rollback Worker cũ
+`231fe0b8-8b8e-4e8f-b034-466b20f5a8d3`. Chưa test Unity/iPad.
+
 | Phần | Liên Quân | Delta Force hiện có |
 |---|---|---|
 | Runtime | XLua + IFix, iOS arm64 build 1.64.1.1810130 | UE/Slua |

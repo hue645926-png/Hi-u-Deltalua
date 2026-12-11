@@ -3,8 +3,10 @@
 **Bổ sung AOV XLua, 11/12/2026:** nhánh `aov-xlua-login-v1` có module login
 Liên Quân riêng ở `src/aov_xlua.mjs` và client v13 ở `clients/aov_xlua/`.
 Đọc [handoff/AOV_XLUA_VI.md](handoff/AOV_XLUA_VI.md) trước khi tiếp tục.
-Server/local integration đã qua kiểm thử; module chưa deploy production,
-release client chưa đăng ký và chưa test iPad. Không coi nhánh Git là bản live.
+Module đã deploy production, version `c1ba4206-e4b8-48f1-91f5-dd41dd8b2333`;
+release v13 đã đăng ký và qua smoke AOV/DFM trên server thật. Chưa test iPad.
+DFM stable đã đối chiếu vẫn V20.10, không đổi source/hash/release khi deploy.
+Các mục V20.5 bên dưới là snapshot source DFM cũ trong nhánh này.
 
 Repo này là bản bàn giao để chủ dự án tiếp tục bằng công cụ/AI khác. Mốc cập nhật mới nhất: **10/12/2026 (V20.5), giờ Việt Nam**. Không cần đọc lại toàn bộ cuộc trò chuyện.
 
