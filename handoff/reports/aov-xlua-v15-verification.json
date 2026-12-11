@@ -1,0 +1,74 @@
+{
+  "candidate": "AOV XLua v15 menu call fix",
+  "target": {
+    "package": "com.garena.game.kgvn",
+    "build": "1.64.1.1810130",
+    "architecture": "arm64",
+    "os": "iOS",
+    "unity": "2022.3.5f1"
+  },
+  "abi": "aov-xlua-5013-v1",
+  "release_id": "aov-5013-auth-v7-cd8f83b37167",
+  "payload_sha256": "cd8f83b3716757bcd192fef93f558f5a717872e14d0e25a28e1b7e1eae111699",
+  "artifact": "LIEN-QUAN-NVHMOD-v15-menu-call-fix.5013",
+  "artifact_bytes": 1375880,
+  "artifact_sha256": "7fc30d6390e0d6eca650ffdbfc0c273077cbca85db358c9caa2ac188a08080b4",
+  "tests": {
+    "client_auth_native_menu_gui": {
+      "passed": 35,
+      "failed": 0
+    },
+    "original_protocol_recovery": {
+      "passed": 13,
+      "failed": 0
+    },
+    "baseline": {
+      "passed": 18,
+      "failed": 0
+    },
+    "codec": {
+      "passed": 14,
+      "failed": 0
+    }
+  },
+  "authenticated_codec_roundtrip": "passed",
+  "swift_foundation_structure": "passed",
+  "original_six_resources_byte_exact": true,
+  "changed_resources": [
+    "HeroSkin_4.bytes"
+  ],
+  "original_gui_vm36_byte_exact": true,
+  "only_hs4_data_and_digest_changed": true,
+  "local_worker_d1_signed_login_refresh_revocation": "passed",
+  "production_aov_smoke": "passed",
+  "native_ifix_execution": "interpreter with modeled C# APIs; Lua output executed by Lua 5.3",
+  "menu_widget_lifecycle_test": "Actual getter and complete UI IFix body interpreted from the loaded module; Unity APIs and automatic game hook invocation modeled",
+  "clean_source_build": "passed: extracted source, bundled Lua compiled, 80 tests, same release and all six resource hashes",
+  "runtime_menu_implemented": true,
+  "runtime_source": "owner Bola LQFull/Menu34, original 5013 VM18 loader",
+  "original_remote_menu_recovered": false,
+  "runtime_methods": 74,
+  "runtime_hooks": 47,
+  "runtime_resolved_externs": 1030,
+  "removed_runtime_hooks": [
+    "IsAtMyTeam"
+  ],
+  "runtime_ui_limitations": [
+    "Two tabs are placeholders; flat background without original chrome sprites."
+  ],
+  "original_quickjs_high_level_recovered": false,
+  "ios_game_tested": false,
+  "phone_test_ready": true,
+  "game_behavior_verified": false,
+  "production_release_registered": true,
+  "worker_redeployed_for_v14": false,
+  "stable_channel_changed": false,
+  "unresolved": [
+    "Original server-returned Lua/IFix menu not recovered.",
+    "Actual v14 UI, native bindings and feature behavior require iPad verification.",
+    "QuickJS remains editable bytecode source, not complete high-level JavaScript."
+  ],
+  "v14_user_reported_menu_timeout": true,
+  "v15_ios_game_tested": false,
+  "ui_regression_report": "auth/menu-call-regression.json"
+}

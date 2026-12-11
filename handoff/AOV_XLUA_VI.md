@@ -1,5 +1,11 @@
 # Nhánh Liên Quân XLua riêng
 
+**AOV v15 hiện tại:** v14 đã được người dùng thử và báo timeout thiếu canvas.
+Đã sửa call UI không thể tới/thiếu instance và counter dùng chung trong IFix.
+80 test cùng tích hợp Worker/D1 cục bộ đạt; thân UI được interpreter chạy với
+Unity API mô hình hóa. V15 chưa thử iPad. Đọc `handoff/AOV_V15_MENU_CALL_VI.md`
+(từ root repo); nội dung v14 bên dưới là lịch sử.
+
 **Hiện tại v14:** đã nối runtime từ source Bola của chủ vào bộ nạp gốc, có
 candidate `.5013`, source và 77 unit test đạt. Release mới đã đăng ký và qua
 smoke AOV thật; không deploy Worker. Chưa thử iPad, chưa lấy lại remote menu

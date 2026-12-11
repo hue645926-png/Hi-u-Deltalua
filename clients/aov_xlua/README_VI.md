@@ -1,10 +1,13 @@
-# Liên Quân .5013 v14 — source dựng lại và runtime menu
+# Liên Quân .5013 v15 — sửa đường gọi dựng menu
 
 Target: `com.garena.game.kgvn`, iOS arm64, build `1.64.1.1810130`, Unity `2022.3.5f1`.
 ABI `aov-xlua-5013-v1`; backend NVHMOD `/api/aov/v1/auth/*` riêng với DFM.
 
-V14 nối xác thực có chữ ký → bộ nạp VM18 gốc → hai module IFix → kiểm tra
-widget/font trước khi đóng bảng key. V13 chỉ xác thực và chưa nạp menu.
+V15 sửa lệnh gọi UI không thể tới trong module Menu34: đặt lời gọi tại đường
+return chung, truyền đúng instance, tách counter UI khỏi config và dựng lần đầu
+không phụ thuộc chạm màn hình. V14 nạp module nhưng chưa gọi được UI; người dùng
+đã báo `NVH-MENU-UI-TIMEOUT: __nvhMenuCanvas` trên iPad. V13 chỉ xác thực.
+Luồng hiện tại: xác thực → VM18 → hai module IFix → đủ widget/font mới đóng key.
 Nếu nạp lỗi hoặc quá 15 giây chưa đủ widget, trả lỗi và gỡ runtime, khôi phục
 hai patch gốc. Không dùng thông báo thành công để kết luận menu đã mở.
 
@@ -21,7 +24,7 @@ hai patch gốc. Không dùng thông báo thành công để kết luận menu �
 | `auth/` | Lua/Python cho NVHMOD, HTTP native, nạp/gỡ menu và kiểm tra GUI |
 | `source/` | Snapshot tài nguyên sau khi sinh client; không sửa trực tiếp phần sinh tự động của HS4 |
 
-**Chưa lấy lại được payload menu mà server cũ trả.** V14 dùng bộ nạp gốc và
+**Chưa lấy lại được payload menu mà server cũ trả.** V15 dùng bộ nạp gốc và
 runtime LQFull/Menu34 của chủ; chưa chứng minh giống menu remote gốc 100%.
 Menu34 có hai tab còn placeholder, nền phẳng thay bộ sprite gốc. QuickJS giữ
 bytecode và bảng lệnh đủ để dựng lại; chưa có toàn bộ JS cấp cao tương đương.
@@ -46,7 +49,7 @@ python3 -m unittest discover -s auth/tests -p 'test_*.py' -q
 python3 -m unittest discover -s recovery/tests -p 'test_*.py' -q
 python3 -m unittest discover -s baseline/tests -p 'test_*.py' -q
 python3 -m unittest discover -s baseline/tools -p 'test_codec5013.py' -q
-python3 build.py --output /path/to/AOV-v14.5013
+python3 build.py --output /path/to/AOV-v15.5013
 ```
 
 Build hỏi mật khẩu gói; giữ mật khẩu gốc `bannei.ai.vn`. Chỉ dữ liệu và digest
@@ -83,12 +86,15 @@ OAuth token. Key smoke được khóa và admin logout sau kiểm tra. Không đ
 ## Kiểm chứng và thử iPad
 
 Kết quả cụ thể ở `verification.json`, `deployment.json` và report `auth/`.
-77 unit test và tích hợp Worker/D1 đã qua. IFix được interpreter diễn giải;
-API C#/Unity và frame dựng widget còn mô phỏng. **V14 chưa thử trên iPad**;
+80 unit test và tích hợp Worker/D1 đã qua. Getter và thân hàm UI IFix được
+interpreter chạy thật, không tự tạo sẵn các widget bắt buộc trong testdriver.
+API C#/Unity và việc game gọi frame hook vẫn mô phỏng. **V15 chưa thử trên iPad**;
 không coi các kiểm tra này là xác nhận ESP/AIM/skin hay UI thật hoạt động.
 
 Đóng hẳn game trước khi nhập candidate đúng build và giữ bản gốc để quay lại.
 Vào sảnh → nhập key NVHMOD → đợi đủ menu → mở/đóng menu, đổi cảnh, đăng xuất.
 Nếu lỗi, ghi nguyên mã `NVH-MENU-*`/`NVH-AOV-*` và thời điểm; không gửi key/token.
+`NVH-MENU-UI-EXCEPTION` cho biết thân UI đã catch exception. Số `[ui=…]` cuối
+timeout là số lần thân UI đã vào; `ui=0` chưa chứng minh hook được game gọi.
 Không xóa toàn bộ dữ liệu game. Trở lại gói gốc và khởi động lại game là cách
 rollback bên ngoài khi native runtime bị lỗi.

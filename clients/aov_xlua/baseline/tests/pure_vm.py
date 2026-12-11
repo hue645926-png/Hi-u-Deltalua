@@ -1,5 +1,7 @@
 """Bounded interpreter for pure-function experiments only; unknown externs fail closed."""
 import sys
+import math
+import struct
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
@@ -25,6 +27,8 @@ class PureVM:
  def exception_matches(self,handler,exc):return True
  def cast(self,value,typeid):return value
  def type_value(self,typeid):return self.patch['types'][typeid]
+ def field_get(self,value,index):raise NotImplementedError(('Ldfld',index))
+ def field_set(self,value,index,new_value):raise NotImplementedError(('Stfld',index))
  def external(self,index,args):
   info=self.signatures[index];owner,name=info['owner'],info['name']
   if owner=='System.String':
@@ -84,9 +88,16 @@ class PureVM:
      assert arg<0;self.static_fields[~arg]=stack.pop()
     elif name=='Ldstr':push(self.patch['strings'][arg])
     elif name=='Ldtype':push(self.type_value(arg))
+    elif name=='Ldfld':push(self.field_get(stack.pop(),arg))
+    elif name=='Stfld':
+     value,owner=stack.pop(),stack.pop();self.field_set(owner,arg,value)
     elif name=='Ldnull':push(None)
     elif name=='Ldc_I4':push(arg)
     elif name=='Ldc_I8':push(row['value'])
+    elif name=='Ldc_R4':push(struct.unpack('<f',struct.pack('<I',arg&0xffffffff))[0])
+    elif name=='Ldc_R8':push(row['value'])
+    elif name=='Neg':push(-stack.pop())
+    elif name=='Conv_R4':push(float(stack.pop()))
     elif name=='Newarr':push([0]*stack.pop())
     elif name=='Ldlen':push(len(stack.pop()))
     elif name in ('Stelem_I1','Stelem_I4','Stelem_Ref'):
@@ -111,12 +122,12 @@ class PureVM:
      if stack.pop():nextpc=pc+arg
     elif name=='Brfalse':
      if not stack.pop():nextpc=pc+arg
-    elif name in ('Add','Sub','Mul','Div','Rem','Shl','Shr','Shr_Un','And','Or','Xor','Ceq','Clt','Cgt','Cgt_Un','Blt','Bgt','Bgt_Un','Ble','Bge','Beq','Bne_Un'):
+    elif name in ('Add','Sub','Mul','Div','Rem','Shl','Shr','Shr_Un','And','Or','Xor','Ceq','Clt','Cgt','Cgt_Un','Blt','Bgt','Bgt_Un','Ble','Bge','Ble_Un','Bge_Un','Beq','Bne_Un'):
      b,a=stack.pop(),stack.pop()
      if name=='Add':value=a+b
      elif name=='Sub':value=a-b
      elif name=='Mul':value=a*b
-     elif name=='Div':value=int(a/b)
+     elif name=='Div':value=a/b if isinstance(a,float)or isinstance(b,float)else int(a/b)
      elif name=='Rem':value=a%b
      elif name=='Shl':value=a<<(b&31)
      elif name=='Shr':value=a>>(b&63)
@@ -130,6 +141,9 @@ class PureVM:
      elif name in ('Cgt_Un','Bgt_Un'):value=(a&0xffffffffffffffff)>(b&0xffffffffffffffff)
      elif name=='Ble':value=a<=b
      elif name=='Bge':value=a>=b
+     elif name in ('Ble_Un','Bge_Un'):
+      if isinstance(a,float)or isinstance(b,float):value=math.isnan(a)or math.isnan(b)or(a<=b if name=='Ble_Un'else a>=b)
+      else:value=(a&0xffffffffffffffff)<=(b&0xffffffffffffffff)if name=='Ble_Un'else(a&0xffffffffffffffff)>=(b&0xffffffffffffffff)
      else:value=a!=b
      if name.startswith('B'):
       if value:nextpc=pc+arg

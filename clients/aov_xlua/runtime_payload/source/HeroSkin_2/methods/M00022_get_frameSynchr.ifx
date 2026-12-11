@@ -2041,10 +2041,16 @@ L01008:
 L01009:
     Br             L01011
 L01010:
-    Call           M00024 argc=0  # Helper
+    Nop            0
 L01011:
-    Ldloc          16
+    Ldarg          0
 L01012:
-    Ret            1
+    Call           M00024 argc=1  # Helper
 L01013:
+    Pop            0
+L01014:
+    Ldloc          16
+L01015:
+    Ret            1
+L01016:
 .end

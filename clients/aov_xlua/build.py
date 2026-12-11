@@ -49,7 +49,7 @@ def compile_resources(out):
  assert changed==['HeroSkin_4.bytes'],changed
  out.mkdir(parents=True,exist_ok=True)
  for name,raw in resources.items():(out/name).write_bytes(raw)
- report={'format':'nvhmod-aov-v14-runtime-rebuild','endpoint':config['endpoint'],'release_id':config['release_id'],
+ report={'format':'nvhmod-aov-v15-menu-call-fix','endpoint':config['endpoint'],'release_id':config['release_id'],
   'auth_manifest_sha256':current,'baseline_source_tree_sha256':base_report['source_tree_sha256'],
   'baseline_six_resources_equal_original':base_report['all_six_resources_match_original'],
   'changed_resources':changed,'modules':modules,'lazy_auth_timer':True,'one_repeating_timer':True,

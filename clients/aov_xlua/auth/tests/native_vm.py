@@ -15,10 +15,12 @@ class NativeVM(StartupVM):
   self.on_send=on_send;self.handles=[];self.prefs={};self.scripts=[];self.fail=None;self.game_messages=[]
   self.loaded_modules={};self.menu_events=[];self.menu_fail_once=False
   self.menu_authorized=True
+  self.menu_ui=None
  def register_module(self,raw):
   from verify_swift_logic import lqmb_parse
   module=lqmb_parse(bytes(raw));assembly=module['bridge'].split(',')[1].strip()
   self.loaded_modules[assembly]=bytes(raw);self.menu_events.append(('load',assembly))
+  if assembly=='Project.Plugins_d':self.menu_ui=None
  def run(self,bid,args,limit=1000000):
   if bid==18:
    import sys
@@ -114,6 +116,17 @@ class NativeVM(StartupVM):
   return {'scripts':self.scripts,'trace':self.prefs.get('NVHMOD.AOV.http.trace',''),'error':self.prefs.get('NVHMOD.AOV.http.error','')}
  def rpc(self,data):return self.step(data['operation'],data['payload'])
  def menu_rpc(self,data):
+  if data.get('frame'):
+   from menu_ui_vm import MenuUIVM
+   from verify_swift_logic import lqmb_parse
+   assert self.static_fields[1]and 'Project.Plugins_d'in self.loaded_modules,'Runtime must be mounted before its frame hook is invoked'
+   if self.menu_ui is None:self.menu_ui=MenuUIVM(lqmb_parse(self.loaded_modules['Project.Plugins_d']))
+   world=self.menu_ui.render_frame();widgets=[]
+   for name,go in world.items():
+    text=go.components.get('UnityEngine.UI.Text')
+    widgets.append({'name':name,'active':go.active,'text':text.values.get('text','')if text else'',
+     'font':bool(text and text.values.get('font'))})
+   return {'widgets':widgets,'prefs':self.menu_ui.prefs,'ui_body_interpreted':True}
   self.scripts=[];self.prefs.pop('NVHMOD.AOV.menu.error',None)
   self.run(42,[object(),'/__nvh_aov_menu_v1:'+data['operation']])
   assert not self.game_messages

@@ -4,6 +4,7 @@ local function _kr_open_gui() local okG,errG=pcall(function() local CS=_G.CS; if
       rawset(_G,'__kr_key_gui_wait',nil);
       rawset(_G,'__kr_key_gui_pending',nil);
       rawset(_G,'__kr_key_gui_finish',nil);
+     refreshLicenseCard();
      local resOk=rawget(_G,'__kr_key_gui_ok'); local resMsg=rawget(_G,'__kr_key_gui_msg') or ''; local resTtl=rawget(_G,'__kr_key_gui_ttl') or 'XÁC THỰC BẢN QUYỀN';     busy=false;     if okCall and resOk==true then       pcall(function() local cm=uic and uic.ClipboardManager; if cm and cm.CopyToClipboard then cm.CopyToClipboard('') end end);       closeGui();       pcall(function() if umInst and umInst.OpenTips then umInst:OpenTips('NVHMOD Liên Quân',false,2.0) end end);     else       setStatus(resMsg~='' and resMsg or 'Xác thực không thành công, vui lòng thử lại.','err');     end
      end;
      rawset(_G,'__kr_key_gui_finish',finishAuth);

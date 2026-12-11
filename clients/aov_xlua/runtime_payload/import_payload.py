@@ -63,6 +63,8 @@ def main():
     patch['interpret']=[h for h in patch['interpret']if h['method']['name']!='IsAtMyTeam']
     # resources.assets identifies Unity 2022.3.5f1; retain a valid built-in font.
     patch['strings']=['LegacyRuntime.ttf'if s=='Arial.ttf'else s for s in patch['strings']]
+    from repair_menu import repair
+    repairs=repair(patch,NAMES)
    signatures={'methods':[resolve(m,patch,v)for v in patch['methods']],
     'hooks':[{**resolve(m,patch,h['method']),'vm':h['vm']}for h in patch['interpret']],
     'fields':[{'resolved':True,'is_new':True,'name':f['name']}if f['isNew']else m.resolve_field(patch,f)for f in patch['fields']]}
@@ -70,7 +72,7 @@ def main():
    destination=folder/'source'/Path(name).stem;dump_module(patch,signatures,destination)
    compiled=assemble_module(destination)[1]
    bindings={k:v for k,v in patch.items()if k not in ('blocks','strings','nextAlloc')}
-   modules.append({'name':name,'bridge':patch['bridge'],'input_sha256':hashlib.sha256(wire).hexdigest(),'plain_sha256':hashlib.sha256(compiled).hexdigest(),'bindings_sha256':hashlib.sha256(json.dumps(jsonable(bindings),sort_keys=True,separators=(',',':')).encode()).hexdigest(),'methods':len(patch['blocks']),'hooks':len(patch['interpret']),'resolved_externs':len(signatures['methods']),'removed_hooks':[h['method']['name']for h in removed]})
+   modules.append({'name':name,'bridge':patch['bridge'],'input_sha256':hashlib.sha256(wire).hexdigest(),'plain_sha256':hashlib.sha256(compiled).hexdigest(),'bindings_sha256':hashlib.sha256(json.dumps(jsonable(bindings),sort_keys=True,separators=(',',':')).encode()).hexdigest(),'methods':len(patch['blocks']),'hooks':len(patch['interpret']),'resolved_externs':len(signatures['methods']),'removed_hooks':[h['method']['name']for h in removed],'repairs':repairs if name=='HeroSkin_2.bytes'else []})
   assert position==len(data)
   report={'format':'aov-owner-runtime-v14','game_build':'1.64.1.1810130','native_sha256':meta.CONFIG['native_sha256'],'metadata_sha256':meta.CONFIG['metadata_sha256'],
    'origin':'https://github.com/hieunguyen1842006-creator/bola-clone-ipa/blob/main/Resources/LQFullMenu34.bytes','origin_blob_sha':'25e926ae3452e8469aa2ab3bad70f000688a7088','pack_sha256':hashlib.sha256(data).hexdigest(),'modules':modules,

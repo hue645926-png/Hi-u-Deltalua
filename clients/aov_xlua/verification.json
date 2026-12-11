@@ -1,5 +1,5 @@
 {
-  "candidate": "AOV XLua v14 runtime rebuild",
+  "candidate": "AOV XLua v15 menu call fix",
   "target": {
     "package": "com.garena.game.kgvn",
     "build": "1.64.1.1810130",
@@ -8,14 +8,14 @@
     "unity": "2022.3.5f1"
   },
   "abi": "aov-xlua-5013-v1",
-  "release_id": "aov-5013-auth-v7-fad5f972ab1b",
-  "payload_sha256": "fad5f972ab1b3dcbcfee6623056641fee24212d38d6d2882df6aa23b9fd35f6c",
-  "artifact": "LIEN-QUAN-NVHMOD-v14-runtime-rebuild.5013",
-  "artifact_bytes": 1375304,
-  "artifact_sha256": "14389e73d5d3a7c252a68d766e41d78d854030df45dceda8531beee04e3b93e6",
+  "release_id": "aov-5013-auth-v7-cd8f83b37167",
+  "payload_sha256": "cd8f83b3716757bcd192fef93f558f5a717872e14d0e25a28e1b7e1eae111699",
+  "artifact": "LIEN-QUAN-NVHMOD-v15-menu-call-fix.5013",
+  "artifact_bytes": 1375880,
+  "artifact_sha256": "7fc30d6390e0d6eca650ffdbfc0c273077cbca85db358c9caa2ac188a08080b4",
   "tests": {
     "client_auth_native_menu_gui": {
-      "passed": 32,
+      "passed": 35,
       "failed": 0
     },
     "original_protocol_recovery": {
@@ -42,8 +42,8 @@
   "local_worker_d1_signed_login_refresh_revocation": "passed",
   "production_aov_smoke": "passed",
   "native_ifix_execution": "interpreter with modeled C# APIs; Lua output executed by Lua 5.3",
-  "menu_widget_lifecycle_test": "mocked Unity frame and widgets; does not execute C# UI body",
-  "clean_source_build": "passed: extracted source, compiled bundled Lua, 77 tests, same release and all six resource hashes",
+  "menu_widget_lifecycle_test": "Actual getter and complete UI IFix body interpreted from the loaded module; Unity APIs and automatic game hook invocation modeled",
+  "clean_source_build": "passed: extracted source, bundled Lua compiled, 80 tests, same release and all six resource hashes",
   "runtime_menu_implemented": true,
   "runtime_source": "owner Bola LQFull/Menu34, original 5013 VM18 loader",
   "original_remote_menu_recovered": false,
@@ -67,5 +67,8 @@
     "Original server-returned Lua/IFix menu not recovered.",
     "Actual v14 UI, native bindings and feature behavior require iPad verification.",
     "QuickJS remains editable bytecode source, not complete high-level JavaScript."
-  ]
+  ],
+  "v14_user_reported_menu_timeout": true,
+  "v15_ios_game_tested": false,
+  "ui_regression_report": "auth/menu-call-regression.json"
 }

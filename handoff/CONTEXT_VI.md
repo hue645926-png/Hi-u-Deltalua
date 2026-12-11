@@ -1,5 +1,11 @@
 # Ngữ cảnh và tiến độ hiện tại
 
+**AOV v15 hiện tại:** v14 đã được người dùng thử và báo timeout thiếu canvas.
+Đã sửa call UI không thể tới/thiếu instance và counter dùng chung trong IFix.
+80 test cùng tích hợp Worker/D1 cục bộ đạt; thân UI được interpreter chạy với
+Unity API mô hình hóa. V15 chưa thử iPad. Đọc `handoff/AOV_V15_MENU_CALL_VI.md`
+(từ root repo); nội dung v14 bên dưới là lịch sử.
+
 ## AOV v14 hiện tại — 11/12/2026
 
 Đã dựng candidate bằng bộ nạp gốc và runtime LQFull/Menu34 của chủ. Xác thực

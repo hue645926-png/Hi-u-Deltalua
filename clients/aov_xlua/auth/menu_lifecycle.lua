@@ -67,6 +67,7 @@ function M.new(cs,clock)
  function api.start()
   if pending or loaded then return true end
   reason=nil;ready=false;fontChecked=false
+  pp.DeleteKey('NVHMOD.AOV.menu.ui.error');pp.DeleteKey('NVHMOD.AOV.menu.ui.calls')
   pp.SetInt('__nvhMenuOpen',1);pp.SetInt('__nvhTab',0)
   pending={phase='queued',untilTime=clock()+15}
   return true
@@ -96,6 +97,9 @@ function M.new(cs,clock)
    loaded=true;pending.phase='canvas'
   end
   remember()
+  if pp.GetInt('NVHMOD.AOV.menu.ui.error',0)~=0 then
+   reason='NVH-MENU-UI-EXCEPTION';api.stop();return
+  end
   local missing=nil
   for _,name in ipairs(required)do
    local g=ue.GameObject.Find(name)
@@ -103,7 +107,10 @@ function M.new(cs,clock)
   end
   if not missing and not textReady()then missing='menu_text_or_font'end
   if not missing then ready=true;pending=nil;return end
-  if clock()>=pending.untilTime then reason='NVH-MENU-UI-TIMEOUT: '..missing;api.stop()end
+  if clock()>=pending.untilTime then
+   local calls=pp.GetInt('NVHMOD.AOV.menu.ui.calls',0)
+   reason='NVH-MENU-UI-TIMEOUT: '..missing..' [ui='..tostring(calls)..']';api.stop()
+  end
  end
  function api.state()return{loading=pending~=nil,loaded=loaded,ready=ready,error=reason}end
  return api

@@ -1,3 +1,6 @@
+> Cập nhật v15: người dùng đã báo v14 timeout `__nvhMenuCanvas`. Đã xác định
+> call dựng UI không thể tới và thiếu instance; xem `handoff/AOV_V15_MENU_CALL_VI.md`.
+
 > Lịch sử lỗi v13. V14 đã bổ sung luồng nạp/gỡ runtime và kiểm tra widget/font,
 > dùng bộ nạp gốc + LQFull/Menu34 của chủ. Chưa thử iPad và chưa lấy lại payload
 > remote gốc. Xem `README_VI.md` ở client và `handoff/AOV_V14_RUNTIME_VI.md` ở repo.

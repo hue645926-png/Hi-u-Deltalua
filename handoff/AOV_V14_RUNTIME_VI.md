@@ -1,3 +1,6 @@
+> Cập nhật v15: người dùng đã báo v14 timeout `__nvhMenuCanvas`. Đã xác định
+> call dựng UI không thể tới và thiếu instance; xem `handoff/AOV_V15_MENU_CALL_VI.md`.
+
 # AOV v14: source tái tạo và gói .5013 thử thiết bị
 
 Ngày 11/12/2026, nhánh `aov-xlua-login-v1`. Client ở `clients/aov_xlua`.

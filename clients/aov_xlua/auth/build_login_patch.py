@@ -65,7 +65,7 @@ def gui_tail(original):
  end=result.index("     rawset(_G,'__kr_key_gui_wait',nil);",begin)
  finish_begin=result.index("     local resOk=",end)
  finish_end=result.index("end   end);",finish_begin)
- finish_body=result[finish_begin:finish_end+3]
+ finish_body='     refreshLicenseCard();\n'+result[finish_begin:finish_end+3]
  assert 'closeGui();'in finish_body and "resMsg~=''"in finish_body
  popup=finish_body.index('deferCall(200,')
  after_popup=finish_body.index('     else',popup)

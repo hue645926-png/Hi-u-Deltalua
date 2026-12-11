@@ -1,0 +1,39 @@
+{
+  "candidate": "v15 menu call fix",
+  "observed_user_v14_error": "NVH-MENU-UI-TIMEOUT: __nvhMenuCanvas",
+  "measured_v14_defects": [
+    "Unconditional branch at VM22 pc1009 skipped VM24 call at pc1010.",
+    "Unreachable VM24 call encoded argc=0 although body reads arg0.",
+    "VM22 and VM24 both incremented the same virtual field __mCalls."
+  ],
+  "v15_changes": [
+    "Call VM24 at common getter return, argc=1 with original instance, discard its stub return.",
+    "Separate new virtual field __nvhUiCalls; preserve config counter.",
+    "Bypass idle throttle when canvas is absent.",
+    "Publish UI entry count and caught exception flag in PlayerPrefs.",
+    "Refresh original key card on terminal login result."
+  ],
+  "first_no_touch_frame": {
+    "getter_and_ui_body_interpreted": true,
+    "widgets_created": 78,
+    "ui_calls": 1,
+    "getter_return_preserved": true
+  },
+  "actual_game_calls_getter_verified": false,
+  "unity_apis": "modeled; no IL2CPP/iPad execution",
+  "ios_v15_tested": false,
+  "controlled_before_after_model": {
+    "v14_after_40_getter_calls": {
+      "widgets": 0,
+      "ui_calls": 0
+    },
+    "v15_after_first_getter_call": {
+      "widgets": 78,
+      "ui_calls": 1
+    },
+    "unity_apis": "modeled"
+  },
+  "v14_source_git_commit": "d8b03175ac538e871a00244a4a0853f0aad4369a",
+  "v14_runtime_plain_sha256": "8d0032d239a8162398c231c3fe9e5870f3d41cec396db47279f513c219c66461",
+  "v15_runtime_plain_sha256": "46eb0fc79a8f13f2e9937676795b63e4aaabf88f3bf1d1d6a1d560b7a157f882"
+}

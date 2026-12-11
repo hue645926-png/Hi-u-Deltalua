@@ -79,10 +79,16 @@ assert(not objects[rootName],'The measured 1200ms GUI delay must be exercised')
 local function advance(frames,ms)
  for _=1,frames do
   t=t+(ms or 50)/1000
-  -- Modeled Unity frame callback after the actual IFix payload was loaded.
+  -- Invoke the loaded IFix getter and complete UI body; Unity APIs remain modeled.
   if menuDue and t>=menuDue then
-   for _,name in ipairs({'__nvhMenuCanvas','__nvhPanel','__nvhHeaderTx','__nvhClose','__nvhTab0','__nvhSw0'})do go(name)end
-   local text=objects.__nvhHeaderTx:AddComponent('Text');text.font='modeled Unity font';text.text='NVHMOD'
+   io.write(J.encode({native_menu={frame=true}}),'\n');io.flush()
+   local packet=J.decode(assert(io.read('*l')));local frame=assert(packet.native_reply)
+   assert(frame.ui_body_interpreted)
+   for _,widget in ipairs(frame.widgets)do
+    local g=go(widget.name);g:SetActive(widget.active)
+    if widget.text~=''then local text=g:AddComponent('Text');text.font=widget.font and'modeled Unity font'or nil;text.text=widget.text end
+   end
+   for k,v in pairs(frame.prefs)do prefs[k]=v end
    menuDue=nil
   end
   manager:frame(ms or 50,5)
@@ -152,6 +158,7 @@ elseif scenario=='live'then
  NVH_AOV_AUTH.shutdown()
  io.write(J.encode({done=true,signature_verified=true,refresh_verified=true,revocation_verified=true,
   startup_gui_verified=true,login_gui_closed_on_verified_success=true,original_vm7_path_verified=true,native_ifix_http_interpreted=true,
-  change_key_while_authorized_verified=true,menu_canvas_lifecycle_mock=true,menu_runtime_loaded=true,unity_runtime='mock'}),'\n');io.flush()
+  change_key_while_authorized_verified=true,menu_canvas_lifecycle_mock=true,menu_runtime_loaded=true,
+  menu_ui_ifix_body_interpreted=true,frame_hook_invocation_mock=true,unity_runtime='mock'}),'\n');io.flush()
 else error('unknown scenario')end
 if scenario~='live'then print('Original client path passed: '..scenario..' (mock Unity)')end

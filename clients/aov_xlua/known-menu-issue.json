@@ -1,5 +1,5 @@
 {
-  "status": "v14_pipeline_implemented_device_verification_pending",
+  "status": "v15_unreachable_ui_call_fixed_device_verification_pending",
   "v13_confirmed_missing_menu": true,
   "original_path": "VM7 -> HTTP -> VM18 -> metadata/Lua/IFix",
   "v14_path": "NVHMOD signed authorization -> one-use mount capability -> original VM18 -> owner LQFull/Menu34 IFix -> widget/font readiness",
@@ -11,5 +11,13 @@
   "limitations": [
     "Two tabs are placeholders; flat background without original chrome sprites."
   ],
-  "history": "../../handoff/reports/aov-v13-menu-missing.json"
+  "history": "../../handoff/reports/aov-v13-menu-missing.json",
+  "v14_user_reported_timeout": true,
+  "measured_v14_faults": [
+    "Unconditional branch at VM22 pc1009 skipped VM24 call at pc1010.",
+    "Unreachable VM24 call encoded argc=0 although body reads arg0.",
+    "VM22 and VM24 both incremented the same virtual field __mCalls."
+  ],
+  "ui_body_interpreted": true,
+  "frame_hook_invocation_in_real_game_verified": false
 }

@@ -1,5 +1,5 @@
 do
-if rawget(_G,'NVH_AOV_DIRECT_TAG')~="fad5f972ab1b3dcbcfee6623056641fee24212d38d6d2882df6aa23b9fd35f6c" then
+if rawget(_G,'NVH_AOV_DIRECT_TAG')~="cd8f83b3716757bcd192fef93f558f5a717872e14d0e25a28e1b7e1eae111699" then
 
  local old=rawget(_G,'NVH_AOV_AUTH')
  if old and type(old.shutdown)=='function' then old.shutdown() end
@@ -484,6 +484,7 @@ function M.new(cs,clock)
  function api.start()
   if pending or loaded then return true end
   reason=nil;ready=false;fontChecked=false
+  pp.DeleteKey('NVHMOD.AOV.menu.ui.error');pp.DeleteKey('NVHMOD.AOV.menu.ui.calls')
   pp.SetInt('__nvhMenuOpen',1);pp.SetInt('__nvhTab',0)
   pending={phase='queued',untilTime=clock()+15}
   return true
@@ -513,6 +514,9 @@ function M.new(cs,clock)
    loaded=true;pending.phase='canvas'
   end
   remember()
+  if pp.GetInt('NVHMOD.AOV.menu.ui.error',0)~=0 then
+   reason='NVH-MENU-UI-EXCEPTION';api.stop();return
+  end
   local missing=nil
   for _,name in ipairs(required)do
    local g=ue.GameObject.Find(name)
@@ -520,7 +524,10 @@ function M.new(cs,clock)
   end
   if not missing and not textReady()then missing='menu_text_or_font'end
   if not missing then ready=true;pending=nil;return end
-  if clock()>=pending.untilTime then reason='NVH-MENU-UI-TIMEOUT: '..missing;api.stop()end
+  if clock()>=pending.untilTime then
+   local calls=pp.GetInt('NVHMOD.AOV.menu.ui.calls',0)
+   reason='NVH-MENU-UI-TIMEOUT: '..missing..' [ui='..tostring(calls)..']';api.stop()
+  end
  end
  function api.state()return{loading=pending~=nil,loaded=loaded,ready=ready,error=reason}end
  return api
@@ -845,10 +852,10 @@ end
 return B
 
 end)()
-local config=J.decode("{\"audience\":\"NVHMOD\",\"client_abi\":\"aov-xlua-5013-v1\",\"endpoint\":\"https://nvhmod-license-v1.nguyenhieu1842006.workers.dev\",\"game\":\"aov\",\"issuer\":\"nvhmod-license\",\"payload_sha256\":\"fad5f972ab1b3dcbcfee6623056641fee24212d38d6d2882df6aa23b9fd35f6c\",\"public_key\":{\"e\":\"AQAB\",\"kid\":\"nvh-BWTp3xachqs\",\"kty\":\"RSA\",\"n\":\"xxK5_mP_ZKHclxywy6dHQiJCxUWEgRNJuYRfa_xEzcjnDXqN4H8qQcFYxQ0mdZTrrUPETUsApiH77xzGh4FuxByBQaetL5nIRwFqpLsGkQh0TMXBGTKZns0sgyPgvlu4QF4HRPyO3VO9fOW96Lfzd3KJhxuozDMxXjqnPsS-bnM_1Ski4DW5CY9Jok8nMvun9ZozqJEiZ-bLtHxVPfZxRBB084i03MspXtFx8NRF96ALYROkfI3VFlPJywBq2-Sw_n0Zd5lKG-9ifRIr9tW9aPUX6Fxu-Ay__ewDqeUuPZVQkZqLrZg-jHvJ-a750yD-23fi6CwcpdFdYebVaDII9Q\"},\"release_id\":\"aov-5013-auth-v7-fad5f972ab1b\",\"runtime\":{\"lazy_timer\":true,\"max_crypto_resumes\":16,\"tick_ms\":50,\"work_budget_ms\":1.5},\"runtime_menu_required\":true}")
+local config=J.decode("{\"audience\":\"NVHMOD\",\"client_abi\":\"aov-xlua-5013-v1\",\"endpoint\":\"https://nvhmod-license-v1.nguyenhieu1842006.workers.dev\",\"game\":\"aov\",\"issuer\":\"nvhmod-license\",\"payload_sha256\":\"cd8f83b3716757bcd192fef93f558f5a717872e14d0e25a28e1b7e1eae111699\",\"public_key\":{\"e\":\"AQAB\",\"kid\":\"nvh-BWTp3xachqs\",\"kty\":\"RSA\",\"n\":\"xxK5_mP_ZKHclxywy6dHQiJCxUWEgRNJuYRfa_xEzcjnDXqN4H8qQcFYxQ0mdZTrrUPETUsApiH77xzGh4FuxByBQaetL5nIRwFqpLsGkQh0TMXBGTKZns0sgyPgvlu4QF4HRPyO3VO9fOW96Lfzd3KJhxuozDMxXjqnPsS-bnM_1Ski4DW5CY9Jok8nMvun9ZozqJEiZ-bLtHxVPfZxRBB084i03MspXtFx8NRF96ALYROkfI3VFlPJywBq2-Sw_n0Zd5lKG-9ifRIr9tW9aPUX6Fxu-Ay__ewDqeUuPZVQkZqLrZg-jHvJ-a750yD-23fi6CwcpdFdYebVaDII9Q\"},\"release_id\":\"aov-5013-auth-v7-cd8f83b37167\",\"runtime\":{\"lazy_timer\":true,\"max_crypto_resumes\":16,\"tick_ms\":50,\"work_budget_ms\":1.5},\"runtime_menu_required\":true}")
 
  local client=R.new(config,U.new(config,J,C,H,M),A,C,J)
  rawset(_G,'NVH_AOV_AUTH',client);rawset(_G,'NVH_AOV_DIRECT',B.new(client))
-rawset(_G,'NVH_AOV_DIRECT_TAG',"fad5f972ab1b3dcbcfee6623056641fee24212d38d6d2882df6aa23b9fd35f6c")
+rawset(_G,'NVH_AOV_DIRECT_TAG',"cd8f83b3716757bcd192fef93f558f5a717872e14d0e25a28e1b7e1eae111699")
 end
 end

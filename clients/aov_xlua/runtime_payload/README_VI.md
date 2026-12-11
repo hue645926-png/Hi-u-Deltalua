@@ -1,8 +1,12 @@
-# Runtime LQFull/Menu34 của chủ
+# Runtime LQFull/Menu34 của chủ — sửa merge v15
 
 Đầu vào: `Resources/LQFullMenu34.bytes`, Git blob
 `25e926ae3452e8469aa2ab3bad70f000688a7088` trong
 `hieunguyen1842006-creator/bola-clone-ipa`. Hash và binding ở `manifest.json`.
+V15 sửa lời gọi UI ở return chung, truyền instance, tách virtual counter và
+cho phép first paint không cần chạm. `repair_menu.py` áp dụng các sửa này trong
+luồng import, trước bước kiểm tra metadata. Không thêm offset native.
+
 Đây là runtime của chủ bổ sung cho bộ nạp `.5013`, chưa chứng minh là response
 menu server gốc. Hai tab cuối còn placeholder, nền dùng màu phẳng thay chrome.
 

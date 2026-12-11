@@ -6,6 +6,7 @@ sys.path.insert(0,str(ROOT/'runtime_payload'))
 from bundle import build_bundle
 from ifix_source import assemble_module,NAMES
 from ifix_stack_cfg import validate
+from vm_decode import records
 
 class NativeMenuTest(unittest.TestCase):
  def result(self,vm,op):
@@ -49,8 +50,11 @@ class NativeMenuTest(unittest.TestCase):
    sig=json.loads((path/'resolved-signatures.json').read_text())
    self.assertTrue(all(s['resolved']for s in sig['methods']))
    self.assertFalse(any(h['name']=='IsAtMyTeam'for h in sig['hooks']))
+   required=[max([r['operand']+1 for r in records(b,NAMES)if r['name']in ['Ldarg','Ldarga']]+[0])for b in module['blocks']]
    for i in range(len(module['blocks'])):
     report=validate(module,i,sig['methods'],NAMES)
     self.assertFalse(report['errors'],(name,i,report['errors'][:2]))
+    for r in records(module['blocks'][i],NAMES):
+     if r['name']=='Call':self.assertGreaterEqual((r['operand']&0xffffffff)>>16,required[r['operand']&65535],(name,i,r['pc']))
 
 if __name__=='__main__':unittest.main()
