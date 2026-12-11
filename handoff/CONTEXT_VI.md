@@ -2,6 +2,11 @@
 
 ## AOV XLua riêng — 11/12/2026, nhánh aov-xlua-login-v1
 
+**Báo lỗi sau test v13:** người dùng thấy kích hoạt thành công nhưng không
+có menu sau OK. Source xác nhận chưa nối callback/bộ nạp menu sau auth;
+Worker AOV chỉ có auth API. Chưa tìm được payload menu Lua/IFix server gốc
+trong đầu vào đã rà. Xem `AOV_MENU_MISSING_VI.md`; chưa phát candidate sửa menu.
+
 Theo yêu cầu chủ: Liên Quân dùng adapter XLua/IFix riêng; không chạy client
 Slua/UE của Delta Force. `src/aov_xlua.mjs` cung cấp API `/api/aov/v1/`,
 ABI `aov-xlua-5013-v1`, ID `AOV1_…`, Unity device profile và claim game/ABI

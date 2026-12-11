@@ -3,6 +3,9 @@
 **Bổ sung AOV XLua, 11/12/2026:** nhánh `aov-xlua-login-v1` có module login
 Liên Quân riêng ở `src/aov_xlua.mjs` và client v13 ở `clients/aov_xlua/`.
 Đọc [handoff/AOV_XLUA_VI.md](handoff/AOV_XLUA_VI.md) trước khi tiếp tục.
+**Lỗi đã xác nhận v13:** xác thực thành công nhưng chưa nạp menu AOV.
+Đọc [AOV_MENU_MISSING_VI.md](handoff/AOV_MENU_MISSING_VI.md); đang thiếu
+payload Lua/IFix mà server gốc trả sau đăng nhập. Auth smoke không phải menu test.
 Module đã deploy production, version `c1ba4206-e4b8-48f1-91f5-dd41dd8b2333`;
 release v13 đã đăng ký và qua smoke AOV/DFM trên server thật. Chưa test iPad.
 DFM stable đã đối chiếu vẫn V20.10, không đổi source/hash/release khi deploy.

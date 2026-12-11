@@ -1,5 +1,10 @@
 # AOV XLua client v13 — backend module riêng
 
+**Lỗi đã xác nhận:** v13 xác thực key thành công rồi chỉ đóng GUI key và
+hiện thông báo; chưa nạp menu tính năng AOV. Câu `Đã mở NVHMOD` không chứng
+minh có menu. Cần source/payload Lua/IFix server gốc để nối phần còn thiếu.
+Chưa có bản sửa menu; xem báo cáo `known-menu-issue.json`.
+
 Target: com.garena.game.kgvn, iOS arm64, build 1.64.1.1810130.
 ABI: `aov-xlua-5013-v1`. Cần server module `src/aov_xlua.mjs` trong repo NVHMOD.
 
@@ -36,7 +41,7 @@ Sau khi server mới đã deploy, chạy `auth/smoke_aov.py --owner-backup /path
 
 ## Giới hạn
 
-Server đã deploy module AOV, version `c1ba4206-e4b8-48f1-91f5-dd41dd8b2333`; release v13 đã đăng ký. Smoke production đã qua login/chữ ký, đổi key, refresh và revoke; DFM stable V20.10 giữ nguyên. Xem verification.json, deployment.json và auth/production-smoke-report.json. Chưa xác nhận v13 trên thiết bị; gói sẵn sàng để chủ thử trên iPad, chưa coi là đã chạy đúng Unity/XLua thực tế.
+Server đã deploy module AOV, version `c1ba4206-e4b8-48f1-91f5-dd41dd8b2333`; release v13 đã đăng ký. Smoke production đã qua login/chữ ký, đổi key, refresh và revoke; DFM stable V20.10 giữ nguyên. Xem verification.json, deployment.json và auth/production-smoke-report.json. Người dùng báo đã thấy thông báo kích hoạt trên thiết bị nhưng không có menu sau OK. V13 hiện chỉ xác minh luồng auth; chưa có luồng nạp menu và chưa có bản sửa menu.
 
 Preflight trước deploy: Python urllib mặc định nhận Cloudflare 403/1010; User-Agent ứng dụng `NVHMOD-AOV-XLua/1.0` nhận JSON 404 của Worker khi chưa có module. Sau deploy, cùng công cụ đi hết AOV API trên HTTPS. Metadata game không có `HttpWebRequest.set_UserAgent`, nên không thêm extern thiếu; kết nối edge từ WebRequest native phải xác minh trên thiết bị.
 

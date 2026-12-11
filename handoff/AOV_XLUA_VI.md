@@ -2,6 +2,10 @@
 
 Module server: `src/aov_xlua.mjs`. Client được lưu tại `clients/aov_xlua/`.
 
+**V13 chưa có luồng nạp menu tính năng.** Người dùng đã báo login thành công
+nhưng bấm OK không có menu. Xem [AOV_MENU_MISSING_VI.md](AOV_MENU_MISSING_VI.md).
+Các kết quả production bên dưới chỉ xác nhận xác thực/vòng đời phiên.
+
 Đã deploy ngày 11/12/2026, Worker version
 `c1ba4206-e4b8-48f1-91f5-dd41dd8b2333`. Release v13
 `aov-5013-auth-v7-2b00350c18df` đã đăng ký; smoke production AOV đạt login,
