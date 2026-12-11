@@ -68,6 +68,7 @@ function M.new(cs,clock)
   if pending or loaded then return true end
   reason=nil;ready=false;fontChecked=false
   pp.DeleteKey('NVHMOD.AOV.menu.ui.error');pp.DeleteKey('NVHMOD.AOV.menu.ui.calls')
+  pp.SetInt('NVHMOD.AOV.menu.lobbyPaint',1)
   pp.SetInt('__nvhMenuOpen',1);pp.SetInt('__nvhTab',0)
   pending={phase='queued',untilTime=clock()+15}
   return true
@@ -80,14 +81,15 @@ function M.new(cs,clock)
    local called,a,b=pcall(send,'unmount')
    ok=called and a==true;error=called and b or 'NVH-MENU-UNMOUNT'
   end
+  pp.DeleteKey('NVHMOD.AOV.menu.lobbyPaint')
   hide()
   if not ok then reason=error or 'NVH-MENU-ROLLBACK'end
   return ok,reason
  end
  function api.pump()
   if loaded then remember()end
-  if not pending then return end
-  if pending.phase=='queued'then
+  if not pending and not loaded then return end
+  if pending and pending.phase=='queued'then
    pending.phase='sent'
    local called,ok,error=pcall(send,'mount')
    if not called or not ok then
@@ -96,6 +98,10 @@ function M.new(cs,clock)
    end
    loaded=true;pending.phase='canvas'
   end
+  local cc=cs.Assets.Scripts.GameSystem.CChatController
+  local instance=cc.instance or cc.GetInstance()
+  instance:CChatNetUT_Send_Lobby_Chat('/__nvh_aov_menu_v1:paint')
+  if not pending then return end
   remember()
   if pp.GetInt('NVHMOD.AOV.menu.ui.error',0)~=0 then
    reason='NVH-MENU-UI-EXCEPTION';api.stop();return

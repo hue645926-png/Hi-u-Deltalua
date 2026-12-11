@@ -42,14 +42,14 @@ def compile_resources(out):
    original_module=assemble_module(BASE/'source/IFix/HeroSkin_4')[0]
    assert module['blocks'][36]==original_module['blocks'][36],'ORIGINAL_NATIVE_GUI_CHANGED'
    assert module['strings'][122]==original_module['strings'][122],'ORIGINAL_GUI_PREFIX_CHANGED'
-   assert len(module['blocks'])==51,'UNEXPECTED_NATIVE_RUNTIME_HELPERS'
+   assert len(module['blocks'])==52,'UNEXPECTED_NATIVE_RUNTIME_HELPERS'
    assert bootstrap(config)in module['strings'],'VM7_SDK_SOURCE_DIFFERS'
   modules.append({'name':name,'bytes':len(raw),'sha256':sha(raw),'same_as_v7':raw==original[name+'.bytes']})
  changed=[name for name in resources if resources[name]!=original[name]]
  assert changed==['HeroSkin_4.bytes'],changed
  out.mkdir(parents=True,exist_ok=True)
  for name,raw in resources.items():(out/name).write_bytes(raw)
- report={'format':'nvhmod-aov-v15-menu-call-fix','endpoint':config['endpoint'],'release_id':config['release_id'],
+ report={'format':'nvhmod-aov-v16-lobby-ui','endpoint':config['endpoint'],'release_id':config['release_id'],
   'auth_manifest_sha256':current,'baseline_source_tree_sha256':base_report['source_tree_sha256'],
   'baseline_six_resources_equal_original':base_report['all_six_resources_match_original'],
   'changed_resources':changed,'modules':modules,'lazy_auth_timer':True,'one_repeating_timer':True,

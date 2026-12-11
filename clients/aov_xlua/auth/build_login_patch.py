@@ -23,7 +23,7 @@ class Asm:
    code.extend([OPS[name],arg])
   return {'instrs':code,'handlers':list(handlers)}
 def core_manifest(settings):
- files=['vendor/auth_client.lua','vendor/crypto.lua','vendor/json.lua','runtime.lua','unity.lua','direct_client.lua','native_transport.lua','native_http.py','native-http-proof.json','native_menu.py','native-menu-proof.json','menu_lifecycle.lua','build_login_patch.py']
+ files=['vendor/auth_client.lua','vendor/crypto.lua','vendor/json.lua','runtime.lua','unity.lua','direct_client.lua','native_transport.lua','native_http.py','native-http-proof.json','native_menu.py','lobby_ui.py','native-menu-proof.json','menu_lifecycle.lua','build_login_patch.py']
  public={k:settings[k]for k in ('endpoint','issuer','audience','public_key')}
  public.update(game='aov',client_abi='aov-xlua-5013-v1')
  public['runtime_menu_required']=True
@@ -139,6 +139,8 @@ def build(settings,dest,ir_dest,config_dest):
  native_methods,proof=generate(x,signatures['methods'],Asm,OPS,string,config['endpoint'])
  from native_menu import generate_menu,PREFIX
  runtime_bundle=generate_menu(x,signatures['methods'],Asm,OPS,string)
+ from lobby_ui import link_ui
+ link_ui(x,signatures,string)
  g=Asm(stack=3)
  g.emit('Ldarg',0);ext(g,9,1);g.emit('Brtrue','original')
  g.emit('Ldarg',0).emit('Ldstr',string(PREFIX)).emit('Ldc_I4',4);ext(g,startswith,3);g.emit('Brfalse','original')
@@ -155,13 +157,13 @@ def build(settings,dest,ir_dest,config_dest):
  x['strings'][123]=x['strings'][123].replace('AOV-XXXX-XXXX-XXXX','NVH-XXXX-XXXX-XXXX')
  x['strings'][130]=gui_tail(x['strings'][130]).replace('Tự động ghi nhớ thiết bị cho những lần đăng nhập tiếp theo.','Đăng nhập bằng key NVHMOD; phiên được kiểm tra trực tuyến.')
  assert x['blocks'][36]==source['blocks'][36]
- assert len(x['blocks'])==51 and x['nextAlloc']==51
- assert all(x[k]==source[k]for k in x if k not in ('strings','blocks','types','methods','nextAlloc','fsvm'))
+ assert len(x['blocks'])==52 and x['nextAlloc']==52
+ assert all(x[k]==source[k]for k in x if k not in ('strings','blocks','types','methods','nextAlloc','fsvm','fields'))
  changed=[i for i,(a,b)in enumerate(zip(source['blocks'],x['blocks']))if a!=b]
  assert changed==[2,7,32,38],changed
  assert x['fsvm']==[[68,-1],[14,-1],[14,-1]]
  from ifix_stack_cfg import validate
- checks=[validate(x,i,signatures['methods'],NAMES)for i in changed+[46,47,48,49,50]]
+ checks=[validate(x,i,signatures['methods'],NAMES)for i in changed+[46,47,48,49,50,51]]
  assert not any(c['errors']for c in checks),checks
  dest.mkdir(parents=True,exist_ok=True);ir_dest.mkdir(parents=True,exist_ok=True)
  from ifix_source import ROLES_HS4
@@ -176,7 +178,7 @@ def build(settings,dest,ir_dest,config_dest):
  config_dest.write_text(json.dumps(config,indent=2)+'\n')
  report={'core':core,'release_id':config['release_id'],'auth_manifest_sha256':sha,'changed_blocks':changed,
   'changed_strings':[i for i,(a,b)in enumerate(zip(source['strings'],s))if a!=b],
-  'added_blocks':[46,47,48,49,50],'runtime_sha256':runtime_bundle['runtime_sha256'],'native_gui_constructor_byte_exact':True,'existing_native_signatures_unchanged':True,'added_native_signatures':len(x['methods'])-original_methods,'added_native_types':len(x['types'])-original_types,'network_constructed_in_ifix':True,'xlua_userdata_transport':False,'lua_state_reads':False,'aov_server_module_required':True,
+  'added_blocks':[46,47,48,49,50,51],'runtime_sha256':runtime_bundle['runtime_sha256'],'native_gui_constructor_byte_exact':True,'existing_native_signatures_unchanged':True,'added_native_signatures':len(x['methods'])-original_methods,'added_native_types':len(x['types'])-original_types,'network_constructed_in_ifix':True,'xlua_userdata_transport':False,'lua_state_reads':False,'aov_server_module_required':True,
   'startup_sdk_scripts':0,'sdk_loaded_only_from_original_vm7':True,
   'gui_utf8_bytes':len((gui+s[131]).encode()),'stack_checks':checks,'game_runtime_verified':False}
  (dest/'patch-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

@@ -34,6 +34,16 @@ def repair(patch,names):
  def string(value):
   if value not in patch['strings']:patch['strings'].append(value)
   return patch['strings'].index(value)
+ # In lobby-driven builds the signed client owns UI updates, including in battle.
+ flag=string('NVHMOD.AOV.menu.lobbyPaint')
+ patch['blocks'][22]=insert(patch['blocks'][22],1011,code(('Ldstr',flag),('Ldc_I4',0),('CallExtern',(2<<16)|45),('Brtrue',4)),names)
+ # Match the rendered button centered at (394,230.5), size (56,50).
+ import struct
+ for old,new in [(388.,366.),(448.,422.),(203.,205.5),(258.,255.5)]:
+  def bits(f):return struct.unpack('<i',struct.pack('<f',f))[0]
+  matches=[pc for pc in range(len(ui['instrs'])//2) if ui['instrs'][pc*2:pc*2+2]==code(('Ldc_R4',bits(old)))]
+  assert len(matches)==1,(old,matches)
+  ui['instrs'][matches[0]*2+1]=bits(new)
  # Keep first paint independent of the idle/touch throttle.
  assert ui['instrs'][122:126]==code(('Brtrue',5),('Ldnull',0))
  ui=insert(ui,62,code(('Ldstr',95),('CallExtern',(1<<16)|36),('Ldnull',0),('CallExtern',(2<<16)|239),('Brtrue',5)),names)

@@ -43,6 +43,18 @@ local cc={}
 function cc:CChatNetUT_Send_Lobby_Chat(command)
  if command:sub(1,#'/__nvh_aov_menu_v1:')=='/__nvh_aov_menu_v1:'then
   local operation=command:sub(#'/__nvh_aov_menu_v1:'+1)
+  if operation=='paint'then
+   if not menuDue then return end -- fast-forward idle test time after the first real paint
+   io.write(J.encode({native_menu={operation=operation}}),'\n');io.flush()
+   local packet=J.decode(assert(io.read('*l')));local frame=assert(packet.native_reply)
+   assert(frame.ui_body_interpreted)
+   for _,widget in ipairs(frame.widgets)do
+    local g=go(widget.name);g:SetActive(widget.active)
+    if widget.text~=''then local text=g:AddComponent('Text');text.font=widget.font and'modeled Unity font'or nil;text.text=widget.text end
+   end
+   for k,v in pairs(frame.prefs)do prefs[k]=v end
+   menuDue=nil;return
+  end
   io.write(J.encode({native_menu={operation=operation}}),'\n');io.flush()
   local packet=J.decode(assert(io.read('*l')));local reply=assert(packet.native_reply)
   for _,item in ipairs(reply.scripts or {})do assert(nativeCompile(item.source,item.chunk))()end
@@ -79,18 +91,6 @@ assert(not objects[rootName],'The measured 1200ms GUI delay must be exercised')
 local function advance(frames,ms)
  for _=1,frames do
   t=t+(ms or 50)/1000
-  -- Invoke the loaded IFix getter and complete UI body; Unity APIs remain modeled.
-  if menuDue and t>=menuDue then
-   io.write(J.encode({native_menu={frame=true}}),'\n');io.flush()
-   local packet=J.decode(assert(io.read('*l')));local frame=assert(packet.native_reply)
-   assert(frame.ui_body_interpreted)
-   for _,widget in ipairs(frame.widgets)do
-    local g=go(widget.name);g:SetActive(widget.active)
-    if widget.text~=''then local text=g:AddComponent('Text');text.font=widget.font and'modeled Unity font'or nil;text.text=widget.text end
-   end
-   for k,v in pairs(frame.prefs)do prefs[k]=v end
-   menuDue=nil
-  end
   manager:frame(ms or 50,5)
  end
 end
@@ -159,6 +159,6 @@ elseif scenario=='live'then
  io.write(J.encode({done=true,signature_verified=true,refresh_verified=true,revocation_verified=true,
   startup_gui_verified=true,login_gui_closed_on_verified_success=true,original_vm7_path_verified=true,native_ifix_http_interpreted=true,
   change_key_while_authorized_verified=true,menu_canvas_lifecycle_mock=true,menu_runtime_loaded=true,
-  menu_ui_ifix_body_interpreted=true,frame_hook_invocation_mock=true,unity_runtime='mock'}),'\n');io.flush()
+  menu_ui_ifix_body_interpreted=true,frame_hook_invocation_mock=false,lobby_timer_paint=true,unity_runtime='mock'}),'\n');io.flush()
 else error('unknown scenario')end
 if scenario~='live'then print('Original client path passed: '..scenario..' (mock Unity)')end

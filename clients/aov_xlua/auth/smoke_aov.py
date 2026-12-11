@@ -77,7 +77,7 @@ def main():
    assert existing['payload_sha256']==config['payload_sha256']and existing.get('enabled'),'RELEASE_CONFLICT'
   else:
    def random_key():return base64.urlsafe_b64encode(secrets.token_bytes(32)).decode().rstrip('=')
-   version='AOV-XLUA-V15-MENU-CALL-FIX'if config.get('runtime_menu_required')else 'AOV-XLUA-V1'
+   version='AOV-XLUA-V16-LOBBY-UI'if config.get('runtime_menu_required')else 'AOV-XLUA-V1'
    status,body=request('/api/admin/releases',{'id':config['release_id'],'version':version,'payload_sha256':config['payload_sha256'],'enc':random_key(),'mac':random_key()},admin=True)
    require(status,body,201);created=True
   status,body=request('/api/admin/licenses',{'days':1,'device_limit':1,'label':'AOV5013 auth smoke '+config['release_id']},admin=True)

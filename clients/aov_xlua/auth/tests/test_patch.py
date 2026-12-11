@@ -24,12 +24,12 @@ class PatchTest(unittest.TestCase):
   cls.patch=json.loads((HERE/'build/IFix/HeroSkin_4/patch.json').read_text())
  def test_scope(self):
   self.assertEqual([i for i,(a,b)in enumerate(zip(self.original['blocks'],self.patch['blocks']))if a!=b],[2,7,32,38])
-  self.assertEqual(len(self.patch['blocks']),51)
+  self.assertEqual(len(self.patch['blocks']),52)
   self.assertEqual(self.patch['fsvm'],[[68,-1],[14,-1],[14,-1]])
   for name in ('HeroSkin_1','HeroSkin_2','HeroSkin_3'):
    self.assertEqual(builder.jsonable(builder.assemble_module(builder.SOURCE/name)[0]),json.loads((HERE/'build/IFix'/name/'patch.json').read_text()))
   for k in self.original:
-   if k not in ('blocks','strings','nextAlloc','types','methods','fsvm'):self.assertEqual(self.original[k],self.patch[k],k)
+   if k not in ('blocks','strings','nextAlloc','types','methods','fsvm','fields'):self.assertEqual(self.original[k],self.patch[k],k)
  def test_original_gui_and_native_auth_entry(self):
   self.assertEqual(self.original['blocks'][36],self.patch['blocks'][36])
   self.assertEqual(self.original['strings'][122],self.patch['strings'][122])
@@ -40,7 +40,7 @@ class PatchTest(unittest.TestCase):
   self.assertNotIn(18,targets7)
  def test_vm_stacks_and_capacities(self):
   sig=json.loads((HERE.parent/'source/IFix/HeroSkin_4/resolved-signatures.json').read_text())['methods']
-  for bid in (2,7,32,38,36,46,47,48,49,50):
+  for bid in (2,7,32,38,36,46,47,48,49,50,51):
    report=validate(self.patch,bid,sig,builder.NAMES);self.assertEqual(report['errors'],[])
    capacity=self.patch['blocks'][bid]['instrs'][1]&65535
    self.assertLessEqual(max(s['stack_height']for s in report['states']),capacity)

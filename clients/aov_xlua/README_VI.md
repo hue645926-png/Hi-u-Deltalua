@@ -1,3 +1,7 @@
+# V16 — dựng Menu34 từ timer sảnh
+
+Sau xác thực và mount, timer gọi phần UI đã liên kết vào HS4. Cờ lobbyPaint tránh vẽ hai lần khi getter bắt đầu chạy. Vùng chạm nút đóng đã khớp khung ở tỷ lệ mặc định. Xem verification.json và auth/tests/test_menu_touch_audit.py. Chưa thử v16 trên iPad.
+
 # Liên Quân .5013 v15 — sửa đường gọi dựng menu
 
 Target: `com.garena.game.kgvn`, iOS arm64, build `1.64.1.1810130`, Unity `2022.3.5f1`.
@@ -49,7 +53,7 @@ python3 -m unittest discover -s auth/tests -p 'test_*.py' -q
 python3 -m unittest discover -s recovery/tests -p 'test_*.py' -q
 python3 -m unittest discover -s baseline/tests -p 'test_*.py' -q
 python3 -m unittest discover -s baseline/tools -p 'test_codec5013.py' -q
-python3 build.py --output /path/to/AOV-v15.5013
+python3 build.py --output /path/to/AOV-v16.5013
 ```
 
 Build hỏi mật khẩu gói; giữ mật khẩu gốc `bannei.ai.vn`. Chỉ dữ liệu và digest

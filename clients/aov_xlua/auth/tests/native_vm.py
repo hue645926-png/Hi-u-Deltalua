@@ -22,6 +22,13 @@ class NativeVM(StartupVM):
   self.loaded_modules[assembly]=bytes(raw);self.menu_events.append(('load',assembly))
   if assembly=='Project.Plugins_d':self.menu_ui=None
  def run(self,bid,args,limit=1000000):
+  if bid==51:
+   from menu_ui_vm import MenuUIVM
+   if self.menu_ui is None:
+    self.menu_ui=MenuUIVM(self.patch)
+    self.menu_ui.signatures=self.signatures
+    self.menu_ui.prefs=self.prefs
+   return self.menu_ui.run(bid,args,limit)
   if bid==18:
    import sys
    sys.path.insert(0,str(ROOT/'recovery/tests'))
@@ -49,6 +56,7 @@ class NativeVM(StartupVM):
   info=self.signatures[index];owner,name=info['owner'],info['name']
   if self.fail==(owner,name):raise ManagedError('System.MissingMethodException')
   if owner=='UnityEngine.PlayerPrefs':
+   if name=='GetInt':return self.prefs.get(args[0],args[1])
    if name=='SetString':self.prefs[args[0]]=args[1];return None
    if name=='GetString':return self.prefs.get(args[0],args[1])
    if name=='DeleteKey':self.prefs.pop(args[0],None);return None
@@ -116,17 +124,15 @@ class NativeVM(StartupVM):
   return {'scripts':self.scripts,'trace':self.prefs.get('NVHMOD.AOV.http.trace',''),'error':self.prefs.get('NVHMOD.AOV.http.error','')}
  def rpc(self,data):return self.step(data['operation'],data['payload'])
  def menu_rpc(self,data):
-  if data.get('frame'):
-   from menu_ui_vm import MenuUIVM
-   from verify_swift_logic import lqmb_parse
-   assert self.static_fields[1]and 'Project.Plugins_d'in self.loaded_modules,'Runtime must be mounted before its frame hook is invoked'
-   if self.menu_ui is None:self.menu_ui=MenuUIVM(lqmb_parse(self.loaded_modules['Project.Plugins_d']))
-   world=self.menu_ui.render_frame();widgets=[]
+  if data['operation']=='paint':
+   self.run(42,[object(),'/__nvh_aov_menu_v1:paint'])
+   assert self.menu_ui and self.static_fields[1]
+   world=self.menu_ui.world;widgets=[]
    for name,go in world.items():
     text=go.components.get('UnityEngine.UI.Text')
     widgets.append({'name':name,'active':go.active,'text':text.values.get('text','')if text else'',
      'font':bool(text and text.values.get('font'))})
-   return {'widgets':widgets,'prefs':self.menu_ui.prefs,'ui_body_interpreted':True}
+   return {'widgets':widgets,'prefs':{k:v for k,v in self.prefs.items()if k.startswith('NVHMOD.AOV.menu.ui.')},'ui_body_interpreted':True}
   self.scripts=[];self.prefs.pop('NVHMOD.AOV.menu.error',None)
   self.run(42,[object(),'/__nvh_aov_menu_v1:'+data['operation']])
   assert not self.game_messages

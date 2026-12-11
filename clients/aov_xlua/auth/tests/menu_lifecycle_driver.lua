@@ -13,6 +13,7 @@ local cs={UnityEngine={UI={Text='Text'},GameObject={Find=function(name)local g=w
  Object={Destroy=function(g)g.activeInHierarchy=false;world[g.name]=nil end},
  PlayerPrefs={SetInt=function(k,v)prefs[k]=v end,GetInt=function(k,d)return prefs[k]or d end,GetString=function(k,d)return prefs[k]or d end,DeleteKey=function(k)prefs[k]=nil end}},
  Assets={Scripts={GameSystem={CChatController={instance={CChatNetUT_Send_Lobby_Chat=function(_,command)
+  if command=='/__nvh_aov_menu_v1:paint'then return end
   commands[#commands+1]=command
   rawset(_G,'NVH_AOV_MENU_RESULT',{ok=reply,error=reply and''or'NVH-MENU-FIXTURE-FAIL'})
  end}}}}}}

@@ -2043,14 +2043,22 @@ L01009:
 L01010:
     Nop            0
 L01011:
-    Ldarg          0
+    Ldstr          S00218  # "NVHMOD.AOV.menu.lobbyPaint"
 L01012:
-    Call           M00024 argc=1  # Helper
+    Ldc_I4         0
 L01013:
-    Pop            0
+    CallExtern     E0045 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
 L01014:
-    Ldloc          16
+    Brtrue         L01018
 L01015:
-    Ret            1
+    Ldarg          0
 L01016:
+    Call           M00024 argc=1  # Helper
+L01017:
+    Pop            0
+L01018:
+    Ldloc          16
+L01019:
+    Ret            1
+L01020:
 .end
