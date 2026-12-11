@@ -1,0 +1,102 @@
+.version	5.3
+
+.format	0
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.integer_format	8
+.float_format	8
+.endianness	LITTLE
+
+.op	0	loadnil
+.op	1	loadbool
+.op	2	tforcall
+.op	3	gettabup
+.op	4	call
+.op	5	getupval
+.op	6	setupval
+.op	7	settable
+.op	8	tforloop
+.op	9	setlist
+.op	10	newtable
+.op	11	return
+.op	12	closure
+.op	13	loadkx
+.op	14	loadk
+.op	15	eq
+.op	16	lt
+.op	17	le
+.op	18	move
+.op	19	gettable
+.op	20	jmp
+.op	21	concat
+.op	22	vararg
+.op	23	add
+.op	24	sub
+.op	25	mul
+.op	26	mod
+.op	27	pow
+.op	28	div
+.op	29	idiv
+.op	30	band
+.op	31	bor
+.op	32	bxor
+.op	33	shl
+.op	34	shr
+.op	35	unm
+.op	36	bnot
+.op	37	not
+.op	38	len
+.op	39	settabup
+.op	40	forloop
+.op	41	tailcall
+.op	42	testset
+.op	43	forprep
+.op	44	self
+.op	45	test
+.op	46	extraarg
+
+.function	main
+
+.source	"@Assets/Prefabs/Lua/Kernel/Entry/Shortcuts_lua.lua"
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	3
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"N"
+.constant	k1	"Activity"
+.constant	k2	"require"
+.constant	k3	"AOV.Activity.Model.Activity"
+.constant	k4	"ActivityPhase"
+.constant	k5	"AOV.Activity.Model.ActivityPhase"
+.constant	k6	"ActivitySys"
+.constant	k7	"AOV.Activity.Model.ActivitySysN"
+.constant	k8	"ActivityUtils"
+.constant	k9	"AOV.ILuaActivity.Universal.ActivityUtils"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "N"
+.line	1	gettabup      r1    u0    k2 ; k2 = "require"
+.line	1	loadk         r2    k3 ; k3 = "AOV.Activity.Model.A" (truncated)
+.line	1	call          r1     2     2
+.line	1	settable      r0    k1    r1 ; k1 = "Activity"
+.line	2	gettabup      r0    u0    k0 ; k0 = "N"
+.line	2	gettabup      r1    u0    k2 ; k2 = "require"
+.line	2	loadk         r2    k5 ; k5 = "AOV.Activity.Model.A" (truncated)
+.line	2	call          r1     2     2
+.line	2	settable      r0    k4    r1 ; k4 = "ActivityPhase"
+.line	3	gettabup      r0    u0    k0 ; k0 = "N"
+.line	3	gettabup      r1    u0    k2 ; k2 = "require"
+.line	3	loadk         r2    k7 ; k7 = "AOV.Activity.Model.A" (truncated)
+.line	3	call          r1     2     2
+.line	3	settable      r0    k6    r1 ; k6 = "ActivitySys"
+.line	4	gettabup      r0    u0    k0 ; k0 = "N"
+.line	4	gettabup      r1    u0    k2 ; k2 = "require"
+.line	4	loadk         r2    k9 ; k9 = "AOV.ILuaActivity.Uni" (truncated)
+.line	4	call          r1     2     2
+.line	4	settable      r0    k8    r1 ; k8 = "ActivityUtils"
+.line	4	return        r0     1
+

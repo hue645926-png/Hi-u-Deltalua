@@ -1,0 +1,749 @@
+# HeroSkin_4 · VM 25 · tên vai trò tổng hợp: ApplyPreferenceObject
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00025
+
+L00000:
+    StackSpace     locals=9 stack=4
+L00001:
+    Ldarg          0
+L00002:
+    CallExtern     E0010 argc=1  # System.Int32 System.String::get_Length()
+L00003:
+    Stloc          0
+L00004:
+    Br             L00364
+L00005:
+    Br             L00010
+L00006:
+    Ldarg          1
+L00007:
+    Ldc_I4         1
+L00008:
+    Add            0
+L00009:
+    Starg          1
+L00010:
+    Ldarg          1
+L00011:
+    Ldloc          0
+L00012:
+    Bge            L00041
+L00013:
+    Ldarg          0
+L00014:
+    Ldarg          1
+L00015:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00016:
+    Ldc_I4         32
+L00017:
+    Beq            L00039
+L00018:
+    Ldarg          0
+L00019:
+    Ldarg          1
+L00020:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00021:
+    Ldc_I4         9
+L00022:
+    Beq            L00039
+L00023:
+    Ldarg          0
+L00024:
+    Ldarg          1
+L00025:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00026:
+    Ldc_I4         13
+L00027:
+    Beq            L00039
+L00028:
+    Ldarg          0
+L00029:
+    Ldarg          1
+L00030:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00031:
+    Ldc_I4         10
+L00032:
+    Beq            L00039
+L00033:
+    Ldarg          0
+L00034:
+    Ldarg          1
+L00035:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00036:
+    Ldc_I4         44
+L00037:
+    Ceq            0
+L00038:
+    Br             L00040
+L00039:
+    Ldc_I4         1
+L00040:
+    Br             L00042
+L00041:
+    Ldc_I4         0
+L00042:
+    Stloc          8
+L00043:
+    Ldloc          8
+L00044:
+    Brtrue         L00006
+L00045:
+    Ldarg          1
+L00046:
+    Ldloc          0
+L00047:
+    Bge            L00056
+L00048:
+    Ldarg          0
+L00049:
+    Ldarg          1
+L00050:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00051:
+    Ldc_I4         125
+L00052:
+    Ceq            0
+L00053:
+    Ldc_I4         0
+L00054:
+    Ceq            0
+L00055:
+    Br             L00057
+L00056:
+    Ldc_I4         0
+L00057:
+    Stloc          8
+L00058:
+    Ldloc          8
+L00059:
+    Brtrue         L00061
+L00060:
+    Br             L00370
+L00061:
+    Ldarg          0
+L00062:
+    Ldarg          1
+L00063:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00064:
+    Ldc_I4         34
+L00065:
+    Ceq            0
+L00066:
+    Stloc          8
+L00067:
+    Ldloc          8
+L00068:
+    Brtrue         L00070
+L00069:
+    Br             L00370
+L00070:
+    Ldarg          0
+L00071:
+    Ldarga         1
+L00072:
+    Call           M00022 argc=2  # ReadJsonQuotedString
+L00073:
+    Stloc          1
+L00074:
+    Br             L00079
+L00075:
+    Ldarg          1
+L00076:
+    Ldc_I4         1
+L00077:
+    Add            0
+L00078:
+    Starg          1
+L00079:
+    Ldarg          1
+L00080:
+    Ldloc          0
+L00081:
+    Bge            L00090
+L00082:
+    Ldarg          0
+L00083:
+    Ldarg          1
+L00084:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00085:
+    Ldc_I4         58
+L00086:
+    Ceq            0
+L00087:
+    Ldc_I4         0
+L00088:
+    Ceq            0
+L00089:
+    Br             L00091
+L00090:
+    Ldc_I4         0
+L00091:
+    Stloc          8
+L00092:
+    Ldloc          8
+L00093:
+    Brtrue         L00075
+L00094:
+    Ldarg          1
+L00095:
+    Ldloc          0
+L00096:
+    Clt            0
+L00097:
+    Stloc          8
+L00098:
+    Ldloc          8
+L00099:
+    Brtrue         L00101
+L00100:
+    Br             L00370
+L00101:
+    Ldarg          1
+L00102:
+    Ldc_I4         1
+L00103:
+    Add            0
+L00104:
+    Starg          1
+L00105:
+    Br             L00110
+L00106:
+    Ldarg          1
+L00107:
+    Ldc_I4         1
+L00108:
+    Add            0
+L00109:
+    Starg          1
+L00110:
+    Ldarg          1
+L00111:
+    Ldloc          0
+L00112:
+    Bge            L00136
+L00113:
+    Ldarg          0
+L00114:
+    Ldarg          1
+L00115:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00116:
+    Ldc_I4         32
+L00117:
+    Beq            L00134
+L00118:
+    Ldarg          0
+L00119:
+    Ldarg          1
+L00120:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00121:
+    Ldc_I4         9
+L00122:
+    Beq            L00134
+L00123:
+    Ldarg          0
+L00124:
+    Ldarg          1
+L00125:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00126:
+    Ldc_I4         13
+L00127:
+    Beq            L00134
+L00128:
+    Ldarg          0
+L00129:
+    Ldarg          1
+L00130:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00131:
+    Ldc_I4         10
+L00132:
+    Ceq            0
+L00133:
+    Br             L00135
+L00134:
+    Ldc_I4         1
+L00135:
+    Br             L00137
+L00136:
+    Ldc_I4         0
+L00137:
+    Stloc          8
+L00138:
+    Ldloc          8
+L00139:
+    Brtrue         L00106
+L00140:
+    Ldarg          1
+L00141:
+    Ldloc          0
+L00142:
+    Clt            0
+L00143:
+    Stloc          8
+L00144:
+    Ldloc          8
+L00145:
+    Brtrue         L00147
+L00146:
+    Br             L00370
+L00147:
+    Ldarg          0
+L00148:
+    Ldarg          1
+L00149:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00150:
+    Ldc_I4         34
+L00151:
+    Ceq            0
+L00152:
+    Ldc_I4         0
+L00153:
+    Ceq            0
+L00154:
+    Stloc          8
+L00155:
+    Ldloc          8
+L00156:
+    Brtrue         L00170
+L00157:
+    Ldarg          0
+L00158:
+    Ldarga         1
+L00159:
+    Call           M00022 argc=2  # ReadJsonQuotedString
+L00160:
+    Stloc          2
+L00161:
+    Ldloc          1
+L00162:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00163:
+    Stloc          8
+L00164:
+    Ldloc          8
+L00165:
+    Brtrue         L00169
+L00166:
+    Ldloc          1
+L00167:
+    Ldloc          2
+L00168:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00169:
+    Br             L00364
+L00170:
+    Ldarg          1
+L00171:
+    Stloc          3
+L00172:
+    Br             L00177
+L00173:
+    Ldarg          1
+L00174:
+    Ldc_I4         1
+L00175:
+    Add            0
+L00176:
+    Starg          1
+L00177:
+    Ldarg          1
+L00178:
+    Ldloc          0
+L00179:
+    Bge            L00208
+L00180:
+    Ldarg          0
+L00181:
+    Ldarg          1
+L00182:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00183:
+    Ldc_I4         44
+L00184:
+    Beq            L00208
+L00185:
+    Ldarg          0
+L00186:
+    Ldarg          1
+L00187:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00188:
+    Ldc_I4         125
+L00189:
+    Beq            L00208
+L00190:
+    Ldarg          0
+L00191:
+    Ldarg          1
+L00192:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00193:
+    Ldc_I4         32
+L00194:
+    Beq            L00208
+L00195:
+    Ldarg          0
+L00196:
+    Ldarg          1
+L00197:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00198:
+    Ldc_I4         13
+L00199:
+    Beq            L00208
+L00200:
+    Ldarg          0
+L00201:
+    Ldarg          1
+L00202:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00203:
+    Ldc_I4         10
+L00204:
+    Ceq            0
+L00205:
+    Ldc_I4         0
+L00206:
+    Ceq            0
+L00207:
+    Br             L00209
+L00208:
+    Ldc_I4         0
+L00209:
+    Stloc          8
+L00210:
+    Ldloc          8
+L00211:
+    Brtrue         L00173
+L00212:
+    Ldarg          0
+L00213:
+    Ldloc          3
+L00214:
+    Ldarg          1
+L00215:
+    Ldloc          3
+L00216:
+    Sub            0
+L00217:
+    CallExtern     E0086 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00218:
+    Stloc          4
+L00219:
+    Ldloc          1
+L00220:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00221:
+    Brtrue         L00225
+L00222:
+    Ldloc          4
+L00223:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00224:
+    Br             L00226
+L00225:
+    Ldc_I4         1
+L00226:
+    Stloc          8
+L00227:
+    Ldloc          8
+L00228:
+    Brtrue         L00364
+L00229:
+    Ldloc          1
+L00230:
+    Call           M00026 argc=1  # IsProtectedPreference
+L00231:
+    Stloc          5
+L00232:
+    Ldloc          4
+L00233:
+    Ldstr          S00065  # "true"
+L00234:
+    CallExtern     E0087 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00235:
+    Ldc_I4         0
+L00236:
+    Ceq            0
+L00237:
+    Stloc          8
+L00238:
+    Ldloc          8
+L00239:
+    Brtrue         L00253
+L00240:
+    Ldloc          5
+L00241:
+    Brfalse        L00245
+L00242:
+    Ldloc          1
+L00243:
+    Call           M00027 argc=1  # IsPreferenceLocked
+L00244:
+    Br             L00246
+L00245:
+    Ldc_I4         0
+L00246:
+    Stloc          8
+L00247:
+    Ldloc          8
+L00248:
+    Brtrue         L00252
+L00249:
+    Ldloc          1
+L00250:
+    Ldc_I4         1
+L00251:
+    CallExtern     E0089 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00252:
+    Br             L00364
+L00253:
+    Ldloc          4
+L00254:
+    Ldstr          S00066  # "false"
+L00255:
+    CallExtern     E0087 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00256:
+    Ldc_I4         0
+L00257:
+    Ceq            0
+L00258:
+    Stloc          8
+L00259:
+    Ldloc          8
+L00260:
+    Brtrue         L00273
+L00261:
+    Ldloc          1
+L00262:
+    Ldc_I4         0
+L00263:
+    CallExtern     E0089 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00264:
+    Ldloc          5
+L00265:
+    Ldc_I4         0
+L00266:
+    Ceq            0
+L00267:
+    Stloc          8
+L00268:
+    Ldloc          8
+L00269:
+    Brtrue         L00272
+L00270:
+    Ldloc          1
+L00271:
+    Call           M00024 argc=1  # ClearPreferenceLock
+L00272:
+    Br             L00364
+L00273:
+    Ldloc          4
+L00274:
+    Ldc_I4         46
+L00275:
+    CallExtern     E0090 argc=2  # System.Int32 System.String::IndexOf(System.Char)
+L00276:
+    Ldc_I4         0
+L00277:
+    Clt            0
+L00278:
+    Stloc          8
+L00279:
+    Ldloc          8
+L00280:
+    Brtrue         L00322
+L00281:
+    Ldloc          4
+L00282:
+    Ldc_I4         167
+L00283:
+    CallExtern     E0091 argc=0  # System.Globalization.CultureInfo System.Globalization.CultureInfo::get_InvariantCulture()
+L00284:
+    Ldloca         6
+L00285:
+    CallExtern     E0092 argc=4  # System.Boolean System.Single::TryParse(System.String, System.Globalization.NumberStyles, System.IFormatProvider, System.Single&)
+L00286:
+    Ldc_I4         0
+L00287:
+    Ceq            0
+L00288:
+    Stloc          8
+L00289:
+    Ldloc          8
+L00290:
+    Brtrue         L00321
+L00291:
+    Ldloc          6
+L00292:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00293:
+    Cgt_Un         0
+L00294:
+    Stloc          8
+L00295:
+    Ldloc          8
+L00296:
+    Brtrue         L00309
+L00297:
+    Ldloc          1
+L00298:
+    Ldloc          6
+L00299:
+    CallExtern     E0093 argc=2  # System.Void UnityEngine.PlayerPrefs::SetFloat(System.String, System.Single)
+L00300:
+    Ldloc          5
+L00301:
+    Ldc_I4         0
+L00302:
+    Ceq            0
+L00303:
+    Stloc          8
+L00304:
+    Ldloc          8
+L00305:
+    Brtrue         L00308
+L00306:
+    Ldloc          1
+L00307:
+    Call           M00024 argc=1  # ClearPreferenceLock
+L00308:
+    Br             L00321
+L00309:
+    Ldloc          5
+L00310:
+    Brfalse        L00314
+L00311:
+    Ldloc          1
+L00312:
+    Call           M00027 argc=1  # IsPreferenceLocked
+L00313:
+    Br             L00315
+L00314:
+    Ldc_I4         0
+L00315:
+    Stloc          8
+L00316:
+    Ldloc          8
+L00317:
+    Brtrue         L00321
+L00318:
+    Ldloc          1
+L00319:
+    Ldloc          6
+L00320:
+    CallExtern     E0093 argc=2  # System.Void UnityEngine.PlayerPrefs::SetFloat(System.String, System.Single)
+L00321:
+    Br             L00364
+L00322:
+    Ldloc          4
+L00323:
+    Ldc_I4         7
+L00324:
+    CallExtern     E0091 argc=0  # System.Globalization.CultureInfo System.Globalization.CultureInfo::get_InvariantCulture()
+L00325:
+    Ldloca         7
+L00326:
+    CallExtern     E0094 argc=4  # System.Boolean System.Int32::TryParse(System.String, System.Globalization.NumberStyles, System.IFormatProvider, System.Int32&)
+L00327:
+    Ldc_I4         0
+L00328:
+    Ceq            0
+L00329:
+    Stloc          8
+L00330:
+    Ldloc          8
+L00331:
+    Brtrue         L00364
+L00332:
+    Ldloc          7
+L00333:
+    Ldc_I4         0
+L00334:
+    Ceq            0
+L00335:
+    Ldc_I4         0
+L00336:
+    Ceq            0
+L00337:
+    Stloc          8
+L00338:
+    Ldloc          8
+L00339:
+    Brtrue         L00352
+L00340:
+    Ldloc          1
+L00341:
+    Ldc_I4         0
+L00342:
+    CallExtern     E0089 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00343:
+    Ldloc          5
+L00344:
+    Ldc_I4         0
+L00345:
+    Ceq            0
+L00346:
+    Stloc          8
+L00347:
+    Ldloc          8
+L00348:
+    Brtrue         L00351
+L00349:
+    Ldloc          1
+L00350:
+    Call           M00024 argc=1  # ClearPreferenceLock
+L00351:
+    Br             L00364
+L00352:
+    Ldloc          5
+L00353:
+    Brfalse        L00357
+L00354:
+    Ldloc          1
+L00355:
+    Call           M00027 argc=1  # IsPreferenceLocked
+L00356:
+    Br             L00358
+L00357:
+    Ldc_I4         0
+L00358:
+    Stloc          8
+L00359:
+    Ldloc          8
+L00360:
+    Brtrue         L00364
+L00361:
+    Ldloc          1
+L00362:
+    Ldloc          7
+L00363:
+    CallExtern     E0089 argc=2  # System.Void UnityEngine.PlayerPrefs::SetInt(System.String, System.Int32)
+L00364:
+    Ldarg          1
+L00365:
+    Ldloc          0
+L00366:
+    Clt            0
+L00367:
+    Stloc          8
+L00368:
+    Ldloc          8
+L00369:
+    Brtrue         L00005
+L00370:
+    Ret            0
+L00371:
+.end

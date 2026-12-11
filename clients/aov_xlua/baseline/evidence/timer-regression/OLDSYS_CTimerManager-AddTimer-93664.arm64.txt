@@ -1,0 +1,72 @@
+04e19878 cbz      x0, #0x4e19884
+04e1987c mov      x5, #0
+04e19880 b        #0x4e199c0
+04e19884 stp      x29, x30, [sp, #-0x10]!
+04e19888 mov      x29, sp
+04e1988c adrp     x0, #0xbb3b000
+04e19890 add      x0, x0, #0xbe3
+04e19894 bl       #0xafa48a4
+04e19898 mov      x5, x4
+04e1989c mov      w4, #2
+04e198a0 b        #0x4e198a4
+04e198a4 stp      x26, x25, [sp, #-0x50]!
+04e198a8 stp      x24, x23, [sp, #0x10]
+04e198ac stp      x22, x21, [sp, #0x20]
+04e198b0 stp      x20, x19, [sp, #0x30]
+04e198b4 stp      x29, x30, [sp, #0x40]
+04e198b8 add      x29, sp, #0x40
+04e198bc mov      x21, x5
+04e198c0 mov      x20, x4
+04e198c4 mov      x22, x3
+04e198c8 mov      x24, x2
+04e198cc mov      x23, x1
+04e198d0 mov      x19, x0
+04e198d4 adrp     x26, #0xd585000
+04e198d8 ldrb     w8, [x26, #0xa83]
+04e198dc adrp     x25, #0xd0de000
+04e198e0 add      x25, x25, #0xab8
+04e198e4 tbnz     w8, #0, #0x4e19908
+04e198e8 adrp     x0, #0xd0de000
+04e198ec add      x0, x0, #0xab8
+04e198f0 bl       #0xafa457c
+04e198f4 adrp     x0, #0xd0fa000
+04e198f8 add      x0, x0, #0x8c8
+04e198fc bl       #0xafa457c
+04e19900 mov      w8, #1
+04e19904 strb     w8, [x26, #0xa83]
+04e19908 ldr      w8, [x19, #0x10]
+04e1990c add      w8, w8, #1
+04e19910 str      w8, [x19, #0x10]
+04e19914 ldr      x0, [x25]
+04e19918 bl       #0x2c4c4a8
+04e1991c cbz      x0, #0x4e19998
+04e19920 mov      x1, x0
+04e19924 ldr      w8, [x19, #0x10]
+04e19928 cmp      w24, #0
+04e1992c csinv    w9, w24, wzr, ne
+04e19930 stp      w9, w23, [x0, #0x28]
+04e19934 stp      xzr, x22, [x0, #0x18]
+04e19938 str      wzr, [x0, #0x30]
+04e1993c mov      w9, #0x100
+04e19940 strh     w9, [x0, #0x34]
+04e19944 stp      w8, wzr, [x0, #0x38]
+04e19948 str      x21, [x0, #0x40]
+04e1994c ldr      x8, [x19, #8]
+04e19950 cbz      x8, #0x4e199a4
+04e19954 ldr      w9, [x8, #0x10]
+04e19958 cmp      w9, w20
+04e1995c b.ls     #0x4e199b0
+04e19960 add      x8, x8, w20, sxtw #3
+04e19964 ldr      x0, [x8, #0x18]
+04e19968 cbz      x0, #0x4e199b4
+04e1996c adrp     x8, #0xd0fa000
+04e19970 add      x8, x8, #0x8c8
+04e19974 ldr      x2, [x8]
+04e19978 bl       #0x198235c
+04e1997c ldr      w0, [x19, #0x10]
+04e19980 ldp      x29, x30, [sp, #0x40]
+04e19984 ldp      x20, x19, [sp, #0x30]
+04e19988 ldp      x22, x21, [sp, #0x20]
+04e1998c ldp      x24, x23, [sp, #0x10]
+04e19990 ldp      x26, x25, [sp], #0x50
+04e19994 ret      

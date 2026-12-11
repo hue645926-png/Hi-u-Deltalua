@@ -1,0 +1,289 @@
+.version	5.3
+
+.format	0
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.integer_format	8
+.float_format	8
+.endianness	LITTLE
+
+.op	0	loadnil
+.op	1	loadbool
+.op	2	tforcall
+.op	3	gettabup
+.op	4	call
+.op	5	getupval
+.op	6	setupval
+.op	7	settable
+.op	8	tforloop
+.op	9	setlist
+.op	10	newtable
+.op	11	return
+.op	12	closure
+.op	13	loadkx
+.op	14	loadk
+.op	15	eq
+.op	16	lt
+.op	17	le
+.op	18	move
+.op	19	gettable
+.op	20	jmp
+.op	21	concat
+.op	22	vararg
+.op	23	add
+.op	24	sub
+.op	25	mul
+.op	26	mod
+.op	27	pow
+.op	28	div
+.op	29	idiv
+.op	30	band
+.op	31	bor
+.op	32	bxor
+.op	33	shl
+.op	34	shr
+.op	35	unm
+.op	36	bnot
+.op	37	not
+.op	38	len
+.op	39	settabup
+.op	40	forloop
+.op	41	tailcall
+.op	42	testset
+.op	43	forprep
+.op	44	self
+.op	45	test
+.op	46	extraarg
+
+.function	main
+
+.source	"@Assets/Prefabs/Lua/Kernel/Entry/Independent.lua"
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	3
+
+.local	"util"	3	7
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"Kernel.Util.xlua.util"
+.constant	k2	"N"
+.constant	k3	"LoadIndependentModule"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "Kernel.Util.xlua.uti" (truncated)
+.line	1	call          r0     2     2
+.line	8	gettabup      r1    u0    k2 ; k2 = "N"
+.line	44	closure       r2    f0
+.line	44	settable      r1    k3    r2 ; k3 = "LoadIndependentModul" (truncated)
+.line	44	return        r0     1
+
+.function	main/f0
+
+.source	null
+.linedefined	8
+.lastlinedefined	44
+.numparams	2
+.is_vararg	0
+.maxstacksize	20
+
+.local	"codeList"	0	127
+.local	"dlc"	0	127
+.local	"prefixPath"	29	127
+.local	"extension"	30	127
+.local	"(for generator)"	33	124
+.local	"(for state)"	33	124
+.local	"(for control)"	33	124
+.local	"_"	34	122
+.local	"path"	34	122
+.local	"relPath"	48	122
+.local	"moduleName"	58	122
+.local	"r"	76	122
+.local	"f"	98	122
+.local	"err"	98	122
+.local	"ok"	104	116
+.local	"module"	104	116
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"N"
+.constant	k1	"ActivitySys"
+.constant	k2	"JWTInfoNtf"
+.constant	k3	"print_err"
+.constant	k4	L"N.ActivitySys.JWTInfoNtf is nil \xe5\xa6\x82\xe6\x9e\x9c\xe6\xb2\xa1\xe7\x99\xbb\xe9\x94\x99\xe6\x9c\x8d\xe5\x8a\xa1\xe5\x99\xa8\xef\xbc\x8c\xe5\x8f\xaf\xe4\xbb\xa5\xe8\x81\x94\xe7\xb3\xbb\xe6\x9c\x8d\xe5\x8a\xa1\xe5\x99\xa8\xe8\xa7\xa3\xe5\x86\xb3 M.SCID_JWTINFO_NTF = 14100"
+.constant	k5	"DLCDowloanderMgrExten"
+.constant	k6	"IsTypedDLCDownload"
+.constant	k7	"DLCDownloaderMgrImp"
+.constant	k8	"instance"
+.constant	k9	"DLCDownloadUISystem"
+.constant	k10	"TryDownloadDLCByType"
+.constant	k11	"UGUI/Independent/"
+.constant	k12	".lua.txt"
+.constant	k13	"pairs"
+.constant	k14	"assert"
+.constant	k15	"startsWith"
+.constant	k16	"endsWith"
+.constant	k17	"sub"
+.constant	k18	1
+.constant	k19	"gsub"
+.constant	k20	"/"
+.constant	k21	"."
+.constant	k22	"package"
+.constant	k23	"loaded"
+.constant	k24	"CResourceManager"
+.constant	k25	"GetResource"
+.constant	k26	"typeof"
+.constant	k27	"U"
+.constant	k28	"TextAsset"
+.constant	k29	"enResourceType"
+.constant	k30	"UIPrefab"
+.constant	k31	"m_content"
+.constant	k32	"m_data"
+.constant	k33	"no such source {0}"
+.constant	k34	"load"
+.constant	k35	"@"
+.constant	k36	"xpcall"
+.constant	k37	"print"
+.constant	k38	"DLC module loaded: {0} {1}"
+
+.line	9	gettabup      r2    u0    k0 ; k0 = "N"
+.line	9	gettable      r2    r2    k1 ; k1 = "ActivitySys"
+.line	9	gettable      r2    r2    k2 ; k2 = "JWTInfoNtf"
+.line	9	test          r2     1
+.line	9	jmp            0   l11
+.line	10	gettabup      r2    u0    k3 ; k3 = "print_err"
+.line	10	loadk         r3    k4 ; k4 = L"N.ActivitySys.JWTInf" (truncated)
+.line	10	call          r2     2     1
+.line	11	loadbool      r2     0     0
+.line	11	return        r2     2
+.label	l11
+.line	13	gettabup      r2    u0    k0 ; k0 = "N"
+.line	13	gettable      r2    r2    k5 ; k5 = "DLCDowloanderMgrExte" (truncated)
+.line	13	gettable      r2    r2    k6 ; k6 = "IsTypedDLCDownload"
+.line	13	gettabup      r3    u0    k0 ; k0 = "N"
+.line	13	gettable      r3    r3    k7 ; k7 = "DLCDownloaderMgrImp"
+.line	13	gettable      r3    r3    k8 ; k8 = "instance"
+.line	13	move          r4    r1
+.line	13	call          r2     3     2
+.line	13	test          r2     1
+.line	13	jmp            0   l29
+.line	14	gettabup      r2    u0    k0 ; k0 = "N"
+.line	14	gettable      r2    r2    k9 ; k9 = "DLCDownloadUISystem"
+.line	14	gettable      r2    r2    k8 ; k8 = "instance"
+.line	14	self          r2    r2   k10 ; k10 = "TryDownloadDLCByType"
+.line	14	move          r4    r1
+.line	14	call          r2     3     1
+.line	15	loadbool      r2     0     0
+.line	15	return        r2     2
+.label	l29
+.line	17	loadk         r2   k11 ; k11 = "UGUI/Independent/"
+.line	18	loadk         r3   k12 ; k12 = ".lua.txt"
+.line	19	gettabup      r4    u0   k13 ; k13 = "pairs"
+.line	19	move          r5    r0
+.line	19	call          r4     2     4
+.line	19	jmp            0  l123
+.label	l35
+.line	20	gettabup      r9    u0   k14 ; k14 = "assert"
+.line	20	self         r10    r8   k15 ; k15 = "startsWith"
+.line	20	move         r12    r2
+.line	20	call         r10     3     2
+.line	20	test         r10     0
+.line	20	jmp            0   l44
+.line	20	self         r10    r8   k16 ; k16 = "endsWith"
+.line	20	move         r12    r3
+.line	20	call         r10     3     2
+.label	l44
+.line	20	call          r9     2     1
+.line	21	self          r9    r8   k17 ; k17 = "sub"
+.line	21	len          r11    r2
+.line	21	add          r11   r11   k18 ; k18 = 1
+.line	21	call          r9     3     2
+.line	22	self         r10    r9   k17 ; k17 = "sub"
+.line	22	loadk        r12   k18 ; k18 = 1
+.line	22	len          r13    r3
+.line	22	add          r13   r13   k18 ; k18 = 1
+.line	22	unm          r13   r13
+.line	22	call         r10     4     2
+.line	22	self         r10   r10   k19 ; k19 = "gsub"
+.line	22	loadk        r12   k20 ; k20 = "/"
+.line	22	loadk        r13   k21 ; k21 = "."
+.line	22	call         r10     4     2
+.line	23	gettabup     r11    u0   k22 ; k22 = "package"
+.line	23	gettable     r11   r11   k23 ; k23 = "loaded"
+.line	23	gettable     r11   r11   r10
+.line	23	test         r11     1
+.line	23	jmp            0  l123
+.line	24	gettabup     r11    u0    k0 ; k0 = "N"
+.line	24	gettable     r11   r11   k24 ; k24 = "CResourceManager"
+.line	24	gettable     r11   r11    k8 ; k8 = "instance"
+.line	24	self         r11   r11   k25 ; k25 = "GetResource"
+.line	24	move         r13    r8
+.line	24	gettabup     r14    u0   k26 ; k26 = "typeof"
+.line	24	gettabup     r15    u0   k27 ; k27 = "U"
+.line	24	gettable     r15   r15   k28 ; k28 = "TextAsset"
+.line	24	call         r14     2     2
+.line	24	gettabup     r15    u0    k0 ; k0 = "N"
+.line	24	gettable     r15   r15   k29 ; k29 = "enResourceType"
+.line	24	gettable     r15   r15   k30 ; k30 = "UIPrefab"
+.line	24	call         r11     5     2
+.line	25	test         r11     0
+.line	25	jmp            0   l86
+.line	25	gettable     r12   r11   k31 ; k31 = "m_content"
+.line	25	test         r12     0
+.line	25	jmp            0   l86
+.line	25	gettable     r12   r11   k31 ; k31 = "m_content"
+.line	25	gettable     r12   r12   k32 ; k32 = "m_data"
+.line	25	test         r12     1
+.line	25	jmp            0   l92
+.label	l86
+.line	26	gettabup     r12    u0    k3 ; k3 = "print_err"
+.line	26	loadk        r13   k33 ; k33 = "no such source {0}"
+.line	26	move         r14    r8
+.line	26	call         r12     3     1
+.line	27	loadbool     r12     0     0
+.line	27	return       r12     2
+.label	l92
+.line	29	gettabup     r12    u0   k34 ; k34 = "load"
+.line	29	gettable     r13   r11   k31 ; k31 = "m_content"
+.line	29	gettable     r13   r13   k32 ; k32 = "m_data"
+.line	29	loadk        r14   k35 ; k35 = "@"
+.line	29	move         r15    r9
+.line	29	concat       r14   r14   r15
+.line	29	call         r12     3     3
+.line	30	test         r12     0
+.line	30	jmp            0  l118
+.line	31	gettabup     r14    u0   k36 ; k36 = "xpcall"
+.line	31	move         r15   r12
+.line	31	gettabup     r16    u0    k3 ; k3 = "print_err"
+.line	31	call         r14     3     3
+.line	32	test         r14     1
+.line	32	jmp            0  l109
+.line	33	loadbool     r16     0     0
+.line	33	return       r16     2
+.label	l109
+.line	35	gettabup     r16    u0   k22 ; k22 = "package"
+.line	35	gettable     r16   r16   k23 ; k23 = "loaded"
+.line	35	settable     r16   r10   r15
+.line	36	gettabup     r16    u0   k37 ; k37 = "print"
+.line	36	loadk        r17   k38 ; k38 = "DLC module loaded: {" (truncated)
+.line	36	move         r18   r10
+.line	36	move         r19    r8
+.line	36	call         r16     4     1
+.line	36	jmp            0  l123
+.label	l118
+.line	38	gettabup     r14    u0    k3 ; k3 = "print_err"
+.line	38	move         r15   r13
+.line	38	call         r14     2     1
+.line	39	loadbool     r14     0     0
+.line	39	return       r14     2
+.label	l123
+.line	19	tforcall      r4     2
+.line	19	tforloop      r6   l35
+.line	43	loadbool      r4     1     0
+.line	43	return        r4     2
+.line	44	return        r0     1
+

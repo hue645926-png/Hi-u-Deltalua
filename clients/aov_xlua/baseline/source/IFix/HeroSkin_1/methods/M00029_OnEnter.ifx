@@ -1,0 +1,1306 @@
+# HeroSkin_1 · VM 29 · tên vai trò tổng hợp: OnEnter
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.PVELoadingView::OnEnter()
+.function M00029
+
+L00000:
+    StackSpace     locals=38 stack=8
+L00001:
+    Ldc_I4         5968
+L00002:
+    CallExtern     E0004 argc=1  # System.Boolean bq.TsHotfixCommonHelper::CheckNeedHot(System.Int32)
+L00003:
+    Brfalse        L00013
+L00004:
+    Ldc_I4         5968
+L00005:
+    Ldloca         11
+L00006:
+    Ldloca         12
+L00007:
+    Ldarg          0
+L00008:
+    CallExtern     E0048 argc=4  # System.Boolean bq.TsHotfixCommonHelper::TryExecuteHotUpdateUnsafe(System.Int32, System.Boolean&, System.Object&, System.Object)
+L00009:
+    Brfalse        L00013
+L00010:
+    Ldloc          11
+L00011:
+    Brfalse        L00013
+L00012:
+    Ret            0
+L00013:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00014:
+    Ldstr          S00099  # "[PVELoadingView] OnEnter"
+L00015:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00016:
+    Pop            0
+L00017:
+    Ldstr          S00100  # "AOV.Career.CareerSys"
+L00018:
+    Ldstr          S00101  # "SetIsClickJumpTo"
+L00019:
+    Ldc_I4         0
+L00020:
+    CallExtern     E0494 argc=3  # System.Void Assets.LuaAdapter.LuaInteraction::CallStatic(System.String, System.String, System.Boolean)
+L00021:
+    Ldarg          0
+L00022:
+    Ldfld          F0138  # UnityEngine.RectTransform Assets.Scripts.GameSystem.PVELoadingView::mLoadingEffect
+L00023:
+    Ldnull         0
+L00024:
+    CallExtern     E0055 argc=2  # System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)
+L00025:
+    Brfalse        L00051
+L00026:
+    Ldarg          0
+L00027:
+    Ldfld          F0139  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.LoadingView::form
+L00028:
+    CallExtern     E0179 argc=1  # UnityEngine.Transform UnityEngine.Component::get_transform()
+L00029:
+    Ldstr          S00102  # "LowerBg/ProgressBar/Fill Area/Fill/Image"
+L00030:
+    CallExtern     E0254 argc=2  # UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+L00031:
+    Stloc          13
+L00032:
+    Ldloc          13
+L00033:
+    Ldnull         0
+L00034:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00035:
+    Brfalse        L00040
+L00036:
+    Ldarg          0
+L00037:
+    Ldloc          13
+L00038:
+    CallExtern     E0495 argc=1  # UnityEngine.RectTransform UnityEngine.Component::GetComponent()
+L00039:
+    Stfld          F0138  # UnityEngine.RectTransform Assets.Scripts.GameSystem.PVELoadingView::mLoadingEffect
+L00040:
+    Ldarg          0
+L00041:
+    Ldfld          F0138  # UnityEngine.RectTransform Assets.Scripts.GameSystem.PVELoadingView::mLoadingEffect
+L00042:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00043:
+    CallExtern     E0496 argc=0  # Assets.Scripts.GameLogic.BattleLogic Singleton`1<Assets.Scripts.GameLogic.BattleLogic>::get_instance()
+L00044:
+    CallExtern     E0497 argc=1  # System.Boolean Assets.Scripts.GameLogic.BattleLogic::IsNewbieGuideLevel11()
+L00045:
+    Brfalse        L00049
+L00046:
+    CallExtern     E0498 argc=0  # Assets.Scripts.GameLogic.CBattleGuideManager Singleton`1<Assets.Scripts.GameLogic.CBattleGuideManager>::get_instance()
+L00047:
+    CallExtern     E0499 argc=1  # System.Boolean Assets.Scripts.GameLogic.CBattleGuideManager::IsCombinedNewbieGuide()
+L00048:
+    Br             L00050
+L00049:
+    Ldc_I4         0
+L00050:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00051:
+    Ldarg          0
+L00052:
+    Ldfld          F0140  # UnityEngine.RectTransform Assets.Scripts.GameSystem.PVELoadingView::mFillbar
+L00053:
+    Ldnull         0
+L00054:
+    CallExtern     E0055 argc=2  # System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)
+L00055:
+    Brfalse        L00070
+L00056:
+    Ldarg          0
+L00057:
+    Ldfld          F0139  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.LoadingView::form
+L00058:
+    CallExtern     E0179 argc=1  # UnityEngine.Transform UnityEngine.Component::get_transform()
+L00059:
+    Ldstr          S00103  # "LowerBg/ProgressBar/Fill Area/Fill"
+L00060:
+    CallExtern     E0254 argc=2  # UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+L00061:
+    Stloc          14
+L00062:
+    Ldloc          14
+L00063:
+    Ldnull         0
+L00064:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00065:
+    Brfalse        L00070
+L00066:
+    Ldarg          0
+L00067:
+    Ldloc          14
+L00068:
+    CallExtern     E0500 argc=1  # UnityEngine.RectTransform UnityEngine.Component::GetComponent()
+L00069:
+    Stfld          F0140  # UnityEngine.RectTransform Assets.Scripts.GameSystem.PVELoadingView::mFillbar
+L00070:
+    CallExtern     E0501 argc=0  # Assets.Scripts.GameLogic.BattleLogic Singleton`1<Assets.Scripts.GameLogic.BattleLogic>::GetInstance()
+L00071:
+    CallExtern     E0487 argc=1  # Assets.Scripts.GameLogic.SLevelContext Assets.Scripts.GameLogic.BattleLogic::GetCurLvelContext()
+L00072:
+    Stloc          0
+L00073:
+    Ldc_I4         0
+L00074:
+    Stloc          1
+L00075:
+    Ldstr          S00030  # ""
+L00076:
+    Stloc          2
+L00077:
+    Ldc_I4         0
+L00078:
+    Stloc          3
+L00079:
+    Ldloc          0
+L00080:
+    Brfalse        L00168
+L00081:
+    Ldloc          0
+L00082:
+    Ldfld          F0141  # CSProtocol.COM_GAME_TYPE NucleusDrive.Share.SimpleLevelContext::GameType
+L00083:
+    Ldc_I4         2
+L00084:
+    Bne_Un         L00166
+L00085:
+    Ldloc          0
+L00086:
+    Ldfld          F0142  # System.Int32 NucleusDrive.Share.SimpleLevelContext::iLevelID
+L00087:
+    Ldc_I4         1
+L00088:
+    Bne_Un         L00096
+L00089:
+    Ldc_I4         1
+L00090:
+    Stloc          1
+L00091:
+    CallExtern     E0502 argc=0  # CTextManager Singleton`1<CTextManager>::GetInstance()
+L00092:
+    Ldstr          S00104  # "loadingtips_Tutorial_1"
+L00093:
+    CallExtern     E0503 argc=2  # System.String CTextManager::GetText(System.String)
+L00094:
+    Stloc          2
+L00095:
+    Br             L00168
+L00096:
+    Ldloc          0
+L00097:
+    Ldfld          F0142  # System.Int32 NucleusDrive.Share.SimpleLevelContext::iLevelID
+L00098:
+    Ldc_I4         3
+L00099:
+    Bne_Un         L00107
+L00100:
+    Ldc_I4         2
+L00101:
+    Stloc          1
+L00102:
+    CallExtern     E0504 argc=0  # CTextManager Singleton`1<CTextManager>::GetInstance()
+L00103:
+    Ldstr          S00105  # "loadingtips_Tutorial_2"
+L00104:
+    CallExtern     E0503 argc=2  # System.String CTextManager::GetText(System.String)
+L00105:
+    Stloc          2
+L00106:
+    Br             L00168
+L00107:
+    Ldloc          0
+L00108:
+    Ldfld          F0142  # System.Int32 NucleusDrive.Share.SimpleLevelContext::iLevelID
+L00109:
+    Ldc_I4         8
+L00110:
+    Beq            L00115
+L00111:
+    Ldloc          0
+L00112:
+    Ldfld          F0142  # System.Int32 NucleusDrive.Share.SimpleLevelContext::iLevelID
+L00113:
+    Ldc_I4         2013
+L00114:
+    Bne_Un         L00122
+L00115:
+    Ldc_I4         3
+L00116:
+    Stloc          1
+L00117:
+    CallExtern     E0505 argc=0  # CTextManager Singleton`1<CTextManager>::GetInstance()
+L00118:
+    Ldstr          S00106  # "loadingtips_Tutorial_3"
+L00119:
+    CallExtern     E0503 argc=2  # System.String CTextManager::GetText(System.String)
+L00120:
+    Stloc          2
+L00121:
+    Br             L00168
+L00122:
+    Ldloc          0
+L00123:
+    Ldfld          F0142  # System.Int32 NucleusDrive.Share.SimpleLevelContext::iLevelID
+L00124:
+    Ldc_I4         6
+L00125:
+    Beq            L00134
+L00126:
+    Ldloc          0
+L00127:
+    Ldfld          F0142  # System.Int32 NucleusDrive.Share.SimpleLevelContext::iLevelID
+L00128:
+    Ldc_I4         2011
+L00129:
+    Beq            L00134
+L00130:
+    Ldloc          0
+L00131:
+    Ldfld          F0142  # System.Int32 NucleusDrive.Share.SimpleLevelContext::iLevelID
+L00132:
+    Ldc_I4         2012
+L00133:
+    Bne_Un         L00141
+L00134:
+    Ldc_I4         4
+L00135:
+    Stloc          1
+L00136:
+    CallExtern     E0506 argc=0  # CTextManager Singleton`1<CTextManager>::GetInstance()
+L00137:
+    Ldstr          S00107  # "loadingtips_Tutorial_4"
+L00138:
+    CallExtern     E0503 argc=2  # System.String CTextManager::GetText(System.String)
+L00139:
+    Stloc          2
+L00140:
+    Br             L00168
+L00141:
+    Ldloc          0
+L00142:
+    Ldfld          F0142  # System.Int32 NucleusDrive.Share.SimpleLevelContext::iLevelID
+L00143:
+    Ldc_I4         7
+L00144:
+    Beq            L00149
+L00145:
+    Ldloc          0
+L00146:
+    Ldfld          F0142  # System.Int32 NucleusDrive.Share.SimpleLevelContext::iLevelID
+L00147:
+    Ldc_I4         9
+L00148:
+    Bne_Un         L00154
+L00149:
+    Ldc_I4         5
+L00150:
+    Stloc          1
+L00151:
+    Ldc_I4         1
+L00152:
+    Stloc          3
+L00153:
+    Br             L00168
+L00154:
+    Ldloc          0
+L00155:
+    Ldfld          F0142  # System.Int32 NucleusDrive.Share.SimpleLevelContext::iLevelID
+L00156:
+    Ldc_I4         2010
+L00157:
+    Bne_Un         L00163
+L00158:
+    Ldc_I4         6
+L00159:
+    Stloc          1
+L00160:
+    Ldsfld         F0143  # System.String System.String::Empty
+L00161:
+    Stloc          2
+L00162:
+    Br             L00168
+L00163:
+    Ldc_I4         1
+L00164:
+    Stloc          1
+L00165:
+    Br             L00168
+L00166:
+    Ldc_I4         1
+L00167:
+    Stloc          1
+L00168:
+    Ldarg          0
+L00169:
+    Ldfld          F0139  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.LoadingView::form
+L00170:
+    Ldfld          F0144  # UnityEngine.GameObject[] Assets.Scripts.UI.UIForm::m_formWidgets
+L00171:
+    Ldc_I4         5
+L00172:
+    Ldelem_Ref     0
+L00173:
+    Stloc          4
+L00174:
+    Ldloc          4
+L00175:
+    Ldc_I4         0
+L00176:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00177:
+    Ldarg          0
+L00178:
+    Ldfld          F0139  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.LoadingView::form
+L00179:
+    Ldfld          F0144  # UnityEngine.GameObject[] Assets.Scripts.UI.UIForm::m_formWidgets
+L00180:
+    Ldc_I4         1
+L00181:
+    Ldelem_Ref     0
+L00182:
+    CallExtern     E0507 argc=1  # UnityEngine.UI.Text UnityEngine.GameObject::GetComponent()
+L00183:
+    Ldarg          0
+L00184:
+    Ldloc          1
+L00185:
+    CallExtern     E0508 argc=2  # System.String Assets.Scripts.GameSystem.PVELoadingView::GenerateRandomPveLoadingTips(System.Int32)
+L00186:
+    CallExtern     E0224 argc=2  # System.Void UnityEngine.UI.Text::set_text(System.String)
+L00187:
+    Ldarg          0
+L00188:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00189:
+    CallExtern     E0509 argc=2  # System.Void Assets.Scripts.GameSystem.LoadingView::OnSetProgress(System.Single)
+L00190:
+    Ldarg          0
+L00191:
+    Ldfld          F0139  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.LoadingView::form
+L00192:
+    Ldfld          F0144  # UnityEngine.GameObject[] Assets.Scripts.UI.UIForm::m_formWidgets
+L00193:
+    Ldc_I4         4
+L00194:
+    Ldelem_Ref     0
+L00195:
+    Stloc          5
+L00196:
+    Ldnull         0
+L00197:
+    Stloc          6
+L00198:
+    Ldloc          1
+L00199:
+    Ldc_I4         5
+L00200:
+    Beq            L00221
+L00201:
+    Ldstr          S00108  # "{0}{1}{2}"
+L00202:
+    Ldstr          S00109  # "ISPDiff/"
+L00203:
+    Ldstr          S00110  # "Dynamic/Loading/LoadingNotice"
+L00204:
+    Ldloc          1
+L00205:
+    Box            T0007  # System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00206:
+    CallExtern     E0510 argc=4  # System.String System.String::Format(System.String, System.Object, System.Object, System.Object)
+L00207:
+    Stloc          6
+L00208:
+    CallExtern     E0511 argc=0  # ResCore.CResourceManager ResCore.CResourceManager::get_instance()
+L00209:
+    Ldloc          6
+L00210:
+    Ldc_I4         0
+L00211:
+    Ldc_I4         0
+L00212:
+    Ldnull         0
+L00213:
+    CallExtern     E0512 argc=5  # System.Boolean ResCore.CResourceManager::IsResourceFileReady(System.String, ResCore.enPkgType, System.Int32, System.String)
+L00214:
+    Brtrue         L00226
+L00215:
+    Ldstr          S00111  # "{0}{1}"
+L00216:
+    Ldstr          S00112  # "UGUI/Form/System/"
+L00217:
+    Ldstr          S00113  # "PvE/Adv/HeroTrainingCamp"
+L00218:
+    CallExtern     E0026 argc=3  # System.String System.String::Format(System.String, System.Object, System.Object)
+L00219:
+    Stloc          6
+L00220:
+    Br             L00226
+L00221:
+    Ldstr          S00111  # "{0}{1}"
+L00222:
+    Ldstr          S00112  # "UGUI/Form/System/"
+L00223:
+    Ldstr          S00113  # "PvE/Adv/HeroTrainingCamp"
+L00224:
+    CallExtern     E0026 argc=3  # System.String System.String::Format(System.String, System.Object, System.Object)
+L00225:
+    Stloc          6
+L00226:
+    CallExtern     E0513 argc=0  # Assets.Scripts.GameLogic.CBattleGuideManager Singleton`1<Assets.Scripts.GameLogic.CBattleGuideManager>::get_instance()
+L00227:
+    Ldloc          0
+L00228:
+    Ldfld          F0142  # System.Int32 NucleusDrive.Share.SimpleLevelContext::iLevelID
+L00229:
+    CallExtern     E0514 argc=2  # System.Boolean Assets.Scripts.GameLogic.CBattleGuideManager::isTrainCampLevel(System.Int32)
+L00230:
+    Stloc          7
+L00231:
+    CallExtern     E0515 argc=0  # Assets.Scripts.GameLogic.BattleLogic Singleton`1<Assets.Scripts.GameLogic.BattleLogic>::get_instance()
+L00232:
+    CallExtern     E0497 argc=1  # System.Boolean Assets.Scripts.GameLogic.BattleLogic::IsNewbieGuideLevel11()
+L00233:
+    Brfalse        L00237
+L00234:
+    CallExtern     E0516 argc=0  # Assets.Scripts.GameLogic.CBattleGuideManager Singleton`1<Assets.Scripts.GameLogic.CBattleGuideManager>::get_instance()
+L00235:
+    CallExtern     E0499 argc=1  # System.Boolean Assets.Scripts.GameLogic.CBattleGuideManager::IsCombinedNewbieGuide()
+L00236:
+    Br             L00238
+L00237:
+    Ldc_I4         0
+L00238:
+    Ldloc          7
+L00239:
+    Or             0
+L00240:
+    Brfalse        L00243
+L00241:
+    Ldstr          S00114  # "ISPDiff/Dynamic/Loading/NewbieGuideLevel11"
+L00242:
+    Stloc          6
+L00243:
+    Ldarg          0
+L00244:
+    Ldfld          F0139  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.LoadingView::form
+L00245:
+    CallExtern     E0179 argc=1  # UnityEngine.Transform UnityEngine.Component::get_transform()
+L00246:
+    Ldstr          S00115  # "ImgCDN"
+L00247:
+    CallExtern     E0254 argc=2  # UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+L00248:
+    Stloc          8
+L00249:
+    CallExtern     E0517 argc=0  # Kyrios.VHostLogic Kyrios.KyriosFramework::get_hostLogic()
+L00250:
+    Callvirt       M00030 argc=1  # Helper
+L00251:
+    Ldfld          F0146  # System.UInt32 LDataProvider.PlayerBase::CaptainId
+L00252:
+    Stloc          9
+L00253:
+    CallExtern     E0518 argc=0  # NucleusDrive.DataCenter.Table.Generic.KeyValueDataMap`2<System.UInt32,ResData.ResHeroCfgInfo> Assets.Scripts.Framework.GameDataMgr::get_heroDatabin()
+L00254:
+    Ldloc          9
+L00255:
+    CallExtern     E0519 argc=2  # ResData.ResHeroCfgInfo NucleusDrive.DataCenter.Table.Generic.KeyValueDataMap`2<System.UInt32,ResData.ResHeroCfgInfo>::GetDataByKey(System.UInt32)
+L00256:
+    Stloc          10
+L00257:
+    Ldloc          8
+L00258:
+    Ldnull         0
+L00259:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00260:
+    Brfalse        L00265
+L00261:
+    Ldloc          8
+L00262:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00263:
+    Ldc_I4         0
+L00264:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00265:
+    Ldloc          10
+L00266:
+    Brfalse        L00295
+L00267:
+    Ldloc          10
+L00268:
+    Ldfld          F0147  # System.Byte ResData.ResHeroCfgInfo::bIsTrainUse
+L00269:
+    Brfalse        L00295
+L00270:
+    Ldloc          1
+L00271:
+    Ldc_I4         5
+L00272:
+    Bne_Un         L00295
+L00273:
+    Ldloc          8
+L00274:
+    Ldnull         0
+L00275:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00276:
+    Brfalse        L00433
+L00277:
+    Ldloc          8
+L00278:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00279:
+    Ldc_I4         1
+L00280:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00281:
+    Ldloc          8
+L00282:
+    CallExtern     E0520 argc=1  # UnityEngine.UI.Image UnityEngine.Component::GetComponent()
+L00283:
+    Stloc          15
+L00284:
+    Ldloc          15
+L00285:
+    Ldnull         0
+L00286:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00287:
+    Brfalse        L00433
+L00288:
+    CallExtern     E0521 argc=0  # Assets.Scripts.GameSystem.CDNSystem Singleton`1<Assets.Scripts.GameSystem.CDNSystem>::get_instance()
+L00289:
+    Ldloc          10
+L00290:
+    Ldfld          F0148  # System.String ResData.ResHeroCfgInfo::szHeroTrainDrawPicName
+L00291:
+    Ldc_I4         7
+L00292:
+    Ldloc          15
+L00293:
+    CallExtern     E0522 argc=4  # System.Void Assets.Scripts.GameSystem.CDNSystem::SetImageWithPicture(System.String, Assets.Scripts.GameSystem.EnmCDNType, UnityEngine.UI.Image)
+L00294:
+    Br             L00433
+L00295:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00296:
+    Ldstr          S00116  # "[PVELoadingView][OnEnter] current banner path = {0}"
+L00297:
+    Ldsfld         F0149  # System.String Assets.Scripts.GameSystem.PVELoadingView::bannerPath
+L00298:
+    CallExtern     E0207 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.String)
+L00299:
+    CallExtern     E0044 argc=3  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper)
+L00300:
+    Pop            0
+L00301:
+    Ldloc          0
+L00302:
+    Brfalse        L00344
+L00303:
+    Ldloc          0
+L00304:
+    Ldfld          F0142  # System.Int32 NucleusDrive.Share.SimpleLevelContext::iLevelID
+L00305:
+    Ldc_I4         2011
+L00306:
+    Beq            L00311
+L00307:
+    Ldloc          0
+L00308:
+    Ldfld          F0142  # System.Int32 NucleusDrive.Share.SimpleLevelContext::iLevelID
+L00309:
+    Ldc_I4         2012
+L00310:
+    Bne_Un         L00344
+L00311:
+    Ldsfld         F0149  # System.String Assets.Scripts.GameSystem.PVELoadingView::bannerPath
+L00312:
+    CallExtern     E0208 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00313:
+    Brtrue         L00344
+L00314:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00315:
+    Ldstr          S00117  # "[PVELoadingView][OnEnter][加载Banner] 训练营凯撒魔龙模式 - 加载itop"
+L00316:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00317:
+    Pop            0
+L00318:
+    Ldloc          8
+L00319:
+    Ldnull         0
+L00320:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00321:
+    Brfalse        L00341
+L00322:
+    Ldloc          8
+L00323:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00324:
+    Ldc_I4         1
+L00325:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00326:
+    Ldloc          5
+L00327:
+    Ldnull         0
+L00328:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00329:
+    Brfalse        L00341
+L00330:
+    Ldloc          5
+L00331:
+    CallExtern     E0523 argc=1  # UnityEngine.UI.Image UnityEngine.GameObject::GetComponent()
+L00332:
+    Ldnull         0
+L00333:
+    CallExtern     E0055 argc=2  # System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)
+L00334:
+    Brfalse        L00341
+L00335:
+    Ldloc          5
+L00336:
+    CallExtern     E0524 argc=1  # UnityEngine.UI.Image UnityEngine.GameObject::AddComponent()
+L00337:
+    Pop            0
+L00338:
+    Ldloc          5
+L00339:
+    Ldc_I4         0
+L00340:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00341:
+    Ldsfld         F0149  # System.String Assets.Scripts.GameSystem.PVELoadingView::bannerPath
+L00342:
+    CallExtern     E0525 argc=1  # System.Void Assets.Scripts.GameSystem.PVELoadingView::LoadDynamicPic(System.String)
+L00343:
+    Br             L00433
+L00344:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00345:
+    Ldstr          S00118  # "[PVELoadingView][OnEnter][加载Banner] 其他模式 - 加载prefab"
+L00346:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00347:
+    Pop            0
+L00348:
+    CallExtern     E0511 argc=0  # ResCore.CResourceManager ResCore.CResourceManager::get_instance()
+L00349:
+    Ldloc          6
+L00350:
+    Ldtype         T0056  # UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00351:
+    Nop            0
+L00352:
+    Ldc_I4         4
+L00353:
+    Ldc_I4         0
+L00354:
+    Ldc_I4         0
+L00355:
+    Ldc_I4         1
+L00356:
+    Ldc_I4         0
+L00357:
+    CallExtern     E0526 argc=8  # ResCore.CResource ResCore.CResourceManager::GetResource(System.String, System.Type, ResCore.enResourceType, System.Boolean, System.Boolean, System.Boolean, System.Boolean)
+L00358:
+    Ldfld          F0150  # System.Object ResCore.CResource::m_content
+L00359:
+    Isinst         T0056  # UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00360:
+    Stloc          16
+L00361:
+    Ldloc          16
+L00362:
+    Ldnull         0
+L00363:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00364:
+    Brfalse        L00417
+L00365:
+    CallExtern     E0527 argc=0  # Assets.Scripts.GameLogic.BattleLogic Singleton`1<Assets.Scripts.GameLogic.BattleLogic>::get_instance()
+L00366:
+    CallExtern     E0497 argc=1  # System.Boolean Assets.Scripts.GameLogic.BattleLogic::IsNewbieGuideLevel11()
+L00367:
+    Ldc_I4         0
+L00368:
+    Ceq            0
+L00369:
+    Ldloc          7
+L00370:
+    And            0
+L00371:
+    Brfalse        L00383
+L00372:
+    Ldloc          16
+L00373:
+    Ldstr          S00119  # "txt"
+L00374:
+    CallExtern     E0100 argc=2  # UnityEngine.GameObject Utility::FindChild(UnityEngine.GameObject, System.String)
+L00375:
+    Stloc          18
+L00376:
+    Ldloc          18
+L00377:
+    Ldnull         0
+L00378:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00379:
+    Brfalse        L00383
+L00380:
+    Ldloc          18
+L00381:
+    Ldc_I4         0
+L00382:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00383:
+    Ldloc          16
+L00384:
+    CallExtern     E0528 argc=1  # UnityEngine.GameObject Assets.Scripts.UI.UIUtility::Instantiate(UnityEngine.GameObject)
+L00385:
+    Dup            0
+L00386:
+    Ldarg          0
+L00387:
+    Ldfld          F0139  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.LoadingView::form
+L00388:
+    CallExtern     E0529 argc=2  # System.Void Assets.Scripts.GameSystem.CUICommonSystem::InitializeChildTextComponent(UnityEngine.GameObject, Assets.Scripts.UI.OLDSYS_CUIFormScript)
+L00389:
+    Dup            0
+L00390:
+    CallExtern     E0530 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L00391:
+    Ldloc          5
+L00392:
+    CallExtern     E0530 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L00393:
+    CallExtern     E0531 argc=2  # System.Void UnityEngine.Transform::SetParent(UnityEngine.Transform)
+L00394:
+    CallExtern     E0530 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L00395:
+    Isinst         T0200  # UnityEngine.RectTransform, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00396:
+    Stloc          17
+L00397:
+    Ldloc          17
+L00398:
+    Ldnull         0
+L00399:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00400:
+    Brfalse        L00433
+L00401:
+    Ldloc          17
+L00402:
+    CallExtern     E0027 argc=0  # UnityEngine.Vector2 UnityEngine.Vector2::get_zero()
+L00403:
+    CallExtern     E0532 argc=2  # System.Void UnityEngine.RectTransform::set_anchorMin(UnityEngine.Vector2)
+L00404:
+    Ldloc          17
+L00405:
+    CallExtern     E0533 argc=0  # UnityEngine.Vector2 UnityEngine.Vector2::get_one()
+L00406:
+    CallExtern     E0534 argc=2  # System.Void UnityEngine.RectTransform::set_anchorMax(UnityEngine.Vector2)
+L00407:
+    Ldloc          17
+L00408:
+    CallExtern     E0535 argc=0  # UnityEngine.Vector3 UnityEngine.Vector3::get_one()
+L00409:
+    CallExtern     E0536 argc=2  # System.Void UnityEngine.Transform::set_localScale(UnityEngine.Vector3)
+L00410:
+    Ldloc          17
+L00411:
+    CallExtern     E0027 argc=0  # UnityEngine.Vector2 UnityEngine.Vector2::get_zero()
+L00412:
+    CallExtern     E0537 argc=2  # System.Void UnityEngine.RectTransform::set_offsetMin(UnityEngine.Vector2)
+L00413:
+    Ldloc          17
+L00414:
+    CallExtern     E0027 argc=0  # UnityEngine.Vector2 UnityEngine.Vector2::get_zero()
+L00415:
+    CallExtern     E0538 argc=2  # System.Void UnityEngine.RectTransform::set_offsetMax(UnityEngine.Vector2)
+L00416:
+    Br             L00433
+L00417:
+    Ldloc          5
+L00418:
+    Ldnull         0
+L00419:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00420:
+    Brfalse        L00433
+L00421:
+    Ldloc          5
+L00422:
+    CallExtern     E0539 argc=1  # UnityEngine.UI.Image UnityEngine.GameObject::GetComponent()
+L00423:
+    Ldnull         0
+L00424:
+    CallExtern     E0055 argc=2  # System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)
+L00425:
+    Brfalse        L00433
+L00426:
+    Ldloc          5
+L00427:
+    CallExtern     E0540 argc=1  # UnityEngine.UI.Image UnityEngine.GameObject::AddComponent()
+L00428:
+    Ldloc          5
+L00429:
+    Ldc_I4         1
+L00430:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00431:
+    Ldloc          6
+L00432:
+    CallExtern     E0072 argc=2  # System.Void Assets.Scripts.UI.ImageExtension::SetSprite(UnityEngine.UI.Image, System.String)
+L00433:
+    Ldloc          3
+L00434:
+    Brfalse        L00644
+L00435:
+    Ldloc          4
+L00436:
+    Ldc_I4         1
+L00437:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00438:
+    Ldloc          4
+L00439:
+    CallExtern     E0530 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L00440:
+    Ldstr          S00120  # "Condition1"
+L00441:
+    CallExtern     E0254 argc=2  # UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+L00442:
+    Stloc          19
+L00443:
+    Ldloc          4
+L00444:
+    CallExtern     E0530 argc=1  # UnityEngine.Transform UnityEngine.GameObject::get_transform()
+L00445:
+    Ldstr          S00121  # "Condition2"
+L00446:
+    CallExtern     E0254 argc=2  # UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+L00447:
+    Stloc          20
+L00448:
+    Ldloc          19
+L00449:
+    Ldnull         0
+L00450:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00451:
+    Brfalse        L00644
+L00452:
+    Ldloc          20
+L00453:
+    Ldnull         0
+L00454:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00455:
+    Brfalse        L00644
+L00456:
+    Ldloc          19
+L00457:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00458:
+    Ldc_I4         0
+L00459:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00460:
+    Ldloc          20
+L00461:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00462:
+    Ldc_I4         0
+L00463:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00464:
+    Ldc_I4         8
+L00465:
+    Stloc          21
+L00466:
+    CallExtern     E0541 argc=0  # NucleusDrive.DataCenter.Table.Generic.KeyValueDataMap`2<System.UInt32,ResData.ResGlobalInfo> Assets.Scripts.Framework.GameDataMgr::get_globalInfoDatabin()
+L00467:
+    Ldc_I4         264
+L00468:
+    CallExtern     E0542 argc=2  # ResData.ResGlobalInfo NucleusDrive.DataCenter.Table.Generic.KeyValueDataMap`2<System.UInt32,ResData.ResGlobalInfo>::GetDataByKey(System.UInt32)
+L00469:
+    Stloc          22
+L00470:
+    Ldloc          22
+L00471:
+    Brfalse        L00475
+L00472:
+    Ldloc          22
+L00473:
+    Ldfld          F0151  # System.UInt32 ResData.ResGlobalInfo::dwConfValue
+L00474:
+    Stloc          21
+L00475:
+    CallExtern     E0543 argc=0  # Assets.Scripts.GameSystem.CRoleInfoManager Singleton`1<Assets.Scripts.GameSystem.CRoleInfoManager>::GetInstance()
+L00476:
+    CallExtern     E0042 argc=1  # Assets.Scripts.GameSystem.CRoleInfo Assets.Scripts.GameSystem.CRoleInfoManager::GetMasterRoleInfo()
+L00477:
+    CallExtern     E0544 argc=1  # System.UInt32 Assets.Scripts.GameSystem.CRoleInfo::get_PvpLevel()
+L00478:
+    Stloc          23
+L00479:
+    Ldloc          23
+L00480:
+    Ldloc          21
+L00481:
+    Blt_Un         L00577
+L00482:
+    Ldarg          0
+L00483:
+    Ldfld          F0152  # System.Int32 Assets.Scripts.GameSystem.PVELoadingView::trainingTimes
+L00484:
+    Ldc_I4         0
+L00485:
+    Ble            L00577
+L00486:
+    Ldloc          20
+L00487:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00488:
+    Ldc_I4         1
+L00489:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00490:
+    Ldloc          20
+L00491:
+    Ldstr          S00122  # "TxtTitle"
+L00492:
+    CallExtern     E0254 argc=2  # UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+L00493:
+    Stloc          24
+L00494:
+    Ldloc          20
+L00495:
+    Ldstr          S00123  # "TxtDescription"
+L00496:
+    CallExtern     E0254 argc=2  # UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+L00497:
+    Stloc          25
+L00498:
+    Ldloc          20
+L00499:
+    Ldstr          S00124  # "MiddleImg"
+L00500:
+    CallExtern     E0254 argc=2  # UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+L00501:
+    Stloc          26
+L00502:
+    Ldsfld         F0153  # Assets.Scripts.Framework.DatabinTable`2<ResData.ResTrainLoadingConfig,System.Int32> Assets.Scripts.Framework.GameDataMgr::trainLoadingCfgDatabin
+L00503:
+    CallExtern     E0545 argc=1  # System.Int32 Assets.Scripts.Framework.DatabinTable`2<ResData.ResTrainLoadingConfig,System.Int32>::get_count()
+L00504:
+    Stloc          27
+L00505:
+    Newobj         E0546 argc=0  # System.Void System.Random::.ctor()
+L00506:
+    Stloc          28
+L00507:
+    Ldloc          28
+L00508:
+    Ldc_I4         1
+L00509:
+    Ldloc          27
+L00510:
+    CallExtern     E0547 argc=3  # System.Int32 System.Random::Next(System.Int32, System.Int32)
+L00511:
+    Stloc          29
+L00512:
+    Ldc_I4         0
+L00513:
+    Stloc          30
+L00514:
+    Br             L00527
+L00515:
+    Ldloc          28
+L00516:
+    Ldc_I4         1
+L00517:
+    Ldloc          27
+L00518:
+    CallExtern     E0547 argc=3  # System.Int32 System.Random::Next(System.Int32, System.Int32)
+L00519:
+    Stloc          29
+L00520:
+    Ldloc          30
+L00521:
+    Ldc_I4         1
+L00522:
+    Add            0
+L00523:
+    Stloc          30
+L00524:
+    Ldloc          30
+L00525:
+    Ldc_I4         1000
+L00526:
+    Bgt            L00534
+L00527:
+    Ldarg          0
+L00528:
+    Ldfld          F0154  # System.Int32 Assets.Scripts.GameSystem.PVELoadingView::lastRandomId
+L00529:
+    Ldloc          29
+L00530:
+    Bne_Un         L00534
+L00531:
+    Ldloc          27
+L00532:
+    Ldc_I4         1
+L00533:
+    Bgt            L00515
+L00534:
+    Ldarg          0
+L00535:
+    Ldloc          29
+L00536:
+    Stfld          F0154  # System.Int32 Assets.Scripts.GameSystem.PVELoadingView::lastRandomId
+L00537:
+    Ldsfld         F0153  # Assets.Scripts.Framework.DatabinTable`2<ResData.ResTrainLoadingConfig,System.Int32> Assets.Scripts.Framework.GameDataMgr::trainLoadingCfgDatabin
+L00538:
+    Ldloc          29
+L00539:
+    CallExtern     E0548 argc=2  # ResData.ResTrainLoadingConfig Assets.Scripts.Framework.DatabinTable`2<ResData.ResTrainLoadingConfig,System.Int32>::GetDataByIndex(System.Int32)
+L00540:
+    Stloc          31
+L00541:
+    Ldloc          24
+L00542:
+    Ldnull         0
+L00543:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00544:
+    Brfalse        L00644
+L00545:
+    Ldloc          25
+L00546:
+    Ldnull         0
+L00547:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00548:
+    Brfalse        L00644
+L00549:
+    Ldloc          26
+L00550:
+    Ldnull         0
+L00551:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00552:
+    Brfalse        L00644
+L00553:
+    Ldloc          24
+L00554:
+    CallExtern     E0549 argc=1  # UnityEngine.UI.Text UnityEngine.Component::GetComponent()
+L00555:
+    CallExtern     E0550 argc=0  # CTextManager Singleton`1<CTextManager>::get_instance()
+L00556:
+    Ldloc          31
+L00557:
+    Ldfld          F0155  # System.String ResData.ResTrainLoadingConfig::szLoadingTitle
+L00558:
+    CallExtern     E0503 argc=2  # System.String CTextManager::GetText(System.String)
+L00559:
+    CallExtern     E0224 argc=2  # System.Void UnityEngine.UI.Text::set_text(System.String)
+L00560:
+    Ldloc          25
+L00561:
+    CallExtern     E0551 argc=1  # UnityEngine.UI.Text UnityEngine.Component::GetComponent()
+L00562:
+    CallExtern     E0552 argc=0  # CTextManager Singleton`1<CTextManager>::get_instance()
+L00563:
+    Ldloc          31
+L00564:
+    Ldfld          F0156  # System.String ResData.ResTrainLoadingConfig::szLoadingDesc
+L00565:
+    CallExtern     E0503 argc=2  # System.String CTextManager::GetText(System.String)
+L00566:
+    CallExtern     E0224 argc=2  # System.Void UnityEngine.UI.Text::set_text(System.String)
+L00567:
+    Ldloc          26
+L00568:
+    CallExtern     E0553 argc=1  # UnityEngine.UI.Image UnityEngine.Component::GetComponent()
+L00569:
+    Ldsfld         F0157  # System.String Assets.Scripts.UI.CUIUtility::s_Sprite_System_Newbie_Dir
+L00570:
+    Ldloc          31
+L00571:
+    Ldfld          F0158  # System.String ResData.ResTrainLoadingConfig::szLoadingPic
+L00572:
+    CallExtern     E0046 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00573:
+    Ldc_I4         1
+L00574:
+    Ldc_I4         0
+L00575:
+    CallExtern     E0554 argc=4  # System.Void Assets.Scripts.UI.ImageExtension::SetSprite(UnityEngine.UI.Image, System.String, System.Boolean, System.Boolean)
+L00576:
+    Br             L00644
+L00577:
+    Ldloc          23
+L00578:
+    Ldloc          21
+L00579:
+    Blt_Un         L00586
+L00580:
+    Ldarg          0
+L00581:
+    Ldarg          0
+L00582:
+    Ldfld          F0152  # System.Int32 Assets.Scripts.GameSystem.PVELoadingView::trainingTimes
+L00583:
+    Ldc_I4         1
+L00584:
+    Add            0
+L00585:
+    Stfld          F0152  # System.Int32 Assets.Scripts.GameSystem.PVELoadingView::trainingTimes
+L00586:
+    Ldloc          19
+L00587:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00588:
+    Ldc_I4         1
+L00589:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00590:
+    Ldloc          10
+L00591:
+    Ldfld          F0159  # System.String ResData.ResHeroCfgInfo::szImagePath
+L00592:
+    Pop            0
+L00593:
+    Ldloc          10
+L00594:
+    Ldfld          F0160  # System.String ResData.ResHeroCfgInfo::szName
+L00595:
+    Stloc          32
+L00596:
+    Ldloc          10
+L00597:
+    Ldfld          F0161  # System.String ResData.ResHeroCfgInfo::szHeroTitle
+L00598:
+    Stloc          33
+L00599:
+    Ldloc          10
+L00600:
+    Ldfld          F0162  # System.String ResData.ResHeroCfgInfo::szHeroWarmTips
+L00601:
+    Stloc          34
+L00602:
+    Ldloc          19
+L00603:
+    Ldstr          S00125  # "TxtContainer/TxtName"
+L00604:
+    CallExtern     E0254 argc=2  # UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+L00605:
+    Stloc          35
+L00606:
+    Ldloc          19
+L00607:
+    Ldstr          S00126  # "TxtContainer/TxtTitle"
+L00608:
+    CallExtern     E0254 argc=2  # UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+L00609:
+    Stloc          36
+L00610:
+    Ldloc          19
+L00611:
+    Ldstr          S00123  # "TxtDescription"
+L00612:
+    CallExtern     E0254 argc=2  # UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+L00613:
+    Stloc          37
+L00614:
+    Ldloc          35
+L00615:
+    Ldnull         0
+L00616:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00617:
+    Brfalse        L00644
+L00618:
+    Ldloc          36
+L00619:
+    Ldnull         0
+L00620:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00621:
+    Brfalse        L00644
+L00622:
+    Ldloc          37
+L00623:
+    Ldnull         0
+L00624:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00625:
+    Brfalse        L00644
+L00626:
+    Ldloc          35
+L00627:
+    CallExtern     E0555 argc=1  # UnityEngine.UI.Text UnityEngine.Component::GetComponent()
+L00628:
+    CallExtern     E0556 argc=0  # CTextManager Singleton`1<CTextManager>::get_instance()
+L00629:
+    Ldloc          32
+L00630:
+    CallExtern     E0503 argc=2  # System.String CTextManager::GetText(System.String)
+L00631:
+    CallExtern     E0224 argc=2  # System.Void UnityEngine.UI.Text::set_text(System.String)
+L00632:
+    Ldloc          36
+L00633:
+    CallExtern     E0557 argc=1  # UnityEngine.UI.Text UnityEngine.Component::GetComponent()
+L00634:
+    CallExtern     E0558 argc=0  # CTextManager Singleton`1<CTextManager>::get_instance()
+L00635:
+    Ldloc          33
+L00636:
+    CallExtern     E0503 argc=2  # System.String CTextManager::GetText(System.String)
+L00637:
+    CallExtern     E0224 argc=2  # System.Void UnityEngine.UI.Text::set_text(System.String)
+L00638:
+    Ldloc          37
+L00639:
+    CallExtern     E0559 argc=1  # UnityEngine.UI.Text UnityEngine.Component::GetComponent()
+L00640:
+    CallExtern     E0560 argc=0  # CTextManager Singleton`1<CTextManager>::get_instance()
+L00641:
+    Ldloc          34
+L00642:
+    CallExtern     E0503 argc=2  # System.String CTextManager::GetText(System.String)
+L00643:
+    CallExtern     E0224 argc=2  # System.Void UnityEngine.UI.Text::set_text(System.String)
+L00644:
+    Ldarg          0
+L00645:
+    Ldloc          3
+L00646:
+    Ldloc          2
+L00647:
+    CallExtern     E0561 argc=3  # System.Void Assets.Scripts.GameSystem.PVELoadingView::SetNewbeeTips(System.Boolean, System.String)
+L00648:
+    Ret            0
+L00649:
+.end

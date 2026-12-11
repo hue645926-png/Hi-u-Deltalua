@@ -1,0 +1,1335 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/HonorRoad/View/CLegalSymbolMgrFormView.mjs.qjbc
+; Size: 5729 bytes (5729 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "./CSymbolManagerFormView.mjs"
+;   from "../../../../Plugins/BqLog.mjs"
+; Exports:
+;   export CLegalSymbolSeasonItemData;
+;   export CLegalSymbolMgrFormViewData;
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=65  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=7  pc2line_len=8
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (65 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] push_false                  ; stack -0 +1
+  [0x0011] put_field                isCurrentSeason    ; stack -2 +0
+  [0x0016] get_loc0                    ; stack -0 +1
+  [0x0017] push_0                      ; stack -0 +1
+  [0x0018] put_field                seasonID    ; stack -2 +0
+  [0x001D] get_loc0                    ; stack -0 +1
+  [0x001E] push_empty_string           ; stack -0 +1
+  [0x001F] put_field                seasonName    ; stack -2 +0
+  [0x0024] get_loc0                    ; stack -0 +1
+  [0x0025] push_empty_string           ; stack -0 +1
+  [0x0026] put_field                title    ; stack -2 +0
+  [0x002B] get_loc0                    ; stack -0 +1
+  [0x002C] push_0                      ; stack -0 +1
+  [0x002D] put_field                markLevel    ; stack -2 +0
+  [0x0032] get_loc0                    ; stack -0 +1
+  [0x0033] push_0                      ; stack -0 +1
+  [0x0034] put_field                receiveTime    ; stack -2 +0
+  [0x0039] get_loc0                    ; stack -0 +1
+  [0x003A] push_0                      ; stack -0 +1
+  [0x003B] put_field                gradeOfScore    ; stack -2 +0
+  [0x0040] return_undef                ; stack -0 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=371  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=18  pc2line_len=22
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] enListElementSeasonInfoWidgets scope=0 next=0 kind=0 
+  ; ----- Bytecode (371 bytes) -----
+  [0x0000] get_arg0                    ; stack -0 +1
+  [0x0001] get_arg0                    ; stack -0 +1
+  [0x0002] push_atom_value          EN_Img_NowSeason    ; stack -0 +1
+  [0x0007] to_propkey2                 ; stack -2 +2
+  [0x0008] push_0                      ; stack -0 +1
+  [0x0009] insert3                     ; stack -3 +4
+  [0x000A] put_array_el                ; stack -3 +0
+  [0x000B] push_atom_value          EN_Img_NowSeason    ; stack -0 +1
+  [0x0010] put_array_el                ; stack -3 +0
+  [0x0011] get_arg0                    ; stack -0 +1
+  [0x0012] get_arg0                    ; stack -0 +1
+  [0x0013] push_atom_value          EN_kingSymbolCell    ; stack -0 +1
+  [0x0018] to_propkey2                 ; stack -2 +2
+  [0x0019] push_1                      ; stack -0 +1
+  [0x001A] insert3                     ; stack -3 +4
+  [0x001B] put_array_el                ; stack -3 +0
+  [0x001C] push_atom_value          EN_kingSymbolCell    ; stack -0 +1
+  [0x0021] put_array_el                ; stack -3 +0
+  [0x0022] get_arg0                    ; stack -0 +1
+  [0x0023] get_arg0                    ; stack -0 +1
+  [0x0024] push_atom_value          EN_lblTitle    ; stack -0 +1
+  [0x0029] to_propkey2                 ; stack -2 +2
+  [0x002A] push_2                      ; stack -0 +1
+  [0x002B] insert3                     ; stack -3 +4
+  [0x002C] put_array_el                ; stack -3 +0
+  [0x002D] push_atom_value          EN_lblTitle    ; stack -0 +1
+  [0x0032] put_array_el                ; stack -3 +0
+  [0x0033] get_arg0                    ; stack -0 +1
+  [0x0034] get_arg0                    ; stack -0 +1
+  [0x0035] push_atom_value          EN_Txt_Season    ; stack -0 +1
+  [0x003A] to_propkey2                 ; stack -2 +2
+  [0x003B] push_3                      ; stack -0 +1
+  [0x003C] insert3                     ; stack -3 +4
+  [0x003D] put_array_el                ; stack -3 +0
+  [0x003E] push_atom_value          EN_Txt_Season    ; stack -0 +1
+  [0x0043] put_array_el                ; stack -3 +0
+  [0x0044] get_arg0                    ; stack -0 +1
+  [0x0045] get_arg0                    ; stack -0 +1
+  [0x0046] push_atom_value          EN_Year    ; stack -0 +1
+  [0x004B] to_propkey2                 ; stack -2 +2
+  [0x004C] push_4                      ; stack -0 +1
+  [0x004D] insert3                     ; stack -3 +4
+  [0x004E] put_array_el                ; stack -3 +0
+  [0x004F] push_atom_value          EN_Year    ; stack -0 +1
+  [0x0054] put_array_el                ; stack -3 +0
+  [0x0055] get_arg0                    ; stack -0 +1
+  [0x0056] get_arg0                    ; stack -0 +1
+  [0x0057] push_atom_value          EN_Txt_StartSeason    ; stack -0 +1
+  [0x005C] to_propkey2                 ; stack -2 +2
+  [0x005D] push_5                      ; stack -0 +1
+  [0x005E] insert3                     ; stack -3 +4
+  [0x005F] put_array_el                ; stack -3 +0
+  [0x0060] push_atom_value          EN_Txt_StartSeason    ; stack -0 +1
+  [0x0065] put_array_el                ; stack -3 +0
+  [0x0066] get_arg0                    ; stack -0 +1
+  [0x0067] get_arg0                    ; stack -0 +1
+  [0x0068] push_atom_value          EN_Txt_EndSeason    ; stack -0 +1
+  [0x006D] to_propkey2                 ; stack -2 +2
+  [0x006E] push_6                      ; stack -0 +1
+  [0x006F] insert3                     ; stack -3 +4
+  [0x0070] put_array_el                ; stack -3 +0
+  [0x0071] push_atom_value          EN_Txt_EndSeason    ; stack -0 +1
+  [0x0076] put_array_el                ; stack -3 +0
+  [0x0077] get_arg0                    ; stack -0 +1
+  [0x0078] get_arg0                    ; stack -0 +1
+  [0x0079] push_atom_value          EN_Line_1    ; stack -0 +1
+  [0x007E] to_propkey2                 ; stack -2 +2
+  [0x007F] push_7                      ; stack -0 +1
+  [0x0080] insert3                     ; stack -3 +4
+  [0x0081] put_array_el                ; stack -3 +0
+  [0x0082] push_atom_value          EN_Line_1    ; stack -0 +1
+  [0x0087] put_array_el                ; stack -3 +0
+  [0x0088] get_arg0                    ; stack -0 +1
+  [0x0089] get_arg0                    ; stack -0 +1
+  [0x008A] push_atom_value          EN_Line_2    ; stack -0 +1
+  [0x008F] to_propkey2                 ; stack -2 +2
+  [0x0090] push_i8                  8    ; stack -0 +1
+  [0x0092] insert3                     ; stack -3 +4
+  [0x0093] put_array_el                ; stack -3 +0
+  [0x0094] push_atom_value          EN_Line_2    ; stack -0 +1
+  [0x0099] put_array_el                ; stack -3 +0
+  [0x009A] get_arg0                    ; stack -0 +1
+  [0x009B] get_arg0                    ; stack -0 +1
+  [0x009C] push_atom_value          EN_imgBG_1    ; stack -0 +1
+  [0x00A1] to_propkey2                 ; stack -2 +2
+  [0x00A2] push_i8                  9    ; stack -0 +1
+  [0x00A4] insert3                     ; stack -3 +4
+  [0x00A5] put_array_el                ; stack -3 +0
+  [0x00A6] push_atom_value          EN_imgBG_1    ; stack -0 +1
+  [0x00AB] put_array_el                ; stack -3 +0
+  [0x00AC] get_arg0                    ; stack -0 +1
+  [0x00AD] get_arg0                    ; stack -0 +1
+  [0x00AE] push_atom_value          EN_imgBG_2    ; stack -0 +1
+  [0x00B3] to_propkey2                 ; stack -2 +2
+  [0x00B4] push_i8                  10    ; stack -0 +1
+  [0x00B6] insert3                     ; stack -3 +4
+  [0x00B7] put_array_el                ; stack -3 +0
+  [0x00B8] push_atom_value          EN_imgBG_2    ; stack -0 +1
+  [0x00BD] put_array_el                ; stack -3 +0
+  [0x00BE] get_arg0                    ; stack -0 +1
+  [0x00BF] get_arg0                    ; stack -0 +1
+  [0x00C0] push_atom_value          EN_Txt_YearName    ; stack -0 +1
+  [0x00C5] to_propkey2                 ; stack -2 +2
+  [0x00C6] push_i8                  11    ; stack -0 +1
+  [0x00C8] insert3                     ; stack -3 +4
+  [0x00C9] put_array_el                ; stack -3 +0
+  [0x00CA] push_atom_value          EN_Txt_YearName    ; stack -0 +1
+  [0x00CF] put_array_el                ; stack -3 +0
+  [0x00D0] get_arg0                    ; stack -0 +1
+  [0x00D1] get_arg0                    ; stack -0 +1
+  [0x00D2] push_atom_value          EN_Img_NowSeason_2    ; stack -0 +1
+  [0x00D7] to_propkey2                 ; stack -2 +2
+  [0x00D8] push_i8                  12    ; stack -0 +1
+  [0x00DA] insert3                     ; stack -3 +4
+  [0x00DB] put_array_el                ; stack -3 +0
+  [0x00DC] push_atom_value          EN_Img_NowSeason_2    ; stack -0 +1
+  [0x00E1] put_array_el                ; stack -3 +0
+  [0x00E2] get_arg0                    ; stack -0 +1
+  [0x00E3] get_arg0                    ; stack -0 +1
+  [0x00E4] push_atom_value          EN_Img_NotNowSeason_1    ; stack -0 +1
+  [0x00E9] to_propkey2                 ; stack -2 +2
+  [0x00EA] push_i8                  13    ; stack -0 +1
+  [0x00EC] insert3                     ; stack -3 +4
+  [0x00ED] put_array_el                ; stack -3 +0
+  [0x00EE] push_atom_value          EN_Img_NotNowSeason_1    ; stack -0 +1
+  [0x00F3] put_array_el                ; stack -3 +0
+  [0x00F4] get_arg0                    ; stack -0 +1
+  [0x00F5] get_arg0                    ; stack -0 +1
+  [0x00F6] push_atom_value          EN_Img_NotNowSeason_2    ; stack -0 +1
+  [0x00FB] to_propkey2                 ; stack -2 +2
+  [0x00FC] push_i8                  14    ; stack -0 +1
+  [0x00FE] insert3                     ; stack -3 +4
+  [0x00FF] put_array_el                ; stack -3 +0
+  [0x0100] push_atom_value          EN_Img_NotNowSeason_2    ; stack -0 +1
+  [0x0105] put_array_el                ; stack -3 +0
+  [0x0106] get_arg0                    ; stack -0 +1
+  [0x0107] get_arg0                    ; stack -0 +1
+  [0x0108] push_atom_value          EN_HonorSymbolCell    ; stack -0 +1
+  [0x010D] to_propkey2                 ; stack -2 +2
+  [0x010E] push_i8                  15    ; stack -0 +1
+  [0x0110] insert3                     ; stack -3 +4
+  [0x0111] put_array_el                ; stack -3 +0
+  [0x0112] push_atom_value          EN_HonorSymbolCell    ; stack -0 +1
+  [0x0117] put_array_el                ; stack -3 +0
+  [0x0118] get_arg0                    ; stack -0 +1
+  [0x0119] get_arg0                    ; stack -0 +1
+  [0x011A] push_atom_value          EN_LegandSymbolCell    ; stack -0 +1
+  [0x011F] to_propkey2                 ; stack -2 +2
+  [0x0120] push_i8                  16    ; stack -0 +1
+  [0x0122] insert3                     ; stack -3 +4
+  [0x0123] put_array_el                ; stack -3 +0
+  [0x0124] push_atom_value          EN_LegandSymbolCell    ; stack -0 +1
+  [0x0129] put_array_el                ; stack -3 +0
+  [0x012A] get_arg0                    ; stack -0 +1
+  [0x012B] get_arg0                    ; stack -0 +1
+  [0x012C] push_atom_value          EN_Txt_Seasontime    ; stack -0 +1
+  [0x0131] to_propkey2                 ; stack -2 +2
+  [0x0132] push_i8                  17    ; stack -0 +1
+  [0x0134] insert3                     ; stack -3 +4
+  [0x0135] put_array_el                ; stack -3 +0
+  [0x0136] push_atom_value          EN_Txt_Seasontime    ; stack -0 +1
+  [0x013B] put_array_el                ; stack -3 +0
+  [0x013C] get_arg0                    ; stack -0 +1
+  [0x013D] get_arg0                    ; stack -0 +1
+  [0x013E] push_atom_value          EN_Txt_starNum    ; stack -0 +1
+  [0x0143] to_propkey2                 ; stack -2 +2
+  [0x0144] push_i8                  18    ; stack -0 +1
+  [0x0146] insert3                     ; stack -3 +4
+  [0x0147] put_array_el                ; stack -3 +0
+  [0x0148] push_atom_value          EN_Txt_starNum    ; stack -0 +1
+  [0x014D] put_array_el                ; stack -3 +0
+  [0x014E] get_arg0                    ; stack -0 +1
+  [0x014F] get_arg0                    ; stack -0 +1
+  [0x0150] push_atom_value          EN_Txt_Season01    ; stack -0 +1
+  [0x0155] to_propkey2                 ; stack -2 +2
+  [0x0156] push_i8                  19    ; stack -0 +1
+  [0x0158] insert3                     ; stack -3 +4
+  [0x0159] put_array_el                ; stack -3 +0
+  [0x015A] push_atom_value          EN_Txt_Season01    ; stack -0 +1
+  [0x015F] put_array_el                ; stack -3 +0
+  [0x0160] get_arg0                    ; stack -0 +1
+  [0x0161] get_arg0                    ; stack -0 +1
+  [0x0162] push_atom_value          EN_Txt_Seasontime02    ; stack -0 +1
+  [0x0167] to_propkey2                 ; stack -2 +2
+  [0x0168] push_i8                  20    ; stack -0 +1
+  [0x016A] insert3                     ; stack -3 +4
+  [0x016B] put_array_el                ; stack -3 +0
+  [0x016C] push_atom_value          EN_Txt_Seasontime02    ; stack -0 +1
+  [0x0171] put_array_el                ; stack -3 +0
+  [0x0172] return_undef                ; stack -0 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=2  cpool=0  bytecode_len=46  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=42  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] <class_fields_init>  var_idx=3 kind=0 local const
+  ;   [ 1] enSymbolManagerItemType var_idx=1 kind=0 const
+  ; ----- Bytecode (46 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] get_var_ref_check        1    ; stack -0 +1
+  [0x0013] get_field                KING_SYMBOL    ; stack -1 +1
+  [0x0018] put_field                type    ; stack -2 +0
+  [0x001D] get_loc0                    ; stack -0 +1
+  [0x001E] array_from               nargs=0    ; stack -0 +1
+  [0x0021] put_field                seasonListData    ; stack -2 +0
+  [0x0026] get_loc0                    ; stack -0 +1
+  [0x0027] push_0                      ; stack -0 +1
+  [0x0028] put_field                totalCount    ; stack -2 +0
+  [0x002D] return_undef                ; stack -0 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=337  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=51  pc2line_len=19
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 1] new.target           scope=0 next=0 kind=0 
+  ;   [ 2] arguments            scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=5 kind=0 local const
+  ; ----- Bytecode (337 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc2                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc2                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       3    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            3    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            3    ; stack -0 +1
+  [0x0030] get_var                  N    ; stack -0 +1
+  [0x0035] get_field                UI_BINDING    ; stack -1 +1
+  [0x003A] put_field                txtTitle    ; stack -2 +0
+  [0x003F] get_loc_check            3    ; stack -0 +1
+  [0x0042] get_var                  N    ; stack -0 +1
+  [0x0047] get_field                UI_BINDING    ; stack -1 +1
+  [0x004C] put_field                totalElement    ; stack -2 +0
+  [0x0051] get_loc_check            3    ; stack -0 +1
+  [0x0054] get_var                  N    ; stack -0 +1
+  [0x0059] get_field                UI_BINDING    ; stack -1 +1
+  [0x005E] put_field                totalSymbolCell    ; stack -2 +0
+  [0x0063] get_loc_check            3    ; stack -0 +1
+  [0x0066] get_var                  N    ; stack -0 +1
+  [0x006B] get_field                UI_BINDING    ; stack -1 +1
+  [0x0070] put_field                totalName    ; stack -2 +0
+  [0x0075] get_loc_check            3    ; stack -0 +1
+  [0x0078] get_var                  N    ; stack -0 +1
+  [0x007D] get_field                UI_BINDING    ; stack -1 +1
+  [0x0082] put_field                totalNumber    ; stack -2 +0
+  [0x0087] get_loc_check            3    ; stack -0 +1
+  [0x008A] get_var                  N    ; stack -0 +1
+  [0x008F] get_field                UI_BINDING    ; stack -1 +1
+  [0x0094] put_field                listContent    ; stack -2 +0
+  [0x0099] get_loc_check            3    ; stack -0 +1
+  [0x009C] get_var                  N    ; stack -0 +1
+  [0x00A1] get_field                UI_BINDING    ; stack -1 +1
+  [0x00A6] put_field                totalName2    ; stack -2 +0
+  [0x00AB] get_loc_check            3    ; stack -0 +1
+  [0x00AE] get_var                  N    ; stack -0 +1
+  [0x00B3] get_field                UI_BINDING    ; stack -1 +1
+  [0x00B8] put_field                totalNumber2    ; stack -2 +0
+  [0x00BD] get_loc_check            3    ; stack -0 +1
+  [0x00C0] get_var                  N    ; stack -0 +1
+  [0x00C5] get_field                UI_BINDING    ; stack -1 +1
+  [0x00CA] put_field                totalBg    ; stack -2 +0
+  [0x00CF] get_loc_check            3    ; stack -0 +1
+  [0x00D2] get_var                  N    ; stack -0 +1
+  [0x00D7] get_field                UI_BINDING    ; stack -1 +1
+  [0x00DC] put_field                totalBg2    ; stack -2 +0
+  [0x00E1] get_loc_check            3    ; stack -0 +1
+  [0x00E4] get_var                  N    ; stack -0 +1
+  [0x00E9] get_field                UI_BINDING    ; stack -1 +1
+  [0x00EE] put_field                totalNumberBg    ; stack -2 +0
+  [0x00F3] get_loc_check            3    ; stack -0 +1
+  [0x00F6] get_var                  N    ; stack -0 +1
+  [0x00FB] get_field                UI_BINDING    ; stack -1 +1
+  [0x0100] put_field                totalNumberBg2    ; stack -2 +0
+  [0x0105] get_loc_check            3    ; stack -0 +1
+  [0x0108] get_var                  N    ; stack -0 +1
+  [0x010D] get_field                UI_BINDING    ; stack -1 +1
+  [0x0112] put_field                lblTitle2    ; stack -2 +0
+  [0x0117] get_loc_check            3    ; stack -0 +1
+  [0x011A] get_var                  N    ; stack -0 +1
+  [0x011F] get_field                UI_BINDING    ; stack -1 +1
+  [0x0124] put_field                imgIcon1    ; stack -2 +0
+  [0x0129] get_loc_check            3    ; stack -0 +1
+  [0x012C] get_var                  N    ; stack -0 +1
+  [0x0131] get_field                UI_BINDING    ; stack -1 +1
+  [0x0136] put_field                imgIcon2    ; stack -2 +0
+  [0x013B] get_loc_check            3    ; stack -0 +1
+  [0x013E] get_var                  N    ; stack -0 +1
+  [0x0143] get_field                UI_BINDING    ; stack -1 +1
+  [0x0148] put_field                imgIcon3    ; stack -2 +0
+  [0x014D] get_loc_check            3    ; stack -0 +1
+  [0x0150] return                      ; stack -1 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=32  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=73  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (32 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               RefreshTopPanel    ; stack -1 +2
+  [0x0008] call_method              nargs=0    ; stack -2 +1
+  [0x000B] drop                        ; stack -1 +0
+  [0x000C] get_loc0                    ; stack -0 +1
+  [0x000D] get_field2               RefreshTotalElement    ; stack -1 +2
+  [0x0012] call_method              nargs=0    ; stack -2 +1
+  [0x0015] drop                        ; stack -1 +0
+  [0x0016] get_loc0                    ; stack -0 +1
+  [0x0017] get_field2               RefreshSymbolList    ; stack -1 +2
+  [0x001C] call_method              nargs=0    ; stack -2 +1
+  [0x001F] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=2  vars=2  defined_args=2  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=56  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=78  pc2line_len=6
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] element              scope=0 next=0 kind=0 
+  ;   [ 1] index                scope=0 next=0 kind=0 
+  ;   [ 2] data                 scope=1 next=-1 kind=0 const lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (56 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_arg0                    ; stack -0 +1
+  [0x0006] lnot                        ; stack -1 +1
+  [0x0007] dup                         ; stack -1 +2
+  [0x0008] if_true8                 -> 0x000E    ; stack -1 +0
+  [0x000A] drop                        ; stack -1 +0
+  [0x000B] get_arg1                    ; stack -0 +1
+  [0x000C] push_0                      ; stack -0 +1
+  [0x000D] lt                          ; stack -2 +1
+  [0x000E] if_false8                -> 0x0011    ; stack -1 +0
+  [0x0010] return_undef                ; stack -0 +0
+  [0x0011] get_loc1                    ; stack -0 +1
+  [0x0012] get_field                m_data    ; stack -1 +1
+  [0x0017] get_field                seasonListData    ; stack -1 +1
+  [0x001C] get_arg1                    ; stack -0 +1
+  [0x001D] get_array_el                ; stack -2 +1
+  [0x001E] put_loc0                    ; stack -1 +0
+  [0x001F] get_loc1                    ; stack -0 +1
+  [0x0020] get_field2               RefreshSeasonListElement    ; stack -1 +2
+  [0x0025] get_arg0                    ; stack -0 +1
+  [0x0026] get_loc_check            0    ; stack -0 +1
+  [0x0029] call_method              nargs=2    ; stack -2 +1
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc1                    ; stack -0 +1
+  [0x002E] get_field2               RefreshListElementColor    ; stack -1 +2
+  [0x0033] get_arg0                    ; stack -0 +1
+  [0x0034] call_method              nargs=1    ; stack -2 +1
+  [0x0037] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=1  vars=4  defined_args=1  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=255  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=86  pc2line_len=8
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] element              scope=0 next=0 kind=0 
+  ;   [ 1] useGoldenBg          scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] root                 scope=1 next=0 kind=0 const lexical 
+  ;   [ 3] uiPanel              scope=1 next=1 kind=0 const lexical 
+  ;   [ 4] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] enListElementSeasonInfoWidgets var_idx=4 kind=0 
+  ; ----- Bytecode (255 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc3                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0008] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000B] get_loc3                    ; stack -0 +1
+  [0x000C] get_field2               UseGoldenBackground    ; stack -1 +2
+  [0x0011] get_loc3                    ; stack -0 +1
+  [0x0012] get_field                m_data    ; stack -1 +1
+  [0x0017] get_field                type    ; stack -1 +1
+  [0x001C] call_method              nargs=1    ; stack -2 +1
+  [0x001F] put_loc0                    ; stack -1 +0
+  [0x0020] get_var                  N    ; stack -0 +1
+  [0x0025] get_field                Utility    ; stack -1 +1
+  [0x002A] get_field2               FindChild    ; stack -1 +2
+  [0x002F] get_arg0                    ; stack -0 +1
+  [0x0030] get_field                gameObject    ; stack -1 +1
+  [0x0035] push_atom_value          SeasonInfo    ; stack -0 +1
+  [0x003A] call_method              nargs=2    ; stack -2 +1
+  [0x003D] put_loc1                    ; stack -1 +0
+  [0x003E] get_loc_check            1    ; stack -0 +1
+  [0x0041] get_field2               GetComponent    ; stack -1 +2
+  [0x0046] get_var                  puerts    ; stack -0 +1
+  [0x004B] get_field2               $typeof    ; stack -1 +2
+  [0x0050] get_var                  N    ; stack -0 +1
+  [0x0055] get_field                CUIPanel    ; stack -1 +1
+  [0x005A] call_method              nargs=1    ; stack -2 +1
+  [0x005D] call_method              nargs=1    ; stack -2 +1
+  [0x0060] put_loc2                    ; stack -1 +0
+  [0x0061] get_var                  N    ; stack -0 +1
+  [0x0066] get_field                CUICommonSystem    ; stack -1 +1
+  [0x006B] get_field2               SetObjActive    ; stack -1 +2
+  [0x0070] get_loc_check            2    ; stack -0 +1
+  [0x0073] get_field2               GetWidget    ; stack -1 +2
+  [0x0078] get_var_ref0                ; stack -0 +1
+  [0x0079] get_field                EN_Line_1    ; stack -1 +1
+  [0x007E] call_method              nargs=1    ; stack -2 +1
+  [0x0081] get_loc_check            0    ; stack -0 +1
+  [0x0084] lnot                        ; stack -1 +1
+  [0x0085] call_method              nargs=2    ; stack -2 +1
+  [0x0088] drop                        ; stack -1 +0
+  [0x0089] get_var                  N    ; stack -0 +1
+  [0x008E] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0093] get_field2               SetObjActive    ; stack -1 +2
+  [0x0098] get_loc_check            2    ; stack -0 +1
+  [0x009B] get_field2               GetWidget    ; stack -1 +2
+  [0x00A0] get_var_ref0                ; stack -0 +1
+  [0x00A1] get_field                EN_Line_2    ; stack -1 +1
+  [0x00A6] call_method              nargs=1    ; stack -2 +1
+  [0x00A9] get_loc_check            0    ; stack -0 +1
+  [0x00AC] call_method              nargs=2    ; stack -2 +1
+  [0x00AF] drop                        ; stack -1 +0
+  [0x00B0] get_var                  N    ; stack -0 +1
+  [0x00B5] get_field                CUICommonSystem    ; stack -1 +1
+  [0x00BA] get_field2               SetObjActive    ; stack -1 +2
+  [0x00BF] get_loc_check            2    ; stack -0 +1
+  [0x00C2] get_field2               GetWidget    ; stack -1 +2
+  [0x00C7] get_var_ref0                ; stack -0 +1
+  [0x00C8] get_field                EN_imgBG_1    ; stack -1 +1
+  [0x00CD] call_method              nargs=1    ; stack -2 +1
+  [0x00D0] get_loc_check            0    ; stack -0 +1
+  [0x00D3] lnot                        ; stack -1 +1
+  [0x00D4] call_method              nargs=2    ; stack -2 +1
+  [0x00D7] drop                        ; stack -1 +0
+  [0x00D8] get_var                  N    ; stack -0 +1
+  [0x00DD] get_field                CUICommonSystem    ; stack -1 +1
+  [0x00E2] get_field2               SetObjActive    ; stack -1 +2
+  [0x00E7] get_loc_check            2    ; stack -0 +1
+  [0x00EA] get_field2               GetWidget    ; stack -1 +2
+  [0x00EF] get_var_ref0                ; stack -0 +1
+  [0x00F0] get_field                EN_imgBG_2    ; stack -1 +1
+  [0x00F5] call_method              nargs=1    ; stack -2 +1
+  [0x00F8] get_loc_check            0    ; stack -0 +1
+  [0x00FB] call_method              nargs=2    ; stack -2 +1
+  [0x00FE] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=2  vars=14  defined_args=2  stack_size=6
+  ;   closure_vars=3  cpool=0  bytecode_len=1231  locals=16
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=95  pc2line_len=44
+  ; ----- Locals / Args (16) -----
+  ;   [ 0] element              scope=0 next=0 kind=0 
+  ;   [ 1] data                 scope=0 next=0 kind=0 
+  ;   [ 2] useGoldenBg          scope=1 next=-1 kind=0 const lexical 
+  ;   [ 3] root                 scope=1 next=0 kind=0 const lexical 
+  ;   [ 4] uiPanel              scope=1 next=1 kind=0 const lexical 
+  ;   [ 5] isKingSymbol         scope=1 next=2 kind=0 const lexical 
+  ;   [ 6] seasonShowId         scope=1 next=3 kind=0 lexical 
+  ;   [ 7] seasonConf           scope=1 next=4 kind=0 const lexical 
+  ;   [ 8] seasonTimeText       scope=1 next=5 kind=0 lexical 
+  ;   [ 9] startDate            scope=3 next=12 kind=0 const lexical 
+  ;   [10] endDate              scope=3 next=7 kind=0 const lexical 
+  ;   [11] startStr             scope=3 next=8 kind=0 const lexical 
+  ;   [12] endStr               scope=3 next=9 kind=0 const lexical 
+  ;   [13] seasonTextWidget     scope=1 next=6 kind=0 const lexical 
+  ;   [14] seasonTimeWidget     scope=1 next=11 kind=0 const lexical 
+  ;   [15] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] enListElementSeasonInfoWidgets var_idx=4 kind=0 
+  ;   [ 1] enSymbolManagerItemType var_idx=1 kind=0 const
+  ;   [ 2] bqlog                var_idx=2 kind=0 const
+  ; ----- Bytecode (1231 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 13    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    12    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    11    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    6    ; stack -0 +0
+  [0x000C] set_loc_uninitialized    5    ; stack -0 +0
+  [0x000F] set_loc_uninitialized    4    ; stack -0 +0
+  [0x0012] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0015] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0018] set_loc_uninitialized    1    ; stack -0 +0
+  [0x001B] set_loc_uninitialized    0    ; stack -0 +0
+  [0x001E] get_loc8                 13    ; stack -0 +1
+  [0x0020] get_field2               UseGoldenBackground    ; stack -1 +2
+  [0x0025] get_loc8                 13    ; stack -0 +1
+  [0x0027] get_field                m_data    ; stack -1 +1
+  [0x002C] get_field                type    ; stack -1 +1
+  [0x0031] call_method              nargs=1    ; stack -2 +1
+  [0x0034] put_loc0                    ; stack -1 +0
+  [0x0035] get_var                  N    ; stack -0 +1
+  [0x003A] get_field                Utility    ; stack -1 +1
+  [0x003F] get_field2               FindChild    ; stack -1 +2
+  [0x0044] get_arg0                    ; stack -0 +1
+  [0x0045] get_field                gameObject    ; stack -1 +1
+  [0x004A] push_atom_value          SeasonInfo    ; stack -0 +1
+  [0x004F] call_method              nargs=2    ; stack -2 +1
+  [0x0052] put_loc1                    ; stack -1 +0
+  [0x0053] get_loc_check            1    ; stack -0 +1
+  [0x0056] get_field2               GetComponent    ; stack -1 +2
+  [0x005B] get_var                  puerts    ; stack -0 +1
+  [0x0060] get_field2               $typeof    ; stack -1 +2
+  [0x0065] get_var                  N    ; stack -0 +1
+  [0x006A] get_field                CUIPanel    ; stack -1 +1
+  [0x006F] call_method              nargs=1    ; stack -2 +1
+  [0x0072] call_method              nargs=1    ; stack -2 +1
+  [0x0075] put_loc2                    ; stack -1 +0
+  [0x0076] get_var                  N    ; stack -0 +1
+  [0x007B] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0080] get_field2               SetObjActive    ; stack -1 +2
+  [0x0085] get_loc_check            2    ; stack -0 +1
+  [0x0088] get_field2               GetWidget    ; stack -1 +2
+  [0x008D] get_var_ref0                ; stack -0 +1
+  [0x008E] get_field                EN_Txt_YearName    ; stack -1 +1
+  [0x0093] call_method              nargs=1    ; stack -2 +1
+  [0x0096] push_false                  ; stack -0 +1
+  [0x0097] call_method              nargs=2    ; stack -2 +1
+  [0x009A] drop                        ; stack -1 +0
+  [0x009B] get_var                  N    ; stack -0 +1
+  [0x00A0] get_field                CUICommonSystem    ; stack -1 +1
+  [0x00A5] get_field2               SetObjActive    ; stack -1 +2
+  [0x00AA] get_loc_check            2    ; stack -0 +1
+  [0x00AD] get_field2               GetWidget    ; stack -1 +2
+  [0x00B2] get_var_ref0                ; stack -0 +1
+  [0x00B3] get_field                EN_Img_NowSeason    ; stack -1 +1
+  [0x00B8] call_method              nargs=1    ; stack -2 +1
+  [0x00BB] push_false                  ; stack -0 +1
+  [0x00BC] call_method              nargs=2    ; stack -2 +1
+  [0x00BF] drop                        ; stack -1 +0
+  [0x00C0] get_var                  N    ; stack -0 +1
+  [0x00C5] get_field                CUICommonSystem    ; stack -1 +1
+  [0x00CA] get_field2               SetObjActive    ; stack -1 +2
+  [0x00CF] get_loc_check            2    ; stack -0 +1
+  [0x00D2] get_field2               GetWidget    ; stack -1 +2
+  [0x00D7] get_var_ref0                ; stack -0 +1
+  [0x00D8] get_field                EN_Img_NowSeason_2    ; stack -1 +1
+  [0x00DD] call_method              nargs=1    ; stack -2 +1
+  [0x00E0] push_false                  ; stack -0 +1
+  [0x00E1] call_method              nargs=2    ; stack -2 +1
+  [0x00E4] drop                        ; stack -1 +0
+  [0x00E5] get_var                  N    ; stack -0 +1
+  [0x00EA] get_field                CUICommonSystem    ; stack -1 +1
+  [0x00EF] get_field2               SetObjActive    ; stack -1 +2
+  [0x00F4] get_loc_check            2    ; stack -0 +1
+  [0x00F7] get_field2               GetWidget    ; stack -1 +2
+  [0x00FC] get_var_ref0                ; stack -0 +1
+  [0x00FD] get_field                EN_Img_NotNowSeason_1    ; stack -1 +1
+  [0x0102] call_method              nargs=1    ; stack -2 +1
+  [0x0105] push_false                  ; stack -0 +1
+  [0x0106] call_method              nargs=2    ; stack -2 +1
+  [0x0109] drop                        ; stack -1 +0
+  [0x010A] get_var                  N    ; stack -0 +1
+  [0x010F] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0114] get_field2               SetObjActive    ; stack -1 +2
+  [0x0119] get_loc_check            2    ; stack -0 +1
+  [0x011C] get_field2               GetWidget    ; stack -1 +2
+  [0x0121] get_var_ref0                ; stack -0 +1
+  [0x0122] get_field                EN_Img_NotNowSeason_2    ; stack -1 +1
+  [0x0127] call_method              nargs=1    ; stack -2 +1
+  [0x012A] push_false                  ; stack -0 +1
+  [0x012B] call_method              nargs=2    ; stack -2 +1
+  [0x012E] drop                        ; stack -1 +0
+  [0x012F] get_var                  N    ; stack -0 +1
+  [0x0134] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0139] get_field2               SetObjActive    ; stack -1 +2
+  [0x013E] get_loc_check            2    ; stack -0 +1
+  [0x0141] get_field2               GetWidget    ; stack -1 +2
+  [0x0146] get_var_ref0                ; stack -0 +1
+  [0x0147] get_field                EN_kingSymbolCell    ; stack -1 +1
+  [0x014C] call_method              nargs=1    ; stack -2 +1
+  [0x014F] get_loc8                 13    ; stack -0 +1
+  [0x0151] get_field                m_data    ; stack -1 +1
+  [0x0156] get_field                type    ; stack -1 +1
+  [0x015B] get_var_ref_check        1    ; stack -0 +1
+  [0x015E] get_field                KING_SYMBOL    ; stack -1 +1
+  [0x0163] strict_eq                   ; stack -2 +1
+  [0x0164] call_method              nargs=2    ; stack -2 +1
+  [0x0167] drop                        ; stack -1 +0
+  [0x0168] get_var                  N    ; stack -0 +1
+  [0x016D] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0172] get_field2               SetObjActive    ; stack -1 +2
+  [0x0177] get_loc_check            2    ; stack -0 +1
+  [0x017A] get_field2               GetWidget    ; stack -1 +2
+  [0x017F] get_var_ref0                ; stack -0 +1
+  [0x0180] get_field                EN_HonorSymbolCell    ; stack -1 +1
+  [0x0185] call_method              nargs=1    ; stack -2 +1
+  [0x0188] get_loc8                 13    ; stack -0 +1
+  [0x018A] get_field                m_data    ; stack -1 +1
+  [0x018F] get_field                type    ; stack -1 +1
+  [0x0194] get_var_ref_check        1    ; stack -0 +1
+  [0x0197] get_field                HONOR_SYMBOL    ; stack -1 +1
+  [0x019C] strict_eq                   ; stack -2 +1
+  [0x019D] call_method              nargs=2    ; stack -2 +1
+  [0x01A0] drop                        ; stack -1 +0
+  [0x01A1] get_var                  N    ; stack -0 +1
+  [0x01A6] get_field                CUICommonSystem    ; stack -1 +1
+  [0x01AB] get_field2               SetObjActive    ; stack -1 +2
+  [0x01B0] get_loc_check            2    ; stack -0 +1
+  [0x01B3] get_field2               GetWidget    ; stack -1 +2
+  [0x01B8] get_var_ref0                ; stack -0 +1
+  [0x01B9] get_field                EN_LegandSymbolCell    ; stack -1 +1
+  [0x01BE] call_method              nargs=1    ; stack -2 +1
+  [0x01C1] get_loc8                 13    ; stack -0 +1
+  [0x01C3] get_field                m_data    ; stack -1 +1
+  [0x01C8] get_field                type    ; stack -1 +1
+  [0x01CD] get_var_ref_check        1    ; stack -0 +1
+  [0x01D0] get_field                LEGEND_SYMBOL    ; stack -1 +1
+  [0x01D5] strict_eq                   ; stack -2 +1
+  [0x01D6] call_method              nargs=2    ; stack -2 +1
+  [0x01D9] drop                        ; stack -1 +0
+  [0x01DA] get_var                  N    ; stack -0 +1
+  [0x01DF] get_field                CUICommonSystem    ; stack -1 +1
+  [0x01E4] get_field2               SetObjActive    ; stack -1 +2
+  [0x01E9] get_loc_check            2    ; stack -0 +1
+  [0x01EC] get_field2               GetWidget    ; stack -1 +2
+  [0x01F1] get_var_ref0                ; stack -0 +1
+  [0x01F2] get_field                EN_lblTitle    ; stack -1 +1
+  [0x01F7] call_method              nargs=1    ; stack -2 +1
+  [0x01FA] get_loc8                 13    ; stack -0 +1
+  [0x01FC] get_field                m_data    ; stack -1 +1
+  [0x0201] get_field                type    ; stack -1 +1
+  [0x0206] get_var_ref_check        1    ; stack -0 +1
+  [0x0209] get_field                KING_SYMBOL    ; stack -1 +1
+  [0x020E] strict_neq                  ; stack -2 +1
+  [0x020F] call_method              nargs=2    ; stack -2 +1
+  [0x0212] drop                        ; stack -1 +0
+  [0x0213] get_var                  N    ; stack -0 +1
+  [0x0218] get_field                CUICommonSystem    ; stack -1 +1
+  [0x021D] get_field2               SetObjActive    ; stack -1 +2
+  [0x0222] get_loc_check            2    ; stack -0 +1
+  [0x0225] get_field2               GetWidget    ; stack -1 +2
+  [0x022A] get_var_ref0                ; stack -0 +1
+  [0x022B] get_field                EN_Year    ; stack -1 +1
+  [0x0230] call_method              nargs=1    ; stack -2 +1
+  [0x0233] push_false                  ; stack -0 +1
+  [0x0234] call_method              nargs=2    ; stack -2 +1
+  [0x0237] drop                        ; stack -1 +0
+  [0x0238] get_loc8                 13    ; stack -0 +1
+  [0x023A] get_field                m_data    ; stack -1 +1
+  [0x023F] get_field                type    ; stack -1 +1
+  [0x0244] get_var_ref_check        1    ; stack -0 +1
+  [0x0247] get_field                KING_SYMBOL    ; stack -1 +1
+  [0x024C] strict_eq                   ; stack -2 +1
+  [0x024D] put_loc3                    ; stack -1 +0
+  [0x024E] get_var                  N    ; stack -0 +1
+  [0x0253] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0258] get_field2               SetObjActive    ; stack -1 +2
+  [0x025D] get_loc_check            2    ; stack -0 +1
+  [0x0260] get_field2               GetWidget    ; stack -1 +2
+  [0x0265] get_var_ref0                ; stack -0 +1
+  [0x0266] get_field                EN_Txt_Season    ; stack -1 +1
+  [0x026B] call_method              nargs=1    ; stack -2 +1
+  [0x026E] get_loc_check            3    ; stack -0 +1
+  [0x0271] call_method              nargs=2    ; stack -2 +1
+  [0x0274] drop                        ; stack -1 +0
+  [0x0275] get_var                  N    ; stack -0 +1
+  [0x027A] get_field                CUICommonSystem    ; stack -1 +1
+  [0x027F] get_field2               SetObjActive    ; stack -1 +2
+  [0x0284] get_loc_check            2    ; stack -0 +1
+  [0x0287] get_field2               GetWidget    ; stack -1 +2
+  [0x028C] get_var_ref0                ; stack -0 +1
+  [0x028D] get_field                EN_Txt_Seasontime    ; stack -1 +1
+  [0x0292] call_method              nargs=1    ; stack -2 +1
+  [0x0295] get_loc_check            3    ; stack -0 +1
+  [0x0298] call_method              nargs=2    ; stack -2 +1
+  [0x029B] drop                        ; stack -1 +0
+  [0x029C] get_var                  N    ; stack -0 +1
+  [0x02A1] get_field                CUICommonSystem    ; stack -1 +1
+  [0x02A6] get_field2               SetObjActive    ; stack -1 +2
+  [0x02AB] get_loc_check            2    ; stack -0 +1
+  [0x02AE] get_field2               GetWidget    ; stack -1 +2
+  [0x02B3] get_var_ref0                ; stack -0 +1
+  [0x02B4] get_field                EN_Txt_Season01    ; stack -1 +1
+  [0x02B9] call_method              nargs=1    ; stack -2 +1
+  [0x02BC] get_loc_check            3    ; stack -0 +1
+  [0x02BF] lnot                        ; stack -1 +1
+  [0x02C0] call_method              nargs=2    ; stack -2 +1
+  [0x02C3] drop                        ; stack -1 +0
+  [0x02C4] get_var                  N    ; stack -0 +1
+  [0x02C9] get_field                CUICommonSystem    ; stack -1 +1
+  [0x02CE] get_field2               SetObjActive    ; stack -1 +2
+  [0x02D3] get_loc_check            2    ; stack -0 +1
+  [0x02D6] get_field2               GetWidget    ; stack -1 +2
+  [0x02DB] get_var_ref0                ; stack -0 +1
+  [0x02DC] get_field                EN_Txt_Seasontime02    ; stack -1 +1
+  [0x02E1] call_method              nargs=1    ; stack -2 +1
+  [0x02E4] get_loc_check            3    ; stack -0 +1
+  [0x02E7] lnot                        ; stack -1 +1
+  [0x02E8] call_method              nargs=2    ; stack -2 +1
+  [0x02EB] drop                        ; stack -1 +0
+  [0x02EC] get_var_ref_check        2    ; stack -0 +1
+  [0x02EF] get_field                SGameLog    ; stack -1 +1
+  [0x02F4] get_field2               info    ; stack -1 +2
+  [0x02F9] push_atom_value          CLegalSymbolMgrFormView.RefreshSeasonListElement data.title {0}    ; stack -0 +1
+  [0x02FE] get_arg1                    ; stack -0 +1
+  [0x02FF] get_field                title    ; stack -1 +1
+  [0x0304] call_method              nargs=2    ; stack -2 +1
+  [0x0307] drop                        ; stack -1 +0
+  [0x0308] get_var                  N    ; stack -0 +1
+  [0x030D] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0312] get_field2               SetTextContent    ; stack -1 +2
+  [0x0317] get_loc_check            2    ; stack -0 +1
+  [0x031A] get_field2               GetWidget    ; stack -1 +2
+  [0x031F] get_var_ref0                ; stack -0 +1
+  [0x0320] get_field                EN_lblTitle    ; stack -1 +1
+  [0x0325] call_method              nargs=1    ; stack -2 +1
+  [0x0328] get_arg1                    ; stack -0 +1
+  [0x0329] get_field                title    ; stack -1 +1
+  [0x032E] call_method              nargs=2    ; stack -2 +1
+  [0x0331] drop                        ; stack -1 +0
+  [0x0332] get_arg1                    ; stack -0 +1
+  [0x0333] get_field                seasonID    ; stack -1 +1
+  [0x0338] put_loc8                 4    ; stack -1 +0
+  [0x033A] get_var                  N    ; stack -0 +1
+  [0x033F] get_field                CLadderSystem    ; stack -1 +1
+  [0x0344] get_field2               GetSeasonConf    ; stack -1 +2
+  [0x0349] get_arg1                    ; stack -0 +1
+  [0x034A] get_field                seasonID    ; stack -1 +1
+  [0x034F] call_method              nargs=1    ; stack -2 +1
+  [0x0352] put_loc8                 5    ; stack -1 +0
+  [0x0354] push_empty_string           ; stack -0 +1
+  [0x0355] put_loc8                 6    ; stack -1 +0
+  [0x0357] get_loc_check            5    ; stack -0 +1
+  [0x035A] if_false                 -> 0x042B    ; stack -1 +0
+  [0x035F] set_loc_uninitialized    10    ; stack -0 +0
+  [0x0362] set_loc_uninitialized    9    ; stack -0 +0
+  [0x0365] set_loc_uninitialized    8    ; stack -0 +0
+  [0x0368] set_loc_uninitialized    7    ; stack -0 +0
+  [0x036B] get_loc_check            5    ; stack -0 +1
+  [0x036E] get_field                dwShowSeasonId    ; stack -1 +1
+  [0x0373] dup                         ; stack -1 +2
+  [0x0374] put_loc_check            4    ; stack -1 +0
+  [0x0377] drop                        ; stack -1 +0
+  [0x0378] get_var                  N    ; stack -0 +1
+  [0x037D] get_field                Utility    ; stack -1 +1
+  [0x0382] get_field2               ConvertFromUnixTimestamp    ; stack -1 +2
+  [0x0387] get_var                  Number    ; stack -0 +1
+  [0x038C] get_loc_check            5    ; stack -0 +1
+  [0x038F] get_field                ullStartTime    ; stack -1 +1
+  [0x0394] call1                       ; stack -1 +1
+  [0x0395] call_method              nargs=1    ; stack -2 +1
+  [0x0398] put_loc8                 7    ; stack -1 +0
+  [0x039A] get_var                  N    ; stack -0 +1
+  [0x039F] get_field                Utility    ; stack -1 +1
+  [0x03A4] get_field2               ConvertFromUnixTimestamp    ; stack -1 +2
+  [0x03A9] get_var                  Number    ; stack -0 +1
+  [0x03AE] get_loc_check            5    ; stack -0 +1
+  [0x03B1] get_field                ullEndTime    ; stack -1 +1
+  [0x03B6] call1                       ; stack -1 +1
+  [0x03B7] call_method              nargs=1    ; stack -2 +1
+  [0x03BA] put_loc8                 8    ; stack -1 +0
+  [0x03BC] get_var                  N    ; stack -0 +1
+  [0x03C1] get_field                Utility    ; stack -1 +1
+  [0x03C6] get_field2               DateTimeFormatString    ; stack -1 +2
+  [0x03CB] get_loc_check            7    ; stack -0 +1
+  [0x03CE] get_var                  N    ; stack -0 +1
+  [0x03D3] get_field                Utility    ; stack -1 +1
+  [0x03D8] get_field                enDTFormate    ; stack -1 +1
+  [0x03DD] get_field                DATE    ; stack -1 +1
+  [0x03E2] call_method              nargs=2    ; stack -2 +1
+  [0x03E5] put_loc8                 9    ; stack -1 +0
+  [0x03E7] get_var                  N    ; stack -0 +1
+  [0x03EC] get_field                Utility    ; stack -1 +1
+  [0x03F1] get_field2               DateTimeFormatString    ; stack -1 +2
+  [0x03F6] get_loc_check            8    ; stack -0 +1
+  [0x03F9] get_var                  N    ; stack -0 +1
+  [0x03FE] get_field                Utility    ; stack -1 +1
+  [0x0403] get_field                enDTFormate    ; stack -1 +1
+  [0x0408] get_field                DATE    ; stack -1 +1
+  [0x040D] call_method              nargs=2    ; stack -2 +1
+  [0x0410] put_loc8                 10    ; stack -1 +0
+  [0x0412] push_empty_string           ; stack -0 +1
+  [0x0413] get_field2               concat    ; stack -1 +2
+  [0x0418] get_loc_check            9    ; stack -0 +1
+  [0x041B] push_atom_value          --    ; stack -0 +1
+  [0x0420] get_loc_check            10    ; stack -0 +1
+  [0x0423] call_method              nargs=3    ; stack -2 +1
+  [0x0426] dup                         ; stack -1 +2
+  [0x0427] put_loc_check            6    ; stack -1 +0
+  [0x042A] drop                        ; stack -1 +0
+  [0x042B] get_loc_check            2    ; stack -0 +1
+  [0x042E] get_field2               GetWidget    ; stack -1 +2
+  [0x0433] get_loc_check            3    ; stack -0 +1
+  [0x0436] if_false8                -> 0x0440    ; stack -1 +0
+  [0x0438] get_var_ref0                ; stack -0 +1
+  [0x0439] get_field                EN_Txt_Season    ; stack -1 +1
+  [0x043E] goto8                    -> 0x0446    ; stack -0 +0
+  [0x0440] get_var_ref0                ; stack -0 +1
+  [0x0441] get_field                EN_Txt_Season01    ; stack -1 +1
+  [0x0446] call_method              nargs=1    ; stack -2 +1
+  [0x0449] put_loc8                 11    ; stack -1 +0
+  [0x044B] get_loc_check            2    ; stack -0 +1
+  [0x044E] get_field2               GetWidget    ; stack -1 +2
+  [0x0453] get_loc_check            3    ; stack -0 +1
+  [0x0456] if_false8                -> 0x0460    ; stack -1 +0
+  [0x0458] get_var_ref0                ; stack -0 +1
+  [0x0459] get_field                EN_Txt_Seasontime    ; stack -1 +1
+  [0x045E] goto8                    -> 0x0466    ; stack -0 +0
+  [0x0460] get_var_ref0                ; stack -0 +1
+  [0x0461] get_field                EN_Txt_Seasontime02    ; stack -1 +1
+  [0x0466] call_method              nargs=1    ; stack -2 +1
+  [0x0469] put_loc8                 12    ; stack -1 +0
+  [0x046B] get_var                  N    ; stack -0 +1
+  [0x0470] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0475] get_field2               SetTextContent    ; stack -1 +2
+  [0x047A] get_loc_check            11    ; stack -0 +1
+  [0x047D] push_atom_value          S    ; stack -0 +1
+  [0x0482] get_field2               concat    ; stack -1 +2
+  [0x0487] get_loc_check            4    ; stack -0 +1
+  [0x048A] call_method              nargs=1    ; stack -2 +1
+  [0x048D] call_method              nargs=2    ; stack -2 +1
+  [0x0490] drop                        ; stack -1 +0
+  [0x0491] get_var                  N    ; stack -0 +1
+  [0x0496] get_field                CUICommonSystem    ; stack -1 +1
+  [0x049B] get_field2               SetTextContent    ; stack -1 +2
+  [0x04A0] get_loc_check            12    ; stack -0 +1
+  [0x04A3] get_loc_check            6    ; stack -0 +1
+  [0x04A6] call_method              nargs=2    ; stack -2 +1
+  [0x04A9] drop                        ; stack -1 +0
+  [0x04AA] get_var                  N    ; stack -0 +1
+  [0x04AF] get_field                CUICommonSystem    ; stack -1 +1
+  [0x04B4] get_field2               SetObjActive    ; stack -1 +2
+  [0x04B9] get_loc_check            2    ; stack -0 +1
+  [0x04BC] get_field2               GetWidget    ; stack -1 +2
+  [0x04C1] get_var_ref0                ; stack -0 +1
+  [0x04C2] get_field                EN_Txt_starNum    ; stack -1 +1
+  [0x04C7] call_method              nargs=1    ; stack -2 +1
+  [0x04CA] push_false                  ; stack -0 +1
+  [0x04CB] call_method              nargs=2    ; stack -2 +1
+  [0x04CE] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=47  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=135  pc2line_len=8
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] enSymbolManagerItemType var_idx=1 kind=0 const
+  ; ----- Bytecode (47 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                m_data    ; stack -1 +1
+  [0x0008] get_field                type    ; stack -1 +1
+  [0x000D] dup                         ; stack -1 +2
+  [0x000E] get_var_ref_check        0    ; stack -0 +1
+  [0x0011] get_field                KING_SYMBOL    ; stack -1 +1
+  [0x0016] strict_eq                   ; stack -2 +1
+  [0x0017] if_false8                -> 0x001D    ; stack -1 +0
+  [0x0019] push_i16                 157    ; stack -0 +1
+  [0x001C] return                      ; stack -1 +0
+  [0x001D] dup                         ; stack -1 +2
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] get_field                HONOR_SYMBOL    ; stack -1 +1
+  [0x0026] strict_eq                   ; stack -2 +1
+  [0x0027] if_false8                -> 0x002D    ; stack -1 +0
+  [0x0029] push_i16                 533    ; stack -0 +1
+  [0x002C] return                      ; stack -1 +0
+  [0x002D] push_0                      ; stack -0 +1
+  [0x002E] return                      ; stack -1 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=147  pc2line_len=3
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function _builtin_0 =====
+  ;   args=0  vars=3  defined_args=0  stack_size=6
+  ;   closure_vars=2  cpool=0  bytecode_len=550  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=176  pc2line_len=10
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] useGoldenBg          scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] total                scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] bqlog                var_idx=2 kind=0 const
+  ;   [ 1] enSymbolManagerItemType var_idx=1 kind=0 const
+  ; ----- Bytecode (550 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0008] get_loc2                    ; stack -0 +1
+  [0x0009] get_field2               UseGoldenBackground    ; stack -1 +2
+  [0x000E] get_loc2                    ; stack -0 +1
+  [0x000F] get_field                m_data    ; stack -1 +1
+  [0x0014] get_field                type    ; stack -1 +1
+  [0x0019] call_method              nargs=1    ; stack -2 +1
+  [0x001C] put_loc0                    ; stack -1 +0
+  [0x001D] get_var                  N    ; stack -0 +1
+  [0x0022] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0027] get_field2               SetObjActive    ; stack -1 +2
+  [0x002C] get_loc2                    ; stack -0 +1
+  [0x002D] get_field                totalBg    ; stack -1 +1
+  [0x0032] get_loc_check            0    ; stack -0 +1
+  [0x0035] lnot                        ; stack -1 +1
+  [0x0036] call_method              nargs=2    ; stack -2 +1
+  [0x0039] drop                        ; stack -1 +0
+  [0x003A] get_var                  N    ; stack -0 +1
+  [0x003F] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0044] get_field2               SetObjActive    ; stack -1 +2
+  [0x0049] get_loc2                    ; stack -0 +1
+  [0x004A] get_field                totalBg2    ; stack -1 +1
+  [0x004F] get_loc_check            0    ; stack -0 +1
+  [0x0052] call_method              nargs=2    ; stack -2 +1
+  [0x0055] drop                        ; stack -1 +0
+  [0x0056] get_var                  N    ; stack -0 +1
+  [0x005B] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0060] get_field2               SetObjActive    ; stack -1 +2
+  [0x0065] get_loc2                    ; stack -0 +1
+  [0x0066] get_field                totalName    ; stack -1 +1
+  [0x006B] get_loc_check            0    ; stack -0 +1
+  [0x006E] lnot                        ; stack -1 +1
+  [0x006F] call_method              nargs=2    ; stack -2 +1
+  [0x0072] drop                        ; stack -1 +0
+  [0x0073] get_var                  N    ; stack -0 +1
+  [0x0078] get_field                CUICommonSystem    ; stack -1 +1
+  [0x007D] get_field2               SetObjActive    ; stack -1 +2
+  [0x0082] get_loc2                    ; stack -0 +1
+  [0x0083] get_field                totalName2    ; stack -1 +1
+  [0x0088] get_loc_check            0    ; stack -0 +1
+  [0x008B] call_method              nargs=2    ; stack -2 +1
+  [0x008E] drop                        ; stack -1 +0
+  [0x008F] get_var                  N    ; stack -0 +1
+  [0x0094] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0099] get_field2               SetObjActive    ; stack -1 +2
+  [0x009E] get_loc2                    ; stack -0 +1
+  [0x009F] get_field                totalNumber    ; stack -1 +1
+  [0x00A4] get_loc_check            0    ; stack -0 +1
+  [0x00A7] lnot                        ; stack -1 +1
+  [0x00A8] call_method              nargs=2    ; stack -2 +1
+  [0x00AB] drop                        ; stack -1 +0
+  [0x00AC] get_var                  N    ; stack -0 +1
+  [0x00B1] get_field                CUICommonSystem    ; stack -1 +1
+  [0x00B6] get_field2               SetObjActive    ; stack -1 +2
+  [0x00BB] get_loc2                    ; stack -0 +1
+  [0x00BC] get_field                totalNumber2    ; stack -1 +1
+  [0x00C1] get_loc_check            0    ; stack -0 +1
+  [0x00C4] call_method              nargs=2    ; stack -2 +1
+  [0x00C7] drop                        ; stack -1 +0
+  [0x00C8] get_var                  N    ; stack -0 +1
+  [0x00CD] get_field                CUICommonSystem    ; stack -1 +1
+  [0x00D2] get_field2               SetObjActive    ; stack -1 +2
+  [0x00D7] get_loc2                    ; stack -0 +1
+  [0x00D8] get_field                totalNumberBg    ; stack -1 +1
+  [0x00DD] push_false                  ; stack -0 +1
+  [0x00DE] call_method              nargs=2    ; stack -2 +1
+  [0x00E1] drop                        ; stack -1 +0
+  [0x00E2] get_var                  N    ; stack -0 +1
+  [0x00E7] get_field                CUICommonSystem    ; stack -1 +1
+  [0x00EC] get_field2               SetObjActive    ; stack -1 +2
+  [0x00F1] get_loc2                    ; stack -0 +1
+  [0x00F2] get_field                totalNumberBg2    ; stack -1 +1
+  [0x00F7] push_false                  ; stack -0 +1
+  [0x00F8] call_method              nargs=2    ; stack -2 +1
+  [0x00FB] drop                        ; stack -1 +0
+  [0x00FC] get_loc2                    ; stack -0 +1
+  [0x00FD] get_field                m_data    ; stack -1 +1
+  [0x0102] get_field                totalCount    ; stack -1 +1
+  [0x0107] put_loc1                    ; stack -1 +0
+  [0x0108] get_var_ref_check        0    ; stack -0 +1
+  [0x010B] get_field                SGameLog    ; stack -1 +1
+  [0x0110] get_field2               info    ; stack -1 +2
+  [0x0115] push_atom_value          CLegalSymbolMgrFormView.RefreshTotalElement total {0}    ; stack -0 +1
+  [0x011A] get_loc_check            1    ; stack -0 +1
+  [0x011D] call_method              nargs=2    ; stack -2 +1
+  [0x0120] drop                        ; stack -1 +0
+  [0x0121] get_var                  N    ; stack -0 +1
+  [0x0126] get_field                CUICommonSystem    ; stack -1 +1
+  [0x012B] get_field2               SetTextContent    ; stack -1 +2
+  [0x0130] get_loc_check            0    ; stack -0 +1
+  [0x0133] if_false8                -> 0x013D    ; stack -1 +0
+  [0x0135] get_loc2                    ; stack -0 +1
+  [0x0136] get_field                totalNumber2    ; stack -1 +1
+  [0x013B] goto8                    -> 0x0143    ; stack -0 +0
+  [0x013D] get_loc2                    ; stack -0 +1
+  [0x013E] get_field                totalNumber    ; stack -1 +1
+  [0x0143] get_loc_check            1    ; stack -0 +1
+  [0x0146] get_field2               toString    ; stack -1 +2
+  [0x014B] call_method              nargs=0    ; stack -2 +1
+  [0x014E] call_method              nargs=2    ; stack -2 +1
+  [0x0151] drop                        ; stack -1 +0
+  [0x0152] get_var                  N    ; stack -0 +1
+  [0x0157] get_field                CUICommonSystem    ; stack -1 +1
+  [0x015C] get_field2               SetTextContentByKey    ; stack -1 +2
+  [0x0161] get_loc_check            0    ; stack -0 +1
+  [0x0164] if_false8                -> 0x016E    ; stack -1 +0
+  [0x0166] get_loc2                    ; stack -0 +1
+  [0x0167] get_field                totalName2    ; stack -1 +1
+  [0x016C] goto8                    -> 0x0174    ; stack -0 +0
+  [0x016E] get_loc2                    ; stack -0 +1
+  [0x016F] get_field                totalName    ; stack -1 +1
+  [0x0174] push_atom_value          SymbolManager_ItemName_    ; stack -0 +1
+  [0x0179] get_field2               concat    ; stack -1 +2
+  [0x017E] get_loc2                    ; stack -0 +1
+  [0x017F] get_field                m_data    ; stack -1 +1
+  [0x0184] get_field                type    ; stack -1 +1
+  [0x0189] call_method              nargs=1    ; stack -2 +1
+  [0x018C] call_method              nargs=2    ; stack -2 +1
+  [0x018F] drop                        ; stack -1 +0
+  [0x0190] get_var                  N    ; stack -0 +1
+  [0x0195] get_field                CUICommonSystem    ; stack -1 +1
+  [0x019A] get_field2               SetObjActive    ; stack -1 +2
+  [0x019F] get_loc2                    ; stack -0 +1
+  [0x01A0] get_field                imgIcon1    ; stack -1 +1
+  [0x01A5] get_field                gameObject    ; stack -1 +1
+  [0x01AA] get_loc2                    ; stack -0 +1
+  [0x01AB] get_field                m_data    ; stack -1 +1
+  [0x01B0] get_field                type    ; stack -1 +1
+  [0x01B5] get_var_ref_check        1    ; stack -0 +1
+  [0x01B8] get_field                KING_SYMBOL    ; stack -1 +1
+  [0x01BD] strict_eq                   ; stack -2 +1
+  [0x01BE] call_method              nargs=2    ; stack -2 +1
+  [0x01C1] drop                        ; stack -1 +0
+  [0x01C2] get_var                  N    ; stack -0 +1
+  [0x01C7] get_field                CUICommonSystem    ; stack -1 +1
+  [0x01CC] get_field2               SetObjActive    ; stack -1 +2
+  [0x01D1] get_loc2                    ; stack -0 +1
+  [0x01D2] get_field                imgIcon2    ; stack -1 +1
+  [0x01D7] get_field                gameObject    ; stack -1 +1
+  [0x01DC] get_loc2                    ; stack -0 +1
+  [0x01DD] get_field                m_data    ; stack -1 +1
+  [0x01E2] get_field                type    ; stack -1 +1
+  [0x01E7] get_var_ref_check        1    ; stack -0 +1
+  [0x01EA] get_field                HONOR_SYMBOL    ; stack -1 +1
+  [0x01EF] strict_eq                   ; stack -2 +1
+  [0x01F0] call_method              nargs=2    ; stack -2 +1
+  [0x01F3] drop                        ; stack -1 +0
+  [0x01F4] get_var                  N    ; stack -0 +1
+  [0x01F9] get_field                CUICommonSystem    ; stack -1 +1
+  [0x01FE] get_field2               SetObjActive    ; stack -1 +2
+  [0x0203] get_loc2                    ; stack -0 +1
+  [0x0204] get_field                imgIcon3    ; stack -1 +1
+  [0x0209] get_field                gameObject    ; stack -1 +1
+  [0x020E] get_loc2                    ; stack -0 +1
+  [0x020F] get_field                m_data    ; stack -1 +1
+  [0x0214] get_field                type    ; stack -1 +1
+  [0x0219] get_var_ref_check        1    ; stack -0 +1
+  [0x021C] get_field                LEGEND_SYMBOL    ; stack -1 +1
+  [0x0221] strict_eq                   ; stack -2 +1
+  [0x0222] call_method              nargs=2    ; stack -2 +1
+  [0x0225] return_undef                ; stack -0 +0
+  ; ===== End Function #11 =====
+
+
+  ; ===== Function #12: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=29  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=183  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (29 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                listContent    ; stack -1 +1
+  [0x0008] get_field2               SetElementAmount    ; stack -1 +2
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_field                m_data    ; stack -1 +1
+  [0x0013] get_field                seasonListData    ; stack -1 +1
+  [0x0018] get_length                  ; stack -1 +1
+  [0x0019] call_method              nargs=1    ; stack -2 +1
+  [0x001C] return_undef                ; stack -0 +0
+  ; ===== End Function #12 =====
+
+
+  ; ===== Function #13: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=11  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=186  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] type                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] enSymbolManagerItemType var_idx=1 kind=0 const
+  ; ----- Bytecode (11 bytes) -----
+  [0x0000] get_arg0                    ; stack -0 +1
+  [0x0001] get_var_ref_check        0    ; stack -0 +1
+  [0x0004] get_field                KING_SYMBOL    ; stack -1 +1
+  [0x0009] strict_neq                  ; stack -2 +1
+  [0x000A] return                      ; stack -1 +0
+  ; ===== End Function #13 =====
+
+
+  ; ===== Function #14: function <eval> =====
+  ;   args=0  vars=6  defined_args=0  stack_size=3
+  ;   closure_vars=7  cpool=13  bytecode_len=169  locals=6
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=40
+  ; ----- Locals / Args (6) -----
+  ;   [ 0] CLegalSymbolSeasonItemData scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ;   [ 2] CLegalSymbolMgrFormViewData scope=4 next=-1 kind=0 const lexical 
+  ;   [ 3] <class_fields_init>  scope=5 next=2 kind=0 const lexical captured
+  ;   [ 4] CLegalSymbolMgrFormView scope=6 next=-1 kind=0 const lexical 
+  ;   [ 5] <class_fields_init>  scope=7 next=4 kind=0 const lexical captured
+  ; ----- Closure Vars (7) -----
+  ;   [ 0] CBusinessViewController var_idx=0 kind=0 const
+  ;   [ 1] enSymbolManagerItemType var_idx=1 kind=0 const
+  ;   [ 2] bqlog                var_idx=2 kind=0 const
+  ;   [ 3] CLegalSymbolSeasonItemData var_idx=0 kind=0 local 
+  ;   [ 4] enListElementSeasonInfoWidgets var_idx=1 kind=0 local 
+  ;   [ 5] CLegalSymbolMgrFormViewData var_idx=2 kind=0 local 
+  ;   [ 6] CLegalSymbolMgrFormView var_idx=3 kind=0 local 
+  ; ----- Constant Pool (13 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ;   c[6] _function_7
+  ;   c[7] _function_8
+  ;   c[8] _function_9
+  ;   c[9] _function_10
+  ;   c[10] _function_11
+  ;   c[11] _function_12
+  ;   c[12] _function_13
+  ; ----- Bytecode (169 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] undefined                   ; stack -0 +1
+  [0x0008] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000B] push_const8              c[0]    ; stack -0 +1
+  [0x000D] define_class             CLegalSymbolSeasonItemData 0    ; stack -2 +2
+  [0x0013] undefined                   ; stack -0 +1
+  [0x0014] put_loc1                    ; stack -1 +0
+  [0x0015] drop                        ; stack -1 +0
+  [0x0016] set_loc0                    ; stack -1 +1
+  [0x0017] close_loc                1    ; stack -0 +0
+  [0x001A] put_var_ref3                ; stack -1 +0
+  [0x001B] fclosure8                c[1]    ; stack -0 +1
+  [0x001D] get_var_ref              4    ; stack -0 +1
+  [0x0020] dup                         ; stack -1 +2
+  [0x0021] if_true8                 -> 0x0028    ; stack -1 +0
+  [0x0023] drop                        ; stack -1 +0
+  [0x0024] object                      ; stack -0 +1
+  [0x0025] set_var_ref              4    ; stack -1 +1
+  [0x0028] call1                       ; stack -1 +1
+  [0x0029] drop                        ; stack -1 +0
+  [0x002A] set_loc_uninitialized    2    ; stack -0 +0
+  [0x002D] undefined                   ; stack -0 +1
+  [0x002E] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0031] push_const8              c[2]    ; stack -0 +1
+  [0x0033] define_class             CLegalSymbolMgrFormViewData 0    ; stack -2 +2
+  [0x0039] undefined                   ; stack -0 +1
+  [0x003A] put_loc3                    ; stack -1 +0
+  [0x003B] drop                        ; stack -1 +0
+  [0x003C] set_loc2                    ; stack -1 +1
+  [0x003D] close_loc                3    ; stack -0 +0
+  [0x0040] put_var_ref              5    ; stack -1 +0
+  [0x0043] set_loc_uninitialized    4    ; stack -0 +0
+  [0x0046] get_var_ref_check        0    ; stack -0 +1
+  [0x0049] set_loc_uninitialized    5    ; stack -0 +0
+  [0x004C] push_const8              c[3]    ; stack -0 +1
+  [0x004E] define_class             CLegalSymbolMgrFormView 1    ; stack -2 +2
+  [0x0054] fclosure8                c[4]    ; stack -0 +1
+  [0x0056] define_method            RefreshUI 0    ; stack -2 +1
+  [0x005C] fclosure8                c[5]    ; stack -0 +1
+  [0x005E] define_method            RefreshListElement 0    ; stack -2 +1
+  [0x0064] fclosure8                c[6]    ; stack -0 +1
+  [0x0066] define_method            RefreshListElementColor 0    ; stack -2 +1
+  [0x006C] fclosure8                c[7]    ; stack -0 +1
+  [0x006E] define_method            RefreshSeasonListElement 0    ; stack -2 +1
+  [0x0074] fclosure8                c[8]    ; stack -0 +1
+  [0x0076] define_method            GetRuleKey 0    ; stack -2 +1
+  [0x007C] fclosure8                c[9]    ; stack -0 +1
+  [0x007E] define_method            RefreshTopPanel 0    ; stack -2 +1
+  [0x0084] fclosure8                c[10]    ; stack -0 +1
+  [0x0086] define_method            RefreshTotalElement 0    ; stack -2 +1
+  [0x008C] fclosure8                c[11]    ; stack -0 +1
+  [0x008E] define_method            RefreshSymbolList 0    ; stack -2 +1
+  [0x0094] fclosure8                c[12]    ; stack -0 +1
+  [0x0096] define_method            UseGoldenBackground 0    ; stack -2 +1
+  [0x009C] undefined                   ; stack -0 +1
+  [0x009D] put_loc8                 5    ; stack -1 +0
+  [0x009F] drop                        ; stack -1 +0
+  [0x00A0] set_loc8                 4    ; stack -1 +1
+  [0x00A2] close_loc                5    ; stack -0 +0
+  [0x00A5] put_var_ref              6    ; stack -1 +0
+  [0x00A8] return_undef                ; stack -0 +0
+  ; ===== End Function #14 =====
+

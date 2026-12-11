@@ -1,0 +1,1452 @@
+.version	5.3
+
+.format	0
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.integer_format	8
+.float_format	8
+.endianness	LITTLE
+
+.op	0	loadnil
+.op	1	loadbool
+.op	2	tforcall
+.op	3	gettabup
+.op	4	call
+.op	5	getupval
+.op	6	setupval
+.op	7	settable
+.op	8	tforloop
+.op	9	setlist
+.op	10	newtable
+.op	11	return
+.op	12	closure
+.op	13	loadkx
+.op	14	loadk
+.op	15	eq
+.op	16	lt
+.op	17	le
+.op	18	move
+.op	19	gettable
+.op	20	jmp
+.op	21	concat
+.op	22	vararg
+.op	23	add
+.op	24	sub
+.op	25	mul
+.op	26	mod
+.op	27	pow
+.op	28	div
+.op	29	idiv
+.op	30	band
+.op	31	bor
+.op	32	bxor
+.op	33	shl
+.op	34	shr
+.op	35	unm
+.op	36	bnot
+.op	37	not
+.op	38	len
+.op	39	settabup
+.op	40	forloop
+.op	41	tailcall
+.op	42	testset
+.op	43	forprep
+.op	44	self
+.op	45	test
+.op	46	extraarg
+
+.function	main
+
+.source	"@Assets/Prefabs/Lua/Kernel/Util/luaSerializer.lua"
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	7
+
+.local	"managerClass"	3	73
+.local	"luaSerializer"	4	73
+.local	"strvalcache"	5	73
+.local	"fcts"	30	73
+.local	"NoNeedSerializeKey"	36	73
+.local	"LuaType2PureDataChecker"	51	73
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"Kernel.Common.Manager"
+.constant	k2	"setmetatable"
+.constant	k3	"__index"
+.constant	k4	"MakeKey"
+.constant	k5	"string"
+.constant	k6	"number"
+.constant	k7	"boolean"
+.constant	k8	"nil"
+.constant	k9	"table"
+.constant	k10	"function"
+.constant	k11	"userdata"
+.constant	k12	"thread"
+.constant	k13	"class"
+.constant	k14	true
+.constant	k15	"super"
+.constant	k16	"__cname"
+.constant	k17	"__module_name"
+.constant	k18	"IsFieldNeedSerialize"
+.constant	k19	"string"
+.constant	k20	"nil"
+.constant	k21	"userdata"
+.constant	k22	"table"
+.constant	k23	"PreProcessDataItem"
+.constant	k24	"PreProcessModuleData"
+.constant	k25	"DumpLua"
+.constant	k26	"DumpGlobalTableItem"
+.constant	k27	"ConcatTable"
+.constant	k28	"CreateLuaObject"
+.constant	k29	"DumpGlobalTable"
+.constant	k30	"DumpGlobalUserData"
+.constant	k31	"DumpSerializeServerData"
+.constant	k32	"Serialize"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "Kernel.Common.Manage" (truncated)
+.line	1	call          r0     2     2
+.line	2	newtable      r1     0     0
+.line	4	newtable      r2     0     0
+.line	6	gettabup      r3    u0    k2 ; k2 = "setmetatable"
+.line	6	move          r4    r2
+.line	6	newtable      r5     0     1
+.line	10	closure       r6    f0
+.line	10	settable      r5    k3    r6 ; k3 = "__index"
+.line	6	call          r3     3     1
+.line	22	closure       r3    f1
+.line	12	settable      r1    k4    r3 ; k4 = "MakeKey"
+.line	24	newtable      r3     0     8
+.line	26	closure       r4    f2
+.line	26	settable      r3    k5    r4 ; k5 = "string"
+.line	27	closure       r4    f3
+.line	27	settable      r3    k6    r4 ; k6 = "number"
+.line	28	closure       r4    f4
+.line	28	settable      r3    k7    r4 ; k7 = "boolean"
+.line	29	closure       r4    f5
+.line	29	settable      r3    k8    r4 ; k8 = "nil"
+.line	70	closure       r4    f6
+.line	70	settable      r3    k9    r4 ; k9 = "table"
+.line	74	closure       r4    f7
+.line	74	settable      r3   k10    r4 ; k10 = "function"
+.line	77	closure       r4    f8
+.line	77	settable      r3   k11    r4 ; k11 = "userdata"
+.line	80	closure       r4    f9
+.line	80	settable      r3   k12    r4 ; k12 = "thread"
+.line	83	newtable      r4     0     5
+.line	83	settable      r4   k13   k14 ; k14 = true
+.line	83	settable      r4   k15   k14 ; k14 = true
+.line	83	settable      r4    k3   k14 ; k14 = true
+.line	83	settable      r4   k16   k14 ; k14 = true
+.line	83	settable      r4   k17   k14 ; k14 = true
+.line	98	closure       r5   f10
+.line	85	settable      r1   k18    r5 ; k18 = "IsFieldNeedSerialize"
+.line	104	newtable      r5     0     6
+.line	106	closure       r6   f11
+.line	106	settable      r5   k19    r6 ; k19 = "string"
+.line	107	closure       r6   f12
+.line	107	settable      r5    k6    r6 ; k6 = "number"
+.line	108	closure       r6   f13
+.line	108	settable      r5    k7    r6 ; k7 = "boolean"
+.line	109	closure       r6   f14
+.line	109	settable      r5   k20    r6 ; k20 = "nil"
+.line	110	closure       r6   f15
+.line	110	settable      r5   k21    r6 ; k21 = "userdata"
+.line	135	closure       r6   f16
+.line	135	settable      r5   k22    r6 ; k22 = "table"
+.line	171	closure       r6   f17
+.line	138	settable      r1   k23    r6 ; k23 = "PreProcessDataItem"
+.line	190	closure       r6   f18
+.line	173	settable      r1   k24    r6 ; k24 = "PreProcessModuleData"
+.line	194	closure       r6   f19
+.line	192	settable      r1   k25    r6 ; k25 = "DumpLua"
+.line	209	closure       r6   f20
+.line	196	settable      r1   k26    r6 ; k26 = "DumpGlobalTableItem"
+.line	217	closure       r6   f21
+.line	211	settable      r1   k27    r6 ; k27 = "ConcatTable"
+.line	229	closure       r6   f22
+.line	220	settable      r1   k28    r6 ; k28 = "CreateLuaObject"
+.line	253	closure       r6   f23
+.line	231	settable      r1   k29    r6 ; k29 = "DumpGlobalTable"
+.line	258	closure       r6   f24
+.line	255	settable      r1   k30    r6 ; k30 = "DumpGlobalUserData"
+.line	278	closure       r6   f25
+.line	260	settable      r1   k31    r6 ; k31 = "DumpSerializeServerD" (truncated)
+.line	308	closure       r6   f26
+.line	280	settable      r1   k32    r6 ; k32 = "Serialize"
+.line	310	return        r1     2
+.line	310	return        r0     1
+
+.function	main/f0
+
+.source	null
+.linedefined	6
+.lastlinedefined	10
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+
+.local	"t"	0	8
+.local	"value"	0	8
+.local	"res"	5	8
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"string"
+.constant	k1	"format"
+.constant	k2	"%q"
+
+.line	7	gettabup      r2    u0    k0 ; k0 = "string"
+.line	7	gettable      r2    r2    k1 ; k1 = "format"
+.line	7	loadk         r3    k2 ; k2 = "%q"
+.line	7	move          r4    r1
+.line	7	call          r2     3     2
+.line	8	settable      r0    r1    r2
+.line	9	return        r2     2
+.line	10	return        r0     1
+
+.function	main/f1
+
+.source	null
+.linedefined	12
+.lastlinedefined	22
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+
+.local	"key"	0	24
+.local	"allTable2IDMap"	0	24
+.local	"s"	1	24
+.local	"keyType"	4	24
+
+.upvalue	"_ENV"	0	false
+.upvalue	"luaSerializer"	1	true
+
+.constant	k0	"type"
+.constant	k1	"string"
+.constant	k2	"match"
+.constant	k3	"^[_%a][_%w]*$"
+.constant	k4	"="
+.constant	k5	"["
+.constant	k6	"DumpLua"
+.constant	k7	"]="
+
+.line	13	loadnil       r2     0
+.line	14	gettabup      r3    u0    k0 ; k0 = "type"
+.line	14	move          r4    r0
+.line	14	call          r3     2     2
+.line	15	eq             0    r3    k1 ; k1 = "string"
+.line	15	jmp            0   l16
+.line	15	self          r4    r0    k2 ; k2 = "match"
+.line	15	loadk         r6    k3 ; k3 = "^[_%a][_%w]*$"
+.line	15	call          r4     3     2
+.line	15	test          r4     0
+.line	15	jmp            0   l16
+.line	16	move          r4    r0
+.line	16	loadk         r5    k4 ; k4 = "="
+.line	16	concat        r2    r4    r5
+.line	16	jmp            0   l23
+.label	l16
+.line	18	loadk         r4    k5 ; k5 = "["
+.line	18	gettabup      r5    u1    k6 ; k6 = "DumpLua"
+.line	18	move          r6    r0
+.line	18	move          r7    r1
+.line	18	call          r5     3     2
+.line	18	loadk         r6    k7 ; k7 = "]="
+.line	18	concat        r2    r4    r6
+.label	l23
+.line	21	return        r2     2
+.line	22	return        r0     1
+
+.function	main/f2
+
+.source	null
+.linedefined	26
+.lastlinedefined	26
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+
+.local	"value"	0	3
+
+.upvalue	"strvalcache"	2	true
+
+.line	26	gettabup      r1    u0    r0
+.line	26	return        r1     2
+.line	26	return        r0     1
+
+.function	main/f3
+
+.source	null
+.linedefined	27
+.lastlinedefined	27
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+
+.local	"value"	0	2
+
+.line	27	return        r0     2
+.line	27	return        r0     1
+
+.function	main/f4
+
+.source	null
+.linedefined	28
+.lastlinedefined	28
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+
+.local	"value"	0	5
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"tostring"
+
+.line	28	gettabup      r1    u0    k0 ; k0 = "tostring"
+.line	28	move          r2    r0
+.line	28	tailcall      r1     2
+.line	28	return        r1     0
+.line	28	return        r0     1
+
+.function	main/f5
+
+.source	null
+.linedefined	29
+.lastlinedefined	29
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+
+.local	"value"	0	3
+
+.constant	k0	"nil"
+
+.line	29	loadk         r1    k0 ; k0 = "nil"
+.line	29	return        r1     2
+.line	29	return        r0     1
+
+.function	main/f6
+
+.source	null
+.linedefined	31
+.lastlinedefined	70
+.numparams	2
+.is_vararg	0
+.maxstacksize	16
+
+.local	"value"	0	78
+.local	"allTable2IDMap"	0	78
+.local	"tableID"	1	78
+.local	"numidx"	4	70
+.local	"out"	5	70
+.local	"isClass"	6	70
+.local	"moduleName"	9	17
+.local	"(for generator)"	23	57
+.local	"(for state)"	23	57
+.local	"(for control)"	23	57
+.local	"key"	24	55
+.local	"val"	24	55
+.local	"str"	36	55
+
+.upvalue	"_ENV"	0	false
+.upvalue	"luaSerializer"	1	true
+
+.constant	k0	nil
+.constant	k1	1
+.constant	k2	"class"
+.constant	k3	"__module_name"
+.constant	k4	"string"
+.constant	k5	"format"
+.constant	k6	"ConcatTable(CreateLuaObject(\"%s\"),"
+.constant	k7	"{"
+.constant	k8	"pairs"
+.constant	k9	"IsFieldNeedSerialize"
+.constant	k10	"DumpLua"
+.constant	k11	"MakeKey"
+.constant	k12	","
+.constant	k13	"}"
+.constant	k14	")"
+.constant	k15	"table"
+.constant	k16	"concat"
+.constant	k17	"gd[%d]"
+
+.line	32	gettable      r2    r1    r0
+.line	33	eq             0    r2    k0 ; k0 = nil
+.line	33	jmp            0   l72
+.line	34	loadk         r3    k1 ; k1 = 1
+.line	35	newtable      r4     0     0
+.line	37	gettable      r5    r0    k2 ; k2 = "class"
+.line	39	test          r5     0
+.line	39	jmp            0   l18
+.line	40	gettable      r6    r0    k3 ; k3 = "__module_name"
+.line	41	len           r7    r4
+.line	41	add           r7    r7    k1 ; k1 = 1
+.line	41	gettabup      r8    u0    k4 ; k4 = "string"
+.line	41	gettable      r8    r8    k5 ; k5 = "format"
+.line	41	loadk         r9    k6 ; k6 = "ConcatTable(CreateLu" (truncated)
+.line	41	move         r10    r6
+.line	41	call          r8     3     2
+.line	41	settable      r4    r7    r8
+.label	l18
+.line	44	len           r6    r4
+.line	44	add           r6    r6    k1 ; k1 = 1
+.line	44	settable      r4    r6    k7 ; k7 = "{"
+.line	45	gettabup      r6    u0    k8 ; k8 = "pairs"
+.line	45	move          r7    r0
+.line	45	call          r6     2     4
+.line	45	jmp            0   l56
+.label	l25
+.line	46	test          r5     0
+.line	46	jmp            0   l33
+.line	46	gettabup     r11    u1    k9 ; k9 = "IsFieldNeedSerialize"
+.line	46	move         r12    r9
+.line	46	move         r13   r10
+.line	46	call         r11     3     2
+.line	46	test         r11     0
+.line	46	jmp            0   l56
+.label	l33
+.line	47	gettabup     r11    u1   k10 ; k10 = "DumpLua"
+.line	47	move         r12   r10
+.line	47	move         r13    r1
+.line	47	call         r11     3     2
+.line	48	eq             1   r11    k0 ; k0 = nil
+.line	48	jmp            0   l56
+.line	49	eq             0    r9    r3
+.line	49	jmp            0   l43
+.line	50	add           r3    r3    k1 ; k1 = 1
+.line	50	jmp            0   l50
+.label	l43
+.line	52	len          r12    r4
+.line	52	add          r12   r12    k1 ; k1 = 1
+.line	52	gettabup     r13    u1   k11 ; k11 = "MakeKey"
+.line	52	move         r14    r9
+.line	52	move         r15    r1
+.line	52	call         r13     3     2
+.line	52	settable      r4   r12   r13
+.label	l50
+.line	55	len          r12    r4
+.line	55	add          r12   r12    k1 ; k1 = 1
+.line	55	move         r13   r11
+.line	55	loadk        r14   k12 ; k12 = ","
+.line	55	concat       r13   r13   r14
+.line	55	settable      r4   r12   r13
+.label	l56
+.line	45	tforcall      r6     2
+.line	45	tforloop      r8   l25
+.line	62	len           r6    r4
+.line	62	add           r6    r6    k1 ; k1 = 1
+.line	62	settable      r4    r6   k13 ; k13 = "}"
+.line	63	test          r5     0
+.line	63	jmp            0   l66
+.line	64	len           r6    r4
+.line	64	add           r6    r6    k1 ; k1 = 1
+.line	64	settable      r4    r6   k14 ; k14 = ")"
+.label	l66
+.line	66	gettabup      r6    u0   k15 ; k15 = "table"
+.line	66	gettable      r6    r6   k16 ; k16 = "concat"
+.line	66	move          r7    r4
+.line	66	tailcall      r6     2
+.line	66	return        r6     0
+.line	66	jmp            0   l78
+.label	l72
+.line	68	gettabup      r3    u0    k4 ; k4 = "string"
+.line	68	gettable      r3    r3    k5 ; k5 = "format"
+.line	68	loadk         r4   k17 ; k17 = "gd[%d]"
+.line	68	move          r5    r2
+.line	68	tailcall      r3     3
+.line	68	return        r3     0
+.label	l78
+.line	70	return        r0     1
+
+.function	main/f7
+
+.source	null
+.linedefined	72
+.lastlinedefined	74
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.constant	k0	"nil"
+
+.line	73	loadk         r0    k0 ; k0 = "nil"
+.line	73	return        r0     2
+.line	74	return        r0     1
+
+.function	main/f8
+
+.source	null
+.linedefined	75
+.lastlinedefined	77
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+
+.local	"value"	0	3
+.local	"allTable2IDMap"	0	3
+
+.line	76	loadnil       r2     0
+.line	76	return        r2     2
+.line	77	return        r0     1
+
+.function	main/f9
+
+.source	null
+.linedefined	78
+.lastlinedefined	80
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.constant	k0	"nil"
+
+.line	79	loadk         r0    k0 ; k0 = "nil"
+.line	79	return        r0     2
+.line	80	return        r0     1
+
+.function	main/f10
+
+.source	null
+.linedefined	85
+.lastlinedefined	98
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+
+.local	"key"	0	24
+.local	"value"	0	24
+.local	"valueType"	3	24
+
+.upvalue	"_ENV"	0	false
+.upvalue	"NoNeedSerializeKey"	4	true
+
+.constant	k0	"type"
+.constant	k1	"function"
+.constant	k2	"thread"
+.constant	k3	"userdata"
+.constant	k4	"N"
+.constant	k5	"LuaFEvent"
+.constant	k6	"IsLuaFEvent"
+
+.line	88	gettabup      r2    u0    k0 ; k0 = "type"
+.line	88	move          r3    r1
+.line	88	call          r2     2     2
+.line	90	gettabup      r3    u1    r0
+.line	90	test          r3     1
+.line	90	jmp            0   l20
+.line	90	eq             1    r2    k1 ; k1 = "function"
+.line	90	jmp            0   l20
+.line	90	eq             1    r2    k2 ; k2 = "thread"
+.line	90	jmp            0   l20
+.line	91	eq             0    r2    k3 ; k3 = "userdata"
+.line	91	jmp            0   l22
+.line	91	gettabup      r3    u0    k4 ; k4 = "N"
+.line	91	gettable      r3    r3    k5 ; k5 = "LuaFEvent"
+.line	91	gettable      r3    r3    k6 ; k6 = "IsLuaFEvent"
+.line	91	move          r4    r1
+.line	91	call          r3     2     2
+.line	91	test          r3     0
+.line	91	jmp            0   l22
+.label	l20
+.line	93	loadbool      r3     0     0
+.line	93	return        r3     2
+.label	l22
+.line	97	loadbool      r3     1     0
+.line	97	return        r3     2
+.line	98	return        r0     1
+
+.function	main/f11
+
+.source	null
+.linedefined	106
+.lastlinedefined	106
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.line	106	loadbool      r0     1     0
+.line	106	return        r0     2
+.line	106	return        r0     1
+
+.function	main/f12
+
+.source	null
+.linedefined	107
+.lastlinedefined	107
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.line	107	loadbool      r0     1     0
+.line	107	return        r0     2
+.line	107	return        r0     1
+
+.function	main/f13
+
+.source	null
+.linedefined	108
+.lastlinedefined	108
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.line	108	loadbool      r0     1     0
+.line	108	return        r0     2
+.line	108	return        r0     1
+
+.function	main/f14
+
+.source	null
+.linedefined	109
+.lastlinedefined	109
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.line	109	loadbool      r0     1     0
+.line	109	return        r0     2
+.line	109	return        r0     1
+
+.function	main/f15
+
+.source	null
+.linedefined	110
+.lastlinedefined	110
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.line	110	loadbool      r0     0     0
+.line	110	return        r0     2
+.line	110	return        r0     1
+
+.function	main/f16
+
+.source	null
+.linedefined	111
+.lastlinedefined	135
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+
+.local	"tableChecked"	0	40
+.local	"t"	0	40
+.local	"isClass"	6	40
+
+.upvalue	"managerClass"	0	true
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"class"
+.constant	k1	"IsSubClassOf"
+.constant	k2	"print_err"
+.constant	k3	L"LuaType2PureDataChecker data is manager class"
+.constant	k4	"__module_name"
+.constant	k5	L"LuaType2PureDataChecker lua class do not has module name"
+.constant	k6	"getmetatable"
+.constant	k7	L"LuaType2PureDataChecker data has metatable"
+
+.line	112	gettable      r2    r0    r1
+.line	112	test          r2     0
+.line	112	jmp            0    l6
+.line	113	loadbool      r2     1     0
+.line	113	return        r2     2
+.label	l6
+.line	116	gettable      r2    r1    k0 ; k0 = "class"
+.line	118	test          r2     0
+.line	118	jmp            0   l28
+.line	119	gettable      r3    r1    k1 ; k1 = "IsSubClassOf"
+.line	119	getupval      r4    u0
+.line	119	call          r3     2     2
+.line	119	test          r3     0
+.line	119	jmp            0   l19
+.line	120	gettabup      r3    u1    k2 ; k2 = "print_err"
+.line	120	loadk         r4    k3 ; k3 = L"LuaType2PureDataChec" (truncated)
+.line	120	call          r3     2     1
+.line	121	loadbool      r3     0     0
+.line	121	return        r3     2
+.label	l19
+.line	123	gettable      r3    r1    k4 ; k4 = "__module_name"
+.line	123	test          r3     1
+.line	123	jmp            0   l38
+.line	124	gettabup      r3    u1    k2 ; k2 = "print_err"
+.line	124	loadk         r4    k5 ; k5 = L"LuaType2PureDataChec" (truncated)
+.line	124	call          r3     2     1
+.line	125	loadbool      r3     0     0
+.line	125	return        r3     2
+.line	126	jmp            0   l38
+.label	l28
+.line	128	gettabup      r3    u1    k6 ; k6 = "getmetatable"
+.line	128	move          r4    r1
+.line	128	call          r3     2     2
+.line	128	test          r3     0
+.line	128	jmp            0   l38
+.line	129	gettabup      r3    u1    k2 ; k2 = "print_err"
+.line	129	loadk         r4    k7 ; k7 = L"LuaType2PureDataChec" (truncated)
+.line	129	call          r3     2     1
+.line	130	loadbool      r3     0     0
+.line	130	return        r3     2
+.label	l38
+.line	134	loadbool      r3     1     0
+.line	134	return        r3     2
+.line	135	return        r0     1
+
+.function	main/f17
+
+.source	null
+.linedefined	138
+.lastlinedefined	171
+.numparams	4
+.is_vararg	0
+.maxstacksize	16
+
+.local	"dataItem"	0	70
+.local	"allTableArray"	0	70
+.local	"allTable2IDMap"	0	70
+.local	"allTableCountMap"	0	70
+.local	"dataType"	3	70
+.local	"checker"	4	70
+.local	"(for generator)"	29	56
+.local	"(for state)"	29	56
+.local	"(for control)"	29	56
+.local	"key"	30	54
+.local	"value"	30	54
+
+.upvalue	"_ENV"	0	false
+.upvalue	"LuaType2PureDataChecker"	5	true
+.upvalue	"luaSerializer"	1	true
+
+.constant	k0	"type"
+.constant	k1	"print_err"
+.constant	k2	L"luaSerializer.PreProcessDataItem unknown dataType"
+.constant	k3	"table"
+.constant	k4	nil
+.constant	k5	true
+.constant	k6	"pairs"
+.constant	k7	"IsFieldNeedSerialize"
+.constant	k8	"PreProcessDataItem"
+.constant	k9	"insert"
+
+.line	139	gettabup      r4    u0    k0 ; k0 = "type"
+.line	139	move          r5    r0
+.line	139	call          r4     2     2
+.line	141	gettabup      r5    u1    r4
+.line	142	test          r5     0
+.line	142	jmp            0   l16
+.line	143	move          r6    r5
+.line	143	move          r7    r3
+.line	143	move          r8    r0
+.line	143	call          r6     3     2
+.line	143	test          r6     1
+.line	143	jmp            0   l21
+.line	144	loadbool      r6     0     0
+.line	144	return        r6     2
+.line	145	jmp            0   l21
+.label	l16
+.line	147	gettabup      r6    u0    k1 ; k1 = "print_err"
+.line	147	loadk         r7    k2 ; k2 = L"luaSerializer.PrePro" (truncated)
+.line	147	call          r6     2     1
+.line	148	loadbool      r6     0     0
+.line	148	return        r6     2
+.label	l21
+.line	151	eq             0    r4    k3 ; k3 = "table"
+.line	151	jmp            0   l68
+.line	152	gettable      r6    r3    r0
+.line	152	eq             0    r6    k4 ; k4 = nil
+.line	152	jmp            0   l58
+.line	153	settable      r3    r0    k5 ; k5 = true
+.line	154	gettabup      r6    u0    k6 ; k6 = "pairs"
+.line	154	move          r7    r0
+.line	154	call          r6     2     4
+.line	154	jmp            0   l55
+.label	l31
+.line	155	gettabup     r11    u2    k7 ; k7 = "IsFieldNeedSerialize"
+.line	155	move         r12    r9
+.line	155	move         r13   r10
+.line	155	call         r11     3     2
+.line	155	test         r11     0
+.line	155	jmp            0   l55
+.line	156	gettabup     r11    u2    k8 ; k8 = "PreProcessDataItem"
+.line	156	move         r12    r9
+.line	156	move         r13    r1
+.line	156	move         r14    r2
+.line	156	move         r15    r3
+.line	156	call         r11     5     2
+.line	156	test         r11     0
+.line	156	jmp            0   l53
+.line	157	gettabup     r11    u2    k8 ; k8 = "PreProcessDataItem"
+.line	157	move         r12   r10
+.line	157	move         r13    r1
+.line	157	move         r14    r2
+.line	157	move         r15    r3
+.line	157	call         r11     5     2
+.line	157	test         r11     1
+.line	157	jmp            0   l55
+.label	l53
+.line	158	loadbool     r11     0     0
+.line	158	return       r11     2
+.label	l55
+.line	154	tforcall      r6     2
+.line	154	tforloop      r8   l31
+.line	161	jmp            0   l68
+.label	l58
+.line	163	gettable      r6    r2    r0
+.line	163	eq             0    r6    k4 ; k4 = nil
+.line	163	jmp            0   l68
+.line	164	gettabup      r6    u0    k3 ; k3 = "table"
+.line	164	gettable      r6    r6    k9 ; k9 = "insert"
+.line	164	move          r7    r1
+.line	164	move          r8    r0
+.line	164	call          r6     3     1
+.line	165	len           r6    r1
+.line	165	settable      r2    r0    r6
+.label	l68
+.line	170	loadbool      r6     1     0
+.line	170	return        r6     2
+.line	171	return        r0     1
+
+.function	main/f18
+
+.source	null
+.linedefined	173
+.lastlinedefined	190
+.numparams	5
+.is_vararg	0
+.maxstacksize	18
+
+.local	"moduleName"	0	47
+.local	"needSerializeData"	0	47
+.local	"allTableArray"	0	47
+.local	"allTable2IDMap"	0	47
+.local	"allTableCountMap"	0	47
+.local	"errors"	1	47
+.local	"isSerializable"	2	47
+.local	"module"	5	47
+.local	"(for generator)"	8	43
+.local	"(for state)"	8	43
+.local	"(for control)"	8	43
+.local	"key"	9	41
+.local	"value"	9	41
+
+.upvalue	"_ENV"	0	false
+.upvalue	"luaSerializer"	1	true
+
+.constant	k0	""
+.constant	k1	"require"
+.constant	k2	"pairs"
+.constant	k3	"IsFieldNeedSerialize"
+.constant	k4	"PreProcessDataItem"
+.constant	k5	"string"
+.constant	k6	"format"
+.constant	k7	L"module:%s field:%s does not match serialization rule\n"
+
+.line	174	loadk         r5    k0 ; k0 = ""
+.line	175	loadbool      r6     1     0
+.line	176	gettabup      r7    u0    k1 ; k1 = "require"
+.line	176	move          r8    r0
+.line	176	call          r7     2     2
+.line	177	gettabup      r8    u0    k2 ; k2 = "pairs"
+.line	177	move          r9    r7
+.line	177	call          r8     2     4
+.line	177	jmp            0   l42
+.label	l10
+.line	178	gettabup     r13    u1    k3 ; k3 = "IsFieldNeedSerialize"
+.line	178	move         r14   r11
+.line	178	move         r15   r12
+.line	178	call         r13     3     2
+.line	178	test         r13     0
+.line	178	jmp            0   l42
+.line	179	gettabup     r13    u1    k4 ; k4 = "PreProcessDataItem"
+.line	179	move         r14   r11
+.line	179	move         r15    r2
+.line	179	move         r16    r3
+.line	179	move         r17    r4
+.line	179	call         r13     5     2
+.line	179	test         r13     0
+.line	179	jmp            0   l32
+.line	180	gettabup     r13    u1    k4 ; k4 = "PreProcessDataItem"
+.line	180	move         r14   r12
+.line	180	move         r15    r2
+.line	180	move         r16    r3
+.line	180	move         r17    r4
+.line	180	call         r13     5     2
+.line	180	test         r13     1
+.line	180	jmp            0   l41
+.label	l32
+.line	181	loadbool      r6     0     0
+.line	182	move         r13    r5
+.line	182	gettabup     r14    u0    k5 ; k5 = "string"
+.line	182	gettable     r14   r14    k6 ; k6 = "format"
+.line	182	loadk        r15    k7 ; k7 = L"module:%s field:%s d" (truncated)
+.line	182	move         r16    r0
+.line	182	move         r17   r11
+.line	182	call         r14     4     2
+.line	182	concat        r5   r13   r14
+.label	l41
+.line	185	settable      r1   r11   r12
+.label	l42
+.line	177	tforcall      r8     2
+.line	177	tforloop     r10   l10
+.line	189	move          r8    r6
+.line	189	move          r9    r5
+.line	189	return        r8     3
+.line	190	return        r0     1
+
+.function	main/f19
+
+.source	null
+.linedefined	192
+.lastlinedefined	194
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+
+.local	"value"	0	9
+.local	"allTable2IDMap"	0	9
+
+.upvalue	"fcts"	3	true
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"type"
+
+.line	193	gettabup      r2    u1    k0 ; k0 = "type"
+.line	193	move          r3    r0
+.line	193	call          r2     2     2
+.line	193	gettabup      r2    u0    r2
+.line	193	move          r3    r0
+.line	193	move          r4    r1
+.line	193	tailcall      r2     3
+.line	193	return        r2     0
+.line	194	return        r0     1
+
+.function	main/f20
+
+.source	null
+.linedefined	196
+.lastlinedefined	209
+.numparams	2
+.is_vararg	0
+.maxstacksize	16
+
+.local	"tableValue"	0	43
+.local	"allTable2IDMap"	0	43
+.local	"result"	1	43
+.local	"isClass"	2	43
+.local	"(for generator)"	8	34
+.local	"(for state)"	8	34
+.local	"(for control)"	8	34
+.local	"key"	9	32
+.local	"value"	9	32
+
+.upvalue	"_ENV"	0	false
+.upvalue	"luaSerializer"	1	true
+
+.constant	k0	"class"
+.constant	k1	1
+.constant	k2	"{"
+.constant	k3	"pairs"
+.constant	k4	"IsFieldNeedSerialize"
+.constant	k5	"string"
+.constant	k6	"format"
+.constant	k7	"%s %s,"
+.constant	k8	"MakeKey"
+.constant	k9	"DumpLua"
+.constant	k10	"}"
+.constant	k11	"table"
+.constant	k12	"concat"
+
+.line	197	newtable      r2     0     0
+.line	198	gettable      r3    r0    k0 ; k0 = "class"
+.line	199	len           r4    r2
+.line	199	add           r4    r4    k1 ; k1 = 1
+.line	199	settable      r2    r4    k2 ; k2 = "{"
+.line	200	gettabup      r4    u0    k3 ; k3 = "pairs"
+.line	200	move          r5    r0
+.line	200	call          r4     2     4
+.line	200	jmp            0   l33
+.label	l10
+.line	201	test          r3     0
+.line	201	jmp            0   l18
+.line	201	gettabup      r9    u1    k4 ; k4 = "IsFieldNeedSerialize"
+.line	201	move         r10    r7
+.line	201	move         r11    r8
+.line	201	call          r9     3     2
+.line	201	test          r9     0
+.line	201	jmp            0   l33
+.label	l18
+.line	202	len           r9    r2
+.line	202	add           r9    r9    k1 ; k1 = 1
+.line	202	gettabup     r10    u0    k5 ; k5 = "string"
+.line	202	gettable     r10   r10    k6 ; k6 = "format"
+.line	202	loadk        r11    k7 ; k7 = "%s %s,"
+.line	202	gettabup     r12    u1    k8 ; k8 = "MakeKey"
+.line	202	move         r13    r7
+.line	202	move         r14    r1
+.line	202	call         r12     3     2
+.line	202	gettabup     r13    u1    k9 ; k9 = "DumpLua"
+.line	202	move         r14    r8
+.line	202	move         r15    r1
+.line	202	call         r13     3     0
+.line	202	call         r10     0     2
+.line	202	settable      r2    r9   r10
+.label	l33
+.line	200	tforcall      r4     2
+.line	200	tforloop      r6   l10
+.line	206	len           r4    r2
+.line	206	add           r4    r4    k1 ; k1 = 1
+.line	206	settable      r2    r4   k10 ; k10 = "}"
+.line	208	gettabup      r4    u0   k11 ; k11 = "table"
+.line	208	gettable      r4    r4   k12 ; k12 = "concat"
+.line	208	move          r5    r2
+.line	208	tailcall      r4     2
+.line	208	return        r4     0
+.line	209	return        r0     1
+
+.function	main/f21
+
+.source	null
+.linedefined	211
+.lastlinedefined	217
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+
+.local	"table1"	0	9
+.local	"table2"	0	9
+.local	"(for generator)"	3	7
+.local	"(for state)"	3	7
+.local	"(for control)"	3	7
+.local	"key"	4	5
+.local	"value"	4	5
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"pairs"
+
+.line	212	gettabup      r2    u0    k0 ; k0 = "pairs"
+.line	212	move          r3    r1
+.line	212	call          r2     2     4
+.line	212	jmp            0    l6
+.label	l5
+.line	213	settable      r0    r5    r6
+.label	l6
+.line	212	tforcall      r2     2
+.line	212	tforloop      r4    l5
+.line	216	return        r0     2
+.line	217	return        r0     1
+
+.function	main/f22
+
+.source	null
+.linedefined	220
+.lastlinedefined	229
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+
+.local	"moduleName"	0	19
+.local	"target"	0	19
+.local	"cls"	7	19
+.local	"result"	11	19
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"require"
+.constant	k1	"setmetatable"
+.constant	k2	"class"
+.constant	k3	"__OnDeserialized"
+
+.line	221	test          r1     1
+.line	221	jmp            0    l5
+.line	221	newtable      r2     0     0
+.line	221	move          r1    r2
+.label	l5
+.line	222	gettabup      r2    u0    k0 ; k0 = "require"
+.line	222	move          r3    r0
+.line	222	call          r2     2     2
+.line	223	gettabup      r3    u0    k1 ; k1 = "setmetatable"
+.line	223	move          r4    r1
+.line	223	move          r5    r2
+.line	223	call          r3     3     2
+.line	224	settable      r3    k2    r2 ; k2 = "class"
+.line	225	gettable      r4    r3    k3 ; k3 = "__OnDeserialized"
+.line	225	test          r4     0
+.line	225	jmp            0   l18
+.line	226	self          r4    r3    k3 ; k3 = "__OnDeserialized"
+.line	226	call          r4     2     1
+.label	l18
+.line	228	return        r3     2
+.line	229	return        r0     1
+
+.function	main/f23
+
+.source	null
+.linedefined	231
+.lastlinedefined	253
+.numparams	2
+.is_vararg	0
+.maxstacksize	17
+
+.local	"allTableArray"	0	66
+.local	"allTable2IDMap"	0	66
+.local	"result"	1	66
+.local	"(for index)"	16	21
+.local	"(for limit)"	16	21
+.local	"(for step)"	16	21
+.local	"i"	17	20
+.local	"(for generator)"	27	60
+.local	"(for state)"	27	60
+.local	"(for control)"	27	60
+.local	"index"	28	58
+.local	"value"	28	58
+.local	"moduleName"	32	45
+
+.upvalue	"_ENV"	0	false
+.upvalue	"luaSerializer"	1	true
+
+.constant	k0	1
+.constant	k1	L"local luaSerializer = require\"Kernel.Util.luaSerializer\"\n"
+.constant	k2	L"local ConcatTable = luaSerializer.ConcatTable\n"
+.constant	k3	L"local CreateLuaObject = luaSerializer.CreateLuaObject\n"
+.constant	k4	"local gd = {"
+.constant	k5	"{},"
+.constant	k6	"}\n"
+.constant	k7	"ipairs"
+.constant	k8	"class"
+.constant	k9	"__module_name"
+.constant	k10	"string"
+.constant	k11	"format"
+.constant	k12	L"ConcatTable(CreateLuaObject(\"%s\", gd[%d]), %s)\n"
+.constant	k13	"DumpGlobalTableItem"
+.constant	k14	"ConcatTable(gd[%d],%s)\n"
+.constant	k15	"table"
+.constant	k16	"concat"
+
+.line	232	newtable      r2     0     0
+.line	233	len           r3    r2
+.line	233	add           r3    r3    k0 ; k0 = 1
+.line	233	settable      r2    r3    k1 ; k1 = L"local luaSerializer " (truncated)
+.line	234	len           r3    r2
+.line	234	add           r3    r3    k0 ; k0 = 1
+.line	234	settable      r2    r3    k2 ; k2 = L"local ConcatTable = " (truncated)
+.line	235	len           r3    r2
+.line	235	add           r3    r3    k0 ; k0 = 1
+.line	235	settable      r2    r3    k3 ; k3 = L"local CreateLuaObjec" (truncated)
+.line	236	len           r3    r2
+.line	236	add           r3    r3    k0 ; k0 = 1
+.line	236	settable      r2    r3    k4 ; k4 = "local gd = {"
+.line	237	loadk         r3    k0 ; k0 = 1
+.line	237	len           r4    r0
+.line	237	loadk         r5    k0 ; k0 = 1
+.line	237	forprep       r3   l21
+.label	l18
+.line	238	len           r7    r2
+.line	238	add           r7    r7    k0 ; k0 = 1
+.line	238	settable      r2    r7    k5 ; k5 = "{},"
+.label	l21
+.line	237	forloop       r3   l18
+.line	240	len           r3    r2
+.line	240	add           r3    r3    k0 ; k0 = 1
+.line	240	settable      r2    r3    k6 ; k6 = "}\n"
+.line	242	gettabup      r3    u0    k7 ; k7 = "ipairs"
+.line	242	move          r4    r0
+.line	242	call          r3     2     4
+.line	242	jmp            0   l59
+.label	l29
+.line	243	gettable      r8    r7    k8 ; k8 = "class"
+.line	243	test          r8     0
+.line	243	jmp            0   l47
+.line	245	gettable      r8    r7    k9 ; k9 = "__module_name"
+.line	246	len           r9    r2
+.line	246	add           r9    r9    k0 ; k0 = 1
+.line	246	gettabup     r10    u0   k10 ; k10 = "string"
+.line	246	gettable     r10   r10   k11 ; k11 = "format"
+.line	246	loadk        r11   k12 ; k12 = L"ConcatTable(CreateLu" (truncated)
+.line	246	move         r12    r8
+.line	246	move         r13    r6
+.line	246	gettabup     r14    u1   k13 ; k13 = "DumpGlobalTableItem"
+.line	246	move         r15    r7
+.line	246	move         r16    r1
+.line	246	call         r14     3     0
+.line	246	call         r10     0     2
+.line	246	settable      r2    r9   r10
+.line	246	jmp            0   l59
+.label	l47
+.line	248	len           r8    r2
+.line	248	add           r8    r8    k0 ; k0 = 1
+.line	248	gettabup      r9    u0   k10 ; k10 = "string"
+.line	248	gettable      r9    r9   k11 ; k11 = "format"
+.line	248	loadk        r10   k14 ; k14 = "ConcatTable(gd[%d],%" (truncated)
+.line	248	move         r11    r6
+.line	248	gettabup     r12    u1   k13 ; k13 = "DumpGlobalTableItem"
+.line	248	move         r13    r7
+.line	248	move         r14    r1
+.line	248	call         r12     3     0
+.line	248	call          r9     0     2
+.line	248	settable      r2    r8    r9
+.label	l59
+.line	242	tforcall      r3     2
+.line	242	tforloop      r5   l29
+.line	252	gettabup      r3    u0   k15 ; k15 = "table"
+.line	252	gettable      r3    r3   k16 ; k16 = "concat"
+.line	252	move          r4    r2
+.line	252	tailcall      r3     2
+.line	252	return        r3     0
+.line	253	return        r0     1
+
+.function	main/f24
+
+.source	null
+.linedefined	255
+.lastlinedefined	258
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.local	"result"	1	3
+
+.constant	k0	L"local userDataList = CS.Assets.LuaAdapter.LuaRoot:GetInstance():GetCachedUserDataList()\n"
+
+.line	256	loadk         r0    k0 ; k0 = L"local userDataList =" (truncated)
+.line	257	return        r0     2
+.line	258	return        r0     1
+
+.function	main/f25
+
+.source	null
+.linedefined	260
+.lastlinedefined	278
+.numparams	2
+.is_vararg	0
+.maxstacksize	19
+
+.local	"serializeServerData"	0	55
+.local	"allUserDataArray"	0	55
+.local	"result"	1	55
+.local	"(for generator)"	7	46
+.local	"(for state)"	7	46
+.local	"(for control)"	7	46
+.local	"field"	8	44
+.local	"data"	8	44
+.local	"(for generator)"	21	41
+.local	"(for state)"	21	41
+.local	"(for control)"	21	41
+.local	"key"	22	39
+.local	"value"	22	39
+
+.upvalue	"_ENV"	0	false
+.upvalue	"luaSerializer"	1	true
+
+.constant	k0	1
+.constant	k1	"local serializeServerData={\n"
+.constant	k2	"pairs"
+.constant	k3	"MakeKey"
+.constant	k4	"{"
+.constant	k5	"table"
+.constant	k6	"insert"
+.constant	k7	"string"
+.constant	k8	"format"
+.constant	k9	"%suserDataList[%d],"
+.constant	k10	"},\n"
+.constant	k11	"}\n"
+.constant	k12	"concat"
+
+.line	261	newtable      r2     0     0
+.line	262	len           r3    r2
+.line	262	add           r3    r3    k0 ; k0 = 1
+.line	262	settable      r2    r3    k1 ; k1 = "local serializeServe" (truncated)
+.line	263	gettabup      r3    u0    k2 ; k2 = "pairs"
+.line	263	move          r4    r0
+.line	263	call          r3     2     4
+.line	263	jmp            0   l45
+.label	l9
+.line	264	len           r8    r2
+.line	264	add           r8    r8    k0 ; k0 = 1
+.line	264	gettabup      r9    u1    k3 ; k3 = "MakeKey"
+.line	264	move         r10    r6
+.line	264	newtable     r11     0     0
+.line	264	call          r9     3     2
+.line	264	settable      r2    r8    r9
+.line	266	len           r8    r2
+.line	266	add           r8    r8    k0 ; k0 = 1
+.line	266	settable      r2    r8    k4 ; k4 = "{"
+.line	267	gettabup      r8    u0    k2 ; k2 = "pairs"
+.line	267	move          r9    r7
+.line	267	call          r8     2     4
+.line	267	jmp            0   l40
+.label	l23
+.line	268	gettabup     r13    u0    k5 ; k5 = "table"
+.line	268	gettable     r13   r13    k6 ; k6 = "insert"
+.line	268	move         r14    r1
+.line	268	move         r15   r12
+.line	268	call         r13     3     1
+.line	269	len          r13    r2
+.line	269	add          r13   r13    k0 ; k0 = 1
+.line	269	gettabup     r14    u0    k7 ; k7 = "string"
+.line	269	gettable     r14   r14    k8 ; k8 = "format"
+.line	269	loadk        r15    k9 ; k9 = "%suserDataList[%d],"
+.line	269	gettabup     r16    u1    k3 ; k3 = "MakeKey"
+.line	269	move         r17   r11
+.line	269	newtable     r18     0     0
+.line	269	call         r16     3     2
+.line	269	len          r17    r1
+.line	269	call         r14     4     2
+.line	269	settable      r2   r13   r14
+.label	l40
+.line	267	tforcall      r8     2
+.line	267	tforloop     r10   l23
+.line	272	len           r8    r2
+.line	272	add           r8    r8    k0 ; k0 = 1
+.line	272	settable      r2    r8   k10 ; k10 = "},\n"
+.label	l45
+.line	263	tforcall      r3     2
+.line	263	tforloop      r5    l9
+.line	275	len           r3    r2
+.line	275	add           r3    r3    k0 ; k0 = 1
+.line	275	settable      r2    r3   k11 ; k11 = "}\n"
+.line	277	gettabup      r3    u0    k5 ; k5 = "table"
+.line	277	gettable      r3    r3   k12 ; k12 = "concat"
+.line	277	move          r4    r2
+.line	277	tailcall      r3     2
+.line	277	return        r3     0
+.line	278	return        r0     1
+
+.function	main/f26
+
+.source	null
+.linedefined	280
+.lastlinedefined	308
+.numparams	5
+.is_vararg	0
+.maxstacksize	11
+
+.local	"serializeTable"	0	95
+.local	"serializeServerData"	0	95
+.local	"allTableArray"	0	95
+.local	"allTable2IDMap"	0	95
+.local	"allTableCountMap"	0	95
+.local	"result"	1	95
+.local	"allUserDataArray"	62	95
+.local	"resultStr"	86	95
+
+.upvalue	"_ENV"	0	false
+.upvalue	"luaSerializer"	1	true
+
+.constant	k0	"CS"
+.constant	k1	"LoadingProfiler"
+.constant	k2	"BeginSampleWrapper"
+.constant	k3	"DumpGlobalUserData"
+.constant	k4	1
+.constant	k5	"EndSampleWrapper"
+.constant	k6	"DumpGlobalTable"
+.constant	k7	"DumpLua"
+.constant	k8	"local serializedSystemData="
+.constant	k9	"\n"
+.constant	k10	"DumpSerializeServerData"
+.constant	k11	L"return serializedSystemData, serializeServerData"
+.constant	k12	"ConcatResult"
+.constant	k13	"table"
+.constant	k14	"concat"
+
+.line	281	newtable      r5     0     0
+.line	283	gettabup      r6    u0    k0 ; k0 = "CS"
+.line	283	gettable      r6    r6    k1 ; k1 = "LoadingProfiler"
+.line	283	gettable      r6    r6    k2 ; k2 = "BeginSampleWrapper"
+.line	283	loadk         r7    k3 ; k3 = "DumpGlobalUserData"
+.line	283	call          r6     2     1
+.line	284	len           r6    r5
+.line	284	add           r6    r6    k4 ; k4 = 1
+.line	284	gettabup      r7    u1    k3 ; k3 = "DumpGlobalUserData"
+.line	284	call          r7     1     2
+.line	284	settable      r5    r6    r7
+.line	285	gettabup      r6    u0    k0 ; k0 = "CS"
+.line	285	gettable      r6    r6    k1 ; k1 = "LoadingProfiler"
+.line	285	gettable      r6    r6    k5 ; k5 = "EndSampleWrapper"
+.line	285	loadk         r7    k3 ; k3 = "DumpGlobalUserData"
+.line	285	call          r6     2     1
+.line	287	gettabup      r6    u0    k0 ; k0 = "CS"
+.line	287	gettable      r6    r6    k1 ; k1 = "LoadingProfiler"
+.line	287	gettable      r6    r6    k2 ; k2 = "BeginSampleWrapper"
+.line	287	loadk         r7    k6 ; k6 = "DumpGlobalTable"
+.line	287	call          r6     2     1
+.line	288	len           r6    r5
+.line	288	add           r6    r6    k4 ; k4 = 1
+.line	288	gettabup      r7    u1    k6 ; k6 = "DumpGlobalTable"
+.line	288	move          r8    r2
+.line	288	move          r9    r3
+.line	288	call          r7     3     2
+.line	288	settable      r5    r6    r7
+.line	289	gettabup      r6    u0    k0 ; k0 = "CS"
+.line	289	gettable      r6    r6    k1 ; k1 = "LoadingProfiler"
+.line	289	gettable      r6    r6    k5 ; k5 = "EndSampleWrapper"
+.line	289	loadk         r7    k6 ; k6 = "DumpGlobalTable"
+.line	289	call          r6     2     1
+.line	291	gettabup      r6    u0    k0 ; k0 = "CS"
+.line	291	gettable      r6    r6    k1 ; k1 = "LoadingProfiler"
+.line	291	gettable      r6    r6    k2 ; k2 = "BeginSampleWrapper"
+.line	291	loadk         r7    k7 ; k7 = "DumpLua"
+.line	291	call          r6     2     1
+.line	292	len           r6    r5
+.line	292	add           r6    r6    k4 ; k4 = 1
+.line	292	settable      r5    r6    k8 ; k8 = "local serializedSyst" (truncated)
+.line	293	len           r6    r5
+.line	293	add           r6    r6    k4 ; k4 = 1
+.line	293	gettabup      r7    u1    k7 ; k7 = "DumpLua"
+.line	293	move          r8    r0
+.line	293	move          r9    r3
+.line	293	call          r7     3     2
+.line	293	settable      r5    r6    r7
+.line	294	len           r6    r5
+.line	294	add           r6    r6    k4 ; k4 = 1
+.line	294	settable      r5    r6    k9 ; k9 = "\n"
+.line	295	gettabup      r6    u0    k0 ; k0 = "CS"
+.line	295	gettable      r6    r6    k1 ; k1 = "LoadingProfiler"
+.line	295	gettable      r6    r6    k5 ; k5 = "EndSampleWrapper"
+.line	295	loadk         r7    k7 ; k7 = "DumpLua"
+.line	295	call          r6     2     1
+.line	297	gettabup      r6    u0    k0 ; k0 = "CS"
+.line	297	gettable      r6    r6    k1 ; k1 = "LoadingProfiler"
+.line	297	gettable      r6    r6    k2 ; k2 = "BeginSampleWrapper"
+.line	297	loadk         r7   k10 ; k10 = "DumpSerializeServerD" (truncated)
+.line	297	call          r6     2     1
+.line	298	newtable      r6     0     0
+.line	299	len           r7    r5
+.line	299	add           r7    r7    k4 ; k4 = 1
+.line	299	gettabup      r8    u1   k10 ; k10 = "DumpSerializeServerD" (truncated)
+.line	299	move          r9    r1
+.line	299	move         r10    r6
+.line	299	call          r8     3     2
+.line	299	settable      r5    r7    r8
+.line	300	gettabup      r7    u0    k0 ; k0 = "CS"
+.line	300	gettable      r7    r7    k1 ; k1 = "LoadingProfiler"
+.line	300	gettable      r7    r7    k5 ; k5 = "EndSampleWrapper"
+.line	300	loadk         r8   k10 ; k10 = "DumpSerializeServerD" (truncated)
+.line	300	call          r7     2     1
+.line	302	len           r7    r5
+.line	302	add           r7    r7    k4 ; k4 = 1
+.line	302	settable      r5    r7   k11 ; k11 = L"return serializedSys" (truncated)
+.line	304	gettabup      r7    u0    k0 ; k0 = "CS"
+.line	304	gettable      r7    r7    k1 ; k1 = "LoadingProfiler"
+.line	304	gettable      r7    r7    k2 ; k2 = "BeginSampleWrapper"
+.line	304	loadk         r8   k12 ; k12 = "ConcatResult"
+.line	304	call          r7     2     1
+.line	305	gettabup      r7    u0   k13 ; k13 = "table"
+.line	305	gettable      r7    r7   k14 ; k14 = "concat"
+.line	305	move          r8    r5
+.line	305	call          r7     2     2
+.line	306	gettabup      r8    u0    k0 ; k0 = "CS"
+.line	306	gettable      r8    r8    k1 ; k1 = "LoadingProfiler"
+.line	306	gettable      r8    r8    k5 ; k5 = "EndSampleWrapper"
+.line	306	loadk         r9   k12 ; k12 = "ConcatResult"
+.line	306	call          r8     2     1
+.line	307	move          r8    r7
+.line	307	move          r9    r6
+.line	307	return        r8     3
+.line	308	return        r0     1
+

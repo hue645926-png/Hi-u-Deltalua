@@ -1,0 +1,204 @@
+# HeroSkin_4 · VM 36 · tên vai trò tổng hợp: BuildLoginGui
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00036
+
+.handler kind=0 type=T0014 try=L00001:L00094 body=L00094:L00097
+L00000:
+    StackSpace     locals=6 stack=5
+L00001:
+    CallExtern     E0099 argc=0  # XLua.LuaEnv Assets.LuaAdapter.LuaRoot::get_LuaEnv()
+L00002:
+    Stloc          0
+L00003:
+    Ldloc          0
+L00004:
+    Ldnull         0
+L00005:
+    Ceq            0
+L00006:
+    Ldc_I4         0
+L00007:
+    Ceq            0
+L00008:
+    Stloc          4
+L00009:
+    Ldloc          4
+L00010:
+    Brtrue         L00013
+L00011:
+    Br             L00097
+L00012:
+    Nop            0
+L00013:
+    Ldarg          0
+L00014:
+    Call           M00034 argc=1  # EscapeLuaString
+L00015:
+    Stloc          1
+L00016:
+    Ldarg          1
+L00017:
+    Call           M00034 argc=1  # EscapeLuaString
+L00018:
+    Stloc          2
+L00019:
+    Ldc_I4         10
+L00020:
+    Newarr         T0006  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00021:
+    Stloc          5
+L00022:
+    Ldloc          5
+L00023:
+    Ldc_I4         0
+L00024:
+    Ldstr          S00122  # "local function _kr_open_gui() local okG,errG=pcall(function() local CS=_G.CS; if not CS then error('no CS') end; local ue=CS.UnityEngine; local ui=ue and ue.UI; local uic=CS.Assets and CS.Assets.Scripts and CS.Assets.Sc
+L00025:
+    Stelem_Ref     0
+L00026:
+    Ldloc          5
+L00027:
+    Ldc_I4         1
+L00028:
+    Ldloc          2
+L00029:
+    Stelem_Ref     0
+L00030:
+    Ldloc          5
+L00031:
+    Ldc_I4         2
+L00032:
+    Ldstr          S00123  # "'; local busy=false; local phT=mkT(inR,'PH',curKey=='' and 'Nhập mã mới (VD: NVH-XXXX-XXXX-XXXX)' or '',30,Col(0.42,0.50,0.62,0.9),ue.TextAnchor.MiddleLeft,false); phT.supportRichText=false; local txT=mkT(inR,'TX',curKe
+L00033:
+    Stelem_Ref     0
+L00034:
+    Ldloc          5
+L00035:
+    Ldc_I4         3
+L00036:
+    Ldarg          0
+L00037:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00038:
+    Brtrue         L00041
+L00039:
+    Ldstr          S00124  # "Col(0.30,0.09,0.12,0.78)"
+L00040:
+    Br             L00042
+L00041:
+    Ldstr          S00125  # "Col(0.08,0.12,0.19,0.75)"
+L00042:
+    Stelem_Ref     0
+L00043:
+    Ldloc          5
+L00044:
+    Ldc_I4         4
+L00045:
+    Ldstr          S00126  # "; local stT=mkT(stR,'StT','"
+L00046:
+    Stelem_Ref     0
+L00047:
+    Ldloc          5
+L00048:
+    Ldc_I4         5
+L00049:
+    Ldloc          1
+L00050:
+    Stelem_Ref     0
+L00051:
+    Ldloc          5
+L00052:
+    Ldc_I4         6
+L00053:
+    Ldstr          S00127  # "',26,"
+L00054:
+    Stelem_Ref     0
+L00055:
+    Ldloc          5
+L00056:
+    Ldc_I4         7
+L00057:
+    Ldarg          0
+L00058:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00059:
+    Brtrue         L00062
+L00060:
+    Ldstr          S00128  # "Col(1.0,0.52,0.55,1)"
+L00061:
+    Br             L00063
+L00062:
+    Ldstr          S00129  # "Col(0.68,0.80,0.92,1)"
+L00063:
+    Stelem_Ref     0
+L00064:
+    Ldloc          5
+L00065:
+    Ldc_I4         8
+L00066:
+    Ldstr          S00130  # ",ue.TextAnchor.MiddleLeft,false); if stT.text=='' then stT.text='Đăng nhập bằng key NVHMOD; phiên được kiểm tra trực tuyến.'; end; local okBtn,oR=mkR(cR,'Act',0.04,0.10,0.56,0.245); local oI=okBtn:AddComponent(tImg); oI
+L00067:
+    Stelem_Ref     0
+L00068:
+    Ldloc          5
+L00069:
+    Ldc_I4         9
+L00070:
+    Ldarg          2
+L00071:
+    Ldc_I4         0
+L00072:
+    Bgt            L00075
+L00073:
+    Ldstr          S00131  # "_kr_open_gui()"
+L00074:
+    Br             L00080
+L00075:
+    Ldstr          S00132  # "local _sched=false; pcall(function() local n=rawget(_G,'N'); local cs=_G.CS; local tm=(n and n.OLDSYS_CTimerManager and (n.OLDSYS_CTimerManager.instance or (n.OLDSYS_CTimerManager.GetInstance and n.OLDSYS_CTimerManager.
+L00076:
+    Ldarga         2
+L00077:
+    CallExtern     E0043 argc=1  # System.String System.Int32::ToString()
+L00078:
+    Ldstr          S00133  # ",1,function() _kr_open_gui() end); _sched=true; end end); if not _sched then _kr_open_gui() end"
+L00079:
+    CallExtern     E0045 argc=3  # System.String System.String::Concat(System.String, System.String, System.String)
+L00080:
+    Stelem_Ref     0
+L00081:
+    Ldloc          5
+L00082:
+    CallExtern     E0046 argc=1  # System.String System.String::Concat(System.String[])
+L00083:
+    Stloc          3
+L00084:
+    Ldloc          0
+L00085:
+    CallExtern     E0012 argc=0  # System.Text.Encoding System.Text.Encoding::get_UTF8()
+L00086:
+    Ldloc          3
+L00087:
+    CallExtern     E0024 argc=2  # System.Byte[] System.Text.Encoding::GetBytes(System.String)
+L00088:
+    Ldstr          S00134  # "@ui_gui"
+L00089:
+    Ldnull         0
+L00090:
+    CallExtern     E0101 argc=4  # System.Object[] XLua.LuaEnv::DoString(System.Byte[], System.String, XLua.LuaTable)
+L00091:
+    Pop            0
+L00092:
+    Br             L00097
+L00093:
+    Nop            0
+L00094:
+    Pop            0
+L00095:
+    Br             L00097
+L00096:
+    Nop            0
+L00097:
+    Ret            0
+L00098:
+.end

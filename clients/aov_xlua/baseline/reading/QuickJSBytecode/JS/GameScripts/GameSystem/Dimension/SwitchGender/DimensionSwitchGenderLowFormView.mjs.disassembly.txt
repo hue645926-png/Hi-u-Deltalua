@@ -1,0 +1,750 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/Dimension/SwitchGender/DimensionSwitchGenderLowFormView.mjs.qjbc
+; Size: 2997 bytes (2997 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "./DimensionSwitchGenderBaseFormView.mjs"
+; Exports:
+;   export DimensionSwitchGenderLowFormViewData;
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=1  vars=3  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=50  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=3  pc2line_len=1
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] a                    scope=0 next=0 kind=0 
+  ;   [ 1] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 2] new.target           scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (50 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0009] check_ctor                  ; stack -0 +0
+  [0x000A] rest                     0    ; stack -0 +1
+  [0x000D] put_arg0                    ; stack -1 +0
+  [0x000E] get_loc0                    ; stack -0 +1
+  [0x000F] get_super                   ; stack -1 +1
+  [0x0010] get_loc1                    ; stack -0 +1
+  [0x0011] array_from               nargs=0    ; stack -0 +1
+  [0x0014] push_0                      ; stack -0 +1
+  [0x0015] get_arg0                    ; stack -0 +1
+  [0x0016] append                      ; stack -3 +2
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] apply                    1    ; stack -3 +1
+  [0x001B] dup                         ; stack -1 +2
+  [0x001C] put_loc_check_init       2    ; stack -1 +0
+  [0x001F] get_var_ref_check        0    ; stack -0 +1
+  [0x0022] dup                         ; stack -1 +2
+  [0x0023] if_false8                -> 0x002C    ; stack -1 +0
+  [0x0025] get_loc_check            2    ; stack -0 +1
+  [0x0028] swap                        ; stack -2 +2
+  [0x0029] call_method              nargs=0    ; stack -2 +1
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] drop                        ; stack -1 +0
+  [0x002E] get_loc_check            2    ; stack -0 +1
+  [0x0031] return                      ; stack -1 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=229  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=6  pc2line_len=13
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 1] new.target           scope=0 next=0 kind=0 
+  ;   [ 2] arguments            scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=3 kind=0 local const
+  ; ----- Bytecode (229 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc2                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc2                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       3    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            3    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            3    ; stack -0 +1
+  [0x0030] get_var                  N    ; stack -0 +1
+  [0x0035] get_field                UI_BINDING    ; stack -1 +1
+  [0x003A] put_field                panelGender    ; stack -2 +0
+  [0x003F] get_loc_check            3    ; stack -0 +1
+  [0x0042] get_var                  N    ; stack -0 +1
+  [0x0047] get_field                UI_BINDING    ; stack -1 +1
+  [0x004C] put_field                panelBase    ; stack -2 +0
+  [0x0051] get_loc_check            3    ; stack -0 +1
+  [0x0054] get_var                  N    ; stack -0 +1
+  [0x0059] get_field                UI_BINDING    ; stack -1 +1
+  [0x005E] put_field                confirmBtn    ; stack -2 +0
+  [0x0063] get_loc_check            3    ; stack -0 +1
+  [0x0066] get_var                  N    ; stack -0 +1
+  [0x006B] get_field                UI_BINDING    ; stack -1 +1
+  [0x0070] put_field                skinList    ; stack -2 +0
+  [0x0075] get_loc_check            3    ; stack -0 +1
+  [0x0078] get_var                  N    ; stack -0 +1
+  [0x007D] get_field                UI_BINDING    ; stack -1 +1
+  [0x0082] put_field                step1Gender0    ; stack -2 +0
+  [0x0087] get_loc_check            3    ; stack -0 +1
+  [0x008A] get_var                  N    ; stack -0 +1
+  [0x008F] get_field                UI_BINDING    ; stack -1 +1
+  [0x0094] put_field                step1Gender1    ; stack -2 +0
+  [0x0099] get_loc_check            3    ; stack -0 +1
+  [0x009C] get_var                  N    ; stack -0 +1
+  [0x00A1] get_field                UI_BINDING    ; stack -1 +1
+  [0x00A6] put_field                skinColorPreview    ; stack -2 +0
+  [0x00AB] get_loc_check            3    ; stack -0 +1
+  [0x00AE] get_var                  N    ; stack -0 +1
+  [0x00B3] get_field                UI_BINDING    ; stack -1 +1
+  [0x00B8] put_field                formAnimationScript    ; stack -2 +0
+  [0x00BD] get_loc_check            3    ; stack -0 +1
+  [0x00C0] get_var                  N    ; stack -0 +1
+  [0x00C5] get_field                UI_BINDING    ; stack -1 +1
+  [0x00CA] put_field                siwtchGenderHint    ; stack -2 +0
+  [0x00CF] get_loc_check            3    ; stack -0 +1
+  [0x00D2] get_var                  N    ; stack -0 +1
+  [0x00D7] get_field                UI_BINDING    ; stack -1 +1
+  [0x00DC] put_field                disableBtn    ; stack -2 +0
+  [0x00E1] get_loc_check            3    ; stack -0 +1
+  [0x00E4] return                      ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=54  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=1  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=21  pc2line_len=4
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ;   [ 1] <home_object>        scope=0 next=0 kind=0 
+  ; ----- Bytecode (54 bytes) -----
+  [0x0000] special_object           4    ; stack -0 +1
+  [0x0002] put_loc1                    ; stack -1 +0
+  [0x0003] push_this                   ; stack -0 +1
+  [0x0004] put_loc0                    ; stack -1 +0
+  [0x0005] get_loc0                    ; stack -0 +1
+  [0x0006] get_loc1                    ; stack -0 +1
+  [0x0007] get_super                   ; stack -1 +1
+  [0x0008] push_atom_value          DoBusinessInit    ; stack -0 +1
+  [0x000D] get_array_el                ; stack -2 +1
+  [0x000E] call_method              nargs=0    ; stack -2 +1
+  [0x0011] drop                        ; stack -1 +0
+  [0x0012] get_loc0                    ; stack -0 +1
+  [0x0013] get_field2               SetGenderChangeListener    ; stack -1 +2
+  [0x0018] get_loc0                    ; stack -0 +1
+  [0x0019] get_field                OnGenderChange    ; stack -1 +1
+  [0x001E] get_field2               bind    ; stack -1 +2
+  [0x0023] get_loc0                    ; stack -0 +1
+  [0x0024] call_method              nargs=1    ; stack -2 +1
+  [0x0027] call_method              nargs=1    ; stack -2 +1
+  [0x002A] drop                        ; stack -1 +0
+  [0x002B] get_loc0                    ; stack -0 +1
+  [0x002C] get_field2               InitSuperComponent    ; stack -1 +2
+  [0x0031] get_loc0                    ; stack -0 +1
+  [0x0032] call_method              nargs=1    ; stack -2 +1
+  [0x0035] return_undef                ; stack -0 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=10  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=28  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] value                scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] callback             var_idx=0 kind=0 local arg 
+  ; ----- Bytecode (10 bytes) -----
+  [0x0000] get_var_ref0                ; stack -0 +1
+  [0x0001] get_arg0                    ; stack -0 +1
+  [0x0002] if_false8                -> 0x0007    ; stack -1 +0
+  [0x0004] push_2                      ; stack -0 +1
+  [0x0005] goto8                    -> 0x0008    ; stack -0 +0
+  [0x0007] push_1                      ; stack -0 +1
+  [0x0008] call1                       ; stack -1 +1
+  [0x0009] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=1  bytecode_len=44  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=26  pc2line_len=4
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] callback             scope=0 next=0 kind=0 captured
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[16] _function_4
+  ; ----- Bytecode (44 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                step1Gender0    ; stack -1 +1
+  [0x0008] get_field                onValueChanged    ; stack -1 +1
+  [0x000D] get_field2               RemoveAllListeners    ; stack -1 +2
+  [0x0012] call_method              nargs=0    ; stack -2 +1
+  [0x0015] drop                        ; stack -1 +0
+  [0x0016] get_loc0                    ; stack -0 +1
+  [0x0017] get_field                step1Gender1    ; stack -1 +1
+  [0x001C] get_field                onValueChanged    ; stack -1 +1
+  [0x0021] get_field2               AddListener    ; stack -1 +2
+  [0x0026] fclosure8                c[16]    ; stack -0 +1
+  [0x0028] call_method              nargs=1    ; stack -2 +1
+  [0x002B] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=55  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=32  pc2line_len=6
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] data                 scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (55 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                m_data    ; stack -1 +1
+  [0x000B] put_loc0                    ; stack -1 +0
+  [0x000C] get_loc_check            0    ; stack -0 +1
+  [0x000F] lnot                        ; stack -1 +1
+  [0x0010] if_false8                -> 0x0013    ; stack -1 +0
+  [0x0012] return_undef                ; stack -0 +0
+  [0x0013] get_loc1                    ; stack -0 +1
+  [0x0014] get_field2               RefreshStep    ; stack -1 +2
+  [0x0019] call_method              nargs=0    ; stack -2 +1
+  [0x001C] drop                        ; stack -1 +0
+  [0x001D] get_loc1                    ; stack -0 +1
+  [0x001E] get_field2               RefreshSkinList    ; stack -1 +2
+  [0x0023] get_loc1                    ; stack -0 +1
+  [0x0024] get_field                m_data    ; stack -1 +1
+  [0x0029] get_field                ChangeData    ; stack -1 +1
+  [0x002E] get_field                skinColorID    ; stack -1 +1
+  [0x0033] call_method              nargs=1    ; stack -2 +1
+  [0x0036] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=63  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=40  pc2line_len=9
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] data                 scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (63 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                m_data    ; stack -1 +1
+  [0x000B] put_loc0                    ; stack -1 +0
+  [0x000C] get_loc_check            0    ; stack -0 +1
+  [0x000F] lnot                        ; stack -1 +1
+  [0x0010] if_false8                -> 0x0013    ; stack -1 +0
+  [0x0012] return_undef                ; stack -0 +0
+  [0x0013] get_loc1                    ; stack -0 +1
+  [0x0014] get_field2               ResetAllPanels    ; stack -1 +2
+  [0x0019] call_method              nargs=0    ; stack -2 +1
+  [0x001C] drop                        ; stack -1 +0
+  [0x001D] get_loc_check            0    ; stack -0 +1
+  [0x0020] get_field                curStep    ; stack -1 +1
+  [0x0025] push_0                      ; stack -0 +1
+  [0x0026] strict_eq                   ; stack -2 +1
+  [0x0027] if_false8                -> 0x0034    ; stack -1 +0
+  [0x0029] get_loc1                    ; stack -0 +1
+  [0x002A] get_field2               HandleGenderState    ; stack -1 +2
+  [0x002F] call_method              nargs=0    ; stack -2 +1
+  [0x0032] drop                        ; stack -1 +0
+  [0x0033] return_undef                ; stack -0 +0
+  [0x0034] get_loc1                    ; stack -0 +1
+  [0x0035] get_field2               HandleBaseState    ; stack -1 +2
+  [0x003A] call_method              nargs=0    ; stack -2 +1
+  [0x003D] drop                        ; stack -1 +0
+  [0x003E] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=44  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=55  pc2line_len=3
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (44 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                panelGender    ; stack -1 +1
+  [0x0008] get_field                gameObject    ; stack -1 +1
+  [0x000D] get_field2               CustomSetActive    ; stack -1 +2
+  [0x0012] push_false                  ; stack -0 +1
+  [0x0013] call_method              nargs=1    ; stack -2 +1
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] get_loc0                    ; stack -0 +1
+  [0x0018] get_field                panelBase    ; stack -1 +1
+  [0x001D] get_field                gameObject    ; stack -1 +1
+  [0x0022] get_field2               CustomSetActive    ; stack -1 +2
+  [0x0027] push_false                  ; stack -0 +1
+  [0x0028] call_method              nargs=1    ; stack -2 +1
+  [0x002B] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=33  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=59  pc2line_len=3
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (33 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                panelGender    ; stack -1 +1
+  [0x0008] get_field                gameObject    ; stack -1 +1
+  [0x000D] get_field2               CustomSetActive    ; stack -1 +2
+  [0x0012] push_true                   ; stack -0 +1
+  [0x0013] call_method              nargs=1    ; stack -2 +1
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] get_loc0                    ; stack -0 +1
+  [0x0018] get_field2               RefreshGender    ; stack -1 +2
+  [0x001D] call_method              nargs=0    ; stack -2 +1
+  [0x0020] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=0  vars=3  defined_args=0  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=63  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=63  pc2line_len=6
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] data                 scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] isFemaleOn           scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (63 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0008] get_loc2                    ; stack -0 +1
+  [0x0009] get_field                m_data    ; stack -1 +1
+  [0x000E] put_loc0                    ; stack -1 +0
+  [0x000F] get_loc_check            0    ; stack -0 +1
+  [0x0012] lnot                        ; stack -1 +1
+  [0x0013] if_false8                -> 0x0016    ; stack -1 +0
+  [0x0015] return_undef                ; stack -0 +0
+  [0x0016] get_loc_check            0    ; stack -0 +1
+  [0x0019] get_field                ChangeData    ; stack -1 +1
+  [0x001E] get_field                gender    ; stack -1 +1
+  [0x0023] push_1                      ; stack -0 +1
+  [0x0024] strict_neq                  ; stack -2 +1
+  [0x0025] put_loc1                    ; stack -1 +0
+  [0x0026] get_loc2                    ; stack -0 +1
+  [0x0027] get_field2               RefreshGenderList    ; stack -1 +2
+  [0x002C] get_loc2                    ; stack -0 +1
+  [0x002D] get_field                step1Gender0    ; stack -1 +1
+  [0x0032] get_loc2                    ; stack -0 +1
+  [0x0033] get_field                step1Gender1    ; stack -1 +1
+  [0x0038] get_loc_check            1    ; stack -0 +1
+  [0x003B] call_method              nargs=3    ; stack -2 +1
+  [0x003E] return_undef                ; stack -0 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function _builtin_0 =====
+  ;   args=3  vars=2  defined_args=3  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=54  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=72  pc2line_len=7
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] gender0              scope=0 next=0 kind=0 
+  ;   [ 1] gender1              scope=0 next=0 kind=0 
+  ;   [ 2] isFemale             scope=0 next=0 kind=0 
+  ;   [ 3] isFemaleOn           scope=1 next=-1 kind=0 const lexical 
+  ;   [ 4] isMaleOn             scope=1 next=0 kind=0 const lexical 
+  ; ----- Bytecode (54 bytes) -----
+  [0x0000] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0003] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0006] get_arg2                    ; stack -0 +1
+  [0x0007] put_loc0                    ; stack -1 +0
+  [0x0008] get_arg2                    ; stack -0 +1
+  [0x0009] lnot                        ; stack -1 +1
+  [0x000A] put_loc1                    ; stack -1 +0
+  [0x000B] get_arg0                    ; stack -0 +1
+  [0x000C] get_field                isOn    ; stack -1 +1
+  [0x0011] get_loc_check            1    ; stack -0 +1
+  [0x0014] strict_neq                  ; stack -2 +1
+  [0x0015] if_false8                -> 0x0020    ; stack -1 +0
+  [0x0017] get_arg0                    ; stack -0 +1
+  [0x0018] get_loc_check            1    ; stack -0 +1
+  [0x001B] put_field                isOn    ; stack -2 +0
+  [0x0020] get_arg1                    ; stack -0 +1
+  [0x0021] get_field                isOn    ; stack -1 +1
+  [0x0026] get_loc_check            0    ; stack -0 +1
+  [0x0029] strict_neq                  ; stack -2 +1
+  [0x002A] if_false8                -> 0x0035    ; stack -1 +0
+  [0x002C] get_arg1                    ; stack -0 +1
+  [0x002D] get_loc_check            0    ; stack -0 +1
+  [0x0030] put_field                isOn    ; stack -2 +0
+  [0x0035] return_undef                ; stack -0 +0
+  ; ===== End Function #11 =====
+
+
+  ; ===== Function #12: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=33  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=82  pc2line_len=3
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (33 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                panelBase    ; stack -1 +1
+  [0x0008] get_field                gameObject    ; stack -1 +1
+  [0x000D] get_field2               CustomSetActive    ; stack -1 +2
+  [0x0012] push_true                   ; stack -0 +1
+  [0x0013] call_method              nargs=1    ; stack -2 +1
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] get_loc0                    ; stack -0 +1
+  [0x0018] get_field2               RefreshBase    ; stack -1 +2
+  [0x001D] call_method              nargs=0    ; stack -2 +1
+  [0x0020] return_undef                ; stack -0 +0
+  ; ===== End Function #12 =====
+
+
+  ; ===== Function #13: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=39  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=86  pc2line_len=6
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] data                 scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (39 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                m_data    ; stack -1 +1
+  [0x000B] put_loc0                    ; stack -1 +0
+  [0x000C] get_loc_check            0    ; stack -0 +1
+  [0x000F] lnot                        ; stack -1 +1
+  [0x0010] if_false8                -> 0x0013    ; stack -1 +0
+  [0x0012] return_undef                ; stack -0 +0
+  [0x0013] get_loc1                    ; stack -0 +1
+  [0x0014] get_field2               Refresh2DPreview    ; stack -1 +2
+  [0x0019] call_method              nargs=0    ; stack -2 +1
+  [0x001C] drop                        ; stack -1 +0
+  [0x001D] get_loc1                    ; stack -0 +1
+  [0x001E] get_field2               RefreshSwitchGenderBtn    ; stack -1 +2
+  [0x0023] call_method              nargs=0    ; stack -2 +1
+  [0x0026] return_undef                ; stack -0 +0
+  ; ===== End Function #13 =====
+
+
+  ; ===== Function #14: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=7
+  ;   closure_vars=0  cpool=0  bytecode_len=79  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=94  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (79 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var                  N    ; stack -0 +1
+  [0x0007] get_field                CUICommonSystem    ; stack -1 +1
+  [0x000C] get_field2               SetObjImage    ; stack -1 +2
+  [0x0011] get_loc0                    ; stack -0 +1
+  [0x0012] get_field                skinColorPreview    ; stack -1 +1
+  [0x0017] get_loc0                    ; stack -0 +1
+  [0x0018] get_field2               GetSkinPicPath    ; stack -1 +2
+  [0x001D] get_loc0                    ; stack -0 +1
+  [0x001E] get_field                m_data    ; stack -1 +1
+  [0x0023] get_field                ChangeData    ; stack -1 +1
+  [0x0028] get_field                gender    ; stack -1 +1
+  [0x002D] get_loc0                    ; stack -0 +1
+  [0x002E] get_field                m_data    ; stack -1 +1
+  [0x0033] get_field                ChangeData    ; stack -1 +1
+  [0x0038] get_field                skinColorID    ; stack -1 +1
+  [0x003D] call_method              nargs=2    ; stack -2 +1
+  [0x0040] get_loc0                    ; stack -0 +1
+  [0x0041] get_field                m_puertProxyView    ; stack -1 +1
+  [0x0046] get_field                m_belongedFormScript    ; stack -1 +1
+  [0x004B] call_method              nargs=3    ; stack -2 +1
+  [0x004E] return_undef                ; stack -0 +0
+  ; ===== End Function #14 =====
+
+
+  ; ===== Function #15: function _builtin_0 =====
+  ;   args=2  vars=2  defined_args=2  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=37  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=97  pc2line_len=4
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] gender               scope=0 next=0 kind=0 
+  ;   [ 1] skinColorID          scope=0 next=0 kind=0 
+  ;   [ 2] prefix               scope=1 next=-1 kind=0 const lexical 
+  ;   [ 3] picName              scope=1 next=0 kind=0 const lexical 
+  ; ----- Bytecode (37 bytes) -----
+  [0x0000] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0003] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0006] push_atom_value          UGUI/Form/HOK/151_Dimension/Sprite/CreateRole/SkinColor/    ; stack -0 +1
+  [0x000B] put_loc0                    ; stack -1 +0
+  [0x000C] push_empty_string           ; stack -0 +1
+  [0x000D] get_field2               concat    ; stack -1 +2
+  [0x0012] get_arg0                    ; stack -0 +1
+  [0x0013] push_atom_value          _    ; stack -0 +1
+  [0x0018] get_arg1                    ; stack -0 +1
+  [0x0019] call_method              nargs=3    ; stack -2 +1
+  [0x001C] put_loc1                    ; stack -1 +0
+  [0x001D] get_loc_check            0    ; stack -0 +1
+  [0x0020] get_loc_check            1    ; stack -0 +1
+  [0x0023] add                         ; stack -2 +1
+  [0x0024] return                      ; stack -1 +0
+  ; ===== End Function #15 =====
+
+
+  ; ===== Function #16: function _builtin_0 =====
+  ;   args=1  vars=3  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=118  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=103  pc2line_len=8
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] curSkinColorID       scope=0 next=0 kind=0 
+  ;   [ 1] skinColorIndex       scope=1 next=-1 kind=0 lexical 
+  ;   [ 2] i                    scope=2 next=0 kind=0 lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (118 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc2                    ; stack -0 +1
+  [0x0006] get_field                skinList    ; stack -1 +1
+  [0x000B] get_field2               SetElementAmount    ; stack -1 +2
+  [0x0010] get_loc2                    ; stack -0 +1
+  [0x0011] get_field                m_data    ; stack -1 +1
+  [0x0016] get_field                skinColorList    ; stack -1 +1
+  [0x001B] get_length                  ; stack -1 +1
+  [0x001C] call_method              nargs=1    ; stack -2 +1
+  [0x001F] drop                        ; stack -1 +0
+  [0x0020] push_0                      ; stack -0 +1
+  [0x0021] put_loc0                    ; stack -1 +0
+  [0x0022] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0025] push_0                      ; stack -0 +1
+  [0x0026] put_loc1                    ; stack -1 +0
+  [0x0027] get_loc_check            1    ; stack -0 +1
+  [0x002A] get_loc2                    ; stack -0 +1
+  [0x002B] get_field                m_data    ; stack -1 +1
+  [0x0030] get_field                skinColorList    ; stack -1 +1
+  [0x0035] get_length                  ; stack -1 +1
+  [0x0036] lt                          ; stack -2 +1
+  [0x0037] if_false8                -> 0x0063    ; stack -1 +0
+  [0x0039] get_loc2                    ; stack -0 +1
+  [0x003A] get_field                m_data    ; stack -1 +1
+  [0x003F] get_field                skinColorList    ; stack -1 +1
+  [0x0044] get_loc_check            1    ; stack -0 +1
+  [0x0047] get_array_el                ; stack -2 +1
+  [0x0048] get_field                bID    ; stack -1 +1
+  [0x004D] get_arg0                    ; stack -0 +1
+  [0x004E] strict_eq                   ; stack -2 +1
+  [0x004F] if_false8                -> 0x0059    ; stack -1 +0
+  [0x0051] get_loc_check            1    ; stack -0 +1
+  [0x0054] dup                         ; stack -1 +2
+  [0x0055] put_loc_check            0    ; stack -1 +0
+  [0x0058] drop                        ; stack -1 +0
+  [0x0059] get_loc_check            1    ; stack -0 +1
+  [0x005C] post_inc                    ; stack -1 +2
+  [0x005D] put_loc_check            1    ; stack -1 +0
+  [0x0060] drop                        ; stack -1 +0
+  [0x0061] goto8                    -> 0x0027    ; stack -0 +0
+  [0x0063] get_loc2                    ; stack -0 +1
+  [0x0064] get_field                skinList    ; stack -1 +1
+  [0x0069] get_field2               SelectElement    ; stack -1 +2
+  [0x006E] get_loc_check            0    ; stack -0 +1
+  [0x0071] push_false                  ; stack -0 +1
+  [0x0072] call_method              nargs=2    ; stack -2 +1
+  [0x0075] return_undef                ; stack -0 +0
+  ; ===== End Function #16 =====
+
+
+  ; ===== Function #17: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=41  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=113  pc2line_len=4
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] selectedGender       scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (41 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                m_data    ; stack -1 +1
+  [0x0008] get_field                ChangeData    ; stack -1 +1
+  [0x000D] get_field                gender    ; stack -1 +1
+  [0x0012] get_arg0                    ; stack -0 +1
+  [0x0013] strict_eq                   ; stack -2 +1
+  [0x0014] if_false8                -> 0x0017    ; stack -1 +0
+  [0x0016] return_undef                ; stack -0 +0
+  [0x0017] get_loc0                    ; stack -0 +1
+  [0x0018] get_field                m_data    ; stack -1 +1
+  [0x001D] get_field                ChangeData    ; stack -1 +1
+  [0x0022] get_arg0                    ; stack -0 +1
+  [0x0023] put_field                gender    ; stack -2 +0
+  [0x0028] return_undef                ; stack -0 +0
+  ; ===== End Function #17 =====
+
+
+  ; ===== Function #18: function <eval> =====
+  ;   args=0  vars=4  defined_args=0  stack_size=3
+  ;   closure_vars=4  cpool=16  bytecode_len=167  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=45
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] DimensionSwitchGenderLowFormViewData scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ;   [ 2] DimensionSwitchGenderLowFormView scope=4 next=-1 kind=0 const lexical 
+  ;   [ 3] <class_fields_init>  scope=5 next=2 kind=0 const lexical captured
+  ; ----- Closure Vars (4) -----
+  ;   [ 0] DimensionSwitchGenderBaseFormView var_idx=0 kind=0 const
+  ;   [ 1] DimensionSwitchGenderBaseFormViewData var_idx=1 kind=0 const
+  ;   [ 2] DimensionSwitchGenderLowFormViewData var_idx=0 kind=0 local 
+  ;   [ 3] DimensionSwitchGenderLowFormView var_idx=1 kind=0 local 
+  ; ----- Constant Pool (16 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_5
+  ;   c[4] _function_6
+  ;   c[5] _function_7
+  ;   c[6] _function_8
+  ;   c[7] _function_9
+  ;   c[8] _function_10
+  ;   c[9] _function_11
+  ;   c[10] _function_12
+  ;   c[11] _function_13
+  ;   c[12] _function_14
+  ;   c[13] _function_15
+  ;   c[14] _function_16
+  ;   c[15] _function_17
+  ; ----- Bytecode (167 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_var_ref_check        1    ; stack -0 +1
+  [0x000A] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000D] push_const8              c[0]    ; stack -0 +1
+  [0x000F] define_class             DimensionSwitchGenderLowFormViewData 1    ; stack -2 +2
+  [0x0015] undefined                   ; stack -0 +1
+  [0x0016] put_loc1                    ; stack -1 +0
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] set_loc0                    ; stack -1 +1
+  [0x0019] close_loc                1    ; stack -0 +0
+  [0x001C] put_var_ref2                ; stack -1 +0
+  [0x001D] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0020] get_var_ref_check        0    ; stack -0 +1
+  [0x0023] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0026] push_const8              c[1]    ; stack -0 +1
+  [0x0028] define_class             DimensionSwitchGenderLowFormView 1    ; stack -2 +2
+  [0x002E] fclosure8                c[2]    ; stack -0 +1
+  [0x0030] define_method            DoBusinessInit 0    ; stack -2 +1
+  [0x0036] fclosure8                c[3]    ; stack -0 +1
+  [0x0038] define_method            SetGenderChangeListener 0    ; stack -2 +1
+  [0x003E] fclosure8                c[4]    ; stack -0 +1
+  [0x0040] define_method            RefreshUI 0    ; stack -2 +1
+  [0x0046] fclosure8                c[5]    ; stack -0 +1
+  [0x0048] define_method            RefreshStep 0    ; stack -2 +1
+  [0x004E] fclosure8                c[6]    ; stack -0 +1
+  [0x0050] define_method            ResetAllPanels 0    ; stack -2 +1
+  [0x0056] fclosure8                c[7]    ; stack -0 +1
+  [0x0058] define_method            HandleGenderState 0    ; stack -2 +1
+  [0x005E] fclosure8                c[8]    ; stack -0 +1
+  [0x0060] define_method            RefreshGender 0    ; stack -2 +1
+  [0x0066] fclosure8                c[9]    ; stack -0 +1
+  [0x0068] define_method            RefreshGenderList 0    ; stack -2 +1
+  [0x006E] fclosure8                c[10]    ; stack -0 +1
+  [0x0070] define_method            HandleBaseState 0    ; stack -2 +1
+  [0x0076] fclosure8                c[11]    ; stack -0 +1
+  [0x0078] define_method            RefreshBase 0    ; stack -2 +1
+  [0x007E] fclosure8                c[12]    ; stack -0 +1
+  [0x0080] define_method            Refresh2DPreview 0    ; stack -2 +1
+  [0x0086] fclosure8                c[13]    ; stack -0 +1
+  [0x0088] define_method            GetSkinPicPath 0    ; stack -2 +1
+  [0x008E] fclosure8                c[14]    ; stack -0 +1
+  [0x0090] define_method            RefreshSkinList 0    ; stack -2 +1
+  [0x0096] fclosure8                c[15]    ; stack -0 +1
+  [0x0098] define_method            OnGenderChange 0    ; stack -2 +1
+  [0x009E] undefined                   ; stack -0 +1
+  [0x009F] put_loc3                    ; stack -1 +0
+  [0x00A0] drop                        ; stack -1 +0
+  [0x00A1] set_loc2                    ; stack -1 +1
+  [0x00A2] close_loc                3    ; stack -0 +0
+  [0x00A5] put_var_ref3                ; stack -1 +0
+  [0x00A6] return_undef                ; stack -0 +0
+  ; ===== End Function #18 =====
+

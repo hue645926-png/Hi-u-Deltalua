@@ -1,0 +1,556 @@
+# HeroSkin_2 · VM 4 · tên vai trò tổng hợp: Resume
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Boolean NucleusDrive.Logic.LAGE.MoveBulletDurationContext::Resume(NucleusDrive.Logic.LAGE.Action, PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>)
+.function M00004
+
+L00000:
+    StackSpace     locals=7 stack=5
+L00001:
+    Ldloca         1
+L00002:
+    Initobj        T0046  # VInt3, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00003:
+    Ldloca         2
+L00004:
+    Initobj        T0046  # VInt3, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00005:
+    Ldloca         3
+L00006:
+    Initobj        T0047  # VInt, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00007:
+    Ldloca         4
+L00008:
+    Initobj        T0046  # VInt3, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00009:
+    Ldarg          0
+L00010:
+    Ldfld          F0018  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LAGE.MoveBulletDurationContext::moveActor
+L00011:
+    CallExtern     E0044 argc=1  # Chưa chốt binding: PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::op_Implicit; xem resolved-signatures.json
+L00012:
+    Brfalse        L00016
+L00013:
+    Ldarg          0
+L00014:
+    Ldfld          F0019  # NucleusDrive.Logic.LSkillUseContext NucleusDrive.Logic.LAGE.MoveBulletDurationContext::skillContext
+L00015:
+    Brtrue         L00029
+L00016:
+    Ldc_I4         13942848
+L00017:
+    CallExtern     E0045 argc=1  # System.Void NucleusDrive.Logic.SnakeTrack::Trace(System.UInt32)
+L00018:
+    Ldarg          0
+L00019:
+    Ldc_I4         1
+L00020:
+    Stfld          F0020  # System.Boolean NucleusDrive.Logic.LAGE.MoveBulletDurationContext::stopCondtion
+L00021:
+    Ldarg          0
+L00022:
+    Ldc_I4         1
+L00023:
+    Stfld          F0021  # System.Boolean NucleusDrive.Logic.LAGE.MoveBulletDurationContext::stopLerpCondtion
+L00024:
+    Ldarg          0
+L00025:
+    Ldc_I4         0
+L00026:
+    Stfld          F0022  # System.UInt32 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::destActorObjId
+L00027:
+    Ldc_I4         0
+L00028:
+    Ret            1
+L00029:
+    Ldarg          0
+L00030:
+    Ldc_I4         1
+L00031:
+    Stfld          F0023  # System.Boolean NucleusDrive.Logic.LAGE.MoveBulletDurationContext::bIsDynDataDirty
+L00032:
+    Ldarg          0
+L00033:
+    Ldc_I4         0
+L00034:
+    Stfld          F0024  # System.Int32 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::lastTime
+L00035:
+    Ldarg          0
+L00036:
+    CallExtern     E0046 argc=1  # System.Void NucleusDrive.Logic.LAGE.MoveBulletDurationContext::UpdateVelocity()
+L00037:
+    Ldarg          0
+L00038:
+    Ldsfld         F0025  # VInt3 VInt3::zero
+L00039:
+    Stfld          F0026  # VInt3 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::lerpDirection
+L00040:
+    Ldarg          0
+L00041:
+    Ldc_I4         0
+L00042:
+    Stfld          F0020  # System.Boolean NucleusDrive.Logic.LAGE.MoveBulletDurationContext::stopCondtion
+L00043:
+    Ldarg          0
+L00044:
+    Ldc_I4         0
+L00045:
+    Stfld          F0021  # System.Boolean NucleusDrive.Logic.LAGE.MoveBulletDurationContext::stopLerpCondtion
+L00046:
+    Ldarg          0
+L00047:
+    Ldc_I4         0
+L00048:
+    Stfld          F0027  # System.Boolean NucleusDrive.Logic.LAGE.MoveBulletDurationContext::bArrived
+L00049:
+    Ldarg          0
+L00050:
+    Ldc_I4         0
+L00051:
+    Stfld          F0028  # System.Boolean NucleusDrive.Logic.LAGE.MoveBulletDurationContext::readyToStop
+L00052:
+    Ldarg          0
+L00053:
+    Ldc_I4         0
+L00054:
+    Stfld          F0022  # System.UInt32 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::destActorObjId
+L00055:
+    Ldarg          0
+L00056:
+    Ldflda         F0029  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LAGE.MoveBulletDurationContext::tarActor
+L00057:
+    CallExtern     E0047 argc=1  # System.Boolean PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_HasValue()
+L00058:
+    Brfalse        L00067
+L00059:
+    Ldarg          0
+L00060:
+    Ldflda         F0029  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LAGE.MoveBulletDurationContext::tarActor
+L00061:
+    CallExtern     E0048 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L00062:
+    Dup            0
+L00063:
+    Ldfld          F0030  # System.Int32 NucleusDrive.Logic.LActorRoot::SyncActorModelPosition
+L00064:
+    Ldc_I4         1
+L00065:
+    Sub            0
+L00066:
+    Stfld          F0030  # System.Int32 NucleusDrive.Logic.LActorRoot::SyncActorModelPosition
+L00067:
+    Ldarg          0
+L00068:
+    Ldarg          2
+L00069:
+    Stfld          F0029  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LAGE.MoveBulletDurationContext::tarActor
+L00070:
+    Ldarg          0
+L00071:
+    Ldfld          F0029  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LAGE.MoveBulletDurationContext::tarActor
+L00072:
+    CallExtern     E0049 argc=1  # Chưa chốt binding: PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::op_Implicit; xem resolved-signatures.json
+L00073:
+    Brtrue         L00076
+L00074:
+    Ldc_I4         0
+L00075:
+    Ret            1
+L00076:
+    Ldarg          0
+L00077:
+    Ldflda         F0029  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LAGE.MoveBulletDurationContext::tarActor
+L00078:
+    CallExtern     E0050 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L00079:
+    Dup            0
+L00080:
+    Ldfld          F0030  # System.Int32 NucleusDrive.Logic.LActorRoot::SyncActorModelPosition
+L00081:
+    Ldc_I4         1
+L00082:
+    Add            0
+L00083:
+    Stfld          F0030  # System.Int32 NucleusDrive.Logic.LActorRoot::SyncActorModelPosition
+L00084:
+    Ldarg          0
+L00085:
+    Ldarg          2
+L00086:
+    Ldfld          F0031  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::_handleObj
+L00087:
+    CallExtern     E0051 argc=1  # System.UInt32 NucleusDrive.Logic.LActorRoot::get_ObjID()
+L00088:
+    Stfld          F0022  # System.UInt32 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::destActorObjId
+L00089:
+    Ldarg          0
+L00090:
+    Ldfld          F0032  # NucleusDrive.Share.LAGE.ActorMoveType NucleusDrive.Logic.LAGE.MoveBulletDurationContext::MoveType
+L00091:
+    Brtrue         L00147
+L00092:
+    Ldarg          0
+L00093:
+    Ldarg          0
+L00094:
+    Ldflda         F0029  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LAGE.MoveBulletDurationContext::tarActor
+L00095:
+    CallExtern     E0052 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L00096:
+    CallExtern     E0053 argc=1  # VInt3 NucleusDrive.Logic.LActorRoot::get_location()
+L00097:
+    Stfld          F0033  # VInt3 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::destPosition
+L00098:
+    Ldarg          0
+L00099:
+    Ldflda         F0029  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LAGE.MoveBulletDurationContext::tarActor
+L00100:
+    CallExtern     E0054 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L00101:
+    Ldfld          F0034  # NucleusDrive.Logic.LActorInfo NucleusDrive.Logic.LActorRoot::CharInfo
+L00102:
+    Stloc          0
+L00103:
+    Ldloc          0
+L00104:
+    Brfalse        L00137
+L00105:
+    Ldarg          0
+L00106:
+    Ldloc          0
+L00107:
+    Ldfld          F0035  # System.Int32 NucleusDrive.Logic.LActorInfo::iBulletHeight
+L00108:
+    Stfld          F0036  # System.Int32 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::hitHeight
+L00109:
+    Ldarg          0
+L00110:
+    Ldflda         F0018  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LAGE.MoveBulletDurationContext::moveActor
+L00111:
+    CallExtern     E0055 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L00112:
+    CallExtern     E0053 argc=1  # VInt3 NucleusDrive.Logic.LActorRoot::get_location()
+L00113:
+    Ldarg          0
+L00114:
+    Ldfld          F0033  # VInt3 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::destPosition
+L00115:
+    CallExtern     E0056 argc=2  # VInt3 VInt3::op_Subtraction(VInt3, VInt3)
+L00116:
+    Stloc          1
+L00117:
+    Ldloca         1
+L00118:
+    Ldc_I4         0
+L00119:
+    Stfld          F0037  # System.Int32 VInt3::y
+L00120:
+    Ldloca         1
+L00121:
+    Ldc_I4         1000
+L00122:
+    CallExtern     E0057 argc=2  # VInt3 VInt3::NormalizeTo(System.Int32)
+L00123:
+    Stloc          1
+L00124:
+    Ldarg          0
+L00125:
+    Ldarg          0
+L00126:
+    Ldfld          F0033  # VInt3 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::destPosition
+L00127:
+    Ldloc          1
+L00128:
+    Ldloc          0
+L00129:
+    Ldflda         F0038  # VInt3 NucleusDrive.Logic.LActorInfo::iCollisionSize
+L00130:
+    Ldfld          F0039  # System.Int32 VInt3::x
+L00131:
+    Conv_I8        0
+L00132:
+    Ldc_I4         1000
+L00133:
+    Conv_I8        0
+L00134:
+    CallExtern     E0058 argc=3  # VInt3 IntMath::Divide(VInt3, System.Int64, System.Int64)
+L00135:
+    CallExtern     E0059 argc=2  # VInt3 VInt3::op_Addition(VInt3, VInt3)
+L00136:
+    Stfld          F0033  # VInt3 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::destPosition
+L00137:
+    Ldarg          0
+L00138:
+    Ldflda         F0033  # VInt3 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::destPosition
+L00139:
+    Ldflda         F0037  # System.Int32 VInt3::y
+L00140:
+    Dup            0
+L00141:
+    Ldind_I4       0
+L00142:
+    Ldarg          0
+L00143:
+    Ldfld          F0036  # System.Int32 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::hitHeight
+L00144:
+    Add            0
+L00145:
+    Stind_I4       0
+L00146:
+    Br             L00212
+L00147:
+    Ldarg          0
+L00148:
+    Ldfld          F0032  # NucleusDrive.Share.LAGE.ActorMoveType NucleusDrive.Logic.LAGE.MoveBulletDurationContext::MoveType
+L00149:
+    Ldc_I4         1
+L00150:
+    Bne_Un         L00212
+L00151:
+    Ldarg          0
+L00152:
+    Ldarg          0
+L00153:
+    Ldflda         F0029  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LAGE.MoveBulletDurationContext::tarActor
+L00154:
+    CallExtern     E0060 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L00155:
+    CallExtern     E0053 argc=1  # VInt3 NucleusDrive.Logic.LActorRoot::get_location()
+L00156:
+    Stfld          F0040  # VInt3 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::targetPosition
+L00157:
+    Ldarg          0
+L00158:
+    Ldfld          F0041  # System.Boolean NucleusDrive.Logic.LAGE.MoveBulletDurationContext::bReachDestStop
+L00159:
+    Brfalse        L00165
+L00160:
+    Ldarg          0
+L00161:
+    Ldarg          0
+L00162:
+    Ldfld          F0040  # VInt3 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::targetPosition
+L00163:
+    Stfld          F0033  # VInt3 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::destPosition
+L00164:
+    Br             L00212
+L00165:
+    Ldarg          0
+L00166:
+    Ldfld          F0040  # VInt3 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::targetPosition
+L00167:
+    Ldarg          0
+L00168:
+    Ldflda         F0018  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LAGE.MoveBulletDurationContext::moveActor
+L00169:
+    CallExtern     E0061 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L00170:
+    CallExtern     E0053 argc=1  # VInt3 NucleusDrive.Logic.LActorRoot::get_location()
+L00171:
+    CallExtern     E0056 argc=2  # VInt3 VInt3::op_Subtraction(VInt3, VInt3)
+L00172:
+    Stloc          2
+L00173:
+    Ldloca         2
+L00174:
+    Ldc_I4         0
+L00175:
+    Stfld          F0037  # System.Int32 VInt3::y
+L00176:
+    Ldloca         2
+L00177:
+    Ldc_I4         1000
+L00178:
+    CallExtern     E0057 argc=2  # VInt3 VInt3::NormalizeTo(System.Int32)
+L00179:
+    Stloc          2
+L00180:
+    Ldarg          0
+L00181:
+    Ldarg          0
+L00182:
+    Ldflda         F0018  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LAGE.MoveBulletDurationContext::moveActor
+L00183:
+    CallExtern     E0062 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L00184:
+    CallExtern     E0053 argc=1  # VInt3 NucleusDrive.Logic.LActorRoot::get_location()
+L00185:
+    Ldloc          2
+L00186:
+    Ldarg          0
+L00187:
+    Ldfld          F0042  # System.Int32 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::length
+L00188:
+    Ldarg          0
+L00189:
+    Ldfld          F0043  # System.Int32 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::velocity
+L00190:
+    Mul            0
+L00191:
+    Ldc_I4         1000
+L00192:
+    Div            0
+L00193:
+    CallExtern     E0063 argc=2  # VInt3 VInt3::op_Multiply(VInt3, System.Int32)
+L00194:
+    CallExtern     E0059 argc=2  # VInt3 VInt3::op_Addition(VInt3, VInt3)
+L00195:
+    Stfld          F0033  # VInt3 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::destPosition
+L00196:
+    Ldarg          0
+L00197:
+    CallExtern     E0064 argc=1  # NucleusDrive.Logic.LBattleLogic NucleusDrive.Logic.BattleObjectBase::get_battleLogic()
+L00198:
+    Callvirt       M00005 argc=1  # Helper
+L00199:
+    Ldarg          0
+L00200:
+    Ldfld          F0033  # VInt3 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::destPosition
+L00201:
+    Ldloca         3
+L00202:
+    CallExtern     E0065 argc=3  # System.Boolean NucleusDrive.Logic.LPathfindingUtility::GetGroundY(VInt3, VInt&)
+L00203:
+    Brfalse        L00212
+L00204:
+    Ldarg          0
+L00205:
+    Ldflda         F0033  # VInt3 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::destPosition
+L00206:
+    Ldloc          3
+L00207:
+    Ldfld          F0045  # System.Int32 VInt::i
+L00208:
+    Ldarg          0
+L00209:
+    Ldfld          F0046  # System.Int32 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::groundOffset
+L00210:
+    Add            0
+L00211:
+    Stfld          F0037  # System.Int32 VInt3::y
+L00212:
+    Ldarg          0
+L00213:
+    Ldfld          F0047  # System.Boolean NucleusDrive.Logic.LAGE.MoveBulletDurationContext::bAdjustSpeed
+L00214:
+    Brfalse        L00256
+L00215:
+    Ldarg          0
+L00216:
+    Ldfld          F0033  # VInt3 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::destPosition
+L00217:
+    Ldarg          0
+L00218:
+    Ldflda         F0018  # PoolObjHandle`1<NucleusDrive.Logic.LActorRoot> NucleusDrive.Logic.LAGE.MoveBulletDurationContext::moveActor
+L00219:
+    CallExtern     E0066 argc=1  # NucleusDrive.Logic.LActorRoot PoolObjHandle`1<NucleusDrive.Logic.LActorRoot>::get_handle()
+L00220:
+    CallExtern     E0053 argc=1  # VInt3 NucleusDrive.Logic.LActorRoot::get_location()
+L00221:
+    CallExtern     E0056 argc=2  # VInt3 VInt3::op_Subtraction(VInt3, VInt3)
+L00222:
+    Stloc          4
+L00223:
+    Ldarg          0
+L00224:
+    Ldfld          F0042  # System.Int32 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::length
+L00225:
+    Ldc_I4         100
+L00226:
+    Sub            0
+L00227:
+    Stloc          5
+L00228:
+    Ldloc          5
+L00229:
+    Ldc_I4         0
+L00230:
+    Ble            L00233
+L00231:
+    Ldloc          5
+L00232:
+    Br             L00235
+L00233:
+    Ldarg          0
+L00234:
+    Ldfld          F0042  # System.Int32 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::length
+L00235:
+    Stloc          5
+L00236:
+    Ldarg          0
+L00237:
+    Ldfld          F0048  # System.Boolean NucleusDrive.Logic.LAGE.MoveBulletDurationContext::bIgnoreHeight
+L00238:
+    Brtrue         L00242
+L00239:
+    Ldloca         4
+L00240:
+    CallExtern     E0067 argc=1  # System.Int32 VInt3::get_magnitude()
+L00241:
+    Br             L00244
+L00242:
+    Ldloca         4
+L00243:
+    CallExtern     E0068 argc=1  # System.Int32 VInt3::get_magnitude2D()
+L00244:
+    Stloc          6
+L00245:
+    Ldarg          0
+L00246:
+    Ldloc          6
+L00247:
+    Conv_I8        0
+L00248:
+    Ldc_I4         1000
+L00249:
+    Conv_I8        0
+L00250:
+    Mul            0
+L00251:
+    Ldloc          5
+L00252:
+    Conv_I8        0
+L00253:
+    CallExtern     E0069 argc=2  # System.Int64 IntMath::Divide(System.Int64, System.Int64)
+L00254:
+    Conv_I4        0
+L00255:
+    Stfld          F0043  # System.Int32 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::velocity
+L00256:
+    Ldarg          0
+L00257:
+    Ldfld          F0049  # System.Int32 NucleusDrive.Logic.LAGE.MoveBulletDurationContext::gravity
+L00258:
+    Ldc_I4         0
+L00259:
+    Bge            L00266
+L00260:
+    Ldarg          0
+L00261:
+    Ldfld          F0050  # NucleusDrive.Logic.AccelerateMotionControler NucleusDrive.Logic.LAGE.MoveBulletDurationContext::gravityControler
+L00262:
+    Brfalse        L00266
+L00263:
+    Ldarg          0
+L00264:
+    Ldfld          F0050  # NucleusDrive.Logic.AccelerateMotionControler NucleusDrive.Logic.LAGE.MoveBulletDurationContext::gravityControler
+L00265:
+    CallExtern     E0070 argc=1  # System.Void NucleusDrive.Logic.SpecialMotionControler::Reset()
+L00266:
+    Ldarg          0
+L00267:
+    Ldfld          F0051  # NucleusDrive.Logic.xAxisAccelerateMotionControler NucleusDrive.Logic.LAGE.MoveBulletDurationContext::xControler
+L00268:
+    Brfalse        L00272
+L00269:
+    Ldarg          0
+L00270:
+    Ldfld          F0051  # NucleusDrive.Logic.xAxisAccelerateMotionControler NucleusDrive.Logic.LAGE.MoveBulletDurationContext::xControler
+L00271:
+    CallExtern     E0070 argc=1  # System.Void NucleusDrive.Logic.SpecialMotionControler::Reset()
+L00272:
+    Ldc_I4         1
+L00273:
+    Ret            1
+L00274:
+.end

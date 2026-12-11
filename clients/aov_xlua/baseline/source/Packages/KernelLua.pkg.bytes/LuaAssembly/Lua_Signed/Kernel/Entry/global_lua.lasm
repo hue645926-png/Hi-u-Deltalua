@@ -1,0 +1,124 @@
+.version	5.3
+
+.format	0
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.integer_format	8
+.float_format	8
+.endianness	LITTLE
+
+.op	0	loadnil
+.op	1	loadbool
+.op	2	tforcall
+.op	3	gettabup
+.op	4	call
+.op	5	getupval
+.op	6	setupval
+.op	7	settable
+.op	8	tforloop
+.op	9	setlist
+.op	10	newtable
+.op	11	return
+.op	12	closure
+.op	13	loadkx
+.op	14	loadk
+.op	15	eq
+.op	16	lt
+.op	17	le
+.op	18	move
+.op	19	gettable
+.op	20	jmp
+.op	21	concat
+.op	22	vararg
+.op	23	add
+.op	24	sub
+.op	25	mul
+.op	26	mod
+.op	27	pow
+.op	28	div
+.op	29	idiv
+.op	30	band
+.op	31	bor
+.op	32	bxor
+.op	33	shl
+.op	34	shr
+.op	35	unm
+.op	36	bnot
+.op	37	not
+.op	38	len
+.op	39	settabup
+.op	40	forloop
+.op	41	tailcall
+.op	42	testset
+.op	43	forprep
+.op	44	self
+.op	45	test
+.op	46	extraarg
+
+.function	main
+
+.source	"@Assets/Prefabs/Lua/Kernel/Entry/global.lua"
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	3
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"jit"
+.constant	k1	"rawget"
+.constant	k2	"_G"
+.constant	k3	"loadstring"
+.constant	k4	"unpack"
+.constant	k5	"table"
+.constant	k6	"USE_FLAT_DATA_TABLE"
+.constant	k7	true
+.constant	k8	"USE_FLAT_DATA_TABLE_PAIRS_META"
+.constant	k9	"LuaDebugTool"
+.constant	k10	nil
+.constant	k11	"debugger_conditionStr"
+.constant	k12	"INIT_LOADED_MODULES"
+.constant	k13	"lua_extension"
+.constant	k14	"luapanda_chook"
+.constant	k15	"cur_node"
+.constant	k16	"ICALL"
+.constant	k17	"RPCALL"
+.constant	k18	"SCOPED_MODULES"
+.constant	k19	"target"
+
+.line	14	gettabup      r0    u0    k1 ; k1 = "rawget"
+.line	14	gettabup      r1    u0    k2 ; k2 = "_G"
+.line	14	loadk         r2    k0 ; k0 = "jit"
+.line	14	call          r0     3     2
+.line	14	settabup      u0    k0    r0 ; k0 = "jit"
+.line	15	gettabup      r0    u0    k1 ; k1 = "rawget"
+.line	15	gettabup      r1    u0    k2 ; k2 = "_G"
+.line	15	loadk         r2    k3 ; k3 = "loadstring"
+.line	15	call          r0     3     2
+.line	15	settabup      u0    k3    r0 ; k3 = "loadstring"
+.line	16	gettabup      r0    u0    k1 ; k1 = "rawget"
+.line	16	gettabup      r1    u0    k2 ; k2 = "_G"
+.line	16	loadk         r2    k4 ; k4 = "unpack"
+.line	16	call          r0     3     2
+.line	16	test          r0     1
+.line	16	jmp            0   l19
+.line	16	gettabup      r0    u0    k5 ; k5 = "table"
+.line	16	gettable      r0    r0    k4 ; k4 = "unpack"
+.label	l19
+.line	16	settabup      u0    k4    r0 ; k4 = "unpack"
+.line	33	settabup      u0    k6    k7 ; k7 = true
+.line	34	settabup      u0    k8    k7 ; k7 = true
+.line	39	settabup      u0    k9   k10 ; k10 = nil
+.line	40	settabup      u0   k11   k10 ; k10 = nil
+.line	41	settabup      u0   k12   k10 ; k10 = nil
+.line	43	settabup      u0   k13   k10 ; k10 = nil
+.line	44	settabup      u0   k14   k10 ; k10 = nil
+.line	45	settabup      u0   k15   k10 ; k10 = nil
+.line	47	settabup      u0   k16   k10 ; k10 = nil
+.line	48	settabup      u0   k17   k10 ; k10 = nil
+.line	49	settabup      u0   k18   k10 ; k10 = nil
+.line	51	settabup      u0   k19   k10 ; k10 = nil
+.line	51	return        r0     1
+

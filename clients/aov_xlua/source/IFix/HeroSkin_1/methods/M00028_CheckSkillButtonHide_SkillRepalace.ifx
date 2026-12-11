@@ -1,0 +1,132 @@
+# HeroSkin_1 · VM 28 · tên vai trò tổng hợp: CheckSkillButtonHide_SkillRepalace
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.FightForm::CheckSkillButtonHide_SkillRepalace(PoolObjHandle`1<Kyrios.Actor.ActorLinker>)
+.function M00028
+
+L00000:
+    StackSpace     locals=4 stack=4
+L00001:
+    CallExtern     E0486 argc=0  # Assets.Scripts.GameLogic.BattleLogic Singleton`1<Assets.Scripts.GameLogic.BattleLogic>::GetInstance()
+L00002:
+    Dup            0
+L00003:
+    Brtrue         L00007
+L00004:
+    Pop            0
+L00005:
+    Ldnull         0
+L00006:
+    Br             L00008
+L00007:
+    CallExtern     E0487 argc=1  # Assets.Scripts.GameLogic.SLevelContext Assets.Scripts.GameLogic.BattleLogic::GetCurLvelContext()
+L00008:
+    Stloc          0
+L00009:
+    Ldloc          0
+L00010:
+    Brfalse        L00015
+L00011:
+    Ldloc          0
+L00012:
+    Ldfld          F0135  # System.Int32 Assets.Scripts.GameLogic.SLevelContext::SeasonSurfingSwitch
+L00013:
+    Ldc_I4         1
+L00014:
+    Beq            L00016
+L00015:
+    Ret            0
+L00016:
+    Ldarga         1
+L00017:
+    CallExtern     E0488 argc=1  # System.Boolean PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_HasValue()
+L00018:
+    Brfalse        L00023
+L00019:
+    Ldarga         1
+L00020:
+    CallExtern     E0489 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00021:
+    Ldfld          F0136  # Assets.Scripts.GameLogic.SkillComponent Kyrios.Actor.ActorLinker::SkillControl
+L00022:
+    Brtrue         L00024
+L00023:
+    Ret            0
+L00024:
+    Ldarga         1
+L00025:
+    CallExtern     E0490 argc=1  # Kyrios.Actor.ActorLinker PoolObjHandle`1<Kyrios.Actor.ActorLinker>::get_handle()
+L00026:
+    Ldfld          F0136  # Assets.Scripts.GameLogic.SkillComponent Kyrios.Actor.ActorLinker::SkillControl
+L00027:
+    Ldc_I4         12
+L00028:
+    CallExtern     E0491 argc=2  # Assets.Scripts.GameLogic.SkillSlot Assets.Scripts.GameLogic.SkillComponent::GetSkillSlot(SkillSlotType)
+L00029:
+    Stloc          1
+L00030:
+    Ldloc          1
+L00031:
+    Brtrue         L00033
+L00032:
+    Ret            0
+L00033:
+    Ldarg          0
+L00034:
+    Call           M00027 argc=1  # Helper
+L00035:
+    Brtrue         L00038
+L00036:
+    Ldnull         0
+L00037:
+    Br             L00042
+L00038:
+    Ldarg          0
+L00039:
+    Call           M00027 argc=1  # Helper
+L00040:
+    Ldc_I4         12
+L00041:
+    CallExtern     E0481 argc=2  # Assets.Scripts.GameSystem.SkillButton Assets.Scripts.GameSystem.CSkillButtonManager::GetButton(SkillSlotType)
+L00042:
+    Stloc          2
+L00043:
+    Ldloc          2
+L00044:
+    Brfalse        L00048
+L00045:
+    Ldloc          2
+L00046:
+    Ldfld          F0137  # System.Boolean Assets.Scripts.GameSystem.SkillButton::bDeactiveFlag
+L00047:
+    Br             L00049
+L00048:
+    Ldc_I4         0
+L00049:
+    Stloc          3
+L00050:
+    Ldloc          1
+L00051:
+    CallExtern     E0492 argc=1  # System.Boolean Assets.Scripts.GameLogic.SkillSlot::get_IsHide()
+L00052:
+    Brtrue         L00056
+L00053:
+    Ldloc          3
+L00054:
+    Brtrue         L00056
+L00055:
+    Ret            0
+L00056:
+    Ldarg          0
+L00057:
+    Ldc_I4         12
+L00058:
+    Ldc_I4         0
+L00059:
+    Ldc_I4         0
+L00060:
+    CallExtern     E0493 argc=4  # System.Void Assets.Scripts.GameSystem.FightForm::OnSkillSlotStatusChange(System.Int32, System.Boolean, System.Boolean)
+L00061:
+    Ret            0
+L00062:
+.end

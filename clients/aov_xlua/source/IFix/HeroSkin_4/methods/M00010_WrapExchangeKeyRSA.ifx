@@ -1,0 +1,295 @@
+# HeroSkin_4 · VM 10 · tên vai trò tổng hợp: WrapExchangeKeyRSA
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00010
+
+L00000:
+    StackSpace     locals=15 stack=5
+L00001:
+    Ldc_I4         256
+L00002:
+    Newarr         T0015  # System.Byte, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00003:
+    Stloc          0
+L00004:
+    Ldloc          0
+L00005:
+    Ldc_I4         0
+L00006:
+    Ldc_I4         0
+L00007:
+    Stelem_I1      0
+L00008:
+    Ldloc          0
+L00009:
+    Ldc_I4         1
+L00010:
+    Ldc_I4         2
+L00011:
+    Stelem_I1      0
+L00012:
+    Ldc_I4         253
+L00013:
+    Ldarg          0
+L00014:
+    Ldlen          0
+L00015:
+    Conv_I4        0
+L00016:
+    Sub            0
+L00017:
+    Stloc          1
+L00018:
+    Ldloc          1
+L00019:
+    Newarr         T0015  # System.Byte, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00020:
+    Stloc          2
+L00021:
+    Ldarg          1
+L00022:
+    Ldloc          2
+L00023:
+    CallExtern     E0030 argc=2  # System.Void System.Security.Cryptography.RandomNumberGenerator::GetBytes(System.Byte[])
+L00024:
+    Ldc_I4         0
+L00025:
+    Stloc          3
+L00026:
+    Br             L00056
+L00027:
+    Ldloc          2
+L00028:
+    Ldloc          3
+L00029:
+    Ldelem_U1      0
+L00030:
+    Stloc          4
+L00031:
+    Ldloc          4
+L00032:
+    Ldc_I4         0
+L00033:
+    Ceq            0
+L00034:
+    Ldc_I4         0
+L00035:
+    Ceq            0
+L00036:
+    Stloc          14
+L00037:
+    Ldloc          14
+L00038:
+    Brtrue         L00046
+L00039:
+    Ldloc          3
+L00040:
+    Ldc_I4         126
+L00041:
+    And            0
+L00042:
+    Ldc_I4         1
+L00043:
+    Or             0
+L00044:
+    Conv_U1        0
+L00045:
+    Stloc          4
+L00046:
+    Ldloc          0
+L00047:
+    Ldc_I4         2
+L00048:
+    Ldloc          3
+L00049:
+    Add            0
+L00050:
+    Ldloc          4
+L00051:
+    Stelem_I1      0
+L00052:
+    Ldloc          3
+L00053:
+    Ldc_I4         1
+L00054:
+    Add            0
+L00055:
+    Stloc          3
+L00056:
+    Ldloc          3
+L00057:
+    Ldloc          1
+L00058:
+    Clt            0
+L00059:
+    Stloc          14
+L00060:
+    Ldloc          14
+L00061:
+    Brtrue         L00027
+L00062:
+    Ldloc          0
+L00063:
+    Ldc_I4         2
+L00064:
+    Ldloc          1
+L00065:
+    Add            0
+L00066:
+    Ldc_I4         0
+L00067:
+    Stelem_I1      0
+L00068:
+    Ldarg          0
+L00069:
+    Ldc_I4         0
+L00070:
+    Ldloc          0
+L00071:
+    Ldc_I4         3
+L00072:
+    Ldloc          1
+L00073:
+    Add            0
+L00074:
+    Ldarg          0
+L00075:
+    Ldlen          0
+L00076:
+    Conv_I4        0
+L00077:
+    CallExtern     E0034 argc=5  # System.Void System.Buffer::BlockCopy(System.Array, System.Int32, System.Array, System.Int32, System.Int32)
+L00078:
+    Ldloc          0
+L00079:
+    Call           M00011 argc=1  # BigEndianBytesToLimbs
+L00080:
+    Stloc          5
+L00081:
+    Ldstr          S00011  # "5c83d533aaa99f31b6872e3db2663d0af976b1cd33d9e8dc2b0791a3c71609b40dd38c64feadcf3de6842836b23e6f5daa2ce59b36d0ebd0220b92a2c14108e701d48465fdaac83eb4d07864e16a325bad70e2cf64d0eedc2d0697a3901e54b45bd58564afac983ce3852564b56 · XOR giải ra: "e4aca6581f38f9755c1240e80825e19a4d8452e4ae53faebf9ed19f49414cf828c0565b731ea558daeb0c9c8694529dabb14d325dd8aa1e39e2d0f2879aca3843a88f5621eeb7dbeac53f95737528092e197bdfd2b973d3676632ed20fdc34abd4885e9c4bcf84310c62ff8d3b7
+L00082:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00083:
+    Call           M00012 argc=1  # HexTo64Limbs
+L00084:
+    Stloc          6
+L00085:
+    Ldstr          S00012  # "088e8266fffc9f6ae1d32a61e3663906fe26e4c837d9ecdd7d07c6a0954154b75cd18c32fdfdcc39be837963e13a680cf924b0c863d1bbd27d5a92f4921455e10cd58735f2fdc868e6852d37ed3a690da926b39d37d8ecd27f0695a7941000e00b878661f8f99c3db6d92d61e26 · XOR giải ra: "19664c5cf27d793923d700a9f8e67fdbef8b6bf09bdf5eb35107d866fe1b03e45b3e9bbaad029ec2e33b01a6d961670520213f64180d61d3925b1e135fb2984fea0b303ea585d690c8c508e92c796db8e8ab881b04c8dd22438df6789177d4fc5bd5f263554b6d6493c3c347e07
+L00086:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00087:
+    Call           M00012 argc=1  # HexTo64Limbs
+L00088:
+    Stloc          7
+L00089:
+    Ldc_I4         64
+L00090:
+    Newarr         T0033  # System.UInt32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00091:
+    Stloc          8
+L00092:
+    Ldloc          8
+L00093:
+    Ldc_I4         0
+L00094:
+    Ldc_I4         1
+L00095:
+    Stelem_I4      0
+L00096:
+    Ldloc          5
+L00097:
+    Ldloc          7
+L00098:
+    Ldloc          6
+L00099:
+    Ldc_I4         230750563
+L00100:
+    Call           M00013 argc=4  # MontgomeryMultiply64
+L00101:
+    Stloc          9
+L00102:
+    Ldloc          9
+L00103:
+    Stloc          10
+L00104:
+    Ldc_I4         0
+L00105:
+    Stloc          3
+L00106:
+    Br             L00117
+L00107:
+    Ldloc          10
+L00108:
+    Ldloc          10
+L00109:
+    Ldloc          6
+L00110:
+    Ldc_I4         230750563
+L00111:
+    Call           M00013 argc=4  # MontgomeryMultiply64
+L00112:
+    Stloc          10
+L00113:
+    Ldloc          3
+L00114:
+    Ldc_I4         1
+L00115:
+    Add            0
+L00116:
+    Stloc          3
+L00117:
+    Ldloc          3
+L00118:
+    Ldc_I4         16
+L00119:
+    Clt            0
+L00120:
+    Stloc          14
+L00121:
+    Ldloc          14
+L00122:
+    Brtrue         L00107
+L00123:
+    Ldloc          10
+L00124:
+    Ldloc          9
+L00125:
+    Ldloc          6
+L00126:
+    Ldc_I4         230750563
+L00127:
+    Call           M00013 argc=4  # MontgomeryMultiply64
+L00128:
+    Stloc          10
+L00129:
+    Ldloc          10
+L00130:
+    Ldloc          8
+L00131:
+    Ldloc          6
+L00132:
+    Ldc_I4         230750563
+L00133:
+    Call           M00013 argc=4  # MontgomeryMultiply64
+L00134:
+    Stloc          11
+L00135:
+    Ldloc          11
+L00136:
+    Call           M00014 argc=1  # LimbsToBigEndianBytes
+L00137:
+    Stloc          12
+L00138:
+    Ldloc          12
+L00139:
+    Call           M00009 argc=1  # BytesToLowerHex
+L00140:
+    Stloc          13
+L00141:
+    Br             L00142
+L00142:
+    Ldloc          13
+L00143:
+    Ret            1
+L00144:
+.end

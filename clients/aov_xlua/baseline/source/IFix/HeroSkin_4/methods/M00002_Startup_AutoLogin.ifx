@@ -1,0 +1,411 @@
+# HeroSkin_4 · VM 2 · tên vai trò tổng hợp: Startup_AutoLogin
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00002
+
+.handler kind=0 type=T0014 try=L00102:L00118 body=L00118:L00121
+.handler kind=0 type=T0014 try=L00141:L00145 body=L00145:L00148
+.handler kind=0 type=T0014 try=L00172:L00179 body=L00179:L00182
+.handler kind=0 type=T0014 try=L00001:L00196 body=L00196:L00199
+L00000:
+    StackSpace     locals=12 stack=5
+L00001:
+    Ldstr          S00003  # "d21118bc4d134683230a929c3ee7bad255816c6683022e68f6ae3f7a29ba" · XOR giải ra: "리소스동기화완료표식"
+L00002:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00003:
+    CallExtern     E0015 argc=1  # UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+L00004:
+    Ldnull         0
+L00005:
+    CallExtern     E0004 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00006:
+    Ldc_I4         0
+L00007:
+    Ceq            0
+L00008:
+    Stloc          11
+L00009:
+    Ldloc          11
+L00010:
+    Brtrue         L00013
+L00011:
+    Br             L00199
+L00012:
+    Nop            0
+L00013:
+    CallExtern     E0016 argc=0  # System.String UnityEngine.SystemInfo::get_deviceUniqueIdentifier()
+L00014:
+    Stloc          0
+L00015:
+    Ldloc          0
+L00016:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00017:
+    Ldc_I4         0
+L00018:
+    Ceq            0
+L00019:
+    Stloc          11
+L00020:
+    Ldloc          11
+L00021:
+    Brtrue         L00024
+L00022:
+    Br             L00199
+L00023:
+    Nop            0
+L00024:
+    CallExtern     E0017 argc=0  # System.String UnityEngine.SystemInfo::get_deviceModel()
+L00025:
+    Stloc          1
+L00026:
+    Ldloc          1
+L00027:
+    Ldnull         0
+L00028:
+    Ceq            0
+L00029:
+    Ldc_I4         0
+L00030:
+    Ceq            0
+L00031:
+    Stloc          11
+L00032:
+    Ldloc          11
+L00033:
+    Brtrue         L00036
+L00034:
+    Ldstr          S00004  # ""
+L00035:
+    Stloc          1
+L00036:
+    Newobj         E0018 argc=0  # System.Void System.Security.Cryptography.RNGCryptoServiceProvider::.ctor()
+L00037:
+    Stloc          2
+L00038:
+    Ldstr          S00004  # ""
+L00039:
+    Stloc          3
+L00040:
+    Ldloc          0
+L00041:
+    Call           M00005 argc=1  # LoadSavedCredential
+L00042:
+    Stloc          4
+L00043:
+    Ldloc          4
+L00044:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00045:
+    Stloc          11
+L00046:
+    Ldloc          11
+L00047:
+    Brtrue         L00081
+L00048:
+    Ldloc          4
+L00049:
+    Ldloc          0
+L00050:
+    Ldloc          1
+L00051:
+    Ldloc          2
+L00052:
+    Ldloca         3
+L00053:
+    Call           M00007 argc=5  # LicenseExchange
+L00054:
+    Ldc_I4         0
+L00055:
+    Ceq            0
+L00056:
+    Stloc          11
+L00057:
+    Ldloc          11
+L00058:
+    Brtrue         L00061
+L00059:
+    Br             L00199
+L00060:
+    Nop            0
+L00061:
+    Ldloc          3
+L00062:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00063:
+    Brtrue         L00073
+L00064:
+    Ldloc          3
+L00065:
+    Ldstr          S00072  # "NETWORK"
+L00066:
+    Ldc_I4         5
+L00067:
+    CallExtern     E0080 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00068:
+    Ldc_I4         0
+L00069:
+    Clt            0
+L00070:
+    Ldc_I4         0
+L00071:
+    Ceq            0
+L00072:
+    Br             L00074
+L00073:
+    Ldc_I4         1
+L00074:
+    Stloc          11
+L00075:
+    Ldloc          11
+L00076:
+    Brtrue         L00079
+L00077:
+    Call           M00028 argc=0  # ClearSavedCredential
+L00078:
+    Br             L00081
+L00079:
+    Br             L00199
+L00080:
+    Nop            0
+L00081:
+    Ldnull         0
+L00082:
+    Stloc          5
+L00083:
+    Ldloca         5
+L00084:
+    Call           M00029 argc=1  # FindKeyFile
+L00085:
+    Stloc          6
+L00086:
+    Ldloc          6
+L00087:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00088:
+    Stloc          11
+L00089:
+    Ldloc          11
+L00090:
+    Brtrue         L00123
+L00091:
+    Ldloc          6
+L00092:
+    Ldloc          0
+L00093:
+    Ldloc          1
+L00094:
+    Ldloc          2
+L00095:
+    Ldloca         3
+L00096:
+    Call           M00007 argc=5  # LicenseExchange
+L00097:
+    Ldc_I4         0
+L00098:
+    Ceq            0
+L00099:
+    Stloc          11
+L00100:
+    Ldloc          11
+L00101:
+    Brtrue         L00123
+L00102:
+    Ldloc          5
+L00103:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00104:
+    Brtrue         L00110
+L00105:
+    Ldloc          5
+L00106:
+    CallExtern     E0107 argc=1  # System.Boolean System.IO.File::Exists(System.String)
+L00107:
+    Ldc_I4         0
+L00108:
+    Ceq            0
+L00109:
+    Br             L00111
+L00110:
+    Ldc_I4         1
+L00111:
+    Stloc          11
+L00112:
+    Ldloc          11
+L00113:
+    Brtrue         L00116
+L00114:
+    Ldloc          5
+L00115:
+    CallExtern     E0110 argc=1  # System.Void System.IO.File::Delete(System.String)
+L00116:
+    Br             L00121
+L00117:
+    Nop            0
+L00118:
+    Pop            0
+L00119:
+    Br             L00121
+L00120:
+    Nop            0
+L00121:
+    Br             L00199
+L00122:
+    Nop            0
+L00123:
+    Call           M00031 argc=0  # ReadKeyFromClipboard
+L00124:
+    Stloc          7
+L00125:
+    Ldloc          7
+L00126:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00127:
+    Stloc          11
+L00128:
+    Ldloc          11
+L00129:
+    Brtrue         L00160
+L00130:
+    Ldloc          7
+L00131:
+    Ldloc          0
+L00132:
+    Ldloc          1
+L00133:
+    Ldloc          2
+L00134:
+    Ldloca         3
+L00135:
+    Call           M00007 argc=5  # LicenseExchange
+L00136:
+    Ldc_I4         0
+L00137:
+    Ceq            0
+L00138:
+    Stloc          11
+L00139:
+    Ldloc          11
+L00140:
+    Brtrue         L00153
+L00141:
+    Ldstr          S00004  # ""
+L00142:
+    CallExtern     E0114 argc=1  # System.Void Assets.Scripts.UI.ClipboardManager::CopyToClipboard(System.String)
+L00143:
+    Br             L00148
+L00144:
+    Nop            0
+L00145:
+    Pop            0
+L00146:
+    Br             L00148
+L00147:
+    Nop            0
+L00148:
+    Ldstr          S00090  # "KÍCH HOẠT THÀNH CÔNG"
+L00149:
+    Ldstr          S00091  # "Đã tự động kích hoạt bản quyền cho thiết bị này.\nLần mở game tiếp theo hệ thống sẽ tự động đăng nhập."
+L00150:
+    Call           M00033 argc=2  # ShowMessage
+L00151:
+    Br             L00199
+L00152:
+    Nop            0
+L00153:
+    Ldloc          3
+L00154:
+    Call           M00035 argc=1  # ExplainAuthError
+L00155:
+    Ldloc          7
+L00156:
+    Ldc_I4         1200
+L00157:
+    Call           M00036 argc=3  # BuildLoginGui
+L00158:
+    Br             L00199
+L00159:
+    Nop            0
+L00160:
+    Ldstr          S00135  # "d52a0cbc6d02469c0f0a9fb139ce96d347896c6683022e68f6ae3f7a29ba" · XOR giải ra: "인증안내표시완료표식"
+L00161:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00162:
+    Stloc          8
+L00163:
+    Ldloc          8
+L00164:
+    CallExtern     E0015 argc=1  # UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+L00165:
+    Ldnull         0
+L00166:
+    CallExtern     E0095 argc=2  # System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)
+L00167:
+    Ldc_I4         0
+L00168:
+    Ceq            0
+L00169:
+    Stloc          11
+L00170:
+    Ldloc          11
+L00171:
+    Brtrue         L00194
+L00172:
+    Ldloc          8
+L00173:
+    Newobj         E0096 argc=1  # System.Void UnityEngine.GameObject::.ctor(System.String)
+L00174:
+    Stloc          9
+L00175:
+    Ldloc          9
+L00176:
+    CallExtern     E0097 argc=1  # System.Void UnityEngine.Object::DontDestroyOnLoad(UnityEngine.Object)
+L00177:
+    Br             L00182
+L00178:
+    Nop            0
+L00179:
+    Pop            0
+L00180:
+    Br             L00182
+L00181:
+    Nop            0
+L00182:
+    Ldloc          3
+L00183:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00184:
+    Brfalse        L00187
+L00185:
+    Ldstr          S00004  # ""
+L00186:
+    Br             L00189
+L00187:
+    Ldloc          3
+L00188:
+    Call           M00035 argc=1  # ExplainAuthError
+L00189:
+    Stloc          10
+L00190:
+    Ldloc          10
+L00191:
+    Ldstr          S00004  # ""
+L00192:
+    Ldc_I4         1200
+L00193:
+    Call           M00036 argc=3  # BuildLoginGui
+L00194:
+    Br             L00199
+L00195:
+    Nop            0
+L00196:
+    Pop            0
+L00197:
+    Br             L00199
+L00198:
+    Nop            0
+L00199:
+    Ret            0
+L00200:
+.end

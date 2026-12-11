@@ -1,0 +1,76 @@
+# HeroSkin_1 · VM 33 · tên vai trò tổng hợp: OnEnterGame
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.CLogicWaitEmailLogic::OnEnterGame(Assets.Scripts.UI.CUIEvent)
+.function M00033
+
+L00000:
+    StackSpace     locals=2 stack=17
+L00001:
+    Ldc_I4         24855
+L00002:
+    CallExtern     E0004 argc=1  # System.Boolean bq.TsHotfixCommonHelper::CheckNeedHot(System.Int32)
+L00003:
+    Brfalse        L00026
+L00004:
+    Ldc_I4         24855
+L00005:
+    Ldloca         0
+L00006:
+    Ldloca         1
+L00007:
+    Ldarg          0
+L00008:
+    Ldstr          S00003  # "o"
+L00009:
+    Ldarg          1
+L00010:
+    Ldnull         0
+L00011:
+    Ldnull         0
+L00012:
+    Ldnull         0
+L00013:
+    Ldnull         0
+L00014:
+    Ldnull         0
+L00015:
+    Ldnull         0
+L00016:
+    Ldnull         0
+L00017:
+    Ldnull         0
+L00018:
+    Ldnull         0
+L00019:
+    Ldnull         0
+L00020:
+    Ldnull         0
+L00021:
+    CallExtern     E0014 argc=17  # System.Boolean bq.TsHotfixCommonHelper::TryExecuteHotUpdateUnsafe(System.Int32, System.Boolean&, System.Object&, System.Object, System.String, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object)
+L00022:
+    Brfalse        L00026
+L00023:
+    Ldloc          0
+L00024:
+    Brfalse        L00026
+L00025:
+    Ret            0
+L00026:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00027:
+    Ldstr          S00127  # "[WaitEmailLogic] [Compliance] EnterGame scene:{0}"
+L00028:
+    Ldarg          0
+L00029:
+    Ldfld          F0166  # System.Int32 Assets.Scripts.GameSystem.CLogicWaitEmailLogic::m_complianceScene
+L00030:
+    CallExtern     E0008 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00031:
+    CallExtern     E0044 argc=3  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper)
+L00032:
+    Pop            0
+L00033:
+    Ret            0
+L00034:
+.end

@@ -1,0 +1,2607 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/SettlementComplaintByVoice/SettlementComplaintByVoiceCellView.mjs.qjbc
+; Size: 13658 bytes (13658 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "../../../Plugins/BqLog.mjs"
+;   from "../../../MainApp.mjs"
+;   from "../../Util/cachableBinder.mjs"
+; Exports:
+;   export parseDeductedScore;
+;   export SettlementComplaintByVoiceCellViewData;
+;   export default;
+
+
+  ; ===== Function #1: function parseDeductedScore =====
+  ;   args=1  vars=5  defined_args=1  stack_size=9
+  ;   closure_vars=0  cpool=0  bytecode_len=165  locals=6
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=10  pc2line_len=15
+  ; ----- Locals / Args (6) -----
+  ;   [ 0] deductedScore        scope=0 next=0 kind=0 
+  ;   [ 1] segments             scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] parts                scope=1 next=0 kind=0 const lexical 
+  ;   [ 3] part                 scope=2 next=1 kind=0 const lexical 
+  ;   [ 4] trimmed              scope=3 next=2 kind=0 const lexical 
+  ;   [ 5] pair                 scope=3 next=3 kind=0 const lexical 
+  ; ----- Bytecode (165 bytes) -----
+  [0x0000] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0003] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0006] array_from               nargs=0    ; stack -0 +1
+  [0x0009] put_loc0                    ; stack -1 +0
+  [0x000A] get_arg0                    ; stack -0 +1
+  [0x000B] get_field2               split    ; stack -1 +2
+  [0x0010] push_atom_value          ;    ; stack -0 +1
+  [0x0015] call_method              nargs=1    ; stack -2 +1
+  [0x0018] put_loc1                    ; stack -1 +0
+  [0x0019] set_loc_uninitialized    2    ; stack -0 +0
+  [0x001C] get_loc_check            1    ; stack -0 +1
+  [0x001F] for_of_start                ; stack -1 +3
+  [0x0020] goto8                    -> 0x0082    ; stack -0 +0
+  [0x0022] put_loc2                    ; stack -1 +0
+  [0x0023] set_loc_uninitialized    4    ; stack -0 +0
+  [0x0026] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0029] get_loc_check            2    ; stack -0 +1
+  [0x002C] get_field2               trim    ; stack -1 +2
+  [0x0031] call_method              nargs=0    ; stack -2 +1
+  [0x0034] put_loc3                    ; stack -1 +0
+  [0x0035] get_loc_check            3    ; stack -0 +1
+  [0x0038] lnot                        ; stack -1 +1
+  [0x0039] if_true8                 -> 0x0082    ; stack -1 +0
+  [0x003B] get_loc_check            3    ; stack -0 +1
+  [0x003E] get_field2               split    ; stack -1 +2
+  [0x0043] push_atom_value          ,    ; stack -0 +1
+  [0x0048] call_method              nargs=1    ; stack -2 +1
+  [0x004B] put_loc8                 4    ; stack -1 +0
+  [0x004D] get_loc_check            4    ; stack -0 +1
+  [0x0050] get_length                  ; stack -1 +1
+  [0x0051] push_2                      ; stack -0 +1
+  [0x0052] gte                         ; stack -2 +1
+  [0x0053] if_false8                -> 0x0082    ; stack -1 +0
+  [0x0055] get_loc_check            0    ; stack -0 +1
+  [0x0058] get_field2               push    ; stack -1 +2
+  [0x005D] object                      ; stack -0 +1
+  [0x005E] get_var                  Number    ; stack -0 +1
+  [0x0063] get_loc_check            4    ; stack -0 +1
+  [0x0066] push_0                      ; stack -0 +1
+  [0x0067] get_array_el                ; stack -2 +1
+  [0x0068] call1                       ; stack -1 +1
+  [0x0069] define_field             punishType    ; stack -2 +1
+  [0x006E] get_var                  Number    ; stack -0 +1
+  [0x0073] get_loc_check            4    ; stack -0 +1
+  [0x0076] push_1                      ; stack -0 +1
+  [0x0077] get_array_el                ; stack -2 +1
+  [0x0078] call1                       ; stack -1 +1
+  [0x0079] define_field             punishValue    ; stack -2 +1
+  [0x007E] call_method              nargs=1    ; stack -2 +1
+  [0x0081] drop                        ; stack -1 +0
+  [0x0082] for_of_next              0    ; stack -3 +5
+  [0x0084] if_false8                -> 0x0022    ; stack -1 +0
+  [0x0086] drop                        ; stack -1 +0
+  [0x0087] iterator_close              ; stack -3 +0
+  [0x0088] get_loc_check            0    ; stack -0 +1
+  [0x008B] get_length                  ; stack -1 +1
+  [0x008C] push_0                      ; stack -0 +1
+  [0x008D] gt                          ; stack -2 +1
+  [0x008E] if_false8                -> 0x0094    ; stack -1 +0
+  [0x0090] get_loc_check            0    ; stack -0 +1
+  [0x0093] return                      ; stack -1 +0
+  [0x0094] object                      ; stack -0 +1
+  [0x0095] push_1                      ; stack -0 +1
+  [0x0096] define_field             punishType    ; stack -2 +1
+  [0x009B] push_0                      ; stack -0 +1
+  [0x009C] define_field             punishValue    ; stack -2 +1
+  [0x00A1] array_from               nargs=1    ; stack -0 +1
+  [0x00A4] return                      ; stack -1 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=57  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=28  pc2line_len=6
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (57 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] get_var                  BigInt    ; stack -0 +1
+  [0x0015] push_0                      ; stack -0 +1
+  [0x0016] call1                       ; stack -1 +1
+  [0x0017] put_field                reportUid    ; stack -2 +0
+  [0x001C] get_loc0                    ; stack -0 +1
+  [0x001D] push_empty_string           ; stack -0 +1
+  [0x001E] put_field                headURL    ; stack -2 +0
+  [0x0023] get_loc0                    ; stack -0 +1
+  [0x0024] push_0                      ; stack -0 +1
+  [0x0025] put_field                showHeroID    ; stack -2 +0
+  [0x002A] get_loc0                    ; stack -0 +1
+  [0x002B] push_empty_string           ; stack -0 +1
+  [0x002C] put_field                reportPlayerName    ; stack -2 +0
+  [0x0031] get_loc0                    ; stack -0 +1
+  [0x0032] null                        ; stack -0 +1
+  [0x0033] put_field                complaintResult    ; stack -2 +0
+  [0x0038] return_undef                ; stack -0 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=310  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=42  pc2line_len=18
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 1] new.target           scope=0 next=0 kind=0 
+  ;   [ 2] arguments            scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=3 kind=0 local const
+  ; ----- Bytecode (310 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc2                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc2                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       3    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            3    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            3    ; stack -0 +1
+  [0x0030] get_var                  N    ; stack -0 +1
+  [0x0035] get_field                UI_BINDING    ; stack -1 +1
+  [0x003A] put_field                refHeadItemCell    ; stack -2 +0
+  [0x003F] get_loc_check            3    ; stack -0 +1
+  [0x0042] get_var                  N    ; stack -0 +1
+  [0x0047] get_field                UI_BINDING    ; stack -1 +1
+  [0x004C] put_field                imageHero    ; stack -2 +0
+  [0x0051] get_loc_check            3    ; stack -0 +1
+  [0x0054] get_var                  N    ; stack -0 +1
+  [0x0059] get_field                UI_BINDING    ; stack -1 +1
+  [0x005E] put_field                text2Name    ; stack -2 +0
+  [0x0063] get_loc_check            3    ; stack -0 +1
+  [0x0066] get_var                  N    ; stack -0 +1
+  [0x006B] get_field                UI_BINDING    ; stack -1 +1
+  [0x0070] put_field                successReasonList    ; stack -2 +0
+  [0x0075] get_loc_check            3    ; stack -0 +1
+  [0x0078] get_var                  N    ; stack -0 +1
+  [0x007D] get_field                UI_BINDING    ; stack -1 +1
+  [0x0082] put_field                text2ComplaintTipsApologize    ; stack -2 +0
+  [0x0087] get_loc_check            3    ; stack -0 +1
+  [0x008A] get_var                  N    ; stack -0 +1
+  [0x008F] get_field                UI_BINDING    ; stack -1 +1
+  [0x0094] put_field                text2ComplaintTipsMarkPlayer    ; stack -2 +0
+  [0x0099] get_loc_check            3    ; stack -0 +1
+  [0x009C] get_var                  N    ; stack -0 +1
+  [0x00A1] get_field                UI_BINDING    ; stack -1 +1
+  [0x00A6] put_field                slider    ; stack -2 +0
+  [0x00AB] get_loc_check            3    ; stack -0 +1
+  [0x00AE] get_var                  N    ; stack -0 +1
+  [0x00B3] get_field                UI_BINDING    ; stack -1 +1
+  [0x00B8] put_field                textComplaintResultTitle    ; stack -2 +0
+  [0x00BD] get_loc_check            3    ; stack -0 +1
+  [0x00C0] get_var                  N    ; stack -0 +1
+  [0x00C5] get_field                UI_BINDING    ; stack -1 +1
+  [0x00CA] put_field                sealShowDelayTime    ; stack -2 +0
+  [0x00CF] get_loc_check            3    ; stack -0 +1
+  [0x00D2] get_var                  N    ; stack -0 +1
+  [0x00D7] get_field                UI_BINDING    ; stack -1 +1
+  [0x00DC] put_field                punishListThisTimeArr    ; stack -2 +0
+  [0x00E1] get_loc_check            3    ; stack -0 +1
+  [0x00E4] get_var                  N    ; stack -0 +1
+  [0x00E9] get_field                UI_BINDING    ; stack -1 +1
+  [0x00EE] put_field                punishListNextTimeArr    ; stack -2 +0
+  [0x00F3] get_loc_check            3    ; stack -0 +1
+  [0x00F6] get_var                  N    ; stack -0 +1
+  [0x00FB] get_field                UI_BINDING    ; stack -1 +1
+  [0x0100] put_field                text2    ; stack -2 +0
+  [0x0105] get_loc_check            3    ; stack -0 +1
+  [0x0108] get_var                  N    ; stack -0 +1
+  [0x010D] get_field                UI_BINDING    ; stack -1 +1
+  [0x0112] put_field                stateResult    ; stack -2 +0
+  [0x0117] get_loc_check            3    ; stack -0 +1
+  [0x011A] get_var                  N    ; stack -0 +1
+  [0x011F] get_field                UI_BINDING    ; stack -1 +1
+  [0x0124] put_field                resultNextTextState    ; stack -2 +0
+  [0x0129] get_loc_check            3    ; stack -0 +1
+  [0x012C] push_0                      ; stack -0 +1
+  [0x012D] put_field                m_sealTimerSeq    ; stack -2 +0
+  [0x0132] get_loc_check            3    ; stack -0 +1
+  [0x0135] return                      ; stack -1 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=5
+  ;   closure_vars=2  cpool=0  bytecode_len=305  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=63  pc2line_len=24
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] selfUid              scope=4 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] SettlementComplaintByVoiceCellView var_idx=2 kind=0 local const
+  ;   [ 1] bqlog                var_idx=1 kind=0 const
+  ; ----- Bytecode (305 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] get_loc1                    ; stack -0 +1
+  [0x0003] get_field                m_data    ; stack -1 +1
+  [0x0008] lnot                        ; stack -1 +1
+  [0x0009] if_false8                -> 0x000C    ; stack -1 +0
+  [0x000B] return_undef                ; stack -0 +0
+  [0x000C] get_var_ref_check        0    ; stack -0 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] put_field                activeInstance    ; stack -2 +0
+  [0x0015] get_loc1                    ; stack -0 +1
+  [0x0016] get_field                m_data    ; stack -1 +1
+  [0x001B] get_field                complaintResult    ; stack -1 +1
+  [0x0020] lnot                        ; stack -1 +1
+  [0x0021] if_false                 -> 0x00B5    ; stack -1 +0
+  [0x0026] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0029] get_var                  BigInt    ; stack -0 +1
+  [0x002E] get_var                  N    ; stack -0 +1
+  [0x0033] get_field                CRoleInfoManager    ; stack -1 +1
+  [0x0038] get_field2               GetInstance    ; stack -1 +2
+  [0x003D] call_method              nargs=0    ; stack -2 +1
+  [0x0040] get_field                strMasterUUID    ; stack -1 +1
+  [0x0045] call1                       ; stack -1 +1
+  [0x0046] put_loc0                    ; stack -1 +0
+  [0x0047] get_loc1                    ; stack -0 +1
+  [0x0048] get_field                m_data    ; stack -1 +1
+  [0x004D] get_loc_check            0    ; stack -0 +1
+  [0x0050] put_field                reportUid    ; stack -2 +0
+  [0x0055] get_loc1                    ; stack -0 +1
+  [0x0056] get_field                m_data    ; stack -1 +1
+  [0x005B] object                      ; stack -0 +1
+  [0x005C] push_1                      ; stack -0 +1
+  [0x005D] push_2                      ; stack -0 +1
+  [0x005E] array_from               nargs=2    ; stack -0 +1
+  [0x0061] define_field             reasonList    ; stack -2 +1
+  [0x0066] push_i8                  80    ; stack -0 +1
+  [0x0068] define_field             curScore    ; stack -2 +1
+  [0x006D] push_atom_value          1,6    ; stack -0 +1
+  [0x0072] define_field             deductedScore    ; stack -2 +1
+  [0x0077] push_atom_value          1,8;2,1    ; stack -0 +1
+  [0x007C] define_field             nextDeductedScore    ; stack -2 +1
+  [0x0081] push_1                      ; stack -0 +1
+  [0x0082] define_field             level    ; stack -2 +1
+  [0x0087] put_field                complaintResult    ; stack -2 +0
+  [0x008C] get_var_ref_check        1    ; stack -0 +1
+  [0x008F] get_field                SGameLog    ; stack -1 +1
+  [0x0094] get_field2               info    ; stack -1 +2
+  [0x0099] push_atom_value          [SettlementSystem][CellView] 使用临时测试数据, selfUid={0}, level={1}    ; stack -0 +1
+  [0x009E] get_loc_check            0    ; stack -0 +1
+  [0x00A1] get_loc1                    ; stack -0 +1
+  [0x00A2] get_field                m_data    ; stack -1 +1
+  [0x00A7] get_field                complaintResult    ; stack -1 +1
+  [0x00AC] get_field                level    ; stack -1 +1
+  [0x00B1] call_method              nargs=3    ; stack -2 +1
+  [0x00B4] drop                        ; stack -1 +0
+  [0x00B5] get_var_ref_check        1    ; stack -0 +1
+  [0x00B8] get_field                SGameLog    ; stack -1 +1
+  [0x00BD] get_field2               info    ; stack -1 +2
+  [0x00C2] push_atom_value          [SettlementSystem][CellView] begin    ; stack -0 +1
+  [0x00C7] call_method              nargs=1    ; stack -2 +1
+  [0x00CA] drop                        ; stack -1 +0
+  [0x00CB] get_loc1                    ; stack -0 +1
+  [0x00CC] get_field                text2ComplaintTipsApologize    ; stack -1 +1
+  [0x00D1] null                        ; stack -0 +1
+  [0x00D2] neq                         ; stack -2 +1
+  [0x00D3] if_false8                -> 0x00EA    ; stack -1 +0
+  [0x00D5] get_loc1                    ; stack -0 +1
+  [0x00D6] get_field                text2ComplaintTipsApologize    ; stack -1 +1
+  [0x00DB] get_field                gameObject    ; stack -1 +1
+  [0x00E0] get_field2               CustomSetActive    ; stack -1 +2
+  [0x00E5] push_false                  ; stack -0 +1
+  [0x00E6] call_method              nargs=1    ; stack -2 +1
+  [0x00E9] drop                        ; stack -1 +0
+  [0x00EA] get_loc1                    ; stack -0 +1
+  [0x00EB] get_field                text2ComplaintTipsMarkPlayer    ; stack -1 +1
+  [0x00F0] null                        ; stack -0 +1
+  [0x00F1] neq                         ; stack -2 +1
+  [0x00F2] if_false8                -> 0x0109    ; stack -1 +0
+  [0x00F4] get_loc1                    ; stack -0 +1
+  [0x00F5] get_field                text2ComplaintTipsMarkPlayer    ; stack -1 +1
+  [0x00FA] get_field                gameObject    ; stack -1 +1
+  [0x00FF] get_field2               CustomSetActive    ; stack -1 +2
+  [0x0104] push_false                  ; stack -0 +1
+  [0x0105] call_method              nargs=1    ; stack -2 +1
+  [0x0108] drop                        ; stack -1 +0
+  [0x0109] get_loc1                    ; stack -0 +1
+  [0x010A] get_field2               InitHeadAndHero    ; stack -1 +2
+  [0x010F] call_method              nargs=0    ; stack -2 +1
+  [0x0112] drop                        ; stack -1 +0
+  [0x0113] get_loc1                    ; stack -0 +1
+  [0x0114] get_field2               UpdatePunishInfo    ; stack -1 +2
+  [0x0119] call_method              nargs=0    ; stack -2 +1
+  [0x011C] drop                        ; stack -1 +0
+  [0x011D] get_loc1                    ; stack -0 +1
+  [0x011E] get_field2               UpdateReasonInfo    ; stack -1 +2
+  [0x0123] call_method              nargs=0    ; stack -2 +1
+  [0x0126] drop                        ; stack -1 +0
+  [0x0127] get_loc1                    ; stack -0 +1
+  [0x0128] get_field2               ShowSeal    ; stack -1 +2
+  [0x012D] call_method              nargs=0    ; stack -2 +1
+  [0x0130] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=0  vars=13  defined_args=0  stack_size=15
+  ;   closure_vars=1  cpool=1  bytecode_len=918  locals=13
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=93  pc2line_len=53
+  ; ----- Locals / Args (13) -----
+  ;   [ 0] data                 scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] complaintResult      scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] playerKda            scope=1 next=1 kind=0 const lexical 
+  ;   [ 3] heroId               scope=4 next=2 kind=0 lexical 
+  ;   [ 4] playerId             scope=4 next=3 kind=0 lexical 
+  ;   [ 5] dimensionGender      scope=4 next=4 kind=0 lexical 
+  ;   [ 6] heroKda              scope=4 next=5 kind=0 const lexical 
+  ;   [ 7] player               scope=4 next=6 kind=0 const lexical 
+  ;   [ 8] targetPlayer         scope=4 next=7 kind=0 const lexical 
+  ;   [ 9] punishLevel          scope=18 next=2 kind=0 const lexical 
+  ;   [10] punishStr            scope=18 next=9 kind=0 const lexical 
+  ;   [11] stateName            scope=20 next=10 kind=0 const lexical 
+  ;   [12] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[15] 0.33
+  ; ----- Bytecode (918 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 12    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000C] get_loc8                 12    ; stack -0 +1
+  [0x000E] get_field                m_data    ; stack -1 +1
+  [0x0013] put_loc0                    ; stack -1 +0
+  [0x0014] get_loc_check            0    ; stack -0 +1
+  [0x0017] lnot                        ; stack -1 +1
+  [0x0018] if_false8                -> 0x001B    ; stack -1 +0
+  [0x001A] return_undef                ; stack -0 +0
+  [0x001B] get_loc_check            0    ; stack -0 +1
+  [0x001E] get_field                complaintResult    ; stack -1 +1
+  [0x0023] put_loc1                    ; stack -1 +0
+  [0x0024] get_var                  N    ; stack -0 +1
+  [0x0029] get_field                SettlementSystem    ; stack -1 +1
+  [0x002E] get_field2               GetPlayerKDAWithPlayerUUID    ; stack -1 +2
+  [0x0033] get_loc_check            0    ; stack -0 +1
+  [0x0036] get_field                reportUid    ; stack -1 +1
+  [0x003B] call_method              nargs=1    ; stack -2 +1
+  [0x003E] put_loc2                    ; stack -1 +0
+  [0x003F] get_loc_check            2    ; stack -0 +1
+  [0x0042] null                        ; stack -0 +1
+  [0x0043] neq                         ; stack -2 +1
+  [0x0044] if_false                 -> 0x01C1    ; stack -1 +0
+  [0x0049] set_loc_uninitialized    8    ; stack -0 +0
+  [0x004C] set_loc_uninitialized    7    ; stack -0 +0
+  [0x004F] set_loc_uninitialized    6    ; stack -0 +0
+  [0x0052] set_loc_uninitialized    5    ; stack -0 +0
+  [0x0055] set_loc_uninitialized    4    ; stack -0 +0
+  [0x0058] set_loc_uninitialized    3    ; stack -0 +0
+  [0x005B] get_var_ref_check        0    ; stack -0 +1
+  [0x005E] get_field                SGameLog    ; stack -1 +1
+  [0x0063] get_field2               info    ; stack -1 +2
+  [0x0068] push_atom_value          [SettlementSystem][CellView] InitHeadAndHero playerKda != null    ; stack -0 +1
+  [0x006D] call_method              nargs=1    ; stack -2 +1
+  [0x0070] drop                        ; stack -1 +0
+  [0x0071] push_0                      ; stack -0 +1
+  [0x0072] put_loc3                    ; stack -1 +0
+  [0x0073] push_0                      ; stack -0 +1
+  [0x0074] put_loc8                 4    ; stack -1 +0
+  [0x0076] push_0                      ; stack -0 +1
+  [0x0077] put_loc8                 5    ; stack -1 +0
+  [0x0079] get_loc_check            2    ; stack -0 +1
+  [0x007C] get_field2               GetSelfHeroKDA    ; stack -1 +2
+  [0x0081] call_method              nargs=0    ; stack -2 +1
+  [0x0084] put_loc8                 6    ; stack -1 +0
+  [0x0086] get_loc_check            6    ; stack -0 +1
+  [0x0089] null                        ; stack -0 +1
+  [0x008A] neq                         ; stack -2 +1
+  [0x008B] if_false8                -> 0x00A7    ; stack -1 +0
+  [0x008D] get_loc_check            6    ; stack -0 +1
+  [0x0090] get_field                HeroId    ; stack -1 +1
+  [0x0095] dup                         ; stack -1 +2
+  [0x0096] put_loc_check            3    ; stack -1 +0
+  [0x0099] drop                        ; stack -1 +0
+  [0x009A] get_loc_check            6    ; stack -0 +1
+  [0x009D] get_field                PlayerId    ; stack -1 +1
+  [0x00A2] dup                         ; stack -1 +2
+  [0x00A3] put_loc_check            4    ; stack -1 +0
+  [0x00A6] drop                        ; stack -1 +0
+  [0x00A7] get_var                  N    ; stack -0 +1
+  [0x00AC] get_field                KyriosFramework    ; stack -1 +1
+  [0x00B1] get_field                playerCenter    ; stack -1 +1
+  [0x00B6] get_field2               GetPlayerByUid    ; stack -1 +2
+  [0x00BB] get_loc_check            0    ; stack -0 +1
+  [0x00BE] get_field                reportUid    ; stack -1 +1
+  [0x00C3] call_method              nargs=1    ; stack -2 +1
+  [0x00C6] put_loc8                 7    ; stack -1 +0
+  [0x00C8] get_loc_check            7    ; stack -0 +1
+  [0x00CB] null                        ; stack -0 +1
+  [0x00CC] neq                         ; stack -2 +1
+  [0x00CD] if_false8                -> 0x00DF    ; stack -1 +0
+  [0x00CF] get_loc_check            7    ; stack -0 +1
+  [0x00D2] get_field2               GetDimensionGenderType    ; stack -1 +2
+  [0x00D7] call_method              nargs=0    ; stack -2 +1
+  [0x00DA] dup                         ; stack -1 +2
+  [0x00DB] put_loc_check            5    ; stack -1 +0
+  [0x00DE] drop                        ; stack -1 +0
+  [0x00DF] get_var                  N    ; stack -0 +1
+  [0x00E4] get_field                CUICommonSystem    ; stack -1 +1
+  [0x00E9] get_field2               NewSetHeroItemImg    ; stack -1 +2
+  [0x00EE] get_loc8                 12    ; stack -0 +1
+  [0x00F0] get_field                imageHero    ; stack -1 +1
+  [0x00F5] get_loc_check            3    ; stack -0 +1
+  [0x00F8] push_0                      ; stack -0 +1
+  [0x00F9] get_loc8                 12    ; stack -0 +1
+  [0x00FB] get_field                m_puertProxyView    ; stack -1 +1
+  [0x0100] get_field                m_belongedFormScript    ; stack -1 +1
+  [0x0105] get_var                  N    ; stack -0 +1
+  [0x010A] get_field                enHeroHeadType    ; stack -1 +1
+  [0x010F] get_field                enBust    ; stack -1 +1
+  [0x0114] push_false                  ; stack -0 +1
+  [0x0115] push_true                   ; stack -0 +1
+  [0x0116] push_false                  ; stack -0 +1
+  [0x0117] push_true                   ; stack -0 +1
+  [0x0118] push_true                   ; stack -0 +1
+  [0x0119] push_false                  ; stack -0 +1
+  [0x011A] push_0                      ; stack -0 +1
+  [0x011B] get_loc_check            5    ; stack -0 +1
+  [0x011E] call_method              nargs=13    ; stack -2 +1
+  [0x0121] drop                        ; stack -1 +0
+  [0x0122] get_var_ref_check        0    ; stack -0 +1
+  [0x0125] get_field                SGameLog    ; stack -1 +1
+  [0x012A] get_field2               info    ; stack -1 +2
+  [0x012F] push_atom_value          [SettlementSystem][CellView] will SetHead=    ; stack -0 +1
+  [0x0134] call_method              nargs=1    ; stack -2 +1
+  [0x0137] drop                        ; stack -1 +0
+  [0x0138] get_var                  N    ; stack -0 +1
+  [0x013D] get_field                KyriosFramework    ; stack -1 +1
+  [0x0142] get_field                playerCenter    ; stack -1 +1
+  [0x0147] get_field2               GetPlayerByUid    ; stack -1 +2
+  [0x014C] get_loc_check            0    ; stack -0 +1
+  [0x014F] get_field                reportUid    ; stack -1 +1
+  [0x0154] call_method              nargs=1    ; stack -2 +1
+  [0x0157] put_loc8                 8    ; stack -1 +0
+  [0x0159] get_loc_check            8    ; stack -0 +1
+  [0x015C] null                        ; stack -0 +1
+  [0x015D] neq                         ; stack -2 +1
+  [0x015E] if_false8                -> 0x017E    ; stack -1 +0
+  [0x0160] get_var_ref_check        0    ; stack -0 +1
+  [0x0163] get_field                SGameLog    ; stack -1 +1
+  [0x0168] get_field2               info    ; stack -1 +2
+  [0x016D] push_atom_value          [SettlementSystem][CellView] SetHead={0}    ; stack -0 +1
+  [0x0172] get_loc_check            8    ; stack -0 +1
+  [0x0175] get_field                HeadURL    ; stack -1 +1
+  [0x017A] call_method              nargs=2    ; stack -2 +1
+  [0x017D] drop                        ; stack -1 +0
+  [0x017E] get_loc_check            8    ; stack -0 +1
+  [0x0181] null                        ; stack -0 +1
+  [0x0182] neq                         ; stack -2 +1
+  [0x0183] if_false8                -> 0x01AA    ; stack -1 +0
+  [0x0185] get_loc8                 12    ; stack -0 +1
+  [0x0187] get_field                refHeadItemCell    ; stack -1 +1
+  [0x018C] null                        ; stack -0 +1
+  [0x018D] neq                         ; stack -2 +1
+  [0x018E] if_false8                -> 0x01AA    ; stack -1 +0
+  [0x0190] get_loc8                 12    ; stack -0 +1
+  [0x0192] get_field                refHeadItemCell    ; stack -1 +1
+  [0x0197] get_field2               SetHead    ; stack -1 +2
+  [0x019C] get_loc_check            8    ; stack -0 +1
+  [0x019F] get_field                HeadURL    ; stack -1 +1
+  [0x01A4] push_0                      ; stack -0 +1
+  [0x01A5] push_0                      ; stack -0 +1
+  [0x01A6] call_method              nargs=3    ; stack -2 +1
+  [0x01A9] drop                        ; stack -1 +0
+  [0x01AA] get_loc8                 12    ; stack -0 +1
+  [0x01AC] get_field                text2Name    ; stack -1 +1
+  [0x01B1] get_loc_check            2    ; stack -0 +1
+  [0x01B4] get_field                PlayerName    ; stack -1 +1
+  [0x01B9] put_field                text    ; stack -2 +0
+  [0x01BE] goto16                   -> 0x0295    ; stack -0 +0
+  [0x01C1] get_loc_check            0    ; stack -0 +1
+  [0x01C4] get_field                showHeroID    ; stack -1 +1
+  [0x01C9] push_0                      ; stack -0 +1
+  [0x01CA] strict_neq                  ; stack -2 +1
+  [0x01CB] if_false                 -> 0x0277    ; stack -1 +0
+  [0x01D0] get_var_ref_check        0    ; stack -0 +1
+  [0x01D3] get_field                SGameLog    ; stack -1 +1
+  [0x01D8] get_field2               info    ; stack -1 +2
+  [0x01DD] push_atom_value          [SettlementSystem][CellView] InitHeadAndHero showHeroID={0}    ; stack -0 +1
+  [0x01E2] get_loc_check            0    ; stack -0 +1
+  [0x01E5] get_field                showHeroID    ; stack -1 +1
+  [0x01EA] call_method              nargs=2    ; stack -2 +1
+  [0x01ED] drop                        ; stack -1 +0
+  [0x01EE] get_var                  N    ; stack -0 +1
+  [0x01F3] get_field                CUICommonSystem    ; stack -1 +1
+  [0x01F8] get_field2               NewSetHeroItemImg    ; stack -1 +2
+  [0x01FD] get_loc8                 12    ; stack -0 +1
+  [0x01FF] get_field                imageHero    ; stack -1 +1
+  [0x0204] get_loc_check            0    ; stack -0 +1
+  [0x0207] get_field                showHeroID    ; stack -1 +1
+  [0x020C] push_0                      ; stack -0 +1
+  [0x020D] get_loc8                 12    ; stack -0 +1
+  [0x020F] get_field                m_puertProxyView    ; stack -1 +1
+  [0x0214] get_field                m_belongedFormScript    ; stack -1 +1
+  [0x0219] get_var                  N    ; stack -0 +1
+  [0x021E] get_field                enHeroHeadType    ; stack -1 +1
+  [0x0223] get_field                enBust    ; stack -1 +1
+  [0x0228] call_method              nargs=5    ; stack -2 +1
+  [0x022B] drop                        ; stack -1 +0
+  [0x022C] get_loc8                 12    ; stack -0 +1
+  [0x022E] get_field                refHeadItemCell    ; stack -1 +1
+  [0x0233] null                        ; stack -0 +1
+  [0x0234] neq                         ; stack -2 +1
+  [0x0235] if_false8                -> 0x025B    ; stack -1 +0
+  [0x0237] get_loc_check            0    ; stack -0 +1
+  [0x023A] get_field                headURL    ; stack -1 +1
+  [0x023F] if_false8                -> 0x025B    ; stack -1 +0
+  [0x0241] get_loc8                 12    ; stack -0 +1
+  [0x0243] get_field                refHeadItemCell    ; stack -1 +1
+  [0x0248] get_field2               SetHead    ; stack -1 +2
+  [0x024D] get_loc_check            0    ; stack -0 +1
+  [0x0250] get_field                headURL    ; stack -1 +1
+  [0x0255] push_0                      ; stack -0 +1
+  [0x0256] push_0                      ; stack -0 +1
+  [0x0257] call_method              nargs=3    ; stack -2 +1
+  [0x025A] drop                        ; stack -1 +0
+  [0x025B] get_loc8                 12    ; stack -0 +1
+  [0x025D] get_field                text2Name    ; stack -1 +1
+  [0x0262] get_loc_check            0    ; stack -0 +1
+  [0x0265] get_field                reportPlayerName    ; stack -1 +1
+  [0x026A] dup                         ; stack -1 +2
+  [0x026B] is_undefined_or_null        ; stack -1 +1
+  [0x026C] if_false8                -> 0x0270    ; stack -1 +0
+  [0x026E] drop                        ; stack -1 +0
+  [0x026F] push_empty_string           ; stack -0 +1
+  [0x0270] put_field                text    ; stack -2 +0
+  [0x0275] goto8                    -> 0x0295    ; stack -0 +0
+  [0x0277] get_var_ref_check        0    ; stack -0 +1
+  [0x027A] get_field                SGameLog    ; stack -1 +1
+  [0x027F] get_field2               error    ; stack -1 +2
+  [0x0284] push_atom_value          [SettlementSystem][CellView] InitHeadAndHero no data, reportUid={0}    ; stack -0 +1
+  [0x0289] get_loc_check            0    ; stack -0 +1
+  [0x028C] get_field                reportUid    ; stack -1 +1
+  [0x0291] call_method              nargs=2    ; stack -2 +1
+  [0x0294] drop                        ; stack -1 +0
+  [0x0295] get_loc_check            1    ; stack -0 +1
+  [0x0298] if_false                 -> 0x0395    ; stack -1 +0
+  [0x029D] set_loc_uninitialized    10    ; stack -0 +0
+  [0x02A0] set_loc_uninitialized    9    ; stack -0 +0
+  [0x02A3] get_loc_check            1    ; stack -0 +1
+  [0x02A6] get_field                level    ; stack -1 +1
+  [0x02AB] put_loc8                 9    ; stack -1 +0
+  [0x02AD] get_var                  N    ; stack -0 +1
+  [0x02B2] get_field                CTextManager    ; stack -1 +1
+  [0x02B7] get_field                instance    ; stack -1 +1
+  [0x02BC] get_field2               GetText    ; stack -1 +2
+  [0x02C1] push_atom_value          ComplaintResultLevel    ; stack -0 +1
+  [0x02C6] get_field2               concat    ; stack -1 +2
+  [0x02CB] get_loc_check            9    ; stack -0 +1
+  [0x02CE] call_method              nargs=1    ; stack -2 +1
+  [0x02D1] call_method              nargs=1    ; stack -2 +1
+  [0x02D4] put_loc8                 10    ; stack -1 +0
+  [0x02D6] get_loc8                 12    ; stack -0 +1
+  [0x02D8] get_field                textComplaintResultTitle    ; stack -1 +1
+  [0x02DD] get_var                  N    ; stack -0 +1
+  [0x02E2] get_field                CTextManager    ; stack -1 +1
+  [0x02E7] get_field                instance    ; stack -1 +1
+  [0x02EC] get_field2               GetText    ; stack -1 +2
+  [0x02F1] push_atom_value          ComplaintResultLevelTitle{0}    ; stack -0 +1
+  [0x02F6] get_loc_check            10    ; stack -0 +1
+  [0x02F9] call_method              nargs=2    ; stack -2 +1
+  [0x02FC] put_field                text    ; stack -2 +0
+  [0x0301] get_loc8                 12    ; stack -0 +1
+  [0x0303] get_field                slider    ; stack -1 +1
+  [0x0308] push_const8              c[15]    ; stack -0 +1
+  [0x030A] get_loc_check            9    ; stack -0 +1
+  [0x030D] mul                         ; stack -2 +1
+  [0x030E] put_field                value    ; stack -2 +0
+  [0x0313] get_var_ref_check        0    ; stack -0 +1
+  [0x0316] get_field                SGameLog    ; stack -1 +1
+  [0x031B] get_field2               info    ; stack -1 +2
+  [0x0320] push_atom_value          [SettlementSystem][CellView] LevelTitle: punishLevel={0}, slider={1}    ; stack -0 +1
+  [0x0325] get_loc_check            9    ; stack -0 +1
+  [0x0328] get_loc8                 12    ; stack -0 +1
+  [0x032A] get_field                slider    ; stack -1 +1
+  [0x032F] get_field                value    ; stack -1 +1
+  [0x0334] call_method              nargs=3    ; stack -2 +1
+  [0x0337] drop                        ; stack -1 +0
+  [0x0338] get_loc8                 12    ; stack -0 +1
+  [0x033A] get_field                stateResult    ; stack -1 +1
+  [0x033F] null                        ; stack -0 +1
+  [0x0340] neq                         ; stack -2 +1
+  [0x0341] if_false8                -> 0x0395    ; stack -1 +0
+  [0x0343] set_loc_uninitialized    11    ; stack -0 +0
+  [0x0346] get_loc_check            9    ; stack -0 +1
+  [0x0349] push_1                      ; stack -0 +1
+  [0x034A] strict_eq                   ; stack -2 +1
+  [0x034B] if_false8                -> 0x0354    ; stack -1 +0
+  [0x034D] push_atom_value          punishLevel2    ; stack -0 +1
+  [0x0352] goto8                    -> 0x0364    ; stack -0 +0
+  [0x0354] push_atom_value          punishLevel    ; stack -0 +1
+  [0x0359] get_field2               concat    ; stack -1 +2
+  [0x035E] get_loc_check            9    ; stack -0 +1
+  [0x0361] call_method              nargs=1    ; stack -2 +1
+  [0x0364] put_loc8                 11    ; stack -1 +0
+  [0x0366] get_loc8                 12    ; stack -0 +1
+  [0x0368] get_field                stateResult    ; stack -1 +1
+  [0x036D] get_field2               InvokeState    ; stack -1 +2
+  [0x0372] get_loc_check            11    ; stack -0 +1
+  [0x0375] call_method              nargs=1    ; stack -2 +1
+  [0x0378] drop                        ; stack -1 +0
+  [0x0379] get_var_ref_check        0    ; stack -0 +1
+  [0x037C] get_field                SGameLog    ; stack -1 +1
+  [0x0381] get_field2               info    ; stack -1 +2
+  [0x0386] push_atom_value          [SettlementSystem][CellView] stateResult.InvokeState {0} (level={1})    ; stack -0 +1
+  [0x038B] get_loc_check            11    ; stack -0 +1
+  [0x038E] get_loc_check            9    ; stack -0 +1
+  [0x0391] call_method              nargs=3    ; stack -2 +1
+  [0x0394] drop                        ; stack -1 +0
+  [0x0395] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=1  vars=9  defined_args=1  stack_size=7
+  ;   closure_vars=3  cpool=0  bytecode_len=644  locals=10
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=167  pc2line_len=38
+  ; ----- Locals / Args (10) -----
+  ;   [ 0] tsComponent          scope=0 next=0 kind=0 
+  ;   [ 1] tsView               scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] view                 scope=1 next=0 kind=0 const lexical 
+  ;   [ 3] transform            scope=1 next=1 kind=0 const lexical 
+  ;   [ 4] text2CntTf           scope=1 next=2 kind=0 const lexical 
+  ;   [ 5] text2CntObj          scope=9 next=7 kind=0 const lexical 
+  ;   [ 6] text2TypeTf          scope=1 next=3 kind=0 const lexical 
+  ;   [ 7] text2TypeObj         scope=15 next=7 kind=0 const lexical 
+  ;   [ 8] iconMarkTf           scope=1 next=5 kind=0 const lexical 
+  ;   [ 9] iconMarkObj          scope=21 next=7 kind=0 const lexical 
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] appInstance          var_idx=2 kind=0 const
+  ;   [ 1] bqlog                var_idx=1 kind=0 const
+  ;   [ 2] SettlementComplaintByVoiceCellView var_idx=2 kind=0 local const
+  ; ----- Bytecode (644 bytes) -----
+  [0x0000] set_loc_uninitialized    7    ; stack -0 +0
+  [0x0003] set_loc_uninitialized    5    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    2    ; stack -0 +0
+  [0x000C] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000F] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0012] get_var_ref_check        0    ; stack -0 +1
+  [0x0015] get_field2               GetTsView    ; stack -1 +2
+  [0x001A] get_arg0                    ; stack -0 +1
+  [0x001B] push_true                   ; stack -0 +1
+  [0x001C] call_method              nargs=2    ; stack -2 +1
+  [0x001F] put_loc0                    ; stack -1 +0
+  [0x0020] get_loc_check            0    ; stack -0 +1
+  [0x0023] null                        ; stack -0 +1
+  [0x0024] eq                          ; stack -2 +1
+  [0x0025] if_false8                -> 0x003D    ; stack -1 +0
+  [0x0027] get_var_ref_check        1    ; stack -0 +1
+  [0x002A] get_field                SGameLog    ; stack -1 +1
+  [0x002F] get_field2               error    ; stack -1 +2
+  [0x0034] push_atom_value          [SettlementSystem] ManualBindPunishItem: GetTsView returned null    ; stack -0 +1
+  [0x0039] call_method              nargs=1    ; stack -2 +1
+  [0x003C] return_undef                ; stack -0 +0
+  [0x003D] get_loc_check            0    ; stack -0 +1
+  [0x0040] put_loc1                    ; stack -1 +0
+  [0x0041] get_loc_check            1    ; stack -0 +1
+  [0x0044] get_field                text2Cnt    ; stack -1 +1
+  [0x0049] null                        ; stack -0 +1
+  [0x004A] neq                         ; stack -2 +1
+  [0x004B] if_false8                -> 0x005A    ; stack -1 +0
+  [0x004D] get_loc_check            1    ; stack -0 +1
+  [0x0050] get_field                text2Type    ; stack -1 +1
+  [0x0055] null                        ; stack -0 +1
+  [0x0056] neq                         ; stack -2 +1
+  [0x0057] if_false8                -> 0x005A    ; stack -1 +0
+  [0x0059] return_undef                ; stack -0 +0
+  [0x005A] get_arg0                    ; stack -0 +1
+  [0x005B] get_field                gameObject    ; stack -1 +1
+  [0x0060] get_field                transform    ; stack -1 +1
+  [0x0065] put_loc2                    ; stack -1 +0
+  [0x0066] get_loc_check            2    ; stack -0 +1
+  [0x0069] get_field2               Find    ; stack -1 +2
+  [0x006E] push_atom_value          Text2Cnt    ; stack -0 +1
+  [0x0073] call_method              nargs=1    ; stack -2 +1
+  [0x0076] put_loc3                    ; stack -1 +0
+  [0x0077] get_loc_check            3    ; stack -0 +1
+  [0x007A] null                        ; stack -0 +1
+  [0x007B] neq                         ; stack -2 +1
+  [0x007C] if_false8                -> 0x00A8    ; stack -1 +0
+  [0x007E] get_loc_check            1    ; stack -0 +1
+  [0x0081] get_loc_check            3    ; stack -0 +1
+  [0x0084] get_field2               GetComponent    ; stack -1 +2
+  [0x0089] get_var                  puerts    ; stack -0 +1
+  [0x008E] get_field2               $typeof    ; stack -1 +2
+  [0x0093] get_var                  N    ; stack -0 +1
+  [0x0098] get_field                Text2    ; stack -1 +1
+  [0x009D] call_method              nargs=1    ; stack -2 +1
+  [0x00A0] call_method              nargs=1    ; stack -2 +1
+  [0x00A3] put_field                text2Cnt    ; stack -2 +0
+  [0x00A8] get_loc_check            1    ; stack -0 +1
+  [0x00AB] get_field                text2Cnt    ; stack -1 +1
+  [0x00B0] null                        ; stack -0 +1
+  [0x00B1] eq                          ; stack -2 +1
+  [0x00B2] if_false8                -> 0x012A    ; stack -1 +0
+  [0x00B4] set_loc_uninitialized    4    ; stack -0 +0
+  [0x00B7] get_loc_check            1    ; stack -0 +1
+  [0x00BA] get_arg0                    ; stack -0 +1
+  [0x00BB] get_field                gameObject    ; stack -1 +1
+  [0x00C0] get_field2               GetComponentInChildren    ; stack -1 +2
+  [0x00C5] get_var                  puerts    ; stack -0 +1
+  [0x00CA] get_field2               $typeof    ; stack -1 +2
+  [0x00CF] get_var                  N    ; stack -0 +1
+  [0x00D4] get_field                Text2    ; stack -1 +1
+  [0x00D9] call_method              nargs=1    ; stack -2 +1
+  [0x00DC] call_method              nargs=1    ; stack -2 +1
+  [0x00DF] put_field                text2Cnt    ; stack -2 +0
+  [0x00E4] get_var_ref_check        2    ; stack -0 +1
+  [0x00E7] get_field2               FindChildRecursive    ; stack -1 +2
+  [0x00EC] get_loc_check            2    ; stack -0 +1
+  [0x00EF] push_atom_value          Text2Cnt    ; stack -0 +1
+  [0x00F4] call_method              nargs=2    ; stack -2 +1
+  [0x00F7] put_loc8                 4    ; stack -1 +0
+  [0x00F9] get_loc_check            4    ; stack -0 +1
+  [0x00FC] null                        ; stack -0 +1
+  [0x00FD] neq                         ; stack -2 +1
+  [0x00FE] if_false8                -> 0x012A    ; stack -1 +0
+  [0x0100] get_loc_check            1    ; stack -0 +1
+  [0x0103] get_loc_check            4    ; stack -0 +1
+  [0x0106] get_field2               GetComponent    ; stack -1 +2
+  [0x010B] get_var                  puerts    ; stack -0 +1
+  [0x0110] get_field2               $typeof    ; stack -1 +2
+  [0x0115] get_var                  N    ; stack -0 +1
+  [0x011A] get_field                Text2    ; stack -1 +1
+  [0x011F] call_method              nargs=1    ; stack -2 +1
+  [0x0122] call_method              nargs=1    ; stack -2 +1
+  [0x0125] put_field                text2Cnt    ; stack -2 +0
+  [0x012A] get_loc_check            2    ; stack -0 +1
+  [0x012D] get_field2               Find    ; stack -1 +2
+  [0x0132] push_atom_value          Text2Type    ; stack -0 +1
+  [0x0137] call_method              nargs=1    ; stack -2 +1
+  [0x013A] put_loc8                 5    ; stack -1 +0
+  [0x013C] get_loc_check            5    ; stack -0 +1
+  [0x013F] null                        ; stack -0 +1
+  [0x0140] neq                         ; stack -2 +1
+  [0x0141] if_false8                -> 0x016D    ; stack -1 +0
+  [0x0143] get_loc_check            1    ; stack -0 +1
+  [0x0146] get_loc_check            5    ; stack -0 +1
+  [0x0149] get_field2               GetComponent    ; stack -1 +2
+  [0x014E] get_var                  puerts    ; stack -0 +1
+  [0x0153] get_field2               $typeof    ; stack -1 +2
+  [0x0158] get_var                  N    ; stack -0 +1
+  [0x015D] get_field                Text2    ; stack -1 +1
+  [0x0162] call_method              nargs=1    ; stack -2 +1
+  [0x0165] call_method              nargs=1    ; stack -2 +1
+  [0x0168] put_field                text2Type    ; stack -2 +0
+  [0x016D] get_loc_check            1    ; stack -0 +1
+  [0x0170] get_field                text2Type    ; stack -1 +1
+  [0x0175] null                        ; stack -0 +1
+  [0x0176] eq                          ; stack -2 +1
+  [0x0177] if_false8                -> 0x01C2    ; stack -1 +0
+  [0x0179] set_loc_uninitialized    6    ; stack -0 +0
+  [0x017C] get_var_ref_check        2    ; stack -0 +1
+  [0x017F] get_field2               FindChildRecursive    ; stack -1 +2
+  [0x0184] get_loc_check            2    ; stack -0 +1
+  [0x0187] push_atom_value          Text2Type    ; stack -0 +1
+  [0x018C] call_method              nargs=2    ; stack -2 +1
+  [0x018F] put_loc8                 6    ; stack -1 +0
+  [0x0191] get_loc_check            6    ; stack -0 +1
+  [0x0194] null                        ; stack -0 +1
+  [0x0195] neq                         ; stack -2 +1
+  [0x0196] if_false8                -> 0x01C2    ; stack -1 +0
+  [0x0198] get_loc_check            1    ; stack -0 +1
+  [0x019B] get_loc_check            6    ; stack -0 +1
+  [0x019E] get_field2               GetComponent    ; stack -1 +2
+  [0x01A3] get_var                  puerts    ; stack -0 +1
+  [0x01A8] get_field2               $typeof    ; stack -1 +2
+  [0x01AD] get_var                  N    ; stack -0 +1
+  [0x01B2] get_field                Text2    ; stack -1 +1
+  [0x01B7] call_method              nargs=1    ; stack -2 +1
+  [0x01BA] call_method              nargs=1    ; stack -2 +1
+  [0x01BD] put_field                text2Type    ; stack -2 +0
+  [0x01C2] get_loc_check            2    ; stack -0 +1
+  [0x01C5] get_field2               Find    ; stack -1 +2
+  [0x01CA] push_atom_value          IconMark    ; stack -0 +1
+  [0x01CF] call_method              nargs=1    ; stack -2 +1
+  [0x01D2] put_loc8                 7    ; stack -1 +0
+  [0x01D4] get_loc_check            7    ; stack -0 +1
+  [0x01D7] null                        ; stack -0 +1
+  [0x01D8] neq                         ; stack -2 +1
+  [0x01D9] if_false8                -> 0x01EB    ; stack -1 +0
+  [0x01DB] get_loc_check            1    ; stack -0 +1
+  [0x01DE] get_loc_check            7    ; stack -0 +1
+  [0x01E1] get_field                gameObject    ; stack -1 +1
+  [0x01E6] put_field                iconMark    ; stack -2 +0
+  [0x01EB] get_loc_check            1    ; stack -0 +1
+  [0x01EE] get_field                iconMark    ; stack -1 +1
+  [0x01F3] null                        ; stack -0 +1
+  [0x01F4] eq                          ; stack -2 +1
+  [0x01F5] if_false8                -> 0x0226    ; stack -1 +0
+  [0x01F7] set_loc_uninitialized    8    ; stack -0 +0
+  [0x01FA] get_var_ref_check        2    ; stack -0 +1
+  [0x01FD] get_field2               FindChildRecursive    ; stack -1 +2
+  [0x0202] get_loc_check            2    ; stack -0 +1
+  [0x0205] push_atom_value          IconMark    ; stack -0 +1
+  [0x020A] call_method              nargs=2    ; stack -2 +1
+  [0x020D] put_loc8                 8    ; stack -1 +0
+  [0x020F] get_loc_check            8    ; stack -0 +1
+  [0x0212] null                        ; stack -0 +1
+  [0x0213] neq                         ; stack -2 +1
+  [0x0214] if_false8                -> 0x0226    ; stack -1 +0
+  [0x0216] get_loc_check            1    ; stack -0 +1
+  [0x0219] get_loc_check            8    ; stack -0 +1
+  [0x021C] get_field                gameObject    ; stack -1 +1
+  [0x0221] put_field                iconMark    ; stack -2 +0
+  [0x0226] get_var_ref_check        1    ; stack -0 +1
+  [0x0229] get_field                SGameLog    ; stack -1 +1
+  [0x022E] get_field2               info    ; stack -1 +2
+  [0x0233] push_atom_value          [SettlementSystem] ManualBindPunishItem: text2Cnt={0}, text2Type={1}, iconMark={2}    ; stack -0 +1
+  [0x0238] get_loc_check            1    ; stack -0 +1
+  [0x023B] get_field                text2Cnt    ; stack -1 +1
+  [0x0240] null                        ; stack -0 +1
+  [0x0241] neq                         ; stack -2 +1
+  [0x0242] if_false8                -> 0x024B    ; stack -1 +0
+  [0x0244] push_atom_value          OK    ; stack -0 +1
+  [0x0249] goto8                    -> 0x0250    ; stack -0 +0
+  [0x024B] push_atom_value          NULL    ; stack -0 +1
+  [0x0250] get_loc_check            1    ; stack -0 +1
+  [0x0253] get_field                text2Type    ; stack -1 +1
+  [0x0258] null                        ; stack -0 +1
+  [0x0259] neq                         ; stack -2 +1
+  [0x025A] if_false8                -> 0x0263    ; stack -1 +0
+  [0x025C] push_atom_value          OK    ; stack -0 +1
+  [0x0261] goto8                    -> 0x0268    ; stack -0 +0
+  [0x0263] push_atom_value          NULL    ; stack -0 +1
+  [0x0268] get_loc_check            1    ; stack -0 +1
+  [0x026B] get_field                iconMark    ; stack -1 +1
+  [0x0270] null                        ; stack -0 +1
+  [0x0271] neq                         ; stack -2 +1
+  [0x0272] if_false8                -> 0x027B    ; stack -1 +0
+  [0x0274] push_atom_value          OK    ; stack -0 +1
+  [0x0279] goto8                    -> 0x0280    ; stack -0 +0
+  [0x027B] push_atom_value          NULL    ; stack -0 +1
+  [0x0280] call_method              nargs=4    ; stack -2 +1
+  [0x0283] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=2  vars=3  defined_args=2  stack_size=4
+  ;   closure_vars=1  cpool=0  bytecode_len=91  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=219  pc2line_len=12
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] parent               scope=0 next=0 kind=0 
+  ;   [ 1] childName            scope=0 next=0 kind=0 
+  ;   [ 2] i                    scope=2 next=-1 kind=0 lexical 
+  ;   [ 3] child                scope=3 next=0 kind=0 const lexical 
+  ;   [ 4] found                scope=3 next=1 kind=0 const lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] SettlementComplaintByVoiceCellView var_idx=2 kind=0 local const
+  ; ----- Bytecode (91 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] push_0                      ; stack -0 +1
+  [0x0004] put_loc0                    ; stack -1 +0
+  [0x0005] get_loc_check            0    ; stack -0 +1
+  [0x0008] get_arg0                    ; stack -0 +1
+  [0x0009] get_field                childCount    ; stack -1 +1
+  [0x000E] lt                          ; stack -2 +1
+  [0x000F] if_false8                -> 0x0059    ; stack -1 +0
+  [0x0011] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0014] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0017] get_arg0                    ; stack -0 +1
+  [0x0018] get_field2               GetChild    ; stack -1 +2
+  [0x001D] get_loc_check            0    ; stack -0 +1
+  [0x0020] call_method              nargs=1    ; stack -2 +1
+  [0x0023] put_loc1                    ; stack -1 +0
+  [0x0024] get_loc_check            1    ; stack -0 +1
+  [0x0027] get_field                name    ; stack -1 +1
+  [0x002C] get_arg1                    ; stack -0 +1
+  [0x002D] strict_eq                   ; stack -2 +1
+  [0x002E] if_false8                -> 0x0034    ; stack -1 +0
+  [0x0030] get_loc_check            1    ; stack -0 +1
+  [0x0033] return                      ; stack -1 +0
+  [0x0034] get_var_ref_check        0    ; stack -0 +1
+  [0x0037] get_field2               FindChildRecursive    ; stack -1 +2
+  [0x003C] get_loc_check            1    ; stack -0 +1
+  [0x003F] get_arg1                    ; stack -0 +1
+  [0x0040] call_method              nargs=2    ; stack -2 +1
+  [0x0043] put_loc2                    ; stack -1 +0
+  [0x0044] get_loc_check            2    ; stack -0 +1
+  [0x0047] null                        ; stack -0 +1
+  [0x0048] neq                         ; stack -2 +1
+  [0x0049] if_false8                -> 0x004F    ; stack -1 +0
+  [0x004B] get_loc_check            2    ; stack -0 +1
+  [0x004E] return                      ; stack -1 +0
+  [0x004F] get_loc_check            0    ; stack -0 +1
+  [0x0052] post_inc                    ; stack -1 +2
+  [0x0053] put_loc_check            0    ; stack -1 +0
+  [0x0056] drop                        ; stack -1 +0
+  [0x0057] goto8                    -> 0x0005    ; stack -0 +0
+  [0x0059] null                        ; stack -0 +1
+  [0x005A] return                      ; stack -1 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=1  vars=4  defined_args=1  stack_size=10
+  ;   closure_vars=0  cpool=0  bytecode_len=235  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=237  pc2line_len=13
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] list                 scope=0 next=0 kind=0 
+  ;   [ 1] result               scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] item                 scope=2 next=0 kind=0 const lexical 
+  ;   [ 3] hours                scope=7 next=1 kind=0 const lexical 
+  ;   [ 4] hours                scope=9 next=1 kind=0 const lexical 
+  ; ----- Bytecode (235 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] array_from               nargs=0    ; stack -0 +1
+  [0x0006] put_loc0                    ; stack -1 +0
+  [0x0007] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000A] get_arg0                    ; stack -0 +1
+  [0x000B] for_of_start                ; stack -1 +3
+  [0x000C] goto16                   -> 0x00DE    ; stack -0 +0
+  [0x000F] put_loc1                    ; stack -1 +0
+  [0x0010] get_loc_check            1    ; stack -0 +1
+  [0x0013] get_field                violationScore    ; stack -1 +1
+  [0x0018] push_0                      ; stack -0 +1
+  [0x0019] gt                          ; stack -2 +1
+  [0x001A] if_false8                -> 0x003C    ; stack -1 +0
+  [0x001C] get_loc_check            0    ; stack -0 +1
+  [0x001F] get_field2               push    ; stack -1 +2
+  [0x0024] object                      ; stack -0 +1
+  [0x0025] push_1                      ; stack -0 +1
+  [0x0026] define_field             punishType    ; stack -2 +1
+  [0x002B] get_loc_check            1    ; stack -0 +1
+  [0x002E] get_field                violationScore    ; stack -1 +1
+  [0x0033] define_field             punishValue    ; stack -2 +1
+  [0x0038] call_method              nargs=1    ; stack -2 +1
+  [0x003B] drop                        ; stack -1 +0
+  [0x003C] get_loc_check            1    ; stack -0 +1
+  [0x003F] get_field                banChatTime    ; stack -1 +1
+  [0x0044] push_0                      ; stack -0 +1
+  [0x0045] gt                          ; stack -2 +1
+  [0x0046] if_false8                -> 0x008D    ; stack -1 +0
+  [0x0048] set_loc_uninitialized    2    ; stack -0 +0
+  [0x004B] get_var                  Math    ; stack -0 +1
+  [0x0050] get_field2               max    ; stack -1 +2
+  [0x0055] push_1                      ; stack -0 +1
+  [0x0056] get_var                  Math    ; stack -0 +1
+  [0x005B] get_field2               floor    ; stack -1 +2
+  [0x0060] get_loc_check            1    ; stack -0 +1
+  [0x0063] get_field                banChatTime    ; stack -1 +1
+  [0x0068] push_i8                  60    ; stack -0 +1
+  [0x006A] div                         ; stack -2 +1
+  [0x006B] call_method              nargs=1    ; stack -2 +1
+  [0x006E] call_method              nargs=2    ; stack -2 +1
+  [0x0071] put_loc2                    ; stack -1 +0
+  [0x0072] get_loc_check            0    ; stack -0 +1
+  [0x0075] get_field2               push    ; stack -1 +2
+  [0x007A] object                      ; stack -0 +1
+  [0x007B] push_2                      ; stack -0 +1
+  [0x007C] define_field             punishType    ; stack -2 +1
+  [0x0081] get_loc_check            2    ; stack -0 +1
+  [0x0084] define_field             punishValue    ; stack -2 +1
+  [0x0089] call_method              nargs=1    ; stack -2 +1
+  [0x008C] drop                        ; stack -1 +0
+  [0x008D] get_loc_check            1    ; stack -0 +1
+  [0x0090] get_field                banGameTime    ; stack -1 +1
+  [0x0095] push_0                      ; stack -0 +1
+  [0x0096] gt                          ; stack -2 +1
+  [0x0097] if_false8                -> 0x00DE    ; stack -1 +0
+  [0x0099] set_loc_uninitialized    3    ; stack -0 +0
+  [0x009C] get_var                  Math    ; stack -0 +1
+  [0x00A1] get_field2               max    ; stack -1 +2
+  [0x00A6] push_1                      ; stack -0 +1
+  [0x00A7] get_var                  Math    ; stack -0 +1
+  [0x00AC] get_field2               floor    ; stack -1 +2
+  [0x00B1] get_loc_check            1    ; stack -0 +1
+  [0x00B4] get_field                banGameTime    ; stack -1 +1
+  [0x00B9] push_i8                  60    ; stack -0 +1
+  [0x00BB] div                         ; stack -2 +1
+  [0x00BC] call_method              nargs=1    ; stack -2 +1
+  [0x00BF] call_method              nargs=2    ; stack -2 +1
+  [0x00C2] put_loc3                    ; stack -1 +0
+  [0x00C3] get_loc_check            0    ; stack -0 +1
+  [0x00C6] get_field2               push    ; stack -1 +2
+  [0x00CB] object                      ; stack -0 +1
+  [0x00CC] push_3                      ; stack -0 +1
+  [0x00CD] define_field             punishType    ; stack -2 +1
+  [0x00D2] get_loc_check            3    ; stack -0 +1
+  [0x00D5] define_field             punishValue    ; stack -2 +1
+  [0x00DA] call_method              nargs=1    ; stack -2 +1
+  [0x00DD] drop                        ; stack -1 +0
+  [0x00DE] for_of_next              0    ; stack -3 +5
+  [0x00E0] if_false                 -> 0x000F    ; stack -1 +0
+  [0x00E5] drop                        ; stack -1 +0
+  [0x00E6] iterator_close              ; stack -3 +0
+  [0x00E7] get_loc_check            0    ; stack -0 +1
+  [0x00EA] return                      ; stack -1 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=1  vars=3  defined_args=1  stack_size=7
+  ;   closure_vars=4  cpool=0  bytecode_len=161  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=286  pc2line_len=12
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] ele                  scope=0 next=0 kind=0 
+  ;   [ 1] tsComponent          scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] index                scope=4 next=0 kind=0 const lexical 
+  ;   [ 3] segmentData          scope=4 next=1 kind=0 const lexical 
+  ; ----- Closure Vars (4) -----
+  ;   [ 0] SettlementComplaintByVoiceCellView var_idx=0 kind=0 const
+  ;   [ 1] thisTimeSegments     var_idx=2 kind=0 local const
+  ;   [ 2] bqlog                var_idx=1 kind=0 const
+  ;   [ 3] appInstance          var_idx=2 kind=0 const
+  ; ----- Bytecode (161 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_arg0                    ; stack -0 +1
+  [0x0004] null                        ; stack -0 +1
+  [0x0005] eq                          ; stack -2 +1
+  [0x0006] if_false8                -> 0x0009    ; stack -1 +0
+  [0x0008] return_undef                ; stack -0 +0
+  [0x0009] get_arg0                    ; stack -0 +1
+  [0x000A] get_field2               GetComponent    ; stack -1 +2
+  [0x000F] get_var                  puerts    ; stack -0 +1
+  [0x0014] get_field2               $typeof    ; stack -1 +2
+  [0x0019] get_var                  N    ; stack -0 +1
+  [0x001E] get_field                CUITsComponent    ; stack -1 +1
+  [0x0023] call_method              nargs=1    ; stack -2 +1
+  [0x0026] call_method              nargs=1    ; stack -2 +1
+  [0x0029] put_loc0                    ; stack -1 +0
+  [0x002A] get_loc_check            0    ; stack -0 +1
+  [0x002D] null                        ; stack -0 +1
+  [0x002E] neq                         ; stack -2 +1
+  [0x002F] if_false8                -> 0x00A0    ; stack -1 +0
+  [0x0031] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0034] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0037] get_var_ref_check        0    ; stack -0 +1
+  [0x003A] get_field2               ManualBindPunishItem    ; stack -1 +2
+  [0x003F] get_loc_check            0    ; stack -0 +1
+  [0x0042] call_method              nargs=1    ; stack -2 +1
+  [0x0045] drop                        ; stack -1 +0
+  [0x0046] get_arg0                    ; stack -0 +1
+  [0x0047] get_field                m_index    ; stack -1 +1
+  [0x004C] put_loc1                    ; stack -1 +0
+  [0x004D] get_var_ref_check        1    ; stack -0 +1
+  [0x0050] get_loc_check            1    ; stack -0 +1
+  [0x0053] get_array_el                ; stack -2 +1
+  [0x0054] put_loc2                    ; stack -1 +0
+  [0x0055] get_var_ref_check        2    ; stack -0 +1
+  [0x0058] get_field                SGameLog    ; stack -1 +1
+  [0x005D] get_field2               info    ; stack -1 +2
+  [0x0062] push_atom_value          [SettlementSystem][CellView] thisTime element index={0}, punishType={1}, punishValue={2}    ; stack -0 +1
+  [0x0067] get_loc_check            1    ; stack -0 +1
+  [0x006A] get_loc_check            2    ; stack -0 +1
+  [0x006D] dup                         ; stack -1 +2
+  [0x006E] is_undefined_or_null        ; stack -1 +1
+  [0x006F] if_false8                -> 0x0075    ; stack -1 +0
+  [0x0071] drop                        ; stack -1 +0
+  [0x0072] undefined                   ; stack -0 +1
+  [0x0073] goto8                    -> 0x007A    ; stack -0 +0
+  [0x0075] get_field                punishType    ; stack -1 +1
+  [0x007A] get_loc_check            2    ; stack -0 +1
+  [0x007D] dup                         ; stack -1 +2
+  [0x007E] is_undefined_or_null        ; stack -1 +1
+  [0x007F] if_false8                -> 0x0085    ; stack -1 +0
+  [0x0081] drop                        ; stack -1 +0
+  [0x0082] undefined                   ; stack -0 +1
+  [0x0083] goto8                    -> 0x008A    ; stack -0 +0
+  [0x0085] get_field                punishValue    ; stack -1 +1
+  [0x008A] call_method              nargs=4    ; stack -2 +1
+  [0x008D] drop                        ; stack -1 +0
+  [0x008E] get_var_ref_check        3    ; stack -0 +1
+  [0x0091] get_field2               SetTsViewData    ; stack -1 +2
+  [0x0096] get_loc_check            0    ; stack -0 +1
+  [0x0099] get_loc_check            2    ; stack -0 +1
+  [0x009C] call_method              nargs=2    ; stack -2 +1
+  [0x009F] drop                        ; stack -1 +0
+  [0x00A0] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=1  vars=3  defined_args=1  stack_size=7
+  ;   closure_vars=4  cpool=0  bytecode_len=161  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=324  pc2line_len=12
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] ele                  scope=0 next=0 kind=0 
+  ;   [ 1] tsComponent          scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] index                scope=4 next=0 kind=0 const lexical 
+  ;   [ 3] segmentData          scope=4 next=1 kind=0 const lexical 
+  ; ----- Closure Vars (4) -----
+  ;   [ 0] SettlementComplaintByVoiceCellView var_idx=0 kind=0 const
+  ;   [ 1] nextTimeSegments     var_idx=3 kind=0 local const
+  ;   [ 2] bqlog                var_idx=1 kind=0 const
+  ;   [ 3] appInstance          var_idx=2 kind=0 const
+  ; ----- Bytecode (161 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_arg0                    ; stack -0 +1
+  [0x0004] null                        ; stack -0 +1
+  [0x0005] eq                          ; stack -2 +1
+  [0x0006] if_false8                -> 0x0009    ; stack -1 +0
+  [0x0008] return_undef                ; stack -0 +0
+  [0x0009] get_arg0                    ; stack -0 +1
+  [0x000A] get_field2               GetComponent    ; stack -1 +2
+  [0x000F] get_var                  puerts    ; stack -0 +1
+  [0x0014] get_field2               $typeof    ; stack -1 +2
+  [0x0019] get_var                  N    ; stack -0 +1
+  [0x001E] get_field                CUITsComponent    ; stack -1 +1
+  [0x0023] call_method              nargs=1    ; stack -2 +1
+  [0x0026] call_method              nargs=1    ; stack -2 +1
+  [0x0029] put_loc0                    ; stack -1 +0
+  [0x002A] get_loc_check            0    ; stack -0 +1
+  [0x002D] null                        ; stack -0 +1
+  [0x002E] neq                         ; stack -2 +1
+  [0x002F] if_false8                -> 0x00A0    ; stack -1 +0
+  [0x0031] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0034] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0037] get_var_ref_check        0    ; stack -0 +1
+  [0x003A] get_field2               ManualBindPunishItem    ; stack -1 +2
+  [0x003F] get_loc_check            0    ; stack -0 +1
+  [0x0042] call_method              nargs=1    ; stack -2 +1
+  [0x0045] drop                        ; stack -1 +0
+  [0x0046] get_arg0                    ; stack -0 +1
+  [0x0047] get_field                m_index    ; stack -1 +1
+  [0x004C] put_loc1                    ; stack -1 +0
+  [0x004D] get_var_ref_check        1    ; stack -0 +1
+  [0x0050] get_loc_check            1    ; stack -0 +1
+  [0x0053] get_array_el                ; stack -2 +1
+  [0x0054] put_loc2                    ; stack -1 +0
+  [0x0055] get_var_ref_check        2    ; stack -0 +1
+  [0x0058] get_field                SGameLog    ; stack -1 +1
+  [0x005D] get_field2               info    ; stack -1 +2
+  [0x0062] push_atom_value          [SettlementSystem][CellView] nextTime element index={0}, punishType={1}, punishValue={2}    ; stack -0 +1
+  [0x0067] get_loc_check            1    ; stack -0 +1
+  [0x006A] get_loc_check            2    ; stack -0 +1
+  [0x006D] dup                         ; stack -1 +2
+  [0x006E] is_undefined_or_null        ; stack -1 +1
+  [0x006F] if_false8                -> 0x0075    ; stack -1 +0
+  [0x0071] drop                        ; stack -1 +0
+  [0x0072] undefined                   ; stack -0 +1
+  [0x0073] goto8                    -> 0x007A    ; stack -0 +0
+  [0x0075] get_field                punishType    ; stack -1 +1
+  [0x007A] get_loc_check            2    ; stack -0 +1
+  [0x007D] dup                         ; stack -1 +2
+  [0x007E] is_undefined_or_null        ; stack -1 +1
+  [0x007F] if_false8                -> 0x0085    ; stack -1 +0
+  [0x0081] drop                        ; stack -1 +0
+  [0x0082] undefined                   ; stack -0 +1
+  [0x0083] goto8                    -> 0x008A    ; stack -0 +0
+  [0x0085] get_field                punishValue    ; stack -1 +1
+  [0x008A] call_method              nargs=4    ; stack -2 +1
+  [0x008D] drop                        ; stack -1 +0
+  [0x008E] get_var_ref_check        3    ; stack -0 +1
+  [0x0091] get_field2               SetTsViewData    ; stack -1 +2
+  [0x0096] get_loc_check            0    ; stack -0 +1
+  [0x0099] get_loc_check            2    ; stack -0 +1
+  [0x009C] call_method              nargs=2    ; stack -2 +1
+  [0x009F] drop                        ; stack -1 +0
+  [0x00A0] return_undef                ; stack -0 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function _builtin_0 =====
+  ;   args=0  vars=17  defined_args=0  stack_size=6
+  ;   closure_vars=4  cpool=2  bytecode_len=839  locals=17
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=255  pc2line_len=62
+  ; ----- Locals / Args (17) -----
+  ;   [ 0] complaintResult      scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] hasStructuredData    scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] thisTimeSegments     scope=1 next=1 kind=0 const lexical captured
+  ;   [ 3] nextTimeSegments     scope=1 next=2 kind=0 const lexical captured
+  ;   [ 4] i                    scope=5 next=8 kind=0 lexical 
+  ;   [ 5] target               scope=6 next=4 kind=0 const lexical 
+  ;   [ 6] thisTimeCount        scope=4 next=3 kind=0 const lexical 
+  ;   [ 7] thisTimeIndex        scope=4 next=6 kind=0 const lexical 
+  ;   [ 8] targetThisTime       scope=4 next=7 kind=0 const lexical 
+  ;   [ 9] listThisTime         scope=11 next=8 kind=0 const lexical 
+  ;   [10] i                    scope=17 next=14 kind=0 lexical 
+  ;   [11] target               scope=18 next=10 kind=0 const lexical 
+  ;   [12] nextTimeCount        scope=16 next=3 kind=0 const lexical 
+  ;   [13] nextTimeIndex        scope=16 next=12 kind=0 const lexical 
+  ;   [14] targetNextTime       scope=16 next=13 kind=0 const lexical 
+  ;   [15] listNextTime         scope=23 next=14 kind=0 const lexical 
+  ;   [16] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (4) -----
+  ;   [ 0] SettlementComplaintByVoiceCellView var_idx=2 kind=0 local const
+  ;   [ 1] bqlog                var_idx=1 kind=0 const
+  ;   [ 2] appInstance          var_idx=2 kind=0 const
+  ;   [ 3] parseDeductedScore   var_idx=4 kind=0 
+  ; ----- Constant Pool (2 entries) -----
+  ;   c[16] _function_9
+  ;   c[17] _function_10
+  ; ----- Bytecode (839 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 16    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000C] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000F] get_loc8                 16    ; stack -0 +1
+  [0x0011] get_field                m_data    ; stack -1 +1
+  [0x0016] dup                         ; stack -1 +2
+  [0x0017] is_undefined_or_null        ; stack -1 +1
+  [0x0018] if_false8                -> 0x001E    ; stack -1 +0
+  [0x001A] drop                        ; stack -1 +0
+  [0x001B] undefined                   ; stack -0 +1
+  [0x001C] goto8                    -> 0x0023    ; stack -0 +0
+  [0x001E] get_field                complaintResult    ; stack -1 +1
+  [0x0023] put_loc0                    ; stack -1 +0
+  [0x0024] get_loc_check            0    ; stack -0 +1
+  [0x0027] lnot                        ; stack -1 +1
+  [0x0028] if_false8                -> 0x002B    ; stack -1 +0
+  [0x002A] return_undef                ; stack -0 +0
+  [0x002B] get_loc_check            0    ; stack -0 +1
+  [0x002E] get_field                curPunishList    ; stack -1 +1
+  [0x0033] null                        ; stack -0 +1
+  [0x0034] neq                         ; stack -2 +1
+  [0x0035] dup                         ; stack -1 +2
+  [0x0036] if_false8                -> 0x0044    ; stack -1 +0
+  [0x0038] drop                        ; stack -1 +0
+  [0x0039] get_loc_check            0    ; stack -0 +1
+  [0x003C] get_field                curPunishList    ; stack -1 +1
+  [0x0041] get_length                  ; stack -1 +1
+  [0x0042] push_0                      ; stack -0 +1
+  [0x0043] gt                          ; stack -2 +1
+  [0x0044] put_loc1                    ; stack -1 +0
+  [0x0045] get_loc_check            1    ; stack -0 +1
+  [0x0048] if_false8                -> 0x005F    ; stack -1 +0
+  [0x004A] get_var_ref_check        0    ; stack -0 +1
+  [0x004D] get_field2               convertToPunishSegments    ; stack -1 +2
+  [0x0052] get_loc_check            0    ; stack -0 +1
+  [0x0055] get_field                curPunishList    ; stack -1 +1
+  [0x005A] call_method              nargs=1    ; stack -2 +1
+  [0x005D] goto8                    -> 0x0069    ; stack -0 +0
+  [0x005F] get_var_ref3                ; stack -0 +1
+  [0x0060] get_loc_check            0    ; stack -0 +1
+  [0x0063] get_field                deductedScore    ; stack -1 +1
+  [0x0068] call1                       ; stack -1 +1
+  [0x0069] put_loc2                    ; stack -1 +0
+  [0x006A] get_loc_check            0    ; stack -0 +1
+  [0x006D] get_field                nextPunishList    ; stack -1 +1
+  [0x0072] null                        ; stack -0 +1
+  [0x0073] neq                         ; stack -2 +1
+  [0x0074] if_false8                -> 0x0098    ; stack -1 +0
+  [0x0076] get_loc_check            0    ; stack -0 +1
+  [0x0079] get_field                nextPunishList    ; stack -1 +1
+  [0x007E] get_length                  ; stack -1 +1
+  [0x007F] push_0                      ; stack -0 +1
+  [0x0080] gt                          ; stack -2 +1
+  [0x0081] if_false8                -> 0x0098    ; stack -1 +0
+  [0x0083] get_var_ref_check        0    ; stack -0 +1
+  [0x0086] get_field2               convertToPunishSegments    ; stack -1 +2
+  [0x008B] get_loc_check            0    ; stack -0 +1
+  [0x008E] get_field                nextPunishList    ; stack -1 +1
+  [0x0093] call_method              nargs=1    ; stack -2 +1
+  [0x0096] goto8                    -> 0x00A2    ; stack -0 +0
+  [0x0098] get_var_ref3                ; stack -0 +1
+  [0x0099] get_loc_check            0    ; stack -0 +1
+  [0x009C] get_field                nextDeductedScore    ; stack -1 +1
+  [0x00A1] call1                       ; stack -1 +1
+  [0x00A2] put_loc3                    ; stack -1 +0
+  [0x00A3] get_var_ref_check        1    ; stack -0 +1
+  [0x00A6] get_field                SGameLog    ; stack -1 +1
+  [0x00AB] get_field2               info    ; stack -1 +2
+  [0x00B0] push_atom_value          [SettlementSystem][CellView] UpdatePunishInfo hasStructuredData={0}, thisTimeCount={1}, nextTimeCount={2}    ; stack -0 +1
+  [0x00B5] get_loc_check            1    ; stack -0 +1
+  [0x00B8] get_loc_check            2    ; stack -0 +1
+  [0x00BB] get_length                  ; stack -1 +1
+  [0x00BC] get_loc_check            3    ; stack -0 +1
+  [0x00BF] get_length                  ; stack -1 +1
+  [0x00C0] call_method              nargs=4    ; stack -2 +1
+  [0x00C3] drop                        ; stack -1 +0
+  [0x00C4] get_loc8                 16    ; stack -0 +1
+  [0x00C6] get_field                punishListThisTimeArr    ; stack -1 +1
+  [0x00CB] null                        ; stack -0 +1
+  [0x00CC] neq                         ; stack -2 +1
+  [0x00CD] if_false                 -> 0x0215    ; stack -1 +0
+  [0x00D2] set_loc_uninitialized    8    ; stack -0 +0
+  [0x00D5] set_loc_uninitialized    7    ; stack -0 +0
+  [0x00D8] set_loc_uninitialized    6    ; stack -0 +0
+  [0x00DB] set_loc_uninitialized    4    ; stack -0 +0
+  [0x00DE] push_0                      ; stack -0 +1
+  [0x00DF] put_loc8                 4    ; stack -1 +0
+  [0x00E1] get_loc_check            4    ; stack -0 +1
+  [0x00E4] get_loc8                 16    ; stack -0 +1
+  [0x00E6] get_field                punishListThisTimeArr    ; stack -1 +1
+  [0x00EB] get_field                Length    ; stack -1 +1
+  [0x00F0] lt                          ; stack -2 +1
+  [0x00F1] if_false8                -> 0x0128    ; stack -1 +0
+  [0x00F3] set_loc_uninitialized    5    ; stack -0 +0
+  [0x00F6] get_loc8                 16    ; stack -0 +1
+  [0x00F8] get_field                punishListThisTimeArr    ; stack -1 +1
+  [0x00FD] get_field2               get_Item    ; stack -1 +2
+  [0x0102] get_loc_check            4    ; stack -0 +1
+  [0x0105] call_method              nargs=1    ; stack -2 +1
+  [0x0108] put_loc8                 5    ; stack -1 +0
+  [0x010A] get_loc_check            5    ; stack -0 +1
+  [0x010D] null                        ; stack -0 +1
+  [0x010E] neq                         ; stack -2 +1
+  [0x010F] if_false8                -> 0x011E    ; stack -1 +0
+  [0x0111] get_loc_check            5    ; stack -0 +1
+  [0x0114] get_field2               CustomSetActive    ; stack -1 +2
+  [0x0119] push_false                  ; stack -0 +1
+  [0x011A] call_method              nargs=1    ; stack -2 +1
+  [0x011D] drop                        ; stack -1 +0
+  [0x011E] get_loc_check            4    ; stack -0 +1
+  [0x0121] post_inc                    ; stack -1 +2
+  [0x0122] put_loc_check            4    ; stack -1 +0
+  [0x0125] drop                        ; stack -1 +0
+  [0x0126] goto8                    -> 0x00E1    ; stack -0 +0
+  [0x0128] get_loc_check            2    ; stack -0 +1
+  [0x012B] get_length                  ; stack -1 +1
+  [0x012C] put_loc8                 6    ; stack -1 +0
+  [0x012E] get_loc_check            6    ; stack -0 +1
+  [0x0131] push_0                      ; stack -0 +1
+  [0x0132] lte                         ; stack -2 +1
+  [0x0133] if_false8                -> 0x0136    ; stack -1 +0
+  [0x0135] return_undef                ; stack -0 +0
+  [0x0136] get_var                  Math    ; stack -0 +1
+  [0x013B] get_field2               min    ; stack -1 +2
+  [0x0140] get_loc_check            6    ; stack -0 +1
+  [0x0143] push_1                      ; stack -0 +1
+  [0x0144] sub                         ; stack -2 +1
+  [0x0145] get_loc8                 16    ; stack -0 +1
+  [0x0147] get_field                punishListThisTimeArr    ; stack -1 +1
+  [0x014C] get_field                Length    ; stack -1 +1
+  [0x0151] push_1                      ; stack -0 +1
+  [0x0152] sub                         ; stack -2 +1
+  [0x0153] call_method              nargs=2    ; stack -2 +1
+  [0x0156] put_loc8                 7    ; stack -1 +0
+  [0x0158] get_loc8                 16    ; stack -0 +1
+  [0x015A] get_field                punishListThisTimeArr    ; stack -1 +1
+  [0x015F] get_field2               get_Item    ; stack -1 +2
+  [0x0164] get_loc_check            7    ; stack -0 +1
+  [0x0167] call_method              nargs=1    ; stack -2 +1
+  [0x016A] put_loc8                 8    ; stack -1 +0
+  [0x016C] get_loc_check            8    ; stack -0 +1
+  [0x016F] null                        ; stack -0 +1
+  [0x0170] neq                         ; stack -2 +1
+  [0x0171] if_false                 -> 0x0215    ; stack -1 +0
+  [0x0176] set_loc_uninitialized    9    ; stack -0 +0
+  [0x0179] get_loc_check            8    ; stack -0 +1
+  [0x017C] get_field2               CustomSetActive    ; stack -1 +2
+  [0x0181] push_true                   ; stack -0 +1
+  [0x0182] call_method              nargs=1    ; stack -2 +1
+  [0x0185] drop                        ; stack -1 +0
+  [0x0186] get_loc_check            8    ; stack -0 +1
+  [0x0189] get_field2               GetComponent    ; stack -1 +2
+  [0x018E] get_var                  puerts    ; stack -0 +1
+  [0x0193] get_field2               $typeof    ; stack -1 +2
+  [0x0198] get_var                  N    ; stack -0 +1
+  [0x019D] get_field                OLDSYS_CUIListScript    ; stack -1 +1
+  [0x01A2] call_method              nargs=1    ; stack -2 +1
+  [0x01A5] call_method              nargs=1    ; stack -2 +1
+  [0x01A8] put_loc8                 9    ; stack -1 +0
+  [0x01AA] get_loc_check            9    ; stack -0 +1
+  [0x01AD] null                        ; stack -0 +1
+  [0x01AE] neq                         ; stack -2 +1
+  [0x01AF] if_false8                -> 0x01FF    ; stack -1 +0
+  [0x01B1] get_loc_check            9    ; stack -0 +1
+  [0x01B4] get_field                gameObject    ; stack -1 +1
+  [0x01B9] get_field2               CustomSetActive    ; stack -1 +2
+  [0x01BE] push_true                   ; stack -0 +1
+  [0x01BF] call_method              nargs=1    ; stack -2 +1
+  [0x01C2] drop                        ; stack -1 +0
+  [0x01C3] get_loc_check            9    ; stack -0 +1
+  [0x01C6] fclosure8                c[16]    ; stack -0 +1
+  [0x01C8] put_field                OnUIListElementCreated    ; stack -2 +0
+  [0x01CD] get_loc_check            9    ; stack -0 +1
+  [0x01D0] get_field2               SetElementAmount    ; stack -1 +2
+  [0x01D5] get_loc_check            6    ; stack -0 +1
+  [0x01D8] call_method              nargs=1    ; stack -2 +1
+  [0x01DB] drop                        ; stack -1 +0
+  [0x01DC] get_var_ref_check        1    ; stack -0 +1
+  [0x01DF] get_field                SGameLog    ; stack -1 +1
+  [0x01E4] get_field2               info    ; stack -1 +2
+  [0x01E9] push_atom_value          [SettlementSystem][CellView] UpdatePunishInfo listThisTime SetElementAmount={0}, level={1}    ; stack -0 +1
+  [0x01EE] get_loc_check            6    ; stack -0 +1
+  [0x01F1] get_loc_check            0    ; stack -0 +1
+  [0x01F4] get_field                level    ; stack -1 +1
+  [0x01F9] call_method              nargs=3    ; stack -2 +1
+  [0x01FC] drop                        ; stack -1 +0
+  [0x01FD] goto8                    -> 0x0215    ; stack -0 +0
+  [0x01FF] get_var_ref_check        1    ; stack -0 +1
+  [0x0202] get_field                SGameLog    ; stack -1 +1
+  [0x0207] get_field2               error    ; stack -1 +2
+  [0x020C] push_atom_value          [SettlementSystem][CellView] UpdatePunishInfo listThisTime is null    ; stack -0 +1
+  [0x0211] call_method              nargs=1    ; stack -2 +1
+  [0x0214] drop                        ; stack -1 +0
+  [0x0215] get_loc8                 16    ; stack -0 +1
+  [0x0217] get_field                punishListNextTimeArr    ; stack -1 +1
+  [0x021C] null                        ; stack -0 +1
+  [0x021D] neq                         ; stack -2 +1
+  [0x021E] if_false                 -> 0x0346    ; stack -1 +0
+  [0x0223] set_loc_uninitialized    14    ; stack -0 +0
+  [0x0226] set_loc_uninitialized    13    ; stack -0 +0
+  [0x0229] set_loc_uninitialized    12    ; stack -0 +0
+  [0x022C] set_loc_uninitialized    10    ; stack -0 +0
+  [0x022F] push_0                      ; stack -0 +1
+  [0x0230] put_loc8                 10    ; stack -1 +0
+  [0x0232] get_loc_check            10    ; stack -0 +1
+  [0x0235] get_loc8                 16    ; stack -0 +1
+  [0x0237] get_field                punishListNextTimeArr    ; stack -1 +1
+  [0x023C] get_field                Length    ; stack -1 +1
+  [0x0241] lt                          ; stack -2 +1
+  [0x0242] if_false8                -> 0x0279    ; stack -1 +0
+  [0x0244] set_loc_uninitialized    11    ; stack -0 +0
+  [0x0247] get_loc8                 16    ; stack -0 +1
+  [0x0249] get_field                punishListNextTimeArr    ; stack -1 +1
+  [0x024E] get_field2               get_Item    ; stack -1 +2
+  [0x0253] get_loc_check            10    ; stack -0 +1
+  [0x0256] call_method              nargs=1    ; stack -2 +1
+  [0x0259] put_loc8                 11    ; stack -1 +0
+  [0x025B] get_loc_check            11    ; stack -0 +1
+  [0x025E] null                        ; stack -0 +1
+  [0x025F] neq                         ; stack -2 +1
+  [0x0260] if_false8                -> 0x026F    ; stack -1 +0
+  [0x0262] get_loc_check            11    ; stack -0 +1
+  [0x0265] get_field2               CustomSetActive    ; stack -1 +2
+  [0x026A] push_false                  ; stack -0 +1
+  [0x026B] call_method              nargs=1    ; stack -2 +1
+  [0x026E] drop                        ; stack -1 +0
+  [0x026F] get_loc_check            10    ; stack -0 +1
+  [0x0272] post_inc                    ; stack -1 +2
+  [0x0273] put_loc_check            10    ; stack -1 +0
+  [0x0276] drop                        ; stack -1 +0
+  [0x0277] goto8                    -> 0x0232    ; stack -0 +0
+  [0x0279] get_loc_check            3    ; stack -0 +1
+  [0x027C] get_length                  ; stack -1 +1
+  [0x027D] put_loc8                 12    ; stack -1 +0
+  [0x027F] get_loc_check            12    ; stack -0 +1
+  [0x0282] push_0                      ; stack -0 +1
+  [0x0283] lte                         ; stack -2 +1
+  [0x0284] if_false8                -> 0x0287    ; stack -1 +0
+  [0x0286] return_undef                ; stack -0 +0
+  [0x0287] get_var                  Math    ; stack -0 +1
+  [0x028C] get_field2               min    ; stack -1 +2
+  [0x0291] get_loc_check            12    ; stack -0 +1
+  [0x0294] push_1                      ; stack -0 +1
+  [0x0295] sub                         ; stack -2 +1
+  [0x0296] get_loc8                 16    ; stack -0 +1
+  [0x0298] get_field                punishListNextTimeArr    ; stack -1 +1
+  [0x029D] get_field                Length    ; stack -1 +1
+  [0x02A2] push_1                      ; stack -0 +1
+  [0x02A3] sub                         ; stack -2 +1
+  [0x02A4] call_method              nargs=2    ; stack -2 +1
+  [0x02A7] put_loc8                 13    ; stack -1 +0
+  [0x02A9] get_loc8                 16    ; stack -0 +1
+  [0x02AB] get_field                punishListNextTimeArr    ; stack -1 +1
+  [0x02B0] get_field2               get_Item    ; stack -1 +2
+  [0x02B5] get_loc_check            13    ; stack -0 +1
+  [0x02B8] call_method              nargs=1    ; stack -2 +1
+  [0x02BB] put_loc8                 14    ; stack -1 +0
+  [0x02BD] get_loc_check            14    ; stack -0 +1
+  [0x02C0] null                        ; stack -0 +1
+  [0x02C1] neq                         ; stack -2 +1
+  [0x02C2] if_false                 -> 0x0346    ; stack -1 +0
+  [0x02C7] set_loc_uninitialized    15    ; stack -0 +0
+  [0x02CA] get_loc_check            14    ; stack -0 +1
+  [0x02CD] get_field2               CustomSetActive    ; stack -1 +2
+  [0x02D2] push_true                   ; stack -0 +1
+  [0x02D3] call_method              nargs=1    ; stack -2 +1
+  [0x02D6] drop                        ; stack -1 +0
+  [0x02D7] get_loc_check            14    ; stack -0 +1
+  [0x02DA] get_field2               GetComponent    ; stack -1 +2
+  [0x02DF] get_var                  puerts    ; stack -0 +1
+  [0x02E4] get_field2               $typeof    ; stack -1 +2
+  [0x02E9] get_var                  N    ; stack -0 +1
+  [0x02EE] get_field                OLDSYS_CUIListScript    ; stack -1 +1
+  [0x02F3] call_method              nargs=1    ; stack -2 +1
+  [0x02F6] call_method              nargs=1    ; stack -2 +1
+  [0x02F9] put_loc8                 15    ; stack -1 +0
+  [0x02FB] get_loc_check            15    ; stack -0 +1
+  [0x02FE] null                        ; stack -0 +1
+  [0x02FF] neq                         ; stack -2 +1
+  [0x0300] if_false8                -> 0x0346    ; stack -1 +0
+  [0x0302] get_loc_check            15    ; stack -0 +1
+  [0x0305] get_field                gameObject    ; stack -1 +1
+  [0x030A] get_field2               CustomSetActive    ; stack -1 +2
+  [0x030F] push_true                   ; stack -0 +1
+  [0x0310] call_method              nargs=1    ; stack -2 +1
+  [0x0313] drop                        ; stack -1 +0
+  [0x0314] get_loc_check            15    ; stack -0 +1
+  [0x0317] fclosure8                c[17]    ; stack -0 +1
+  [0x0319] put_field                OnUIListElementCreated    ; stack -2 +0
+  [0x031E] get_loc_check            15    ; stack -0 +1
+  [0x0321] get_field2               SetElementAmount    ; stack -1 +2
+  [0x0326] get_loc_check            12    ; stack -0 +1
+  [0x0329] call_method              nargs=1    ; stack -2 +1
+  [0x032C] drop                        ; stack -1 +0
+  [0x032D] get_var_ref_check        1    ; stack -0 +1
+  [0x0330] get_field                SGameLog    ; stack -1 +1
+  [0x0335] get_field2               info    ; stack -1 +2
+  [0x033A] push_atom_value          [SettlementSystem][CellView] UpdatePunishInfo listNextTime SetElementAmount={0}    ; stack -0 +1
+  [0x033F] get_loc_check            12    ; stack -0 +1
+  [0x0342] call_method              nargs=2    ; stack -2 +1
+  [0x0345] drop                        ; stack -1 +0
+  [0x0346] return_undef                ; stack -0 +0
+  ; ===== End Function #11 =====
+
+
+  ; ===== Function #12: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=4
+  ;   closure_vars=3  cpool=0  bytecode_len=40  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=356  pc2line_len=3
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] playAnimDebug        var_idx=1 kind=0 local const
+  ;   [ 1] animName             var_idx=3 kind=0 local const
+  ;   [ 2] bqlog                var_idx=0 kind=0 const
+  ; ----- Bytecode (40 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] get_field2               PlayAnimation    ; stack -1 +2
+  [0x0008] get_var_ref_check        1    ; stack -0 +1
+  [0x000B] call_method              nargs=1    ; stack -2 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_var_ref_check        2    ; stack -0 +1
+  [0x0012] get_field                SGameLog    ; stack -1 +1
+  [0x0017] get_field2               info    ; stack -1 +2
+  [0x001C] push_atom_value          [SettlementSystem][CellView] ShowSeal PlayAnimationDebug.PlayAnimation animName={0}    ; stack -0 +1
+  [0x0021] get_var_ref_check        1    ; stack -0 +1
+  [0x0024] call_method              nargs=2    ; stack -2 +1
+  [0x0027] return_undef                ; stack -0 +0
+  ; ===== End Function #12 =====
+
+
+  ; ===== Function #13: function _builtin_0 =====
+  ;   args=0  vars=6  defined_args=0  stack_size=9
+  ;   closure_vars=2  cpool=1  bytecode_len=288  locals=6
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=342  pc2line_len=15
+  ; ----- Locals / Args (6) -----
+  ;   [ 0] complaintResult      scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] playAnimDebug        scope=1 next=0 kind=0 const lexical captured
+  ;   [ 2] index                scope=4 next=1 kind=0 const lexical 
+  ;   [ 3] animName             scope=4 next=2 kind=0 const lexical captured
+  ;   [ 4] delayMs              scope=4 next=3 kind=0 const lexical 
+  ;   [ 5] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ;   [ 1] CachableBinder       var_idx=3 kind=0 const
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[18] _function_12
+  ; ----- Bytecode (288 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 5    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0009] get_loc8                 5    ; stack -0 +1
+  [0x000B] get_field                m_data    ; stack -1 +1
+  [0x0010] dup                         ; stack -1 +2
+  [0x0011] is_undefined_or_null        ; stack -1 +1
+  [0x0012] if_false8                -> 0x0018    ; stack -1 +0
+  [0x0014] drop                        ; stack -1 +0
+  [0x0015] undefined                   ; stack -0 +1
+  [0x0016] goto8                    -> 0x001D    ; stack -0 +0
+  [0x0018] get_field                complaintResult    ; stack -1 +1
+  [0x001D] put_loc0                    ; stack -1 +0
+  [0x001E] get_loc_check            0    ; stack -0 +1
+  [0x0021] lnot                        ; stack -1 +1
+  [0x0022] if_false8                -> 0x0025    ; stack -1 +0
+  [0x0024] return_undef                ; stack -0 +0
+  [0x0025] get_loc8                 5    ; stack -0 +1
+  [0x0027] get_field                m_puertProxyView    ; stack -1 +1
+  [0x002C] get_field2               GetComponent    ; stack -1 +2
+  [0x0031] get_var                  puerts    ; stack -0 +1
+  [0x0036] get_field2               $typeof    ; stack -1 +2
+  [0x003B] get_var                  N    ; stack -0 +1
+  [0x0040] get_field                PlayAnimationDebug    ; stack -1 +1
+  [0x0045] call_method              nargs=1    ; stack -2 +1
+  [0x0048] call_method              nargs=1    ; stack -2 +1
+  [0x004B] put_loc1                    ; stack -1 +0
+  [0x004C] get_loc_check            1    ; stack -0 +1
+  [0x004F] null                        ; stack -0 +1
+  [0x0050] neq                         ; stack -2 +1
+  [0x0051] if_false                 -> 0x0109    ; stack -1 +0
+  [0x0056] set_loc_uninitialized    4    ; stack -0 +0
+  [0x0059] set_loc_uninitialized    3    ; stack -0 +0
+  [0x005C] set_loc_uninitialized    2    ; stack -0 +0
+  [0x005F] get_loc_check            0    ; stack -0 +1
+  [0x0062] get_field                level    ; stack -1 +1
+  [0x0067] push_0                      ; stack -0 +1
+  [0x0068] gt                          ; stack -2 +1
+  [0x0069] if_false8                -> 0x0077    ; stack -1 +0
+  [0x006B] get_loc_check            0    ; stack -0 +1
+  [0x006E] get_field                level    ; stack -1 +1
+  [0x0073] push_1                      ; stack -0 +1
+  [0x0074] sub                         ; stack -2 +1
+  [0x0075] goto8                    -> 0x0078    ; stack -0 +0
+  [0x0077] push_0                      ; stack -0 +1
+  [0x0078] put_loc2                    ; stack -1 +0
+  [0x0079] push_atom_value          Form_ComplaintByOneClick_PanelResult_Seal    ; stack -0 +1
+  [0x007E] get_field2               concat    ; stack -1 +2
+  [0x0083] get_loc_check            2    ; stack -0 +1
+  [0x0086] call_method              nargs=1    ; stack -2 +1
+  [0x0089] put_loc3                    ; stack -1 +0
+  [0x008A] get_loc8                 5    ; stack -0 +1
+  [0x008C] get_field                sealShowDelayTime    ; stack -1 +1
+  [0x0091] put_loc8                 4    ; stack -1 +0
+  [0x0093] get_var_ref_check        0    ; stack -0 +1
+  [0x0096] get_field                SGameLog    ; stack -1 +1
+  [0x009B] get_field2               info    ; stack -1 +2
+  [0x00A0] push_atom_value          [SettlementSystem][CellView] ShowSeal will play after {0}ms, animName={1}    ; stack -0 +1
+  [0x00A5] get_loc_check            4    ; stack -0 +1
+  [0x00A8] get_loc_check            3    ; stack -0 +1
+  [0x00AB] call_method              nargs=3    ; stack -2 +1
+  [0x00AE] drop                        ; stack -1 +0
+  [0x00AF] get_var                  N    ; stack -0 +1
+  [0x00B4] get_field                CTimerManager    ; stack -1 +1
+  [0x00B9] get_field2               GetInstance    ; stack -1 +2
+  [0x00BE] call_method              nargs=0    ; stack -2 +1
+  [0x00C1] get_field2               RemoveTimer    ; stack -1 +2
+  [0x00C6] get_loc8                 5    ; stack -0 +1
+  [0x00C8] get_field                m_sealTimerSeq    ; stack -1 +1
+  [0x00CD] call_method              nargs=1    ; stack -2 +1
+  [0x00D0] drop                        ; stack -1 +0
+  [0x00D1] get_loc8                 5    ; stack -0 +1
+  [0x00D3] get_var                  N    ; stack -0 +1
+  [0x00D8] get_field                CTimerManager    ; stack -1 +1
+  [0x00DD] get_field2               GetInstance    ; stack -1 +2
+  [0x00E2] call_method              nargs=0    ; stack -2 +1
+  [0x00E5] get_field2               AddTimer    ; stack -1 +2
+  [0x00EA] get_loc_check            4    ; stack -0 +1
+  [0x00ED] push_1                      ; stack -0 +1
+  [0x00EE] get_var_ref_check        1    ; stack -0 +1
+  [0x00F1] get_field2               bind    ; stack -1 +2
+  [0x00F6] fclosure8                c[18]    ; stack -0 +1
+  [0x00F8] get_loc8                 5    ; stack -0 +1
+  [0x00FA] call_method              nargs=2    ; stack -2 +1
+  [0x00FD] call_method              nargs=3    ; stack -2 +1
+  [0x0100] put_field                m_sealTimerSeq    ; stack -2 +0
+  [0x0105] close_loc                3    ; stack -0 +0
+  [0x0108] return_undef                ; stack -0 +0
+  [0x0109] get_var_ref_check        0    ; stack -0 +1
+  [0x010C] get_field                SGameLog    ; stack -1 +1
+  [0x0111] get_field2               error    ; stack -1 +2
+  [0x0116] push_atom_value          [SettlementSystem][CellView] ShowSeal: PlayAnimationDebug component not found    ; stack -0 +1
+  [0x011B] call_method              nargs=1    ; stack -2 +1
+  [0x011E] drop                        ; stack -1 +0
+  [0x011F] return_undef                ; stack -0 +0
+  ; ===== End Function #13 =====
+
+
+  ; ===== Function #14: function _builtin_0 =====
+  ;   args=0  vars=3  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=123  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=367  pc2line_len=8
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] playAnimDebug        scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] animName             scope=3 next=0 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Bytecode (123 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc2                    ; stack -0 +1
+  [0x0006] get_field                m_puertProxyView    ; stack -1 +1
+  [0x000B] get_field2               GetComponent    ; stack -1 +2
+  [0x0010] get_var                  puerts    ; stack -0 +1
+  [0x0015] get_field2               $typeof    ; stack -1 +2
+  [0x001A] get_var                  N    ; stack -0 +1
+  [0x001F] get_field                PlayAnimationDebug    ; stack -1 +1
+  [0x0024] call_method              nargs=1    ; stack -2 +1
+  [0x0027] call_method              nargs=1    ; stack -2 +1
+  [0x002A] put_loc0                    ; stack -1 +0
+  [0x002B] get_loc_check            0    ; stack -0 +1
+  [0x002E] null                        ; stack -0 +1
+  [0x002F] neq                         ; stack -2 +1
+  [0x0030] if_false8                -> 0x0064    ; stack -1 +0
+  [0x0032] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0035] push_atom_value          Form_ComplaintByOneClick_PanelResult_Exit    ; stack -0 +1
+  [0x003A] put_loc1                    ; stack -1 +0
+  [0x003B] get_loc_check            0    ; stack -0 +1
+  [0x003E] get_field2               PlayAnimation    ; stack -1 +2
+  [0x0043] get_loc_check            1    ; stack -0 +1
+  [0x0046] call_method              nargs=1    ; stack -2 +1
+  [0x0049] drop                        ; stack -1 +0
+  [0x004A] get_var_ref_check        0    ; stack -0 +1
+  [0x004D] get_field                SGameLog    ; stack -1 +1
+  [0x0052] get_field2               info    ; stack -1 +2
+  [0x0057] push_atom_value          [SettlementSystem][CellView] PlayExitAnimation animName={0}    ; stack -0 +1
+  [0x005C] get_loc_check            1    ; stack -0 +1
+  [0x005F] call_method              nargs=2    ; stack -2 +1
+  [0x0062] drop                        ; stack -1 +0
+  [0x0063] return_undef                ; stack -0 +0
+  [0x0064] get_var_ref_check        0    ; stack -0 +1
+  [0x0067] get_field                SGameLog    ; stack -1 +1
+  [0x006C] get_field2               error    ; stack -1 +2
+  [0x0071] push_atom_value          [SettlementSystem][CellView] PlayExitAnimation: PlayAnimationDebug component not found    ; stack -0 +1
+  [0x0076] call_method              nargs=1    ; stack -2 +1
+  [0x0079] drop                        ; stack -1 +0
+  [0x007A] return_undef                ; stack -0 +0
+  ; ===== End Function #14 =====
+
+
+  ; ===== Function #15: function _builtin_0 =====
+  ;   args=1  vars=6  defined_args=1  stack_size=8
+  ;   closure_vars=4  cpool=0  bytecode_len=318  locals=7
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=409  pc2line_len=20
+  ; ----- Locals / Args (7) -----
+  ;   [ 0] ele                  scope=0 next=0 kind=0 
+  ;   [ 1] eleTransform         scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] ci                   scope=3 next=4 kind=0 lexical 
+  ;   [ 3] index                scope=1 next=0 kind=0 const lexical 
+  ;   [ 4] reason               scope=1 next=2 kind=0 const lexical 
+  ;   [ 5] reasonResource       scope=1 next=3 kind=0 const lexical 
+  ;   [ 6] textComp             scope=6 next=4 kind=0 const lexical 
+  ; ----- Closure Vars (4) -----
+  ;   [ 0] reasonList           var_idx=4 kind=0 local const
+  ;   [ 1] SettlementComplaintByVoiceCellView var_idx=0 kind=0 const
+  ;   [ 2] bqlog                var_idx=1 kind=0 const
+  ;   [ 3] this                 var_idx=5 kind=0 local 
+  ; ----- Bytecode (318 bytes) -----
+  [0x0000] set_loc_uninitialized    4    ; stack -0 +0
+  [0x0003] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000C] get_arg0                    ; stack -0 +1
+  [0x000D] null                        ; stack -0 +1
+  [0x000E] eq                          ; stack -2 +1
+  [0x000F] if_false8                -> 0x0012    ; stack -1 +0
+  [0x0011] return_undef                ; stack -0 +0
+  [0x0012] get_arg0                    ; stack -0 +1
+  [0x0013] get_field                gameObject    ; stack -1 +1
+  [0x0018] get_field                transform    ; stack -1 +1
+  [0x001D] put_loc0                    ; stack -1 +0
+  [0x001E] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0021] push_0                      ; stack -0 +1
+  [0x0022] put_loc1                    ; stack -1 +0
+  [0x0023] get_loc_check            1    ; stack -0 +1
+  [0x0026] get_loc_check            0    ; stack -0 +1
+  [0x0029] get_field                childCount    ; stack -1 +1
+  [0x002E] lt                          ; stack -2 +1
+  [0x002F] if_false8                -> 0x005C    ; stack -1 +0
+  [0x0031] get_loc_check            0    ; stack -0 +1
+  [0x0034] get_field2               GetChild    ; stack -1 +2
+  [0x0039] get_loc_check            1    ; stack -0 +1
+  [0x003C] call_method              nargs=1    ; stack -2 +1
+  [0x003F] get_field                gameObject    ; stack -1 +1
+  [0x0044] get_field2               CustomSetActive    ; stack -1 +2
+  [0x0049] get_loc_check            1    ; stack -0 +1
+  [0x004C] push_1                      ; stack -0 +1
+  [0x004D] strict_eq                   ; stack -2 +1
+  [0x004E] call_method              nargs=1    ; stack -2 +1
+  [0x0051] drop                        ; stack -1 +0
+  [0x0052] get_loc_check            1    ; stack -0 +1
+  [0x0055] post_inc                    ; stack -1 +2
+  [0x0056] put_loc_check            1    ; stack -1 +0
+  [0x0059] drop                        ; stack -1 +0
+  [0x005A] goto8                    -> 0x0023    ; stack -0 +0
+  [0x005C] get_arg0                    ; stack -0 +1
+  [0x005D] get_field                m_index    ; stack -1 +1
+  [0x0062] put_loc2                    ; stack -1 +0
+  [0x0063] get_var_ref_check        0    ; stack -0 +1
+  [0x0066] get_loc_check            2    ; stack -0 +1
+  [0x0069] get_array_el                ; stack -2 +1
+  [0x006A] put_loc3                    ; stack -1 +0
+  [0x006B] get_var_ref_check        1    ; stack -0 +1
+  [0x006E] get_field2               GetReasonResource    ; stack -1 +2
+  [0x0073] get_loc_check            3    ; stack -0 +1
+  [0x0076] call_method              nargs=1    ; stack -2 +1
+  [0x0079] put_loc8                 4    ; stack -1 +0
+  [0x007B] get_var_ref_check        2    ; stack -0 +1
+  [0x007E] get_field                SGameLog    ; stack -1 +1
+  [0x0083] get_field2               info    ; stack -1 +2
+  [0x0088] push_atom_value          [SettlementSystem][CellView] reason element index={0}, reason={1}, resource={2}, icon={3}    ; stack -0 +1
+  [0x008D] get_loc_check            2    ; stack -0 +1
+  [0x0090] get_loc_check            3    ; stack -0 +1
+  [0x0093] get_loc_check            4    ; stack -0 +1
+  [0x0096] null                        ; stack -0 +1
+  [0x0097] neq                         ; stack -2 +1
+  [0x0098] if_false8                -> 0x00A4    ; stack -1 +0
+  [0x009A] get_loc_check            4    ; stack -0 +1
+  [0x009D] get_field                szText    ; stack -1 +1
+  [0x00A2] goto8                    -> 0x00A9    ; stack -0 +0
+  [0x00A4] push_atom_value          NULL    ; stack -0 +1
+  [0x00A9] get_loc_check            4    ; stack -0 +1
+  [0x00AC] null                        ; stack -0 +1
+  [0x00AD] neq                         ; stack -2 +1
+  [0x00AE] if_false8                -> 0x00BA    ; stack -1 +0
+  [0x00B0] get_loc_check            4    ; stack -0 +1
+  [0x00B3] get_field                szIcon    ; stack -1 +1
+  [0x00B8] goto8                    -> 0x00BF    ; stack -0 +0
+  [0x00BA] push_atom_value          NULL    ; stack -0 +1
+  [0x00BF] call_method              nargs=5    ; stack -2 +1
+  [0x00C2] drop                        ; stack -1 +0
+  [0x00C3] get_loc_check            4    ; stack -0 +1
+  [0x00C6] if_false8                -> 0x013D    ; stack -1 +0
+  [0x00C8] set_loc_uninitialized    5    ; stack -0 +0
+  [0x00CB] get_arg0                    ; stack -0 +1
+  [0x00CC] get_field                gameObject    ; stack -1 +1
+  [0x00D1] get_field2               GetComponentInChildren    ; stack -1 +2
+  [0x00D6] get_var                  puerts    ; stack -0 +1
+  [0x00DB] get_field2               $typeof    ; stack -1 +2
+  [0x00E0] get_var                  N    ; stack -0 +1
+  [0x00E5] get_field                Text2    ; stack -1 +1
+  [0x00EA] call_method              nargs=1    ; stack -2 +1
+  [0x00ED] call_method              nargs=1    ; stack -2 +1
+  [0x00F0] put_loc8                 5    ; stack -1 +0
+  [0x00F2] get_loc_check            5    ; stack -0 +1
+  [0x00F5] null                        ; stack -0 +1
+  [0x00F6] neq                         ; stack -2 +1
+  [0x00F7] if_false8                -> 0x012A    ; stack -1 +0
+  [0x00F9] get_loc_check            4    ; stack -0 +1
+  [0x00FC] get_field                szText    ; stack -1 +1
+  [0x0101] if_false8                -> 0x012A    ; stack -1 +0
+  [0x0103] get_loc_check            5    ; stack -0 +1
+  [0x0106] get_var                  N    ; stack -0 +1
+  [0x010B] get_field                CTextManager    ; stack -1 +1
+  [0x0110] get_field                instance    ; stack -1 +1
+  [0x0115] get_field2               GetText    ; stack -1 +2
+  [0x011A] get_loc_check            4    ; stack -0 +1
+  [0x011D] get_field                szText    ; stack -1 +1
+  [0x0122] call_method              nargs=1    ; stack -2 +1
+  [0x0125] put_field                text    ; stack -2 +0
+  [0x012A] get_var_ref3                ; stack -0 +1
+  [0x012B] get_field2               SetReasonIcon    ; stack -1 +2
+  [0x0130] get_arg0                    ; stack -0 +1
+  [0x0131] get_loc_check            4    ; stack -0 +1
+  [0x0134] get_field                szIcon    ; stack -1 +1
+  [0x0139] call_method              nargs=2    ; stack -2 +1
+  [0x013C] drop                        ; stack -1 +0
+  [0x013D] return_undef                ; stack -0 +0
+  ; ===== End Function #15 =====
+
+
+  ; ===== Function #16: function _builtin_0 =====
+  ;   args=0  vars=6  defined_args=0  stack_size=5
+  ;   closure_vars=2  cpool=1  bytecode_len=337  locals=6
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=388  pc2line_len=21
+  ; ----- Locals / Args (6) -----
+  ;   [ 0] complaintResult      scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] reasonCount          scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] listScript           scope=1 next=1 kind=0 const lexical 
+  ;   [ 3] successInfoNode      scope=1 next=2 kind=0 const lexical 
+  ;   [ 4] reasonList           scope=1 next=3 kind=0 const lexical captured
+  ;   [ 5] this                 scope=0 next=0 kind=0 captured
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] SettlementComplaintByVoiceCellView var_idx=2 kind=0 local const
+  ;   [ 1] bqlog                var_idx=1 kind=0 const
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[19] _function_15
+  ; ----- Bytecode (337 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 5    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    4    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    2    ; stack -0 +0
+  [0x000C] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000F] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0012] get_loc8                 5    ; stack -0 +1
+  [0x0014] get_field                m_data    ; stack -1 +1
+  [0x0019] dup                         ; stack -1 +2
+  [0x001A] is_undefined_or_null        ; stack -1 +1
+  [0x001B] if_false8                -> 0x0021    ; stack -1 +0
+  [0x001D] drop                        ; stack -1 +0
+  [0x001E] undefined                   ; stack -0 +1
+  [0x001F] goto8                    -> 0x0026    ; stack -0 +0
+  [0x0021] get_field                complaintResult    ; stack -1 +1
+  [0x0026] put_loc0                    ; stack -1 +0
+  [0x0027] get_loc_check            0    ; stack -0 +1
+  [0x002A] dup                         ; stack -1 +2
+  [0x002B] is_undefined_or_null        ; stack -1 +1
+  [0x002C] if_false8                -> 0x0032    ; stack -1 +0
+  [0x002E] drop                        ; stack -1 +0
+  [0x002F] undefined                   ; stack -0 +1
+  [0x0030] goto8                    -> 0x0037    ; stack -0 +0
+  [0x0032] get_field                reasonList    ; stack -1 +1
+  [0x0037] lnot                        ; stack -1 +1
+  [0x0038] dup                         ; stack -1 +2
+  [0x0039] if_true8                 -> 0x0047    ; stack -1 +0
+  [0x003B] drop                        ; stack -1 +0
+  [0x003C] get_loc_check            0    ; stack -0 +1
+  [0x003F] get_field                reasonList    ; stack -1 +1
+  [0x0044] get_length                  ; stack -1 +1
+  [0x0045] push_0                      ; stack -0 +1
+  [0x0046] strict_eq                   ; stack -2 +1
+  [0x0047] if_false8                -> 0x004A    ; stack -1 +0
+  [0x0049] return_undef                ; stack -0 +0
+  [0x004A] get_var                  Math    ; stack -0 +1
+  [0x004F] get_field2               min    ; stack -1 +2
+  [0x0054] get_loc_check            0    ; stack -0 +1
+  [0x0057] get_field                reasonList    ; stack -1 +1
+  [0x005C] get_length                  ; stack -1 +1
+  [0x005D] get_var_ref_check        0    ; stack -0 +1
+  [0x0060] get_field                MAX_REASON_COUNT    ; stack -1 +1
+  [0x0065] call_method              nargs=2    ; stack -2 +1
+  [0x0068] put_loc1                    ; stack -1 +0
+  [0x0069] get_var_ref_check        1    ; stack -0 +1
+  [0x006C] get_field                SGameLog    ; stack -1 +1
+  [0x0071] get_field2               info    ; stack -1 +2
+  [0x0076] push_atom_value          [SettlementSystem][CellView] UpdateReasonInfo level={0}, reasonCount={1}    ; stack -0 +1
+  [0x007B] get_loc_check            0    ; stack -0 +1
+  [0x007E] get_field                level    ; stack -1 +1
+  [0x0083] get_loc_check            1    ; stack -0 +1
+  [0x0086] call_method              nargs=3    ; stack -2 +1
+  [0x0089] drop                        ; stack -1 +0
+  [0x008A] get_loc8                 5    ; stack -0 +1
+  [0x008C] get_field                successReasonList    ; stack -1 +1
+  [0x0091] get_field2               GetComponent    ; stack -1 +2
+  [0x0096] get_var                  puerts    ; stack -0 +1
+  [0x009B] get_field2               $typeof    ; stack -1 +2
+  [0x00A0] get_var                  N    ; stack -0 +1
+  [0x00A5] get_field                OLDSYS_CUIListScript    ; stack -1 +1
+  [0x00AA] call_method              nargs=1    ; stack -2 +1
+  [0x00AD] call_method              nargs=1    ; stack -2 +1
+  [0x00B0] put_loc2                    ; stack -1 +0
+  [0x00B1] get_loc_check            2    ; stack -0 +1
+  [0x00B4] null                        ; stack -0 +1
+  [0x00B5] eq                          ; stack -2 +1
+  [0x00B6] if_false8                -> 0x00CE    ; stack -1 +0
+  [0x00B8] get_var_ref_check        1    ; stack -0 +1
+  [0x00BB] get_field                SGameLog    ; stack -1 +1
+  [0x00C0] get_field2               error    ; stack -1 +2
+  [0x00C5] push_atom_value          [SettlementSystem][CellView] successReasonList 上未找到 CUIListScript    ; stack -0 +1
+  [0x00CA] call_method              nargs=1    ; stack -2 +1
+  [0x00CD] return_undef                ; stack -0 +0
+  [0x00CE] get_loc8                 5    ; stack -0 +1
+  [0x00D0] get_field                successReasonList    ; stack -1 +1
+  [0x00D5] get_field                transform    ; stack -1 +1
+  [0x00DA] get_field                parent    ; stack -1 +1
+  [0x00DF] put_loc3                    ; stack -1 +0
+  [0x00E0] get_loc_check            3    ; stack -0 +1
+  [0x00E3] null                        ; stack -0 +1
+  [0x00E4] neq                         ; stack -2 +1
+  [0x00E5] if_false8                -> 0x011C    ; stack -1 +0
+  [0x00E7] get_loc_check            3    ; stack -0 +1
+  [0x00EA] get_field                gameObject    ; stack -1 +1
+  [0x00EF] get_field2               CustomSetActive    ; stack -1 +2
+  [0x00F4] push_true                   ; stack -0 +1
+  [0x00F5] call_method              nargs=1    ; stack -2 +1
+  [0x00F8] drop                        ; stack -1 +0
+  [0x00F9] get_var_ref_check        1    ; stack -0 +1
+  [0x00FC] get_field                SGameLog    ; stack -1 +1
+  [0x0101] get_field2               info    ; stack -1 +2
+  [0x0106] push_atom_value          [SettlementSystem][CellView] ComplaintSuccessInfo activated, childCount={0}    ; stack -0 +1
+  [0x010B] get_loc_check            2    ; stack -0 +1
+  [0x010E] get_field                transform    ; stack -1 +1
+  [0x0113] get_field                childCount    ; stack -1 +1
+  [0x0118] call_method              nargs=2    ; stack -2 +1
+  [0x011B] drop                        ; stack -1 +0
+  [0x011C] get_loc_check            0    ; stack -0 +1
+  [0x011F] get_field                reasonList    ; stack -1 +1
+  [0x0124] put_loc8                 4    ; stack -1 +0
+  [0x0126] get_loc_check            2    ; stack -0 +1
+  [0x0129] get_field                gameObject    ; stack -1 +1
+  [0x012E] get_field2               CustomSetActive    ; stack -1 +2
+  [0x0133] push_true                   ; stack -0 +1
+  [0x0134] call_method              nargs=1    ; stack -2 +1
+  [0x0137] drop                        ; stack -1 +0
+  [0x0138] get_loc_check            2    ; stack -0 +1
+  [0x013B] fclosure8                c[19]    ; stack -0 +1
+  [0x013D] put_field                OnUIListElementCreated    ; stack -2 +0
+  [0x0142] get_loc_check            2    ; stack -0 +1
+  [0x0145] get_field2               SetElementAmount    ; stack -1 +2
+  [0x014A] get_loc_check            1    ; stack -0 +1
+  [0x014D] call_method              nargs=1    ; stack -2 +1
+  [0x0150] return_undef                ; stack -0 +0
+  ; ===== End Function #16 =====
+
+
+  ; ===== Function #17: function _builtin_0 =====
+  ;   args=2  vars=8  defined_args=2  stack_size=10
+  ;   closure_vars=2  cpool=0  bytecode_len=330  locals=10
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=441  pc2line_len=24
+  ; ----- Locals / Args (10) -----
+  ;   [ 0] ele                  scope=0 next=0 kind=0 
+  ;   [ 1] szIcon               scope=0 next=0 kind=0 
+  ;   [ 2] spritePath           scope=1 next=-1 kind=0 const lexical 
+  ;   [ 3] formScript           scope=1 next=0 kind=0 const lexical 
+  ;   [ 4] rootTf               scope=1 next=1 kind=0 const lexical 
+  ;   [ 5] nodeName             scope=4 next=2 kind=0 const lexical 
+  ;   [ 6] iconTf               scope=5 next=3 kind=0 const lexical 
+  ;   [ 7] iconImage            scope=5 next=4 kind=0 const lexical 
+  ;   [ 8] e                    scope=11 next=5 kind=3 
+  ;   [ 9] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ;   [ 1] SettlementComplaintByVoiceCellView var_idx=2 kind=0 local const
+  ; ----- Bytecode (330 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 7    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000C] get_arg1                    ; stack -0 +1
+  [0x000D] lnot                        ; stack -1 +1
+  [0x000E] if_false8                -> 0x0026    ; stack -1 +0
+  [0x0010] get_var_ref_check        0    ; stack -0 +1
+  [0x0013] get_field                SGameLog    ; stack -1 +1
+  [0x0018] get_field2               info    ; stack -1 +2
+  [0x001D] push_atom_value          [SettlementSystem][CellView] SetReasonIcon skipped: szIcon empty    ; stack -0 +1
+  [0x0022] call_method              nargs=1    ; stack -2 +1
+  [0x0025] return_undef                ; stack -0 +0
+  [0x0026] get_var_ref_check        1    ; stack -0 +1
+  [0x0029] get_field                REASON_ICON_PATH    ; stack -1 +1
+  [0x002E] get_arg1                    ; stack -0 +1
+  [0x002F] add                         ; stack -2 +1
+  [0x0030] put_loc0                    ; stack -1 +0
+  [0x0031] get_loc8                 7    ; stack -0 +1
+  [0x0033] get_field                m_puertProxyView    ; stack -1 +1
+  [0x0038] get_field                m_belongedFormScript    ; stack -1 +1
+  [0x003D] put_loc1                    ; stack -1 +0
+  [0x003E] get_arg0                    ; stack -0 +1
+  [0x003F] get_field                gameObject    ; stack -1 +1
+  [0x0044] get_field                transform    ; stack -1 +1
+  [0x0049] put_loc2                    ; stack -1 +0
+  [0x004A] set_loc_uninitialized    3    ; stack -0 +0
+  [0x004D] push_atom_value          Icon    ; stack -0 +1
+  [0x0052] push_atom_value          TopIcon    ; stack -0 +1
+  [0x0057] push_atom_value          BottomIcon    ; stack -0 +1
+  [0x005C] array_from               nargs=3    ; stack -0 +1
+  [0x005F] for_of_start                ; stack -1 +3
+  [0x0060] goto16                   -> 0x0140    ; stack -0 +0
+  [0x0063] put_loc3                    ; stack -1 +0
+  [0x0064] set_loc_uninitialized    5    ; stack -0 +0
+  [0x0067] set_loc_uninitialized    4    ; stack -0 +0
+  [0x006A] get_var_ref_check        1    ; stack -0 +1
+  [0x006D] get_field2               FindChildRecursive    ; stack -1 +2
+  [0x0072] get_loc_check            2    ; stack -0 +1
+  [0x0075] get_loc_check            3    ; stack -0 +1
+  [0x0078] call_method              nargs=2    ; stack -2 +1
+  [0x007B] put_loc8                 4    ; stack -1 +0
+  [0x007D] get_loc_check            4    ; stack -0 +1
+  [0x0080] null                        ; stack -0 +1
+  [0x0081] eq                          ; stack -2 +1
+  [0x0082] if_true                  -> 0x0140    ; stack -1 +0
+  [0x0087] get_loc_check            4    ; stack -0 +1
+  [0x008A] get_field2               GetComponent    ; stack -1 +2
+  [0x008F] get_var                  puerts    ; stack -0 +1
+  [0x0094] get_field2               $typeof    ; stack -1 +2
+  [0x0099] get_var                  U    ; stack -0 +1
+  [0x009E] get_field                UI    ; stack -1 +1
+  [0x00A3] get_field                Image    ; stack -1 +1
+  [0x00A8] call_method              nargs=1    ; stack -2 +1
+  [0x00AB] call_method              nargs=1    ; stack -2 +1
+  [0x00AE] put_loc8                 5    ; stack -1 +0
+  [0x00B0] get_loc_check            5    ; stack -0 +1
+  [0x00B3] null                        ; stack -0 +1
+  [0x00B4] eq                          ; stack -2 +1
+  [0x00B5] if_true                  -> 0x0140    ; stack -1 +0
+  [0x00BA] catch                    -> 0x0114    ; stack -0 +1
+  [0x00BF] get_var                  N    ; stack -0 +1
+  [0x00C4] get_field                CUIUtility    ; stack -1 +1
+  [0x00C9] get_field2               SetImageSprite    ; stack -1 +2
+  [0x00CE] get_loc_check            5    ; stack -0 +1
+  [0x00D1] get_loc_check            0    ; stack -0 +1
+  [0x00D4] get_loc_check            1    ; stack -0 +1
+  [0x00D7] call_method              nargs=3    ; stack -2 +1
+  [0x00DA] drop                        ; stack -1 +0
+  [0x00DB] get_loc_check            3    ; stack -0 +1
+  [0x00DE] push_atom_value          Icon    ; stack -0 +1
+  [0x00E3] strict_eq                   ; stack -2 +1
+  [0x00E4] if_false8                -> 0x00F5    ; stack -1 +0
+  [0x00E6] get_var_ref_check        1    ; stack -0 +1
+  [0x00E9] get_field2               FixIconRectTransform    ; stack -1 +2
+  [0x00EE] get_loc_check            4    ; stack -0 +1
+  [0x00F1] call_method              nargs=1    ; stack -2 +1
+  [0x00F4] drop                        ; stack -1 +0
+  [0x00F5] get_var_ref_check        0    ; stack -0 +1
+  [0x00F8] get_field                SGameLog    ; stack -1 +1
+  [0x00FD] get_field2               info    ; stack -1 +2
+  [0x0102] push_atom_value          [SettlementSystem][CellView] SetReasonIcon {0} path={1}    ; stack -0 +1
+  [0x0107] get_loc_check            3    ; stack -0 +1
+  [0x010A] get_loc_check            0    ; stack -0 +1
+  [0x010D] call_method              nargs=3    ; stack -2 +1
+  [0x0110] drop                        ; stack -1 +0
+  [0x0111] drop                        ; stack -1 +0
+  [0x0112] goto8                    -> 0x0140    ; stack -0 +0
+  [0x0114] put_loc8                 6    ; stack -1 +0
+  [0x0116] catch                    -> 0x013F    ; stack -0 +1
+  [0x011B] get_var_ref_check        0    ; stack -0 +1
+  [0x011E] get_field                SGameLog    ; stack -1 +1
+  [0x0123] get_field2               error    ; stack -1 +2
+  [0x0128] push_atom_value          [SettlementSystem][CellView] SetReasonIcon {0} failed: {1}    ; stack -0 +1
+  [0x012D] get_loc_check            3    ; stack -0 +1
+  [0x0130] get_var                  String    ; stack -0 +1
+  [0x0135] get_loc8                 6    ; stack -0 +1
+  [0x0137] call1                       ; stack -1 +1
+  [0x0138] call_method              nargs=3    ; stack -2 +1
+  [0x013B] drop                        ; stack -1 +0
+  [0x013C] drop                        ; stack -1 +0
+  [0x013D] goto8                    -> 0x0140    ; stack -0 +0
+  [0x013F] throw                       ; stack -1 +0
+  [0x0140] for_of_next              0    ; stack -3 +5
+  [0x0142] if_false                 -> 0x0063    ; stack -1 +0
+  [0x0147] drop                        ; stack -1 +0
+  [0x0148] iterator_close              ; stack -3 +0
+  [0x0149] return_undef                ; stack -0 +0
+  ; ===== End Function #17 =====
+
+
+  ; ===== Function #18: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=6
+  ;   closure_vars=1  cpool=4  bytecode_len=212  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=474  pc2line_len=11
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] iconTf               scope=0 next=0 kind=0 
+  ;   [ 1] rectComp             scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] height               scope=1 next=0 kind=0 const lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Constant Pool (4 entries) -----
+  ;   c[20] 0.5
+  ;   c[21] 0.5
+  ;   c[22] 0.5
+  ;   c[23] 0.5
+  ; ----- Bytecode (212 bytes) -----
+  [0x0000] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0003] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0006] get_arg0                    ; stack -0 +1
+  [0x0007] get_field2               GetComponent    ; stack -1 +2
+  [0x000C] get_var                  puerts    ; stack -0 +1
+  [0x0011] get_field2               $typeof    ; stack -1 +2
+  [0x0016] get_var                  U    ; stack -0 +1
+  [0x001B] get_field                RectTransform    ; stack -1 +1
+  [0x0020] call_method              nargs=1    ; stack -2 +1
+  [0x0023] call_method              nargs=1    ; stack -2 +1
+  [0x0026] put_loc0                    ; stack -1 +0
+  [0x0027] get_loc_check            0    ; stack -0 +1
+  [0x002A] null                        ; stack -0 +1
+  [0x002B] eq                          ; stack -2 +1
+  [0x002C] if_false8                -> 0x0044    ; stack -1 +0
+  [0x002E] get_var_ref_check        0    ; stack -0 +1
+  [0x0031] get_field                SGameLog    ; stack -1 +1
+  [0x0036] get_field2               error    ; stack -1 +2
+  [0x003B] push_atom_value          [SettlementSystem][CellView] FixIconRectTransform: RectTransform not found    ; stack -0 +1
+  [0x0040] call_method              nargs=1    ; stack -2 +1
+  [0x0043] return_undef                ; stack -0 +0
+  [0x0044] get_loc_check            0    ; stack -0 +1
+  [0x0047] get_var                  U    ; stack -0 +1
+  [0x004C] get_field                Vector2    ; stack -1 +1
+  [0x0051] dup                         ; stack -1 +2
+  [0x0052] push_const8              c[20]    ; stack -0 +1
+  [0x0054] push_const8              c[21]    ; stack -0 +1
+  [0x0056] call_constructor         nargs=2    ; stack -2 +1
+  [0x0059] put_field                anchorMin    ; stack -2 +0
+  [0x005E] get_loc_check            0    ; stack -0 +1
+  [0x0061] get_var                  U    ; stack -0 +1
+  [0x0066] get_field                Vector2    ; stack -1 +1
+  [0x006B] dup                         ; stack -1 +2
+  [0x006C] push_const8              c[22]    ; stack -0 +1
+  [0x006E] push_const8              c[23]    ; stack -0 +1
+  [0x0070] call_constructor         nargs=2    ; stack -2 +1
+  [0x0073] put_field                anchorMax    ; stack -2 +0
+  [0x0078] get_loc_check            0    ; stack -0 +1
+  [0x007B] get_var                  U    ; stack -0 +1
+  [0x0080] get_field                Vector3    ; stack -1 +1
+  [0x0085] dup                         ; stack -1 +2
+  [0x0086] push_0                      ; stack -0 +1
+  [0x0087] push_0                      ; stack -0 +1
+  [0x0088] push_0                      ; stack -0 +1
+  [0x0089] call_constructor         nargs=3    ; stack -2 +1
+  [0x008C] put_field                localPosition    ; stack -2 +0
+  [0x0091] get_loc_check            0    ; stack -0 +1
+  [0x0094] get_field                rect    ; stack -1 +1
+  [0x0099] get_field                height    ; stack -1 +1
+  [0x009E] put_loc1                    ; stack -1 +0
+  [0x009F] get_loc_check            0    ; stack -0 +1
+  [0x00A2] get_var                  U    ; stack -0 +1
+  [0x00A7] get_field                Vector2    ; stack -1 +1
+  [0x00AC] dup                         ; stack -1 +2
+  [0x00AD] get_loc_check            1    ; stack -0 +1
+  [0x00B0] get_loc_check            1    ; stack -0 +1
+  [0x00B3] call_constructor         nargs=2    ; stack -2 +1
+  [0x00B6] put_field                sizeDelta    ; stack -2 +0
+  [0x00BB] get_var_ref_check        0    ; stack -0 +1
+  [0x00BE] get_field                SGameLog    ; stack -1 +1
+  [0x00C3] get_field2               info    ; stack -1 +2
+  [0x00C8] push_atom_value          [SettlementSystem][CellView] FixIconRectTransform size={0}x{0}    ; stack -0 +1
+  [0x00CD] get_loc_check            1    ; stack -0 +1
+  [0x00D0] call_method              nargs=2    ; stack -2 +1
+  [0x00D3] return_undef                ; stack -0 +0
+  ; ===== End Function #18 =====
+
+
+  ; ===== Function #19: function _builtin_0 =====
+  ;   args=1  vars=10  defined_args=1  stack_size=6
+  ;   closure_vars=2  cpool=0  bytecode_len=511  locals=11
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=493  pc2line_len=33
+  ; ----- Locals / Args (11) -----
+  ;   [ 0] reason               scope=0 next=0 kind=0 
+  ;   [ 1] textDic              scope=3 next=9 kind=0 const lexical 
+  ;   [ 2] iconDic              scope=3 next=0 kind=0 const lexical 
+  ;   [ 3] tableMgr             scope=3 next=1 kind=0 const lexical 
+  ;   [ 4] mappingDataMap       scope=3 next=2 kind=0 const lexical 
+  ;   [ 5] emr                  scope=5 next=3 kind=0 const lexical 
+  ;   [ 6] cfg                  scope=6 next=4 kind=0 const lexical 
+  ;   [ 7] mappingType          scope=6 next=5 kind=0 const lexical 
+  ;   [ 8] showName             scope=6 next=6 kind=0 const lexical 
+  ;   [ 9] iconName             scope=6 next=7 kind=0 const lexical 
+  ;   [10] showName             scope=1 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] SettlementComplaintByVoiceCellView var_idx=2 kind=0 local const
+  ;   [ 1] bqlog                var_idx=1 kind=0 const
+  ; ----- Bytecode (511 bytes) -----
+  [0x0000] set_loc_uninitialized    9    ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] get_field                reasonTextDicInitDone    ; stack -1 +1
+  [0x000B] lnot                        ; stack -1 +1
+  [0x000C] if_false                 -> 0x01A7    ; stack -1 +0
+  [0x0011] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0014] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0017] set_loc_uninitialized    1    ; stack -0 +0
+  [0x001A] set_loc_uninitialized    0    ; stack -0 +0
+  [0x001D] get_var_ref_check        0    ; stack -0 +1
+  [0x0020] push_true                   ; stack -0 +1
+  [0x0021] put_field                reasonTextDicInitDone    ; stack -2 +0
+  [0x0026] get_var                  Map    ; stack -0 +1
+  [0x002B] dup                         ; stack -1 +2
+  [0x002C] call_constructor         nargs=0    ; stack -2 +1
+  [0x002F] put_loc0                    ; stack -1 +0
+  [0x0030] get_var                  Map    ; stack -0 +1
+  [0x0035] dup                         ; stack -1 +2
+  [0x0036] call_constructor         nargs=0    ; stack -2 +1
+  [0x0039] put_loc1                    ; stack -1 +0
+  [0x003A] get_var                  N    ; stack -0 +1
+  [0x003F] get_field                GameDataMgr    ; stack -1 +1
+  [0x0044] get_field                tableManager    ; stack -1 +1
+  [0x0049] put_loc2                    ; stack -1 +0
+  [0x004A] get_loc_check            2    ; stack -0 +1
+  [0x004D] get_field                violationMappingConfDatabin    ; stack -1 +1
+  [0x0052] put_loc3                    ; stack -1 +0
+  [0x0053] get_loc_check            3    ; stack -0 +1
+  [0x0056] null                        ; stack -0 +1
+  [0x0057] neq                         ; stack -2 +1
+  [0x0058] if_false                 -> 0x0163    ; stack -1 +0
+  [0x005D] get_loc_check            3    ; stack -0 +1
+  [0x0060] get_field                Count    ; stack -1 +1
+  [0x0065] push_0                      ; stack -0 +1
+  [0x0066] gt                          ; stack -2 +1
+  [0x0067] if_false                 -> 0x0163    ; stack -1 +0
+  [0x006C] set_loc_uninitialized    4    ; stack -0 +0
+  [0x006F] get_loc_check            3    ; stack -0 +1
+  [0x0072] get_field2               GetEnumerator    ; stack -1 +2
+  [0x0077] call_method              nargs=0    ; stack -2 +1
+  [0x007A] put_loc8                 4    ; stack -1 +0
+  [0x007C] get_loc_check            4    ; stack -0 +1
+  [0x007F] get_field2               MoveNext    ; stack -1 +2
+  [0x0084] call_method              nargs=0    ; stack -2 +1
+  [0x0087] if_false                 -> 0x0163    ; stack -1 +0
+  [0x008C] set_loc_uninitialized    8    ; stack -0 +0
+  [0x008F] set_loc_uninitialized    7    ; stack -0 +0
+  [0x0092] set_loc_uninitialized    6    ; stack -0 +0
+  [0x0095] set_loc_uninitialized    5    ; stack -0 +0
+  [0x0098] get_loc_check            4    ; stack -0 +1
+  [0x009B] get_field                Current    ; stack -1 +1
+  [0x00A0] get_field                Value    ; stack -1 +1
+  [0x00A5] put_loc8                 5    ; stack -1 +0
+  [0x00A7] get_loc_check            5    ; stack -0 +1
+  [0x00AA] null                        ; stack -0 +1
+  [0x00AB] eq                          ; stack -2 +1
+  [0x00AC] if_true8                 -> 0x007C    ; stack -1 +0
+  [0x00AE] get_loc_check            5    ; stack -0 +1
+  [0x00B1] get_field                dwViolationMappingType    ; stack -1 +1
+  [0x00B6] put_loc8                 6    ; stack -1 +0
+  [0x00B8] get_loc_check            5    ; stack -0 +1
+  [0x00BB] get_field                szViolationShowName    ; stack -1 +1
+  [0x00C0] put_loc8                 7    ; stack -1 +0
+  [0x00C2] get_loc_check            6    ; stack -0 +1
+  [0x00C5] null                        ; stack -0 +1
+  [0x00C6] neq                         ; stack -2 +1
+  [0x00C7] if_false8                -> 0x00F3    ; stack -1 +0
+  [0x00C9] get_loc_check            6    ; stack -0 +1
+  [0x00CC] push_0                      ; stack -0 +1
+  [0x00CD] strict_neq                  ; stack -2 +1
+  [0x00CE] if_false8                -> 0x00F3    ; stack -1 +0
+  [0x00D0] get_loc_check            7    ; stack -0 +1
+  [0x00D3] null                        ; stack -0 +1
+  [0x00D4] neq                         ; stack -2 +1
+  [0x00D5] if_false8                -> 0x00F3    ; stack -1 +0
+  [0x00D7] get_loc_check            7    ; stack -0 +1
+  [0x00DA] get_length                  ; stack -1 +1
+  [0x00DB] push_0                      ; stack -0 +1
+  [0x00DC] gt                          ; stack -2 +1
+  [0x00DD] if_false8                -> 0x00F3    ; stack -1 +0
+  [0x00DF] get_loc_check            0    ; stack -0 +1
+  [0x00E2] get_field2               set    ; stack -1 +2
+  [0x00E7] get_loc_check            6    ; stack -0 +1
+  [0x00EA] get_loc_check            7    ; stack -0 +1
+  [0x00ED] call_method              nargs=2    ; stack -2 +1
+  [0x00F0] drop                        ; stack -1 +0
+  [0x00F1] goto8                    -> 0x011B    ; stack -0 +0
+  [0x00F3] get_var_ref_check        1    ; stack -0 +1
+  [0x00F6] get_field                SGameLog    ; stack -1 +1
+  [0x00FB] get_field2               info    ; stack -1 +2
+  [0x0100] push_atom_value          [SettlementSystem][GetReasonResource] skipped type={0}, nameIsEmpty={1}    ; stack -0 +1
+  [0x0105] get_loc_check            6    ; stack -0 +1
+  [0x0108] get_loc_check            7    ; stack -0 +1
+  [0x010B] null                        ; stack -0 +1
+  [0x010C] eq                          ; stack -2 +1
+  [0x010D] dup                         ; stack -1 +2
+  [0x010E] if_true8                 -> 0x0117    ; stack -1 +0
+  [0x0110] drop                        ; stack -1 +0
+  [0x0111] get_loc_check            7    ; stack -0 +1
+  [0x0114] get_length                  ; stack -1 +1
+  [0x0115] push_0                      ; stack -0 +1
+  [0x0116] strict_eq                   ; stack -2 +1
+  [0x0117] call_method              nargs=3    ; stack -2 +1
+  [0x011A] drop                        ; stack -1 +0
+  [0x011B] get_loc_check            5    ; stack -0 +1
+  [0x011E] get_field                szViolationIcon    ; stack -1 +1
+  [0x0123] put_loc8                 8    ; stack -1 +0
+  [0x0125] get_loc_check            6    ; stack -0 +1
+  [0x0128] null                        ; stack -0 +1
+  [0x0129] neq                         ; stack -2 +1
+  [0x012A] if_false                 -> 0x007C    ; stack -1 +0
+  [0x012F] get_loc_check            6    ; stack -0 +1
+  [0x0132] push_0                      ; stack -0 +1
+  [0x0133] strict_neq                  ; stack -2 +1
+  [0x0134] if_false                 -> 0x007C    ; stack -1 +0
+  [0x0139] get_loc_check            8    ; stack -0 +1
+  [0x013C] null                        ; stack -0 +1
+  [0x013D] neq                         ; stack -2 +1
+  [0x013E] if_false                 -> 0x007C    ; stack -1 +0
+  [0x0143] get_loc_check            8    ; stack -0 +1
+  [0x0146] get_length                  ; stack -1 +1
+  [0x0147] push_0                      ; stack -0 +1
+  [0x0148] gt                          ; stack -2 +1
+  [0x0149] if_false                 -> 0x007C    ; stack -1 +0
+  [0x014E] get_loc_check            1    ; stack -0 +1
+  [0x0151] get_field2               set    ; stack -1 +2
+  [0x0156] get_loc_check            6    ; stack -0 +1
+  [0x0159] get_loc_check            8    ; stack -0 +1
+  [0x015C] call_method              nargs=2    ; stack -2 +1
+  [0x015F] drop                        ; stack -1 +0
+  [0x0160] goto16                   -> 0x007C    ; stack -0 +0
+  [0x0163] get_var_ref_check        0    ; stack -0 +1
+  [0x0166] get_loc_check            0    ; stack -0 +1
+  [0x0169] put_field                reasonTextDic    ; stack -2 +0
+  [0x016E] get_var_ref_check        0    ; stack -0 +1
+  [0x0171] get_loc_check            1    ; stack -0 +1
+  [0x0174] put_field                reasonIconDic    ; stack -2 +0
+  [0x0179] get_var_ref_check        1    ; stack -0 +1
+  [0x017C] get_field                SGameLog    ; stack -1 +1
+  [0x0181] get_field2               info    ; stack -1 +2
+  [0x0186] push_atom_value          [SettlementSystem][GetReasonResource] violationMappingConfDic built, textCount={0} iconCount={1} oldCount={2}    ; stack -0 +1
+  [0x018B] get_loc_check            0    ; stack -0 +1
+  [0x018E] get_field                size    ; stack -1 +1
+  [0x0193] get_loc_check            1    ; stack -0 +1
+  [0x0196] get_field                size    ; stack -1 +1
+  [0x019B] get_loc_check            3    ; stack -0 +1
+  [0x019E] get_field                Count    ; stack -1 +1
+  [0x01A3] call_method              nargs=4    ; stack -2 +1
+  [0x01A6] drop                        ; stack -1 +0
+  [0x01A7] get_var_ref_check        0    ; stack -0 +1
+  [0x01AA] get_field                reasonTextDic    ; stack -1 +1
+  [0x01AF] dup                         ; stack -1 +2
+  [0x01B0] is_undefined_or_null        ; stack -1 +1
+  [0x01B1] if_false8                -> 0x01B7    ; stack -1 +0
+  [0x01B3] drop                        ; stack -1 +0
+  [0x01B4] undefined                   ; stack -0 +1
+  [0x01B5] goto8                    -> 0x01C0    ; stack -0 +0
+  [0x01B7] get_field2               get    ; stack -1 +2
+  [0x01BC] get_arg0                    ; stack -0 +1
+  [0x01BD] call_method              nargs=1    ; stack -2 +1
+  [0x01C0] put_loc8                 9    ; stack -1 +0
+  [0x01C2] get_loc_check            9    ; stack -0 +1
+  [0x01C5] null                        ; stack -0 +1
+  [0x01C6] eq                          ; stack -2 +1
+  [0x01C7] if_false8                -> 0x01CB    ; stack -1 +0
+  [0x01C9] null                        ; stack -0 +1
+  [0x01CA] return                      ; stack -1 +0
+  [0x01CB] object                      ; stack -0 +1
+  [0x01CC] get_arg0                    ; stack -0 +1
+  [0x01CD] define_field             dwComplaintReason    ; stack -2 +1
+  [0x01D2] get_loc_check            9    ; stack -0 +1
+  [0x01D5] define_field             szText    ; stack -2 +1
+  [0x01DA] get_var_ref_check        0    ; stack -0 +1
+  [0x01DD] get_field                reasonIconDic    ; stack -1 +1
+  [0x01E2] dup                         ; stack -1 +2
+  [0x01E3] is_undefined_or_null        ; stack -1 +1
+  [0x01E4] if_false8                -> 0x01EA    ; stack -1 +0
+  [0x01E6] drop                        ; stack -1 +0
+  [0x01E7] undefined                   ; stack -0 +1
+  [0x01E8] goto8                    -> 0x01F3    ; stack -0 +0
+  [0x01EA] get_field2               get    ; stack -1 +2
+  [0x01EF] get_arg0                    ; stack -0 +1
+  [0x01F0] call_method              nargs=1    ; stack -2 +1
+  [0x01F3] dup                         ; stack -1 +2
+  [0x01F4] is_undefined_or_null        ; stack -1 +1
+  [0x01F5] if_false8                -> 0x01F9    ; stack -1 +0
+  [0x01F7] drop                        ; stack -1 +0
+  [0x01F8] push_empty_string           ; stack -0 +1
+  [0x01F9] define_field             szIcon    ; stack -2 +1
+  [0x01FE] return                      ; stack -1 +0
+  ; ===== End Function #19 =====
+
+
+  ; ===== Function #20: function <eval> =====
+  ;   args=0  vars=4  defined_args=0  stack_size=3
+  ;   closure_vars=8  cpool=15  bytecode_len=235  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=72
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] SettlementComplaintByVoiceCellViewData scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ;   [ 2] SettlementComplaintByVoiceCellView scope=4 next=-1 kind=0 const lexical captured
+  ;   [ 3] <class_fields_init>  scope=5 next=2 kind=0 const lexical captured
+  ; ----- Closure Vars (8) -----
+  ;   [ 0] CBusinessViewController var_idx=0 kind=0 const
+  ;   [ 1] bqlog                var_idx=1 kind=0 const
+  ;   [ 2] appInstance          var_idx=2 kind=0 const
+  ;   [ 3] CachableBinder       var_idx=3 kind=0 const
+  ;   [ 4] parseDeductedScore   var_idx=0 kind=0 local 
+  ;   [ 5] SettlementComplaintByVoiceCellViewData var_idx=1 kind=0 local 
+  ;   [ 6] SettlementComplaintByVoiceCellView var_idx=2 kind=0 local 
+  ;   [ 7] *default*            var_idx=3 kind=0 local 
+  ; ----- Constant Pool (15 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ;   c[6] _function_7
+  ;   c[7] _function_8
+  ;   c[8] _function_11
+  ;   c[9] _function_13
+  ;   c[10] _function_14
+  ;   c[11] _function_16
+  ;   c[12] _function_17
+  ;   c[13] _function_18
+  ;   c[14] _function_19
+  ; ----- Bytecode (235 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0009    ; stack -1 +0
+  [0x0003] fclosure8                c[0]    ; stack -0 +1
+  [0x0005] put_var_ref              4    ; stack -1 +0
+  [0x0008] return_undef                ; stack -0 +0
+  [0x0009] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000C] undefined                   ; stack -0 +1
+  [0x000D] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0010] push_const8              c[1]    ; stack -0 +1
+  [0x0012] define_class             SettlementComplaintByVoiceCellViewData 0    ; stack -2 +2
+  [0x0018] undefined                   ; stack -0 +1
+  [0x0019] put_loc1                    ; stack -1 +0
+  [0x001A] drop                        ; stack -1 +0
+  [0x001B] set_loc0                    ; stack -1 +1
+  [0x001C] close_loc                1    ; stack -0 +0
+  [0x001F] put_var_ref              5    ; stack -1 +0
+  [0x0022] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0025] get_var_ref_check        0    ; stack -0 +1
+  [0x0028] set_loc_uninitialized    3    ; stack -0 +0
+  [0x002B] push_const8              c[2]    ; stack -0 +1
+  [0x002D] define_class             SettlementComplaintByVoiceCellView 1    ; stack -2 +2
+  [0x0033] fclosure8                c[3]    ; stack -0 +1
+  [0x0035] define_method            RefreshUI 0    ; stack -2 +1
+  [0x003B] fclosure8                c[4]    ; stack -0 +1
+  [0x003D] define_method            InitHeadAndHero 0    ; stack -2 +1
+  [0x0043] swap                        ; stack -2 +2
+  [0x0044] fclosure8                c[5]    ; stack -0 +1
+  [0x0046] define_method            ManualBindPunishItem 0    ; stack -2 +1
+  [0x004C] swap                        ; stack -2 +2
+  [0x004D] swap                        ; stack -2 +2
+  [0x004E] fclosure8                c[6]    ; stack -0 +1
+  [0x0050] define_method            FindChildRecursive 0    ; stack -2 +1
+  [0x0056] swap                        ; stack -2 +2
+  [0x0057] swap                        ; stack -2 +2
+  [0x0058] fclosure8                c[7]    ; stack -0 +1
+  [0x005A] define_method            convertToPunishSegments 0    ; stack -2 +1
+  [0x0060] swap                        ; stack -2 +2
+  [0x0061] fclosure8                c[8]    ; stack -0 +1
+  [0x0063] define_method            UpdatePunishInfo 0    ; stack -2 +1
+  [0x0069] fclosure8                c[9]    ; stack -0 +1
+  [0x006B] define_method            ShowSeal 0    ; stack -2 +1
+  [0x0071] fclosure8                c[10]    ; stack -0 +1
+  [0x0073] define_method            PlayExitAnimation 0    ; stack -2 +1
+  [0x0079] fclosure8                c[11]    ; stack -0 +1
+  [0x007B] define_method            UpdateReasonInfo 0    ; stack -2 +1
+  [0x0081] fclosure8                c[12]    ; stack -0 +1
+  [0x0083] define_method            SetReasonIcon 0    ; stack -2 +1
+  [0x0089] swap                        ; stack -2 +2
+  [0x008A] fclosure8                c[13]    ; stack -0 +1
+  [0x008C] define_method            FixIconRectTransform 0    ; stack -2 +1
+  [0x0092] swap                        ; stack -2 +2
+  [0x0093] swap                        ; stack -2 +2
+  [0x0094] fclosure8                c[14]    ; stack -0 +1
+  [0x0096] define_method            GetReasonResource 0    ; stack -2 +1
+  [0x009C] swap                        ; stack -2 +2
+  [0x009D] undefined                   ; stack -0 +1
+  [0x009E] put_loc3                    ; stack -1 +0
+  [0x009F] drop                        ; stack -1 +0
+  [0x00A0] set_loc2                    ; stack -1 +1
+  [0x00A1] close_loc                3    ; stack -0 +0
+  [0x00A4] close_loc                2    ; stack -0 +0
+  [0x00A7] put_var_ref              6    ; stack -1 +0
+  [0x00AA] get_var_ref_check        6    ; stack -0 +1
+  [0x00AD] null                        ; stack -0 +1
+  [0x00AE] put_field                activeInstance    ; stack -2 +0
+  [0x00B3] get_var_ref_check        6    ; stack -0 +1
+  [0x00B6] push_4                      ; stack -0 +1
+  [0x00B7] put_field                MAX_REASON_COUNT    ; stack -2 +0
+  [0x00BC] get_var_ref_check        6    ; stack -0 +1
+  [0x00BF] null                        ; stack -0 +1
+  [0x00C0] put_field                reasonTextDic    ; stack -2 +0
+  [0x00C5] get_var_ref_check        6    ; stack -0 +1
+  [0x00C8] null                        ; stack -0 +1
+  [0x00C9] put_field                reasonIconDic    ; stack -2 +0
+  [0x00CE] get_var_ref_check        6    ; stack -0 +1
+  [0x00D1] push_false                  ; stack -0 +1
+  [0x00D2] put_field                reasonTextDicInitDone    ; stack -2 +0
+  [0x00D7] get_var_ref_check        6    ; stack -0 +1
+  [0x00DA] push_atom_value          UGUI/Form/System/Player/PlayerReport/    ; stack -0 +1
+  [0x00DF] put_field                REASON_ICON_PATH    ; stack -2 +0
+  [0x00E4] get_var_ref_check        6    ; stack -0 +1
+  [0x00E7] put_var_ref              7    ; stack -1 +0
+  [0x00EA] return_undef                ; stack -0 +0
+  ; ===== End Function #20 =====
+

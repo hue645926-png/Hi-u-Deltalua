@@ -1,0 +1,1186 @@
+# HeroSkin_1 · VM 21 · tên vai trò tổng hợp: refreshFriendInfo
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.MatchingTeamPlayerView::refreshFriendInfo(System.Int32, Assets.Scripts.GameSystem.TeamMember)
+.function M00021
+
+L00000:
+    StackSpace     locals=26 stack=18
+L00001:
+    Ldloca         12
+L00002:
+    Initobj        T0112  # Assets.Scripts.UI.stUIEventParams, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00003:
+    Ldloca         24
+L00004:
+    Initobj        T0112  # Assets.Scripts.UI.stUIEventParams, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00005:
+    Ldc_I4         18119
+L00006:
+    CallExtern     E0004 argc=1  # System.Boolean bq.TsHotfixCommonHelper::CheckNeedHot(System.Int32)
+L00007:
+    Brfalse        L00032
+L00008:
+    Ldc_I4         18119
+L00009:
+    Ldloca         6
+L00010:
+    Ldloca         7
+L00011:
+    Ldarg          0
+L00012:
+    Ldstr          S00072  # "io"
+L00013:
+    Ldarga         1
+L00014:
+    Conv_U         0
+L00015:
+    Ldarg          2
+L00016:
+    Ldnull         0
+L00017:
+    Ldnull         0
+L00018:
+    Ldnull         0
+L00019:
+    Ldnull         0
+L00020:
+    Ldnull         0
+L00021:
+    Ldnull         0
+L00022:
+    Ldnull         0
+L00023:
+    Ldnull         0
+L00024:
+    Ldnull         0
+L00025:
+    Ldnull         0
+L00026:
+    Ldnull         0
+L00027:
+    CallExtern     E0005 argc=18  # System.Boolean bq.TsHotfixCommonHelper::TryExecuteHotUpdateUnsafe(System.Int32, System.Boolean&, System.Object&, System.Object, System.String, System.Void*, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object)
+L00028:
+    Brfalse        L00032
+L00029:
+    Ldloc          6
+L00030:
+    Brfalse        L00032
+L00031:
+    Ret            0
+L00032:
+    CallExtern     E0211 argc=0  # Assets.Scripts.GameSystem.CMatchingSystem Singleton`1<Assets.Scripts.GameSystem.CMatchingSystem>::GetInstance()
+L00033:
+    Ldfld          F0087  # Assets.Scripts.GameSystem.TeamInfo Assets.Scripts.GameSystem.CMatchingSystem::teamInfo
+L00034:
+    Stloc          0
+L00035:
+    Ldloc          0
+L00036:
+    Ldarg          2
+L00037:
+    CallExtern     E0212 argc=2  # System.Boolean Assets.Scripts.GameSystem.TeamInfo::IsSelfMember(Assets.Scripts.GameSystem.TeamMember)
+L00038:
+    Stloc          1
+L00039:
+    Ldloc          0
+L00040:
+    CallExtern     E0213 argc=1  # System.Boolean Assets.Scripts.GameSystem.TeamInfo::IsTeamMasterWithSelf()
+L00041:
+    Pop            0
+L00042:
+    Ldloc          0
+L00043:
+    Ldfld          F0088  # System.Boolean Assets.Scripts.GameSystem.TeamInfo::bSelfSet
+L00044:
+    Stloc          2
+L00045:
+    CallExtern     E0214 argc=0  # Assets.Scripts.GameSystem.IFriendController Assets.Scripts.GameSystem.UISys::get_CFriendController()
+L00046:
+    CallExtern     E0215 argc=1  # Assets.Scripts.GameSystem.IFriendModel Assets.Scripts.GameSystem.IFriendController::get_model()
+L00047:
+    Ldarg          2
+L00048:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00049:
+    Ldfld          F0090  # System.UInt64 Assets.Scripts.GameSystem.PlayerUniqueID::ullUid
+L00050:
+    Ldarg          2
+L00051:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00052:
+    Ldfld          F0091  # System.Int32 Assets.Scripts.GameSystem.PlayerUniqueID::iLogicWorldId
+L00053:
+    CallExtern     E0216 argc=3  # System.Boolean Assets.Scripts.GameSystem.IFriendModel::IsFriend(System.UInt64, System.UInt32)
+L00054:
+    Stloc          3
+L00055:
+    Ldloc          3
+L00056:
+    Brtrue         L00063
+L00057:
+    CallExtern     E0217 argc=0  # Assets.Scripts.GameSystem.CInviteSystem Singleton`1<Assets.Scripts.GameSystem.CInviteSystem>::GetInstance()
+L00058:
+    Ldarg          2
+L00059:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00060:
+    Ldfld          F0090  # System.UInt64 Assets.Scripts.GameSystem.PlayerUniqueID::ullUid
+L00061:
+    CallExtern     E0218 argc=2  # System.String Assets.Scripts.GameSystem.CInviteSystem::GetInviteGuildMemberName(System.UInt64)
+L00062:
+    Br             L00071
+L00063:
+    CallExtern     E0219 argc=0  # Assets.Scripts.GameSystem.CInviteSystem Singleton`1<Assets.Scripts.GameSystem.CInviteSystem>::GetInstance()
+L00064:
+    Ldarg          2
+L00065:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00066:
+    Ldfld          F0090  # System.UInt64 Assets.Scripts.GameSystem.PlayerUniqueID::ullUid
+L00067:
+    Ldarg          2
+L00068:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00069:
+    Ldfld          F0091  # System.Int32 Assets.Scripts.GameSystem.PlayerUniqueID::iLogicWorldId
+L00070:
+    CallExtern     E0220 argc=3  # System.String Assets.Scripts.GameSystem.CInviteSystem::GetInviteFriendName(System.UInt64, System.UInt32)
+L00071:
+    Stloc          4
+L00072:
+    Ldarg          2
+L00073:
+    Ldfld          F0092  # CSProtocol.COMDT_PREMADE_PRIVATE_INFO Assets.Scripts.GameSystem.TeamMember::TeamUpPrivateInfo
+L00074:
+    Brfalse        L00156
+L00075:
+    Ldloc          0
+L00076:
+    Ldfld          F0093  # CSProtocol.COMDT_PREMADE_PUBLIC_INFO Assets.Scripts.GameSystem.TeamInfo::TeamUpPublicInfo
+L00077:
+    Brfalse        L00164
+L00078:
+    Ldloc          0
+L00079:
+    CallExtern     E0221 argc=1  # Assets.Scripts.GameSystem.TeamMember Assets.Scripts.GameSystem.TeamInfo::GetMasterMemberInfo()
+L00080:
+    Stloc          8
+L00081:
+    Ldloc          8
+L00082:
+    Ldfld          F0092  # CSProtocol.COMDT_PREMADE_PRIVATE_INFO Assets.Scripts.GameSystem.TeamMember::TeamUpPrivateInfo
+L00083:
+    Brfalse        L00090
+L00084:
+    Ldloc          8
+L00085:
+    Ldfld          F0092  # CSProtocol.COMDT_PREMADE_PRIVATE_INFO Assets.Scripts.GameSystem.TeamMember::TeamUpPrivateInfo
+L00086:
+    Ldfld          F0094  # System.UInt32 CSProtocol.COMDT_PREMADE_PRIVATE_INFO::dwPostfixID
+L00087:
+    Ldc_I4         0
+L00088:
+    Ceq            0
+L00089:
+    Br             L00091
+L00090:
+    Ldc_I4         0
+L00091:
+    Stloc          9
+L00092:
+    Ldloc          4
+L00093:
+    CallExtern     E0208 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00094:
+    Brtrue         L00097
+L00095:
+    Ldloc          4
+L00096:
+    Br             L00099
+L00097:
+    Ldarg          2
+L00098:
+    Ldfld          F0095  # System.String Assets.Scripts.GameSystem.TeamMember::MemberName
+L00099:
+    Stloc          4
+L00100:
+    Ldloc          1
+L00101:
+    Brfalse        L00124
+L00102:
+    Ldloc          2
+L00103:
+    Brtrue         L00124
+L00104:
+    Ldloc          9
+L00105:
+    Brfalse        L00116
+L00106:
+    Ldloc          1
+L00107:
+    Brfalse        L00116
+L00108:
+    Ldarg          0
+L00109:
+    Ldloc          0
+L00110:
+    Ldfld          F0093  # CSProtocol.COMDT_PREMADE_PUBLIC_INFO Assets.Scripts.GameSystem.TeamInfo::TeamUpPublicInfo
+L00111:
+    Ldfld          F0096  # System.UInt32 CSProtocol.COMDT_PREMADE_PUBLIC_INFO::dwPrefixID
+L00112:
+    Stfld          F0097  # System.UInt32 Assets.Scripts.GameSystem.MatchingTeamPlayerView::m_LastdwPrefixID
+L00113:
+    Ldarg          0
+L00114:
+    Ldc_I4         0
+L00115:
+    Stfld          F0098  # System.UInt32 Assets.Scripts.GameSystem.MatchingTeamPlayerView::m_LastdwPostfixID
+L00116:
+    Ldarg          0
+L00117:
+    Ldfld          F0097  # System.UInt32 Assets.Scripts.GameSystem.MatchingTeamPlayerView::m_LastdwPrefixID
+L00118:
+    Ldarg          0
+L00119:
+    Ldfld          F0098  # System.UInt32 Assets.Scripts.GameSystem.MatchingTeamPlayerView::m_LastdwPostfixID
+L00120:
+    Ldloc          4
+L00121:
+    CallExtern     E0222 argc=3  # System.String Assets.Scripts.GameSystem.CTeamUpSystem::GetTeamUpFullNickName(System.UInt32, System.UInt32, System.String)
+L00122:
+    Stloc          4
+L00123:
+    Br             L00164
+L00124:
+    Ldloc          9
+L00125:
+    Brfalse        L00134
+L00126:
+    Ldloc          0
+L00127:
+    Ldfld          F0093  # CSProtocol.COMDT_PREMADE_PUBLIC_INFO Assets.Scripts.GameSystem.TeamInfo::TeamUpPublicInfo
+L00128:
+    Ldfld          F0096  # System.UInt32 CSProtocol.COMDT_PREMADE_PUBLIC_INFO::dwPrefixID
+L00129:
+    Ldc_I4         0
+L00130:
+    Ldloc          4
+L00131:
+    CallExtern     E0222 argc=3  # System.String Assets.Scripts.GameSystem.CTeamUpSystem::GetTeamUpFullNickName(System.UInt32, System.UInt32, System.String)
+L00132:
+    Stloc          4
+L00133:
+    Br             L00143
+L00134:
+    Ldloc          0
+L00135:
+    Ldfld          F0093  # CSProtocol.COMDT_PREMADE_PUBLIC_INFO Assets.Scripts.GameSystem.TeamInfo::TeamUpPublicInfo
+L00136:
+    Ldfld          F0096  # System.UInt32 CSProtocol.COMDT_PREMADE_PUBLIC_INFO::dwPrefixID
+L00137:
+    Ldarg          2
+L00138:
+    Ldfld          F0092  # CSProtocol.COMDT_PREMADE_PRIVATE_INFO Assets.Scripts.GameSystem.TeamMember::TeamUpPrivateInfo
+L00139:
+    Ldfld          F0094  # System.UInt32 CSProtocol.COMDT_PREMADE_PRIVATE_INFO::dwPostfixID
+L00140:
+    Ldloc          4
+L00141:
+    CallExtern     E0222 argc=3  # System.String Assets.Scripts.GameSystem.CTeamUpSystem::GetTeamUpFullNickName(System.UInt32, System.UInt32, System.String)
+L00142:
+    Stloc          4
+L00143:
+    Ldloc          1
+L00144:
+    Brfalse        L00164
+L00145:
+    Ldarg          0
+L00146:
+    Ldloc          0
+L00147:
+    Ldfld          F0093  # CSProtocol.COMDT_PREMADE_PUBLIC_INFO Assets.Scripts.GameSystem.TeamInfo::TeamUpPublicInfo
+L00148:
+    Ldfld          F0096  # System.UInt32 CSProtocol.COMDT_PREMADE_PUBLIC_INFO::dwPrefixID
+L00149:
+    Stfld          F0097  # System.UInt32 Assets.Scripts.GameSystem.MatchingTeamPlayerView::m_LastdwPrefixID
+L00150:
+    Ldarg          0
+L00151:
+    Ldarg          2
+L00152:
+    Ldfld          F0092  # CSProtocol.COMDT_PREMADE_PRIVATE_INFO Assets.Scripts.GameSystem.TeamMember::TeamUpPrivateInfo
+L00153:
+    Ldfld          F0094  # System.UInt32 CSProtocol.COMDT_PREMADE_PRIVATE_INFO::dwPostfixID
+L00154:
+    Stfld          F0098  # System.UInt32 Assets.Scripts.GameSystem.MatchingTeamPlayerView::m_LastdwPostfixID
+L00155:
+    Br             L00164
+L00156:
+    Ldloc          1
+L00157:
+    Brfalse        L00164
+L00158:
+    Ldarg          0
+L00159:
+    Ldc_I4         0
+L00160:
+    Stfld          F0097  # System.UInt32 Assets.Scripts.GameSystem.MatchingTeamPlayerView::m_LastdwPrefixID
+L00161:
+    Ldarg          0
+L00162:
+    Ldc_I4         0
+L00163:
+    Stfld          F0098  # System.UInt32 Assets.Scripts.GameSystem.MatchingTeamPlayerView::m_LastdwPostfixID
+L00164:
+    Ldloc          3
+L00165:
+    Brfalse        L00178
+L00166:
+    Ldloc          4
+L00167:
+    CallExtern     E0208 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00168:
+    Brtrue         L00171
+L00169:
+    Ldloc          4
+L00170:
+    Br             L00173
+L00171:
+    Ldarg          2
+L00172:
+    Ldfld          F0095  # System.String Assets.Scripts.GameSystem.TeamMember::MemberName
+L00173:
+    Stloc          4
+L00174:
+    Ldstr          S00073  # "<color=#bbc9fe>{0}</color>"
+L00175:
+    Ldloc          4
+L00176:
+    CallExtern     E0223 argc=2  # System.String System.String::Format(System.String, System.Object)
+L00177:
+    Stloc          4
+L00178:
+    Ldarg          0
+L00179:
+    Ldfld          F0099  # Text3 Assets.Scripts.GameSystem.MatchingTeamPlayerView::txtPlayerName
+L00180:
+    Ldloc          4
+L00181:
+    CallExtern     E0208 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00182:
+    Brtrue         L00185
+L00183:
+    Ldloc          4
+L00184:
+    Br             L00187
+L00185:
+    Ldarg          2
+L00186:
+    Ldfld          F0095  # System.String Assets.Scripts.GameSystem.TeamMember::MemberName
+L00187:
+    CallExtern     E0224 argc=2  # System.Void UnityEngine.UI.Text::set_text(System.String)
+L00188:
+    Ldarg          0
+L00189:
+    Ldarg          2
+L00190:
+    CallExtern     E0225 argc=2  # System.Void Assets.Scripts.GameSystem.MatchingTeamPlayerView::SetPlayerNameColor(Assets.Scripts.GameSystem.TeamMember)
+L00191:
+    Ldarg          0
+L00192:
+    Ldfld          F0100  # UnityEngine.GameObject Assets.Scripts.GameSystem.MatchingTeamPlayerView::addFriend
+L00193:
+    Ldnull         0
+L00194:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00195:
+    Brfalse        L00235
+L00196:
+    Ldloc          3
+L00197:
+    Brtrue         L00202
+L00198:
+    Ldloc          1
+L00199:
+    Ldc_I4         0
+L00200:
+    Ceq            0
+L00201:
+    Br             L00203
+L00202:
+    Ldc_I4         0
+L00203:
+    Stloc          10
+L00204:
+    Ldarg          0
+L00205:
+    Ldfld          F0100  # UnityEngine.GameObject Assets.Scripts.GameSystem.MatchingTeamPlayerView::addFriend
+L00206:
+    Ldloc          10
+L00207:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00208:
+    Ldarg          0
+L00209:
+    Ldfld          F0100  # UnityEngine.GameObject Assets.Scripts.GameSystem.MatchingTeamPlayerView::addFriend
+L00210:
+    CallExtern     E0226 argc=1  # Assets.Scripts.UI.OLDSYS_CUIMiniEventScript UnityEngine.GameObject::GetComponent()
+L00211:
+    Stloc          11
+L00212:
+    Ldnull         0
+L00213:
+    Ldloc          11
+L00214:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00215:
+    Brfalse        L00235
+L00216:
+    Ldloc          10
+L00217:
+    Brfalse        L00235
+L00218:
+    Ldloca         12
+L00219:
+    Initobj        T0112  # Assets.Scripts.UI.stUIEventParams, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00220:
+    Ldloca         12
+L00221:
+    Ldarg          2
+L00222:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00223:
+    Ldfld          F0090  # System.UInt64 Assets.Scripts.GameSystem.PlayerUniqueID::ullUid
+L00224:
+    Stfld          F0101  # System.UInt64 Assets.Scripts.UI.stUIEventParams::commonUInt64Param1
+L00225:
+    Ldloca         12
+L00226:
+    Ldarg          2
+L00227:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00228:
+    Ldfld          F0091  # System.Int32 Assets.Scripts.GameSystem.PlayerUniqueID::iLogicWorldId
+L00229:
+    Stfld          F0102  # System.UInt32 Assets.Scripts.UI.stUIEventParams::commonUInt32Param1
+L00230:
+    Ldloc          11
+L00231:
+    Ldc_I4         1
+L00232:
+    Ldc_I4         319
+L00233:
+    Ldloc          12
+L00234:
+    CallExtern     E0227 argc=4  # System.Void Assets.Scripts.UI.OLDSYS_CUIMiniEventScript::SetUIEvent(Assets.Scripts.UI.OLDSYS_enUIEventType, Assets.Scripts.UI.OLDSYS_enUIEventID, Assets.Scripts.UI.stUIEventParams)
+L00235:
+    Ldarg          0
+L00236:
+    Ldfld          F0103  # Assets.Scripts.GameSystem.HeadSetter Assets.Scripts.GameSystem.MatchingTeamPlayerView::Head
+L00237:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00238:
+    CallExtern     E0228 argc=1  # Assets.Scripts.UI.OLDSYS_CUIEventScript UnityEngine.GameObject::GetComponent()
+L00239:
+    Stloc          5
+L00240:
+    Ldloc          1
+L00241:
+    Brfalse        L00293
+L00242:
+    Call           M00022 argc=0  # Helper
+L00243:
+    Brtrue         L00473
+L00244:
+    CallExtern     E0229 argc=0  # Assets.Scripts.GameSystem.CRoleInfoManager Singleton`1<Assets.Scripts.GameSystem.CRoleInfoManager>::GetInstance()
+L00245:
+    CallExtern     E0042 argc=1  # Assets.Scripts.GameSystem.CRoleInfo Assets.Scripts.GameSystem.CRoleInfoManager::GetMasterRoleInfo()
+L00246:
+    Stloc          13
+L00247:
+    Ldloc          13
+L00248:
+    Brfalse        L00288
+L00249:
+    Ldnull         0
+L00250:
+    Stloc          14
+L00251:
+    Ldarg          2
+L00252:
+    Ldfld          F0092  # CSProtocol.COMDT_PREMADE_PRIVATE_INFO Assets.Scripts.GameSystem.TeamMember::TeamUpPrivateInfo
+L00253:
+    Brfalse        L00278
+L00254:
+    Ldarg          2
+L00255:
+    Ldfld          F0092  # CSProtocol.COMDT_PREMADE_PRIVATE_INFO Assets.Scripts.GameSystem.TeamMember::TeamUpPrivateInfo
+L00256:
+    Ldfld          F0105  # System.UInt32 CSProtocol.COMDT_PREMADE_PRIVATE_INFO::dwHeadID
+L00257:
+    Ldc_I4         1
+L00258:
+    CallExtern     E0230 argc=2  # System.String Assets.Scripts.GameSystem.CTeamUpSystem::GetTeamUpHeadIconPathByID(System.UInt32, System.Boolean)
+L00259:
+    Stloc          14
+L00260:
+    Ldloc          14
+L00261:
+    Brfalse        L00278
+L00262:
+    Ldarg          0
+L00263:
+    Ldfld          F0106  # System.String Assets.Scripts.GameSystem.MatchingTeamPlayerView::m_lastHeadUrl
+L00264:
+    Brfalse        L00270
+L00265:
+    Ldarg          0
+L00266:
+    Ldfld          F0106  # System.String Assets.Scripts.GameSystem.MatchingTeamPlayerView::m_lastHeadUrl
+L00267:
+    Ldloc          14
+L00268:
+    CallExtern     E0231 argc=2  # System.Boolean System.String::Equals(System.String)
+L00269:
+    Brtrue         L00278
+L00270:
+    Ldarg          0
+L00271:
+    Ldfld          F0107  # UnityEngine.GameObject Assets.Scripts.GameSystem.MatchingTeamPlayerView::CustomHeadEffect
+L00272:
+    Ldc_I4         0
+L00273:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00274:
+    Ldarg          0
+L00275:
+    Ldfld          F0107  # UnityEngine.GameObject Assets.Scripts.GameSystem.MatchingTeamPlayerView::CustomHeadEffect
+L00276:
+    Ldc_I4         1
+L00277:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00278:
+    Ldarg          0
+L00279:
+    Ldloc          14
+L00280:
+    Stfld          F0106  # System.String Assets.Scripts.GameSystem.MatchingTeamPlayerView::m_lastHeadUrl
+L00281:
+    Ldarg          0
+L00282:
+    Ldfld          F0103  # Assets.Scripts.GameSystem.HeadSetter Assets.Scripts.GameSystem.MatchingTeamPlayerView::Head
+L00283:
+    Ldloc          13
+L00284:
+    Ldarg          0
+L00285:
+    Ldfld          F0106  # System.String Assets.Scripts.GameSystem.MatchingTeamPlayerView::m_lastHeadUrl
+L00286:
+    CallExtern     E0232 argc=3  # System.Void Assets.Scripts.GameSystem.HeadSetter::SetHead(Assets.Scripts.GameSystem.CRoleInfo, System.String)
+L00287:
+    Br             L00473
+L00288:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00289:
+    Ldstr          S00074  # "Master Role info is NULL!!!"
+L00290:
+    CallExtern     E0053 argc=2  # System.Boolean bq.log::error(System.String)
+L00291:
+    Pop            0
+L00292:
+    Br             L00473
+L00293:
+    Ldarg          2
+L00294:
+    Ldfld          F0108  # System.String Assets.Scripts.GameSystem.TeamMember::HeadIcon
+L00295:
+    Stloc          15
+L00296:
+    Ldarg          2
+L00297:
+    Ldfld          F0109  # System.UInt32 Assets.Scripts.GameSystem.TeamMember::HeadFrameId
+L00298:
+    Stloc          16
+L00299:
+    Ldarg          2
+L00300:
+    Ldfld          F0110  # System.UInt32 Assets.Scripts.GameSystem.TeamMember::HeadPendantId
+L00301:
+    Stloc          17
+L00302:
+    Ldarg          2
+L00303:
+    Ldfld          F0111  # System.Int32 Assets.Scripts.GameSystem.TeamMember::SwitchHeadPendant
+L00304:
+    Stloc          18
+L00305:
+    CallExtern     E0214 argc=0  # Assets.Scripts.GameSystem.IFriendController Assets.Scripts.GameSystem.UISys::get_CFriendController()
+L00306:
+    CallExtern     E0215 argc=1  # Assets.Scripts.GameSystem.IFriendModel Assets.Scripts.GameSystem.IFriendController::get_model()
+L00307:
+    Ldarg          2
+L00308:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00309:
+    Ldfld          F0090  # System.UInt64 Assets.Scripts.GameSystem.PlayerUniqueID::ullUid
+L00310:
+    Ldarg          2
+L00311:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00312:
+    Ldfld          F0091  # System.Int32 Assets.Scripts.GameSystem.PlayerUniqueID::iLogicWorldId
+L00313:
+    CallExtern     E0233 argc=3  # System.Boolean Assets.Scripts.GameSystem.IFriendModel::IsGameFriend(System.UInt64, System.UInt32)
+L00314:
+    Stloc          19
+L00315:
+    CallExtern     E0214 argc=0  # Assets.Scripts.GameSystem.IFriendController Assets.Scripts.GameSystem.UISys::get_CFriendController()
+L00316:
+    CallExtern     E0215 argc=1  # Assets.Scripts.GameSystem.IFriendModel Assets.Scripts.GameSystem.IFriendController::get_model()
+L00317:
+    Ldarg          2
+L00318:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00319:
+    Ldfld          F0090  # System.UInt64 Assets.Scripts.GameSystem.PlayerUniqueID::ullUid
+L00320:
+    Ldarg          2
+L00321:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00322:
+    Ldfld          F0091  # System.Int32 Assets.Scripts.GameSystem.PlayerUniqueID::iLogicWorldId
+L00323:
+    Ldloc          19
+L00324:
+    Brtrue         L00327
+L00325:
+    Ldc_I4         6
+L00326:
+    Br             L00328
+L00327:
+    Ldc_I4         1
+L00328:
+    CallExtern     E0234 argc=4  # CSProtocol.COMDT_FRIEND_INFO Assets.Scripts.GameSystem.IFriendModel::getFriendByUidAndLogicWorldID(System.UInt64, System.UInt32, Assets.Scripts.GameSystem.FriendType)
+L00329:
+    Stloc          20
+L00330:
+    Ldloc          20
+L00331:
+    Brfalse        L00336
+L00332:
+    Ldloc          20
+L00333:
+    Ldflda         F0112  # System.Byte[] CSProtocol.COMDT_FRIEND_INFO::szHeadUrl
+L00334:
+    CallExtern     E0235 argc=1  # System.String StringHelper::UTF8BytesToString(System.Byte[]&)
+L00335:
+    Stloc          15
+L00336:
+    Ldarg          2
+L00337:
+    Ldfld          F0092  # CSProtocol.COMDT_PREMADE_PRIVATE_INFO Assets.Scripts.GameSystem.TeamMember::TeamUpPrivateInfo
+L00338:
+    Brfalse        L00367
+L00339:
+    Ldarg          2
+L00340:
+    Ldfld          F0092  # CSProtocol.COMDT_PREMADE_PRIVATE_INFO Assets.Scripts.GameSystem.TeamMember::TeamUpPrivateInfo
+L00341:
+    Ldfld          F0105  # System.UInt32 CSProtocol.COMDT_PREMADE_PRIVATE_INFO::dwHeadID
+L00342:
+    Ldc_I4         1
+L00343:
+    CallExtern     E0230 argc=2  # System.String Assets.Scripts.GameSystem.CTeamUpSystem::GetTeamUpHeadIconPathByID(System.UInt32, System.Boolean)
+L00344:
+    Stloc          23
+L00345:
+    Ldloc          23
+L00346:
+    Brfalse        L00349
+L00347:
+    Ldloc          23
+L00348:
+    Stloc          15
+L00349:
+    Ldloc          23
+L00350:
+    Brfalse        L00367
+L00351:
+    Ldarg          0
+L00352:
+    Ldfld          F0106  # System.String Assets.Scripts.GameSystem.MatchingTeamPlayerView::m_lastHeadUrl
+L00353:
+    Brfalse        L00359
+L00354:
+    Ldarg          0
+L00355:
+    Ldfld          F0106  # System.String Assets.Scripts.GameSystem.MatchingTeamPlayerView::m_lastHeadUrl
+L00356:
+    Ldloc          23
+L00357:
+    CallExtern     E0231 argc=2  # System.Boolean System.String::Equals(System.String)
+L00358:
+    Brtrue         L00367
+L00359:
+    Ldarg          0
+L00360:
+    Ldfld          F0107  # UnityEngine.GameObject Assets.Scripts.GameSystem.MatchingTeamPlayerView::CustomHeadEffect
+L00361:
+    Ldc_I4         0
+L00362:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00363:
+    Ldarg          0
+L00364:
+    Ldfld          F0107  # UnityEngine.GameObject Assets.Scripts.GameSystem.MatchingTeamPlayerView::CustomHeadEffect
+L00365:
+    Ldc_I4         1
+L00366:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00367:
+    Ldarg          0
+L00368:
+    Ldloc          15
+L00369:
+    Stfld          F0106  # System.String Assets.Scripts.GameSystem.MatchingTeamPlayerView::m_lastHeadUrl
+L00370:
+    Ldc_I4         0
+L00371:
+    Stloc          21
+L00372:
+    CallExtern     E0214 argc=0  # Assets.Scripts.GameSystem.IFriendController Assets.Scripts.GameSystem.UISys::get_CFriendController()
+L00373:
+    CallExtern     E0215 argc=1  # Assets.Scripts.GameSystem.IFriendModel Assets.Scripts.GameSystem.IFriendController::get_model()
+L00374:
+    Ldarg          2
+L00375:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00376:
+    Ldfld          F0090  # System.UInt64 Assets.Scripts.GameSystem.PlayerUniqueID::ullUid
+L00377:
+    Ldarg          2
+L00378:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00379:
+    Ldfld          F0091  # System.Int32 Assets.Scripts.GameSystem.PlayerUniqueID::iLogicWorldId
+L00380:
+    CallExtern     E0216 argc=3  # System.Boolean Assets.Scripts.GameSystem.IFriendModel::IsFriend(System.UInt64, System.UInt32)
+L00381:
+    Brfalse        L00385
+L00382:
+    Ldarg          2
+L00383:
+    Ldfld          F0113  # System.UInt32 Assets.Scripts.GameSystem.TeamMember::GameVipLevel
+L00384:
+    Stloc          21
+L00385:
+    Ldarg          0
+L00386:
+    Ldfld          F0103  # Assets.Scripts.GameSystem.HeadSetter Assets.Scripts.GameSystem.MatchingTeamPlayerView::Head
+L00387:
+    Ldarg          0
+L00388:
+    Ldfld          F0106  # System.String Assets.Scripts.GameSystem.MatchingTeamPlayerView::m_lastHeadUrl
+L00389:
+    Ldloc          16
+L00390:
+    Ldloc          17
+L00391:
+    Ldloc          21
+L00392:
+    Ldloc          18
+L00393:
+    CallExtern     E0236 argc=6  # System.Void Assets.Scripts.GameSystem.HeadSetter::SetHead(System.String, System.UInt32, System.UInt32, System.UInt32, System.Int32)
+L00394:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00395:
+    Ldstr          S00075  # "CurrentMatchingMapType：{0}"
+L00396:
+    CallExtern     E0237 argc=0  # Assets.Scripts.GameSystem.CMatchingSystem Singleton`1<Assets.Scripts.GameSystem.CMatchingSystem>::GetInstance()
+L00397:
+    CallExtern     E0238 argc=1  # CSProtocol.COM_BATTLE_MAP_TYPE Assets.Scripts.GameSystem.CMatchingSystem::get_CurrentMatchingMapType()
+L00398:
+    CallExtern     E0008 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00399:
+    CallExtern     E0044 argc=3  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper)
+L00400:
+    Pop            0
+L00401:
+    CallExtern     E0239 argc=0  # Assets.Scripts.GameSystem.CMatchingSystem Singleton`1<Assets.Scripts.GameSystem.CMatchingSystem>::GetInstance()
+L00402:
+    CallExtern     E0238 argc=1  # CSProtocol.COM_BATTLE_MAP_TYPE Assets.Scripts.GameSystem.CMatchingSystem::get_CurrentMatchingMapType()
+L00403:
+    Ldc_I4         8
+L00404:
+    Ceq            0
+L00405:
+    Stloc          22
+L00406:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00407:
+    Ldstr          S00076  # "isPlentyMode = {0}"
+L00408:
+    Ldloc          22
+L00409:
+    CallExtern     E0006 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Boolean)
+L00410:
+    CallExtern     E0044 argc=3  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper)
+L00411:
+    Pop            0
+L00412:
+    Ldloc          5
+L00413:
+    Ldnull         0
+L00414:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00415:
+    Brfalse        L00473
+L00416:
+    Ldloc          22
+L00417:
+    Brtrue         L00473
+L00418:
+    Ldloc          5
+L00419:
+    Ldc_I4         0
+L00420:
+    CallExtern     E0240 argc=2  # System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+L00421:
+    Ldloc          5
+L00422:
+    Ldc_I4         1
+L00423:
+    CallExtern     E0240 argc=2  # System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+L00424:
+    Ldloca         24
+L00425:
+    Initobj        T0112  # Assets.Scripts.UI.stUIEventParams, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00426:
+    Ldloca         24
+L00427:
+    Ldarg          2
+L00428:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00429:
+    Ldfld          F0090  # System.UInt64 Assets.Scripts.GameSystem.PlayerUniqueID::ullUid
+L00430:
+    Stfld          F0101  # System.UInt64 Assets.Scripts.UI.stUIEventParams::commonUInt64Param1
+L00431:
+    Ldloca         24
+L00432:
+    Ldarg          2
+L00433:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00434:
+    Ldfld          F0091  # System.Int32 Assets.Scripts.GameSystem.PlayerUniqueID::iLogicWorldId
+L00435:
+    Stfld          F0102  # System.UInt32 Assets.Scripts.UI.stUIEventParams::commonUInt32Param1
+L00436:
+    Ldloc          5
+L00437:
+    Ldc_I4         2
+L00438:
+    Ldc_I4         33405
+L00439:
+    Ldloc          24
+L00440:
+    CallExtern     E0241 argc=4  # System.Void Assets.Scripts.UI.OLDSYS_CUIEventScript::SetUIEvent(Assets.Scripts.UI.OLDSYS_enUIEventType, Assets.Scripts.UI.OLDSYS_enUIEventID, Assets.Scripts.UI.stUIEventParams)
+L00441:
+    Ldloc          5
+L00442:
+    Ldc_I4         3
+L00443:
+    Ldc_I4         33403
+L00444:
+    CallExtern     E0242 argc=3  # System.Void Assets.Scripts.UI.OLDSYS_CUIEventScript::SetUIEvent(Assets.Scripts.UI.OLDSYS_enUIEventType, Assets.Scripts.UI.OLDSYS_enUIEventID)
+L00445:
+    Ldloc          5
+L00446:
+    Ldc_I4         4
+L00447:
+    Ldc_I4         33404
+L00448:
+    CallExtern     E0242 argc=3  # System.Void Assets.Scripts.UI.OLDSYS_CUIEventScript::SetUIEvent(Assets.Scripts.UI.OLDSYS_enUIEventType, Assets.Scripts.UI.OLDSYS_enUIEventID)
+L00449:
+    Ldarg          0
+L00450:
+    Ldfld          F0114  # Assets.Scripts.UI.OLDSYS_CUIEventScript Assets.Scripts.GameSystem.MatchingTeamPlayerView::btnShow
+L00451:
+    Ldc_I4         0
+L00452:
+    CallExtern     E0240 argc=2  # System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+L00453:
+    Ldarg          0
+L00454:
+    Ldfld          F0114  # Assets.Scripts.UI.OLDSYS_CUIEventScript Assets.Scripts.GameSystem.MatchingTeamPlayerView::btnShow
+L00455:
+    Ldc_I4         1
+L00456:
+    CallExtern     E0240 argc=2  # System.Void UnityEngine.Behaviour::set_enabled(System.Boolean)
+L00457:
+    Ldarg          0
+L00458:
+    Ldfld          F0114  # Assets.Scripts.UI.OLDSYS_CUIEventScript Assets.Scripts.GameSystem.MatchingTeamPlayerView::btnShow
+L00459:
+    Ldc_I4         2
+L00460:
+    Ldc_I4         33405
+L00461:
+    Ldloc          24
+L00462:
+    CallExtern     E0241 argc=4  # System.Void Assets.Scripts.UI.OLDSYS_CUIEventScript::SetUIEvent(Assets.Scripts.UI.OLDSYS_enUIEventType, Assets.Scripts.UI.OLDSYS_enUIEventID, Assets.Scripts.UI.stUIEventParams)
+L00463:
+    Ldarg          0
+L00464:
+    Ldfld          F0114  # Assets.Scripts.UI.OLDSYS_CUIEventScript Assets.Scripts.GameSystem.MatchingTeamPlayerView::btnShow
+L00465:
+    Ldc_I4         3
+L00466:
+    Ldc_I4         33403
+L00467:
+    CallExtern     E0242 argc=3  # System.Void Assets.Scripts.UI.OLDSYS_CUIEventScript::SetUIEvent(Assets.Scripts.UI.OLDSYS_enUIEventType, Assets.Scripts.UI.OLDSYS_enUIEventID)
+L00468:
+    Ldarg          0
+L00469:
+    Ldfld          F0114  # Assets.Scripts.UI.OLDSYS_CUIEventScript Assets.Scripts.GameSystem.MatchingTeamPlayerView::btnShow
+L00470:
+    Ldc_I4         4
+L00471:
+    Ldc_I4         33404
+L00472:
+    CallExtern     E0242 argc=3  # System.Void Assets.Scripts.UI.OLDSYS_CUIEventScript::SetUIEvent(Assets.Scripts.UI.OLDSYS_enUIEventType, Assets.Scripts.UI.OLDSYS_enUIEventID)
+L00473:
+    Ldloc          5
+L00474:
+    Ldnull         0
+L00475:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00476:
+    Brfalse        L00496
+L00477:
+    Ldloc          5
+L00478:
+    Ldc_I4         468
+L00479:
+    Stfld          F0115  # Assets.Scripts.UI.OLDSYS_enUIEventID Assets.Scripts.UI.OLDSYS_CUIEventScript::m_onClickEventID
+L00480:
+    Ldloc          5
+L00481:
+    Ldflda         F0116  # Assets.Scripts.UI.stUIEventParams Assets.Scripts.UI.OLDSYS_CUIEventScript::m_onClickEventParams
+L00482:
+    Ldarg          2
+L00483:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00484:
+    Ldfld          F0090  # System.UInt64 Assets.Scripts.GameSystem.PlayerUniqueID::ullUid
+L00485:
+    Stfld          F0101  # System.UInt64 Assets.Scripts.UI.stUIEventParams::commonUInt64Param1
+L00486:
+    Ldloc          5
+L00487:
+    Ldflda         F0116  # Assets.Scripts.UI.stUIEventParams Assets.Scripts.UI.OLDSYS_CUIEventScript::m_onClickEventParams
+L00488:
+    Ldarg          2
+L00489:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00490:
+    Ldfld          F0091  # System.Int32 Assets.Scripts.GameSystem.PlayerUniqueID::iLogicWorldId
+L00491:
+    Stfld          F0117  # System.Int32 Assets.Scripts.UI.stUIEventParams::tag2
+L00492:
+    Ldloc          5
+L00493:
+    Ldflda         F0116  # Assets.Scripts.UI.stUIEventParams Assets.Scripts.UI.OLDSYS_CUIEventScript::m_onClickEventParams
+L00494:
+    Ldarg          1
+L00495:
+    Stfld          F0118  # System.Int32 Assets.Scripts.UI.stUIEventParams::tag3
+L00496:
+    Ldarg          2
+L00497:
+    Ldfld          F0119  # System.Int32 Assets.Scripts.GameSystem.TeamMember::IntimacyFriendType
+L00498:
+    Ldc_I4         0
+L00499:
+    Ble            L00580
+L00500:
+    Ldarg          0
+L00501:
+    Ldfld          F0120  # UnityEngine.UI.Image Assets.Scripts.GameSystem.MatchingTeamPlayerView::imgFriendRelationIcon
+L00502:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00503:
+    Ldc_I4         1
+L00504:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00505:
+    CallExtern     E0098 argc=0  # ResCore.DLC.DLCDownloaderMgrImp ResCore.DLC.DLCDownloaderMgrImp::get_instance()
+L00506:
+    Ldsfld         F0121  # System.String Assets.Scripts.GameSystem.DLCUtils::FriendRelation
+L00507:
+    Ldc_I4         0
+L00508:
+    CallExtern     E0099 argc=3  # System.Boolean Assets.Scripts.GameSystem.DLCDowloanderMgrExten::IsTypedDLCDownload(ResCore.DLC.DLCDownloaderMgr, System.String, System.Int32)
+L00509:
+    Stloc          25
+L00510:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00511:
+    Ldstr          S00077  # "sundy:亲密显示UI变化, ullUid={0}, IntimacyFriendType={1}, IntimacyFriendShowLevel={2},download={3},name={4}"
+L00512:
+    Ldarg          2
+L00513:
+    Ldfld          F0089  # Assets.Scripts.GameSystem.PlayerUniqueID Assets.Scripts.GameSystem.TeamMember::uID
+L00514:
+    Ldfld          F0090  # System.UInt64 Assets.Scripts.GameSystem.PlayerUniqueID::ullUid
+L00515:
+    CallExtern     E0243 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.UInt64)
+L00516:
+    Ldarg          2
+L00517:
+    Ldfld          F0119  # System.Int32 Assets.Scripts.GameSystem.TeamMember::IntimacyFriendType
+L00518:
+    CallExtern     E0008 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00519:
+    Ldarg          2
+L00520:
+    Ldfld          F0122  # System.UInt32 Assets.Scripts.GameSystem.TeamMember::IntimacyFriendShowLevel
+L00521:
+    CallExtern     E0244 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.UInt32)
+L00522:
+    Ldloc          25
+L00523:
+    CallExtern     E0006 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Boolean)
+L00524:
+    Ldarg          2
+L00525:
+    Ldfld          F0095  # System.String Assets.Scripts.GameSystem.TeamMember::MemberName
+L00526:
+    CallExtern     E0207 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.String)
+L00527:
+    CallExtern     E0245 argc=7  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper, bq.impl.param_wrapper)
+L00528:
+    Pop            0
+L00529:
+    Ldloc          25
+L00530:
+    Brfalse        L00549
+L00531:
+    Ldarg          0
+L00532:
+    Ldfld          F0123  # UnityEngine.UI.Image Assets.Scripts.GameSystem.MatchingTeamPlayerView::imgFriendRelationLevelBg
+L00533:
+    Ldc_I4         1
+L00534:
+    CallExtern     E0180 argc=2  # System.Void ComponentExt::CustomSetActive(UnityEngine.Component, System.Boolean)
+L00535:
+    Ldarg          0
+L00536:
+    Ldfld          F0123  # UnityEngine.UI.Image Assets.Scripts.GameSystem.MatchingTeamPlayerView::imgFriendRelationLevelBg
+L00537:
+    Ldarg          2
+L00538:
+    Ldfld          F0119  # System.Int32 Assets.Scripts.GameSystem.TeamMember::IntimacyFriendType
+L00539:
+    CallExtern     E0246 argc=2  # System.Void Assets.Scripts.GameSystem.CUICommonSystem::SethRelationLevelBg(UnityEngine.UI.Image, System.Int32)
+L00540:
+    Ldarg          0
+L00541:
+    Ldfld          F0120  # UnityEngine.UI.Image Assets.Scripts.GameSystem.MatchingTeamPlayerView::imgFriendRelationIcon
+L00542:
+    Ldarg          2
+L00543:
+    Ldfld          F0119  # System.Int32 Assets.Scripts.GameSystem.TeamMember::IntimacyFriendType
+L00544:
+    Ldarg          2
+L00545:
+    Ldfld          F0122  # System.UInt32 Assets.Scripts.GameSystem.TeamMember::IntimacyFriendShowLevel
+L00546:
+    Ldc_I4         1
+L00547:
+    CallExtern     E0247 argc=4  # System.Void Assets.Scripts.GameSystem.CUICommonSystem::SetRelationIconByType(UnityEngine.UI.Image, System.Int32, System.UInt32, System.Boolean)
+L00548:
+    Br             L00560
+L00549:
+    Ldarg          0
+L00550:
+    Ldfld          F0123  # UnityEngine.UI.Image Assets.Scripts.GameSystem.MatchingTeamPlayerView::imgFriendRelationLevelBg
+L00551:
+    Ldc_I4         0
+L00552:
+    CallExtern     E0180 argc=2  # System.Void ComponentExt::CustomSetActive(UnityEngine.Component, System.Boolean)
+L00553:
+    Ldarg          0
+L00554:
+    Ldfld          F0120  # UnityEngine.UI.Image Assets.Scripts.GameSystem.MatchingTeamPlayerView::imgFriendRelationIcon
+L00555:
+    Ldarg          2
+L00556:
+    Ldfld          F0119  # System.Int32 Assets.Scripts.GameSystem.TeamMember::IntimacyFriendType
+L00557:
+    Ldc_I4         1
+L00558:
+    Ldc_I4         1
+L00559:
+    CallExtern     E0247 argc=4  # System.Void Assets.Scripts.GameSystem.CUICommonSystem::SetRelationIconByType(UnityEngine.UI.Image, System.Int32, System.UInt32, System.Boolean)
+L00560:
+    Ldarg          2
+L00561:
+    Ldfld          F0122  # System.UInt32 Assets.Scripts.GameSystem.TeamMember::IntimacyFriendShowLevel
+L00562:
+    Ldc_I4         1
+L00563:
+    Blt_Un         L00571
+L00564:
+    Ldarg          0
+L00565:
+    Ldfld          F0124  # Text2 Assets.Scripts.GameSystem.MatchingTeamPlayerView::txtFriendRelationLevel
+L00566:
+    Ldarg          2
+L00567:
+    Ldflda         F0122  # System.UInt32 Assets.Scripts.GameSystem.TeamMember::IntimacyFriendShowLevel
+L00568:
+    CallExtern     E0248 argc=1  # System.String System.UInt32::ToString()
+L00569:
+    CallExtern     E0224 argc=2  # System.Void UnityEngine.UI.Text::set_text(System.String)
+L00570:
+    Br             L00585
+L00571:
+    Ldarg          0
+L00572:
+    Ldfld          F0124  # Text2 Assets.Scripts.GameSystem.MatchingTeamPlayerView::txtFriendRelationLevel
+L00573:
+    Ldstr          S00030  # ""
+L00574:
+    CallExtern     E0224 argc=2  # System.Void UnityEngine.UI.Text::set_text(System.String)
+L00575:
+    Ldarg          0
+L00576:
+    Ldfld          F0123  # UnityEngine.UI.Image Assets.Scripts.GameSystem.MatchingTeamPlayerView::imgFriendRelationLevelBg
+L00577:
+    Ldc_I4         0
+L00578:
+    CallExtern     E0180 argc=2  # System.Void ComponentExt::CustomSetActive(UnityEngine.Component, System.Boolean)
+L00579:
+    Br             L00585
+L00580:
+    Ldarg          0
+L00581:
+    Ldfld          F0120  # UnityEngine.UI.Image Assets.Scripts.GameSystem.MatchingTeamPlayerView::imgFriendRelationIcon
+L00582:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00583:
+    Ldc_I4         0
+L00584:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00585:
+    Ldarg          0
+L00586:
+    Ldarga         2
+L00587:
+    CallExtern     E0249 argc=2  # System.Void Assets.Scripts.GameSystem.MatchingTeamPlayerView::ShowMiniRaceCampIncon(Assets.Scripts.GameSystem.TeamMember&)
+L00588:
+    Ret            0
+L00589:
+.end

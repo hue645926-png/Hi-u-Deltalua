@@ -1,0 +1,563 @@
+# HeroSkin_4 · VM 13 · tên vai trò tổng hợp: MontgomeryMultiply64
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00013
+
+L00000:
+    StackSpace     locals=18 stack=5
+L00001:
+    Ldc_I4         66
+L00002:
+    Newarr         T0033  # System.UInt32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00003:
+    Stloc          0
+L00004:
+    Ldc_I4         0
+L00005:
+    Stloc          1
+L00006:
+    Br             L00167
+L00007:
+    Ldc_I4         0
+L00008:
+    Conv_I8        0
+L00009:
+    Stloc          2
+L00010:
+    Ldarg          0
+L00011:
+    Ldloc          1
+L00012:
+    Ldelem_U4      0
+L00013:
+    Conv_U8        0
+L00014:
+    Stloc          3
+L00015:
+    Ldc_I4         0
+L00016:
+    Stloc          4
+L00017:
+    Br             L00045
+L00018:
+    Ldloc          0
+L00019:
+    Ldloc          4
+L00020:
+    Ldelem_U4      0
+L00021:
+    Conv_U8        0
+L00022:
+    Ldloc          3
+L00023:
+    Ldarg          1
+L00024:
+    Ldloc          4
+L00025:
+    Ldelem_U4      0
+L00026:
+    Conv_U8        0
+L00027:
+    Mul            0
+L00028:
+    Add            0
+L00029:
+    Ldloc          2
+L00030:
+    Add            0
+L00031:
+    Stloc          5
+L00032:
+    Ldloc          0
+L00033:
+    Ldloc          4
+L00034:
+    Ldloc          5
+L00035:
+    Conv_U4        0
+L00036:
+    Stelem_I4      0
+L00037:
+    Ldloc          5
+L00038:
+    Ldc_I4         32
+L00039:
+    Shr_Un         0
+L00040:
+    Stloc          2
+L00041:
+    Ldloc          4
+L00042:
+    Ldc_I4         1
+L00043:
+    Add            0
+L00044:
+    Stloc          4
+L00045:
+    Ldloc          4
+L00046:
+    Ldc_I4         64
+L00047:
+    Clt            0
+L00048:
+    Stloc          17
+L00049:
+    Ldloc          17
+L00050:
+    Brtrue         L00018
+L00051:
+    Ldloc          0
+L00052:
+    Ldc_I4         64
+L00053:
+    Ldelem_U4      0
+L00054:
+    Conv_U8        0
+L00055:
+    Ldloc          2
+L00056:
+    Add            0
+L00057:
+    Stloc          6
+L00058:
+    Ldloc          0
+L00059:
+    Ldc_I4         64
+L00060:
+    Ldloc          6
+L00061:
+    Conv_U4        0
+L00062:
+    Stelem_I4      0
+L00063:
+    Ldloc          0
+L00064:
+    Ldc_I4         65
+L00065:
+    Ldloc          6
+L00066:
+    Ldc_I4         32
+L00067:
+    Shr_Un         0
+L00068:
+    Conv_U4        0
+L00069:
+    Stelem_I4      0
+L00070:
+    Ldloc          0
+L00071:
+    Ldc_I4         0
+L00072:
+    Ldelem_U4      0
+L00073:
+    Conv_U8        0
+L00074:
+    Ldarg          3
+L00075:
+    Conv_U8        0
+L00076:
+    Mul            0
+L00077:
+    Conv_U4        0
+L00078:
+    Stloc          7
+L00079:
+    Ldloc          0
+L00080:
+    Ldc_I4         0
+L00081:
+    Ldelem_U4      0
+L00082:
+    Conv_U8        0
+L00083:
+    Ldloc          7
+L00084:
+    Conv_U8        0
+L00085:
+    Ldarg          2
+L00086:
+    Ldc_I4         0
+L00087:
+    Ldelem_U4      0
+L00088:
+    Conv_U8        0
+L00089:
+    Mul            0
+L00090:
+    Add            0
+L00091:
+    Stloc          8
+L00092:
+    Ldloc          8
+L00093:
+    Ldc_I4         32
+L00094:
+    Shr_Un         0
+L00095:
+    Stloc          9
+L00096:
+    Ldc_I4         1
+L00097:
+    Stloc          4
+L00098:
+    Br             L00129
+L00099:
+    Ldloc          0
+L00100:
+    Ldloc          4
+L00101:
+    Ldelem_U4      0
+L00102:
+    Conv_U8        0
+L00103:
+    Ldloc          7
+L00104:
+    Conv_U8        0
+L00105:
+    Ldarg          2
+L00106:
+    Ldloc          4
+L00107:
+    Ldelem_U4      0
+L00108:
+    Conv_U8        0
+L00109:
+    Mul            0
+L00110:
+    Add            0
+L00111:
+    Ldloc          9
+L00112:
+    Add            0
+L00113:
+    Stloc          10
+L00114:
+    Ldloc          0
+L00115:
+    Ldloc          4
+L00116:
+    Ldc_I4         1
+L00117:
+    Sub            0
+L00118:
+    Ldloc          10
+L00119:
+    Conv_U4        0
+L00120:
+    Stelem_I4      0
+L00121:
+    Ldloc          10
+L00122:
+    Ldc_I4         32
+L00123:
+    Shr_Un         0
+L00124:
+    Stloc          9
+L00125:
+    Ldloc          4
+L00126:
+    Ldc_I4         1
+L00127:
+    Add            0
+L00128:
+    Stloc          4
+L00129:
+    Ldloc          4
+L00130:
+    Ldc_I4         64
+L00131:
+    Clt            0
+L00132:
+    Stloc          17
+L00133:
+    Ldloc          17
+L00134:
+    Brtrue         L00099
+L00135:
+    Ldloc          0
+L00136:
+    Ldc_I4         64
+L00137:
+    Ldelem_U4      0
+L00138:
+    Conv_U8        0
+L00139:
+    Ldloc          9
+L00140:
+    Add            0
+L00141:
+    Stloc          11
+L00142:
+    Ldloc          0
+L00143:
+    Ldc_I4         63
+L00144:
+    Ldloc          11
+L00145:
+    Conv_U4        0
+L00146:
+    Stelem_I4      0
+L00147:
+    Ldloc          0
+L00148:
+    Ldc_I4         64
+L00149:
+    Ldloc          0
+L00150:
+    Ldc_I4         65
+L00151:
+    Ldelem_U4      0
+L00152:
+    Conv_U8        0
+L00153:
+    Ldloc          11
+L00154:
+    Ldc_I4         32
+L00155:
+    Shr_Un         0
+L00156:
+    Add            0
+L00157:
+    Conv_U4        0
+L00158:
+    Stelem_I4      0
+L00159:
+    Ldloc          0
+L00160:
+    Ldc_I4         65
+L00161:
+    Ldc_I4         0
+L00162:
+    Stelem_I4      0
+L00163:
+    Ldloc          1
+L00164:
+    Ldc_I4         1
+L00165:
+    Add            0
+L00166:
+    Stloc          1
+L00167:
+    Ldloc          1
+L00168:
+    Ldc_I4         64
+L00169:
+    Clt            0
+L00170:
+    Stloc          17
+L00171:
+    Ldloc          17
+L00172:
+    Brtrue         L00007
+L00173:
+    Ldc_I4         64
+L00174:
+    Newarr         T0033  # System.UInt32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00175:
+    Stloc          12
+L00176:
+    Ldc_I4         0
+L00177:
+    Conv_I8        0
+L00178:
+    Stloc          13
+L00179:
+    Ldc_I4         0
+L00180:
+    Stloc          1
+L00181:
+    Br             L00227
+L00182:
+    Ldloc          0
+L00183:
+    Ldloc          1
+L00184:
+    Ldelem_U4      0
+L00185:
+    Conv_U8        0
+L00186:
+    Ldarg          2
+L00187:
+    Ldloc          1
+L00188:
+    Ldelem_U4      0
+L00189:
+    Conv_U8        0
+L00190:
+    Sub            0
+L00191:
+    Ldloc          13
+L00192:
+    Sub            0
+L00193:
+    Stloc          14
+L00194:
+    Ldloc          14
+L00195:
+    Ldc_I4         0
+L00196:
+    Conv_I8        0
+L00197:
+    Clt            0
+L00198:
+    Ldc_I4         0
+L00199:
+    Ceq            0
+L00200:
+    Stloc          17
+L00201:
+    Ldloc          17
+L00202:
+    Brtrue         L00215
+L00203:
+    Ldloc          12
+L00204:
+    Ldloc          1
+L00205:
+    Ldloc          14
+L00206:
+    Ldc_I8         bits=0x0000000100000000 arg=0  # Giá trị: 4294967296
+L00208:
+    Add            0
+L00209:
+    Conv_U4        0
+L00210:
+    Stelem_I4      0
+L00211:
+    Ldc_I4         1
+L00212:
+    Conv_I8        0
+L00213:
+    Stloc          13
+L00214:
+    Br             L00223
+L00215:
+    Ldloc          12
+L00216:
+    Ldloc          1
+L00217:
+    Ldloc          14
+L00218:
+    Conv_U4        0
+L00219:
+    Stelem_I4      0
+L00220:
+    Ldc_I4         0
+L00221:
+    Conv_I8        0
+L00222:
+    Stloc          13
+L00223:
+    Ldloc          1
+L00224:
+    Ldc_I4         1
+L00225:
+    Add            0
+L00226:
+    Stloc          1
+L00227:
+    Ldloc          1
+L00228:
+    Ldc_I4         64
+L00229:
+    Clt            0
+L00230:
+    Stloc          17
+L00231:
+    Ldloc          17
+L00232:
+    Brtrue         L00182
+L00233:
+    Ldloc          0
+L00234:
+    Ldc_I4         64
+L00235:
+    Ldelem_U4      0
+L00236:
+    Ldc_I4         0
+L00237:
+    Bgt_Un         L00245
+L00238:
+    Ldloc          13
+L00239:
+    Ldc_I4         0
+L00240:
+    Conv_I8        0
+L00241:
+    Ceq            0
+L00242:
+    Ldc_I4         0
+L00243:
+    Ceq            0
+L00244:
+    Br             L00246
+L00245:
+    Ldc_I4         0
+L00246:
+    Stloc          17
+L00247:
+    Ldloc          17
+L00248:
+    Brtrue         L00252
+L00249:
+    Ldloc          12
+L00250:
+    Stloc          16
+L00251:
+    Br             L00277
+L00252:
+    Ldc_I4         64
+L00253:
+    Newarr         T0033  # System.UInt32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00254:
+    Stloc          15
+L00255:
+    Ldc_I4         0
+L00256:
+    Stloc          1
+L00257:
+    Br             L00268
+L00258:
+    Ldloc          15
+L00259:
+    Ldloc          1
+L00260:
+    Ldloc          0
+L00261:
+    Ldloc          1
+L00262:
+    Ldelem_U4      0
+L00263:
+    Stelem_I4      0
+L00264:
+    Ldloc          1
+L00265:
+    Ldc_I4         1
+L00266:
+    Add            0
+L00267:
+    Stloc          1
+L00268:
+    Ldloc          1
+L00269:
+    Ldc_I4         64
+L00270:
+    Clt            0
+L00271:
+    Stloc          17
+L00272:
+    Ldloc          17
+L00273:
+    Brtrue         L00258
+L00274:
+    Ldloc          15
+L00275:
+    Stloc          16
+L00276:
+    Br             L00277
+L00277:
+    Ldloc          16
+L00278:
+    Ret            1
+L00279:
+.end

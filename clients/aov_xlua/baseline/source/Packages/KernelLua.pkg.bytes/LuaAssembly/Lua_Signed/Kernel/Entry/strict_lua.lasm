@@ -1,0 +1,256 @@
+.version	5.3
+
+.format	0
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.integer_format	8
+.float_format	8
+.endianness	LITTLE
+
+.op	0	loadnil
+.op	1	loadbool
+.op	2	tforcall
+.op	3	gettabup
+.op	4	call
+.op	5	getupval
+.op	6	setupval
+.op	7	settable
+.op	8	tforloop
+.op	9	setlist
+.op	10	newtable
+.op	11	return
+.op	12	closure
+.op	13	loadkx
+.op	14	loadk
+.op	15	eq
+.op	16	lt
+.op	17	le
+.op	18	move
+.op	19	gettable
+.op	20	jmp
+.op	21	concat
+.op	22	vararg
+.op	23	add
+.op	24	sub
+.op	25	mul
+.op	26	mod
+.op	27	pow
+.op	28	div
+.op	29	idiv
+.op	30	band
+.op	31	bor
+.op	32	bxor
+.op	33	shl
+.op	34	shr
+.op	35	unm
+.op	36	bnot
+.op	37	not
+.op	38	len
+.op	39	settabup
+.op	40	forloop
+.op	41	tailcall
+.op	42	testset
+.op	43	forprep
+.op	44	self
+.op	45	test
+.op	46	extraarg
+
+.function	main
+
+.source	"@Assets/Prefabs/Lua/Kernel/Entry/strict.lua"
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	8
+
+.local	"getinfo"	5	25
+.local	"error"	5	25
+.local	"rawset"	5	25
+.local	"rawget"	5	25
+.local	"mt"	8	25
+.local	"namewhat"	20	25
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"debug"
+.constant	k1	"getinfo"
+.constant	k2	"error"
+.constant	k3	"rawset"
+.constant	k4	"rawget"
+.constant	k5	"getmetatable"
+.constant	k6	"_G"
+.constant	k7	nil
+.constant	k8	"setmetatable"
+.constant	k9	"__declared"
+.constant	k10	"OriginalRequire"
+.constant	k11	true
+.constant	k12	"__newindex"
+.constant	k13	"__index"
+
+.line	9	gettabup      r0    u0    k0 ; k0 = "debug"
+.line	9	gettable      r0    r0    k1 ; k1 = "getinfo"
+.line	9	gettabup      r1    u0    k2 ; k2 = "error"
+.line	9	gettabup      r2    u0    k3 ; k3 = "rawset"
+.line	9	gettabup      r3    u0    k4 ; k4 = "rawget"
+.line	11	gettabup      r4    u0    k5 ; k5 = "getmetatable"
+.line	11	gettabup      r5    u0    k6 ; k6 = "_G"
+.line	11	call          r4     2     2
+.line	12	eq             0    r4    k7 ; k7 = nil
+.line	12	jmp            0   l17
+.line	13	newtable      r5     0     0
+.line	13	move          r4    r5
+.line	14	gettabup      r5    u0    k8 ; k8 = "setmetatable"
+.line	14	gettabup      r6    u0    k6 ; k6 = "_G"
+.line	14	move          r7    r4
+.line	14	call          r5     3     1
+.label	l17
+.line	17	newtable      r5     0     1
+.line	17	settable      r5   k10   k11 ; k11 = true
+.line	17	settable      r4    k9    r5 ; k9 = "__declared"
+.line	22	closure       r5    f0
+.line	33	closure       r6    f1
+.line	33	settable      r4   k12    r6 ; k12 = "__newindex"
+.line	41	closure       r6    f2
+.line	41	settable      r4   k13    r6 ; k13 = "__index"
+.line	41	return        r0     1
+
+.function	main/f0
+
+.source	null
+.linedefined	19
+.lastlinedefined	22
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+
+.local	"d"	4	12
+
+.upvalue	"getinfo"	0	true
+
+.constant	k0	4
+.constant	k1	"n"
+.constant	k2	"namewhat"
+.constant	k3	"nil"
+
+.line	20	getupval      r0    u0
+.line	20	loadk         r1    k0 ; k0 = 4
+.line	20	loadk         r2    k1 ; k1 = "n"
+.line	20	call          r0     3     2
+.line	21	test          r0     0
+.line	21	jmp            0   l10
+.line	21	gettable      r1    r0    k2 ; k2 = "namewhat"
+.line	21	test          r1     1
+.line	21	jmp            0   l11
+.label	l10
+.line	21	loadk         r1    k3 ; k3 = "nil"
+.label	l11
+.line	21	return        r1     2
+.line	22	return        r0     1
+
+.function	main/f1
+
+.source	null
+.linedefined	24
+.lastlinedefined	33
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+
+.local	"t"	0	25
+.local	"n"	0	25
+.local	"v"	0	25
+.local	"w"	6	19
+
+.upvalue	"mt"	4	true
+.upvalue	"namewhat"	5	true
+.upvalue	"error"	1	true
+.upvalue	"rawset"	2	true
+
+.constant	k0	"__declared"
+.constant	k1	"global"
+.constant	k2	"nil"
+.constant	k3	"assign to undeclared variable '"
+.constant	k4	"'"
+.constant	k5	2
+.constant	k6	true
+
+.line	25	gettabup      r3    u0    k0 ; k0 = "__declared"
+.line	25	gettable      r3    r3    r1
+.line	25	test          r3     1
+.line	25	jmp            0   l20
+.line	26	getupval      r3    u1
+.line	26	call          r3     1     2
+.line	27	eq             1    r3    k1 ; k1 = "global"
+.line	27	jmp            0   l18
+.line	27	eq             1    r3    k2 ; k2 = "nil"
+.line	27	jmp            0   l18
+.line	28	getupval      r4    u2
+.line	28	loadk         r5    k3 ; k3 = "assign to undeclared" (truncated)
+.line	28	move          r6    r1
+.line	28	loadk         r7    k4 ; k4 = "'"
+.line	28	concat        r5    r5    r7
+.line	28	loadk         r6    k5 ; k5 = 2
+.line	28	call          r4     3     1
+.label	l18
+.line	30	gettabup      r4    u0    k0 ; k0 = "__declared"
+.line	30	settable      r4    r1    k6 ; k6 = true
+.label	l20
+.line	32	getupval      r3    u3
+.line	32	move          r4    r0
+.line	32	move          r5    r1
+.line	32	move          r6    r2
+.line	32	call          r3     4     1
+.line	33	return        r0     1
+
+.function	main/f2
+
+.source	null
+.linedefined	35
+.lastlinedefined	41
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+
+.local	"t"	0	23
+.local	"n"	0	23
+.local	"w"	2	23
+
+.upvalue	"namewhat"	5	true
+.upvalue	"mt"	4	true
+.upvalue	"error"	1	true
+.upvalue	"rawget"	3	true
+
+.constant	k0	"__declared"
+.constant	k1	"global"
+.constant	k2	"nil"
+.constant	k3	"variable '"
+.constant	k4	"' is not declared"
+.constant	k5	2
+
+.line	36	getupval      r2    u0
+.line	36	call          r2     1     2
+.line	37	gettabup      r3    u1    k0 ; k0 = "__declared"
+.line	37	gettable      r3    r3    r1
+.line	37	test          r3     1
+.line	37	jmp            0   l18
+.line	37	eq             1    r2    k1 ; k1 = "global"
+.line	37	jmp            0   l18
+.line	37	eq             1    r2    k2 ; k2 = "nil"
+.line	37	jmp            0   l18
+.line	38	getupval      r3    u2
+.line	38	loadk         r4    k3 ; k3 = "variable '"
+.line	38	move          r5    r1
+.line	38	loadk         r6    k4 ; k4 = "' is not declared"
+.line	38	concat        r4    r4    r6
+.line	38	loadk         r5    k5 ; k5 = 2
+.line	38	call          r3     3     1
+.label	l18
+.line	40	getupval      r3    u3
+.line	40	move          r4    r0
+.line	40	move          r5    r1
+.line	40	tailcall      r3     3
+.line	40	return        r3     0
+.line	41	return        r0     1
+

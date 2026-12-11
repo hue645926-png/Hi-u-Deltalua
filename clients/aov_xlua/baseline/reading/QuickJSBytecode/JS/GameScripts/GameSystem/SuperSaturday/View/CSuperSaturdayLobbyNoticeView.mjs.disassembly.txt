@@ -1,0 +1,410 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/SuperSaturday/View/CSuperSaturdayLobbyNoticeView.mjs.qjbc
+; Size: 2103 bytes (2103 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "../../../../Plugins/BqLog.mjs"
+;   from "../../../../MainApp.mjs"
+; Exports:
+;   export CSuperSaturdayLobbyNoticeViewData;
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=1  cpool=2  bytecode_len=39  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=7  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Constant Pool (2 entries) -----
+  ;   c[6] 3.26
+  ;   c[7] 4.27
+  ; ----- Bytecode (39 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] push_false                  ; stack -0 +1
+  [0x0011] put_field                m_isForcastStatus    ; stack -2 +0
+  [0x0016] get_loc0                    ; stack -0 +1
+  [0x0017] push_const8              c[6]    ; stack -0 +1
+  [0x0019] put_field                m_hengfuShowTime    ; stack -2 +0
+  [0x001E] get_loc0                    ; stack -0 +1
+  [0x001F] push_const8              c[7]    ; stack -0 +1
+  [0x0021] put_field                m_closeTime    ; stack -2 +0
+  [0x0026] return_undef                ; stack -0 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=157  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=14  pc2line_len=9
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 1] new.target           scope=0 next=0 kind=0 
+  ;   [ 2] arguments            scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=3 kind=0 local const
+  ; ----- Bytecode (157 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc2                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc2                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       3    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            3    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            3    ; stack -0 +1
+  [0x0030] get_var                  N    ; stack -0 +1
+  [0x0035] get_field                UI_BINDING    ; stack -1 +1
+  [0x003A] put_field                superSaturdayOpenStatus    ; stack -2 +0
+  [0x003F] get_loc_check            3    ; stack -0 +1
+  [0x0042] get_var                  N    ; stack -0 +1
+  [0x0047] get_field                UI_BINDING    ; stack -1 +1
+  [0x004C] put_field                uXChaoLiuhengfu    ; stack -2 +0
+  [0x0051] get_loc_check            3    ; stack -0 +1
+  [0x0054] get_var                  N    ; stack -0 +1
+  [0x0059] get_field                UI_BINDING    ; stack -1 +1
+  [0x005E] put_field                centerTimerAnim    ; stack -2 +0
+  [0x0063] get_loc_check            3    ; stack -0 +1
+  [0x0066] get_var                  N    ; stack -0 +1
+  [0x006B] get_field                UI_BINDING    ; stack -1 +1
+  [0x0070] put_field                timer    ; stack -2 +0
+  [0x0075] get_loc_check            3    ; stack -0 +1
+  [0x0078] get_var                  N    ; stack -0 +1
+  [0x007D] get_field                UI_BINDING    ; stack -1 +1
+  [0x0082] put_field                trail    ; stack -2 +0
+  [0x0087] get_loc_check            3    ; stack -0 +1
+  [0x008A] get_var                  N    ; stack -0 +1
+  [0x008F] get_field                UI_BINDING    ; stack -1 +1
+  [0x0094] put_field                closeTimer    ; stack -2 +0
+  [0x0099] get_loc_check            3    ; stack -0 +1
+  [0x009C] return                      ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=58  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=25  pc2line_len=3
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=2 kind=0 const
+  ; ----- Bytecode (58 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var                  N    ; stack -0 +1
+  [0x0007] get_field                CSoundManager    ; stack -1 +1
+  [0x000C] get_field2               GetInstance    ; stack -1 +2
+  [0x0011] call_method              nargs=0    ; stack -2 +1
+  [0x0014] get_field2               PostEvent    ; stack -1 +2
+  [0x0019] push_atom_value          Play_B55_SuperSat_Main_tanchuang    ; stack -0 +1
+  [0x001E] call_method              nargs=1    ; stack -2 +1
+  [0x0021] drop                        ; stack -1 +0
+  [0x0022] get_var_ref_check        0    ; stack -0 +1
+  [0x0025] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x002A] push_i32                 466316164 (0x1BCB6B84)    ; stack -0 +1
+  [0x002F] get_loc0                    ; stack -0 +1
+  [0x0030] get_field                OnHengfuTimeUp    ; stack -1 +1
+  [0x0035] get_loc0                    ; stack -0 +1
+  [0x0036] call_method              nargs=3    ; stack -2 +1
+  [0x0039] return_undef                ; stack -0 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=26  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=29  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=2 kind=0 const
+  ; ----- Bytecode (26 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x000A] push_i32                 466316164 (0x1BCB6B84)    ; stack -0 +1
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] get_field                OnHengfuTimeUp    ; stack -1 +1
+  [0x0015] get_loc0                    ; stack -0 +1
+  [0x0016] call_method              nargs=3    ; stack -2 +1
+  [0x0019] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=358  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=32  pc2line_len=17
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] sysForm              scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] targetTran           scope=3 next=0 kind=0 const lexical 
+  ;   [ 2] tweenAction          scope=5 next=1 kind=0 const lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Bytecode (358 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc3                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc3                    ; stack -0 +1
+  [0x0006] get_field                closeTimer    ; stack -1 +1
+  [0x000B] dup                         ; stack -1 +2
+  [0x000C] is_undefined_or_null        ; stack -1 +1
+  [0x000D] if_false8                -> 0x0013    ; stack -1 +0
+  [0x000F] drop                        ; stack -1 +0
+  [0x0010] undefined                   ; stack -0 +1
+  [0x0011] goto8                    -> 0x0026    ; stack -0 +0
+  [0x0013] get_field2               SetTotalTime    ; stack -1 +2
+  [0x0018] get_loc3                    ; stack -0 +1
+  [0x0019] get_field                m_data    ; stack -1 +1
+  [0x001E] get_field                m_closeTime    ; stack -1 +1
+  [0x0023] call_method              nargs=1    ; stack -2 +1
+  [0x0026] drop                        ; stack -1 +0
+  [0x0027] get_loc3                    ; stack -0 +1
+  [0x0028] get_field                closeTimer    ; stack -1 +1
+  [0x002D] dup                         ; stack -1 +2
+  [0x002E] is_undefined_or_null        ; stack -1 +1
+  [0x002F] if_false8                -> 0x0035    ; stack -1 +0
+  [0x0031] drop                        ; stack -1 +0
+  [0x0032] undefined                   ; stack -0 +1
+  [0x0033] goto8                    -> 0x003D    ; stack -0 +0
+  [0x0035] get_field2               ReStartTimer    ; stack -1 +2
+  [0x003A] call_method              nargs=0    ; stack -2 +1
+  [0x003D] drop                        ; stack -1 +0
+  [0x003E] get_var                  N    ; stack -0 +1
+  [0x0043] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0048] get_field2               SetObjActive    ; stack -1 +2
+  [0x004D] get_loc3                    ; stack -0 +1
+  [0x004E] get_field                trail    ; stack -1 +1
+  [0x0053] get_field                gameObject    ; stack -1 +1
+  [0x0058] push_false                  ; stack -0 +1
+  [0x0059] call_method              nargs=2    ; stack -2 +1
+  [0x005C] drop                        ; stack -1 +0
+  [0x005D] get_var                  N    ; stack -0 +1
+  [0x0062] get_field                OLDSYS_CUIManager    ; stack -1 +1
+  [0x0067] get_field2               GetInstance    ; stack -1 +2
+  [0x006C] call_method              nargs=0    ; stack -2 +1
+  [0x006F] get_field2               GetForm    ; stack -1 +2
+  [0x0074] get_var                  N    ; stack -0 +1
+  [0x0079] get_field                CLobbySystem    ; stack -1 +1
+  [0x007E] get_field                SYSENTRY_FORM_PATH    ; stack -1 +1
+  [0x0083] call_method              nargs=1    ; stack -2 +1
+  [0x0086] put_loc0                    ; stack -1 +0
+  [0x0087] get_loc_check            0    ; stack -0 +1
+  [0x008A] if_false                 -> 0x0117    ; stack -1 +0
+  [0x008F] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0092] get_var                  N    ; stack -0 +1
+  [0x0097] get_field                Utility    ; stack -1 +1
+  [0x009C] get_field2               FindChild    ; stack -1 +2
+  [0x00A1] get_loc_check            0    ; stack -0 +1
+  [0x00A4] get_field                transform    ; stack -1 +1
+  [0x00A9] push_atom_value          PlayerBtn/SuperSaturdayBtn    ; stack -0 +1
+  [0x00AE] call_method              nargs=2    ; stack -2 +1
+  [0x00B1] dup                         ; stack -1 +2
+  [0x00B2] is_undefined_or_null        ; stack -1 +1
+  [0x00B3] if_false8                -> 0x00B9    ; stack -1 +0
+  [0x00B5] drop                        ; stack -1 +0
+  [0x00B6] undefined                   ; stack -0 +1
+  [0x00B7] goto8                    -> 0x00BE    ; stack -0 +0
+  [0x00B9] get_field                transform    ; stack -1 +1
+  [0x00BE] put_loc1                    ; stack -1 +0
+  [0x00BF] get_loc_check            1    ; stack -0 +1
+  [0x00C2] if_false8                -> 0x00FF    ; stack -1 +0
+  [0x00C4] set_loc_uninitialized    2    ; stack -0 +0
+  [0x00C7] get_loc3                    ; stack -0 +1
+  [0x00C8] get_field                trail    ; stack -1 +1
+  [0x00CD] get_field2               GetComponent    ; stack -1 +2
+  [0x00D2] get_var                  puerts    ; stack -0 +1
+  [0x00D7] get_field2               $typeof    ; stack -1 +2
+  [0x00DC] get_var                  N    ; stack -0 +1
+  [0x00E1] get_field                CUITweenAnimAction    ; stack -1 +1
+  [0x00E6] call_method              nargs=1    ; stack -2 +1
+  [0x00E9] call_method              nargs=1    ; stack -2 +1
+  [0x00EC] put_loc2                    ; stack -1 +0
+  [0x00ED] get_loc_check            2    ; stack -0 +1
+  [0x00F0] if_false8                -> 0x012D    ; stack -1 +0
+  [0x00F2] get_loc_check            2    ; stack -0 +1
+  [0x00F5] get_loc_check            1    ; stack -0 +1
+  [0x00F8] put_field                target    ; stack -2 +0
+  [0x00FD] goto8                    -> 0x012D    ; stack -0 +0
+  [0x00FF] get_var_ref_check        0    ; stack -0 +1
+  [0x0102] get_field                SGameLog    ; stack -1 +1
+  [0x0107] get_field2               info    ; stack -1 +2
+  [0x010C] push_atom_value          CSuperSaturdayLobbyNoticeView RefreshUI targetTran is null    ; stack -0 +1
+  [0x0111] call_method              nargs=1    ; stack -2 +1
+  [0x0114] drop                        ; stack -1 +0
+  [0x0115] goto8                    -> 0x012D    ; stack -0 +0
+  [0x0117] get_var_ref_check        0    ; stack -0 +1
+  [0x011A] get_field                SGameLog    ; stack -1 +1
+  [0x011F] get_field2               info    ; stack -1 +2
+  [0x0124] push_atom_value          CSuperSaturdayLobbyNoticeView RefreshUI formLobby is null    ; stack -0 +1
+  [0x0129] call_method              nargs=1    ; stack -2 +1
+  [0x012C] drop                        ; stack -1 +0
+  [0x012D] get_loc3                    ; stack -0 +1
+  [0x012E] get_field                timer    ; stack -1 +1
+  [0x0133] dup                         ; stack -1 +2
+  [0x0134] is_undefined_or_null        ; stack -1 +1
+  [0x0135] if_false8                -> 0x013B    ; stack -1 +0
+  [0x0137] drop                        ; stack -1 +0
+  [0x0138] undefined                   ; stack -0 +1
+  [0x0139] goto8                    -> 0x014E    ; stack -0 +0
+  [0x013B] get_field2               SetTotalTime    ; stack -1 +2
+  [0x0140] get_loc3                    ; stack -0 +1
+  [0x0141] get_field                m_data    ; stack -1 +1
+  [0x0146] get_field                m_hengfuShowTime    ; stack -1 +1
+  [0x014B] call_method              nargs=1    ; stack -2 +1
+  [0x014E] drop                        ; stack -1 +0
+  [0x014F] get_loc3                    ; stack -0 +1
+  [0x0150] get_field                timer    ; stack -1 +1
+  [0x0155] dup                         ; stack -1 +2
+  [0x0156] is_undefined_or_null        ; stack -1 +1
+  [0x0157] if_false8                -> 0x015D    ; stack -1 +0
+  [0x0159] drop                        ; stack -1 +0
+  [0x015A] undefined                   ; stack -0 +1
+  [0x015B] goto8                    -> 0x0165    ; stack -0 +0
+  [0x015D] get_field2               ReStartTimer    ; stack -1 +2
+  [0x0162] call_method              nargs=0    ; stack -2 +1
+  [0x0165] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=65  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=58  pc2line_len=3
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (65 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var                  N    ; stack -0 +1
+  [0x0007] get_field                CUICommonSystem    ; stack -1 +1
+  [0x000C] get_field2               SetObjActive    ; stack -1 +2
+  [0x0011] get_loc0                    ; stack -0 +1
+  [0x0012] get_field                trail    ; stack -1 +1
+  [0x0017] get_field                gameObject    ; stack -1 +1
+  [0x001C] push_true                   ; stack -0 +1
+  [0x001D] call_method              nargs=2    ; stack -2 +1
+  [0x0020] drop                        ; stack -1 +0
+  [0x0021] get_var                  N    ; stack -0 +1
+  [0x0026] get_field                CSoundManager    ; stack -1 +1
+  [0x002B] get_field2               GetInstance    ; stack -1 +2
+  [0x0030] call_method              nargs=0    ; stack -2 +1
+  [0x0033] get_field2               PostEvent    ; stack -1 +2
+  [0x0038] push_atom_value          Play_B55_SuperSat_feixing    ; stack -0 +1
+  [0x003D] call_method              nargs=1    ; stack -2 +1
+  [0x0040] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function <eval> =====
+  ;   args=0  vars=4  defined_args=0  stack_size=3
+  ;   closure_vars=5  cpool=6  bytecode_len=87  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=20
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] CSuperSaturdayLobbyNoticeViewData scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ;   [ 2] CSuperSaturdayLobbyNoticeView scope=4 next=-1 kind=0 const lexical 
+  ;   [ 3] <class_fields_init>  scope=5 next=2 kind=0 const lexical captured
+  ; ----- Closure Vars (5) -----
+  ;   [ 0] CBusinessViewController var_idx=0 kind=0 const
+  ;   [ 1] bqlog                var_idx=1 kind=0 const
+  ;   [ 2] appInstance          var_idx=2 kind=0 const
+  ;   [ 3] CSuperSaturdayLobbyNoticeViewData var_idx=0 kind=0 local 
+  ;   [ 4] CSuperSaturdayLobbyNoticeView var_idx=1 kind=0 local 
+  ; ----- Constant Pool (6 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ; ----- Bytecode (87 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] undefined                   ; stack -0 +1
+  [0x0008] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000B] push_const8              c[0]    ; stack -0 +1
+  [0x000D] define_class             CSuperSaturdayLobbyNoticeViewData 0    ; stack -2 +2
+  [0x0013] undefined                   ; stack -0 +1
+  [0x0014] put_loc1                    ; stack -1 +0
+  [0x0015] drop                        ; stack -1 +0
+  [0x0016] set_loc0                    ; stack -1 +1
+  [0x0017] close_loc                1    ; stack -0 +0
+  [0x001A] put_var_ref3                ; stack -1 +0
+  [0x001B] set_loc_uninitialized    2    ; stack -0 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0024] push_const8              c[1]    ; stack -0 +1
+  [0x0026] define_class             CSuperSaturdayLobbyNoticeView 1    ; stack -2 +2
+  [0x002C] fclosure8                c[2]    ; stack -0 +1
+  [0x002E] define_method            DoBusinessOpen 0    ; stack -2 +1
+  [0x0034] fclosure8                c[3]    ; stack -0 +1
+  [0x0036] define_method            DoBusinessClose 0    ; stack -2 +1
+  [0x003C] fclosure8                c[4]    ; stack -0 +1
+  [0x003E] define_method            RefreshUI 0    ; stack -2 +1
+  [0x0044] fclosure8                c[5]    ; stack -0 +1
+  [0x0046] define_method            OnHengfuTimeUp 0    ; stack -2 +1
+  [0x004C] undefined                   ; stack -0 +1
+  [0x004D] put_loc3                    ; stack -1 +0
+  [0x004E] drop                        ; stack -1 +0
+  [0x004F] set_loc2                    ; stack -1 +1
+  [0x0050] close_loc                3    ; stack -0 +0
+  [0x0053] put_var_ref              4    ; stack -1 +0
+  [0x0056] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+

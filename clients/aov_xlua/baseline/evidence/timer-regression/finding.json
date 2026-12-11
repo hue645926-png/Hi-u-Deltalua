@@ -1,0 +1,16 @@
+{
+  "game_build": "1.64.1.1810130",
+  "native_sha256": "02924578304c18e61fd84f0365a87e8f3b6fc628b1bf6da90dcece366b37cd9c",
+  "address_kind": "RVA",
+  "observed_static_evidence": {
+    "UpdateTimer": "0x4e19674",
+    "AddTimer_3_arguments": "0x4e19854",
+    "AddTimer_implementation": "0x4e199c0",
+    "Timer_Update": "0x4e18e2c"
+  },
+  "finding": "UpdateTimer re-queries the current list length after invoking callbacks; AddTimer appends to that list; Timer.Update credits the supplied delta to fresh timers. A self-appending 25ms one-shot can therefore run again in the same >=25ms update.",
+  "user_report": "Lag starts on lobby entry before pressing login.",
+  "runtime_causality_verified_on_iphone": false,
+  "offline_regression_model": "tests/test_timer_regression.py",
+  "new_original_rebuild_contains_nvh_adapter": false
+}

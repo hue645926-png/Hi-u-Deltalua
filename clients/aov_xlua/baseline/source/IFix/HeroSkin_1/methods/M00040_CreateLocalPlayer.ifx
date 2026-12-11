@@ -1,0 +1,32 @@
+# HeroSkin_1 · VM 40 · tên vai trò tổng hợp: CreateLocalPlayer
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameLogic.LobbyLogic::CreateLocalPlayer(System.UInt32, System.UInt64, System.Int32)
+.function M00040
+
+L00000:
+    StackSpace     locals=0 stack=8
+L00001:
+    CallExtern     E0586 argc=0  # Assets.Scripts.GameSystem.CRoleInfoManager Singleton`1<Assets.Scripts.GameSystem.CRoleInfoManager>::GetInstance()
+L00002:
+    Ldarg          2
+L00003:
+    CallExtern     E0623 argc=2  # System.Void Assets.Scripts.GameSystem.CRoleInfoManager::SetMaterUUID(System.UInt64)
+L00004:
+    CallExtern     E0586 argc=0  # Assets.Scripts.GameSystem.CRoleInfoManager Singleton`1<Assets.Scripts.GameSystem.CRoleInfoManager>::GetInstance()
+L00005:
+    Ldc_I4         1
+L00006:
+    Ldarg          2
+L00007:
+    Ldarg          3
+L00008:
+    CallExtern     E0624 argc=4  # Assets.Scripts.GameSystem.CRoleInfo Assets.Scripts.GameSystem.CRoleInfoManager::CreateRoleInfo(Assets.Scripts.GameSystem.enROLEINFO_TYPE, System.UInt64, System.Int32)
+L00009:
+    Pop            0
+L00010:
+    Call           M00041 argc=0  # Helper
+L00011:
+    Ret            0
+L00012:
+.end

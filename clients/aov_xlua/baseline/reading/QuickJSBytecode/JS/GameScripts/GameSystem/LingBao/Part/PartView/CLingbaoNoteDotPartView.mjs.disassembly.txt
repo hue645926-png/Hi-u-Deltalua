@@ -1,0 +1,285 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/LingBao/Part/PartView/CLingbaoNoteDotPartView.mjs.qjbc
+; Size: 1444 bytes (1444 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "../../View/CLingBaoWardrobeFormView.mjs"
+;   from "../../../../../Plugins/BqLog.mjs"
+; Exports:
+;   export CLingbaoNoteDotPartViewData;
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=27  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=8  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (27 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] get_var                  undefined    ; stack -0 +1
+  [0x0015] put_field                noteData    ; stack -2 +0
+  [0x001A] return_undef                ; stack -0 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=67  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=13  pc2line_len=4
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 1] new.target           scope=0 next=0 kind=0 
+  ;   [ 2] arguments            scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=3 kind=0 local const
+  ; ----- Bytecode (67 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc2                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc2                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       3    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            3    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            3    ; stack -0 +1
+  [0x0030] get_var                  N    ; stack -0 +1
+  [0x0035] get_field                UI_BINDING    ; stack -1 +1
+  [0x003A] put_field                blueDot    ; stack -2 +0
+  [0x003F] get_loc_check            3    ; stack -0 +1
+  [0x0042] return                      ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=2  cpool=0  bytecode_len=398  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=19  pc2line_len=20
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] uiEventComponets     scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] i                    scope=8 next=0 kind=0 lexical 
+  ;   [ 2] eventScript          scope=9 next=1 kind=0 const lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] bqlog                var_idx=2 kind=0 const
+  ;   [ 1] enCLingBaoNewlyAcquiredAssetNodeTag var_idx=1 kind=0 const
+  ; ----- Bytecode (398 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc3                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_var_ref_check        0    ; stack -0 +1
+  [0x0008] get_field                SGameLog    ; stack -1 +1
+  [0x000D] get_field2               info    ; stack -1 +2
+  [0x0012] push_atom_value          CLingbaoNoteDotPartView RefreshUI    ; stack -0 +1
+  [0x0017] call_method              nargs=1    ; stack -2 +1
+  [0x001A] drop                        ; stack -1 +0
+  [0x001B] get_var                  N    ; stack -0 +1
+  [0x0020] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0025] get_field2               SetObjActive    ; stack -1 +2
+  [0x002A] get_loc3                    ; stack -0 +1
+  [0x002B] get_field                blueDot    ; stack -1 +1
+  [0x0030] push_true                   ; stack -0 +1
+  [0x0031] call_method              nargs=2    ; stack -2 +1
+  [0x0034] drop                        ; stack -1 +0
+  [0x0035] get_loc3                    ; stack -0 +1
+  [0x0036] get_field                m_data    ; stack -1 +1
+  [0x003B] get_field                noteData    ; stack -1 +1
+  [0x0040] if_false                 -> 0x00CB    ; stack -1 +0
+  [0x0045] get_loc3                    ; stack -0 +1
+  [0x0046] get_field                m_data    ; stack -1 +1
+  [0x004B] get_field                noteData    ; stack -1 +1
+  [0x0050] get_field                count    ; stack -1 +1
+  [0x0055] push_0                      ; stack -0 +1
+  [0x0056] gt                          ; stack -2 +1
+  [0x0057] if_false8                -> 0x00CB    ; stack -1 +0
+  [0x0059] get_loc3                    ; stack -0 +1
+  [0x005A] get_field                m_data    ; stack -1 +1
+  [0x005F] get_field                noteData    ; stack -1 +1
+  [0x0064] get_field                tag    ; stack -1 +1
+  [0x0069] get_var_ref_check        1    ; stack -0 +1
+  [0x006C] get_field                assetType    ; stack -1 +1
+  [0x0071] strict_eq                   ; stack -2 +1
+  [0x0072] if_false8                -> 0x00A9    ; stack -1 +0
+  [0x0074] get_loc3                    ; stack -0 +1
+  [0x0075] get_field                m_data    ; stack -1 +1
+  [0x007A] get_field                noteData    ; stack -1 +1
+  [0x007F] get_field                allowRedDotDisplay    ; stack -1 +1
+  [0x0084] lnot                        ; stack -1 +1
+  [0x0085] if_false8                -> 0x00A9    ; stack -1 +0
+  [0x0087] get_var                  N    ; stack -0 +1
+  [0x008C] get_field                RedDotManagerSystem    ; stack -1 +1
+  [0x0091] get_field                instance    ; stack -1 +1
+  [0x0096] get_field2               TryHideRedPoint    ; stack -1 +2
+  [0x009B] push_i8                  40    ; stack -0 +1
+  [0x009D] get_loc3                    ; stack -0 +1
+  [0x009E] get_field                blueDot    ; stack -1 +1
+  [0x00A3] call_method              nargs=2    ; stack -2 +1
+  [0x00A6] drop                        ; stack -1 +0
+  [0x00A7] goto8                    -> 0x00EB    ; stack -0 +0
+  [0x00A9] get_var                  N    ; stack -0 +1
+  [0x00AE] get_field                RedDotManagerSystem    ; stack -1 +1
+  [0x00B3] get_field                instance    ; stack -1 +1
+  [0x00B8] get_field2               TryShowRedPoint    ; stack -1 +2
+  [0x00BD] push_i8                  40    ; stack -0 +1
+  [0x00BF] get_loc3                    ; stack -0 +1
+  [0x00C0] get_field                blueDot    ; stack -1 +1
+  [0x00C5] call_method              nargs=2    ; stack -2 +1
+  [0x00C8] drop                        ; stack -1 +0
+  [0x00C9] goto8                    -> 0x00EB    ; stack -0 +0
+  [0x00CB] get_var                  N    ; stack -0 +1
+  [0x00D0] get_field                RedDotManagerSystem    ; stack -1 +1
+  [0x00D5] get_field                instance    ; stack -1 +1
+  [0x00DA] get_field2               TryHideRedPoint    ; stack -1 +2
+  [0x00DF] push_i8                  40    ; stack -0 +1
+  [0x00E1] get_loc3                    ; stack -0 +1
+  [0x00E2] get_field                blueDot    ; stack -1 +1
+  [0x00E7] call_method              nargs=2    ; stack -2 +1
+  [0x00EA] drop                        ; stack -1 +0
+  [0x00EB] get_loc3                    ; stack -0 +1
+  [0x00EC] get_field                m_puertProxyView    ; stack -1 +1
+  [0x00F1] get_field2               GetComponents    ; stack -1 +2
+  [0x00F6] get_var                  puerts    ; stack -0 +1
+  [0x00FB] get_field2               $typeof    ; stack -1 +2
+  [0x0100] get_var                  N    ; stack -0 +1
+  [0x0105] get_field                CUIEventScript    ; stack -1 +1
+  [0x010A] call_method              nargs=1    ; stack -2 +1
+  [0x010D] call_method              nargs=1    ; stack -2 +1
+  [0x0110] put_loc0                    ; stack -1 +0
+  [0x0111] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0114] push_0                      ; stack -0 +1
+  [0x0115] put_loc1                    ; stack -1 +0
+  [0x0116] get_loc_check            1    ; stack -0 +1
+  [0x0119] get_loc_check            0    ; stack -0 +1
+  [0x011C] get_field                Length    ; stack -1 +1
+  [0x0121] lt                          ; stack -2 +1
+  [0x0122] if_false8                -> 0x018D    ; stack -1 +0
+  [0x0124] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0127] get_loc_check            0    ; stack -0 +1
+  [0x012A] get_field2               get_Item    ; stack -1 +2
+  [0x012F] get_loc_check            1    ; stack -0 +1
+  [0x0132] call_method              nargs=1    ; stack -2 +1
+  [0x0135] put_loc2                    ; stack -1 +0
+  [0x0136] get_loc_check            2    ; stack -0 +1
+  [0x0139] get_field2               GetUIEventID    ; stack -1 +2
+  [0x013E] get_var                  N    ; stack -0 +1
+  [0x0143] get_field                enUIEventType    ; stack -1 +1
+  [0x0148] get_field                Click    ; stack -1 +1
+  [0x014D] call_method              nargs=1    ; stack -2 +1
+  [0x0150] push_i32                 216665506 (0xCEA0DA2)    ; stack -0 +1
+  [0x0155] strict_eq                   ; stack -2 +1
+  [0x0156] if_false8                -> 0x0183    ; stack -1 +0
+  [0x0158] get_loc_check            2    ; stack -0 +1
+  [0x015B] get_field2               SetUIEvent    ; stack -1 +2
+  [0x0160] get_var                  N    ; stack -0 +1
+  [0x0165] get_field                enUIEventType    ; stack -1 +1
+  [0x016A] get_field                Click    ; stack -1 +1
+  [0x016F] push_i32                 216665506 (0xCEA0DA2)    ; stack -0 +1
+  [0x0174] get_loc3                    ; stack -0 +1
+  [0x0175] get_field                m_data    ; stack -1 +1
+  [0x017A] get_field                noteData    ; stack -1 +1
+  [0x017F] call_method              nargs=3    ; stack -2 +1
+  [0x0182] drop                        ; stack -1 +0
+  [0x0183] get_loc_check            1    ; stack -0 +1
+  [0x0186] post_inc                    ; stack -1 +2
+  [0x0187] put_loc_check            1    ; stack -1 +0
+  [0x018A] drop                        ; stack -1 +0
+  [0x018B] goto8                    -> 0x0116    ; stack -0 +0
+  [0x018D] return_undef                ; stack -0 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function <eval> =====
+  ;   args=0  vars=4  defined_args=0  stack_size=3
+  ;   closure_vars=5  cpool=3  bytecode_len=63  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=13
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] CLingbaoNoteDotPartViewData scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ;   [ 2] CLingbaoNoteDotPartView scope=4 next=-1 kind=0 const lexical 
+  ;   [ 3] <class_fields_init>  scope=5 next=2 kind=0 const lexical captured
+  ; ----- Closure Vars (5) -----
+  ;   [ 0] CBusinessViewController var_idx=0 kind=0 const
+  ;   [ 1] enCLingBaoNewlyAcquiredAssetNodeTag var_idx=1 kind=0 const
+  ;   [ 2] bqlog                var_idx=2 kind=0 const
+  ;   [ 3] CLingbaoNoteDotPartViewData var_idx=0 kind=0 local 
+  ;   [ 4] CLingbaoNoteDotPartView var_idx=1 kind=0 local 
+  ; ----- Constant Pool (3 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ; ----- Bytecode (63 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] undefined                   ; stack -0 +1
+  [0x0008] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000B] push_const8              c[0]    ; stack -0 +1
+  [0x000D] define_class             CLingbaoNoteDotPartViewData 0    ; stack -2 +2
+  [0x0013] undefined                   ; stack -0 +1
+  [0x0014] put_loc1                    ; stack -1 +0
+  [0x0015] drop                        ; stack -1 +0
+  [0x0016] set_loc0                    ; stack -1 +1
+  [0x0017] close_loc                1    ; stack -0 +0
+  [0x001A] put_var_ref3                ; stack -1 +0
+  [0x001B] set_loc_uninitialized    2    ; stack -0 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0024] push_const8              c[1]    ; stack -0 +1
+  [0x0026] define_class             CLingbaoNoteDotPartView 1    ; stack -2 +2
+  [0x002C] fclosure8                c[2]    ; stack -0 +1
+  [0x002E] define_method            RefreshUI 0    ; stack -2 +1
+  [0x0034] undefined                   ; stack -0 +1
+  [0x0035] put_loc3                    ; stack -1 +0
+  [0x0036] drop                        ; stack -1 +0
+  [0x0037] set_loc2                    ; stack -1 +1
+  [0x0038] close_loc                3    ; stack -0 +0
+  [0x003B] put_var_ref              4    ; stack -1 +0
+  [0x003E] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+

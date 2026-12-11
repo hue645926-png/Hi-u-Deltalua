@@ -1,0 +1,279 @@
+# HeroSkin_4 · VM 32 · tên vai trò tổng hợp: IsLicenseKeyShape
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00032
+
+L00000:
+    StackSpace     locals=8 stack=3
+L00001:
+    Ldarg          0
+L00002:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00003:
+    Ldc_I4         0
+L00004:
+    Ceq            0
+L00005:
+    Stloc          7
+L00006:
+    Ldloc          7
+L00007:
+    Brtrue         L00011
+L00008:
+    Ldc_I4         0
+L00009:
+    Stloc          6
+L00010:
+    Br             L00134
+L00011:
+    Ldarg          0
+L00012:
+    CallExtern     E0010 argc=1  # System.Int32 System.String::get_Length()
+L00013:
+    Stloc          0
+L00014:
+    Ldloc          0
+L00015:
+    Ldc_I4         10
+L00016:
+    Blt            L00023
+L00017:
+    Ldloc          0
+L00018:
+    Ldc_I4         56
+L00019:
+    Cgt            0
+L00020:
+    Ldc_I4         0
+L00021:
+    Ceq            0
+L00022:
+    Br             L00024
+L00023:
+    Ldc_I4         0
+L00024:
+    Stloc          7
+L00025:
+    Ldloc          7
+L00026:
+    Brtrue         L00030
+L00027:
+    Ldc_I4         0
+L00028:
+    Stloc          6
+L00029:
+    Br             L00134
+L00030:
+    Ldc_I4         0
+L00031:
+    Stloc          1
+L00032:
+    Ldc_I4         0
+L00033:
+    Stloc          2
+L00034:
+    Br             L00085
+L00035:
+    Ldarg          0
+L00036:
+    Ldloc          2
+L00037:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00038:
+    Stloc          3
+L00039:
+    Ldloc          3
+L00040:
+    Ldc_I4         45
+L00041:
+    Ceq            0
+L00042:
+    Ldc_I4         0
+L00043:
+    Ceq            0
+L00044:
+    Stloc          7
+L00045:
+    Ldloc          7
+L00046:
+    Brtrue         L00050
+L00047:
+    Ldc_I4         1
+L00048:
+    Stloc          1
+L00049:
+    Br             L00081
+L00050:
+    Ldloc          3
+L00051:
+    Ldc_I4         48
+L00052:
+    Blt            L00056
+L00053:
+    Ldloc          3
+L00054:
+    Ldc_I4         57
+L00055:
+    Ble            L00072
+L00056:
+    Ldloc          3
+L00057:
+    Ldc_I4         65
+L00058:
+    Blt            L00062
+L00059:
+    Ldloc          3
+L00060:
+    Ldc_I4         90
+L00061:
+    Ble            L00072
+L00062:
+    Ldloc          3
+L00063:
+    Ldc_I4         97
+L00064:
+    Blt            L00068
+L00065:
+    Ldloc          3
+L00066:
+    Ldc_I4         122
+L00067:
+    Ble            L00072
+L00068:
+    Ldloc          3
+L00069:
+    Ldc_I4         95
+L00070:
+    Ceq            0
+L00071:
+    Br             L00073
+L00072:
+    Ldc_I4         1
+L00073:
+    Stloc          4
+L00074:
+    Ldloc          4
+L00075:
+    Stloc          7
+L00076:
+    Ldloc          7
+L00077:
+    Brtrue         L00081
+L00078:
+    Ldc_I4         0
+L00079:
+    Stloc          6
+L00080:
+    Br             L00134
+L00081:
+    Ldloc          2
+L00082:
+    Ldc_I4         1
+L00083:
+    Add            0
+L00084:
+    Stloc          2
+L00085:
+    Ldloc          2
+L00086:
+    Ldloc          0
+L00087:
+    Clt            0
+L00088:
+    Stloc          7
+L00089:
+    Ldloc          7
+L00090:
+    Brtrue         L00035
+L00091:
+    Ldloc          1
+L00092:
+    Stloc          7
+L00093:
+    Ldloc          7
+L00094:
+    Brtrue         L00098
+L00095:
+    Ldc_I4         0
+L00096:
+    Stloc          6
+L00097:
+    Br             L00134
+L00098:
+    Ldarg          0
+L00099:
+    CallExtern     E0113 argc=1  # System.String System.String::ToUpperInvariant()
+L00100:
+    Stloc          5
+L00101:
+    Ldloc          5
+L00102:
+    Ldstr          S00084  # "AOV-"
+L00103:
+    Ldc_I4         4
+L00104:
+    CallExtern     E0027 argc=3  # System.Boolean System.String::StartsWith(System.String, System.StringComparison)
+L00105:
+    Brtrue         L00131
+L00106:
+    Ldloc          5
+L00107:
+    Ldstr          S00085  # "ACT-"
+L00108:
+    Ldc_I4         4
+L00109:
+    CallExtern     E0027 argc=3  # System.Boolean System.String::StartsWith(System.String, System.StringComparison)
+L00110:
+    Brtrue         L00131
+L00111:
+    Ldloc          5
+L00112:
+    Ldstr          S00086  # "KEY-"
+L00113:
+    Ldc_I4         4
+L00114:
+    CallExtern     E0027 argc=3  # System.Boolean System.String::StartsWith(System.String, System.StringComparison)
+L00115:
+    Brtrue         L00131
+L00116:
+    Ldloc          5
+L00117:
+    Ldstr          S00087  # "VIP-"
+L00118:
+    Ldc_I4         4
+L00119:
+    CallExtern     E0027 argc=3  # System.Boolean System.String::StartsWith(System.String, System.StringComparison)
+L00120:
+    Brtrue         L00131
+L00121:
+    Ldloc          5
+L00122:
+    Ldstr          S00088  # "TEST-"
+L00123:
+    Ldc_I4         4
+L00124:
+    CallExtern     E0027 argc=3  # System.Boolean System.String::StartsWith(System.String, System.StringComparison)
+L00125:
+    Brtrue         L00131
+L00126:
+    Ldloc          5
+L00127:
+    Ldstr          S00089  # "LMHT-"
+L00128:
+    Ldc_I4         4
+L00129:
+    CallExtern     E0027 argc=3  # System.Boolean System.String::StartsWith(System.String, System.StringComparison)
+L00130:
+    Br             L00132
+L00131:
+    Ldc_I4         1
+L00132:
+    Stloc          6
+L00133:
+    Br             L00134
+L00134:
+    Ldloc          6
+L00135:
+    Ret            1
+L00136:
+.end

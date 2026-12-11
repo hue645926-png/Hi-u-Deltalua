@@ -1,0 +1,945 @@
+# HeroSkin_4 · VM 18 · tên vai trò tổng hợp: DecodeResponseAndRunLua
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00018
+
+.handler kind=0 type=T0014 try=L00197:L00216 body=L00216:L00219
+.handler kind=0 type=T0014 try=L00231:L00235 body=L00235:L00238
+.handler kind=0 type=T0014 try=L00295:L00303 body=L00303:L00306
+.handler kind=2 type=none try=L00281:L00295 body=L00295:L00325
+.handler kind=0 type=T0014 try=L00238:L00327 body=L00327:L00330
+.handler kind=2 type=none try=L00358:L00364 body=L00364:L00373
+.handler kind=2 type=none try=L00354:L00375 body=L00375:L00382
+.handler kind=2 type=none try=L00404:L00410 body=L00410:L00419
+.handler kind=2 type=none try=L00400:L00421 body=L00421:L00428
+.handler kind=0 type=T0014 try=L00446:L00450 body=L00450:L00453
+.handler kind=2 type=none try=L00219:L00434 body=L00434:L00454
+.handler kind=2 type=none try=L00035:L00454 body=L00454:L00461
+L00000:
+    StackSpace     locals=27 stack=9
+L00001:
+    Ldloca         26
+L00002:
+    Initobj        T0029  # System.TimeSpan, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00003:
+    Ldarg          0
+L00004:
+    Ldc_I4         75
+L00005:
+    Ldc_I4         82
+L00006:
+    Ldc_I4         88
+L00007:
+    Ldc_I4         49
+L00008:
+    Ldarg          1
+L00009:
+    Ldarg          2
+L00010:
+    Ldarg          3
+L00011:
+    Ldloca         0
+L00012:
+    Call           M00019 argc=9  # VerifyAndDecryptResponse
+L00013:
+    Stloc          1
+L00014:
+    Ldloc          1
+L00015:
+    Brfalse        L00028
+L00016:
+    Ldloc          0
+L00017:
+    Ldc_I4         1
+L00018:
+    Beq            L00026
+L00019:
+    Ldloc          0
+L00020:
+    Ldc_I4         2
+L00021:
+    Beq            L00026
+L00022:
+    Ldloc          0
+L00023:
+    Ldc_I4         3
+L00024:
+    Ceq            0
+L00025:
+    Br             L00027
+L00026:
+    Ldc_I4         1
+L00027:
+    Br             L00029
+L00028:
+    Ldc_I4         0
+L00029:
+    Stloc          25
+L00030:
+    Ldloc          25
+L00031:
+    Brtrue         L00035
+L00032:
+    Ldc_I4         0
+L00033:
+    Stloc          24
+L00034:
+    Br             L00461
+L00035:
+    Ldloc          0
+L00036:
+    Ldc_I4         3
+L00037:
+    Beq            L00045
+L00038:
+    Ldloc          0
+L00039:
+    Ldc_I4         2
+L00040:
+    Beq            L00043
+L00041:
+    Ldc_I4         12
+L00042:
+    Br             L00044
+L00043:
+    Ldc_I4         16
+L00044:
+    Br             L00046
+L00045:
+    Ldc_I4         20
+L00046:
+    Stloc          2
+L00047:
+    Ldloc          1
+L00048:
+    Ldlen          0
+L00049:
+    Conv_I4        0
+L00050:
+    Ldloc          2
+L00051:
+    Clt            0
+L00052:
+    Ldc_I4         0
+L00053:
+    Ceq            0
+L00054:
+    Stloc          25
+L00055:
+    Ldloc          25
+L00056:
+    Brtrue         L00061
+L00057:
+    Ldc_I4         0
+L00058:
+    Stloc          24
+L00059:
+    Leave          L00461  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00060:
+    Br             L00454
+L00061:
+    Ldloc          1
+L00062:
+    Ldc_I4         0
+L00063:
+    CallExtern     E0079 argc=2  # System.UInt32 System.BitConverter::ToUInt32(System.Byte[], System.Int32)
+L00064:
+    Stloc          3
+L00065:
+    Ldloc          3
+L00066:
+    Ldc_I4         0
+L00067:
+    Cgt_Un         0
+L00068:
+    Ldc_I4         0
+L00069:
+    Ceq            0
+L00070:
+    Stloc          25
+L00071:
+    Ldloc          25
+L00072:
+    Brtrue         L00104
+L00073:
+    CallExtern     E0035 argc=0  # System.DateTime System.DateTime::get_UtcNow()
+L00074:
+    Ldc_I4         1970
+L00075:
+    Ldc_I4         1
+L00076:
+    Ldc_I4         1
+L00077:
+    Ldc_I4         0
+L00078:
+    Ldc_I4         0
+L00079:
+    Ldc_I4         0
+L00080:
+    Ldc_I4         1
+L00081:
+    Newobj         E0036 argc=7  # System.Void System.DateTime::.ctor(System.Int32, System.Int32, System.Int32, System.Int32, System.Int32, System.Int32, System.DateTimeKind)
+L00082:
+    CallExtern     E0037 argc=2  # System.TimeSpan System.DateTime::op_Subtraction(System.DateTime, System.DateTime)
+L00083:
+    Stloc          26
+L00084:
+    Ldloca         26
+L00085:
+    CallExtern     E0038 argc=1  # System.Double System.TimeSpan::get_TotalSeconds()
+L00086:
+    Conv_I8        0
+L00087:
+    Stloc          4
+L00088:
+    Ldloc          4
+L00089:
+    Ldloc          3
+L00090:
+    Conv_U8        0
+L00091:
+    Ldc_I4         60
+L00092:
+    Conv_I8        0
+L00093:
+    Add            0
+L00094:
+    Cgt            0
+L00095:
+    Ldc_I4         0
+L00096:
+    Ceq            0
+L00097:
+    Stloc          25
+L00098:
+    Ldloc          25
+L00099:
+    Brtrue         L00104
+L00100:
+    Ldc_I4         0
+L00101:
+    Stloc          24
+L00102:
+    Leave          L00461  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00103:
+    Br             L00454
+L00104:
+    Ldloc          0
+L00105:
+    Ldc_I4         2
+L00106:
+    Bge            L00109
+L00107:
+    Ldc_I4         0
+L00108:
+    Br             L00112
+L00109:
+    Ldloc          1
+L00110:
+    Ldc_I4         4
+L00111:
+    CallExtern     E0079 argc=2  # System.UInt32 System.BitConverter::ToUInt32(System.Byte[], System.Int32)
+L00112:
+    Stloc          5
+L00113:
+    Ldloc          0
+L00114:
+    Ldc_I4         3
+L00115:
+    Beq            L00118
+L00116:
+    Ldc_I4         0
+L00117:
+    Br             L00121
+L00118:
+    Ldloc          1
+L00119:
+    Ldc_I4         8
+L00120:
+    CallExtern     E0079 argc=2  # System.UInt32 System.BitConverter::ToUInt32(System.Byte[], System.Int32)
+L00121:
+    Stloc          6
+L00122:
+    Ldloc          1
+L00123:
+    Ldloc          0
+L00124:
+    Ldc_I4         3
+L00125:
+    Beq            L00133
+L00126:
+    Ldloc          0
+L00127:
+    Ldc_I4         2
+L00128:
+    Beq            L00131
+L00129:
+    Ldc_I4         4
+L00130:
+    Br             L00132
+L00131:
+    Ldc_I4         8
+L00132:
+    Br             L00134
+L00133:
+    Ldc_I4         12
+L00134:
+    CallExtern     E0079 argc=2  # System.UInt32 System.BitConverter::ToUInt32(System.Byte[], System.Int32)
+L00135:
+    Stloc          7
+L00136:
+    Ldloc          1
+L00137:
+    Ldloc          0
+L00138:
+    Ldc_I4         3
+L00139:
+    Beq            L00147
+L00140:
+    Ldloc          0
+L00141:
+    Ldc_I4         2
+L00142:
+    Beq            L00145
+L00143:
+    Ldc_I4         8
+L00144:
+    Br             L00146
+L00145:
+    Ldc_I4         12
+L00146:
+    Br             L00148
+L00147:
+    Ldc_I4         16
+L00148:
+    CallExtern     E0079 argc=2  # System.UInt32 System.BitConverter::ToUInt32(System.Byte[], System.Int32)
+L00149:
+    Stloc          8
+L00150:
+    Ldloc          2
+L00151:
+    Conv_I8        0
+L00152:
+    Ldloc          5
+L00153:
+    Conv_U8        0
+L00154:
+    Add            0
+L00155:
+    Ldloc          6
+L00156:
+    Conv_U8        0
+L00157:
+    Add            0
+L00158:
+    Ldloc          7
+L00159:
+    Conv_U8        0
+L00160:
+    Add            0
+L00161:
+    Ldloc          8
+L00162:
+    Conv_U8        0
+L00163:
+    Add            0
+L00164:
+    Ldloc          1
+L00165:
+    Ldlen          0
+L00166:
+    Conv_I4        0
+L00167:
+    Conv_I8        0
+L00168:
+    Ceq            0
+L00169:
+    Stloc          25
+L00170:
+    Ldloc          25
+L00171:
+    Brtrue         L00176
+L00172:
+    Ldc_I4         0
+L00173:
+    Stloc          24
+L00174:
+    Leave          L00461  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00175:
+    Br             L00454
+L00176:
+    Ldloc          5
+L00177:
+    Ldc_I4         0
+L00178:
+    Cgt_Un         0
+L00179:
+    Ldc_I4         0
+L00180:
+    Ceq            0
+L00181:
+    Stloc          25
+L00182:
+    Ldloc          25
+L00183:
+    Brtrue         L00193
+L00184:
+    CallExtern     E0012 argc=0  # System.Text.Encoding System.Text.Encoding::get_UTF8()
+L00185:
+    Ldloc          1
+L00186:
+    Ldloc          2
+L00187:
+    Ldloc          5
+L00188:
+    CallExtern     E0068 argc=4  # System.String System.Text.Encoding::GetString(System.Byte[], System.Int32, System.Int32)
+L00189:
+    Stloc          9
+L00190:
+    Ldloc          9
+L00191:
+    Ldarg          3
+L00192:
+    Call           M00021 argc=2  # StoreLicenseMetadata
+L00193:
+    Ldnull         0
+L00194:
+    Stloc          10
+L00195:
+    Ldc_I4         0
+L00196:
+    Stloc          11
+L00197:
+    Ldstr          S00003  # "d21118bc4d134683230a929c3ee7bad255816c6683022e68f6ae3f7a29ba" · XOR giải ra: "리소스동기화완료표식"
+L00198:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00199:
+    Stloc          12
+L00200:
+    Ldloc          12
+L00201:
+    CallExtern     E0015 argc=1  # UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+L00202:
+    Ldnull         0
+L00203:
+    CallExtern     E0095 argc=2  # System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)
+L00204:
+    Ldc_I4         0
+L00205:
+    Ceq            0
+L00206:
+    Stloc          25
+L00207:
+    Ldloc          25
+L00208:
+    Brtrue         L00214
+L00209:
+    Ldloc          12
+L00210:
+    Newobj         E0096 argc=1  # System.Void UnityEngine.GameObject::.ctor(System.String)
+L00211:
+    Stloc          10
+L00212:
+    Ldloc          10
+L00213:
+    CallExtern     E0097 argc=1  # System.Void UnityEngine.Object::DontDestroyOnLoad(UnityEngine.Object)
+L00214:
+    Br             L00219
+L00215:
+    Nop            0
+L00216:
+    Pop            0
+L00217:
+    Br             L00219
+L00218:
+    Nop            0
+L00219:
+    Ldloc          2
+L00220:
+    Ldloc          5
+L00221:
+    Add            0
+L00222:
+    Stloc          13
+L00223:
+    Ldloc          6
+L00224:
+    Ldc_I4         0
+L00225:
+    Cgt_Un         0
+L00226:
+    Ldc_I4         0
+L00227:
+    Ceq            0
+L00228:
+    Stloc          25
+L00229:
+    Ldloc          25
+L00230:
+    Brtrue         L00330
+L00231:
+    Ldc_I4         0
+L00232:
+    CallExtern     E0098 argc=1  # System.Void Assets.LuaAdapter.LuaRoot::set_GcloudEnableUnloadLua(System.Boolean)
+L00233:
+    Br             L00238
+L00234:
+    Nop            0
+L00235:
+    Pop            0
+L00236:
+    Br             L00238
+L00237:
+    Nop            0
+L00238:
+    CallExtern     E0099 argc=0  # XLua.LuaEnv Assets.LuaAdapter.LuaRoot::get_LuaEnv()
+L00239:
+    Stloc          14
+L00240:
+    Ldloc          14
+L00241:
+    Ldnull         0
+L00242:
+    Ceq            0
+L00243:
+    Stloc          25
+L00244:
+    Ldloc          25
+L00245:
+    Brtrue         L00325
+L00246:
+    Ldloc          6
+L00247:
+    Conv_U         0
+L00248:
+    Newarr         T0015  # System.Byte, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00249:
+    Stloc          15
+L00250:
+    Ldloc          1
+L00251:
+    Ldloc          13
+L00252:
+    Ldloc          15
+L00253:
+    Ldc_I4         0
+L00254:
+    Ldloc          6
+L00255:
+    CallExtern     E0034 argc=5  # System.Void System.Buffer::BlockCopy(System.Array, System.Int32, System.Array, System.Int32, System.Int32)
+L00256:
+    Ldarg          1
+L00257:
+    Ldstr          S00067  # "52c5eb37fae3" · XOR giải ra: "kr_g1|"
+L00258:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00259:
+    Ldarg          2
+L00260:
+    Ldstr          S00014  # "|"
+L00261:
+    Ldarg          3
+L00262:
+    CallExtern     E0100 argc=4  # System.String System.String::Concat(System.String, System.String, System.String, System.String)
+L00263:
+    Call           M00015 argc=2  # ComputeHMAC
+L00264:
+    Ldc_I4         0
+L00265:
+    Ldc_I4         32
+L00266:
+    CallExtern     E0086 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00267:
+    Stloc          16
+L00268:
+    CallExtern     E0012 argc=0  # System.Text.Encoding System.Text.Encoding::get_UTF8()
+L00269:
+    Ldstr          S00068  # "66f0ef77203906e5016df18f70b3819b21830914ae7d664eb3d4053a4893b03e950f930df6e4de34a0" · XOR giải ra: "_G['리소스실행메모리관문']={t='"
+L00270:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00271:
+    Ldloc          16
+L00272:
+    Ldstr          S00069  # "'}"
+L00273:
+    CallExtern     E0045 argc=3  # System.String System.String::Concat(System.String, System.String, System.String)
+L00274:
+    CallExtern     E0024 argc=2  # System.Byte[] System.Text.Encoding::GetBytes(System.String)
+L00275:
+    Stloc          17
+L00276:
+    CallExtern     E0012 argc=0  # System.Text.Encoding System.Text.Encoding::get_UTF8()
+L00277:
+    Ldstr          S00070  # "66f0ef77203906e5016df18f70b3819b21830914ae7d664eb3d4053a4893b03e950f930df6f1c365" · XOR giải ra: "_G['리소스실행메모리관문']=nil"
+L00278:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00279:
+    CallExtern     E0024 argc=2  # System.Byte[] System.Text.Encoding::GetBytes(System.String)
+L00280:
+    Stloc          18
+L00281:
+    Ldloc          14
+L00282:
+    Ldloc          17
+L00283:
+    Ldstr          S00071  # "@리소스모듈"
+L00284:
+    Ldnull         0
+L00285:
+    CallExtern     E0101 argc=4  # System.Object[] XLua.LuaEnv::DoString(System.Byte[], System.String, XLua.LuaTable)
+L00286:
+    Pop            0
+L00287:
+    Ldloc          14
+L00288:
+    Ldloc          15
+L00289:
+    Ldstr          S00071  # "@리소스모듈"
+L00290:
+    Ldnull         0
+L00291:
+    CallExtern     E0101 argc=4  # System.Object[] XLua.LuaEnv::DoString(System.Byte[], System.String, XLua.LuaTable)
+L00292:
+    Pop            0
+L00293:
+    Leave          L00325  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00294:
+    Br             L00295
+L00295:
+    Ldloc          14
+L00296:
+    Ldloc          18
+L00297:
+    Ldstr          S00071  # "@리소스모듈"
+L00298:
+    Ldnull         0
+L00299:
+    CallExtern     E0101 argc=4  # System.Object[] XLua.LuaEnv::DoString(System.Byte[], System.String, XLua.LuaTable)
+L00300:
+    Pop            0
+L00301:
+    Br             L00306
+L00302:
+    Nop            0
+L00303:
+    Pop            0
+L00304:
+    Br             L00306
+L00305:
+    Nop            0
+L00306:
+    Ldloc          17
+L00307:
+    Ldc_I4         0
+L00308:
+    Ldloc          17
+L00309:
+    Ldlen          0
+L00310:
+    Conv_I4        0
+L00311:
+    CallExtern     E0014 argc=3  # System.Void System.Array::Clear(System.Array, System.Int32, System.Int32)
+L00312:
+    Ldloc          18
+L00313:
+    Ldc_I4         0
+L00314:
+    Ldloc          18
+L00315:
+    Ldlen          0
+L00316:
+    Conv_I4        0
+L00317:
+    CallExtern     E0014 argc=3  # System.Void System.Array::Clear(System.Array, System.Int32, System.Int32)
+L00318:
+    Ldloc          15
+L00319:
+    Ldc_I4         0
+L00320:
+    Ldloc          15
+L00321:
+    Ldlen          0
+L00322:
+    Conv_I4        0
+L00323:
+    CallExtern     E0014 argc=3  # System.Void System.Array::Clear(System.Array, System.Int32, System.Int32)
+L00324:
+    Endfinally     10
+L00325:
+    Br             L00330
+L00326:
+    Nop            0
+L00327:
+    Pop            0
+L00328:
+    Br             L00330
+L00329:
+    Nop            0
+L00330:
+    Ldloc          13
+L00331:
+    Ldloc          6
+L00332:
+    Add            0
+L00333:
+    Stloc          19
+L00334:
+    Ldloc          8
+L00335:
+    Ldc_I4         0
+L00336:
+    Cgt_Un         0
+L00337:
+    Ldc_I4         0
+L00338:
+    Ceq            0
+L00339:
+    Stloc          25
+L00340:
+    Ldloc          25
+L00341:
+    Brtrue         L00382
+L00342:
+    Ldloc          8
+L00343:
+    Conv_U         0
+L00344:
+    Newarr         T0015  # System.Byte, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00345:
+    Stloc          20
+L00346:
+    Ldloc          1
+L00347:
+    Ldloc          19
+L00348:
+    Ldloc          7
+L00349:
+    Add            0
+L00350:
+    Ldloc          20
+L00351:
+    Ldc_I4         0
+L00352:
+    Ldloc          8
+L00353:
+    CallExtern     E0034 argc=5  # System.Void System.Buffer::BlockCopy(System.Array, System.Int32, System.Array, System.Int32, System.Int32)
+L00354:
+    Ldloc          20
+L00355:
+    Ldc_I4         0
+L00356:
+    Newobj         E0102 argc=2  # System.Void System.IO.MemoryStream::.ctor(System.Byte[], System.Boolean)
+L00357:
+    Stloc          21
+L00358:
+    Ldloc          21
+L00359:
+    Ldc_I4         0
+L00360:
+    CallExtern     E0103 argc=2  # IFix.Core.VirtualMachine IFix.Core.PatchManager::Load(System.IO.Stream, System.Boolean)
+L00361:
+    Pop            0
+L00362:
+    Leave          L00373  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00363:
+    Br             L00364
+L00364:
+    Ldloc          21
+L00365:
+    Ldnull         0
+L00366:
+    Ceq            0
+L00367:
+    Stloc          25
+L00368:
+    Ldloc          25
+L00369:
+    Brtrue         L00372
+L00370:
+    Ldloc          21
+L00371:
+    CallExtern     E0026 argc=1  # System.Void System.IDisposable::Dispose()
+L00372:
+    Endfinally     6
+L00373:
+    Leave          L00382  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00374:
+    Br             L00375
+L00375:
+    Ldloc          20
+L00376:
+    Ldc_I4         0
+L00377:
+    Ldloc          20
+L00378:
+    Ldlen          0
+L00379:
+    Conv_I4        0
+L00380:
+    CallExtern     E0014 argc=3  # System.Void System.Array::Clear(System.Array, System.Int32, System.Int32)
+L00381:
+    Endfinally     10
+L00382:
+    Ldloc          7
+L00383:
+    Ldc_I4         0
+L00384:
+    Cgt_Un         0
+L00385:
+    Ldc_I4         0
+L00386:
+    Ceq            0
+L00387:
+    Stloc          25
+L00388:
+    Ldloc          25
+L00389:
+    Brtrue         L00428
+L00390:
+    Ldloc          7
+L00391:
+    Conv_U         0
+L00392:
+    Newarr         T0015  # System.Byte, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00393:
+    Stloc          22
+L00394:
+    Ldloc          1
+L00395:
+    Ldloc          19
+L00396:
+    Ldloc          22
+L00397:
+    Ldc_I4         0
+L00398:
+    Ldloc          7
+L00399:
+    CallExtern     E0034 argc=5  # System.Void System.Buffer::BlockCopy(System.Array, System.Int32, System.Array, System.Int32, System.Int32)
+L00400:
+    Ldloc          22
+L00401:
+    Ldc_I4         0
+L00402:
+    Newobj         E0102 argc=2  # System.Void System.IO.MemoryStream::.ctor(System.Byte[], System.Boolean)
+L00403:
+    Stloc          23
+L00404:
+    Ldloc          23
+L00405:
+    Ldc_I4         0
+L00406:
+    CallExtern     E0103 argc=2  # IFix.Core.VirtualMachine IFix.Core.PatchManager::Load(System.IO.Stream, System.Boolean)
+L00407:
+    Pop            0
+L00408:
+    Leave          L00419  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00409:
+    Br             L00410
+L00410:
+    Ldloc          23
+L00411:
+    Ldnull         0
+L00412:
+    Ceq            0
+L00413:
+    Stloc          25
+L00414:
+    Ldloc          25
+L00415:
+    Brtrue         L00418
+L00416:
+    Ldloc          23
+L00417:
+    CallExtern     E0026 argc=1  # System.Void System.IDisposable::Dispose()
+L00418:
+    Endfinally     8
+L00419:
+    Leave          L00428  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00420:
+    Br             L00421
+L00421:
+    Ldloc          22
+L00422:
+    Ldc_I4         0
+L00423:
+    Ldloc          22
+L00424:
+    Ldlen          0
+L00425:
+    Conv_I4        0
+L00426:
+    CallExtern     E0014 argc=3  # System.Void System.Array::Clear(System.Array, System.Int32, System.Int32)
+L00427:
+    Endfinally     10
+L00428:
+    Ldc_I4         1
+L00429:
+    Stloc          11
+L00430:
+    Ldc_I4         1
+L00431:
+    Stloc          24
+L00432:
+    Leave          L00461  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00433:
+    Br             L00434
+L00434:
+    Ldloc          11
+L00435:
+    Brtrue         L00442
+L00436:
+    Ldloc          10
+L00437:
+    Ldnull         0
+L00438:
+    CallExtern     E0004 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00439:
+    Ldc_I4         0
+L00440:
+    Ceq            0
+L00441:
+    Br             L00443
+L00442:
+    Ldc_I4         1
+L00443:
+    Stloc          25
+L00444:
+    Ldloc          25
+L00445:
+    Brtrue         L00453
+L00446:
+    Ldloc          10
+L00447:
+    CallExtern     E0104 argc=1  # System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+L00448:
+    Br             L00453
+L00449:
+    Nop            0
+L00450:
+    Pop            0
+L00451:
+    Br             L00453
+L00452:
+    Nop            0
+L00453:
+    Endfinally     11
+L00454:
+    Ldloc          1
+L00455:
+    Ldc_I4         0
+L00456:
+    Ldloc          1
+L00457:
+    Ldlen          0
+L00458:
+    Conv_I4        0
+L00459:
+    CallExtern     E0014 argc=3  # System.Void System.Array::Clear(System.Array, System.Int32, System.Int32)
+L00460:
+    Endfinally     -1
+L00461:
+    Ldloc          24
+L00462:
+    Ret            1
+L00463:
+.end

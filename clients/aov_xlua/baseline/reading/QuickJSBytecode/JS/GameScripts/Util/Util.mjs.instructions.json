@@ -1,0 +1,5628 @@
+{
+  "format": "instruction-listing-v1",
+  "input_sha256": "9dae51903e606e4ea2ce5a5a8c88324e1ba89825812cc7ab6279221aeeec9ab3",
+  "note": "Operands and constants retain textual rendering; raw qjbc is authoritative. Not executable source.",
+  "functions": [
+    {
+      "id": 1,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=1  defined_args=1  stack_size=6",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=72  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=7  pc2line_len=3",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] moduleName           scope=0 next=0 kind=0 ",
+        "  ;   [ 1] JsEnvManager         scope=1 next=-1 kind=0 const lexical ",
+        "  ; ----- Bytecode (72 bytes) -----",
+        "  ; ===== End Function #1 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "undefined",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 4,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 5,
+          "opcode": "is_undefined",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 6,
+          "opcode": "if_true8",
+          "operand_text": "-> 0x0012",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 8,
+          "opcode": "to_object",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 9,
+          "opcode": "get_field2",
+          "operand_text": "JsEnvManager",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 14,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 15,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 16,
+          "opcode": "goto8",
+          "operand_text": "-> 0x0029",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 18,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 19,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 24,
+          "opcode": "get_field",
+          "operand_text": "com",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 29,
+          "opcode": "get_field",
+          "operand_text": "tencent",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 34,
+          "opcode": "get_field",
+          "operand_text": "pandora",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 39,
+          "opcode": "goto8",
+          "operand_text": "-> 0x0008",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 41,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 44,
+          "opcode": "get_field2",
+          "operand_text": "DoFile",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 49,
+          "opcode": "push_atom_value",
+          "operand_text": "InGamePath:JS/GameScripts/GameSystem/",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 54,
+          "opcode": "get_field2",
+          "operand_text": "concat",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 59,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 60,
+          "opcode": "push_atom_value",
+          "operand_text": "/Main.mjs",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 65,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 68,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 71,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=0  defined_args=0  stack_size=2",
+        "  ;   closure_vars=1  cpool=0  bytecode_len=14  locals=0",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=11  pc2line_len=3",
+        "  ; ----- Closure Vars (1) -----",
+        "  ;   [ 0] increasingCallId     var_idx=3 kind=0 ",
+        "  ; ----- Bytecode (14 bytes) -----",
+        "  ; ===== End Function #2 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 3,
+          "opcode": "push_1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 4,
+          "opcode": "add",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 5,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 6,
+          "opcode": "put_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 9,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 10,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 13,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=3  vars=0  defined_args=3  stack_size=5",
+        "  ;   closure_vars=2  cpool=0  bytecode_len=26  locals=3",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=29  pc2line_len=2",
+        "  ; ----- Locals / Args (3) -----",
+        "  ;   [ 0] eventStr             scope=0 next=0 kind=0 ",
+        "  ;   [ 1] callBack             scope=0 next=0 kind=0 ",
+        "  ;   [ 2] target               scope=0 next=0 kind=0 ",
+        "  ; ----- Closure Vars (2) -----",
+        "  ;   [ 0] appInstance          var_idx=2 kind=0 const",
+        "  ;   [ 1] PuertsEventRouter    var_idx=0 kind=0 const",
+        "  ; ----- Bytecode (26 bytes) -----",
+        "  ; ===== End Function #3 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 3,
+          "opcode": "get_field2",
+          "operand_text": "GetManager",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 8,
+          "opcode": "get_var_ref_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 11,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 14,
+          "opcode": "get_field2",
+          "operand_text": "AddEventListener",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 19,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 20,
+          "opcode": "get_arg1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 21,
+          "opcode": "get_arg2",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 22,
+          "opcode": "call_method",
+          "operand_text": "nargs=3",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 25,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=3  vars=0  defined_args=3  stack_size=5",
+        "  ;   closure_vars=2  cpool=0  bytecode_len=26  locals=3",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=32  pc2line_len=2",
+        "  ; ----- Locals / Args (3) -----",
+        "  ;   [ 0] eventStr             scope=0 next=0 kind=0 ",
+        "  ;   [ 1] callBack             scope=0 next=0 kind=0 ",
+        "  ;   [ 2] target               scope=0 next=0 kind=0 ",
+        "  ; ----- Closure Vars (2) -----",
+        "  ;   [ 0] appInstance          var_idx=2 kind=0 const",
+        "  ;   [ 1] PuertsEventRouter    var_idx=0 kind=0 const",
+        "  ; ----- Bytecode (26 bytes) -----",
+        "  ; ===== End Function #4 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 3,
+          "opcode": "get_field2",
+          "operand_text": "GetManager",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 8,
+          "opcode": "get_var_ref_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 11,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 14,
+          "opcode": "get_field2",
+          "operand_text": "RemoveEventListener",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 19,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 20,
+          "opcode": "get_arg1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 21,
+          "opcode": "get_arg2",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 22,
+          "opcode": "call_method",
+          "operand_text": "nargs=3",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 25,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=2  vars=0  defined_args=2  stack_size=4",
+        "  ;   closure_vars=2  cpool=0  bytecode_len=25  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=35  pc2line_len=2",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] eventStr             scope=0 next=0 kind=0 ",
+        "  ;   [ 1] data                 scope=0 next=0 kind=0 ",
+        "  ; ----- Closure Vars (2) -----",
+        "  ;   [ 0] appInstance          var_idx=2 kind=0 const",
+        "  ;   [ 1] PuertsEventRouter    var_idx=0 kind=0 const",
+        "  ; ----- Bytecode (25 bytes) -----",
+        "  ; ===== End Function #5 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 3,
+          "opcode": "get_field2",
+          "operand_text": "GetManager",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 8,
+          "opcode": "get_var_ref_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 11,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 14,
+          "opcode": "get_field2",
+          "operand_text": "DispatchEvent",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 19,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 20,
+          "opcode": "get_arg1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 21,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 24,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=0  defined_args=0  stack_size=3",
+        "  ;   closure_vars=4  cpool=0  bytecode_len=33  locals=0",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=42  pc2line_len=4",
+        "  ; ----- Closure Vars (4) -----",
+        "  ;   [ 0] appInstance          var_idx=0 kind=0 const",
+        "  ;   [ 1] PuertsTimerManager   var_idx=1 kind=0 const",
+        "  ;   [ 2] timer                var_idx=0 kind=0 local const",
+        "  ;   [ 3] func                 var_idx=1 kind=0 local arg ",
+        "  ; ----- Bytecode (33 bytes) -----",
+        "  ; ===== End Function #6 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 3,
+          "opcode": "get_field2",
+          "operand_text": "GetManager",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 8,
+          "opcode": "get_var_ref_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 11,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 14,
+          "opcode": "get_field2",
+          "operand_text": "RemoveTimer",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 19,
+          "opcode": "get_var_ref_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 22,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 25,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 26,
+          "opcode": "get_var_ref3",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 27,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0020",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 29,
+          "opcode": "get_var_ref3",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 30,
+          "opcode": "call0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 31,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 32,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=2  vars=1  defined_args=2  stack_size=7",
+        "  ;   closure_vars=2  cpool=1  bytecode_len=50  locals=3",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=41  pc2line_len=5",
+        "  ; ----- Locals / Args (3) -----",
+        "  ;   [ 0] time                 scope=0 next=0 kind=0 ",
+        "  ;   [ 1] func                 scope=0 next=0 kind=0 captured",
+        "  ;   [ 2] timer                scope=1 next=-1 kind=0 const lexical captured",
+        "  ; ----- Closure Vars (2) -----",
+        "  ;   [ 0] appInstance          var_idx=2 kind=0 const",
+        "  ;   [ 1] PuertsTimerManager   var_idx=1 kind=0 const",
+        "  ; ----- Constant Pool (1 entries) -----",
+        "  ;   c[29] _function_6",
+        "  ; ----- Bytecode (50 bytes) -----",
+        "  ; ===== End Function #7 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 6,
+          "opcode": "get_field2",
+          "operand_text": "GetManager",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 11,
+          "opcode": "get_var_ref_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 14,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 17,
+          "opcode": "get_field2",
+          "operand_text": "AddTimer",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 22,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "push_1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 24,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 29,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 34,
+          "opcode": "get_field",
+          "operand_text": "Action",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 39,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 40,
+          "opcode": "fclosure8",
+          "operand_text": "c[29]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 42,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 45,
+          "opcode": "call_method",
+          "operand_text": "nargs=3",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 48,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 49,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=1  defined_args=1  stack_size=4",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=14  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=49  pc2line_len=2",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] func                 scope=0 next=0 kind=0 ",
+        "  ;   [ 1] this                 scope=0 next=0 kind=0 ",
+        "  ; ----- Bytecode (14 bytes) -----",
+        "  ; ===== End Function #8 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 2,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 3,
+          "opcode": "get_field2",
+          "operand_text": "DispatchAfter",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 8,
+          "opcode": "push_0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 9,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 10,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 13,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=1  defined_args=1  stack_size=3",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=44  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=52  pc2line_len=6",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] num                  scope=0 next=0 kind=0 ",
+        "  ;   [ 1] value                scope=1 next=-1 kind=0 const lexical ",
+        "  ; ----- Bytecode (44 bytes) -----",
+        "  ; ===== End Function #9 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 8,
+          "opcode": "get_field",
+          "operand_text": "TdrData",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 13,
+          "opcode": "get_field",
+          "operand_text": "globalInfoDatabin",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 18,
+          "opcode": "get_field2",
+          "operand_text": "get",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 23,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 24,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 27,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 28,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 31,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x002A",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 33,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 36,
+          "opcode": "get_field",
+          "operand_text": "dwConfValue",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 41,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 42,
+          "opcode": "push_0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 43,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=0  defined_args=1  stack_size=1",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=2  locals=1",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=59  pc2line_len=2",
+        "  ; ----- Locals / Args (1) -----",
+        "  ;   [ 0] num                  scope=0 next=0 kind=0 ",
+        "  ; ----- Bytecode (2 bytes) -----",
+        "  ; ===== End Function #10 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=0  defined_args=1  stack_size=1",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=2  locals=1",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=63  pc2line_len=2",
+        "  ; ----- Locals / Args (1) -----",
+        "  ;   [ 0] num                  scope=0 next=0 kind=0 ",
+        "  ; ----- Bytecode (2 bytes) -----",
+        "  ; ===== End Function #11 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_empty_string",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=0  defined_args=1  stack_size=3",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=19  locals=1",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=67  pc2line_len=1",
+        "  ; ----- Locals / Args (1) -----",
+        "  ;   [ 0] num                  scope=0 next=0 kind=0 ",
+        "  ; ----- Bytecode (19 bytes) -----",
+        "  ; ===== End Function #12 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 5,
+          "opcode": "get_field",
+          "operand_text": "GameDataMgr",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 10,
+          "opcode": "get_field2",
+          "operand_text": "GetGlobeValue",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 15,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 16,
+          "opcode": "tail_call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=2  vars=2  defined_args=2  stack_size=5",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=47  locals=4",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=73  pc2line_len=4",
+        "  ; ----- Locals / Args (4) -----",
+        "  ;   [ 0] minNum               scope=0 next=0 kind=0 ",
+        "  ;   [ 1] maxNum               scope=0 next=0 kind=0 ",
+        "  ;   [ 2] range                scope=1 next=-1 kind=0 const lexical ",
+        "  ;   [ 3] rand                 scope=1 next=0 kind=0 const lexical ",
+        "  ; ----- Bytecode (47 bytes) -----",
+        "  ; ===== End Function #13 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 6,
+          "opcode": "get_arg1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 7,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 8,
+          "opcode": "sub",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 9,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 10,
+          "opcode": "get_var",
+          "operand_text": "Math",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 15,
+          "opcode": "get_field2",
+          "operand_text": "random",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 20,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 24,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 25,
+          "opcode": "get_var",
+          "operand_text": "Math",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 30,
+          "opcode": "get_field2",
+          "operand_text": "round",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 35,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 38,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 41,
+          "opcode": "mul",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 42,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 45,
+          "opcode": "add",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 46,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=1  defined_args=1  stack_size=4",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=46  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=81  pc2line_len=3",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] type                 scope=0 next=0 kind=0 ",
+        "  ;   [ 1] LstViewType          scope=1 next=-1 kind=0 const lexical ",
+        "  ; ----- Bytecode (46 bytes) -----",
+        "  ; ===== End Function #14 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "get_var",
+          "operand_text": "puerts",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 8,
+          "opcode": "get_field2",
+          "operand_text": "$generic",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 13,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 18,
+          "opcode": "get_field",
+          "operand_text": "UnityService",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "get_field",
+          "operand_text": "Collections",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 28,
+          "opcode": "get_field",
+          "operand_text": "TinyList$1",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 33,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 34,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 37,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 38,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 41,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 42,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 45,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=1  defined_args=1  stack_size=4",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=36  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=85  pc2line_len=3",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] type                 scope=0 next=0 kind=0 ",
+        "  ;   [ 1] LstViewType          scope=1 next=-1 kind=0 const lexical ",
+        "  ; ----- Bytecode (36 bytes) -----",
+        "  ; ===== End Function #15 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "get_var",
+          "operand_text": "puerts",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 8,
+          "opcode": "get_field2",
+          "operand_text": "$generic",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 13,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 18,
+          "opcode": "get_field",
+          "operand_text": "ListView$1",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 24,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 27,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 28,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 31,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 32,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 35,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=1  defined_args=1  stack_size=4",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=51  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=89  pc2line_len=3",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] type                 scope=0 next=0 kind=0 ",
+        "  ;   [ 1] ListType             scope=1 next=-1 kind=0 const lexical ",
+        "  ; ----- Bytecode (51 bytes) -----",
+        "  ; ===== End Function #16 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "get_var",
+          "operand_text": "puerts",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 8,
+          "opcode": "get_field2",
+          "operand_text": "$generic",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 13,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 18,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "get_field",
+          "operand_text": "Collections",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 28,
+          "opcode": "get_field",
+          "operand_text": "Generic",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 33,
+          "opcode": "get_field",
+          "operand_text": "List$1",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 38,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 39,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 42,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 43,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 46,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 47,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 50,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=1  defined_args=1  stack_size=4",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=46  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=93  pc2line_len=3",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] type                 scope=0 next=0 kind=0 ",
+        "  ;   [ 1] ListType             scope=1 next=-1 kind=0 const lexical ",
+        "  ; ----- Bytecode (46 bytes) -----",
+        "  ; ===== End Function #17 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "get_var",
+          "operand_text": "puerts",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 8,
+          "opcode": "get_field2",
+          "operand_text": "$generic",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 13,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 18,
+          "opcode": "get_field",
+          "operand_text": "UnityService",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "get_field",
+          "operand_text": "Collections",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 28,
+          "opcode": "get_field",
+          "operand_text": "TinyValueList$1",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 33,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 34,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 37,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 38,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 41,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 42,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 45,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=2  vars=2  defined_args=2  stack_size=6",
+        "  ;   closure_vars=1  cpool=0  bytecode_len=52  locals=4",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=98  pc2line_len=7",
+        "  ; ----- Locals / Args (4) -----",
+        "  ;   [ 0] type                 scope=0 next=0 kind=0 ",
+        "  ;   [ 1] data                 scope=0 next=0 kind=0 ",
+        "  ;   [ 2] list                 scope=1 next=-1 kind=0 const lexical ",
+        "  ;   [ 3] value                scope=4 next=0 kind=0 const lexical ",
+        "  ; ----- Closure Vars (1) -----",
+        "  ;   [ 0] Utils                var_idx=0 kind=0 local const",
+        "  ; ----- Bytecode (52 bytes) -----",
+        "  ; ===== End Function #18 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 6,
+          "opcode": "get_field2",
+          "operand_text": "NewList",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 11,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 12,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 15,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 16,
+          "opcode": "get_arg1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 17,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0030",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 19,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 22,
+          "opcode": "get_arg1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "for_of_start",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 3
+        },
+        {
+          "pc": 24,
+          "opcode": "goto8",
+          "operand_text": "-> 0x002A",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 26,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 27,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 30,
+          "opcode": "get_field2",
+          "operand_text": "Add",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 35,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 38,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 41,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 42,
+          "opcode": "for_of_next",
+          "operand_text": "0",
+          "stack_pop": 3,
+          "stack_push": 5
+        },
+        {
+          "pc": 44,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x001A",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 46,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 47,
+          "opcode": "iterator_close",
+          "operand_text": "",
+          "stack_pop": 3,
+          "stack_push": 0
+        },
+        {
+          "pc": 48,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 51,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=2  defined_args=1  stack_size=6",
+        "  ;   closure_vars=1  cpool=0  bytecode_len=66  locals=3",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=108  pc2line_len=7",
+        "  ; ----- Locals / Args (3) -----",
+        "  ;   [ 0] data                 scope=0 next=0 kind=0 ",
+        "  ;   [ 1] list                 scope=1 next=-1 kind=0 const lexical ",
+        "  ;   [ 2] value                scope=4 next=0 kind=0 const lexical ",
+        "  ; ----- Closure Vars (1) -----",
+        "  ;   [ 0] Utils                var_idx=0 kind=0 local const",
+        "  ; ----- Bytecode (66 bytes) -----",
+        "  ; ===== End Function #19 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 6,
+          "opcode": "get_field2",
+          "operand_text": "NewList",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 11,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 16,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 21,
+          "opcode": "get_field",
+          "operand_text": "String",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 26,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 29,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 30,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 31,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x003E",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 33,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 36,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 37,
+          "opcode": "for_of_start",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 3
+        },
+        {
+          "pc": 38,
+          "opcode": "goto8",
+          "operand_text": "-> 0x0038",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 40,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 41,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 44,
+          "opcode": "get_field2",
+          "operand_text": "Add",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 49,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 52,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 55,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 56,
+          "opcode": "for_of_next",
+          "operand_text": "0",
+          "stack_pop": 3,
+          "stack_push": 5
+        },
+        {
+          "pc": 58,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0028",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 60,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 61,
+          "opcode": "iterator_close",
+          "operand_text": "",
+          "stack_pop": 3,
+          "stack_push": 0
+        },
+        {
+          "pc": 62,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 65,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=2  vars=1  defined_args=2  stack_size=5",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=52  locals=3",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=117  pc2line_len=3",
+        "  ; ----- Locals / Args (3) -----",
+        "  ;   [ 0] type1                scope=0 next=0 kind=0 ",
+        "  ;   [ 1] type2                scope=0 next=0 kind=0 ",
+        "  ;   [ 2] DictionaryType       scope=1 next=-1 kind=0 const lexical ",
+        "  ; ----- Bytecode (52 bytes) -----",
+        "  ; ===== End Function #20 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "get_var",
+          "operand_text": "puerts",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 8,
+          "opcode": "get_field2",
+          "operand_text": "$generic",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 13,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 18,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "get_field",
+          "operand_text": "Collections",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 28,
+          "opcode": "get_field",
+          "operand_text": "Generic",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 33,
+          "opcode": "get_field",
+          "operand_text": "Dictionary$2",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 38,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 39,
+          "opcode": "get_arg1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 40,
+          "opcode": "call_method",
+          "operand_text": "nargs=3",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 43,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 44,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 47,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 48,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 51,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=2  vars=0  defined_args=2  stack_size=2",
+        "  ;   closure_vars=1  cpool=0  bytecode_len=18  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=122  pc2line_len=1",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] match                scope=0 next=0 kind=0 ",
+        "  ;   [ 1] index                scope=0 next=0 kind=0 ",
+        "  ; ----- Closure Vars (1) -----",
+        "  ;   [ 0] args                 var_idx=1 kind=0 local arg ",
+        "  ; ----- Bytecode (18 bytes) -----",
+        "  ; ===== End Function #21 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_var_ref0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "get_arg1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 2,
+          "opcode": "get_array_el",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 3,
+          "opcode": "typeof",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 4,
+          "opcode": "get_var",
+          "operand_text": "undefined",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 9,
+          "opcode": "strict_neq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 10,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0010",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 12,
+          "opcode": "get_var_ref0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 13,
+          "opcode": "get_arg1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 14,
+          "opcode": "get_array_el",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 15,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 16,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 17,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=2  vars=0  defined_args=1  stack_size=4",
+        "  ;   closure_vars=0  cpool=3  bytecode_len=20  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=121  pc2line_len=1",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] format               scope=0 next=0 kind=0 ",
+        "  ;   [ 1] args                 scope=0 next=0 kind=0 captured",
+        "  ; ----- Constant Pool (3 entries) -----",
+        "  ;   c[30] \"{(\\\\d+)}\"",
+        "  ;   c[31] \"\\x01\\x02\\x003\\x00\\x00\\x00\\b\\x06\\x00\\x00\\x00\\x04\\x07����\\x0b\\x00\\x01{\\x00\\x0b\\x01\\x1c\\b\\x00\\x00\\x00\\x01\\x00\\x00\\x00���\\x01\\x00\\x00\\x00\\x15\\x01\\x000\\x009\\x00\\n\\f\\x01\\x01}\\x00\\f\\x00\\n\"",
+        "  ;   c[32] _function_21",
+        "  ; ----- Bytecode (20 bytes) -----",
+        "  ; ===== End Function #22 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "rest",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 3,
+          "opcode": "put_arg1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 4,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 5,
+          "opcode": "get_field2",
+          "operand_text": "replace",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 10,
+          "opcode": "push_const8",
+          "operand_text": "c[30]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 12,
+          "opcode": "push_const8",
+          "operand_text": "c[31]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 14,
+          "opcode": "regexp",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 15,
+          "opcode": "fclosure8",
+          "operand_text": "c[32]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 17,
+          "opcode": "tail_call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=0  defined_args=1  stack_size=2",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=21  locals=1",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=124  pc2line_len=2",
+        "  ; ----- Locals / Args (1) -----",
+        "  ;   [ 0] str                  scope=0 next=0 kind=0 ",
+        "  ; ----- Bytecode (21 bytes) -----",
+        "  ; ===== End Function #23 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "is_null",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 2,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 3,
+          "opcode": "if_true8",
+          "operand_text": "-> 0x0014",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 5,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 6,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 7,
+          "opcode": "get_var",
+          "operand_text": "undefined",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 12,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 13,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 14,
+          "opcode": "if_true8",
+          "operand_text": "-> 0x0014",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 16,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 17,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 18,
+          "opcode": "push_empty_string",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 19,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 20,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=2  vars=2  defined_args=2  stack_size=5",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=90  locals=4",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=127  pc2line_len=6",
+        "  ; ----- Locals / Args (4) -----",
+        "  ;   [ 0] type                 scope=0 next=0 kind=0 ",
+        "  ;   [ 1] data                 scope=0 next=0 kind=0 ",
+        "  ;   [ 2] array                scope=1 next=-1 kind=0 const lexical ",
+        "  ;   [ 3] i                    scope=2 next=0 kind=0 lexical ",
+        "  ; ----- Bytecode (90 bytes) -----",
+        "  ; ===== End Function #24 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 8,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 13,
+          "opcode": "get_field",
+          "operand_text": "Array",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 18,
+          "opcode": "get_field2",
+          "operand_text": "CreateInstance",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 23,
+          "opcode": "get_var",
+          "operand_text": "puerts",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 28,
+          "opcode": "get_field2",
+          "operand_text": "$typeof",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 33,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 34,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 37,
+          "opcode": "get_arg1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 38,
+          "opcode": "get_length",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 39,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 42,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 43,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 46,
+          "opcode": "push_0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 47,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 48,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 51,
+          "opcode": "get_arg1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 52,
+          "opcode": "get_length",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 53,
+          "opcode": "lt",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 54,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0056",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 56,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 59,
+          "opcode": "get_field2",
+          "operand_text": "set_Item",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 64,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 67,
+          "opcode": "get_arg1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 68,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 71,
+          "opcode": "get_array_el",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 72,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 75,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 76,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 79,
+          "opcode": "post_inc",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 80,
+          "opcode": "put_loc_check",
+          "operand_text": "1",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 83,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 84,
+          "opcode": "goto8",
+          "operand_text": "-> 0x0030",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 86,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 89,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=2  defined_args=1  stack_size=5",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=104  locals=3",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=134  pc2line_len=8",
+        "  ; ----- Locals / Args (3) -----",
+        "  ;   [ 0] data                 scope=0 next=0 kind=0 ",
+        "  ;   [ 1] array                scope=1 next=-1 kind=0 const lexical ",
+        "  ;   [ 2] i                    scope=2 next=0 kind=0 lexical ",
+        "  ; ----- Bytecode (104 bytes) -----",
+        "  ; ===== End Function #25 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 8,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 13,
+          "opcode": "get_field",
+          "operand_text": "Array",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 18,
+          "opcode": "get_field2",
+          "operand_text": "CreateInstance",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 23,
+          "opcode": "get_var",
+          "operand_text": "puerts",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 28,
+          "opcode": "get_field2",
+          "operand_text": "$typeof",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 33,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 38,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 43,
+          "opcode": "get_field",
+          "operand_text": "String",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 48,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 51,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 52,
+          "opcode": "get_length",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 53,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 56,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 57,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 60,
+          "opcode": "push_0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 61,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 62,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 65,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 66,
+          "opcode": "get_length",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 67,
+          "opcode": "lt",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 68,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0064",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 70,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 73,
+          "opcode": "get_field2",
+          "operand_text": "set_Item",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 78,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 81,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 82,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 85,
+          "opcode": "get_array_el",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 86,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 89,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 90,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 93,
+          "opcode": "post_inc",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 94,
+          "opcode": "put_loc_check",
+          "operand_text": "1",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 97,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 98,
+          "opcode": "goto8",
+          "operand_text": "-> 0x003E",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 100,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 103,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=0  defined_args=1  stack_size=2",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=19  locals=1",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=141  pc2line_len=2",
+        "  ; ----- Locals / Args (1) -----",
+        "  ;   [ 0] data                 scope=0 next=0 kind=0 ",
+        "  ; ----- Bytecode (19 bytes) -----",
+        "  ; ===== End Function #26 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "push_atom_value",
+          "operand_text": "true",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 6,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 7,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 8,
+          "opcode": "if_true8",
+          "operand_text": "-> 0x0012",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 10,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 11,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 12,
+          "opcode": "push_atom_value",
+          "operand_text": "True",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 17,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 18,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=2  vars=0  defined_args=2  stack_size=4",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=498  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=144  pc2line_len=26",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] value                scope=0 next=0 kind=0 ",
+        "  ;   [ 1] typecode             scope=0 next=0 kind=0 ",
+        "  ; ----- Bytecode (498 bytes) -----",
+        "  ; ===== End Function #27 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_arg1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 2,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 7,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 12,
+          "opcode": "get_field",
+          "operand_text": "TypeCode",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 17,
+          "opcode": "get_field",
+          "operand_text": "Char",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 22,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x002E",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 25,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 30,
+          "opcode": "get_field",
+          "operand_text": "Puerts",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 35,
+          "opcode": "get_field",
+          "operand_text": "CharValue",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 40,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 41,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 42,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 45,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 46,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 47,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 52,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 57,
+          "opcode": "get_field",
+          "operand_text": "TypeCode",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 62,
+          "opcode": "get_field",
+          "operand_text": "SByte",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 67,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 68,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x005B",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 70,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 75,
+          "opcode": "get_field",
+          "operand_text": "Puerts",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 80,
+          "opcode": "get_field",
+          "operand_text": "SByteValue",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 85,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 86,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 87,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 90,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 91,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 92,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 97,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 102,
+          "opcode": "get_field",
+          "operand_text": "TypeCode",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 107,
+          "opcode": "get_field",
+          "operand_text": "Byte",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 112,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 113,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0088",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 115,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 120,
+          "opcode": "get_field",
+          "operand_text": "Puerts",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 125,
+          "opcode": "get_field",
+          "operand_text": "ByteValue",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 130,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 131,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 132,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 135,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 136,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 137,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 142,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 147,
+          "opcode": "get_field",
+          "operand_text": "TypeCode",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 152,
+          "opcode": "get_field",
+          "operand_text": "Int16",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 157,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 158,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x00B5",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 160,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 165,
+          "opcode": "get_field",
+          "operand_text": "Puerts",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 170,
+          "opcode": "get_field",
+          "operand_text": "Int16Value",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 175,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 176,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 177,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 180,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 181,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 182,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 187,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 192,
+          "opcode": "get_field",
+          "operand_text": "TypeCode",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 197,
+          "opcode": "get_field",
+          "operand_text": "UInt16",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 202,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 203,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x00E2",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 205,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 210,
+          "opcode": "get_field",
+          "operand_text": "Puerts",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 215,
+          "opcode": "get_field",
+          "operand_text": "UInt16Value",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 220,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 221,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 222,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 225,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 226,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 227,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 232,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 237,
+          "opcode": "get_field",
+          "operand_text": "TypeCode",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 242,
+          "opcode": "get_field",
+          "operand_text": "Int32",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 247,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 248,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x010F",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 250,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 255,
+          "opcode": "get_field",
+          "operand_text": "Puerts",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 260,
+          "opcode": "get_field",
+          "operand_text": "Int32Value",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 265,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 266,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 267,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 270,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 271,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 272,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 277,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 282,
+          "opcode": "get_field",
+          "operand_text": "TypeCode",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 287,
+          "opcode": "get_field",
+          "operand_text": "UInt32",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 292,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 293,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x013C",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 295,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 300,
+          "opcode": "get_field",
+          "operand_text": "Puerts",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 305,
+          "opcode": "get_field",
+          "operand_text": "UInt32Value",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 310,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 311,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 312,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 315,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 316,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 317,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 322,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 327,
+          "opcode": "get_field",
+          "operand_text": "TypeCode",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 332,
+          "opcode": "get_field",
+          "operand_text": "Int64",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 337,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 338,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0169",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 340,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 345,
+          "opcode": "get_field",
+          "operand_text": "Puerts",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 350,
+          "opcode": "get_field",
+          "operand_text": "Int64Value",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 355,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 356,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 357,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 360,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 361,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 362,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 367,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 372,
+          "opcode": "get_field",
+          "operand_text": "TypeCode",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 377,
+          "opcode": "get_field",
+          "operand_text": "UInt64",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 382,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 383,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0196",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 385,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 390,
+          "opcode": "get_field",
+          "operand_text": "Puerts",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 395,
+          "opcode": "get_field",
+          "operand_text": "UInt64Value",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 400,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 401,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 402,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 405,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 406,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 407,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 412,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 417,
+          "opcode": "get_field",
+          "operand_text": "TypeCode",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 422,
+          "opcode": "get_field",
+          "operand_text": "Single",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 427,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 428,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x01C3",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 430,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 435,
+          "opcode": "get_field",
+          "operand_text": "Puerts",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 440,
+          "opcode": "get_field",
+          "operand_text": "FloatValue",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 445,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 446,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 447,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 450,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 451,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 452,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 457,
+          "opcode": "get_field",
+          "operand_text": "System",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 462,
+          "opcode": "get_field",
+          "operand_text": "TypeCode",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 467,
+          "opcode": "get_field",
+          "operand_text": "Double",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 472,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 473,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x01F0",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 475,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 480,
+          "opcode": "get_field",
+          "operand_text": "Puerts",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 485,
+          "opcode": "get_field",
+          "operand_text": "DoubleValue",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 490,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 491,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 492,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 495,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 496,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 497,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=2  vars=0  defined_args=2  stack_size=2",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=5  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=173  pc2line_len=2",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] obj                  scope=0 next=0 kind=0 ",
+        "  ;   [ 1] methodName           scope=0 next=0 kind=0 ",
+        "  ; ----- Bytecode (5 bytes) -----",
+        "  ; ===== End Function #28 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "get_arg1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 2,
+          "opcode": "get_array_el",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 3,
+          "opcode": "typeof_is_function",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 4,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=2  vars=0  defined_args=2  stack_size=2",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=4  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=176  pc2line_len=2",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] obj                  scope=0 next=0 kind=0 ",
+        "  ;   [ 1] fieldName            scope=0 next=0 kind=0 ",
+        "  ; ----- Bytecode (4 bytes) -----",
+        "  ; ===== End Function #29 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_arg1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 2,
+          "opcode": "in",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 3,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=0  defined_args=1  stack_size=3",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=40  locals=1",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=180  pc2line_len=1",
+        "  ; ----- Locals / Args (1) -----",
+        "  ;   [ 0] type                 scope=0 next=0 kind=0 ",
+        "  ; ----- Bytecode (40 bytes) -----",
+        "  ; ===== End Function #30 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 5,
+          "opcode": "get_field2",
+          "operand_text": "$",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 10,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 15,
+          "opcode": "get_field",
+          "operand_text": "CUIEventParamManager",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 20,
+          "opcode": "get_field",
+          "operand_text": "instance",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 25,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 28,
+          "opcode": "get_field2",
+          "operand_text": "$GetUIEventParam",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 33,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 34,
+          "opcode": "array_from",
+          "operand_text": "nargs=1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 37,
+          "opcode": "tail_call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=1  defined_args=0  stack_size=2",
+        "  ;   closure_vars=1  cpool=0  bytecode_len=15  locals=1",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=183  pc2line_len=1",
+        "  ; ----- Locals / Args (1) -----",
+        "  ;   [ 0] this                 scope=0 next=0 kind=0 ",
+        "  ; ----- Closure Vars (1) -----",
+        "  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const",
+        "  ; ----- Bytecode (15 bytes) -----",
+        "  ; ===== End Function #31 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 2,
+          "opcode": "check_ctor",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 6,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 7,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x000E",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 9,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 10,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 11,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 14,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "label": "function <eval>",
+      "metadata": [
+        "  ;   args=0  vars=2  defined_args=0  stack_size=3",
+        "  ;   closure_vars=5  cpool=29  bytecode_len=319  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=1  pc2line_len=87",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] Utils                scope=2 next=-1 kind=0 const lexical captured",
+        "  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured",
+        "  ; ----- Closure Vars (5) -----",
+        "  ;   [ 0] PuertsEventRouter    var_idx=0 kind=0 const",
+        "  ;   [ 1] PuertsTimerManager   var_idx=1 kind=0 const",
+        "  ;   [ 2] appInstance          var_idx=2 kind=0 const",
+        "  ;   [ 3] increasingCallId     var_idx=0 kind=0 local ",
+        "  ;   [ 4] Utils                var_idx=1 kind=0 local ",
+        "  ; ----- Constant Pool (29 entries) -----",
+        "  ;   c[0] _function_1",
+        "  ;   c[1] _function_2",
+        "  ;   c[2] _function_3",
+        "  ;   c[3] _function_4",
+        "  ;   c[4] _function_5",
+        "  ;   c[5] _function_7",
+        "  ;   c[6] _function_8",
+        "  ;   c[7] _function_9",
+        "  ;   c[8] _function_10",
+        "  ;   c[9] _function_11",
+        "  ;   c[10] _function_12",
+        "  ;   c[11] _function_13",
+        "  ;   c[12] _function_14",
+        "  ;   c[13] _function_15",
+        "  ;   c[14] _function_16",
+        "  ;   c[15] _function_17",
+        "  ;   c[16] _function_18",
+        "  ;   c[17] _function_19",
+        "  ;   c[18] _function_20",
+        "  ;   c[19] _function_22",
+        "  ;   c[20] _function_23",
+        "  ;   c[21] _function_24",
+        "  ;   c[22] _function_25",
+        "  ;   c[23] _function_26",
+        "  ;   c[24] _function_27",
+        "  ;   c[25] _function_28",
+        "  ;   c[26] _function_29",
+        "  ;   c[27] _function_30",
+        "  ;   c[28] _function_31",
+        "  ; ----- Bytecode (319 bytes) -----",
+        "  ; ===== End Function #32 =====",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0004",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 4,
+          "opcode": "push_i32",
+          "operand_text": "100000 (0x186A0)",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 9,
+          "opcode": "put_var_ref3",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 10,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 13,
+          "opcode": "undefined",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 14,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 17,
+          "opcode": "push_const8",
+          "operand_text": "c[28]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 19,
+          "opcode": "define_class",
+          "operand_text": "Utils 0",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 25,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 26,
+          "opcode": "fclosure8",
+          "operand_text": "c[0]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 28,
+          "opcode": "define_method",
+          "operand_text": "LoadSystemModule 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 34,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 35,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 36,
+          "opcode": "fclosure8",
+          "operand_text": "c[1]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 38,
+          "opcode": "define_method",
+          "operand_text": "GenId 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 44,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 45,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 46,
+          "opcode": "fclosure8",
+          "operand_text": "c[2]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 48,
+          "opcode": "define_method",
+          "operand_text": "TsAddEventListener 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 54,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 55,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 56,
+          "opcode": "fclosure8",
+          "operand_text": "c[3]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 58,
+          "opcode": "define_method",
+          "operand_text": "TsRemoveEventListener 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 64,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 65,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 66,
+          "opcode": "fclosure8",
+          "operand_text": "c[4]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 68,
+          "opcode": "define_method",
+          "operand_text": "TsDispatchEvent 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 74,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 75,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 76,
+          "opcode": "fclosure8",
+          "operand_text": "c[5]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 78,
+          "opcode": "define_method",
+          "operand_text": "DispatchAfter 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 84,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 85,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 86,
+          "opcode": "fclosure8",
+          "operand_text": "c[6]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 88,
+          "opcode": "define_method",
+          "operand_text": "DispatchAsync 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 94,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 95,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 96,
+          "opcode": "fclosure8",
+          "operand_text": "c[7]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 98,
+          "opcode": "define_method",
+          "operand_text": "GetGlobeValue 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 104,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 105,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 106,
+          "opcode": "fclosure8",
+          "operand_text": "c[8]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 108,
+          "opcode": "define_method",
+          "operand_text": "GetSrv2CltGlobalValue 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 114,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 115,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 116,
+          "opcode": "fclosure8",
+          "operand_text": "c[9]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 118,
+          "opcode": "define_method",
+          "operand_text": "GetSrv2CltGlobalTextValue 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 124,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 125,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 126,
+          "opcode": "fclosure8",
+          "operand_text": "c[10]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 128,
+          "opcode": "define_method",
+          "operand_text": "GetMultiAreaGlobalInfoValue 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 134,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 135,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 136,
+          "opcode": "fclosure8",
+          "operand_text": "c[11]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 138,
+          "opcode": "define_method",
+          "operand_text": "RandomNum 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 144,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 145,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 146,
+          "opcode": "fclosure8",
+          "operand_text": "c[12]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 148,
+          "opcode": "define_method",
+          "operand_text": "NewTinyList 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 154,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 155,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 156,
+          "opcode": "fclosure8",
+          "operand_text": "c[13]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 158,
+          "opcode": "define_method",
+          "operand_text": "NewListView 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 164,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 165,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 166,
+          "opcode": "fclosure8",
+          "operand_text": "c[14]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 168,
+          "opcode": "define_method",
+          "operand_text": "NewList 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 174,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 175,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 176,
+          "opcode": "fclosure8",
+          "operand_text": "c[15]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 178,
+          "opcode": "define_method",
+          "operand_text": "NewTinyValueList 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 184,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 185,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 186,
+          "opcode": "fclosure8",
+          "operand_text": "c[16]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 188,
+          "opcode": "define_method",
+          "operand_text": "NewNumberList 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 194,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 195,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 196,
+          "opcode": "fclosure8",
+          "operand_text": "c[17]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 198,
+          "opcode": "define_method",
+          "operand_text": "NewStringList 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 204,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 205,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 206,
+          "opcode": "fclosure8",
+          "operand_text": "c[18]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 208,
+          "opcode": "define_method",
+          "operand_text": "NewDictionary 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 214,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 215,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 216,
+          "opcode": "fclosure8",
+          "operand_text": "c[19]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 218,
+          "opcode": "define_method",
+          "operand_text": "FormatString 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 224,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 225,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 226,
+          "opcode": "fclosure8",
+          "operand_text": "c[20]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 228,
+          "opcode": "define_method",
+          "operand_text": "IsStringNullOrEmpty 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 234,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 235,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 236,
+          "opcode": "fclosure8",
+          "operand_text": "c[21]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 238,
+          "opcode": "define_method",
+          "operand_text": "NewNumberArray 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 244,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 245,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 246,
+          "opcode": "fclosure8",
+          "operand_text": "c[22]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 248,
+          "opcode": "define_method",
+          "operand_text": "NewStringArray 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 254,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 255,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 256,
+          "opcode": "fclosure8",
+          "operand_text": "c[23]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 258,
+          "opcode": "define_method",
+          "operand_text": "ToBoolean 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 264,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 265,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 266,
+          "opcode": "fclosure8",
+          "operand_text": "c[24]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 268,
+          "opcode": "define_method",
+          "operand_text": "CreateTypedValueByTypeCode 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 274,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 275,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 276,
+          "opcode": "fclosure8",
+          "operand_text": "c[25]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 278,
+          "opcode": "define_method",
+          "operand_text": "HasMethod 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 284,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 285,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 286,
+          "opcode": "fclosure8",
+          "operand_text": "c[26]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 288,
+          "opcode": "define_method",
+          "operand_text": "HasField 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 294,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 295,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 296,
+          "opcode": "fclosure8",
+          "operand_text": "c[27]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 298,
+          "opcode": "define_method",
+          "operand_text": "GetUIEventParam 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 304,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 305,
+          "opcode": "undefined",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 306,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 307,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 308,
+          "opcode": "set_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 309,
+          "opcode": "close_loc",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 312,
+          "opcode": "close_loc",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 315,
+          "opcode": "put_var_ref",
+          "operand_text": "4",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 318,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    }
+  ]
+}

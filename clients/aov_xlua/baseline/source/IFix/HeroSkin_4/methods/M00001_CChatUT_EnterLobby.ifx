@@ -1,0 +1,16 @@
+# HeroSkin_4 · VM 1 · tên vai trò tổng hợp: CChatUT_EnterLobby
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.CChatController::CChatUT_EnterLobby()
+.function M00001
+
+L00000:
+    StackSpace     locals=0 stack=8
+L00001:
+    CallExtern     E0008 argc=0  # System.Void Assets.Scripts.GameSystem.CChatUT::EnterLobby()
+L00002:
+    Call           M00002 argc=0  # Startup_AutoLogin
+L00003:
+    Ret            0
+L00004:
+.end

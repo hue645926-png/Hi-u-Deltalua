@@ -1,0 +1,665 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/HonorRoad/Logic/CSymbolManagerFormLogic.mjs.qjbc
+; Size: 3969 bytes (3969 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "../View/CSymbolManagerFormView.mjs"
+;   from "../../../../MainApp.mjs"
+;   from "../../../Util/Util.mjs"
+;   from "../../../../Plugins/BqLog.mjs"
+; Exports:
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=1
+  ;   closure_vars=1  cpool=0  bytecode_len=4  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=10  pc2line_len=2
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=5 kind=0 const
+  ; ----- Bytecode (4 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] return                      ; stack -1 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=1
+  ;   closure_vars=0  cpool=0  bytecode_len=6  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=13  pc2line_len=2
+  ; ----- Bytecode (6 bytes) -----
+  [0x0000] push_atom_value          UGUI/Form/HOK/166_HonorRoad/Form/Form_SymbolMgr.prefab    ; stack -0 +1
+  [0x0005] return                      ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=9  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=16  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] cmp                  scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] CSymbolManagerFormView var_idx=1 kind=0 const
+  ; ----- Bytecode (9 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] dup                         ; stack -1 +2
+  [0x0004] get_arg0                    ; stack -0 +1
+  [0x0005] call_constructor         nargs=1    ; stack -2 +1
+  [0x0008] return                      ; stack -1 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=15  defined_args=0  stack_size=7
+  ;   closure_vars=5  cpool=0  bytecode_len=752  locals=15
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=19  pc2line_len=44
+  ; ----- Locals / Args (15) -----
+  ;   [ 0] viewData             scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] kingMarkSeasons      scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] honorMarkSeasons     scope=1 next=1 kind=0 const lexical 
+  ;   [ 3] legendMarkSeasons    scope=1 next=2 kind=0 const lexical 
+  ;   [ 4] kingMarkCount        scope=1 next=3 kind=0 const lexical 
+  ;   [ 5] honorMarkCount       scope=1 next=4 kind=0 const lexical 
+  ;   [ 6] legendMarkCount      scope=1 next=5 kind=0 const lexical 
+  ;   [ 7] curSeasonId          scope=1 next=6 kind=0 const lexical 
+  ;   [ 8] hasCurSeasonKing     scope=1 next=7 kind=0 const lexical 
+  ;   [ 9] hasCurSeasonHonor    scope=1 next=8 kind=0 const lexical 
+  ;   [10] hasCurSeasonLegend   scope=1 next=9 kind=0 const lexical 
+  ;   [11] kingSymbolData       scope=1 next=10 kind=0 const lexical 
+  ;   [12] honorSymbolData      scope=1 next=11 kind=0 const lexical 
+  ;   [13] legendSymbolData     scope=1 next=12 kind=0 const lexical 
+  ;   [14] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (5) -----
+  ;   [ 0] bqlog                var_idx=7 kind=0 const
+  ;   [ 1] appInstance          var_idx=5 kind=0 const
+  ;   [ 2] CSymbolManagerFormViewData var_idx=2 kind=0 const
+  ;   [ 3] CSymbolManagerListItemData var_idx=3 kind=0 const
+  ;   [ 4] enSymbolManagerItemType var_idx=4 kind=0 const
+  ; ----- Bytecode (752 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 14    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    13    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    12    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    11    ; stack -0 +0
+  [0x000C] set_loc_uninitialized    10    ; stack -0 +0
+  [0x000F] set_loc_uninitialized    9    ; stack -0 +0
+  [0x0012] set_loc_uninitialized    8    ; stack -0 +0
+  [0x0015] set_loc_uninitialized    7    ; stack -0 +0
+  [0x0018] set_loc_uninitialized    6    ; stack -0 +0
+  [0x001B] set_loc_uninitialized    5    ; stack -0 +0
+  [0x001E] set_loc_uninitialized    4    ; stack -0 +0
+  [0x0021] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0024] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0027] set_loc_uninitialized    1    ; stack -0 +0
+  [0x002A] set_loc_uninitialized    0    ; stack -0 +0
+  [0x002D] get_var_ref_check        0    ; stack -0 +1
+  [0x0030] get_field                SGameLog    ; stack -1 +1
+  [0x0035] get_field2               info    ; stack -1 +2
+  [0x003A] push_atom_value          CSymbolManagerFormLogic OnEnter    ; stack -0 +1
+  [0x003F] call_method              nargs=1    ; stack -2 +1
+  [0x0042] drop                        ; stack -1 +0
+  [0x0043] get_var                  N    ; stack -0 +1
+  [0x0048] get_field                OLDSYS_CUIEventManager    ; stack -1 +1
+  [0x004D] get_field2               GetInstance    ; stack -1 +2
+  [0x0052] call_method              nargs=0    ; stack -2 +1
+  [0x0055] get_field2               DispatchUIEvent    ; stack -1 +2
+  [0x005A] push_i32                 35780 (0x8BC4)    ; stack -0 +1
+  [0x005F] call_method              nargs=1    ; stack -2 +1
+  [0x0062] drop                        ; stack -1 +0
+  [0x0063] get_var_ref_check        1    ; stack -0 +1
+  [0x0066] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x006B] push_i32                 2057829574 (0x7AA7FCC6)    ; stack -0 +1
+  [0x0070] get_loc8                 14    ; stack -0 +1
+  [0x0072] get_field                OpenLegalSymbolMgrForm    ; stack -1 +1
+  [0x0077] get_loc8                 14    ; stack -0 +1
+  [0x0079] call_method              nargs=3    ; stack -2 +1
+  [0x007C] drop                        ; stack -1 +0
+  [0x007D] get_var_ref_check        2    ; stack -0 +1
+  [0x0080] dup                         ; stack -1 +2
+  [0x0081] call_constructor         nargs=0    ; stack -2 +1
+  [0x0084] put_loc0                    ; stack -1 +0
+  [0x0085] get_var                  N    ; stack -0 +1
+  [0x008A] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x008F] get_field                m_historyKingMarkSeasons    ; stack -1 +1
+  [0x0094] put_loc1                    ; stack -1 +0
+  [0x0095] get_var                  N    ; stack -0 +1
+  [0x009A] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x009F] get_field                m_historyHonorMarkSeasons    ; stack -1 +1
+  [0x00A4] put_loc2                    ; stack -1 +0
+  [0x00A5] get_var                  N    ; stack -0 +1
+  [0x00AA] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x00AF] get_field                m_historyLegendMarkSeasons    ; stack -1 +1
+  [0x00B4] put_loc3                    ; stack -1 +0
+  [0x00B5] get_var                  N    ; stack -0 +1
+  [0x00BA] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x00BF] get_field                m_kingMarkTimes    ; stack -1 +1
+  [0x00C4] dup                         ; stack -1 +2
+  [0x00C5] is_undefined_or_null        ; stack -1 +1
+  [0x00C6] if_false8                -> 0x00CA    ; stack -1 +0
+  [0x00C8] drop                        ; stack -1 +0
+  [0x00C9] push_0                      ; stack -0 +1
+  [0x00CA] put_loc8                 4    ; stack -1 +0
+  [0x00CC] get_var                  N    ; stack -0 +1
+  [0x00D1] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x00D6] get_field                m_honorMarkTimes    ; stack -1 +1
+  [0x00DB] dup                         ; stack -1 +2
+  [0x00DC] is_undefined_or_null        ; stack -1 +1
+  [0x00DD] if_false8                -> 0x00E1    ; stack -1 +0
+  [0x00DF] drop                        ; stack -1 +0
+  [0x00E0] push_0                      ; stack -0 +1
+  [0x00E1] put_loc8                 5    ; stack -1 +0
+  [0x00E3] get_var                  N    ; stack -0 +1
+  [0x00E8] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x00ED] get_field                m_legendMarkTimes    ; stack -1 +1
+  [0x00F2] dup                         ; stack -1 +2
+  [0x00F3] is_undefined_or_null        ; stack -1 +1
+  [0x00F4] if_false8                -> 0x00F8    ; stack -1 +0
+  [0x00F6] drop                        ; stack -1 +0
+  [0x00F7] push_0                      ; stack -0 +1
+  [0x00F8] put_loc8                 6    ; stack -1 +0
+  [0x00FA] get_var_ref_check        0    ; stack -0 +1
+  [0x00FD] get_field                SGameLog    ; stack -1 +1
+  [0x0102] get_field2               info    ; stack -1 +2
+  [0x0107] push_atom_value          CSymbolManagerFormLogic OnEnter kingMarkCount {0} honorMarkCount {1} legendMarkCount {2}    ; stack -0 +1
+  [0x010C] get_loc_check            4    ; stack -0 +1
+  [0x010F] get_loc_check            5    ; stack -0 +1
+  [0x0112] get_loc_check            6    ; stack -0 +1
+  [0x0115] call_method              nargs=4    ; stack -2 +1
+  [0x0118] drop                        ; stack -1 +0
+  [0x0119] get_var                  N    ; stack -0 +1
+  [0x011E] get_field                CLadderSystem    ; stack -1 +1
+  [0x0123] get_field2               GetInstance    ; stack -1 +2
+  [0x0128] call_method              nargs=0    ; stack -2 +1
+  [0x012B] get_field                curSeasonId    ; stack -1 +1
+  [0x0130] put_loc8                 7    ; stack -1 +0
+  [0x0132] get_loc8                 14    ; stack -0 +1
+  [0x0134] get_field2               HasCurSeasonMark    ; stack -1 +2
+  [0x0139] get_loc_check            1    ; stack -0 +1
+  [0x013C] get_loc_check            7    ; stack -0 +1
+  [0x013F] call_method              nargs=2    ; stack -2 +1
+  [0x0142] put_loc8                 8    ; stack -1 +0
+  [0x0144] get_loc8                 14    ; stack -0 +1
+  [0x0146] get_field2               HasCurSeasonMark    ; stack -1 +2
+  [0x014B] get_loc_check            2    ; stack -0 +1
+  [0x014E] get_loc_check            7    ; stack -0 +1
+  [0x0151] call_method              nargs=2    ; stack -2 +1
+  [0x0154] put_loc8                 9    ; stack -1 +0
+  [0x0156] get_loc8                 14    ; stack -0 +1
+  [0x0158] get_field2               HasCurSeasonMark    ; stack -1 +2
+  [0x015D] get_loc_check            3    ; stack -0 +1
+  [0x0160] get_loc_check            7    ; stack -0 +1
+  [0x0163] call_method              nargs=2    ; stack -2 +1
+  [0x0166] put_loc8                 10    ; stack -1 +0
+  [0x0168] get_var_ref_check        0    ; stack -0 +1
+  [0x016B] get_field                SGameLog    ; stack -1 +1
+  [0x0170] get_field2               info    ; stack -1 +2
+  [0x0175] push_atom_value          CSymbolManagerFormLogic OnEnter curSeasonId {0} hasCurSeasonKing {1} hasCurSeasonHonor {2} hasCurSeasonLegend {3}    ; stack -0 +1
+  [0x017A] get_loc_check            7    ; stack -0 +1
+  [0x017D] get_loc_check            8    ; stack -0 +1
+  [0x0180] get_loc_check            9    ; stack -0 +1
+  [0x0183] get_loc_check            10    ; stack -0 +1
+  [0x0186] call_method              nargs=5    ; stack -2 +1
+  [0x0189] drop                        ; stack -1 +0
+  [0x018A] get_var_ref_check        3    ; stack -0 +1
+  [0x018D] dup                         ; stack -1 +2
+  [0x018E] call_constructor         nargs=0    ; stack -2 +1
+  [0x0191] put_loc8                 11    ; stack -1 +0
+  [0x0193] get_loc_check            11    ; stack -0 +1
+  [0x0196] get_var_ref_check        4    ; stack -0 +1
+  [0x0199] get_field                KING_SYMBOL    ; stack -1 +1
+  [0x019E] put_field                type    ; stack -2 +0
+  [0x01A3] get_loc_check            11    ; stack -0 +1
+  [0x01A6] push_atom_value          HonorRoad_LegendMarkText    ; stack -0 +1
+  [0x01AB] put_field                name    ; stack -2 +0
+  [0x01B0] get_loc_check            11    ; stack -0 +1
+  [0x01B3] get_loc_check            4    ; stack -0 +1
+  [0x01B6] put_field                count    ; stack -2 +0
+  [0x01BB] get_loc_check            11    ; stack -0 +1
+  [0x01BE] get_loc_check            1    ; stack -0 +1
+  [0x01C1] if_false8                -> 0x01CD    ; stack -1 +0
+  [0x01C3] get_loc_check            1    ; stack -0 +1
+  [0x01C6] get_field                Count    ; stack -1 +1
+  [0x01CB] goto8                    -> 0x01CE    ; stack -0 +0
+  [0x01CD] push_0                      ; stack -0 +1
+  [0x01CE] put_field                seasonCount    ; stack -2 +0
+  [0x01D3] get_loc_check            11    ; stack -0 +1
+  [0x01D6] push_1                      ; stack -0 +1
+  [0x01D7] put_field                symbolLevel    ; stack -2 +0
+  [0x01DC] get_loc_check            11    ; stack -0 +1
+  [0x01DF] get_loc_check            8    ; stack -0 +1
+  [0x01E2] put_field                hasCurSeasonSymbol    ; stack -2 +0
+  [0x01E7] get_loc_check            0    ; stack -0 +1
+  [0x01EA] get_field                listData    ; stack -1 +1
+  [0x01EF] get_field2               push    ; stack -1 +2
+  [0x01F4] get_loc_check            11    ; stack -0 +1
+  [0x01F7] call_method              nargs=1    ; stack -2 +1
+  [0x01FA] drop                        ; stack -1 +0
+  [0x01FB] get_var_ref_check        3    ; stack -0 +1
+  [0x01FE] dup                         ; stack -1 +2
+  [0x01FF] call_constructor         nargs=0    ; stack -2 +1
+  [0x0202] put_loc8                 12    ; stack -1 +0
+  [0x0204] get_loc_check            12    ; stack -0 +1
+  [0x0207] get_var_ref_check        4    ; stack -0 +1
+  [0x020A] get_field                HONOR_SYMBOL    ; stack -1 +1
+  [0x020F] put_field                type    ; stack -2 +0
+  [0x0214] get_loc_check            12    ; stack -0 +1
+  [0x0217] push_atom_value          HonorRoad_GloryLegendMarkText    ; stack -0 +1
+  [0x021C] put_field                name    ; stack -2 +0
+  [0x0221] get_loc_check            12    ; stack -0 +1
+  [0x0224] get_loc_check            5    ; stack -0 +1
+  [0x0227] put_field                count    ; stack -2 +0
+  [0x022C] get_loc_check            12    ; stack -0 +1
+  [0x022F] get_loc_check            2    ; stack -0 +1
+  [0x0232] if_false8                -> 0x023E    ; stack -1 +0
+  [0x0234] get_loc_check            2    ; stack -0 +1
+  [0x0237] get_field                Count    ; stack -1 +1
+  [0x023C] goto8                    -> 0x023F    ; stack -0 +0
+  [0x023E] push_0                      ; stack -0 +1
+  [0x023F] put_field                seasonCount    ; stack -2 +0
+  [0x0244] get_loc_check            12    ; stack -0 +1
+  [0x0247] push_2                      ; stack -0 +1
+  [0x0248] put_field                symbolLevel    ; stack -2 +0
+  [0x024D] get_loc_check            12    ; stack -0 +1
+  [0x0250] get_loc_check            9    ; stack -0 +1
+  [0x0253] put_field                hasCurSeasonSymbol    ; stack -2 +0
+  [0x0258] get_loc_check            0    ; stack -0 +1
+  [0x025B] get_field                listData    ; stack -1 +1
+  [0x0260] get_field2               push    ; stack -1 +2
+  [0x0265] get_loc_check            12    ; stack -0 +1
+  [0x0268] call_method              nargs=1    ; stack -2 +1
+  [0x026B] drop                        ; stack -1 +0
+  [0x026C] get_var_ref_check        3    ; stack -0 +1
+  [0x026F] dup                         ; stack -1 +2
+  [0x0270] call_constructor         nargs=0    ; stack -2 +1
+  [0x0273] put_loc8                 13    ; stack -1 +0
+  [0x0275] get_loc_check            13    ; stack -0 +1
+  [0x0278] get_var_ref_check        4    ; stack -0 +1
+  [0x027B] get_field                LEGEND_SYMBOL    ; stack -1 +1
+  [0x0280] put_field                type    ; stack -2 +0
+  [0x0285] get_loc_check            13    ; stack -0 +1
+  [0x0288] push_atom_value          HonorRoad_EternalLegendMarkText    ; stack -0 +1
+  [0x028D] put_field                name    ; stack -2 +0
+  [0x0292] get_loc_check            13    ; stack -0 +1
+  [0x0295] get_loc_check            6    ; stack -0 +1
+  [0x0298] put_field                count    ; stack -2 +0
+  [0x029D] get_loc_check            13    ; stack -0 +1
+  [0x02A0] get_loc_check            3    ; stack -0 +1
+  [0x02A3] if_false8                -> 0x02AF    ; stack -1 +0
+  [0x02A5] get_loc_check            3    ; stack -0 +1
+  [0x02A8] get_field                Count    ; stack -1 +1
+  [0x02AD] goto8                    -> 0x02B0    ; stack -0 +0
+  [0x02AF] push_0                      ; stack -0 +1
+  [0x02B0] put_field                seasonCount    ; stack -2 +0
+  [0x02B5] get_loc_check            13    ; stack -0 +1
+  [0x02B8] push_3                      ; stack -0 +1
+  [0x02B9] put_field                symbolLevel    ; stack -2 +0
+  [0x02BE] get_loc_check            13    ; stack -0 +1
+  [0x02C1] get_loc_check            10    ; stack -0 +1
+  [0x02C4] put_field                hasCurSeasonSymbol    ; stack -2 +0
+  [0x02C9] get_loc_check            0    ; stack -0 +1
+  [0x02CC] get_field                listData    ; stack -1 +1
+  [0x02D1] get_field2               push    ; stack -1 +2
+  [0x02D6] get_loc_check            13    ; stack -0 +1
+  [0x02D9] call_method              nargs=1    ; stack -2 +1
+  [0x02DC] drop                        ; stack -1 +0
+  [0x02DD] get_loc8                 14    ; stack -0 +1
+  [0x02DF] get_field                m_view    ; stack -1 +1
+  [0x02E4] get_field2               SetData    ; stack -1 +2
+  [0x02E9] get_loc_check            0    ; stack -0 +1
+  [0x02EC] call_method              nargs=1    ; stack -2 +1
+  [0x02EF] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=70  pc2line_len=1
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=2  vars=3  defined_args=2  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=77  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=72  pc2line_len=12
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] markSeasons          scope=0 next=0 kind=0 
+  ;   [ 1] curSeasonId          scope=0 next=0 kind=0 
+  ;   [ 2] count                scope=1 next=-1 kind=0 const lexical 
+  ;   [ 3] i                    scope=4 next=0 kind=0 lexical 
+  ;   [ 4] seasonInfo           scope=5 next=1 kind=0 const lexical 
+  ; ----- Bytecode (77 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_arg0                    ; stack -0 +1
+  [0x0004] lnot                        ; stack -1 +1
+  [0x0005] if_false8                -> 0x0009    ; stack -1 +0
+  [0x0007] push_false                  ; stack -0 +1
+  [0x0008] return                      ; stack -1 +0
+  [0x0009] get_arg0                    ; stack -0 +1
+  [0x000A] get_field                Count    ; stack -1 +1
+  [0x000F] put_loc0                    ; stack -1 +0
+  [0x0010] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] put_loc1                    ; stack -1 +0
+  [0x0015] get_loc_check            1    ; stack -0 +1
+  [0x0018] get_loc_check            0    ; stack -0 +1
+  [0x001B] lt                          ; stack -2 +1
+  [0x001C] if_false8                -> 0x004B    ; stack -1 +0
+  [0x001E] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0021] get_arg0                    ; stack -0 +1
+  [0x0022] get_field2               get_Item    ; stack -1 +2
+  [0x0027] get_loc_check            1    ; stack -0 +1
+  [0x002A] call_method              nargs=1    ; stack -2 +1
+  [0x002D] put_loc2                    ; stack -1 +0
+  [0x002E] get_loc_check            2    ; stack -0 +1
+  [0x0031] if_false8                -> 0x0041    ; stack -1 +0
+  [0x0033] get_loc_check            2    ; stack -0 +1
+  [0x0036] get_field                nSeasonID    ; stack -1 +1
+  [0x003B] get_arg1                    ; stack -0 +1
+  [0x003C] strict_eq                   ; stack -2 +1
+  [0x003D] if_false8                -> 0x0041    ; stack -1 +0
+  [0x003F] push_true                   ; stack -0 +1
+  [0x0040] return                      ; stack -1 +0
+  [0x0041] get_loc_check            1    ; stack -0 +1
+  [0x0044] post_inc                    ; stack -1 +2
+  [0x0045] put_loc_check            1    ; stack -1 +0
+  [0x0048] drop                        ; stack -1 +0
+  [0x0049] goto8                    -> 0x0015    ; stack -0 +0
+  [0x004B] push_false                  ; stack -0 +1
+  [0x004C] return                      ; stack -1 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=1  vars=4  defined_args=1  stack_size=4
+  ;   closure_vars=4  cpool=0  bytecode_len=251  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=85  pc2line_len=18
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] uiEvent              scope=0 next=0 kind=0 
+  ;   [ 1] itemType             scope=3 next=-1 kind=0 const lexical 
+  ;   [ 2] symbolCount          scope=3 next=0 kind=0 const lexical 
+  ;   [ 3] openParam            scope=6 next=1 kind=0 const lexical 
+  ;   [ 4] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (4) -----
+  ;   [ 0] bqlog                var_idx=7 kind=0 const
+  ;   [ 1] CSymbolManagerFormView var_idx=1 kind=0 const
+  ;   [ 2] Utils                var_idx=6 kind=0 const
+  ;   [ 3] appInstance          var_idx=5 kind=0 const
+  ; ----- Bytecode (251 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc3                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field                SGameLog    ; stack -1 +1
+  [0x000A] get_field2               info    ; stack -1 +2
+  [0x000F] push_atom_value          CSymbolManagerFormLogic OpenLegalSymbolMgrForm    ; stack -0 +1
+  [0x0014] call_method              nargs=1    ; stack -2 +1
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] get_arg0                    ; stack -0 +1
+  [0x0019] get_field                m_customizedParams    ; stack -1 +1
+  [0x001E] get_var                  N    ; stack -0 +1
+  [0x0023] get_field                UIEventParamDefineNumbers    ; stack -1 +1
+  [0x0028] instanceof                  ; stack -2 +1
+  [0x0029] if_false                 -> 0x00FA    ; stack -1 +0
+  [0x002E] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0031] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0034] get_arg0                    ; stack -0 +1
+  [0x0035] get_field                m_customizedParams    ; stack -1 +1
+  [0x003A] get_field                tag    ; stack -1 +1
+  [0x003F] put_loc0                    ; stack -1 +0
+  [0x0040] get_arg0                    ; stack -0 +1
+  [0x0041] get_field                m_customizedParams    ; stack -1 +1
+  [0x0046] get_field                tag2    ; stack -1 +1
+  [0x004B] put_loc1                    ; stack -1 +0
+  [0x004C] get_loc_check            1    ; stack -0 +1
+  [0x004F] push_0                      ; stack -0 +1
+  [0x0050] lte                         ; stack -2 +1
+  [0x0051] if_false8                -> 0x0088    ; stack -1 +0
+  [0x0053] get_var_ref_check        0    ; stack -0 +1
+  [0x0056] get_field                SGameLog    ; stack -1 +1
+  [0x005B] get_field2               info    ; stack -1 +2
+  [0x0060] push_atom_value          CSymbolManagerFormLogic OpenLegalSymbolMgrForm openParam symbolCount <= 0    ; stack -0 +1
+  [0x0065] call_method              nargs=1    ; stack -2 +1
+  [0x0068] drop                        ; stack -1 +0
+  [0x0069] get_var                  N    ; stack -0 +1
+  [0x006E] get_field                CMessageBoxHelper    ; stack -1 +1
+  [0x0073] get_field                instance    ; stack -1 +1
+  [0x0078] get_field2               OpenTips    ; stack -1 +2
+  [0x007D] push_atom_value          HonorRoad_Symbol_SymbolCountIsZero    ; stack -0 +1
+  [0x0082] push_true                   ; stack -0 +1
+  [0x0083] call_method              nargs=2    ; stack -2 +1
+  [0x0086] drop                        ; stack -1 +0
+  [0x0087] return_undef                ; stack -0 +0
+  [0x0088] set_loc_uninitialized    2    ; stack -0 +0
+  [0x008B] get_var_ref_check        1    ; stack -0 +1
+  [0x008E] get_field2               MarkCurSeasonRedDotViewed    ; stack -1 +2
+  [0x0093] get_loc_check            0    ; stack -0 +1
+  [0x0096] call_method              nargs=1    ; stack -2 +1
+  [0x0099] drop                        ; stack -1 +0
+  [0x009A] get_loc3                    ; stack -0 +1
+  [0x009B] get_field2               RefreshClickedItemRedDot    ; stack -1 +2
+  [0x00A0] get_loc_check            0    ; stack -0 +1
+  [0x00A3] call_method              nargs=1    ; stack -2 +1
+  [0x00A6] drop                        ; stack -1 +0
+  [0x00A7] get_var_ref_check        2    ; stack -0 +1
+  [0x00AA] get_field2               GetUIEventParam    ; stack -1 +2
+  [0x00AF] get_var                  N    ; stack -0 +1
+  [0x00B4] get_field                CInteger    ; stack -1 +1
+  [0x00B9] call_method              nargs=1    ; stack -2 +1
+  [0x00BC] put_loc2                    ; stack -1 +0
+  [0x00BD] get_loc_check            2    ; stack -0 +1
+  [0x00C0] get_loc_check            0    ; stack -0 +1
+  [0x00C3] put_field                m_value    ; stack -2 +0
+  [0x00C8] get_var_ref_check        0    ; stack -0 +1
+  [0x00CB] get_field                SGameLog    ; stack -1 +1
+  [0x00D0] get_field2               info    ; stack -1 +2
+  [0x00D5] push_atom_value          CSymbolManagerFormLogic OpenLegalSymbolMgrForm openParam {0}    ; stack -0 +1
+  [0x00DA] get_loc_check            2    ; stack -0 +1
+  [0x00DD] get_field                m_value    ; stack -1 +1
+  [0x00E2] call_method              nargs=2    ; stack -2 +1
+  [0x00E5] drop                        ; stack -1 +0
+  [0x00E6] get_var_ref_check        3    ; stack -0 +1
+  [0x00E9] get_field2               StartLogic    ; stack -1 +2
+  [0x00EE] push_atom_value          InGamePath:JS/GameScripts/GameSystem/HonorRoad/Logic/CLegalSymbolMgrFormLogic.mjs    ; stack -0 +1
+  [0x00F3] get_loc_check            2    ; stack -0 +1
+  [0x00F6] call_method              nargs=2    ; stack -2 +1
+  [0x00F9] drop                        ; stack -1 +0
+  [0x00FA] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=1  vars=3  defined_args=1  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=118  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=106  pc2line_len=10
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] itemType             scope=0 next=0 kind=0 
+  ;   [ 1] viewData             scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] i                    scope=4 next=0 kind=0 lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (118 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc2                    ; stack -0 +1
+  [0x0006] get_field                m_view    ; stack -1 +1
+  [0x000B] dup                         ; stack -1 +2
+  [0x000C] is_undefined_or_null        ; stack -1 +1
+  [0x000D] if_false8                -> 0x0013    ; stack -1 +0
+  [0x000F] drop                        ; stack -1 +0
+  [0x0010] undefined                   ; stack -0 +1
+  [0x0011] goto8                    -> 0x0018    ; stack -0 +0
+  [0x0013] get_field                m_data    ; stack -1 +1
+  [0x0018] put_loc0                    ; stack -1 +0
+  [0x0019] get_loc_check            0    ; stack -0 +1
+  [0x001C] lnot                        ; stack -1 +1
+  [0x001D] if_false8                -> 0x0020    ; stack -1 +0
+  [0x001F] return_undef                ; stack -0 +0
+  [0x0020] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0023] push_0                      ; stack -0 +1
+  [0x0024] put_loc1                    ; stack -1 +0
+  [0x0025] get_loc_check            1    ; stack -0 +1
+  [0x0028] get_loc_check            0    ; stack -0 +1
+  [0x002B] get_field                listData    ; stack -1 +1
+  [0x0030] get_length                  ; stack -1 +1
+  [0x0031] lt                          ; stack -2 +1
+  [0x0032] if_false8                -> 0x0067    ; stack -1 +0
+  [0x0034] get_loc_check            0    ; stack -0 +1
+  [0x0037] get_field                listData    ; stack -1 +1
+  [0x003C] get_loc_check            1    ; stack -0 +1
+  [0x003F] get_array_el                ; stack -2 +1
+  [0x0040] get_field                type    ; stack -1 +1
+  [0x0045] get_arg0                    ; stack -0 +1
+  [0x0046] strict_eq                   ; stack -2 +1
+  [0x0047] if_false8                -> 0x005D    ; stack -1 +0
+  [0x0049] get_loc_check            0    ; stack -0 +1
+  [0x004C] get_field                listData    ; stack -1 +1
+  [0x0051] get_loc_check            1    ; stack -0 +1
+  [0x0054] get_array_el                ; stack -2 +1
+  [0x0055] push_false                  ; stack -0 +1
+  [0x0056] put_field                hasCurSeasonSymbol    ; stack -2 +0
+  [0x005B] goto8                    -> 0x0067    ; stack -0 +0
+  [0x005D] get_loc_check            1    ; stack -0 +1
+  [0x0060] post_inc                    ; stack -1 +2
+  [0x0061] put_loc_check            1    ; stack -1 +0
+  [0x0064] drop                        ; stack -1 +0
+  [0x0065] goto8                    -> 0x0025    ; stack -0 +0
+  [0x0067] get_loc2                    ; stack -0 +1
+  [0x0068] get_field                m_view    ; stack -1 +1
+  [0x006D] get_field2               RefreshUI    ; stack -1 +2
+  [0x0072] call_method              nargs=0    ; stack -2 +1
+  [0x0075] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=1  vars=3  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=50  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=119  pc2line_len=1
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] a                    scope=0 next=0 kind=0 
+  ;   [ 1] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 2] new.target           scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (50 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0009] check_ctor                  ; stack -0 +0
+  [0x000A] rest                     0    ; stack -0 +1
+  [0x000D] put_arg0                    ; stack -1 +0
+  [0x000E] get_loc0                    ; stack -0 +1
+  [0x000F] get_super                   ; stack -1 +1
+  [0x0010] get_loc1                    ; stack -0 +1
+  [0x0011] array_from               nargs=0    ; stack -0 +1
+  [0x0014] push_0                      ; stack -0 +1
+  [0x0015] get_arg0                    ; stack -0 +1
+  [0x0016] append                      ; stack -3 +2
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] apply                    1    ; stack -3 +1
+  [0x001B] dup                         ; stack -1 +2
+  [0x001C] put_loc_check_init       2    ; stack -1 +0
+  [0x001F] get_var_ref_check        0    ; stack -0 +1
+  [0x0022] dup                         ; stack -1 +2
+  [0x0023] if_false8                -> 0x002C    ; stack -1 +0
+  [0x0025] get_loc_check            2    ; stack -0 +1
+  [0x0028] swap                        ; stack -2 +2
+  [0x0029] call_method              nargs=0    ; stack -2 +1
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] drop                        ; stack -1 +0
+  [0x002E] get_loc_check            2    ; stack -0 +1
+  [0x0031] return                      ; stack -1 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function <eval> =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=9  cpool=9  bytecode_len=96  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=22
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] CSymbolManagerFormLogic scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ; ----- Closure Vars (9) -----
+  ;   [ 0] CFormLogic           var_idx=0 kind=0 const
+  ;   [ 1] CSymbolManagerFormView var_idx=1 kind=0 const
+  ;   [ 2] CSymbolManagerFormViewData var_idx=2 kind=0 const
+  ;   [ 3] CSymbolManagerListItemData var_idx=3 kind=0 const
+  ;   [ 4] enSymbolManagerItemType var_idx=4 kind=0 const
+  ;   [ 5] appInstance          var_idx=5 kind=0 const
+  ;   [ 6] Utils                var_idx=6 kind=0 const
+  ;   [ 7] bqlog                var_idx=7 kind=0 const
+  ;   [ 8] CSymbolManagerFormLogic var_idx=0 kind=0 local 
+  ; ----- Constant Pool (9 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ;   c[6] _function_7
+  ;   c[7] _function_8
+  ;   c[8] _function_9
+  ; ----- Bytecode (96 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_var_ref_check        0    ; stack -0 +1
+  [0x000A] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000D] push_const8              c[8]    ; stack -0 +1
+  [0x000F] define_class             CSymbolManagerFormLogic 1    ; stack -2 +2
+  [0x0015] fclosure8                c[0]    ; stack -0 +1
+  [0x0017] define_method            GetCurentApp 0    ; stack -2 +1
+  [0x001D] fclosure8                c[1]    ; stack -0 +1
+  [0x001F] define_method            m_formPath 0    ; stack -2 +1
+  [0x0025] fclosure8                c[2]    ; stack -0 +1
+  [0x0027] define_method            SetView 0    ; stack -2 +1
+  [0x002D] fclosure8                c[3]    ; stack -0 +1
+  [0x002F] define_method            OnEnter 0    ; stack -2 +1
+  [0x0035] fclosure8                c[4]    ; stack -0 +1
+  [0x0037] define_method            OnLeave 0    ; stack -2 +1
+  [0x003D] fclosure8                c[5]    ; stack -0 +1
+  [0x003F] define_method            HasCurSeasonMark 0    ; stack -2 +1
+  [0x0045] fclosure8                c[6]    ; stack -0 +1
+  [0x0047] define_method            OpenLegalSymbolMgrForm 0    ; stack -2 +1
+  [0x004D] fclosure8                c[7]    ; stack -0 +1
+  [0x004F] define_method            RefreshClickedItemRedDot 0    ; stack -2 +1
+  [0x0055] undefined                   ; stack -0 +1
+  [0x0056] put_loc1                    ; stack -1 +0
+  [0x0057] drop                        ; stack -1 +0
+  [0x0058] set_loc0                    ; stack -1 +1
+  [0x0059] close_loc                1    ; stack -0 +0
+  [0x005C] put_var_ref              8    ; stack -1 +0
+  [0x005F] return_undef                ; stack -0 +0
+  ; ===== End Function #10 =====
+

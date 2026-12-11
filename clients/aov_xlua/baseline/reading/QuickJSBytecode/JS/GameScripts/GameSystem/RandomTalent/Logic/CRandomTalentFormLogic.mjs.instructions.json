@@ -1,0 +1,2843 @@
+{
+  "format": "instruction-listing-v1",
+  "input_sha256": "24c45876111693a1ece158017b33f9b466dfa862f474302ed76ac58e1f770150",
+  "note": "Operands and constants retain textual rendering; raw qjbc is authoritative. Not executable source.",
+  "functions": [
+    {
+      "id": 1,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=4  defined_args=0  stack_size=5",
+        "  ;   closure_vars=2  cpool=0  bytecode_len=64  locals=4",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=10  pc2line_len=4",
+        "  ; ----- Locals / Args (4) -----",
+        "  ;   [ 0] this.active_func     scope=0 next=0 kind=0 ",
+        "  ;   [ 1] new.target           scope=0 next=0 kind=0 ",
+        "  ;   [ 2] arguments            scope=0 next=0 kind=0 ",
+        "  ;   [ 3] this                 scope=0 next=0 kind=0 lexical ",
+        "  ; ----- Closure Vars (2) -----",
+        "  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const",
+        "  ;   [ 1] CRandomTalentFormViewData var_idx=2 kind=0 const",
+        "  ; ----- Bytecode (64 bytes) -----",
+        "  ; ===== End Function #1 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "special_object",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 2,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "special_object",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 5,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 6,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 9,
+          "opcode": "special_object",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 11,
+          "opcode": "put_loc2",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 12,
+          "opcode": "check_ctor",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 13,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 14,
+          "opcode": "get_super",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 15,
+          "opcode": "get_loc1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 16,
+          "opcode": "array_from",
+          "operand_text": "nargs=0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 19,
+          "opcode": "push_0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 20,
+          "opcode": "get_loc2",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 21,
+          "opcode": "append",
+          "operand_text": "",
+          "stack_pop": 3,
+          "stack_push": 2
+        },
+        {
+          "pc": 22,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 23,
+          "opcode": "apply",
+          "operand_text": "1",
+          "stack_pop": 3,
+          "stack_push": 1
+        },
+        {
+          "pc": 26,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 27,
+          "opcode": "put_loc_check_init",
+          "operand_text": "3",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 30,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 33,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 34,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x002B",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 36,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 39,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 40,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 43,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 44,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 45,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 48,
+          "opcode": "get_var_ref_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 51,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 52,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 55,
+          "opcode": "put_field",
+          "operand_text": "m_data",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 60,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 63,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=0  defined_args=0  stack_size=1",
+        "  ;   closure_vars=1  cpool=0  bytecode_len=4  locals=0",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=14  pc2line_len=2",
+        "  ; ----- Closure Vars (1) -----",
+        "  ;   [ 0] appInstance          var_idx=3 kind=0 const",
+        "  ; ----- Bytecode (4 bytes) -----",
+        "  ; ===== End Function #2 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 3,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=0  defined_args=0  stack_size=1",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=6  locals=0",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=17  pc2line_len=2",
+        "  ; ----- Bytecode (6 bytes) -----",
+        "  ; ===== End Function #3 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_atom_value",
+          "operand_text": "UGUI/Form/HOK/205_RandomTalent/Form/RandomTalentForm.prefab",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 5,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=0  defined_args=1  stack_size=3",
+        "  ;   closure_vars=1  cpool=0  bytecode_len=9  locals=1",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=20  pc2line_len=2",
+        "  ; ----- Locals / Args (1) -----",
+        "  ;   [ 0] cmp                  scope=0 next=0 kind=0 ",
+        "  ; ----- Closure Vars (1) -----",
+        "  ;   [ 0] CRandomTalentFormView var_idx=1 kind=0 const",
+        "  ; ----- Bytecode (9 bytes) -----",
+        "  ; ===== End Function #4 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 3,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 4,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 5,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 8,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=1  defined_args=0  stack_size=5",
+        "  ;   closure_vars=2  cpool=0  bytecode_len=100  locals=1",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=23  pc2line_len=6",
+        "  ; ----- Locals / Args (1) -----",
+        "  ;   [ 0] this                 scope=0 next=0 kind=0 ",
+        "  ; ----- Closure Vars (2) -----",
+        "  ;   [ 0] bqlog                var_idx=4 kind=0 const",
+        "  ;   [ 1] appInstance          var_idx=3 kind=0 const",
+        "  ; ----- Bytecode (100 bytes) -----",
+        "  ; ===== End Function #5 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 2,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 5,
+          "opcode": "get_field",
+          "operand_text": "SGameLog",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 10,
+          "opcode": "get_field2",
+          "operand_text": "info",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 15,
+          "opcode": "push_atom_value",
+          "operand_text": "[CRandomTalentForm] OnEnter",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 20,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 24,
+          "opcode": "get_var_ref_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 27,
+          "opcode": "get_field2",
+          "operand_text": "AddUIEventListener",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 32,
+          "opcode": "push_i32",
+          "operand_text": "860397901 (0x3348A14D)",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 37,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 38,
+          "opcode": "get_field",
+          "operand_text": "OnClose",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 43,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 44,
+          "opcode": "call_method",
+          "operand_text": "nargs=3",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 47,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 48,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 49,
+          "opcode": "get_field2",
+          "operand_text": "InitData",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 54,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 57,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 58,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 59,
+          "opcode": "get_field",
+          "operand_text": "m_view",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 64,
+          "opcode": "get_field2",
+          "operand_text": "SetData",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 69,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 70,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 75,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 78,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 79,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 80,
+          "opcode": "get_field2",
+          "operand_text": "LoadPart",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 85,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 86,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 91,
+          "opcode": "get_field",
+          "operand_text": "curMenuType",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 96,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 99,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=2  defined_args=0  stack_size=5",
+        "  ;   closure_vars=2  cpool=0  bytecode_len=137  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=30  pc2line_len=8",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] partLogic            scope=4 next=-1 kind=0 const lexical ",
+        "  ;   [ 1] this                 scope=0 next=0 kind=0 ",
+        "  ; ----- Closure Vars (2) -----",
+        "  ;   [ 0] bqlog                var_idx=4 kind=0 const",
+        "  ;   [ 1] appInstance          var_idx=3 kind=0 const",
+        "  ; ----- Bytecode (137 bytes) -----",
+        "  ; ===== End Function #6 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 2,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 5,
+          "opcode": "get_field",
+          "operand_text": "SGameLog",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 10,
+          "opcode": "get_field2",
+          "operand_text": "info",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 15,
+          "opcode": "push_atom_value",
+          "operand_text": "[CRandomTalentForm] OnLeave",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 20,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 24,
+          "opcode": "get_var_ref_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 27,
+          "opcode": "get_field2",
+          "operand_text": "RemoveUIEventListener",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 32,
+          "opcode": "push_i32",
+          "operand_text": "860397901 (0x3348A14D)",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 37,
+          "opcode": "get_loc1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 38,
+          "opcode": "get_field",
+          "operand_text": "OnClose",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 43,
+          "opcode": "get_loc1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 44,
+          "opcode": "call_method",
+          "operand_text": "nargs=3",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 47,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 48,
+          "opcode": "get_loc1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 49,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 54,
+          "opcode": "get_field",
+          "operand_text": "partLogics",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 59,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0069",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 61,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 64,
+          "opcode": "get_loc1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 65,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 70,
+          "opcode": "get_field",
+          "operand_text": "partLogics",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 75,
+          "opcode": "for_of_start",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 3
+        },
+        {
+          "pc": 76,
+          "opcode": "goto8",
+          "operand_text": "-> 0x0063",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 78,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 79,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 82,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 83,
+          "opcode": "is_undefined_or_null",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 84,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x005A",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 86,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 87,
+          "opcode": "undefined",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 88,
+          "opcode": "goto8",
+          "operand_text": "-> 0x0062",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 90,
+          "opcode": "get_field2",
+          "operand_text": "DoStop",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 95,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 98,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 99,
+          "opcode": "for_of_next",
+          "operand_text": "0",
+          "stack_pop": 3,
+          "stack_push": 5
+        },
+        {
+          "pc": 101,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x004E",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 103,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 104,
+          "opcode": "iterator_close",
+          "operand_text": "",
+          "stack_pop": 3,
+          "stack_push": 0
+        },
+        {
+          "pc": 105,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 110,
+          "opcode": "get_field",
+          "operand_text": "OLDSYS_CUIEventManager",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 115,
+          "opcode": "get_field2",
+          "operand_text": "GetInstance",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 120,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 123,
+          "opcode": "get_field2",
+          "operand_text": "DispatchUIEvent",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 128,
+          "opcode": "push_i32",
+          "operand_text": "35763 (0x8BB3)",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 133,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 136,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=2  defined_args=0  stack_size=2",
+        "  ;   closure_vars=1  cpool=0  bytecode_len=56  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=41  pc2line_len=4",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] temp                 scope=1 next=-1 kind=0 const lexical ",
+        "  ;   [ 1] this                 scope=0 next=0 kind=0 ",
+        "  ; ----- Closure Vars (1) -----",
+        "  ;   [ 0] CRandomTalentAlbumPartLogic var_idx=5 kind=0 const",
+        "  ; ----- Bytecode (56 bytes) -----",
+        "  ; ===== End Function #7 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 2,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 5,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 8,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 9,
+          "opcode": "call_constructor",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 12,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 13,
+          "opcode": "get_loc1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 14,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 19,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 22,
+          "opcode": "array_from",
+          "operand_text": "nargs=1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 25,
+          "opcode": "put_field",
+          "operand_text": "partLogics",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 30,
+          "opcode": "get_loc1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 31,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 36,
+          "opcode": "get_loc1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 37,
+          "opcode": "get_field",
+          "operand_text": "m_view",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 42,
+          "opcode": "get_field",
+          "operand_text": "randomTalentAlbumPart",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 47,
+          "opcode": "array_from",
+          "operand_text": "nargs=1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 50,
+          "opcode": "put_field",
+          "operand_text": "m_NwTrans",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 55,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=1  defined_args=1  stack_size=2",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=12  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=46  pc2line_len=2",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] _uiEvent             scope=0 next=0 kind=0 ",
+        "  ;   [ 1] this                 scope=0 next=0 kind=0 ",
+        "  ; ----- Bytecode (12 bytes) -----",
+        "  ; ===== End Function #8 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 2,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 3,
+          "opcode": "get_field2",
+          "operand_text": "Stop",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 8,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 11,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=5  defined_args=1  stack_size=6",
+        "  ;   closure_vars=1  cpool=0  bytecode_len=556  locals=6",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=49  pc2line_len=28",
+        "  ; ----- Locals / Args (6) -----",
+        "  ;   [ 0] menuType             scope=0 next=0 kind=0 ",
+        "  ;   [ 1] index                scope=1 next=-1 kind=0 const lexical ",
+        "  ;   [ 2] partLogic            scope=10 next=3 kind=0 const lexical ",
+        "  ;   [ 3] i                    scope=12 next=3 kind=0 lexical ",
+        "  ;   [ 4] transForm            scope=1 next=0 kind=0 const lexical ",
+        "  ;   [ 5] this                 scope=0 next=0 kind=0 ",
+        "  ; ----- Closure Vars (1) -----",
+        "  ;   [ 0] bqlog                var_idx=4 kind=0 const",
+        "  ; ----- Bytecode (556 bytes) -----",
+        "  ; ===== End Function #9 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "put_loc8",
+          "operand_text": "4",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 6,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 9,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 10,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 11,
+          "opcode": "get_loc8",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 13,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 18,
+          "opcode": "get_field",
+          "operand_text": "m_NwTrans",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "lnot",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 24,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0030",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 26,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 29,
+          "opcode": "get_field",
+          "operand_text": "SGameLog",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 34,
+          "opcode": "get_field2",
+          "operand_text": "info",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 39,
+          "opcode": "push_atom_value",
+          "operand_text": "[CRandomTalentForm] nwtrans isn't init",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 44,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 47,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 48,
+          "opcode": "get_loc8",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 50,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 55,
+          "opcode": "get_field",
+          "operand_text": "partLogics",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 60,
+          "opcode": "lnot",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 61,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0055",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 63,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 66,
+          "opcode": "get_field",
+          "operand_text": "SGameLog",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 71,
+          "opcode": "get_field2",
+          "operand_text": "info",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 76,
+          "opcode": "push_atom_value",
+          "operand_text": "[CRandomTalentForm] partLogic isn't init",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 81,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 84,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 85,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 88,
+          "opcode": "push_0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 89,
+          "opcode": "lt",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 90,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 91,
+          "opcode": "if_true8",
+          "operand_text": "-> 0x006F",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 93,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 94,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 97,
+          "opcode": "get_loc8",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 99,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 104,
+          "opcode": "get_field",
+          "operand_text": "partLogics",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 109,
+          "opcode": "get_length",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 110,
+          "opcode": "gte",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 111,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x00A1",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 113,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 116,
+          "opcode": "get_field",
+          "operand_text": "SGameLog",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 121,
+          "opcode": "get_field2",
+          "operand_text": "info",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 126,
+          "opcode": "push_atom_value",
+          "operand_text": "[CRandomTalentForm] menuType map partLogic index out of range,and the range is [0,",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 131,
+          "opcode": "get_field2",
+          "operand_text": "concat",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 136,
+          "opcode": "get_loc8",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 138,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 143,
+          "opcode": "get_field",
+          "operand_text": "partLogics",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 148,
+          "opcode": "get_length",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 149,
+          "opcode": "push_atom_value",
+          "operand_text": ")",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 154,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 157,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 160,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 161,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 164,
+          "opcode": "push_0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 165,
+          "opcode": "lt",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 166,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 167,
+          "opcode": "if_true8",
+          "operand_text": "-> 0x00BB",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 169,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 170,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 173,
+          "opcode": "get_loc8",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 175,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 180,
+          "opcode": "get_field",
+          "operand_text": "m_NwTrans",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 185,
+          "opcode": "get_length",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 186,
+          "opcode": "gte",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 187,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x00ED",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 189,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 192,
+          "opcode": "get_field",
+          "operand_text": "SGameLog",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 197,
+          "opcode": "get_field2",
+          "operand_text": "info",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 202,
+          "opcode": "push_atom_value",
+          "operand_text": "[CRandomTalentForm] menuType map nwtrans index out of range,and the range is [0,",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 207,
+          "opcode": "get_field2",
+          "operand_text": "concat",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 212,
+          "opcode": "get_loc8",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 214,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 219,
+          "opcode": "get_field",
+          "operand_text": "m_NwTrans",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 224,
+          "opcode": "get_length",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 225,
+          "opcode": "push_atom_value",
+          "operand_text": ")",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 230,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 233,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 236,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 237,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 240,
+          "opcode": "get_loc8",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 242,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 247,
+          "opcode": "get_field",
+          "operand_text": "partLogics",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 252,
+          "opcode": "for_of_start",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 3
+        },
+        {
+          "pc": 253,
+          "opcode": "goto8",
+          "operand_text": "-> 0x0114",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 255,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 256,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 259,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 260,
+          "opcode": "is_undefined_or_null",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 261,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x010B",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 263,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 264,
+          "opcode": "undefined",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 265,
+          "opcode": "goto8",
+          "operand_text": "-> 0x0113",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 267,
+          "opcode": "get_field2",
+          "operand_text": "DoStop",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 272,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 275,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 276,
+          "opcode": "for_of_next",
+          "operand_text": "0",
+          "stack_pop": 3,
+          "stack_push": 5
+        },
+        {
+          "pc": 278,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x00FF",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 280,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 281,
+          "opcode": "iterator_close",
+          "operand_text": "",
+          "stack_pop": 3,
+          "stack_push": 0
+        },
+        {
+          "pc": 282,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 285,
+          "opcode": "push_0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 286,
+          "opcode": "put_loc2",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 287,
+          "opcode": "get_loc_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 290,
+          "opcode": "get_loc8",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 292,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 297,
+          "opcode": "get_field",
+          "operand_text": "m_NwTrans",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 302,
+          "opcode": "get_length",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 303,
+          "opcode": "lt",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 304,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0199",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 306,
+          "opcode": "get_loc_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 309,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 312,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 313,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0166",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 315,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 320,
+          "opcode": "get_field",
+          "operand_text": "CUICommonSystem",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 325,
+          "opcode": "get_field2",
+          "operand_text": "SetObjActive",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 330,
+          "opcode": "get_loc8",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 332,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 337,
+          "opcode": "get_field",
+          "operand_text": "m_NwTrans",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 342,
+          "opcode": "get_loc_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 345,
+          "opcode": "get_array_el",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 346,
+          "opcode": "get_field",
+          "operand_text": "transform",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 351,
+          "opcode": "push_true",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 352,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 355,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 356,
+          "opcode": "goto8",
+          "operand_text": "-> 0x018F",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 358,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 363,
+          "opcode": "get_field",
+          "operand_text": "CUICommonSystem",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 368,
+          "opcode": "get_field2",
+          "operand_text": "SetObjActive",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 373,
+          "opcode": "get_loc8",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 375,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 380,
+          "opcode": "get_field",
+          "operand_text": "m_NwTrans",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 385,
+          "opcode": "get_loc_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 388,
+          "opcode": "get_array_el",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 389,
+          "opcode": "get_field",
+          "operand_text": "transform",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 394,
+          "opcode": "push_false",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 395,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 398,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 399,
+          "opcode": "get_loc_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 402,
+          "opcode": "post_inc",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 403,
+          "opcode": "put_loc_check",
+          "operand_text": "2",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 406,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 407,
+          "opcode": "goto8",
+          "operand_text": "-> 0x011F",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 409,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 412,
+          "opcode": "get_field",
+          "operand_text": "SGameLog",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 417,
+          "opcode": "get_field2",
+          "operand_text": "info",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 422,
+          "opcode": "push_atom_value",
+          "operand_text": "[CRandomTalentForm] LoadPart menuType =",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 427,
+          "opcode": "get_field2",
+          "operand_text": "concat",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 432,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 433,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 436,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 439,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 440,
+          "opcode": "get_loc8",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 442,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 447,
+          "opcode": "get_field",
+          "operand_text": "m_NwTrans",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 452,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 455,
+          "opcode": "get_array_el",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 456,
+          "opcode": "get_field2",
+          "operand_text": "LoadAndGetWidgetTrans",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 461,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 464,
+          "opcode": "put_loc3",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 465,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 468,
+          "opcode": "get_field",
+          "operand_text": "SGameLog",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 473,
+          "opcode": "get_field2",
+          "operand_text": "info",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 478,
+          "opcode": "push_atom_value",
+          "operand_text": "[CRandomTalentForm] LoadPart transForm =",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 483,
+          "opcode": "get_field2",
+          "operand_text": "concat",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 488,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 491,
+          "opcode": "get_field",
+          "operand_text": "name",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 496,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 499,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 502,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 503,
+          "opcode": "get_loc8",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 505,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 510,
+          "opcode": "get_field",
+          "operand_text": "partLogics",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 515,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 518,
+          "opcode": "get_array_el",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 519,
+          "opcode": "get_field2",
+          "operand_text": "SetRootTrans",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 524,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 527,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 530,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 531,
+          "opcode": "get_loc8",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 533,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 538,
+          "opcode": "get_field",
+          "operand_text": "partLogics",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 543,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 546,
+          "opcode": "get_array_el",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 547,
+          "opcode": "get_field2",
+          "operand_text": "DoStart",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 552,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 555,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "label": "function <eval>",
+      "metadata": [
+        "  ;   args=0  vars=2  defined_args=0  stack_size=3",
+        "  ;   closure_vars=7  cpool=9  bytecode_len=96  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=1  pc2line_len=24",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] CRandomTalentFormLogic scope=2 next=-1 kind=0 const lexical ",
+        "  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured",
+        "  ; ----- Closure Vars (7) -----",
+        "  ;   [ 0] CFormLogic           var_idx=0 kind=0 const",
+        "  ;   [ 1] CRandomTalentFormView var_idx=1 kind=0 const",
+        "  ;   [ 2] CRandomTalentFormViewData var_idx=2 kind=0 const",
+        "  ;   [ 3] appInstance          var_idx=3 kind=0 const",
+        "  ;   [ 4] bqlog                var_idx=4 kind=0 const",
+        "  ;   [ 5] CRandomTalentAlbumPartLogic var_idx=5 kind=0 const",
+        "  ;   [ 6] CRandomTalentFormLogic var_idx=0 kind=0 local ",
+        "  ; ----- Constant Pool (9 entries) -----",
+        "  ;   c[0] _function_1",
+        "  ;   c[1] _function_2",
+        "  ;   c[2] _function_3",
+        "  ;   c[3] _function_4",
+        "  ;   c[4] _function_5",
+        "  ;   c[5] _function_6",
+        "  ;   c[6] _function_7",
+        "  ;   c[7] _function_8",
+        "  ;   c[8] _function_9",
+        "  ; ----- Bytecode (96 bytes) -----",
+        "  ; ===== End Function #10 =====",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0004",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 4,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 7,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 10,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 13,
+          "opcode": "push_const8",
+          "operand_text": "c[0]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 15,
+          "opcode": "define_class",
+          "operand_text": "CRandomTalentFormLogic 1",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 21,
+          "opcode": "fclosure8",
+          "operand_text": "c[1]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "define_method",
+          "operand_text": "GetCurentApp 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 29,
+          "opcode": "fclosure8",
+          "operand_text": "c[2]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 31,
+          "opcode": "define_method",
+          "operand_text": "m_formPath 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 37,
+          "opcode": "fclosure8",
+          "operand_text": "c[3]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 39,
+          "opcode": "define_method",
+          "operand_text": "SetView 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 45,
+          "opcode": "fclosure8",
+          "operand_text": "c[4]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 47,
+          "opcode": "define_method",
+          "operand_text": "OnEnter 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 53,
+          "opcode": "fclosure8",
+          "operand_text": "c[5]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 55,
+          "opcode": "define_method",
+          "operand_text": "OnLeave 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 61,
+          "opcode": "fclosure8",
+          "operand_text": "c[6]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 63,
+          "opcode": "define_method",
+          "operand_text": "InitData 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 69,
+          "opcode": "fclosure8",
+          "operand_text": "c[7]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 71,
+          "opcode": "define_method",
+          "operand_text": "OnClose 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 77,
+          "opcode": "fclosure8",
+          "operand_text": "c[8]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 79,
+          "opcode": "define_method",
+          "operand_text": "LoadPart 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 85,
+          "opcode": "undefined",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 86,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 87,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 88,
+          "opcode": "set_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 89,
+          "opcode": "close_loc",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 92,
+          "opcode": "put_var_ref",
+          "operand_text": "6",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 95,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+# HeroSkin_1 · VM 4 · tên vai trò tổng hợp: get_HasRealPlayedIntroVideo
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Boolean Assets.Scripts.GameSystem.CLiveEventSystem::get_HasRealPlayedIntroVideo()
+.function M00004
+
+L00000:
+    StackSpace     locals=4 stack=3
+L00001:
+    Ldstr          S00013  # "LobbyLiveEventVideo.ForcePlayed"
+L00002:
+    Ldc_I4         0
+L00003:
+    Ldc_I4         0
+L00004:
+    CallExtern     E0020 argc=3  # System.Boolean bq.ccs::get_settings_value_bool(System.String, System.Boolean, System.Boolean)
+L00005:
+    Brfalse        L00012
+L00006:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00007:
+    Ldstr          S00014  # "[LiveEvent] HasPlayedIntroVideo: force played by cloud ctrl"
+L00008:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00009:
+    Pop            0
+L00010:
+    Ldc_I4         1
+L00011:
+    Ret            1
+L00012:
+    CallExtern     E0041 argc=0  # Assets.Scripts.GameSystem.CRoleInfoManager Singleton`1<Assets.Scripts.GameSystem.CRoleInfoManager>::GetInstance()
+L00013:
+    CallExtern     E0042 argc=1  # Assets.Scripts.GameSystem.CRoleInfo Assets.Scripts.GameSystem.CRoleInfoManager::GetMasterRoleInfo()
+L00014:
+    Stloc          0
+L00015:
+    Ldloc          0
+L00016:
+    Brtrue         L00023
+L00017:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00018:
+    Ldstr          S00015  # "[LiveEvent] HasPlayedIntroVideo: roleInfo is null, return false"
+L00019:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00020:
+    Pop            0
+L00021:
+    Ldc_I4         0
+L00022:
+    Ret            1
+L00023:
+    Ldstr          S00016  # "LiveEventSystem.UseServerPlayedFlag"
+L00024:
+    Ldc_I4         0
+L00025:
+    Ldc_I4         0
+L00026:
+    CallExtern     E0020 argc=3  # System.Boolean bq.ccs::get_settings_value_bool(System.String, System.Boolean, System.Boolean)
+L00027:
+    Brfalse        L00040
+L00028:
+    Ldloc          0
+L00029:
+    Ldc_I4         180
+L00030:
+    CallExtern     E0043 argc=2  # System.Boolean Assets.Scripts.GameSystem.CRoleInfo::IsClientBitsSet(System.Int32)
+L00031:
+    Stloc          2
+L00032:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00033:
+    Ldstr          S00017  # "[LiveEvent][IFix] HasRealPlayedIntroVideo: server bits played={0}"
+L00034:
+    Ldloc          2
+L00035:
+    CallExtern     E0006 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Boolean)
+L00036:
+    CallExtern     E0044 argc=3  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper)
+L00037:
+    Pop            0
+L00038:
+    Ldloc          2
+L00039:
+    Ret            1
+L00040:
+    Ldloc          0
+L00041:
+    Callvirt       M00005 argc=1  # Helper
+L00042:
+    Stloc          3
+L00043:
+    Ldloca         3
+L00044:
+    CallExtern     E0045 argc=1  # System.String System.UInt64::ToString()
+L00045:
+    Ldstr          S00018  # "_LiveEventVideo_Anniversary10"
+L00046:
+    CallExtern     E0046 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00047:
+    Ldc_I4         0
+L00048:
+    CallExtern     E0047 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
+L00049:
+    Ldc_I4         0
+L00050:
+    Cgt_Un         0
+L00051:
+    Stloc          1
+L00052:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00053:
+    Ldstr          S00019  # "[LiveEvent][IFix] HasRealPlayedIntroVideo: local prefs played={0}"
+L00054:
+    Ldloc          1
+L00055:
+    CallExtern     E0006 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Boolean)
+L00056:
+    CallExtern     E0044 argc=3  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper)
+L00057:
+    Pop            0
+L00058:
+    Ldloc          1
+L00059:
+    Ret            1
+L00060:
+.end

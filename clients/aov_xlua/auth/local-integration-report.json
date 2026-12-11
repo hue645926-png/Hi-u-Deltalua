@@ -1,0 +1,97 @@
+{
+  "endpoint": "http://127.0.0.1:33367",
+  "release_id": "aov-5013-auth-v7-15680dd9f045",
+  "payload_sha256": "15680dd9f0453ca532b3e3521eb23297af2efeff730fe7b15da875e9f7c8ec24",
+  "release_created": true,
+  "synthetic_license_id": "563105b8-20fc-40a9-81ca-f50b86f04d23",
+  "synthetic_license_blocked": true,
+  "observed": {
+    "change_key_while_authorized_verified": true,
+    "done": true,
+    "login_gui_closed_on_verified_success": true,
+    "native_ifix_http_interpreted": true,
+    "original_vm7_path_verified": true,
+    "refresh_verified": true,
+    "revocation_verified": true,
+    "signature_verified": true,
+    "startup_gui_verified": true,
+    "unity_runtime": "mock"
+  },
+  "successful_refreshes": 1,
+  "requests": [
+    {
+      "path": "/api/aov/v1/config",
+      "status": 200
+    },
+    {
+      "path": "/api/admin/login",
+      "status": 200
+    },
+    {
+      "path": "/api/admin/settings",
+      "status": 200
+    },
+    {
+      "path": "/api/admin/releases",
+      "status": 200
+    },
+    {
+      "path": "/api/admin/releases",
+      "status": 201
+    },
+    {
+      "path": "/api/admin/licenses",
+      "status": 201
+    },
+    {
+      "path": "/api/aov/v1/auth/install",
+      "status": 200
+    },
+    {
+      "path": "/api/aov/v1/auth/challenge",
+      "status": 200
+    },
+    {
+      "path": "/api/aov/v1/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/aov/v1/auth/challenge",
+      "status": 200
+    },
+    {
+      "path": "/api/aov/v1/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/aov/v1/auth/challenge",
+      "status": 200
+    },
+    {
+      "path": "/api/aov/v1/auth/refresh",
+      "status": 200
+    },
+    {
+      "path": "/api/admin/licenses/563105b8-20fc-40a9-81ca-f50b86f04d23/block",
+      "status": 200
+    },
+    {
+      "path": "/api/aov/v1/auth/challenge",
+      "status": 200
+    },
+    {
+      "path": "/api/aov/v1/auth/refresh",
+      "status": 401
+    },
+    {
+      "path": "/api/admin/logout",
+      "status": 200
+    }
+  ],
+  "worker_deployed": false,
+  "dedicated_aov_api": true,
+  "test_only": true,
+  "stable_channel_changed": false,
+  "ios_game_tested": false,
+  "admin_logged_out": true
+}

@@ -1,0 +1,345 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/LingBao/Part/PartLogic/CLingbaoNoteDotPartLogic.mjs.qjbc
+; Size: 1608 bytes (1608 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "../PartView/CLingbaoNoteDotPartView.mjs"
+;   from "../../../../../MainApp.mjs"
+;   from "../../View/CLingBaoWardrobeFormView.mjs"
+; Exports:
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=2  cpool=0  bytecode_len=64  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=8  pc2line_len=4
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 1] new.target           scope=0 next=0 kind=0 
+  ;   [ 2] arguments            scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ;   [ 1] CLingbaoNoteDotPartViewData var_idx=2 kind=0 const
+  ; ----- Bytecode (64 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc2                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc2                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       3    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            3    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            3    ; stack -0 +1
+  [0x0030] get_var_ref_check        1    ; stack -0 +1
+  [0x0033] dup                         ; stack -1 +2
+  [0x0034] call_constructor         nargs=0    ; stack -2 +1
+  [0x0037] put_field                m_data    ; stack -2 +0
+  [0x003C] get_loc_check            3    ; stack -0 +1
+  [0x003F] return                      ; stack -1 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=9  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=12  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] cmp                  scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] CLingbaoNoteDotPartView var_idx=1 kind=0 const
+  ; ----- Bytecode (9 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] dup                         ; stack -1 +2
+  [0x0004] get_arg0                    ; stack -0 +1
+  [0x0005] call_constructor         nargs=1    ; stack -2 +1
+  [0x0008] return                      ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=1
+  ;   closure_vars=1  cpool=0  bytecode_len=4  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=15  pc2line_len=2
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=3 kind=0 const
+  ; ----- Bytecode (4 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] return                      ; stack -1 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=5
+  ;   closure_vars=2  cpool=0  bytecode_len=127  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=18  pc2line_len=8
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] paramData            scope=1 next=-1 kind=0 lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] appInstance          var_idx=3 kind=0 const
+  ;   [ 1] CLingBaoNewlyAcquiredAssetNode var_idx=4 kind=0 const
+  ; ----- Bytecode (127 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_var_ref_check        0    ; stack -0 +1
+  [0x0008] get_field2               AddEventHandler    ; stack -1 +2
+  [0x000D] get_var                  N    ; stack -0 +1
+  [0x0012] get_field                EventIDNew    ; stack -1 +1
+  [0x0017] get_field                LINGBAO_WARDROBE_NOTEDATA_UPDATE    ; stack -1 +1
+  [0x001C] get_loc1                    ; stack -0 +1
+  [0x001D] get_field                OnNodeDataUpdate    ; stack -1 +1
+  [0x0022] get_loc1                    ; stack -0 +1
+  [0x0023] call_method              nargs=3    ; stack -2 +1
+  [0x0026] drop                        ; stack -1 +0
+  [0x0027] get_var_ref_check        0    ; stack -0 +1
+  [0x002A] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x002F] push_i32                 216665506 (0xCEA0DA2)    ; stack -0 +1
+  [0x0034] get_loc1                    ; stack -0 +1
+  [0x0035] get_field                OnNodeDataClick    ; stack -1 +1
+  [0x003A] get_loc1                    ; stack -0 +1
+  [0x003B] call_method              nargs=3    ; stack -2 +1
+  [0x003E] drop                        ; stack -1 +0
+  [0x003F] get_var                  undefined    ; stack -0 +1
+  [0x0044] put_loc0                    ; stack -1 +0
+  [0x0045] get_loc1                    ; stack -0 +1
+  [0x0046] get_field                m_startParam    ; stack -1 +1
+  [0x004B] get_var_ref_check        1    ; stack -0 +1
+  [0x004E] instanceof                  ; stack -2 +1
+  [0x004F] if_false8                -> 0x006A    ; stack -1 +0
+  [0x0051] get_loc1                    ; stack -0 +1
+  [0x0052] get_field                m_startParam    ; stack -1 +1
+  [0x0057] dup                         ; stack -1 +2
+  [0x0058] put_loc_check            0    ; stack -1 +0
+  [0x005B] drop                        ; stack -1 +0
+  [0x005C] get_loc1                    ; stack -0 +1
+  [0x005D] get_field                m_data    ; stack -1 +1
+  [0x0062] get_loc_check            0    ; stack -0 +1
+  [0x0065] put_field                noteData    ; stack -2 +0
+  [0x006A] get_loc1                    ; stack -0 +1
+  [0x006B] get_field                m_view    ; stack -1 +1
+  [0x0070] get_field2               SetData    ; stack -1 +2
+  [0x0075] get_loc1                    ; stack -0 +1
+  [0x0076] get_field                m_data    ; stack -1 +1
+  [0x007B] call_method              nargs=1    ; stack -2 +1
+  [0x007E] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=76  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=1  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=28  pc2line_len=4
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ;   [ 1] <home_object>        scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=3 kind=0 const
+  ; ----- Bytecode (76 bytes) -----
+  [0x0000] special_object           4    ; stack -0 +1
+  [0x0002] put_loc1                    ; stack -1 +0
+  [0x0003] push_this                   ; stack -0 +1
+  [0x0004] put_loc0                    ; stack -1 +0
+  [0x0005] get_var_ref_check        0    ; stack -0 +1
+  [0x0008] get_field2               RemoveEventHandler    ; stack -1 +2
+  [0x000D] get_var                  N    ; stack -0 +1
+  [0x0012] get_field                EventIDNew    ; stack -1 +1
+  [0x0017] get_field                LINGBAO_WARDROBE_NOTEDATA_UPDATE    ; stack -1 +1
+  [0x001C] get_loc0                    ; stack -0 +1
+  [0x001D] get_field                OnNodeDataUpdate    ; stack -1 +1
+  [0x0022] get_loc0                    ; stack -0 +1
+  [0x0023] call_method              nargs=3    ; stack -2 +1
+  [0x0026] drop                        ; stack -1 +0
+  [0x0027] get_var_ref_check        0    ; stack -0 +1
+  [0x002A] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x002F] push_i32                 216665506 (0xCEA0DA2)    ; stack -0 +1
+  [0x0034] get_loc0                    ; stack -0 +1
+  [0x0035] get_field                OnNodeDataClick    ; stack -1 +1
+  [0x003A] get_loc0                    ; stack -0 +1
+  [0x003B] call_method              nargs=3    ; stack -2 +1
+  [0x003E] drop                        ; stack -1 +0
+  [0x003F] get_loc0                    ; stack -0 +1
+  [0x0040] get_loc1                    ; stack -0 +1
+  [0x0041] get_super                   ; stack -1 +1
+  [0x0042] push_atom_value          DoStop    ; stack -0 +1
+  [0x0047] get_array_el                ; stack -2 +1
+  [0x0048] call_method              nargs=0    ; stack -2 +1
+  [0x004B] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=23  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=33  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (23 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                m_view    ; stack -1 +1
+  [0x0008] get_field2               SetData    ; stack -1 +2
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_field                m_data    ; stack -1 +1
+  [0x0013] call_method              nargs=1    ; stack -2 +1
+  [0x0016] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=7
+  ;   closure_vars=1  cpool=0  bytecode_len=173  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=36  pc2line_len=9
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] _uiEvent             scope=0 next=0 kind=0 
+  ;   [ 1] paramNodeData        scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=3 kind=0 const
+  ; ----- Bytecode (173 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_arg0                    ; stack -0 +1
+  [0x0006] get_field                m_customizedParams    ; stack -1 +1
+  [0x000B] put_loc0                    ; stack -1 +0
+  [0x000C] get_loc1                    ; stack -0 +1
+  [0x000D] get_field                m_data    ; stack -1 +1
+  [0x0012] get_field                noteData    ; stack -1 +1
+  [0x0017] if_false                 -> 0x00AC    ; stack -1 +0
+  [0x001C] get_loc_check            0    ; stack -0 +1
+  [0x001F] if_false                 -> 0x00AC    ; stack -1 +0
+  [0x0024] get_loc1                    ; stack -0 +1
+  [0x0025] get_field                m_data    ; stack -1 +1
+  [0x002A] get_field                noteData    ; stack -1 +1
+  [0x002F] get_field                id    ; stack -1 +1
+  [0x0034] get_loc_check            0    ; stack -0 +1
+  [0x0037] get_field                id    ; stack -1 +1
+  [0x003C] strict_eq                   ; stack -2 +1
+  [0x003D] if_false8                -> 0x00AC    ; stack -1 +0
+  [0x003F] get_loc1                    ; stack -0 +1
+  [0x0040] get_field                m_data    ; stack -1 +1
+  [0x0045] get_field                noteData    ; stack -1 +1
+  [0x004A] get_field                count    ; stack -1 +1
+  [0x004F] push_1                      ; stack -0 +1
+  [0x0050] gte                         ; stack -2 +1
+  [0x0051] if_false8                -> 0x00AC    ; stack -1 +0
+  [0x0053] get_var_ref_check        0    ; stack -0 +1
+  [0x0056] get_field2               BroadCastEvent2    ; stack -1 +2
+  [0x005B] get_var                  N    ; stack -0 +1
+  [0x0060] get_field                EventIDNew    ; stack -1 +1
+  [0x0065] get_field                LINGBAO_WARDROBE_NOTEDATA_CHANGED    ; stack -1 +1
+  [0x006A] get_var                  CSharp    ; stack -0 +1
+  [0x006F] get_field                System    ; stack -1 +1
+  [0x0074] get_field                Int32    ; stack -1 +1
+  [0x0079] get_loc1                    ; stack -0 +1
+  [0x007A] get_field                m_data    ; stack -1 +1
+  [0x007F] get_field                noteData    ; stack -1 +1
+  [0x0084] get_field                formType    ; stack -1 +1
+  [0x0089] get_var                  CSharp    ; stack -0 +1
+  [0x008E] get_field                System    ; stack -1 +1
+  [0x0093] get_field                Int32    ; stack -1 +1
+  [0x0098] get_loc1                    ; stack -0 +1
+  [0x0099] get_field                m_data    ; stack -1 +1
+  [0x009E] get_field                noteData    ; stack -1 +1
+  [0x00A3] get_field                id    ; stack -1 +1
+  [0x00A8] call_method              nargs=5    ; stack -2 +1
+  [0x00AB] drop                        ; stack -1 +0
+  [0x00AC] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function <eval> =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=6  cpool=7  bytecode_len=80  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=20
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] CLingbaoNoteDotPartLogic scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ; ----- Closure Vars (6) -----
+  ;   [ 0] CPartLogic           var_idx=0 kind=0 const
+  ;   [ 1] CLingbaoNoteDotPartView var_idx=1 kind=0 const
+  ;   [ 2] CLingbaoNoteDotPartViewData var_idx=2 kind=0 const
+  ;   [ 3] appInstance          var_idx=3 kind=0 const
+  ;   [ 4] CLingBaoNewlyAcquiredAssetNode var_idx=4 kind=0 const
+  ;   [ 5] CLingbaoNoteDotPartLogic var_idx=0 kind=0 local 
+  ; ----- Constant Pool (7 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ;   c[6] _function_7
+  ; ----- Bytecode (80 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_var_ref_check        0    ; stack -0 +1
+  [0x000A] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000D] push_const8              c[0]    ; stack -0 +1
+  [0x000F] define_class             CLingbaoNoteDotPartLogic 1    ; stack -2 +2
+  [0x0015] fclosure8                c[1]    ; stack -0 +1
+  [0x0017] define_method            SetView 0    ; stack -2 +1
+  [0x001D] fclosure8                c[2]    ; stack -0 +1
+  [0x001F] define_method            GetCurentApp 0    ; stack -2 +1
+  [0x0025] fclosure8                c[3]    ; stack -0 +1
+  [0x0027] define_method            DoStart 0    ; stack -2 +1
+  [0x002D] fclosure8                c[4]    ; stack -0 +1
+  [0x002F] define_method            DoStop 0    ; stack -2 +1
+  [0x0035] fclosure8                c[5]    ; stack -0 +1
+  [0x0037] define_method            OnNodeDataUpdate 0    ; stack -2 +1
+  [0x003D] fclosure8                c[6]    ; stack -0 +1
+  [0x003F] define_method            OnNodeDataClick 0    ; stack -2 +1
+  [0x0045] undefined                   ; stack -0 +1
+  [0x0046] put_loc1                    ; stack -1 +0
+  [0x0047] drop                        ; stack -1 +0
+  [0x0048] set_loc0                    ; stack -1 +1
+  [0x0049] close_loc                1    ; stack -0 +0
+  [0x004C] put_var_ref              5    ; stack -1 +0
+  [0x004F] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+

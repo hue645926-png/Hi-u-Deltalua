@@ -1,0 +1,1018 @@
+# HeroSkin_4 · VM 46 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00046
+
+.handler kind=0 type=T0042 try=L00272:L00277 body=L00277:L00283
+.handler kind=0 type=T0014 try=L00060:L00410 body=L00410:L00429
+.handler kind=0 type=T0014 try=L00432:L00487 body=L00487:L00503
+L00000:
+    StackSpace     locals=22 stack=8
+L00001:
+    Ldnull         0
+L00002:
+    Stloc          0
+L00003:
+    Ldnull         0
+L00004:
+    Stloc          1
+L00005:
+    Ldnull         0
+L00006:
+    Stloc          2
+L00007:
+    Ldnull         0
+L00008:
+    Stloc          3
+L00009:
+    Ldnull         0
+L00010:
+    Stloc          4
+L00011:
+    Ldnull         0
+L00012:
+    Stloc          5
+L00013:
+    Ldnull         0
+L00014:
+    Stloc          6
+L00015:
+    Ldnull         0
+L00016:
+    Stloc          7
+L00017:
+    Ldnull         0
+L00018:
+    Stloc          8
+L00019:
+    Ldnull         0
+L00020:
+    Stloc          9
+L00021:
+    Ldnull         0
+L00022:
+    Stloc          10
+L00023:
+    Ldnull         0
+L00024:
+    Stloc          11
+L00025:
+    Ldnull         0
+L00026:
+    Stloc          12
+L00027:
+    Ldnull         0
+L00028:
+    Stloc          13
+L00029:
+    Ldnull         0
+L00030:
+    Stloc          14
+L00031:
+    Ldnull         0
+L00032:
+    Stloc          15
+L00033:
+    Ldnull         0
+L00034:
+    Stloc          16
+L00035:
+    Ldnull         0
+L00036:
+    Stloc          17
+L00037:
+    Ldnull         0
+L00038:
+    Stloc          18
+L00039:
+    Ldnull         0
+L00040:
+    Stloc          19
+L00041:
+    Ldnull         0
+L00042:
+    Stloc          20
+L00043:
+    Ldnull         0
+L00044:
+    Stloc          21
+L00045:
+    Ldc_I4         0
+L00046:
+    Stloc          10
+L00047:
+    Ldc_I4         0
+L00048:
+    Stloc          11
+L00049:
+    Ldc_I4         0
+L00050:
+    Stloc          20
+L00051:
+    Ldstr          S00004  # ""
+L00052:
+    Stloc          12
+L00053:
+    Ldstr          S00004  # ""
+L00054:
+    Stloc          14
+L00055:
+    Ldstr          S00166  # "NVH-AOV-INIT"
+L00056:
+    Stloc          13
+L00057:
+    Ldstr          S00167  # "NVHMOD.AOV.http.trace"
+L00058:
+    Ldstr          S00168  # "INIT"
+L00059:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00060:
+    Ldarg          0
+L00061:
+    Ldc_I4         58
+L00062:
+    Ldc_I4         14
+L00063:
+    CallExtern     E0081 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00064:
+    Stloc          2
+L00065:
+    Ldloc          2
+L00066:
+    Ldc_I4         14
+L00067:
+    Blt            L00419
+L00068:
+    Ldarg          0
+L00069:
+    Ldc_I4         14
+L00070:
+    Ldloc          2
+L00071:
+    Ldc_I4         14
+L00072:
+    Sub            0
+L00073:
+    CallExtern     E0086 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00074:
+    Stloc          0
+L00075:
+    Ldarg          0
+L00076:
+    Ldloc          2
+L00077:
+    Ldc_I4         1
+L00078:
+    Add            0
+L00079:
+    CallExtern     E0112 argc=2  # System.String System.String::Substring(System.Int32)
+L00080:
+    Stloc          1
+L00081:
+    Ldsfld         A0000  # Virtual static field; slot = -(operand+1)
+L00082:
+    Castclass      T0068  # System.Object[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00083:
+    Stloc          3
+L00084:
+    Ldloc          0
+L00085:
+    Ldstr          S00169  # "install"
+L00086:
+    Ldc_I4         4
+L00087:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00088:
+    Brtrue         L00120
+L00089:
+    Ldloc          0
+L00090:
+    Ldstr          S00170  # "challenge"
+L00091:
+    Ldc_I4         4
+L00092:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00093:
+    Brtrue         L00120
+L00094:
+    Ldloc          0
+L00095:
+    Ldstr          S00171  # "login"
+L00096:
+    Ldc_I4         4
+L00097:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00098:
+    Brtrue         L00120
+L00099:
+    Ldloc          0
+L00100:
+    Ldstr          S00172  # "refresh"
+L00101:
+    Ldc_I4         4
+L00102:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00103:
+    Brtrue         L00120
+L00104:
+    Ldloc          0
+L00105:
+    Ldstr          S00173  # "poll"
+L00106:
+    Ldc_I4         4
+L00107:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00108:
+    Brtrue         L00204
+L00109:
+    Ldloc          0
+L00110:
+    Ldstr          S00174  # "cancel"
+L00111:
+    Ldc_I4         4
+L00112:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00113:
+    Brtrue         L00204
+L00114:
+    Ldstr          S00175  # "NVH-AOV-ACTION"
+L00115:
+    Stloc          13
+L00116:
+    Ldstr          S00167  # "NVHMOD.AOV.http.trace"
+L00117:
+    Ldstr          S00176  # "ACTION"
+L00118:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00119:
+    Br             L00419
+L00120:
+    Ldstr          S00177  # "NVH-AOV-BUSY"
+L00121:
+    Stloc          13
+L00122:
+    Ldstr          S00167  # "NVHMOD.AOV.http.trace"
+L00123:
+    Ldstr          S00178  # "BUSY"
+L00124:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00125:
+    Ldloc          3
+L00126:
+    Brtrue         L00419
+L00127:
+    Ldloc          1
+L00128:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00129:
+    Brtrue         L00419
+L00130:
+    Ldloc          1
+L00131:
+    CallExtern     E0010 argc=1  # System.Int32 System.String::get_Length()
+L00132:
+    Ldc_I4         10924
+L00133:
+    Bgt            L00419
+L00134:
+    Ldc_I4         8
+L00135:
+    Newarr         T0014  # System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00136:
+    Stloc          3
+L00137:
+    Ldc_I4         1
+L00138:
+    Stloc          20
+L00139:
+    Ldloca         16
+L00140:
+    Initobj        T0028  # System.Guid, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00141:
+    CallExtern     E0028 argc=0  # System.Guid System.Guid::NewGuid()
+L00142:
+    Stloc          16
+L00143:
+    Ldloca         16
+L00144:
+    Ldstr          S00009  # "N"
+L00145:
+    CallExtern     E0029 argc=2  # System.String System.Guid::ToString(System.String)
+L00146:
+    Stloc          14
+L00147:
+    Ldloc          3
+L00148:
+    Ldc_I4         0
+L00149:
+    Ldloc          14
+L00150:
+    Stelem_Ref     0
+L00151:
+    Ldloc          3
+L00152:
+    Ldc_I4         7
+L00153:
+    Ldstr          S00179  # "response"
+L00154:
+    Stelem_Ref     0
+L00155:
+    Ldloc          3
+L00156:
+    Stsfld         A0000  # Virtual static field; slot = -(operand+1)
+L00157:
+    Ldstr          S00180  # "NVH-AOV-CREATE"
+L00158:
+    Stloc          13
+L00159:
+    Ldstr          S00167  # "NVHMOD.AOV.http.trace"
+L00160:
+    Ldstr          S00181  # "CREATE"
+L00161:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00162:
+    Ldstr          S00182  # "https://nvhmod-license-v1.nguyenhieu1842006.workers.dev/api/aov/v1/auth/"
+L00163:
+    Ldloc          0
+L00164:
+    Ldstr          S00004  # ""
+L00165:
+    CallExtern     E0045 argc=3  # System.String System.String::Concat(System.String, System.String, System.String)
+L00166:
+    CallExtern     E0052 argc=1  # System.Net.WebRequest System.Net.WebRequest::Create(System.String)
+L00167:
+    Castclass      T0045  # System.Net.HttpWebRequest, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00168:
+    Stloc          4
+L00169:
+    Ldloc          3
+L00170:
+    Ldc_I4         1
+L00171:
+    Ldloc          4
+L00172:
+    Stelem_Ref     0
+L00173:
+    Ldloc          4
+L00174:
+    Ldstr          S00034  # "GET"
+L00175:
+    CallExtern     E0053 argc=2  # System.Void System.Net.WebRequest::set_Method(System.String)
+L00176:
+    Ldloc          4
+L00177:
+    Ldnull         0
+L00178:
+    CallExtern     E0054 argc=2  # System.Void System.Net.WebRequest::set_Proxy(System.Net.IWebProxy)
+L00179:
+    Ldstr          S00183  # "NVH-AOV-HEADERS"
+L00180:
+    Stloc          13
+L00181:
+    Ldstr          S00167  # "NVHMOD.AOV.http.trace"
+L00182:
+    Ldstr          S00184  # "HEADERS"
+L00183:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00184:
+    Ldloc          4
+L00185:
+    CallExtern     E0055 argc=1  # System.Net.WebHeaderCollection System.Net.WebRequest::get_Headers()
+L00186:
+    Ldstr          S00185  # "X-Resource-Manifest-Context"
+L00187:
+    Ldloc          1
+L00188:
+    CallExtern     E0056 argc=3  # System.Void System.Collections.Specialized.NameValueCollection::Add(System.String, System.String)
+L00189:
+    Ldstr          S00186  # "NVH-AOV-SEND"
+L00190:
+    Stloc          13
+L00191:
+    Ldstr          S00167  # "NVHMOD.AOV.http.trace"
+L00192:
+    Ldstr          S00187  # "SEND"
+L00193:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00194:
+    Ldloc          4
+L00195:
+    Ldnull         0
+L00196:
+    Ldnull         0
+L00197:
+    CallExtern     E0057 argc=3  # System.IAsyncResult System.Net.WebRequest::BeginGetResponse(System.AsyncCallback, System.Object)
+L00198:
+    Stloc          5
+L00199:
+    Ldloc          3
+L00200:
+    Ldc_I4         2
+L00201:
+    Ldloc          5
+L00202:
+    Stelem_Ref     0
+L00203:
+    Br             L00405
+L00204:
+    Ldstr          S00188  # "NVH-AOV-STALE"
+L00205:
+    Stloc          13
+L00206:
+    Ldstr          S00167  # "NVHMOD.AOV.http.trace"
+L00207:
+    Ldstr          S00189  # "STALE"
+L00208:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00209:
+    Ldloc          3
+L00210:
+    Brfalse        L00419
+L00211:
+    Ldloc          3
+L00212:
+    Ldc_I4         0
+L00213:
+    Ldelem_Ref     0
+L00214:
+    Castclass      T0006  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00215:
+    Stloc          14
+L00216:
+    Ldloc          1
+L00217:
+    Ldloc          14
+L00218:
+    Ldc_I4         4
+L00219:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00220:
+    Brfalse        L00419
+L00221:
+    Ldc_I4         1
+L00222:
+    Stloc          20
+L00223:
+    Ldloc          0
+L00224:
+    Ldstr          S00174  # "cancel"
+L00225:
+    Ldc_I4         4
+L00226:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00227:
+    Brtrue         L00419
+L00228:
+    Ldloc          3
+L00229:
+    Ldc_I4         1
+L00230:
+    Ldelem_Ref     0
+L00231:
+    Castclass      T0045  # System.Net.HttpWebRequest, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00232:
+    Stloc          4
+L00233:
+    Ldloc          3
+L00234:
+    Ldc_I4         2
+L00235:
+    Ldelem_Ref     0
+L00236:
+    Castclass      T0049  # System.IAsyncResult, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00237:
+    Stloc          5
+L00238:
+    Ldstr          S00190  # "NVH-AOV-POLL"
+L00239:
+    Stloc          13
+L00240:
+    Ldstr          S00167  # "NVHMOD.AOV.http.trace"
+L00241:
+    Ldstr          S00191  # "POLL"
+L00242:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00243:
+    Ldloc          5
+L00244:
+    CallExtern     E0121 argc=1  # System.Boolean System.IAsyncResult::get_IsCompleted()
+L00245:
+    Brfalse        L00405
+L00246:
+    Ldloc          3
+L00247:
+    Ldc_I4         7
+L00248:
+    Ldelem_Ref     0
+L00249:
+    Castclass      T0006  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00250:
+    Stloc          21
+L00251:
+    Ldloc          21
+L00252:
+    Ldstr          S00179  # "response"
+L00253:
+    Ldc_I4         4
+L00254:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00255:
+    Brtrue         L00267
+L00256:
+    Ldloc          21
+L00257:
+    Ldstr          S00192  # "read"
+L00258:
+    Ldc_I4         4
+L00259:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00260:
+    Brtrue         L00314
+L00261:
+    Ldstr          S00193  # "NVH-AOV-PHASE"
+L00262:
+    Stloc          13
+L00263:
+    Ldstr          S00167  # "NVHMOD.AOV.http.trace"
+L00264:
+    Ldstr          S00194  # "PHASE"
+L00265:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00266:
+    Br             L00419
+L00267:
+    Ldstr          S00195  # "NVH-AOV-RESPONSE"
+L00268:
+    Stloc          13
+L00269:
+    Ldstr          S00167  # "NVHMOD.AOV.http.trace"
+L00270:
+    Ldstr          S00196  # "RESPONSE"
+L00271:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00272:
+    Ldloc          4
+L00273:
+    Ldloc          5
+L00274:
+    CallExtern     E0061 argc=2  # System.Net.WebResponse System.Net.WebRequest::EndGetResponse(System.IAsyncResult)
+L00275:
+    Stloc          6
+L00276:
+    Br             L00283
+L00277:
+    Stloc          15
+L00278:
+    Ldloc          15
+L00279:
+    CallExtern     E0067 argc=1  # System.Net.WebResponse System.Net.WebException::get_Response()
+L00280:
+    Stloc          6
+L00281:
+    Ldloc          6
+L00282:
+    Brfalse        L00419
+L00283:
+    Ldloc          3
+L00284:
+    Ldc_I4         3
+L00285:
+    Ldloc          6
+L00286:
+    Stelem_Ref     0
+L00287:
+    Ldloc          6
+L00288:
+    CallExtern     E0062 argc=1  # System.IO.Stream System.Net.WebResponse::GetResponseStream()
+L00289:
+    Stloc          7
+L00290:
+    Ldloc          3
+L00291:
+    Ldc_I4         4
+L00292:
+    Ldloc          7
+L00293:
+    Stelem_Ref     0
+L00294:
+    Ldloc          7
+L00295:
+    Brfalse        L00419
+L00296:
+    Newobj         E0063 argc=0  # System.Void System.IO.MemoryStream::.ctor()
+L00297:
+    Stloc          8
+L00298:
+    Ldloc          3
+L00299:
+    Ldc_I4         5
+L00300:
+    Ldloc          8
+L00301:
+    Stelem_Ref     0
+L00302:
+    Ldc_I4         8192
+L00303:
+    Newarr         T0015  # System.Byte, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00304:
+    Stloc          9
+L00305:
+    Ldloc          3
+L00306:
+    Ldc_I4         6
+L00307:
+    Ldloc          9
+L00308:
+    Stelem_Ref     0
+L00309:
+    Ldloc          3
+L00310:
+    Ldc_I4         7
+L00311:
+    Ldstr          S00192  # "read"
+L00312:
+    Stelem_Ref     0
+L00313:
+    Br             L00358
+L00314:
+    Ldstr          S00197  # "NVH-AOV-READ"
+L00315:
+    Stloc          13
+L00316:
+    Ldstr          S00167  # "NVHMOD.AOV.http.trace"
+L00317:
+    Ldstr          S00198  # "READ"
+L00318:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00319:
+    Ldloc          3
+L00320:
+    Ldc_I4         4
+L00321:
+    Ldelem_Ref     0
+L00322:
+    Castclass      T0053  # System.IO.Stream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00323:
+    Stloc          7
+L00324:
+    Ldloc          3
+L00325:
+    Ldc_I4         5
+L00326:
+    Ldelem_Ref     0
+L00327:
+    Castclass      T0054  # System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00328:
+    Stloc          8
+L00329:
+    Ldloc          3
+L00330:
+    Ldc_I4         6
+L00331:
+    Ldelem_Ref     0
+L00332:
+    Castclass      T0018  # System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00333:
+    Stloc          9
+L00334:
+    Ldloc          7
+L00335:
+    Ldloc          5
+L00336:
+    CallExtern     E0123 argc=2  # System.Int32 System.IO.Stream::EndRead(System.IAsyncResult)
+L00337:
+    Stloc          10
+L00338:
+    Ldloc          10
+L00339:
+    Ldc_I4         0
+L00340:
+    Blt            L00419
+L00341:
+    Ldloc          10
+L00342:
+    Brfalse        L00371
+L00343:
+    Ldloc          8
+L00344:
+    Ldloc          9
+L00345:
+    Ldc_I4         0
+L00346:
+    Ldloc          10
+L00347:
+    CallExtern     E0065 argc=4  # System.Void System.IO.Stream::Write(System.Byte[], System.Int32, System.Int32)
+L00348:
+    Ldstr          S00199  # "NVH-AOV-SIZE"
+L00349:
+    Stloc          13
+L00350:
+    Ldstr          S00167  # "NVHMOD.AOV.http.trace"
+L00351:
+    Ldstr          S00200  # "SIZE"
+L00352:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00353:
+    Ldloc          8
+L00354:
+    CallExtern     E0124 argc=1  # System.Int64 System.IO.MemoryStream::get_Length()
+L00355:
+    Ldc_I4         131072
+L00356:
+    Conv_I8        0
+L00357:
+    Bgt            L00419
+L00358:
+    Ldloc          7
+L00359:
+    Ldloc          9
+L00360:
+    Ldc_I4         0
+L00361:
+    Ldc_I4         8192
+L00362:
+    Ldnull         0
+L00363:
+    Ldnull         0
+L00364:
+    CallExtern     E0122 argc=6  # System.IAsyncResult System.IO.Stream::BeginRead(System.Byte[], System.Int32, System.Int32, System.AsyncCallback, System.Object)
+L00365:
+    Stloc          5
+L00366:
+    Ldloc          3
+L00367:
+    Ldc_I4         2
+L00368:
+    Ldloc          5
+L00369:
+    Stelem_Ref     0
+L00370:
+    Br             L00405
+L00371:
+    Ldstr          S00201  # "NVH-AOV-COMPLETE"
+L00372:
+    Stloc          13
+L00373:
+    Ldstr          S00167  # "NVHMOD.AOV.http.trace"
+L00374:
+    Ldstr          S00202  # "COMPLETE"
+L00375:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00376:
+    Ldloc          3
+L00377:
+    Ldc_I4         3
+L00378:
+    Ldelem_Ref     0
+L00379:
+    Castclass      T0082  # System.Net.HttpWebResponse, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00380:
+    Stloc          6
+L00381:
+    Ldloc          6
+L00382:
+    CallExtern     E0125 argc=1  # System.Net.HttpStatusCode System.Net.HttpWebResponse::get_StatusCode()
+L00383:
+    Conv_I4        0
+L00384:
+    Stloc          11
+L00385:
+    Ldloc          8
+L00386:
+    CallExtern     E0066 argc=1  # System.Byte[] System.IO.MemoryStream::ToArray()
+L00387:
+    Stloc          9
+L00388:
+    CallExtern     E0012 argc=0  # System.Text.Encoding System.Text.Encoding::get_UTF8()
+L00389:
+    Ldloc          9
+L00390:
+    Ldc_I4         0
+L00391:
+    Ldloc          9
+L00392:
+    Ldlen          0
+L00393:
+    Conv_I4        0
+L00394:
+    CallExtern     E0068 argc=4  # System.String System.Text.Encoding::GetString(System.Byte[], System.Int32, System.Int32)
+L00395:
+    Stloc          12
+L00396:
+    Ldloc          3
+L00397:
+    Call           M00047 argc=1  # Helper
+L00398:
+    Ldnull         0
+L00399:
+    Stsfld         A0000  # Virtual static field; slot = -(operand+1)
+L00400:
+    Ldc_I4         0
+L00401:
+    Stloc          20
+L00402:
+    Ldstr          S00004  # ""
+L00403:
+    Stloc          13
+L00404:
+    Br             L00429
+L00405:
+    Ldc_I4         -1
+L00406:
+    Stloc          11
+L00407:
+    Ldstr          S00004  # ""
+L00408:
+    Stloc          13
+L00409:
+    Br             L00429
+L00410:
+    Stloc          15
+L00411:
+    Ldloc          13
+L00412:
+    Ldstr          S00098  # ": "
+L00413:
+    Ldloc          15
+L00414:
+    CallExtern     E0126 argc=1  # System.Exception System.Exception::GetBaseException()
+L00415:
+    CallExtern     E0127 argc=1  # System.Type System.Object::GetType()
+L00416:
+    CallExtern     E0051 argc=1  # System.String System.Object::ToString()
+L00417:
+    CallExtern     E0045 argc=3  # System.String System.String::Concat(System.String, System.String, System.String)
+L00418:
+    Stloc          13
+L00419:
+    Ldloc          20
+L00420:
+    Brfalse        L00425
+L00421:
+    Ldloc          3
+L00422:
+    Call           M00047 argc=1  # Helper
+L00423:
+    Ldnull         0
+L00424:
+    Stsfld         A0000  # Virtual static field; slot = -(operand+1)
+L00425:
+    Ldc_I4         0
+L00426:
+    Stloc          20
+L00427:
+    Ldc_I4         0
+L00428:
+    Stloc          11
+L00429:
+    Ldstr          S00167  # "NVHMOD.AOV.http.trace"
+L00430:
+    Ldstr          S00203  # "WRITE"
+L00431:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00432:
+    Ldc_I4         9
+L00433:
+    Newarr         T0006  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00434:
+    Stloc          18
+L00435:
+    Ldloc          18
+L00436:
+    Ldc_I4         0
+L00437:
+    Ldstr          S00204  # "rawset(_G,'NVH_AOV_RESULT',{id='"
+L00438:
+    Stelem_Ref     0
+L00439:
+    Ldloc          18
+L00440:
+    Ldc_I4         1
+L00441:
+    Ldloc          14
+L00442:
+    Call           M00034 argc=1  # EscapeLuaString
+L00443:
+    Stelem_Ref     0
+L00444:
+    Ldloc          18
+L00445:
+    Ldc_I4         2
+L00446:
+    Ldstr          S00205  # "',code="
+L00447:
+    Stelem_Ref     0
+L00448:
+    Ldloc          18
+L00449:
+    Ldc_I4         3
+L00450:
+    Ldloca         11
+L00451:
+    CallExtern     E0043 argc=1  # System.String System.Int32::ToString()
+L00452:
+    Stelem_Ref     0
+L00453:
+    Ldloc          18
+L00454:
+    Ldc_I4         4
+L00455:
+    Ldstr          S00206  # ",text='"
+L00456:
+    Stelem_Ref     0
+L00457:
+    Ldloc          18
+L00458:
+    Ldc_I4         5
+L00459:
+    Ldloc          12
+L00460:
+    Call           M00034 argc=1  # EscapeLuaString
+L00461:
+    Stelem_Ref     0
+L00462:
+    Ldloc          18
+L00463:
+    Ldc_I4         6
+L00464:
+    Ldstr          S00207  # "',error='"
+L00465:
+    Stelem_Ref     0
+L00466:
+    Ldloc          18
+L00467:
+    Ldc_I4         7
+L00468:
+    Ldloc          13
+L00469:
+    Call           M00034 argc=1  # EscapeLuaString
+L00470:
+    Stelem_Ref     0
+L00471:
+    Ldloc          18
+L00472:
+    Ldc_I4         8
+L00473:
+    Ldstr          S00208  # "'})"
+L00474:
+    Stelem_Ref     0
+L00475:
+    Ldloc          18
+L00476:
+    CallExtern     E0046 argc=1  # System.String System.String::Concat(System.String[])
+L00477:
+    Stloc          17
+L00478:
+    CallExtern     E0099 argc=0  # XLua.LuaEnv Assets.LuaAdapter.LuaRoot::get_LuaEnv()
+L00479:
+    CallExtern     E0012 argc=0  # System.Text.Encoding System.Text.Encoding::get_UTF8()
+L00480:
+    Ldloc          17
+L00481:
+    CallExtern     E0024 argc=2  # System.Byte[] System.Text.Encoding::GetBytes(System.String)
+L00482:
+    Ldstr          S00153  # "@ui_res"
+L00483:
+    Ldnull         0
+L00484:
+    CallExtern     E0101 argc=4  # System.Object[] XLua.LuaEnv::DoString(System.Byte[], System.String, XLua.LuaTable)
+L00485:
+    Pop            0
+L00486:
+    Br             L00503
+L00487:
+    Stloc          15
+L00488:
+    Ldstr          S00209  # "NVHMOD.AOV.http.error"
+L00489:
+    Ldstr          S00210  # "NVH-AOV-WRITE: "
+L00490:
+    Ldloc          15
+L00491:
+    CallExtern     E0126 argc=1  # System.Exception System.Exception::GetBaseException()
+L00492:
+    CallExtern     E0127 argc=1  # System.Type System.Object::GetType()
+L00493:
+    CallExtern     E0051 argc=1  # System.String System.Object::ToString()
+L00494:
+    Ldstr          S00004  # ""
+L00495:
+    CallExtern     E0045 argc=3  # System.String System.String::Concat(System.String, System.String, System.String)
+L00496:
+    CallExtern     E0083 argc=2  # System.Void UnityEngine.PlayerPrefs::SetString(System.String, System.String)
+L00497:
+    Ldloc          20
+L00498:
+    Brfalse        L00503
+L00499:
+    Ldloc          3
+L00500:
+    Call           M00047 argc=1  # Helper
+L00501:
+    Ldnull         0
+L00502:
+    Stsfld         A0000  # Virtual static field; slot = -(operand+1)
+L00503:
+    Ret            0
+L00504:
+.end

@@ -1,0 +1,184 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/LingBao/Business/CLingBaoNewbieBussinessLogic.mjs.qjbc
+; Size: 764 bytes (764 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "../../../../MainApp.mjs"
+; Exports:
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=1
+  ;   closure_vars=1  cpool=0  bytecode_len=4  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=4  pc2line_len=2
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=1 kind=0 const
+  ; ----- Bytecode (4 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] return                      ; stack -1 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=26  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=7  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=1 kind=0 const
+  ; ----- Bytecode (26 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x000A] push_i32                 -247308826 (0xF1425DE6)    ; stack -0 +1
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] get_field                OpenForm    ; stack -1 +1
+  [0x0015] get_loc0                    ; stack -0 +1
+  [0x0016] call_method              nargs=3    ; stack -2 +1
+  [0x0019] return_undef                ; stack -0 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=10  pc2line_len=1
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=4
+  ;   closure_vars=2  cpool=0  bytecode_len=26  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=11  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] _uiEvent             scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] appInstance          var_idx=1 kind=0 const
+  ;   [ 1] CLingBaoNewbieBussinessLogic var_idx=0 kind=0 local const
+  ; ----- Bytecode (26 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] get_field2               StartLogic    ; stack -1 +2
+  [0x0008] get_var_ref_check        1    ; stack -0 +1
+  [0x000B] get_field                formLogicPath    ; stack -1 +1
+  [0x0010] get_arg0                    ; stack -0 +1
+  [0x0011] get_field                m_customizedParams    ; stack -1 +1
+  [0x0016] call_method              nargs=2    ; stack -2 +1
+  [0x0019] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=1  vars=3  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=50  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=14  pc2line_len=1
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] a                    scope=0 next=0 kind=0 
+  ;   [ 1] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 2] new.target           scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (50 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0009] check_ctor                  ; stack -0 +0
+  [0x000A] rest                     0    ; stack -0 +1
+  [0x000D] put_arg0                    ; stack -1 +0
+  [0x000E] get_loc0                    ; stack -0 +1
+  [0x000F] get_super                   ; stack -1 +1
+  [0x0010] get_loc1                    ; stack -0 +1
+  [0x0011] array_from               nargs=0    ; stack -0 +1
+  [0x0014] push_0                      ; stack -0 +1
+  [0x0015] get_arg0                    ; stack -0 +1
+  [0x0016] append                      ; stack -3 +2
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] apply                    1    ; stack -3 +1
+  [0x001B] dup                         ; stack -1 +2
+  [0x001C] put_loc_check_init       2    ; stack -1 +0
+  [0x001F] get_var_ref_check        0    ; stack -0 +1
+  [0x0022] dup                         ; stack -1 +2
+  [0x0023] if_false8                -> 0x002C    ; stack -1 +0
+  [0x0025] get_loc_check            2    ; stack -0 +1
+  [0x0028] swap                        ; stack -2 +2
+  [0x0029] call_method              nargs=0    ; stack -2 +1
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] drop                        ; stack -1 +0
+  [0x002E] get_loc_check            2    ; stack -0 +1
+  [0x0031] return                      ; stack -1 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function <eval> =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=4  cpool=5  bytecode_len=82  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=10
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] CLingBaoNewbieBussinessLogic scope=2 next=-1 kind=0 const lexical captured
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ; ----- Closure Vars (4) -----
+  ;   [ 0] CBusinessLogicBase   var_idx=0 kind=0 const
+  ;   [ 1] appInstance          var_idx=1 kind=0 const
+  ;   [ 2] CLingBaoNewbieBussinessLogic var_idx=0 kind=0 local 
+  ;   [ 3] *default*            var_idx=1 kind=0 local 
+  ; ----- Constant Pool (5 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ; ----- Bytecode (82 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_var_ref_check        0    ; stack -0 +1
+  [0x000A] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000D] push_const8              c[4]    ; stack -0 +1
+  [0x000F] define_class             CLingBaoNewbieBussinessLogic 1    ; stack -2 +2
+  [0x0015] fclosure8                c[0]    ; stack -0 +1
+  [0x0017] define_method            GetCurentApp 0    ; stack -2 +1
+  [0x001D] fclosure8                c[1]    ; stack -0 +1
+  [0x001F] define_method            DoStart 0    ; stack -2 +1
+  [0x0025] fclosure8                c[2]    ; stack -0 +1
+  [0x0027] define_method            DoStop 0    ; stack -2 +1
+  [0x002D] fclosure8                c[3]    ; stack -0 +1
+  [0x002F] define_method            OpenForm 0    ; stack -2 +1
+  [0x0035] undefined                   ; stack -0 +1
+  [0x0036] put_loc1                    ; stack -1 +0
+  [0x0037] drop                        ; stack -1 +0
+  [0x0038] set_loc0                    ; stack -1 +1
+  [0x0039] close_loc                1    ; stack -0 +0
+  [0x003C] close_loc                0    ; stack -0 +0
+  [0x003F] put_var_ref2                ; stack -1 +0
+  [0x0040] get_var_ref_check        2    ; stack -0 +1
+  [0x0043] push_atom_value          InGamePath:JS/GameScripts/GameSystem/LingBao/Logic/CLingBaoNewbieFormLogic.mjs    ; stack -0 +1
+  [0x0048] put_field                formLogicPath    ; stack -2 +0
+  [0x004D] get_var_ref_check        2    ; stack -0 +1
+  [0x0050] put_var_ref3                ; stack -1 +0
+  [0x0051] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+

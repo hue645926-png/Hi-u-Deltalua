@@ -1,0 +1,123 @@
+# HeroSkin_4 · VM 11 · tên vai trò tổng hợp: BigEndianBytesToLimbs
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00011
+
+L00000:
+    StackSpace     locals=5 stack=6
+L00001:
+    Ldc_I4         64
+L00002:
+    Newarr         T0033  # System.UInt32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00003:
+    Stloc          0
+L00004:
+    Ldc_I4         0
+L00005:
+    Stloc          1
+L00006:
+    Br             L00047
+L00007:
+    Ldc_I4         252
+L00008:
+    Ldloc          1
+L00009:
+    Ldc_I4         4
+L00010:
+    Mul            0
+L00011:
+    Sub            0
+L00012:
+    Stloc          2
+L00013:
+    Ldloc          0
+L00014:
+    Ldloc          1
+L00015:
+    Ldarg          0
+L00016:
+    Ldloc          2
+L00017:
+    Ldelem_U1      0
+L00018:
+    Ldc_I4         24
+L00019:
+    Shl            0
+L00020:
+    Ldarg          0
+L00021:
+    Ldloc          2
+L00022:
+    Ldc_I4         1
+L00023:
+    Add            0
+L00024:
+    Ldelem_U1      0
+L00025:
+    Ldc_I4         16
+L00026:
+    Shl            0
+L00027:
+    Or             0
+L00028:
+    Ldarg          0
+L00029:
+    Ldloc          2
+L00030:
+    Ldc_I4         2
+L00031:
+    Add            0
+L00032:
+    Ldelem_U1      0
+L00033:
+    Ldc_I4         8
+L00034:
+    Shl            0
+L00035:
+    Or             0
+L00036:
+    Ldarg          0
+L00037:
+    Ldloc          2
+L00038:
+    Ldc_I4         3
+L00039:
+    Add            0
+L00040:
+    Ldelem_U1      0
+L00041:
+    Or             0
+L00042:
+    Stelem_I4      0
+L00043:
+    Ldloc          1
+L00044:
+    Ldc_I4         1
+L00045:
+    Add            0
+L00046:
+    Stloc          1
+L00047:
+    Ldloc          1
+L00048:
+    Ldc_I4         64
+L00049:
+    Clt            0
+L00050:
+    Stloc          4
+L00051:
+    Ldloc          4
+L00052:
+    Brtrue         L00007
+L00053:
+    Ldloc          0
+L00054:
+    Stloc          3
+L00055:
+    Br             L00056
+L00056:
+    Ldloc          3
+L00057:
+    Ret            1
+L00058:
+.end

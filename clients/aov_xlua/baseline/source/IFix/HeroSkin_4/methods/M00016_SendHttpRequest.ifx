@@ -1,0 +1,417 @@
+# HeroSkin_4 · VM 16 · tên vai trò tổng hợp: SendHttpRequest
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00016
+
+.handler kind=0 type=T0014 try=L00033:L00037 body=L00037:L00040
+.handler kind=2 type=none try=L00056:L00088 body=L00088:L00097
+.handler kind=2 type=none try=L00054:L00097 body=L00097:L00106
+.handler kind=2 type=none try=L00051:L00106 body=L00106:L00115
+.handler kind=2 type=none try=L00127:L00162 body=L00162:L00171
+.handler kind=0 type=T0014 try=L00116:L00173 body=L00173:L00176
+.handler kind=0 type=T0042 try=L00004:L00115 body=L00115:L00191
+.handler kind=0 type=T0014 try=L00004:L00115 body=L00191:L00199
+L00000:
+    StackSpace     locals=13 stack=5
+L00001:
+    Ldarg          3
+L00002:
+    Ldstr          S00004  # ""
+L00003:
+    Stind_Ref      0
+L00004:
+    Ldarg          0
+L00005:
+    Call           M00017 argc=1  # PercentEncodeNonAsciiUrl
+L00006:
+    CallExtern     E0052 argc=1  # System.Net.WebRequest System.Net.WebRequest::Create(System.String)
+L00007:
+    Castclass      T0045  # System.Net.HttpWebRequest, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00008:
+    Stloc          0
+L00009:
+    Ldloc          0
+L00010:
+    Ldstr          S00034  # "GET"
+L00011:
+    CallExtern     E0053 argc=2  # System.Void System.Net.WebRequest::set_Method(System.String)
+L00012:
+    Ldloc          0
+L00013:
+    Ldnull         0
+L00014:
+    CallExtern     E0054 argc=2  # System.Void System.Net.WebRequest::set_Proxy(System.Net.IWebProxy)
+L00015:
+    Ldloc          0
+L00016:
+    CallExtern     E0055 argc=1  # System.Net.WebHeaderCollection System.Net.WebRequest::get_Headers()
+L00017:
+    Ldstr          S00035  # "619ae635b8f0df7be4843048b5316359a966f4d24486e3907e47d7" · XOR giải ra: "X-Resource-Manifest-Context"
+L00018:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00019:
+    Ldarg          1
+L00020:
+    CallExtern     E0056 argc=3  # System.Void System.Collections.Specialized.NameValueCollection::Add(System.String, System.String)
+L00021:
+    Ldloc          0
+L00022:
+    Ldnull         0
+L00023:
+    Ldnull         0
+L00024:
+    CallExtern     E0057 argc=3  # System.IAsyncResult System.Net.WebRequest::BeginGetResponse(System.AsyncCallback, System.Object)
+L00025:
+    Stloc          1
+L00026:
+    Ldloc          1
+L00027:
+    CallExtern     E0058 argc=1  # System.Threading.WaitHandle System.IAsyncResult::get_AsyncWaitHandle()
+L00028:
+    Ldarg          2
+L00029:
+    CallExtern     E0059 argc=2  # System.Boolean System.Threading.WaitHandle::WaitOne(System.Int32)
+L00030:
+    Stloc          12
+L00031:
+    Ldloc          12
+L00032:
+    Brtrue         L00047
+L00033:
+    Ldloc          0
+L00034:
+    CallExtern     E0060 argc=1  # System.Void System.Net.WebRequest::Abort()
+L00035:
+    Br             L00040
+L00036:
+    Nop            0
+L00037:
+    Pop            0
+L00038:
+    Br             L00040
+L00039:
+    Nop            0
+L00040:
+    Ldarg          3
+L00041:
+    Ldstr          S00036  # "ERR:NETWORK_TIMEOUT"
+L00042:
+    Stind_Ref      0
+L00043:
+    Ldnull         0
+L00044:
+    Stloc          11
+L00045:
+    Br             L00199
+L00046:
+    Nop            0
+L00047:
+    Ldloc          0
+L00048:
+    Ldloc          1
+L00049:
+    CallExtern     E0061 argc=2  # System.Net.WebResponse System.Net.WebRequest::EndGetResponse(System.IAsyncResult)
+L00050:
+    Stloc          2
+L00051:
+    Ldloc          2
+L00052:
+    CallExtern     E0062 argc=1  # System.IO.Stream System.Net.WebResponse::GetResponseStream()
+L00053:
+    Stloc          3
+L00054:
+    Newobj         E0063 argc=0  # System.Void System.IO.MemoryStream::.ctor()
+L00055:
+    Stloc          4
+L00056:
+    Ldc_I4         8192
+L00057:
+    Newarr         T0015  # System.Byte, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00058:
+    Stloc          5
+L00059:
+    Br             L00080
+L00060:
+    Ldloc          3
+L00061:
+    Ldloc          5
+L00062:
+    Ldc_I4         0
+L00063:
+    Ldloc          5
+L00064:
+    Ldlen          0
+L00065:
+    Conv_I4        0
+L00066:
+    CallExtern     E0064 argc=4  # System.Int32 System.IO.Stream::Read(System.Byte[], System.Int32, System.Int32)
+L00067:
+    Stloc          6
+L00068:
+    Ldloc          6
+L00069:
+    Ldc_I4         0
+L00070:
+    Cgt            0
+L00071:
+    Stloc          12
+L00072:
+    Ldloc          12
+L00073:
+    Brtrue         L00075
+L00074:
+    Br             L00083
+L00075:
+    Ldloc          4
+L00076:
+    Ldloc          5
+L00077:
+    Ldc_I4         0
+L00078:
+    Ldloc          6
+L00079:
+    CallExtern     E0065 argc=4  # System.Void System.IO.Stream::Write(System.Byte[], System.Int32, System.Int32)
+L00080:
+    Ldc_I4         1
+L00081:
+    Stloc          12
+L00082:
+    Br             L00060
+L00083:
+    Ldloc          4
+L00084:
+    CallExtern     E0066 argc=1  # System.Byte[] System.IO.MemoryStream::ToArray()
+L00085:
+    Stloc          11
+L00086:
+    Leave          L00199  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00087:
+    Br             L00088
+L00088:
+    Ldloc          4
+L00089:
+    Ldnull         0
+L00090:
+    Ceq            0
+L00091:
+    Stloc          12
+L00092:
+    Ldloc          12
+L00093:
+    Brtrue         L00096
+L00094:
+    Ldloc          4
+L00095:
+    CallExtern     E0026 argc=1  # System.Void System.IDisposable::Dispose()
+L00096:
+    Endfinally     2
+L00097:
+    Ldloc          3
+L00098:
+    Ldnull         0
+L00099:
+    Ceq            0
+L00100:
+    Stloc          12
+L00101:
+    Ldloc          12
+L00102:
+    Brtrue         L00105
+L00103:
+    Ldloc          3
+L00104:
+    CallExtern     E0026 argc=1  # System.Void System.IDisposable::Dispose()
+L00105:
+    Endfinally     3
+L00106:
+    Ldloc          2
+L00107:
+    Ldnull         0
+L00108:
+    Ceq            0
+L00109:
+    Stloc          12
+L00110:
+    Ldloc          12
+L00111:
+    Brtrue         L00114
+L00112:
+    Ldloc          2
+L00113:
+    CallExtern     E0026 argc=1  # System.Void System.IDisposable::Dispose()
+L00114:
+    Endfinally     -1
+L00115:
+    Stloc          7
+L00116:
+    Ldloc          7
+L00117:
+    CallExtern     E0067 argc=1  # System.Net.WebResponse System.Net.WebException::get_Response()
+L00118:
+    Ldnull         0
+L00119:
+    Ceq            0
+L00120:
+    Stloc          12
+L00121:
+    Ldloc          12
+L00122:
+    Brtrue         L00171
+L00123:
+    Ldloc          7
+L00124:
+    CallExtern     E0067 argc=1  # System.Net.WebResponse System.Net.WebException::get_Response()
+L00125:
+    CallExtern     E0062 argc=1  # System.IO.Stream System.Net.WebResponse::GetResponseStream()
+L00126:
+    Stloc          8
+L00127:
+    Ldloc          8
+L00128:
+    Ldnull         0
+L00129:
+    Ceq            0
+L00130:
+    Stloc          12
+L00131:
+    Ldloc          12
+L00132:
+    Brtrue         L00160
+L00133:
+    Ldc_I4         128
+L00134:
+    Newarr         T0015  # System.Byte, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00135:
+    Stloc          9
+L00136:
+    Ldloc          8
+L00137:
+    Ldloc          9
+L00138:
+    Ldc_I4         0
+L00139:
+    Ldloc          9
+L00140:
+    Ldlen          0
+L00141:
+    Conv_I4        0
+L00142:
+    CallExtern     E0064 argc=4  # System.Int32 System.IO.Stream::Read(System.Byte[], System.Int32, System.Int32)
+L00143:
+    Stloc          10
+L00144:
+    Ldloc          10
+L00145:
+    Ldc_I4         0
+L00146:
+    Cgt            0
+L00147:
+    Ldc_I4         0
+L00148:
+    Ceq            0
+L00149:
+    Stloc          12
+L00150:
+    Ldloc          12
+L00151:
+    Brtrue         L00160
+L00152:
+    Ldarg          3
+L00153:
+    CallExtern     E0012 argc=0  # System.Text.Encoding System.Text.Encoding::get_UTF8()
+L00154:
+    Ldloc          9
+L00155:
+    Ldc_I4         0
+L00156:
+    Ldloc          10
+L00157:
+    CallExtern     E0068 argc=4  # System.String System.Text.Encoding::GetString(System.Byte[], System.Int32, System.Int32)
+L00158:
+    CallExtern     E0022 argc=1  # System.String System.String::Trim()
+L00159:
+    Stind_Ref      0
+L00160:
+    Leave          L00171  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00161:
+    Br             L00162
+L00162:
+    Ldloc          8
+L00163:
+    Ldnull         0
+L00164:
+    Ceq            0
+L00165:
+    Stloc          12
+L00166:
+    Ldloc          12
+L00167:
+    Brtrue         L00170
+L00168:
+    Ldloc          8
+L00169:
+    CallExtern     E0026 argc=1  # System.Void System.IDisposable::Dispose()
+L00170:
+    Endfinally     -1
+L00171:
+    Br             L00176
+L00172:
+    Nop            0
+L00173:
+    Pop            0
+L00174:
+    Br             L00176
+L00175:
+    Nop            0
+L00176:
+    Ldarg          3
+L00177:
+    Ldind_Ref      0
+L00178:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00179:
+    Ldc_I4         0
+L00180:
+    Ceq            0
+L00181:
+    Stloc          12
+L00182:
+    Ldloc          12
+L00183:
+    Brtrue         L00187
+L00184:
+    Ldarg          3
+L00185:
+    Ldstr          S00037  # "ERR:NETWORK"
+L00186:
+    Stind_Ref      0
+L00187:
+    Ldnull         0
+L00188:
+    Stloc          11
+L00189:
+    Br             L00199
+L00190:
+    Nop            0
+L00191:
+    Pop            0
+L00192:
+    Ldarg          3
+L00193:
+    Ldstr          S00037  # "ERR:NETWORK"
+L00194:
+    Stind_Ref      0
+L00195:
+    Ldnull         0
+L00196:
+    Stloc          11
+L00197:
+    Br             L00199
+L00198:
+    Nop            0
+L00199:
+    Ldloc          11
+L00200:
+    Ret            1
+L00201:
+.end

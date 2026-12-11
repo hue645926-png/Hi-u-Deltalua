@@ -1,0 +1,129 @@
+.version	5.3
+
+.format	0
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.integer_format	8
+.float_format	8
+.endianness	LITTLE
+
+.op	0	loadnil
+.op	1	loadbool
+.op	2	tforcall
+.op	3	gettabup
+.op	4	call
+.op	5	getupval
+.op	6	setupval
+.op	7	settable
+.op	8	tforloop
+.op	9	setlist
+.op	10	newtable
+.op	11	return
+.op	12	closure
+.op	13	loadkx
+.op	14	loadk
+.op	15	eq
+.op	16	lt
+.op	17	le
+.op	18	move
+.op	19	gettable
+.op	20	jmp
+.op	21	concat
+.op	22	vararg
+.op	23	add
+.op	24	sub
+.op	25	mul
+.op	26	mod
+.op	27	pow
+.op	28	div
+.op	29	idiv
+.op	30	band
+.op	31	bor
+.op	32	bxor
+.op	33	shl
+.op	34	shr
+.op	35	unm
+.op	36	bnot
+.op	37	not
+.op	38	len
+.op	39	settabup
+.op	40	forloop
+.op	41	tailcall
+.op	42	testset
+.op	43	forprep
+.op	44	self
+.op	45	test
+.op	46	extraarg
+
+.function	main
+
+.source	"@Assets/Prefabs/Lua/Kernel/Common/Manager.lua"
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	2
+
+.local	"Manager"	3	14
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"Class"
+.constant	k1	"Manager"
+.constant	k2	"__call"
+.constant	k3	nil
+.constant	k4	"new"
+.constant	k5	"create"
+.constant	k6	"Init"
+.constant	k7	"UnInit"
+.constant	k8	"OnLogoutClearCustomDataInManager"
+
+.line	2	gettabup      r0    u0    k0 ; k0 = "Class"
+.line	2	loadk         r1    k1 ; k1 = "Manager"
+.line	2	call          r0     2     2
+.line	5	settable      r0    k2    k3 ; k3 = nil
+.line	6	settable      r0    k4    k3 ; k3 = nil
+.line	7	settable      r0    k5    k3 ; k3 = nil
+.line	10	closure       r1    f0
+.line	8	settable      r0    k6    r1 ; k6 = "Init"
+.line	14	closure       r1    f1
+.line	12	settable      r0    k7    r1 ; k7 = "UnInit"
+.line	18	closure       r1    f2
+.line	16	settable      r0    k8    r1 ; k8 = "OnLogoutClearCustomD" (truncated)
+.line	19	return        r0     2
+.line	19	return        r0     1
+
+.function	main/f0
+
+.source	null
+.linedefined	8
+.lastlinedefined	10
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.line	10	return        r0     1
+
+.function	main/f1
+
+.source	null
+.linedefined	12
+.lastlinedefined	14
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.line	14	return        r0     1
+
+.function	main/f2
+
+.source	null
+.linedefined	16
+.lastlinedefined	18
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.line	18	return        r0     1
+

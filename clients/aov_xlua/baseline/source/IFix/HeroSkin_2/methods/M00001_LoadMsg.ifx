@@ -1,0 +1,419 @@
+# HeroSkin_2 · VM 1 · tên vai trò tổng hợp: LoadMsg
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Boolean NucleusDrive.Logic.LGameReplayModule::LoadMsg(CSProtocol.CSPkg&)
+.function M00001
+
+.handler kind=0 type=T0009 try=L00011:L00179 body=L00179:L00203
+L00000:
+    StackSpace     locals=6 stack=7
+L00001:
+    Ldloca         1
+L00002:
+    Initobj        T0014  # tsf4g_tdr_csharp.TdrError+ErrorType, AovTdr, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00003:
+    Ldarg          1
+L00004:
+    Ldnull         0
+L00005:
+    Stind_Ref      0
+L00006:
+    Ldarg          0
+L00007:
+    Ldfld          F0003  # NucleusDrive.Logic.NativeConnector NucleusDrive.Logic.LGameReplayModule::nativeConnector
+L00008:
+    Brtrue         L00011
+L00009:
+    Ldc_I4         0
+L00010:
+    Ret            1
+L00011:
+    Ldarg          0
+L00012:
+    Ldfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00013:
+    Ldc_I4         1024
+L00014:
+    Bgt            L00038
+L00015:
+    Ldarg          0
+L00016:
+    Ldfld          F0003  # NucleusDrive.Logic.NativeConnector NucleusDrive.Logic.LGameReplayModule::nativeConnector
+L00017:
+    CallExtern     E0010 argc=1  # System.Boolean NucleusDrive.Logic.NativeConnector::IsEOF()
+L00018:
+    Brtrue         L00038
+L00019:
+    Ldarg          0
+L00020:
+    Ldarg          0
+L00021:
+    Ldfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00022:
+    Ldarg          0
+L00023:
+    CallExtern     E0011 argc=1  # System.IO.BinaryReader NucleusDrive.Logic.LGameReplayModule::get_replayReader()
+L00024:
+    Ldarg          0
+L00025:
+    Ldfld          F0005  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00026:
+    Ldarg          0
+L00027:
+    Ldfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00028:
+    Ldarg          0
+L00029:
+    Ldfld          F0005  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00030:
+    Ldlen          0
+L00031:
+    Conv_I4        0
+L00032:
+    Ldarg          0
+L00033:
+    Ldfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00034:
+    Sub            0
+L00035:
+    CallExtern     E0012 argc=4  # System.Int32 System.IO.BinaryReader::Read(System.Byte[], System.Int32, System.Int32)
+L00036:
+    Add            0
+L00037:
+    Stfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00038:
+    Ldarg          0
+L00039:
+    Ldfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00040:
+    Ldc_I4         0
+L00041:
+    Bgt            L00046
+L00042:
+    Ldc_I4         1
+L00043:
+    Stloc          2
+L00044:
+    Br             L00203
+L00045:
+    Nop            0
+L00046:
+    Ldarg          1
+L00047:
+    CallExtern     E0013 argc=0  # CSProtocol.CSPkg CSProtocol.CSPkg::New()
+L00048:
+    Stind_Ref      0
+L00049:
+    Ldc_I4         0
+L00050:
+    Stloc          0
+L00051:
+    Ldarg          1
+L00052:
+    Ldind_Ref      0
+L00053:
+    Ldarg          0
+L00054:
+    Ldflda         F0005  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00055:
+    Ldarg          0
+L00056:
+    Ldfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00057:
+    Ldloca         0
+L00058:
+    Ldc_I4         0
+L00059:
+    CallExtern     E0014 argc=5  # tsf4g_tdr_csharp.TdrError+ErrorType CSProtocol.CSPkg::unpack(System.Byte[]&, System.Int32, System.Int32&, System.UInt32)
+L00060:
+    Stloc          1
+L00061:
+    Ldloc          1
+L00062:
+    Ldc_I4         -2
+L00063:
+    Bne_Un         L00125
+L00064:
+    Ldarg          0
+L00065:
+    Ldfld          F0003  # NucleusDrive.Logic.NativeConnector NucleusDrive.Logic.LGameReplayModule::nativeConnector
+L00066:
+    CallExtern     E0010 argc=1  # System.Boolean NucleusDrive.Logic.NativeConnector::IsEOF()
+L00067:
+    Brtrue         L00125
+L00068:
+    Ldarg          0
+L00069:
+    Ldfld          F0005  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00070:
+    Ldlen          0
+L00071:
+    Conv_I4        0
+L00072:
+    Ldc_I4         256000
+L00073:
+    Bge            L00089
+L00074:
+    Ldsfld         F0001  # hoklog bqlog::SGameLog
+L00075:
+    Ldstr          S00002  # "[ReplayDiag][LoadMsg] grow streamBuffer {0} -> {1}"
+L00076:
+    Ldarg          0
+L00077:
+    Ldfld          F0005  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00078:
+    Ldlen          0
+L00079:
+    Conv_I4        0
+L00080:
+    CallExtern     E0015 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00081:
+    Ldc_I4         256000
+L00082:
+    CallExtern     E0015 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00083:
+    CallExtern     E0007 argc=4  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper, bq.impl.param_wrapper)
+L00084:
+    Pop            0
+L00085:
+    Ldarg          0
+L00086:
+    Ldflda         F0005  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00087:
+    Ldc_I4         256000
+L00088:
+    CallExtern     E0016 argc=2  # System.Void System.Array::Resize(System.Byte[]&, System.Int32)
+L00089:
+    Ldarg          0
+L00090:
+    CallExtern     E0011 argc=1  # System.IO.BinaryReader NucleusDrive.Logic.LGameReplayModule::get_replayReader()
+L00091:
+    Ldarg          0
+L00092:
+    Ldfld          F0005  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00093:
+    Ldarg          0
+L00094:
+    Ldfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00095:
+    Ldarg          0
+L00096:
+    Ldfld          F0005  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00097:
+    Ldlen          0
+L00098:
+    Conv_I4        0
+L00099:
+    Ldarg          0
+L00100:
+    Ldfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00101:
+    Sub            0
+L00102:
+    CallExtern     E0012 argc=4  # System.Int32 System.IO.BinaryReader::Read(System.Byte[], System.Int32, System.Int32)
+L00103:
+    Stloc          3
+L00104:
+    Ldloc          3
+L00105:
+    Ldc_I4         0
+L00106:
+    Ble            L00125
+L00107:
+    Ldarg          0
+L00108:
+    Ldarg          0
+L00109:
+    Ldfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00110:
+    Ldloc          3
+L00111:
+    Add            0
+L00112:
+    Stfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00113:
+    Ldc_I4         0
+L00114:
+    Stloc          0
+L00115:
+    Ldarg          1
+L00116:
+    Ldind_Ref      0
+L00117:
+    Ldarg          0
+L00118:
+    Ldflda         F0005  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00119:
+    Ldarg          0
+L00120:
+    Ldfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00121:
+    Ldloca         0
+L00122:
+    Ldc_I4         0
+L00123:
+    CallExtern     E0014 argc=5  # tsf4g_tdr_csharp.TdrError+ErrorType CSProtocol.CSPkg::unpack(System.Byte[]&, System.Int32, System.Int32&, System.UInt32)
+L00124:
+    Stloc          1
+L00125:
+    Ldloc          1
+L00126:
+    Brtrue         L00153
+L00127:
+    Ldc_I4         0
+L00128:
+    Ldloc          0
+L00129:
+    Bge            L00153
+L00130:
+    Ldloc          0
+L00131:
+    Ldarg          0
+L00132:
+    Ldfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00133:
+    Bgt            L00153
+L00134:
+    Ldarg          0
+L00135:
+    Ldarg          0
+L00136:
+    Ldfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00137:
+    Ldloc          0
+L00138:
+    Sub            0
+L00139:
+    Stfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00140:
+    Ldarg          0
+L00141:
+    Ldfld          F0005  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00142:
+    Ldloc          0
+L00143:
+    Ldarg          0
+L00144:
+    Ldfld          F0005  # System.Byte[] NucleusDrive.Logic.LGameReplayModule::streamBuffer
+L00145:
+    Ldc_I4         0
+L00146:
+    Ldarg          0
+L00147:
+    Ldfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00148:
+    CallExtern     E0017 argc=5  # System.Void System.Buffer::BlockCopy(System.Array, System.Int32, System.Array, System.Int32, System.Int32)
+L00149:
+    Ldc_I4         1
+L00150:
+    Stloc          2
+L00151:
+    Br             L00203
+L00152:
+    Nop            0
+L00153:
+    Ldsfld         F0001  # hoklog bqlog::SGameLog
+L00154:
+    Ldstr          S00003  # "Invalide Replay {0}"
+L00155:
+    Ldloc          1
+L00156:
+    CallExtern     E0015 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00157:
+    CallExtern     E0018 argc=3  # System.Boolean bq.log::error(System.String, bq.impl.param_wrapper)
+L00158:
+    Pop            0
+L00159:
+    Ldarg          0
+L00160:
+    CallExtern     E0019 argc=1  # NucleusDrive.Logic.LFramework NucleusDrive.Logic.LFrameworkModule::get_framework()
+L00161:
+    Callvirt       M00002 argc=1  # Helper
+L00162:
+    Ldc_I4         1
+L00163:
+    CallExtern     E0020 argc=2  # NucleusDrive.Share.NtfOpenTipsProto NucleusDrive.Share.LVPipe::GetCmd(NucleusDrive.Share.NtfPriority)
+L00164:
+    Stloc          4
+L00165:
+    Ldloc          4
+L00166:
+    Brfalse        L00175
+L00167:
+    Ldloc          4
+L00168:
+    Ldstr          S00004  # "Download_VersionNotMatch"
+L00169:
+    Stfld          F0007  # System.String NucleusDrive.Share.NtfOpenTipsProto::key
+L00170:
+    Ldarg          0
+L00171:
+    CallExtern     E0019 argc=1  # NucleusDrive.Logic.LFramework NucleusDrive.Logic.LFrameworkModule::get_framework()
+L00172:
+    Callvirt       M00002 argc=1  # Helper
+L00173:
+    Ldloc          4
+L00174:
+    CallExtern     E0021 argc=2  # System.Void NucleusDrive.Share.LPipeConnector::PushNotify(NucleusDrive.Share.EnginePipeCmd)
+L00175:
+    Ldc_I4         0
+L00176:
+    Stloc          2
+L00177:
+    Br             L00203
+L00178:
+    Nop            0
+L00179:
+    Pop            0
+L00180:
+    Ldarg          0
+L00181:
+    CallExtern     E0019 argc=1  # NucleusDrive.Logic.LFramework NucleusDrive.Logic.LFrameworkModule::get_framework()
+L00182:
+    Callvirt       M00002 argc=1  # Helper
+L00183:
+    Ldc_I4         1
+L00184:
+    CallExtern     E0022 argc=2  # NucleusDrive.Share.NtfOpenTipsProto NucleusDrive.Share.LVPipe::GetCmd(NucleusDrive.Share.NtfPriority)
+L00185:
+    Stloc          5
+L00186:
+    Ldloc          5
+L00187:
+    Brfalse        L00196
+L00188:
+    Ldloc          5
+L00189:
+    Ldstr          S00004  # "Download_VersionNotMatch"
+L00190:
+    Stfld          F0007  # System.String NucleusDrive.Share.NtfOpenTipsProto::key
+L00191:
+    Ldarg          0
+L00192:
+    CallExtern     E0019 argc=1  # NucleusDrive.Logic.LFramework NucleusDrive.Logic.LFrameworkModule::get_framework()
+L00193:
+    Callvirt       M00002 argc=1  # Helper
+L00194:
+    Ldloc          5
+L00195:
+    CallExtern     E0021 argc=2  # System.Void NucleusDrive.Share.LPipeConnector::PushNotify(NucleusDrive.Share.EnginePipeCmd)
+L00196:
+    Ldarg          0
+L00197:
+    Ldc_I4         0
+L00198:
+    Stfld          F0004  # System.Int32 NucleusDrive.Logic.LGameReplayModule::bufferUsedSize
+L00199:
+    Ldc_I4         0
+L00200:
+    Stloc          2
+L00201:
+    Br             L00203
+L00202:
+    Nop            0
+L00203:
+    Ldloc          2
+L00204:
+    Ret            1
+L00205:
+.end

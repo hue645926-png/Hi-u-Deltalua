@@ -1,0 +1,574 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/HonorRoad/Logic/CHonorRoadFormLogic.mjs.qjbc
+; Size: 3295 bytes (3295 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "../View/CHonorRoadFormView.mjs"
+;   from "../../../../MainApp.mjs"
+;   from "./CHonorRoadPartLogic.mjs"
+;   from "../../../../Plugins/BqLog.mjs"
+; Exports:
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=13  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=11  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] uiEvent              scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] this                 var_idx=0 kind=0 local 
+  ; ----- Bytecode (13 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] get_field2               OnModuleTabSelected    ; stack -1 +2
+  [0x0008] get_arg0                    ; stack -0 +1
+  [0x0009] call_method              nargs=1    ; stack -2 +1
+  [0x000C] return_undef                ; stack -0 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=1  bytecode_len=68  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=8  pc2line_len=6
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 lexical captured
+  ;   [ 1] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 2] new.target           scope=0 next=0 kind=0 
+  ;   [ 3] arguments            scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[9] _function_1
+  ; ----- Bytecode (68 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc1                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc2                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc3                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc1                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc2                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc3                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       0    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            0    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            0    ; stack -0 +1
+  [0x0030] push_false                  ; stack -0 +1
+  [0x0031] put_field                isSwitchingModule    ; stack -2 +0
+  [0x0036] get_loc_check            0    ; stack -0 +1
+  [0x0039] fclosure8                c[9]    ; stack -0 +1
+  [0x003B] put_field                onModuleTabSelected    ; stack -2 +0
+  [0x0040] get_loc_check            0    ; stack -0 +1
+  [0x0043] return                      ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=1
+  ;   closure_vars=1  cpool=0  bytecode_len=4  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=15  pc2line_len=2
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=3 kind=0 const
+  ; ----- Bytecode (4 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] return                      ; stack -1 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=1
+  ;   closure_vars=0  cpool=0  bytecode_len=6  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=18  pc2line_len=2
+  ; ----- Bytecode (6 bytes) -----
+  [0x0000] push_atom_value          UGUI/Form/HOK/166_HonorRoad/Form/Form_HonorRoad.prefab    ; stack -0 +1
+  [0x0005] return                      ; stack -1 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=9  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=21  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] cmp                  scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] CHonorRoadFormView   var_idx=1 kind=0 const
+  ; ----- Bytecode (9 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] dup                         ; stack -1 +2
+  [0x0004] get_arg0                    ; stack -0 +1
+  [0x0005] call_constructor         nargs=1    ; stack -2 +1
+  [0x0008] return                      ; stack -1 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=4  cpool=0  bytecode_len=288  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=24  pc2line_len=17
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] seasonCfg            scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] seasonId             scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] viewData             scope=1 next=1 kind=0 const lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (4) -----
+  ;   [ 0] appInstance          var_idx=3 kind=0 const
+  ;   [ 1] bqlog                var_idx=5 kind=0 const
+  ;   [ 2] CHonorRoadFormViewData var_idx=2 kind=0 const
+  ;   [ 3] CHonorRoadPartLogic  var_idx=4 kind=0 const
+  ; ----- Bytecode (288 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc3                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0008] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000B] get_var_ref_check        0    ; stack -0 +1
+  [0x000E] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x0013] push_i32                 -214612368 (0xF3354670)    ; stack -0 +1
+  [0x0018] get_loc3                    ; stack -0 +1
+  [0x0019] get_field                SetBackgroundActive    ; stack -1 +1
+  [0x001E] get_loc3                    ; stack -0 +1
+  [0x001F] call_method              nargs=3    ; stack -2 +1
+  [0x0022] drop                        ; stack -1 +0
+  [0x0023] get_var_ref_check        0    ; stack -0 +1
+  [0x0026] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x002B] push_i32                 909166896 (0x3630C930)    ; stack -0 +1
+  [0x0030] get_loc3                    ; stack -0 +1
+  [0x0031] get_field                OnRankConClicked    ; stack -1 +1
+  [0x0036] get_loc3                    ; stack -0 +1
+  [0x0037] call_method              nargs=3    ; stack -2 +1
+  [0x003A] drop                        ; stack -1 +0
+  [0x003B] get_loc3                    ; stack -0 +1
+  [0x003C] get_field                m_view    ; stack -1 +1
+  [0x0041] get_field2               InitModuleTabs    ; stack -1 +2
+  [0x0046] get_loc3                    ; stack -0 +1
+  [0x0047] get_field                onModuleTabSelected    ; stack -1 +1
+  [0x004C] call_method              nargs=1    ; stack -2 +1
+  [0x004F] drop                        ; stack -1 +0
+  [0x0050] get_var                  N    ; stack -0 +1
+  [0x0055] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x005A] get_field2               ClearCurSeasonRewardInfos    ; stack -1 +2
+  [0x005F] call_method              nargs=0    ; stack -2 +1
+  [0x0062] drop                        ; stack -1 +0
+  [0x0063] get_var                  N    ; stack -0 +1
+  [0x0068] get_field                CLadderSystem    ; stack -1 +1
+  [0x006D] get_field2               GetCurRankSeasonConf    ; stack -1 +2
+  [0x0072] call_method              nargs=0    ; stack -2 +1
+  [0x0075] put_loc0                    ; stack -1 +0
+  [0x0076] get_loc_check            0    ; stack -0 +1
+  [0x0079] null                        ; stack -0 +1
+  [0x007A] eq                          ; stack -2 +1
+  [0x007B] if_false8                -> 0x0093    ; stack -1 +0
+  [0x007D] get_var_ref_check        1    ; stack -0 +1
+  [0x0080] get_field                SGameLog    ; stack -1 +1
+  [0x0085] get_field2               error    ; stack -1 +2
+  [0x008A] push_atom_value          CHonorRoadRewardInfo GetCurSeasonExtraRewardInfo seasonCfg is null    ; stack -0 +1
+  [0x008F] call_method              nargs=1    ; stack -2 +1
+  [0x0092] return_undef                ; stack -0 +0
+  [0x0093] get_loc_check            0    ; stack -0 +1
+  [0x0096] get_field                dwSeasonId    ; stack -1 +1
+  [0x009B] put_loc1                    ; stack -1 +0
+  [0x009C] get_var_ref_check        2    ; stack -0 +1
+  [0x009F] dup                         ; stack -1 +2
+  [0x00A0] call_constructor         nargs=0    ; stack -2 +1
+  [0x00A3] put_loc2                    ; stack -1 +0
+  [0x00A4] get_loc_check            2    ; stack -0 +1
+  [0x00A7] get_loc_check            1    ; stack -0 +1
+  [0x00AA] get_field2               toString    ; stack -1 +2
+  [0x00AF] call_method              nargs=0    ; stack -2 +1
+  [0x00B2] put_field                seasonName    ; stack -2 +0
+  [0x00B7] get_loc_check            2    ; stack -0 +1
+  [0x00BA] push_empty_string           ; stack -0 +1
+  [0x00BB] put_field                seasonDuration    ; stack -2 +0
+  [0x00C0] get_loc3                    ; stack -0 +1
+  [0x00C1] get_field                m_view    ; stack -1 +1
+  [0x00C6] get_field2               SetData    ; stack -1 +2
+  [0x00CB] get_loc_check            2    ; stack -0 +1
+  [0x00CE] call_method              nargs=1    ; stack -2 +1
+  [0x00D1] drop                        ; stack -1 +0
+  [0x00D2] get_var_ref_check        1    ; stack -0 +1
+  [0x00D5] get_field                SGameLog    ; stack -1 +1
+  [0x00DA] get_field2               info    ; stack -1 +2
+  [0x00DF] push_atom_value          CHonorRoadFormLogic StartPartLogic CHonorRoadPartLogic    ; stack -0 +1
+  [0x00E4] call_method              nargs=1    ; stack -2 +1
+  [0x00E7] drop                        ; stack -1 +0
+  [0x00E8] get_loc3                    ; stack -0 +1
+  [0x00E9] get_field2               StartPartLogic    ; stack -1 +2
+  [0x00EE] get_var_ref_check        3    ; stack -0 +1
+  [0x00F1] get_loc3                    ; stack -0 +1
+  [0x00F2] get_field                m_view    ; stack -1 +1
+  [0x00F7] get_field2               GetMainLogicRoot    ; stack -1 +2
+  [0x00FC] call_method              nargs=0    ; stack -2 +1
+  [0x00FF] call_method              nargs=2    ; stack -2 +1
+  [0x0102] drop                        ; stack -1 +0
+  [0x0103] get_var                  N    ; stack -0 +1
+  [0x0108] get_field                CUIEventManager    ; stack -1 +1
+  [0x010D] get_field                instance    ; stack -1 +1
+  [0x0112] get_field2               DispatchUIEvent    ; stack -1 +2
+  [0x0117] push_i32                 15014939 (0xE51C1B)    ; stack -0 +1
+  [0x011C] call_method              nargs=1    ; stack -2 +1
+  [0x011F] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=79  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=44  pc2line_len=5
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=3 kind=0 const
+  ; ----- Bytecode (79 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                m_view    ; stack -1 +1
+  [0x0008] get_field2               UninitModuleTabs    ; stack -1 +2
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_field                onModuleTabSelected    ; stack -1 +1
+  [0x0013] call_method              nargs=1    ; stack -2 +1
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] get_var_ref_check        0    ; stack -0 +1
+  [0x001A] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x001F] push_i32                 -214612368 (0xF3354670)    ; stack -0 +1
+  [0x0024] get_loc0                    ; stack -0 +1
+  [0x0025] get_field                SetBackgroundActive    ; stack -1 +1
+  [0x002A] get_loc0                    ; stack -0 +1
+  [0x002B] call_method              nargs=3    ; stack -2 +1
+  [0x002E] drop                        ; stack -1 +0
+  [0x002F] get_var_ref_check        0    ; stack -0 +1
+  [0x0032] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x0037] push_i32                 909166896 (0x3630C930)    ; stack -0 +1
+  [0x003C] get_loc0                    ; stack -0 +1
+  [0x003D] get_field                OnRankConClicked    ; stack -1 +1
+  [0x0042] get_loc0                    ; stack -0 +1
+  [0x0043] call_method              nargs=3    ; stack -2 +1
+  [0x0046] drop                        ; stack -1 +0
+  [0x0047] get_loc0                    ; stack -0 +1
+  [0x0048] push_false                  ; stack -0 +1
+  [0x0049] put_field                isSwitchingModule    ; stack -2 +0
+  [0x004E] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=1  vars=3  defined_args=1  stack_size=4
+  ;   closure_vars=1  cpool=0  bytecode_len=274  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=50  pc2line_len=18
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] uiEvent              scope=0 next=0 kind=0 
+  ;   [ 1] selectedIndex        scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] downloaded           scope=1 next=0 kind=0 const lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=5 kind=0 const
+  ; ----- Bytecode (274 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0008] get_loc2                    ; stack -0 +1
+  [0x0009] get_field                isSwitchingModule    ; stack -1 +1
+  [0x000E] dup                         ; stack -1 +2
+  [0x000F] if_true8                 -> 0x0024    ; stack -1 +0
+  [0x0011] drop                        ; stack -1 +0
+  [0x0012] get_arg0                    ; stack -0 +1
+  [0x0013] get_field                m_srcMonoScript    ; stack -1 +1
+  [0x0018] get_var                  N    ; stack -0 +1
+  [0x001D] get_field                CUIListScript    ; stack -1 +1
+  [0x0022] instanceof                  ; stack -2 +1
+  [0x0023] lnot                        ; stack -1 +1
+  [0x0024] if_false8                -> 0x0027    ; stack -1 +0
+  [0x0026] return_undef                ; stack -0 +0
+  [0x0027] get_arg0                    ; stack -0 +1
+  [0x0028] get_field                m_srcMonoScript    ; stack -1 +1
+  [0x002D] get_field2               GetSelectedIndex    ; stack -1 +2
+  [0x0032] call_method              nargs=0    ; stack -2 +1
+  [0x0035] put_loc0                    ; stack -1 +0
+  [0x0036] get_loc_check            0    ; stack -0 +1
+  [0x0039] push_0                      ; stack -0 +1
+  [0x003A] strict_eq                   ; stack -2 +1
+  [0x003B] if_false8                -> 0x003E    ; stack -1 +0
+  [0x003D] return_undef                ; stack -0 +0
+  [0x003E] get_var                  CSharp    ; stack -0 +1
+  [0x0043] get_field                Assets    ; stack -1 +1
+  [0x0048] get_field                Scripts    ; stack -1 +1
+  [0x004D] get_field                GameSystem    ; stack -1 +1
+  [0x0052] get_field                DLCDowloanderMgrExten    ; stack -1 +1
+  [0x0057] get_field2               IsTypedDLCDownload    ; stack -1 +2
+  [0x005C] get_var                  CSharp    ; stack -0 +1
+  [0x0061] get_field                ResCore    ; stack -1 +1
+  [0x0066] get_field                DLC    ; stack -1 +1
+  [0x006B] get_field                DLCDownloaderMgrImp    ; stack -1 +1
+  [0x0070] get_field                instance    ; stack -1 +1
+  [0x0075] push_atom_value          SeasonYearsAward    ; stack -0 +1
+  [0x007A] call_method              nargs=2    ; stack -2 +1
+  [0x007D] put_loc1                    ; stack -1 +0
+  [0x007E] get_loc_check            1    ; stack -0 +1
+  [0x0081] lnot                        ; stack -1 +1
+  [0x0082] if_false8                -> 0x00BF    ; stack -1 +0
+  [0x0084] get_loc2                    ; stack -0 +1
+  [0x0085] get_field                m_view    ; stack -1 +1
+  [0x008A] get_field2               RestoreHonorRoadTab    ; stack -1 +2
+  [0x008F] call_method              nargs=0    ; stack -2 +1
+  [0x0092] drop                        ; stack -1 +0
+  [0x0093] get_var                  CSharp    ; stack -0 +1
+  [0x0098] get_field                Assets    ; stack -1 +1
+  [0x009D] get_field                Scripts    ; stack -1 +1
+  [0x00A2] get_field                GameSystem    ; stack -1 +1
+  [0x00A7] get_field                UISys    ; stack -1 +1
+  [0x00AC] get_field                CDLCDownloadSystems    ; stack -1 +1
+  [0x00B1] get_field2               TryDownloadDLCByType    ; stack -1 +2
+  [0x00B6] push_atom_value          SeasonYearsAward    ; stack -0 +1
+  [0x00BB] call_method              nargs=1    ; stack -2 +1
+  [0x00BE] return_undef                ; stack -0 +0
+  [0x00BF] get_loc2                    ; stack -0 +1
+  [0x00C0] push_true                   ; stack -0 +1
+  [0x00C1] put_field                isSwitchingModule    ; stack -2 +0
+  [0x00C6] get_loc2                    ; stack -0 +1
+  [0x00C7] get_field                m_view    ; stack -1 +1
+  [0x00CC] get_field2               RestoreHonorRoadTab    ; stack -1 +2
+  [0x00D1] call_method              nargs=0    ; stack -2 +1
+  [0x00D4] drop                        ; stack -1 +0
+  [0x00D5] get_var_ref_check        0    ; stack -0 +1
+  [0x00D8] get_field                SGameLog    ; stack -1 +1
+  [0x00DD] get_field2               info    ; stack -1 +2
+  [0x00E2] push_atom_value          [CHonorRoadFormLogic] request open season treasure    ; stack -0 +1
+  [0x00E7] call_method              nargs=1    ; stack -2 +1
+  [0x00EA] drop                        ; stack -1 +0
+  [0x00EB] get_loc2                    ; stack -0 +1
+  [0x00EC] get_field2               Stop    ; stack -1 +2
+  [0x00F1] call_method              nargs=0    ; stack -2 +1
+  [0x00F4] drop                        ; stack -1 +0
+  [0x00F5] get_var                  N    ; stack -0 +1
+  [0x00FA] get_field                CUIEventManager    ; stack -1 +1
+  [0x00FF] get_field                instance    ; stack -1 +1
+  [0x0104] get_field2               DispatchUIEvent    ; stack -1 +2
+  [0x0109] push_i32                 -1415701964 (0xAB9E1A34)    ; stack -0 +1
+  [0x010E] call_method              nargs=1    ; stack -2 +1
+  [0x0111] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=55  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=72  pc2line_len=4
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] uiEvent              scope=0 next=0 kind=0 
+  ;   [ 1] active               scope=3 next=-1 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (55 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] get_arg0                    ; stack -0 +1
+  [0x0003] get_field                m_customizedParams    ; stack -1 +1
+  [0x0008] get_var                  N    ; stack -0 +1
+  [0x000D] get_field                CBool    ; stack -1 +1
+  [0x0012] instanceof                  ; stack -2 +1
+  [0x0013] if_false8                -> 0x0036    ; stack -1 +0
+  [0x0015] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0018] get_arg0                    ; stack -0 +1
+  [0x0019] get_field                m_customizedParams    ; stack -1 +1
+  [0x001E] get_field                m_value    ; stack -1 +1
+  [0x0023] put_loc0                    ; stack -1 +0
+  [0x0024] get_loc1                    ; stack -0 +1
+  [0x0025] get_field                m_view    ; stack -1 +1
+  [0x002A] get_field2               SetBackgroundActive    ; stack -1 +2
+  [0x002F] get_loc_check            0    ; stack -0 +1
+  [0x0032] call_method              nargs=1    ; stack -2 +1
+  [0x0035] drop                        ; stack -1 +0
+  [0x0036] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=1  vars=4  defined_args=1  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=210  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=79  pc2line_len=9
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] _uiEvent             scope=0 next=0 kind=0 
+  ;   [ 1] masterRoleInfo       scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] showGrade            scope=1 next=0 kind=0 const lexical 
+  ;   [ 3] gradeData            scope=1 next=1 kind=0 const lexical 
+  ;   [ 4] isKingGrade          scope=1 next=2 kind=0 const lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=5 kind=0 const
+  ; ----- Bytecode (210 bytes) -----
+  [0x0000] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0003] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000C] get_var_ref_check        0    ; stack -0 +1
+  [0x000F] get_field                SGameLog    ; stack -1 +1
+  [0x0014] get_field2               info    ; stack -1 +2
+  [0x0019] push_atom_value          CHonorRoadFormLogic OnRankConClicked    ; stack -0 +1
+  [0x001E] call_method              nargs=1    ; stack -2 +1
+  [0x0021] drop                        ; stack -1 +0
+  [0x0022] get_var                  N    ; stack -0 +1
+  [0x0027] get_field                CRoleInfoManager    ; stack -1 +1
+  [0x002C] get_field2               GetInstance    ; stack -1 +2
+  [0x0031] call_method              nargs=0    ; stack -2 +1
+  [0x0034] get_field2               GetMasterRoleInfo    ; stack -1 +2
+  [0x0039] call_method              nargs=0    ; stack -2 +1
+  [0x003C] put_loc0                    ; stack -1 +0
+  [0x003D] get_loc_check            0    ; stack -0 +1
+  [0x0040] dup                         ; stack -1 +2
+  [0x0041] is_undefined_or_null        ; stack -1 +1
+  [0x0042] if_false8                -> 0x0048    ; stack -1 +0
+  [0x0044] drop                        ; stack -1 +0
+  [0x0045] undefined                   ; stack -0 +1
+  [0x0046] goto8                    -> 0x004D    ; stack -0 +0
+  [0x0048] get_field                m_rankSeasonHighestShowGrade    ; stack -1 +1
+  [0x004D] dup                         ; stack -1 +2
+  [0x004E] is_undefined_or_null        ; stack -1 +1
+  [0x004F] if_false8                -> 0x0053    ; stack -1 +0
+  [0x0051] drop                        ; stack -1 +0
+  [0x0052] push_0                      ; stack -0 +1
+  [0x0053] put_loc1                    ; stack -1 +0
+  [0x0054] get_var                  N    ; stack -0 +1
+  [0x0059] get_field                CLadderSystem    ; stack -1 +1
+  [0x005E] get_field2               GetGradeDataByShowGrade    ; stack -1 +2
+  [0x0063] get_loc_check            1    ; stack -0 +1
+  [0x0066] call_method              nargs=1    ; stack -2 +1
+  [0x0069] put_loc2                    ; stack -1 +0
+  [0x006A] get_loc_check            2    ; stack -0 +1
+  [0x006D] lnot                        ; stack -1 +1
+  [0x006E] lnot                        ; stack -1 +1
+  [0x006F] dup                         ; stack -1 +2
+  [0x0070] if_false8                -> 0x008D    ; stack -1 +0
+  [0x0072] drop                        ; stack -1 +0
+  [0x0073] get_var                  N    ; stack -0 +1
+  [0x0078] get_field                CLadderSystem    ; stack -1 +1
+  [0x007D] get_field2               IsKingGradeByBigGrade    ; stack -1 +2
+  [0x0082] get_loc_check            2    ; stack -0 +1
+  [0x0085] get_field                bBelongBigGrade    ; stack -1 +1
+  [0x008A] call_method              nargs=1    ; stack -2 +1
+  [0x008D] put_loc3                    ; stack -1 +0
+  [0x008E] get_var_ref_check        0    ; stack -0 +1
+  [0x0091] get_field                SGameLog    ; stack -1 +1
+  [0x0096] get_field2               info    ; stack -1 +2
+  [0x009B] push_atom_value          CHonorRoadFormLogic OnRankConClicked showGrade {0} isKingGrade {1}    ; stack -0 +1
+  [0x00A0] get_loc_check            1    ; stack -0 +1
+  [0x00A3] get_loc_check            3    ; stack -0 +1
+  [0x00A6] call_method              nargs=3    ; stack -2 +1
+  [0x00A9] drop                        ; stack -1 +0
+  [0x00AA] get_loc_check            3    ; stack -0 +1
+  [0x00AD] lnot                        ; stack -1 +1
+  [0x00AE] if_false8                -> 0x00D1    ; stack -1 +0
+  [0x00B0] get_var                  N    ; stack -0 +1
+  [0x00B5] get_field                CMessageBoxHelper    ; stack -1 +1
+  [0x00BA] get_field2               GetInstance    ; stack -1 +2
+  [0x00BF] call_method              nargs=0    ; stack -2 +1
+  [0x00C2] get_field2               OpenTips    ; stack -1 +2
+  [0x00C7] push_atom_value          HonorRoad_NotKingLevel_Tips    ; stack -0 +1
+  [0x00CC] push_true                   ; stack -0 +1
+  [0x00CD] call_method              nargs=2    ; stack -2 +1
+  [0x00D0] drop                        ; stack -1 +0
+  [0x00D1] return_undef                ; stack -0 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function <eval> =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=7  cpool=9  bytecode_len=96  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=26
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] CHonorRoadFormLogic  scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ; ----- Closure Vars (7) -----
+  ;   [ 0] CFormLogic           var_idx=0 kind=0 const
+  ;   [ 1] CHonorRoadFormView   var_idx=1 kind=0 const
+  ;   [ 2] CHonorRoadFormViewData var_idx=2 kind=0 const
+  ;   [ 3] appInstance          var_idx=3 kind=0 const
+  ;   [ 4] CHonorRoadPartLogic  var_idx=4 kind=0 const
+  ;   [ 5] bqlog                var_idx=5 kind=0 const
+  ;   [ 6] CHonorRoadFormLogic  var_idx=0 kind=0 local 
+  ; ----- Constant Pool (9 entries) -----
+  ;   c[0] _function_2
+  ;   c[1] _function_3
+  ;   c[2] _function_4
+  ;   c[3] _function_5
+  ;   c[4] _function_6
+  ;   c[5] _function_7
+  ;   c[6] _function_8
+  ;   c[7] _function_9
+  ;   c[8] _function_10
+  ; ----- Bytecode (96 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_var_ref_check        0    ; stack -0 +1
+  [0x000A] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000D] push_const8              c[0]    ; stack -0 +1
+  [0x000F] define_class             CHonorRoadFormLogic 1    ; stack -2 +2
+  [0x0015] fclosure8                c[1]    ; stack -0 +1
+  [0x0017] define_method            GetCurentApp 0    ; stack -2 +1
+  [0x001D] fclosure8                c[2]    ; stack -0 +1
+  [0x001F] define_method            m_formPath 0    ; stack -2 +1
+  [0x0025] fclosure8                c[3]    ; stack -0 +1
+  [0x0027] define_method            SetView 0    ; stack -2 +1
+  [0x002D] fclosure8                c[4]    ; stack -0 +1
+  [0x002F] define_method            OnEnter 0    ; stack -2 +1
+  [0x0035] fclosure8                c[5]    ; stack -0 +1
+  [0x0037] define_method            OnLeave 0    ; stack -2 +1
+  [0x003D] fclosure8                c[6]    ; stack -0 +1
+  [0x003F] define_method            OnModuleTabSelected 0    ; stack -2 +1
+  [0x0045] fclosure8                c[7]    ; stack -0 +1
+  [0x0047] define_method            SetBackgroundActive 0    ; stack -2 +1
+  [0x004D] fclosure8                c[8]    ; stack -0 +1
+  [0x004F] define_method            OnRankConClicked 0    ; stack -2 +1
+  [0x0055] undefined                   ; stack -0 +1
+  [0x0056] put_loc1                    ; stack -1 +0
+  [0x0057] drop                        ; stack -1 +0
+  [0x0058] set_loc0                    ; stack -1 +1
+  [0x0059] close_loc                1    ; stack -0 +0
+  [0x005C] put_var_ref              6    ; stack -1 +0
+  [0x005F] return_undef                ; stack -0 +0
+  ; ===== End Function #11 =====
+

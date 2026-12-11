@@ -1,0 +1,79 @@
+04e19674 stp      x24, x23, [sp, #-0x40]!
+04e19678 stp      x22, x21, [sp, #0x10]
+04e1967c stp      x20, x19, [sp, #0x20]
+04e19680 stp      x29, x30, [sp, #0x30]
+04e19684 add      x29, sp, #0x30
+04e19688 mov      x20, x2
+04e1968c mov      x19, x1
+04e19690 mov      x21, x0
+04e19694 adrp     x22, #0xd585000
+04e19698 ldrb     w8, [x22, #0xa81]
+04e1969c tbnz     w8, #0, #0x4e196b4
+04e196a0 adrp     x0, #0xd0fa000
+04e196a4 add      x0, x0, #0x8d0
+04e196a8 bl       #0xafa457c
+04e196ac mov      w8, #1
+04e196b0 strb     w8, [x22, #0xa81]
+04e196b4 ldr      x8, [x21, #8]
+04e196b8 cbz      x8, #0x4e197c8
+04e196bc ldr      w9, [x8, #0x10]
+04e196c0 cmp      w9, w20
+04e196c4 b.ls     #0x4e197d4
+04e196c8 add      x8, x8, w20, sxtw #3
+04e196cc ldr      x20, [x8, #0x18]
+04e196d0 cbz      x20, #0x4e197d8
+04e196d4 mov      x0, x20
+04e196d8 mov      x1, #0
+04e196dc bl       #0x10bf380
+04e196e0 cmp      w0, #1
+04e196e4 b.lt     #0x4e1979c
+04e196e8 mov      w21, #0
+04e196ec adrp     x22, #0xd0fa000
+04e196f0 add      x22, x22, #0x8d0
+04e196f4 ldr      x2, [x22]
+04e196f8 mov      x0, x20
+04e196fc mov      x1, x21
+04e19700 bl       #0x19821f4
+04e19704 cbz      x0, #0x4e197b0
+04e19708 ldrb     w23, [x0, #0x34]
+04e1970c ldr      x2, [x22]
+04e19710 mov      x0, x20
+04e19714 mov      x1, x21
+04e19718 bl       #0x19821f4
+04e1971c cmp      w23, #1
+04e19720 b.ne     #0x4e19758
+04e19724 cbz      x0, #0x4e197bc
+04e19728 mov      x1, #0
+04e1972c bl       #0x10ca870
+04e19730 mov      x0, x20
+04e19734 mov      x1, x21
+04e19738 mov      x2, #0
+04e1973c bl       #0x10bf4ac
+04e19740 mov      x0, x20
+04e19744 mov      x1, #0
+04e19748 bl       #0x10bf380
+04e1974c cmp      w21, w0
+04e19750 b.lt     #0x4e196f4
+04e19754 b        #0x4e1979c
+04e19758 mov      x23, x0
+04e1975c ldr      x2, [x22]
+04e19760 mov      x0, x20
+04e19764 mov      x1, x21
+04e19768 bl       #0x19821f4
+04e1976c cbz      x0, #0x4e197f0
+04e19770 cbz      x23, #0x4e197e4
+04e19774 ldr      x2, [x0, #0x40]
+04e19778 mov      x0, x23
+04e1977c mov      x1, x19
+04e19780 bl       #0x4e18e2c
+04e19784 add      w21, w21, #1
+04e19788 mov      x0, x20
+04e1978c mov      x1, #0
+04e19790 bl       #0x10bf380
+04e19794 cmp      w21, w0
+04e19798 b.lt     #0x4e196f4
+04e1979c ldp      x29, x30, [sp, #0x30]
+04e197a0 ldp      x20, x19, [sp, #0x20]
+04e197a4 ldp      x22, x21, [sp, #0x10]
+04e197a8 ldp      x24, x23, [sp], #0x40
+04e197ac ret      

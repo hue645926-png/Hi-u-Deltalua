@@ -1,0 +1,1947 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/Dimension/CreateRole/DimensionCreateRoleBaseFormLogic.mjs.qjbc
+; Size: 9200 bytes (9200 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "../../../Util/Util.mjs"
+;   from "../../../../MainApp.mjs"
+;   from "../DimensionSystem.mjs"
+;   from "../DimensionLogic.mjs"
+;   from "../../../../Plugins/BqLog.mjs"
+;   from "../../../Util/cachableBinder.mjs"
+; Exports:
+;   export EnCreateRoleUIState;
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=155  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=12  pc2line_len=10
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] EnCreateRoleUIState  scope=0 next=0 kind=0 
+  ; ----- Bytecode (155 bytes) -----
+  [0x0000] get_arg0                    ; stack -0 +1
+  [0x0001] get_arg0                    ; stack -0 +1
+  [0x0002] push_atom_value          EN_None    ; stack -0 +1
+  [0x0007] to_propkey2                 ; stack -2 +2
+  [0x0008] push_0                      ; stack -0 +1
+  [0x0009] insert3                     ; stack -3 +4
+  [0x000A] put_array_el                ; stack -3 +0
+  [0x000B] push_atom_value          EN_None    ; stack -0 +1
+  [0x0010] put_array_el                ; stack -3 +0
+  [0x0011] get_arg0                    ; stack -0 +1
+  [0x0012] get_arg0                    ; stack -0 +1
+  [0x0013] push_atom_value          EN_FullScreenEffect    ; stack -0 +1
+  [0x0018] to_propkey2                 ; stack -2 +2
+  [0x0019] push_1                      ; stack -0 +1
+  [0x001A] insert3                     ; stack -3 +4
+  [0x001B] put_array_el                ; stack -3 +0
+  [0x001C] push_atom_value          EN_FullScreenEffect    ; stack -0 +1
+  [0x0021] put_array_el                ; stack -3 +0
+  [0x0022] get_arg0                    ; stack -0 +1
+  [0x0023] get_arg0                    ; stack -0 +1
+  [0x0024] push_atom_value          EN_PlayerCome    ; stack -0 +1
+  [0x0029] to_propkey2                 ; stack -2 +2
+  [0x002A] push_2                      ; stack -0 +1
+  [0x002B] insert3                     ; stack -3 +4
+  [0x002C] put_array_el                ; stack -3 +0
+  [0x002D] push_atom_value          EN_PlayerCome    ; stack -0 +1
+  [0x0032] put_array_el                ; stack -3 +0
+  [0x0033] get_arg0                    ; stack -0 +1
+  [0x0034] get_arg0                    ; stack -0 +1
+  [0x0035] push_atom_value          EN_Gender    ; stack -0 +1
+  [0x003A] to_propkey2                 ; stack -2 +2
+  [0x003B] push_3                      ; stack -0 +1
+  [0x003C] insert3                     ; stack -3 +4
+  [0x003D] put_array_el                ; stack -3 +0
+  [0x003E] push_atom_value          EN_Gender    ; stack -0 +1
+  [0x0043] put_array_el                ; stack -3 +0
+  [0x0044] get_arg0                    ; stack -0 +1
+  [0x0045] get_arg0                    ; stack -0 +1
+  [0x0046] push_atom_value          EN_Base    ; stack -0 +1
+  [0x004B] to_propkey2                 ; stack -2 +2
+  [0x004C] push_4                      ; stack -0 +1
+  [0x004D] insert3                     ; stack -3 +4
+  [0x004E] put_array_el                ; stack -3 +0
+  [0x004F] push_atom_value          EN_Base    ; stack -0 +1
+  [0x0054] put_array_el                ; stack -3 +0
+  [0x0055] get_arg0                    ; stack -0 +1
+  [0x0056] get_arg0                    ; stack -0 +1
+  [0x0057] push_atom_value          EN_Closet    ; stack -0 +1
+  [0x005C] to_propkey2                 ; stack -2 +2
+  [0x005D] push_5                      ; stack -0 +1
+  [0x005E] insert3                     ; stack -3 +4
+  [0x005F] put_array_el                ; stack -3 +0
+  [0x0060] push_atom_value          EN_Closet    ; stack -0 +1
+  [0x0065] put_array_el                ; stack -3 +0
+  [0x0066] get_arg0                    ; stack -0 +1
+  [0x0067] get_arg0                    ; stack -0 +1
+  [0x0068] push_atom_value          EN_UGC    ; stack -0 +1
+  [0x006D] to_propkey2                 ; stack -2 +2
+  [0x006E] push_6                      ; stack -0 +1
+  [0x006F] insert3                     ; stack -3 +4
+  [0x0070] put_array_el                ; stack -3 +0
+  [0x0071] push_atom_value          EN_UGC    ; stack -0 +1
+  [0x0076] put_array_el                ; stack -3 +0
+  [0x0077] get_arg0                    ; stack -0 +1
+  [0x0078] get_arg0                    ; stack -0 +1
+  [0x0079] push_atom_value          EN_Finish    ; stack -0 +1
+  [0x007E] to_propkey2                 ; stack -2 +2
+  [0x007F] push_7                      ; stack -0 +1
+  [0x0080] insert3                     ; stack -3 +4
+  [0x0081] put_array_el                ; stack -3 +0
+  [0x0082] push_atom_value          EN_Finish    ; stack -0 +1
+  [0x0087] put_array_el                ; stack -3 +0
+  [0x0088] get_arg0                    ; stack -0 +1
+  [0x0089] get_arg0                    ; stack -0 +1
+  [0x008A] push_atom_value          EN_Max    ; stack -0 +1
+  [0x008F] to_propkey2                 ; stack -2 +2
+  [0x0090] push_i8                  8    ; stack -0 +1
+  [0x0092] insert3                     ; stack -3 +4
+  [0x0093] put_array_el                ; stack -3 +0
+  [0x0094] push_atom_value          EN_Max    ; stack -0 +1
+  [0x0099] put_array_el                ; stack -3 +0
+  [0x009A] return_undef                ; stack -0 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=105  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=31  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (105 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_var                  N    ; stack -0 +1
+  [0x0008] get_field                CDimensionSystem    ; stack -1 +1
+  [0x000D] get_field2               GetInstance    ; stack -1 +2
+  [0x0012] call_method              nargs=0    ; stack -2 +1
+  [0x0015] put_field                dimensionSystem    ; stack -2 +0
+  [0x001A] get_var                  N    ; stack -0 +1
+  [0x001F] get_field                CSoundManager    ; stack -1 +1
+  [0x0024] get_field2               GetInstance    ; stack -1 +2
+  [0x0029] call_method              nargs=0    ; stack -2 +1
+  [0x002C] get_field2               LoadBank    ; stack -1 +2
+  [0x0031] push_atom_value          CiYuan_Lobby    ; stack -0 +1
+  [0x0036] get_var                  N    ; stack -0 +1
+  [0x003B] get_field                enBankType    ; stack -1 +1
+  [0x0040] get_field                Lobby    ; stack -1 +1
+  [0x0045] call_method              nargs=2    ; stack -2 +1
+  [0x0048] drop                        ; stack -1 +0
+  [0x0049] get_var                  N    ; stack -0 +1
+  [0x004E] get_field                CSoundManager    ; stack -1 +1
+  [0x0053] get_field2               GetInstance    ; stack -1 +2
+  [0x0058] call_method              nargs=0    ; stack -2 +1
+  [0x005B] get_field2               PostEvent    ; stack -1 +2
+  [0x0060] push_atom_value          Play_CiYuan_CreatMusic    ; stack -0 +1
+  [0x0065] call_method              nargs=1    ; stack -2 +1
+  [0x0068] return_undef                ; stack -0 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=64  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=36  pc2line_len=3
+  ; ----- Bytecode (64 bytes) -----
+  [0x0000] get_var                  N    ; stack -0 +1
+  [0x0005] get_field                CSoundManager    ; stack -1 +1
+  [0x000A] get_field2               GetInstance    ; stack -1 +2
+  [0x000F] call_method              nargs=0    ; stack -2 +1
+  [0x0012] get_field2               PostEvent    ; stack -1 +2
+  [0x0017] push_atom_value          Stop_CiYuan_CreatMusic    ; stack -0 +1
+  [0x001C] call_method              nargs=1    ; stack -2 +1
+  [0x001F] drop                        ; stack -1 +0
+  [0x0020] get_var                  N    ; stack -0 +1
+  [0x0025] get_field                CSoundManager    ; stack -1 +1
+  [0x002A] get_field2               GetInstance    ; stack -1 +2
+  [0x002F] call_method              nargs=0    ; stack -2 +1
+  [0x0032] get_field2               UnLoadBank    ; stack -1 +2
+  [0x0037] push_atom_value          CiYuan_Lobby    ; stack -0 +1
+  [0x003C] call_method              nargs=1    ; stack -2 +1
+  [0x003F] return_undef                ; stack -0 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=7
+  ;   closure_vars=4  cpool=0  bytecode_len=480  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=41  pc2line_len=17
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] eventRouter          scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (4) -----
+  ;   [ 0] appInstance          var_idx=3 kind=0 const
+  ;   [ 1] PuertsEventRouter    var_idx=1 kind=0 const
+  ;   [ 2] DimensionLogic       var_idx=5 kind=0 const
+  ;   [ 3] CachableBinder       var_idx=7 kind=0 const
+  ; ----- Bytecode (480 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_var_ref_check        0    ; stack -0 +1
+  [0x0008] get_field2               GetManager    ; stack -1 +2
+  [0x000D] get_var_ref_check        1    ; stack -0 +1
+  [0x0010] call_method              nargs=1    ; stack -2 +1
+  [0x0013] put_loc0                    ; stack -1 +0
+  [0x0014] get_var_ref_check        0    ; stack -0 +1
+  [0x0017] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x001C] push_i32                 1505048209 (0x59B53691)    ; stack -0 +1
+  [0x0021] get_loc1                    ; stack -0 +1
+  [0x0022] get_field                OnSkinItemClick    ; stack -1 +1
+  [0x0027] get_loc1                    ; stack -0 +1
+  [0x0028] call_method              nargs=3    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] get_var_ref_check        0    ; stack -0 +1
+  [0x002F] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x0034] push_i32                 -1311221966 (0xB1D85732)    ; stack -0 +1
+  [0x0039] get_loc1                    ; stack -0 +1
+  [0x003A] get_field                OnClosetItemClick    ; stack -1 +1
+  [0x003F] get_loc1                    ; stack -0 +1
+  [0x0040] call_method              nargs=3    ; stack -2 +1
+  [0x0043] drop                        ; stack -1 +0
+  [0x0044] get_var_ref_check        0    ; stack -0 +1
+  [0x0047] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x004C] push_i32                 -973423998 (0xC5FABA82)    ; stack -0 +1
+  [0x0051] get_loc1                    ; stack -0 +1
+  [0x0052] get_field                MoveToNextStep    ; stack -1 +1
+  [0x0057] get_loc1                    ; stack -0 +1
+  [0x0058] call_method              nargs=3    ; stack -2 +1
+  [0x005B] drop                        ; stack -1 +0
+  [0x005C] get_var_ref_check        0    ; stack -0 +1
+  [0x005F] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x0064] push_i32                 -1347775463 (0xAFAA9419)    ; stack -0 +1
+  [0x0069] get_loc1                    ; stack -0 +1
+  [0x006A] get_field                OpenCheckMessageBox    ; stack -1 +1
+  [0x006F] get_loc1                    ; stack -0 +1
+  [0x0070] call_method              nargs=3    ; stack -2 +1
+  [0x0073] drop                        ; stack -1 +0
+  [0x0074] get_var_ref_check        0    ; stack -0 +1
+  [0x0077] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x007C] push_i32                 1646108964 (0x621DA124)    ; stack -0 +1
+  [0x0081] get_loc1                    ; stack -0 +1
+  [0x0082] get_field                OnChangeGender    ; stack -1 +1
+  [0x0087] get_loc1                    ; stack -0 +1
+  [0x0088] call_method              nargs=3    ; stack -2 +1
+  [0x008B] drop                        ; stack -1 +0
+  [0x008C] get_var_ref_check        0    ; stack -0 +1
+  [0x008F] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x0094] push_i32                 -392180099 (0xE89FCE7D)    ; stack -0 +1
+  [0x0099] get_loc1                    ; stack -0 +1
+  [0x009A] get_field                SaveBaseInfo    ; stack -1 +1
+  [0x009F] get_loc1                    ; stack -0 +1
+  [0x00A0] call_method              nargs=3    ; stack -2 +1
+  [0x00A3] drop                        ; stack -1 +0
+  [0x00A4] get_var_ref_check        0    ; stack -0 +1
+  [0x00A7] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x00AC] push_i32                 -152126027 (0xF6EEBDB5)    ; stack -0 +1
+  [0x00B1] get_loc1                    ; stack -0 +1
+  [0x00B2] get_field                SaveOutfit    ; stack -1 +1
+  [0x00B7] get_loc1                    ; stack -0 +1
+  [0x00B8] call_method              nargs=3    ; stack -2 +1
+  [0x00BB] drop                        ; stack -1 +0
+  [0x00BC] get_var_ref_check        0    ; stack -0 +1
+  [0x00BF] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x00C4] push_i32                 -268031526 (0xF00629DA)    ; stack -0 +1
+  [0x00C9] get_loc1                    ; stack -0 +1
+  [0x00CA] get_field                SyncUGCData    ; stack -1 +1
+  [0x00CF] get_loc1                    ; stack -0 +1
+  [0x00D0] call_method              nargs=3    ; stack -2 +1
+  [0x00D3] drop                        ; stack -1 +0
+  [0x00D4] get_var_ref_check        0    ; stack -0 +1
+  [0x00D7] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x00DC] push_i32                 -10713350 (0xFF5C86FA)    ; stack -0 +1
+  [0x00E1] get_loc1                    ; stack -0 +1
+  [0x00E2] get_field                JumpToUGCCampBtn    ; stack -1 +1
+  [0x00E7] get_loc1                    ; stack -0 +1
+  [0x00E8] call_method              nargs=3    ; stack -2 +1
+  [0x00EB] drop                        ; stack -1 +0
+  [0x00EC] get_var_ref_check        0    ; stack -0 +1
+  [0x00EF] get_field2               AddEventHandler1    ; stack -1 +2
+  [0x00F4] get_var                  N    ; stack -0 +1
+  [0x00F9] get_field                EventIDNew    ; stack -1 +1
+  [0x00FE] get_field                Dimension_UGC_ReceiveData    ; stack -1 +1
+  [0x0103] get_loc1                    ; stack -0 +1
+  [0x0104] get_field                OnReceiveCampUGCData    ; stack -1 +1
+  [0x0109] get_loc1                    ; stack -0 +1
+  [0x010A] get_var                  N    ; stack -0 +1
+  [0x010F] get_field                DimensionUGCCampData    ; stack -1 +1
+  [0x0114] call_method              nargs=4    ; stack -2 +1
+  [0x0117] drop                        ; stack -1 +0
+  [0x0118] get_var_ref_check        0    ; stack -0 +1
+  [0x011B] get_field2               AddEventHandler    ; stack -1 +2
+  [0x0120] get_var                  N    ; stack -0 +1
+  [0x0125] get_field                EventIDNew    ; stack -1 +1
+  [0x012A] get_field                SCID_DIMENSION_NTF    ; stack -1 +1
+  [0x012F] get_loc1                    ; stack -0 +1
+  [0x0130] get_field                OnReceiveSvrUGCData    ; stack -1 +1
+  [0x0135] get_loc1                    ; stack -0 +1
+  [0x0136] call_method              nargs=3    ; stack -2 +1
+  [0x0139] drop                        ; stack -1 +0
+  [0x013A] get_var_ref_check        0    ; stack -0 +1
+  [0x013D] get_field2               AddEventHandler    ; stack -1 +2
+  [0x0142] get_var                  N    ; stack -0 +1
+  [0x0147] get_field                EventIDNew    ; stack -1 +1
+  [0x014C] get_field                SCID_VIRTUAL_APPEARANCE_UGC_CHG_NTF    ; stack -1 +1
+  [0x0151] get_loc1                    ; stack -0 +1
+  [0x0152] get_field                OnUGCChange    ; stack -1 +1
+  [0x0157] get_loc1                    ; stack -0 +1
+  [0x0158] call_method              nargs=3    ; stack -2 +1
+  [0x015B] drop                        ; stack -1 +0
+  [0x015C] get_loc_check            0    ; stack -0 +1
+  [0x015F] get_field2               AddEventListener    ; stack -1 +2
+  [0x0164] get_var_ref_check        2    ; stack -0 +1
+  [0x0167] get_field                Events    ; stack -1 +1
+  [0x016C] get_field                CreateRoleRsp    ; stack -1 +1
+  [0x0171] get_loc1                    ; stack -0 +1
+  [0x0172] get_field                OnCreateRoleRsp    ; stack -1 +1
+  [0x0177] get_loc1                    ; stack -0 +1
+  [0x0178] call_method              nargs=3    ; stack -2 +1
+  [0x017B] drop                        ; stack -1 +0
+  [0x017C] get_var                  N    ; stack -0 +1
+  [0x0181] get_field                OLDSYS_CUIEventManager    ; stack -1 +1
+  [0x0186] get_field2               GetInstance    ; stack -1 +2
+  [0x018B] call_method              nargs=0    ; stack -2 +1
+  [0x018E] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x0193] push_i32                 35414 (0x8A56)    ; stack -0 +1
+  [0x0198] get_var_ref_check        3    ; stack -0 +1
+  [0x019B] get_field2               bind    ; stack -1 +2
+  [0x01A0] get_loc1                    ; stack -0 +1
+  [0x01A1] get_field                SaveBaseInfo    ; stack -1 +1
+  [0x01A6] get_loc1                    ; stack -0 +1
+  [0x01A7] call_method              nargs=2    ; stack -2 +1
+  [0x01AA] call_method              nargs=2    ; stack -2 +1
+  [0x01AD] drop                        ; stack -1 +0
+  [0x01AE] get_var                  N    ; stack -0 +1
+  [0x01B3] get_field                OLDSYS_CUIEventManager    ; stack -1 +1
+  [0x01B8] get_field2               GetInstance    ; stack -1 +2
+  [0x01BD] call_method              nargs=0    ; stack -2 +1
+  [0x01C0] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x01C5] push_i32                 35422 (0x8A5E)    ; stack -0 +1
+  [0x01CA] get_var_ref_check        3    ; stack -0 +1
+  [0x01CD] get_field2               bind    ; stack -1 +2
+  [0x01D2] get_loc1                    ; stack -0 +1
+  [0x01D3] get_field                CancleSaveBaseInfo    ; stack -1 +1
+  [0x01D8] get_loc1                    ; stack -0 +1
+  [0x01D9] call_method              nargs=2    ; stack -2 +1
+  [0x01DC] call_method              nargs=2    ; stack -2 +1
+  [0x01DF] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=7
+  ;   closure_vars=4  cpool=0  bytecode_len=480  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=59  pc2line_len=17
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] eventRouter          scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (4) -----
+  ;   [ 0] appInstance          var_idx=3 kind=0 const
+  ;   [ 1] PuertsEventRouter    var_idx=1 kind=0 const
+  ;   [ 2] DimensionLogic       var_idx=5 kind=0 const
+  ;   [ 3] CachableBinder       var_idx=7 kind=0 const
+  ; ----- Bytecode (480 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_var_ref_check        0    ; stack -0 +1
+  [0x0008] get_field2               GetManager    ; stack -1 +2
+  [0x000D] get_var_ref_check        1    ; stack -0 +1
+  [0x0010] call_method              nargs=1    ; stack -2 +1
+  [0x0013] put_loc0                    ; stack -1 +0
+  [0x0014] get_var_ref_check        0    ; stack -0 +1
+  [0x0017] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x001C] push_i32                 1505048209 (0x59B53691)    ; stack -0 +1
+  [0x0021] get_loc1                    ; stack -0 +1
+  [0x0022] get_field                OnSkinItemClick    ; stack -1 +1
+  [0x0027] get_loc1                    ; stack -0 +1
+  [0x0028] call_method              nargs=3    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] get_var_ref_check        0    ; stack -0 +1
+  [0x002F] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x0034] push_i32                 -1311221966 (0xB1D85732)    ; stack -0 +1
+  [0x0039] get_loc1                    ; stack -0 +1
+  [0x003A] get_field                OnClosetItemClick    ; stack -1 +1
+  [0x003F] get_loc1                    ; stack -0 +1
+  [0x0040] call_method              nargs=3    ; stack -2 +1
+  [0x0043] drop                        ; stack -1 +0
+  [0x0044] get_var_ref_check        0    ; stack -0 +1
+  [0x0047] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x004C] push_i32                 -973423998 (0xC5FABA82)    ; stack -0 +1
+  [0x0051] get_loc1                    ; stack -0 +1
+  [0x0052] get_field                MoveToNextStep    ; stack -1 +1
+  [0x0057] get_loc1                    ; stack -0 +1
+  [0x0058] call_method              nargs=3    ; stack -2 +1
+  [0x005B] drop                        ; stack -1 +0
+  [0x005C] get_var_ref_check        0    ; stack -0 +1
+  [0x005F] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x0064] push_i32                 -1347775463 (0xAFAA9419)    ; stack -0 +1
+  [0x0069] get_loc1                    ; stack -0 +1
+  [0x006A] get_field                OpenCheckMessageBox    ; stack -1 +1
+  [0x006F] get_loc1                    ; stack -0 +1
+  [0x0070] call_method              nargs=3    ; stack -2 +1
+  [0x0073] drop                        ; stack -1 +0
+  [0x0074] get_var_ref_check        0    ; stack -0 +1
+  [0x0077] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x007C] push_i32                 1646108964 (0x621DA124)    ; stack -0 +1
+  [0x0081] get_loc1                    ; stack -0 +1
+  [0x0082] get_field                OnChangeGender    ; stack -1 +1
+  [0x0087] get_loc1                    ; stack -0 +1
+  [0x0088] call_method              nargs=3    ; stack -2 +1
+  [0x008B] drop                        ; stack -1 +0
+  [0x008C] get_var_ref_check        0    ; stack -0 +1
+  [0x008F] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x0094] push_i32                 -392180099 (0xE89FCE7D)    ; stack -0 +1
+  [0x0099] get_loc1                    ; stack -0 +1
+  [0x009A] get_field                SaveBaseInfo    ; stack -1 +1
+  [0x009F] get_loc1                    ; stack -0 +1
+  [0x00A0] call_method              nargs=3    ; stack -2 +1
+  [0x00A3] drop                        ; stack -1 +0
+  [0x00A4] get_var_ref_check        0    ; stack -0 +1
+  [0x00A7] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x00AC] push_i32                 -152126027 (0xF6EEBDB5)    ; stack -0 +1
+  [0x00B1] get_loc1                    ; stack -0 +1
+  [0x00B2] get_field                SaveOutfit    ; stack -1 +1
+  [0x00B7] get_loc1                    ; stack -0 +1
+  [0x00B8] call_method              nargs=3    ; stack -2 +1
+  [0x00BB] drop                        ; stack -1 +0
+  [0x00BC] get_var_ref_check        0    ; stack -0 +1
+  [0x00BF] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x00C4] push_i32                 -268031526 (0xF00629DA)    ; stack -0 +1
+  [0x00C9] get_loc1                    ; stack -0 +1
+  [0x00CA] get_field                SyncUGCData    ; stack -1 +1
+  [0x00CF] get_loc1                    ; stack -0 +1
+  [0x00D0] call_method              nargs=3    ; stack -2 +1
+  [0x00D3] drop                        ; stack -1 +0
+  [0x00D4] get_var_ref_check        0    ; stack -0 +1
+  [0x00D7] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x00DC] push_i32                 -10713350 (0xFF5C86FA)    ; stack -0 +1
+  [0x00E1] get_loc1                    ; stack -0 +1
+  [0x00E2] get_field                JumpToUGCCampBtn    ; stack -1 +1
+  [0x00E7] get_loc1                    ; stack -0 +1
+  [0x00E8] call_method              nargs=3    ; stack -2 +1
+  [0x00EB] drop                        ; stack -1 +0
+  [0x00EC] get_var_ref_check        0    ; stack -0 +1
+  [0x00EF] get_field2               RemoveEventHandler1    ; stack -1 +2
+  [0x00F4] get_var                  N    ; stack -0 +1
+  [0x00F9] get_field                EventIDNew    ; stack -1 +1
+  [0x00FE] get_field                Dimension_UGC_ReceiveData    ; stack -1 +1
+  [0x0103] get_loc1                    ; stack -0 +1
+  [0x0104] get_field                OnReceiveCampUGCData    ; stack -1 +1
+  [0x0109] get_loc1                    ; stack -0 +1
+  [0x010A] get_var                  N    ; stack -0 +1
+  [0x010F] get_field                DimensionUGCCampData    ; stack -1 +1
+  [0x0114] call_method              nargs=4    ; stack -2 +1
+  [0x0117] drop                        ; stack -1 +0
+  [0x0118] get_var_ref_check        0    ; stack -0 +1
+  [0x011B] get_field2               RemoveEventHandler    ; stack -1 +2
+  [0x0120] get_var                  N    ; stack -0 +1
+  [0x0125] get_field                EventIDNew    ; stack -1 +1
+  [0x012A] get_field                SCID_DIMENSION_NTF    ; stack -1 +1
+  [0x012F] get_loc1                    ; stack -0 +1
+  [0x0130] get_field                OnReceiveSvrUGCData    ; stack -1 +1
+  [0x0135] get_loc1                    ; stack -0 +1
+  [0x0136] call_method              nargs=3    ; stack -2 +1
+  [0x0139] drop                        ; stack -1 +0
+  [0x013A] get_var_ref_check        0    ; stack -0 +1
+  [0x013D] get_field2               RemoveEventHandler    ; stack -1 +2
+  [0x0142] get_var                  N    ; stack -0 +1
+  [0x0147] get_field                EventIDNew    ; stack -1 +1
+  [0x014C] get_field                SCID_VIRTUAL_APPEARANCE_UGC_CHG_NTF    ; stack -1 +1
+  [0x0151] get_loc1                    ; stack -0 +1
+  [0x0152] get_field                OnUGCChange    ; stack -1 +1
+  [0x0157] get_loc1                    ; stack -0 +1
+  [0x0158] call_method              nargs=3    ; stack -2 +1
+  [0x015B] drop                        ; stack -1 +0
+  [0x015C] get_loc_check            0    ; stack -0 +1
+  [0x015F] get_field2               RemoveEventListener    ; stack -1 +2
+  [0x0164] get_var_ref_check        2    ; stack -0 +1
+  [0x0167] get_field                Events    ; stack -1 +1
+  [0x016C] get_field                CreateRoleRsp    ; stack -1 +1
+  [0x0171] get_loc1                    ; stack -0 +1
+  [0x0172] get_field                OnCreateRoleRsp    ; stack -1 +1
+  [0x0177] get_loc1                    ; stack -0 +1
+  [0x0178] call_method              nargs=3    ; stack -2 +1
+  [0x017B] drop                        ; stack -1 +0
+  [0x017C] get_var                  N    ; stack -0 +1
+  [0x0181] get_field                OLDSYS_CUIEventManager    ; stack -1 +1
+  [0x0186] get_field2               GetInstance    ; stack -1 +2
+  [0x018B] call_method              nargs=0    ; stack -2 +1
+  [0x018E] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x0193] push_i32                 35414 (0x8A56)    ; stack -0 +1
+  [0x0198] get_var_ref_check        3    ; stack -0 +1
+  [0x019B] get_field2               bind    ; stack -1 +2
+  [0x01A0] get_loc1                    ; stack -0 +1
+  [0x01A1] get_field                SaveBaseInfo    ; stack -1 +1
+  [0x01A6] get_loc1                    ; stack -0 +1
+  [0x01A7] call_method              nargs=2    ; stack -2 +1
+  [0x01AA] call_method              nargs=2    ; stack -2 +1
+  [0x01AD] drop                        ; stack -1 +0
+  [0x01AE] get_var                  N    ; stack -0 +1
+  [0x01B3] get_field                OLDSYS_CUIEventManager    ; stack -1 +1
+  [0x01B8] get_field2               GetInstance    ; stack -1 +2
+  [0x01BD] call_method              nargs=0    ; stack -2 +1
+  [0x01C0] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x01C5] push_i32                 35422 (0x8A5E)    ; stack -0 +1
+  [0x01CA] get_var_ref_check        3    ; stack -0 +1
+  [0x01CD] get_field2               bind    ; stack -1 +2
+  [0x01D2] get_loc1                    ; stack -0 +1
+  [0x01D3] get_field                CancleSaveBaseInfo    ; stack -1 +1
+  [0x01D8] get_loc1                    ; stack -0 +1
+  [0x01D9] call_method              nargs=2    ; stack -2 +1
+  [0x01DC] call_method              nargs=2    ; stack -2 +1
+  [0x01DF] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=9
+  ;   closure_vars=2  cpool=0  bytecode_len=150  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=79  pc2line_len=9
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] _uievent             scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] DimensionLogic       var_idx=5 kind=0 const
+  ;   [ 1] CachableBinder       var_idx=7 kind=0 const
+  ; ----- Bytecode (150 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var                  N    ; stack -0 +1
+  [0x0007] get_field                CDimensionSystem    ; stack -1 +1
+  [0x000C] get_field                IsRoleCreated    ; stack -1 +1
+  [0x0011] if_false8                -> 0x002A    ; stack -1 +0
+  [0x0013] get_loc0                    ; stack -0 +1
+  [0x0014] get_field2               Stop    ; stack -1 +2
+  [0x0019] call_method              nargs=0    ; stack -2 +1
+  [0x001C] drop                        ; stack -1 +0
+  [0x001D] get_var_ref_check        0    ; stack -0 +1
+  [0x0020] get_field2               SetIsCreatingRole    ; stack -1 +2
+  [0x0025] push_false                  ; stack -0 +1
+  [0x0026] call_method              nargs=1    ; stack -2 +1
+  [0x0029] return_undef                ; stack -0 +0
+  [0x002A] get_var                  N    ; stack -0 +1
+  [0x002F] get_field                OLDSYS_CUIManager    ; stack -1 +1
+  [0x0034] get_field                instance    ; stack -1 +1
+  [0x0039] get_field2               OpenMessageBoxCallBack    ; stack -1 +2
+  [0x003E] get_var                  N    ; stack -0 +1
+  [0x0043] get_field                CTextManager    ; stack -1 +1
+  [0x0048] get_field2               GetInstance    ; stack -1 +2
+  [0x004D] call_method              nargs=0    ; stack -2 +1
+  [0x0050] get_field2               GetText    ; stack -1 +2
+  [0x0055] push_atom_value          exitCreateRoleForm    ; stack -0 +1
+  [0x005A] call_method              nargs=1    ; stack -2 +1
+  [0x005D] push_true                   ; stack -0 +1
+  [0x005E] get_var_ref_check        1    ; stack -0 +1
+  [0x0061] get_field2               bind    ; stack -1 +2
+  [0x0066] get_loc0                    ; stack -0 +1
+  [0x0067] get_field                ExitCreateRoleFormConfirm    ; stack -1 +1
+  [0x006C] get_loc0                    ; stack -0 +1
+  [0x006D] call_method              nargs=2    ; stack -2 +1
+  [0x0070] get_var_ref_check        1    ; stack -0 +1
+  [0x0073] get_field2               bind    ; stack -1 +2
+  [0x0078] get_loc0                    ; stack -0 +1
+  [0x0079] get_field                ExitCreateRoleFormCancle    ; stack -1 +1
+  [0x007E] get_loc0                    ; stack -0 +1
+  [0x007F] call_method              nargs=2    ; stack -2 +1
+  [0x0082] call_method              nargs=4    ; stack -2 +1
+  [0x0085] drop                        ; stack -1 +0
+  [0x0086] get_loc0                    ; stack -0 +1
+  [0x0087] get_field                m_view    ; stack -1 +1
+  [0x008C] get_field2               SetCloseBtnGray    ; stack -1 +2
+  [0x0091] push_true                   ; stack -0 +1
+  [0x0092] call_method              nargs=1    ; stack -2 +1
+  [0x0095] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=2  cpool=0  bytecode_len=57  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=88  pc2line_len=5
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] _uievent             scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] DimensionLogic       var_idx=5 kind=0 const
+  ;   [ 1] bqlog                var_idx=6 kind=0 const
+  ; ----- Bytecode (57 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               CleanupVideoBeforeExit    ; stack -1 +2
+  [0x0008] call_method              nargs=0    ; stack -2 +1
+  [0x000B] drop                        ; stack -1 +0
+  [0x000C] get_loc0                    ; stack -0 +1
+  [0x000D] get_field2               Stop    ; stack -1 +2
+  [0x0012] call_method              nargs=0    ; stack -2 +1
+  [0x0015] drop                        ; stack -1 +0
+  [0x0016] get_var_ref_check        0    ; stack -0 +1
+  [0x0019] get_field2               SetIsCreatingRole    ; stack -1 +2
+  [0x001E] push_false                  ; stack -0 +1
+  [0x001F] call_method              nargs=1    ; stack -2 +1
+  [0x0022] drop                        ; stack -1 +0
+  [0x0023] get_var_ref_check        1    ; stack -0 +1
+  [0x0026] get_field                SGameLog    ; stack -1 +1
+  [0x002B] get_field2               info    ; stack -1 +2
+  [0x0030] push_atom_value           DimensionCreateRoleBaseFormLogic ExitCreateRoleFormConfirm     ; stack -0 +1
+  [0x0035] call_method              nargs=1    ; stack -2 +1
+  [0x0038] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=127  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=98  pc2line_len=10
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] startTime            scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] formLogic            scope=2 next=0 kind=0 const lexical 
+  ;   [ 2] error                scope=3 next=0 kind=3 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=6 kind=0 const
+  ; ----- Bytecode (127 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc3                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_var                  Date    ; stack -0 +1
+  [0x000A] get_field2               now    ; stack -1 +2
+  [0x000F] call_method              nargs=0    ; stack -2 +1
+  [0x0012] put_loc0                    ; stack -1 +0
+  [0x0013] get_var_ref_check        0    ; stack -0 +1
+  [0x0016] get_field                SGameLog    ; stack -1 +1
+  [0x001B] get_field2               info    ; stack -1 +2
+  [0x0020] push_atom_value          DimensionCreateRoleBaseFormLogic.CleanupVideoBeforeExit: 开始执行视频清理    ; stack -0 +1
+  [0x0025] call_method              nargs=1    ; stack -2 +1
+  [0x0028] drop                        ; stack -1 +0
+  [0x0029] catch                    -> 0x005F    ; stack -0 +1
+  [0x002E] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0031] get_loc3                    ; stack -0 +1
+  [0x0032] put_loc1                    ; stack -1 +0
+  [0x0033] get_loc_check            1    ; stack -0 +1
+  [0x0036] dup                         ; stack -1 +2
+  [0x0037] is_undefined_or_null        ; stack -1 +1
+  [0x0038] if_false8                -> 0x003E    ; stack -1 +0
+  [0x003A] drop                        ; stack -1 +0
+  [0x003B] undefined                   ; stack -0 +1
+  [0x003C] goto8                    -> 0x005C    ; stack -0 +0
+  [0x003E] get_field                videoPartLogic    ; stack -1 +1
+  [0x0043] dup                         ; stack -1 +2
+  [0x0044] is_undefined_or_null        ; stack -1 +1
+  [0x0045] if_false8                -> 0x004B    ; stack -1 +0
+  [0x0047] drop                        ; stack -1 +0
+  [0x0048] undefined                   ; stack -0 +1
+  [0x0049] goto8                    -> 0x005C    ; stack -0 +0
+  [0x004B] get_field2               CleanupOnExit    ; stack -1 +2
+  [0x0050] dup                         ; stack -1 +2
+  [0x0051] is_undefined_or_null        ; stack -1 +1
+  [0x0052] if_false8                -> 0x0059    ; stack -1 +0
+  [0x0054] drop                        ; stack -1 +0
+  [0x0055] drop                        ; stack -1 +0
+  [0x0056] undefined                   ; stack -0 +1
+  [0x0057] goto8                    -> 0x005C    ; stack -0 +0
+  [0x0059] call_method              nargs=0    ; stack -2 +1
+  [0x005C] drop                        ; stack -1 +0
+  [0x005D] drop                        ; stack -1 +0
+  [0x005E] return_undef                ; stack -0 +0
+  [0x005F] put_loc2                    ; stack -1 +0
+  [0x0060] catch                    -> 0x007E    ; stack -0 +1
+  [0x0065] get_var_ref_check        0    ; stack -0 +1
+  [0x0068] get_field                SGameLog    ; stack -1 +1
+  [0x006D] get_field2               error    ; stack -1 +2
+  [0x0072] push_atom_value          DimensionCreateRoleBaseFormLogic.CleanupVideoBeforeExit: 清理视频时发生异常, 错误: {0}    ; stack -0 +1
+  [0x0077] get_loc2                    ; stack -0 +1
+  [0x0078] call_method              nargs=2    ; stack -2 +1
+  [0x007B] drop                        ; stack -1 +0
+  [0x007C] drop                        ; stack -1 +0
+  [0x007D] return_undef                ; stack -0 +0
+  [0x007E] throw                       ; stack -1 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=40  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=109  pc2line_len=3
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] _uievent             scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=6 kind=0 const
+  ; ----- Bytecode (40 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                m_view    ; stack -1 +1
+  [0x0008] get_field2               SetCloseBtnGray    ; stack -1 +2
+  [0x000D] push_false                  ; stack -0 +1
+  [0x000E] call_method              nargs=1    ; stack -2 +1
+  [0x0011] drop                        ; stack -1 +0
+  [0x0012] get_var_ref_check        0    ; stack -0 +1
+  [0x0015] get_field                SGameLog    ; stack -1 +1
+  [0x001A] get_field2               info    ; stack -1 +2
+  [0x001F] push_atom_value           DimensionCreateRoleBaseFormLogic ExitCreateRoleFormCancle     ; stack -0 +1
+  [0x0024] call_method              nargs=1    ; stack -2 +1
+  [0x0027] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=79  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=113  pc2line_len=6
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] uiEvent              scope=0 next=0 kind=0 
+  ;   [ 1] index                scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] EnCreateRoleUIState  var_idx=8 kind=0 
+  ; ----- Bytecode (79 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                viewData    ; stack -1 +1
+  [0x000B] get_field                uiState    ; stack -1 +1
+  [0x0010] get_var_ref0                ; stack -0 +1
+  [0x0011] get_field                EN_Base    ; stack -1 +1
+  [0x0016] gt                          ; stack -2 +1
+  [0x0017] if_false8                -> 0x001A    ; stack -1 +0
+  [0x0019] return_undef                ; stack -0 +0
+  [0x001A] get_arg0                    ; stack -0 +1
+  [0x001B] get_field                m_srcWidgetIndexInBelongedList    ; stack -1 +1
+  [0x0020] put_loc0                    ; stack -1 +0
+  [0x0021] get_loc1                    ; stack -0 +1
+  [0x0022] get_field                viewData    ; stack -1 +1
+  [0x0027] get_loc1                    ; stack -0 +1
+  [0x0028] get_field                viewData    ; stack -1 +1
+  [0x002D] get_field                skinColorList    ; stack -1 +1
+  [0x0032] get_loc_check            0    ; stack -0 +1
+  [0x0035] get_array_el                ; stack -2 +1
+  [0x0036] get_field                bID    ; stack -1 +1
+  [0x003B] put_field                skinColorID    ; stack -2 +0
+  [0x0040] get_loc1                    ; stack -0 +1
+  [0x0041] get_field                m_view    ; stack -1 +1
+  [0x0046] get_field2               RefreshSyncBtn    ; stack -1 +2
+  [0x004B] call_method              nargs=0    ; stack -2 +1
+  [0x004E] return_undef                ; stack -0 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=77  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=121  pc2line_len=4
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] uiEvent              scope=0 next=0 kind=0 
+  ;   [ 1] index                scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (77 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_arg0                    ; stack -0 +1
+  [0x0006] get_field                m_srcWidgetIndexInBelongedList    ; stack -1 +1
+  [0x000B] put_loc0                    ; stack -1 +0
+  [0x000C] get_loc1                    ; stack -0 +1
+  [0x000D] get_field                viewData    ; stack -1 +1
+  [0x0012] get_loc1                    ; stack -0 +1
+  [0x0013] get_field                viewData    ; stack -1 +1
+  [0x0018] get_field                closetUsableList    ; stack -1 +1
+  [0x001D] get_field2               get_Item    ; stack -1 +2
+  [0x0022] get_loc_check            0    ; stack -0 +1
+  [0x0025] call_method              nargs=1    ; stack -2 +1
+  [0x0028] put_field                closetSelectUsable    ; stack -2 +0
+  [0x002D] get_loc1                    ; stack -0 +1
+  [0x002E] get_field                viewData    ; stack -1 +1
+  [0x0033] get_field                outfitSetData    ; stack -1 +1
+  [0x0038] get_field2               TakeOnDimensionUseable    ; stack -1 +2
+  [0x003D] get_loc1                    ; stack -0 +1
+  [0x003E] get_field                viewData    ; stack -1 +1
+  [0x0043] get_field                closetSelectUsable    ; stack -1 +1
+  [0x0048] push_true                   ; stack -0 +1
+  [0x0049] call_method              nargs=2    ; stack -2 +1
+  [0x004C] return_undef                ; stack -0 +0
+  ; ===== End Function #11 =====
+
+
+  ; ===== Function #12: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=4
+  ;   closure_vars=2  cpool=0  bytecode_len=284  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=126  pc2line_len=17
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] createRoleRsp        scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] bqlog                var_idx=6 kind=0 const
+  ;   [ 1] EnCreateRoleUIState  var_idx=8 kind=0 
+  ; ----- Bytecode (284 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_arg0                    ; stack -0 +1
+  [0x0003] is_null                     ; stack -1 +1
+  [0x0004] dup                         ; stack -1 +2
+  [0x0005] if_true8                 -> 0x0045    ; stack -1 +0
+  [0x0007] drop                        ; stack -1 +0
+  [0x0008] get_arg0                    ; stack -0 +1
+  [0x0009] get_var                  undefined    ; stack -0 +1
+  [0x000E] strict_eq                   ; stack -2 +1
+  [0x000F] dup                         ; stack -1 +2
+  [0x0010] if_true8                 -> 0x0045    ; stack -1 +0
+  [0x0012] drop                        ; stack -1 +0
+  [0x0013] get_arg0                    ; stack -0 +1
+  [0x0014] get_field                Result    ; stack -1 +1
+  [0x0019] get_var                  undefined    ; stack -0 +1
+  [0x001E] strict_eq                   ; stack -2 +1
+  [0x001F] dup                         ; stack -1 +2
+  [0x0020] if_true8                 -> 0x0045    ; stack -1 +0
+  [0x0022] drop                        ; stack -1 +0
+  [0x0023] get_arg0                    ; stack -0 +1
+  [0x0024] get_field                Result    ; stack -1 +1
+  [0x0029] get_field                ResultId    ; stack -1 +1
+  [0x002E] get_var                  undefined    ; stack -0 +1
+  [0x0033] strict_eq                   ; stack -2 +1
+  [0x0034] dup                         ; stack -1 +2
+  [0x0035] if_true8                 -> 0x0045    ; stack -1 +0
+  [0x0037] drop                        ; stack -1 +0
+  [0x0038] get_arg0                    ; stack -0 +1
+  [0x0039] get_field                Result    ; stack -1 +1
+  [0x003E] get_field                ResultId    ; stack -1 +1
+  [0x0043] push_0                      ; stack -0 +1
+  [0x0044] strict_neq                  ; stack -2 +1
+  [0x0045] if_false8                -> 0x006B    ; stack -1 +0
+  [0x0047] get_var_ref_check        0    ; stack -0 +1
+  [0x004A] get_field                SGameLog    ; stack -1 +1
+  [0x004F] get_field2               warning    ; stack -1 +2
+  [0x0054] push_atom_value          DimensionCreateRoleBaseFormLogic.OnCreateRoleRsp error ResultId: {0}    ; stack -0 +1
+  [0x0059] get_arg0                    ; stack -0 +1
+  [0x005A] get_field                Result    ; stack -1 +1
+  [0x005F] get_field                ResultId    ; stack -1 +1
+  [0x0064] call_method              nargs=2    ; stack -2 +1
+  [0x0067] drop                        ; stack -1 +0
+  [0x0068] goto16                   -> 0x00F7    ; stack -0 +0
+  [0x006B] get_loc0                    ; stack -0 +1
+  [0x006C] get_field                viewData    ; stack -1 +1
+  [0x0071] get_arg0                    ; stack -0 +1
+  [0x0072] get_field                DimensionMapInfo    ; stack -1 +1
+  [0x0077] dup                         ; stack -1 +2
+  [0x0078] is_undefined_or_null        ; stack -1 +1
+  [0x0079] if_false8                -> 0x007F    ; stack -1 +0
+  [0x007B] drop                        ; stack -1 +0
+  [0x007C] undefined                   ; stack -0 +1
+  [0x007D] goto8                    -> 0x0091    ; stack -0 +0
+  [0x007F] get_field                RoleInfo    ; stack -1 +1
+  [0x0084] dup                         ; stack -1 +2
+  [0x0085] is_undefined_or_null        ; stack -1 +1
+  [0x0086] if_false8                -> 0x008C    ; stack -1 +0
+  [0x0088] drop                        ; stack -1 +0
+  [0x0089] undefined                   ; stack -0 +1
+  [0x008A] goto8                    -> 0x0091    ; stack -0 +0
+  [0x008C] get_field                Gender    ; stack -1 +1
+  [0x0091] dup                         ; stack -1 +2
+  [0x0092] is_undefined_or_null        ; stack -1 +1
+  [0x0093] if_false8                -> 0x00A1    ; stack -1 +0
+  [0x0095] drop                        ; stack -1 +0
+  [0x0096] get_loc0                    ; stack -0 +1
+  [0x0097] get_field                viewData    ; stack -1 +1
+  [0x009C] get_field                gender    ; stack -1 +1
+  [0x00A1] put_field                gender    ; stack -2 +0
+  [0x00A6] get_loc0                    ; stack -0 +1
+  [0x00A7] get_field                viewData    ; stack -1 +1
+  [0x00AC] get_arg0                    ; stack -0 +1
+  [0x00AD] get_field                DimensionMapInfo    ; stack -1 +1
+  [0x00B2] dup                         ; stack -1 +2
+  [0x00B3] is_undefined_or_null        ; stack -1 +1
+  [0x00B4] if_false8                -> 0x00BA    ; stack -1 +0
+  [0x00B6] drop                        ; stack -1 +0
+  [0x00B7] undefined                   ; stack -0 +1
+  [0x00B8] goto8                    -> 0x00CC    ; stack -0 +0
+  [0x00BA] get_field                RoleInfo    ; stack -1 +1
+  [0x00BF] dup                         ; stack -1 +2
+  [0x00C0] is_undefined_or_null        ; stack -1 +1
+  [0x00C1] if_false8                -> 0x00C7    ; stack -1 +0
+  [0x00C3] drop                        ; stack -1 +0
+  [0x00C4] undefined                   ; stack -0 +1
+  [0x00C5] goto8                    -> 0x00CC    ; stack -0 +0
+  [0x00C7] get_field                SkinColorID    ; stack -1 +1
+  [0x00CC] dup                         ; stack -1 +2
+  [0x00CD] is_undefined_or_null        ; stack -1 +1
+  [0x00CE] if_false8                -> 0x00DC    ; stack -1 +0
+  [0x00D0] drop                        ; stack -1 +0
+  [0x00D1] get_loc0                    ; stack -0 +1
+  [0x00D2] get_field                viewData    ; stack -1 +1
+  [0x00D7] get_field                skinColorID    ; stack -1 +1
+  [0x00DC] put_field                skinColorID    ; stack -2 +0
+  [0x00E1] get_var_ref_check        0    ; stack -0 +1
+  [0x00E4] get_field                SGameLog    ; stack -1 +1
+  [0x00E9] get_field2               info    ; stack -1 +2
+  [0x00EE] push_atom_value          DimensionCreateRoleBaseFormLogic.OnCreateRoleRsp success    ; stack -0 +1
+  [0x00F3] call_method              nargs=1    ; stack -2 +1
+  [0x00F6] drop                        ; stack -1 +0
+  [0x00F7] get_loc0                    ; stack -0 +1
+  [0x00F8] get_field                viewData    ; stack -1 +1
+  [0x00FD] get_loc0                    ; stack -0 +1
+  [0x00FE] get_field2               GetClosetList    ; stack -1 +2
+  [0x0103] push_true                   ; stack -0 +1
+  [0x0104] call_method              nargs=1    ; stack -2 +1
+  [0x0107] put_field                closetUsableList    ; stack -2 +0
+  [0x010C] get_loc0                    ; stack -0 +1
+  [0x010D] get_field2               MoveToTargetStep    ; stack -1 +2
+  [0x0112] get_var_ref1                ; stack -0 +1
+  [0x0113] get_field                EN_Closet    ; stack -1 +1
+  [0x0118] call_method              nargs=1    ; stack -2 +1
+  [0x011B] return_undef                ; stack -0 +0
+  ; ===== End Function #12 =====
+
+
+  ; ===== Function #13: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=4
+  ;   closure_vars=1  cpool=0  bytecode_len=116  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=142  pc2line_len=10
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] _uiEvent             scope=0 next=0 kind=0 
+  ;   [ 1] selectedGender       scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] EnCreateRoleUIState  var_idx=8 kind=0 
+  ; ----- Bytecode (116 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                viewData    ; stack -1 +1
+  [0x000B] get_field                uiState    ; stack -1 +1
+  [0x0010] get_var_ref0                ; stack -0 +1
+  [0x0011] get_field                EN_Base    ; stack -1 +1
+  [0x0016] gt                          ; stack -2 +1
+  [0x0017] if_false8                -> 0x001A    ; stack -1 +0
+  [0x0019] return_undef                ; stack -0 +0
+  [0x001A] get_loc1                    ; stack -0 +1
+  [0x001B] get_field                viewData    ; stack -1 +1
+  [0x0020] get_field                gender    ; stack -1 +1
+  [0x0025] push_1                      ; stack -0 +1
+  [0x0026] strict_eq                   ; stack -2 +1
+  [0x0027] if_false8                -> 0x002C    ; stack -1 +0
+  [0x0029] push_2                      ; stack -0 +1
+  [0x002A] goto8                    -> 0x002D    ; stack -0 +0
+  [0x002C] push_1                      ; stack -0 +1
+  [0x002D] put_loc0                    ; stack -1 +0
+  [0x002E] get_loc1                    ; stack -0 +1
+  [0x002F] get_field                viewData    ; stack -1 +1
+  [0x0034] get_loc_check            0    ; stack -0 +1
+  [0x0037] put_field                gender    ; stack -2 +0
+  [0x003C] get_loc1                    ; stack -0 +1
+  [0x003D] get_field                viewData    ; stack -1 +1
+  [0x0042] get_loc1                    ; stack -0 +1
+  [0x0043] get_field2               GetClosetList    ; stack -1 +2
+  [0x0048] push_false                  ; stack -0 +1
+  [0x0049] call_method              nargs=1    ; stack -2 +1
+  [0x004C] put_field                closetUsableList    ; stack -2 +0
+  [0x0051] get_loc1                    ; stack -0 +1
+  [0x0052] get_field                viewData    ; stack -1 +1
+  [0x0057] get_loc1                    ; stack -0 +1
+  [0x0058] get_field2               GetDefaultClosetUsable    ; stack -1 +2
+  [0x005D] call_method              nargs=0    ; stack -2 +1
+  [0x0060] put_field                closetSelectUsable    ; stack -2 +0
+  [0x0065] get_loc1                    ; stack -0 +1
+  [0x0066] get_field                m_view    ; stack -1 +1
+  [0x006B] get_field2               RefreshSyncBtn    ; stack -1 +2
+  [0x0070] call_method              nargs=0    ; stack -2 +1
+  [0x0073] return_undef                ; stack -0 +0
+  ; ===== End Function #13 =====
+
+
+  ; ===== Function #14: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=154  pc2line_len=1
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #14 =====
+
+
+  ; ===== Function #15: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=155  pc2line_len=1
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] _targetStep          scope=0 next=0 kind=0 
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #15 =====
+
+
+  ; ===== Function #16: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=2  cpool=0  bytecode_len=29  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=158  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] dimensionSystem      scope=1 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] appInstance          var_idx=3 kind=0 const
+  ;   [ 1] DimensionSystem      var_idx=4 kind=0 const
+  ; ----- Bytecode (29 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] get_field2               GetSystem    ; stack -1 +2
+  [0x000B] get_var_ref_check        1    ; stack -0 +1
+  [0x000E] call_method              nargs=1    ; stack -2 +1
+  [0x0011] put_loc0                    ; stack -1 +0
+  [0x0012] get_loc_check            0    ; stack -0 +1
+  [0x0015] get_field2               GetSkinColorList    ; stack -1 +2
+  [0x001A] tail_call_method         nargs=0    ; stack -2 +0
+  ; ===== End Function #16 =====
+
+
+  ; ===== Function #17: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=40  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=162  pc2line_len=3
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] checkOwn             scope=0 next=0 kind=0 
+  ;   [ 1] closetList           scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (40 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_var                  N    ; stack -0 +1
+  [0x000A] get_field                CDimensionSystem    ; stack -1 +1
+  [0x000F] get_field2               GetAllDirectDispatchUseable    ; stack -1 +2
+  [0x0014] get_loc1                    ; stack -0 +1
+  [0x0015] get_field                viewData    ; stack -1 +1
+  [0x001A] get_field                gender    ; stack -1 +1
+  [0x001F] get_arg0                    ; stack -0 +1
+  [0x0020] call_method              nargs=2    ; stack -2 +1
+  [0x0023] put_loc0                    ; stack -1 +0
+  [0x0024] get_loc_check            0    ; stack -0 +1
+  [0x0027] return                      ; stack -1 +0
+  ; ===== End Function #17 =====
+
+
+  ; ===== Function #18: function _builtin_0 =====
+  ;   args=0  vars=3  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=182  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=166  pc2line_len=12
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] i                    scope=2 next=-1 kind=0 lexical 
+  ;   [ 1] closetUsable         scope=3 next=0 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (182 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] push_0                      ; stack -0 +1
+  [0x0006] put_loc0                    ; stack -1 +0
+  [0x0007] get_loc_check            0    ; stack -0 +1
+  [0x000A] get_loc2                    ; stack -0 +1
+  [0x000B] get_field                viewData    ; stack -1 +1
+  [0x0010] get_field                closetUsableList    ; stack -1 +1
+  [0x0015] get_field                Count    ; stack -1 +1
+  [0x001A] lt                          ; stack -2 +1
+  [0x001B] if_false8                -> 0x0060    ; stack -1 +0
+  [0x001D] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0020] get_loc2                    ; stack -0 +1
+  [0x0021] get_field                viewData    ; stack -1 +1
+  [0x0026] get_field                closetUsableList    ; stack -1 +1
+  [0x002B] get_field2               get_Item    ; stack -1 +2
+  [0x0030] get_loc_check            0    ; stack -0 +1
+  [0x0033] call_method              nargs=1    ; stack -2 +1
+  [0x0036] put_loc1                    ; stack -1 +0
+  [0x0037] get_loc_check            1    ; stack -0 +1
+  [0x003A] get_field                m_baseID    ; stack -1 +1
+  [0x003F] push_7                      ; stack -0 +1
+  [0x0040] strict_eq                   ; stack -2 +1
+  [0x0041] dup                         ; stack -1 +2
+  [0x0042] if_true8                 -> 0x0050    ; stack -1 +0
+  [0x0044] drop                        ; stack -1 +0
+  [0x0045] get_loc_check            1    ; stack -0 +1
+  [0x0048] get_field                m_baseID    ; stack -1 +1
+  [0x004D] push_i8                  8    ; stack -0 +1
+  [0x004F] strict_eq                   ; stack -2 +1
+  [0x0050] if_false8                -> 0x0056    ; stack -1 +0
+  [0x0052] get_loc_check            1    ; stack -0 +1
+  [0x0055] return                      ; stack -1 +0
+  [0x0056] get_loc_check            0    ; stack -0 +1
+  [0x0059] post_inc                    ; stack -1 +2
+  [0x005A] put_loc_check            0    ; stack -1 +0
+  [0x005D] drop                        ; stack -1 +0
+  [0x005E] goto8                    -> 0x0007    ; stack -0 +0
+  [0x0060] get_loc2                    ; stack -0 +1
+  [0x0061] get_field                viewData    ; stack -1 +1
+  [0x0066] dup                         ; stack -1 +2
+  [0x0067] is_undefined_or_null        ; stack -1 +1
+  [0x0068] if_false8                -> 0x006E    ; stack -1 +0
+  [0x006A] drop                        ; stack -1 +0
+  [0x006B] undefined                   ; stack -0 +1
+  [0x006C] goto8                    -> 0x0073    ; stack -0 +0
+  [0x006E] get_field                closetUsableList    ; stack -1 +1
+  [0x0073] null                        ; stack -0 +1
+  [0x0074] neq                         ; stack -2 +1
+  [0x0075] if_false8                -> 0x00A7    ; stack -1 +0
+  [0x0077] get_loc2                    ; stack -0 +1
+  [0x0078] get_field                viewData    ; stack -1 +1
+  [0x007D] dup                         ; stack -1 +2
+  [0x007E] is_undefined_or_null        ; stack -1 +1
+  [0x007F] if_false8                -> 0x0085    ; stack -1 +0
+  [0x0081] drop                        ; stack -1 +0
+  [0x0082] undefined                   ; stack -0 +1
+  [0x0083] goto8                    -> 0x008F    ; stack -0 +0
+  [0x0085] get_field                closetUsableList    ; stack -1 +1
+  [0x008A] get_field                Count    ; stack -1 +1
+  [0x008F] push_0                      ; stack -0 +1
+  [0x0090] gt                          ; stack -2 +1
+  [0x0091] if_false8                -> 0x00A7    ; stack -1 +0
+  [0x0093] get_loc2                    ; stack -0 +1
+  [0x0094] get_field                viewData    ; stack -1 +1
+  [0x0099] get_field                closetUsableList    ; stack -1 +1
+  [0x009E] get_field2               get_Item    ; stack -1 +2
+  [0x00A3] push_0                      ; stack -0 +1
+  [0x00A4] tail_call_method         nargs=1    ; stack -2 +0
+  [0x00A7] get_var                  N    ; stack -0 +1
+  [0x00AC] get_field                CDimensionUseable    ; stack -1 +1
+  [0x00B1] dup                         ; stack -1 +2
+  [0x00B2] call_constructor         nargs=0    ; stack -2 +1
+  [0x00B5] return                      ; stack -1 +0
+  ; ===== End Function #18 =====
+
+
+  ; ===== Function #19: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=69  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=179  pc2line_len=4
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] outfitSetData        scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (69 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_var                  N    ; stack -0 +1
+  [0x000A] get_field                CDimensionOutfitSetData    ; stack -1 +1
+  [0x000F] dup                         ; stack -1 +2
+  [0x0010] get_loc1                    ; stack -0 +1
+  [0x0011] get_field                viewData    ; stack -1 +1
+  [0x0016] get_field                gender    ; stack -1 +1
+  [0x001B] get_loc1                    ; stack -0 +1
+  [0x001C] get_field                viewData    ; stack -1 +1
+  [0x0021] get_field                skinColorID    ; stack -1 +1
+  [0x0026] call_constructor         nargs=2    ; stack -2 +1
+  [0x0029] put_loc0                    ; stack -1 +0
+  [0x002A] get_loc_check            0    ; stack -0 +1
+  [0x002D] get_field2               TryWearDefaultUnitUseable    ; stack -1 +2
+  [0x0032] call_method              nargs=0    ; stack -2 +1
+  [0x0035] drop                        ; stack -1 +0
+  [0x0036] get_loc1                    ; stack -0 +1
+  [0x0037] get_field                viewData    ; stack -1 +1
+  [0x003C] get_loc_check            0    ; stack -0 +1
+  [0x003F] put_field                outfitSetData    ; stack -2 +0
+  [0x0044] return_undef                ; stack -0 +0
+  ; ===== End Function #19 =====
+
+
+  ; ===== Function #20: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=139  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=186  pc2line_len=8
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] content              scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (139 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                m_view    ; stack -1 +1
+  [0x000B] get_field2               IsUGCBaseDataDiff    ; stack -1 +2
+  [0x0010] call_method              nargs=0    ; stack -2 +1
+  [0x0013] if_false8                -> 0x0036    ; stack -1 +0
+  [0x0015] get_var                  N    ; stack -0 +1
+  [0x001A] get_field                CTextManager    ; stack -1 +1
+  [0x001F] get_field2               GetInstance    ; stack -1 +2
+  [0x0024] call_method              nargs=0    ; stack -2 +1
+  [0x0027] get_field2               GetText    ; stack -1 +2
+  [0x002C] push_atom_value          CreateRole_SkinConfirmMessageBox_Content_DiffData    ; stack -0 +1
+  [0x0031] call_method              nargs=1    ; stack -2 +1
+  [0x0034] goto8                    -> 0x0055    ; stack -0 +0
+  [0x0036] get_var                  N    ; stack -0 +1
+  [0x003B] get_field                CTextManager    ; stack -1 +1
+  [0x0040] get_field2               GetInstance    ; stack -1 +2
+  [0x0045] call_method              nargs=0    ; stack -2 +1
+  [0x0048] get_field2               GetText    ; stack -1 +2
+  [0x004D] push_atom_value          CreateRole_SkinConfirmMessageBox_Content    ; stack -0 +1
+  [0x0052] call_method              nargs=1    ; stack -2 +1
+  [0x0055] put_loc0                    ; stack -1 +0
+  [0x0056] get_var                  N    ; stack -0 +1
+  [0x005B] get_field                OLDSYS_CUIManager    ; stack -1 +1
+  [0x0060] get_field                instance    ; stack -1 +1
+  [0x0065] get_field2               OpenMessageBoxWithCancelAndDelayTime    ; stack -1 +2
+  [0x006A] get_loc_check            0    ; stack -0 +1
+  [0x006D] push_i32                 35414 (0x8A56)    ; stack -0 +1
+  [0x0072] push_i32                 35422 (0x8A5E)    ; stack -0 +1
+  [0x0077] call_method              nargs=3    ; stack -2 +1
+  [0x007A] drop                        ; stack -1 +0
+  [0x007B] get_loc1                    ; stack -0 +1
+  [0x007C] get_field                m_view    ; stack -1 +1
+  [0x0081] get_field2               SetCloseBtnGray    ; stack -1 +2
+  [0x0086] push_true                   ; stack -0 +1
+  [0x0087] call_method              nargs=1    ; stack -2 +1
+  [0x008A] return_undef                ; stack -0 +0
+  ; ===== End Function #20 =====
+
+
+  ; ===== Function #21: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=4
+  ;   closure_vars=2  cpool=0  bytecode_len=119  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=200  pc2line_len=5
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] dimensionSystem      scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] appInstance          var_idx=3 kind=0 const
+  ;   [ 1] DimensionSystem      var_idx=4 kind=0 const
+  ; ----- Bytecode (119 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_var_ref_check        0    ; stack -0 +1
+  [0x0008] get_field2               GetSystem    ; stack -1 +2
+  [0x000D] get_var_ref_check        1    ; stack -0 +1
+  [0x0010] call_method              nargs=1    ; stack -2 +1
+  [0x0013] put_loc0                    ; stack -1 +0
+  [0x0014] get_loc_check            0    ; stack -0 +1
+  [0x0017] get_field2               ReqCreateRole    ; stack -1 +2
+  [0x001C] get_loc1                    ; stack -0 +1
+  [0x001D] get_field                viewData    ; stack -1 +1
+  [0x0022] get_field                gender    ; stack -1 +1
+  [0x0027] get_loc1                    ; stack -0 +1
+  [0x0028] get_field                viewData    ; stack -1 +1
+  [0x002D] get_field                skinColorID    ; stack -1 +1
+  [0x0032] call_method              nargs=2    ; stack -2 +1
+  [0x0035] drop                        ; stack -1 +0
+  [0x0036] get_var                  N    ; stack -0 +1
+  [0x003B] get_field                CMiShuSystem    ; stack -1 +1
+  [0x0040] get_field2               SendUIClickToServer    ; stack -1 +2
+  [0x0045] get_var                  CSharp    ; stack -0 +1
+  [0x004A] get_field                Assets    ; stack -1 +1
+  [0x004F] get_field                Scripts    ; stack -1 +1
+  [0x0054] get_field                GameSystem    ; stack -1 +1
+  [0x0059] get_field                enUIClickReprotID    ; stack -1 +1
+  [0x005E] get_field                rp_DimensionCreateRole_ClickCreate    ; stack -1 +1
+  [0x0063] call_method              nargs=1    ; stack -2 +1
+  [0x0066] drop                        ; stack -1 +0
+  [0x0067] get_loc1                    ; stack -0 +1
+  [0x0068] get_field                m_view    ; stack -1 +1
+  [0x006D] get_field2               SetCloseBtnGray    ; stack -1 +2
+  [0x0072] push_false                  ; stack -0 +1
+  [0x0073] call_method              nargs=1    ; stack -2 +1
+  [0x0076] return_undef                ; stack -0 +0
+  ; ===== End Function #21 =====
+
+
+  ; ===== Function #22: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=18  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=206  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (18 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                m_view    ; stack -1 +1
+  [0x0008] get_field2               SetCloseBtnGray    ; stack -1 +2
+  [0x000D] push_false                  ; stack -0 +1
+  [0x000E] call_method              nargs=1    ; stack -2 +1
+  [0x0011] return_undef                ; stack -0 +0
+  ; ===== End Function #22 =====
+
+
+  ; ===== Function #23: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=5
+  ;   closure_vars=2  cpool=0  bytecode_len=68  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=209  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] EnCreateRoleUIState  var_idx=8 kind=0 
+  ;   [ 1] bqlog                var_idx=6 kind=0 const
+  ; ----- Bytecode (68 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                dimensionSystem    ; stack -1 +1
+  [0x0008] get_field2               ReqDimensionSetCustonOutfit    ; stack -1 +2
+  [0x000D] push_0                      ; stack -0 +1
+  [0x000E] get_loc0                    ; stack -0 +1
+  [0x000F] get_field                viewData    ; stack -1 +1
+  [0x0014] get_field                outfitSetData    ; stack -1 +1
+  [0x0019] push_false                  ; stack -0 +1
+  [0x001A] call_method              nargs=3    ; stack -2 +1
+  [0x001D] drop                        ; stack -1 +0
+  [0x001E] get_loc0                    ; stack -0 +1
+  [0x001F] get_field2               MoveToTargetStep    ; stack -1 +2
+  [0x0024] get_var_ref0                ; stack -0 +1
+  [0x0025] get_field                EN_UGC    ; stack -1 +1
+  [0x002A] call_method              nargs=1    ; stack -2 +1
+  [0x002D] drop                        ; stack -1 +0
+  [0x002E] get_var_ref_check        1    ; stack -0 +1
+  [0x0031] get_field                SGameLog    ; stack -1 +1
+  [0x0036] get_field2               info    ; stack -1 +2
+  [0x003B] push_atom_value          DimensionCreateRoleBaseFormLogic.SaveOutfit    ; stack -0 +1
+  [0x0040] call_method              nargs=1    ; stack -2 +1
+  [0x0043] return_undef                ; stack -0 +0
+  ; ===== End Function #23 =====
+
+
+  ; ===== Function #24: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=4
+  ;   closure_vars=1  cpool=0  bytecode_len=257  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=214  pc2line_len=13
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] EnCreateRoleUIState  var_idx=8 kind=0 
+  ; ----- Bytecode (257 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                m_view    ; stack -1 +1
+  [0x0008] get_field2               IsUGCBaseDataValid    ; stack -1 +2
+  [0x000D] call_method              nargs=0    ; stack -2 +1
+  [0x0010] if_false                 -> 0x00DF    ; stack -1 +0
+  [0x0015] get_loc0                    ; stack -0 +1
+  [0x0016] get_field                viewData    ; stack -1 +1
+  [0x001B] get_loc0                    ; stack -0 +1
+  [0x001C] get_field                viewData    ; stack -1 +1
+  [0x0021] get_field                ugcBaseData    ; stack -1 +1
+  [0x0026] dup                         ; stack -1 +2
+  [0x0027] is_undefined_or_null        ; stack -1 +1
+  [0x0028] if_false8                -> 0x002E    ; stack -1 +0
+  [0x002A] drop                        ; stack -1 +0
+  [0x002B] undefined                   ; stack -0 +1
+  [0x002C] goto8                    -> 0x0033    ; stack -0 +0
+  [0x002E] get_field                Gender    ; stack -1 +1
+  [0x0033] dup                         ; stack -1 +2
+  [0x0034] is_undefined_or_null        ; stack -1 +1
+  [0x0035] if_false8                -> 0x0039    ; stack -1 +0
+  [0x0037] drop                        ; stack -1 +0
+  [0x0038] push_0                      ; stack -0 +1
+  [0x0039] put_field                gender    ; stack -2 +0
+  [0x003E] get_loc0                    ; stack -0 +1
+  [0x003F] get_field                viewData    ; stack -1 +1
+  [0x0044] get_loc0                    ; stack -0 +1
+  [0x0045] get_field                viewData    ; stack -1 +1
+  [0x004A] get_field                ugcBaseData    ; stack -1 +1
+  [0x004F] dup                         ; stack -1 +2
+  [0x0050] is_undefined_or_null        ; stack -1 +1
+  [0x0051] if_false8                -> 0x0057    ; stack -1 +0
+  [0x0053] drop                        ; stack -1 +0
+  [0x0054] undefined                   ; stack -0 +1
+  [0x0055] goto8                    -> 0x005C    ; stack -0 +0
+  [0x0057] get_field                SkinColorID    ; stack -1 +1
+  [0x005C] dup                         ; stack -1 +2
+  [0x005D] is_undefined_or_null        ; stack -1 +1
+  [0x005E] if_false8                -> 0x0062    ; stack -1 +0
+  [0x0060] drop                        ; stack -1 +0
+  [0x0061] push_0                      ; stack -0 +1
+  [0x0062] put_field                skinColorID    ; stack -2 +0
+  [0x0067] get_loc0                    ; stack -0 +1
+  [0x0068] get_field                viewData    ; stack -1 +1
+  [0x006D] get_loc0                    ; stack -0 +1
+  [0x006E] get_field2               GetClosetList    ; stack -1 +2
+  [0x0073] push_false                  ; stack -0 +1
+  [0x0074] call_method              nargs=1    ; stack -2 +1
+  [0x0077] put_field                closetUsableList    ; stack -2 +0
+  [0x007C] get_loc0                    ; stack -0 +1
+  [0x007D] get_field                viewData    ; stack -1 +1
+  [0x0082] get_loc0                    ; stack -0 +1
+  [0x0083] get_field2               GetDefaultClosetUsable    ; stack -1 +2
+  [0x0088] call_method              nargs=0    ; stack -2 +1
+  [0x008B] put_field                closetSelectUsable    ; stack -2 +0
+  [0x0090] get_loc0                    ; stack -0 +1
+  [0x0091] get_field                viewData    ; stack -1 +1
+  [0x0096] get_field                uiState    ; stack -1 +1
+  [0x009B] get_var_ref0                ; stack -0 +1
+  [0x009C] get_field                EN_Base    ; stack -1 +1
+  [0x00A1] lt                          ; stack -2 +1
+  [0x00A2] if_false8                -> 0x00B5    ; stack -1 +0
+  [0x00A4] get_loc0                    ; stack -0 +1
+  [0x00A5] get_field2               MoveToTargetStep    ; stack -1 +2
+  [0x00AA] get_var_ref0                ; stack -0 +1
+  [0x00AB] get_field                EN_Base    ; stack -1 +1
+  [0x00B0] call_method              nargs=1    ; stack -2 +1
+  [0x00B3] drop                        ; stack -1 +0
+  [0x00B4] return_undef                ; stack -0 +0
+  [0x00B5] get_loc0                    ; stack -0 +1
+  [0x00B6] get_field                viewData    ; stack -1 +1
+  [0x00BB] get_field                uiState    ; stack -1 +1
+  [0x00C0] get_var_ref0                ; stack -0 +1
+  [0x00C1] get_field                EN_Base    ; stack -1 +1
+  [0x00C6] strict_eq                   ; stack -2 +1
+  [0x00C7] if_false8                -> 0x0100    ; stack -1 +0
+  [0x00C9] get_loc0                    ; stack -0 +1
+  [0x00CA] get_field                m_view    ; stack -1 +1
+  [0x00CF] get_field2               SetData    ; stack -1 +2
+  [0x00D4] get_loc0                    ; stack -0 +1
+  [0x00D5] get_field                viewData    ; stack -1 +1
+  [0x00DA] call_method              nargs=1    ; stack -2 +1
+  [0x00DD] drop                        ; stack -1 +0
+  [0x00DE] return_undef                ; stack -0 +0
+  [0x00DF] get_var                  N    ; stack -0 +1
+  [0x00E4] get_field                CMessageBoxHelper    ; stack -1 +1
+  [0x00E9] get_field2               GetInstance    ; stack -1 +2
+  [0x00EE] call_method              nargs=0    ; stack -2 +1
+  [0x00F1] get_field2               OpenTips    ; stack -1 +2
+  [0x00F6] push_atom_value          DimensionCreateRole_UGC_SyncDataError    ; stack -0 +1
+  [0x00FB] push_true                   ; stack -0 +1
+  [0x00FC] call_method              nargs=2    ; stack -2 +1
+  [0x00FF] drop                        ; stack -1 +0
+  [0x0100] return_undef                ; stack -0 +0
+  ; ===== End Function #24 =====
+
+
+  ; ===== Function #25: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=70  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=234  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (70 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                viewData    ; stack -1 +1
+  [0x0008] get_loc0                    ; stack -0 +1
+  [0x0009] get_field2               GetSvrUGCData    ; stack -1 +2
+  [0x000E] call_method              nargs=0    ; stack -2 +1
+  [0x0011] put_field                ugcBaseData    ; stack -2 +0
+  [0x0016] get_loc0                    ; stack -0 +1
+  [0x0017] get_field                m_view    ; stack -1 +1
+  [0x001C] get_field2               IsUGCBaseDataValid1    ; stack -1 +2
+  [0x0021] get_loc0                    ; stack -0 +1
+  [0x0022] get_field                viewData    ; stack -1 +1
+  [0x0027] get_field                ugcBaseData    ; stack -1 +1
+  [0x002C] call_method              nargs=1    ; stack -2 +1
+  [0x002F] lnot                        ; stack -1 +1
+  [0x0030] if_false8                -> 0x0045    ; stack -1 +0
+  [0x0032] get_var                  N    ; stack -0 +1
+  [0x0037] get_field                CDimensionUtility    ; stack -1 +1
+  [0x003C] get_field2               SendUGCDataRequestToCamp    ; stack -1 +2
+  [0x0041] call_method              nargs=0    ; stack -2 +1
+  [0x0044] drop                        ; stack -1 +0
+  [0x0045] return_undef                ; stack -0 +0
+  ; ===== End Function #25 =====
+
+
+  ; ===== Function #26: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=74  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=241  pc2line_len=5
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] ugcData              scope=1 next=-1 kind=0 const lexical 
+  ; ----- Bytecode (74 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var                  N    ; stack -0 +1
+  [0x0008] get_field                DimensionUGCCampData    ; stack -1 +1
+  [0x000D] dup                         ; stack -1 +2
+  [0x000E] call_constructor         nargs=0    ; stack -2 +1
+  [0x0011] put_loc0                    ; stack -1 +0
+  [0x0012] get_loc_check            0    ; stack -0 +1
+  [0x0015] get_var                  N    ; stack -0 +1
+  [0x001A] get_field                CDimensionSystem    ; stack -1 +1
+  [0x001F] get_field2               GetDimensionServerGender    ; stack -1 +2
+  [0x0024] call_method              nargs=0    ; stack -2 +1
+  [0x0027] put_field                Gender    ; stack -2 +0
+  [0x002C] get_loc_check            0    ; stack -0 +1
+  [0x002F] get_var                  N    ; stack -0 +1
+  [0x0034] get_field                CDimensionSystem    ; stack -1 +1
+  [0x0039] get_field2               GetDimensionServerSkinColorID    ; stack -1 +2
+  [0x003E] call_method              nargs=0    ; stack -2 +1
+  [0x0041] put_field                SkinColorID    ; stack -2 +0
+  [0x0046] get_loc_check            0    ; stack -0 +1
+  [0x0049] return                      ; stack -1 +0
+  ; ===== End Function #26 =====
+
+
+  ; ===== Function #27: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=2  cpool=0  bytecode_len=89  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=249  pc2line_len=6
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] ugcData              scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] EnCreateRoleUIState  var_idx=8 kind=0 
+  ;   [ 1] bqlog                var_idx=6 kind=0 const
+  ; ----- Bytecode (89 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                viewData    ; stack -1 +1
+  [0x0008] get_arg0                    ; stack -0 +1
+  [0x0009] put_field                ugcBaseData    ; stack -2 +0
+  [0x000E] get_loc0                    ; stack -0 +1
+  [0x000F] get_field                viewData    ; stack -1 +1
+  [0x0014] get_field                uiState    ; stack -1 +1
+  [0x0019] get_var_ref0                ; stack -0 +1
+  [0x001A] get_field                EN_Gender    ; stack -1 +1
+  [0x001F] strict_eq                   ; stack -2 +1
+  [0x0020] dup                         ; stack -1 +2
+  [0x0021] if_true8                 -> 0x0036    ; stack -1 +0
+  [0x0023] drop                        ; stack -1 +0
+  [0x0024] get_loc0                    ; stack -0 +1
+  [0x0025] get_field                viewData    ; stack -1 +1
+  [0x002A] get_field                uiState    ; stack -1 +1
+  [0x002F] get_var_ref0                ; stack -0 +1
+  [0x0030] get_field                EN_Base    ; stack -1 +1
+  [0x0035] strict_eq                   ; stack -2 +1
+  [0x0036] if_false8                -> 0x0058    ; stack -1 +0
+  [0x0038] get_var_ref_check        1    ; stack -0 +1
+  [0x003B] get_field                SGameLog    ; stack -1 +1
+  [0x0040] get_field2               info    ; stack -1 +2
+  [0x0045] push_atom_value           UpdateUgc OnReceiveCampUGCData     ; stack -0 +1
+  [0x004A] call_method              nargs=1    ; stack -2 +1
+  [0x004D] drop                        ; stack -1 +0
+  [0x004E] get_loc0                    ; stack -0 +1
+  [0x004F] get_field2               TryOpenSyncMessageBox    ; stack -1 +2
+  [0x0054] call_method              nargs=0    ; stack -2 +1
+  [0x0057] drop                        ; stack -1 +0
+  [0x0058] return_undef                ; stack -0 +0
+  ; ===== End Function #27 =====
+
+
+  ; ===== Function #28: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=2  cpool=0  bytecode_len=75  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=257  pc2line_len=5
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] EnCreateRoleUIState  var_idx=8 kind=0 
+  ;   [ 1] bqlog                var_idx=6 kind=0 const
+  ; ----- Bytecode (75 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                viewData    ; stack -1 +1
+  [0x0008] get_loc0                    ; stack -0 +1
+  [0x0009] get_field2               GetSvrUGCData    ; stack -1 +2
+  [0x000E] call_method              nargs=0    ; stack -2 +1
+  [0x0011] put_field                ugcBaseData    ; stack -2 +0
+  [0x0016] get_loc0                    ; stack -0 +1
+  [0x0017] get_field                viewData    ; stack -1 +1
+  [0x001C] get_field                uiState    ; stack -1 +1
+  [0x0021] get_var_ref0                ; stack -0 +1
+  [0x0022] get_field                EN_UGC    ; stack -1 +1
+  [0x0027] strict_eq                   ; stack -2 +1
+  [0x0028] if_false8                -> 0x004A    ; stack -1 +0
+  [0x002A] get_var_ref_check        1    ; stack -0 +1
+  [0x002D] get_field                SGameLog    ; stack -1 +1
+  [0x0032] get_field2               info    ; stack -1 +2
+  [0x0037] push_atom_value           UpdateUgc OnReceiveSvrUGCData     ; stack -0 +1
+  [0x003C] call_method              nargs=1    ; stack -2 +1
+  [0x003F] drop                        ; stack -1 +0
+  [0x0040] get_loc0                    ; stack -0 +1
+  [0x0041] get_field2               TryOpenSyncMessageBox    ; stack -1 +2
+  [0x0046] call_method              nargs=0    ; stack -2 +1
+  [0x0049] drop                        ; stack -1 +0
+  [0x004A] return_undef                ; stack -0 +0
+  ; ===== End Function #28 =====
+
+
+  ; ===== Function #29: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=49  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=264  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=6 kind=0 const
+  ; ----- Bytecode (49 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field                SGameLog    ; stack -1 +1
+  [0x000A] get_field2               info    ; stack -1 +2
+  [0x000F] push_atom_value           DimensionCreateRoleBaseFormLogic OnUGCChange     ; stack -0 +1
+  [0x0014] call_method              nargs=1    ; stack -2 +1
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] get_loc0                    ; stack -0 +1
+  [0x0019] get_field2               OnReceiveSvrUGCData    ; stack -1 +2
+  [0x001E] call_method              nargs=0    ; stack -2 +1
+  [0x0021] drop                        ; stack -1 +0
+  [0x0022] get_loc0                    ; stack -0 +1
+  [0x0023] get_field                m_view    ; stack -1 +1
+  [0x0028] get_field2               UpdateUgc    ; stack -1 +2
+  [0x002D] call_method              nargs=0    ; stack -2 +1
+  [0x0030] return_undef                ; stack -0 +0
+  ; ===== End Function #29 =====
+
+
+  ; ===== Function #30: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=62  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=269  pc2line_len=6
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=6 kind=0 const
+  ; ----- Bytecode (62 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                m_view    ; stack -1 +1
+  [0x0008] get_field2               IsUGCBaseDataValid    ; stack -1 +2
+  [0x000D] call_method              nargs=0    ; stack -2 +1
+  [0x0010] lnot                        ; stack -1 +1
+  [0x0011] dup                         ; stack -1 +2
+  [0x0012] if_true8                 -> 0x0025    ; stack -1 +0
+  [0x0014] drop                        ; stack -1 +0
+  [0x0015] get_var                  N    ; stack -0 +1
+  [0x001A] get_field                CDimensionSystem    ; stack -1 +1
+  [0x001F] get_field                IsRoleCreated    ; stack -1 +1
+  [0x0024] lnot                        ; stack -1 +1
+  [0x0025] if_false8                -> 0x0028    ; stack -1 +0
+  [0x0027] return_undef                ; stack -0 +0
+  [0x0028] get_var_ref_check        0    ; stack -0 +1
+  [0x002B] get_field                SGameLog    ; stack -1 +1
+  [0x0030] get_field2               info    ; stack -1 +2
+  [0x0035] push_atom_value            TryOpenSyncMessageBox     ; stack -0 +1
+  [0x003A] call_method              nargs=1    ; stack -2 +1
+  [0x003D] return_undef                ; stack -0 +0
+  ; ===== End Function #30 =====
+
+
+  ; ===== Function #31: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=83  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=283  pc2line_len=3
+  ; ----- Bytecode (83 bytes) -----
+  [0x0000] get_var                  N    ; stack -0 +1
+  [0x0005] get_field                CDimensionUtility    ; stack -1 +1
+  [0x000A] get_field2               JumpToDimensionUGCCamp    ; stack -1 +2
+  [0x000F] get_var                  N    ; stack -0 +1
+  [0x0014] get_field                CampSceneEnum    ; stack -1 +1
+  [0x0019] get_field                DimensionUGCEdit    ; stack -1 +1
+  [0x001E] call_method              nargs=1    ; stack -2 +1
+  [0x0021] drop                        ; stack -1 +0
+  [0x0022] get_var                  N    ; stack -0 +1
+  [0x0027] get_field                CMiShuSystem    ; stack -1 +1
+  [0x002C] get_field2               SendUIClickToServer    ; stack -1 +2
+  [0x0031] get_var                  CSharp    ; stack -0 +1
+  [0x0036] get_field                Assets    ; stack -1 +1
+  [0x003B] get_field                Scripts    ; stack -1 +1
+  [0x0040] get_field                GameSystem    ; stack -1 +1
+  [0x0045] get_field                enUIClickReprotID    ; stack -1 +1
+  [0x004A] get_field                rp_DimensionCreateRole_ClickJumpUGC    ; stack -1 +1
+  [0x004F] call_method              nargs=1    ; stack -2 +1
+  [0x0052] return_undef                ; stack -0 +0
+  ; ===== End Function #31 =====
+
+
+  ; ===== Function #32: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=5
+  ;   closure_vars=3  cpool=0  bytecode_len=94  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=289  pc2line_len=5
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] heroId               scope=1 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] Utils                var_idx=2 kind=0 const
+  ;   [ 1] bqlog                var_idx=6 kind=0 const
+  ;   [ 2] DimensionLogic       var_idx=5 kind=0 const
+  ; ----- Bytecode (94 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] get_field2               GetMultiAreaGlobalInfoValue    ; stack -1 +2
+  [0x000B] push_i16                 1027    ; stack -0 +1
+  [0x000E] call_method              nargs=1    ; stack -2 +1
+  [0x0011] put_loc0                    ; stack -1 +0
+  [0x0012] get_var_ref_check        1    ; stack -0 +1
+  [0x0015] get_field                SGameLog    ; stack -1 +1
+  [0x001A] get_field2               info    ; stack -1 +2
+  [0x001F] push_atom_value          todo  OnFinish heroId:{0}     ; stack -0 +1
+  [0x0024] get_loc_check            0    ; stack -0 +1
+  [0x0027] call_method              nargs=2    ; stack -2 +1
+  [0x002A] drop                        ; stack -1 +0
+  [0x002B] get_var                  N    ; stack -0 +1
+  [0x0030] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0035] get_field2               JumpForm    ; stack -1 +2
+  [0x003A] get_var                  N    ; stack -0 +1
+  [0x003F] get_field                RES_GAME_ENTRANCE_TYPE    ; stack -1 +1
+  [0x0044] get_field                RES_GAME_ENTRANCE_SKIN_DETAIL_PAGE    ; stack -1 +1
+  [0x0049] get_loc_check            0    ; stack -0 +1
+  [0x004C] push_0                      ; stack -0 +1
+  [0x004D] call_method              nargs=3    ; stack -2 +1
+  [0x0050] drop                        ; stack -1 +0
+  [0x0051] get_var_ref_check        2    ; stack -0 +1
+  [0x0054] get_field2               SetIsCreatingRole    ; stack -1 +2
+  [0x0059] push_false                  ; stack -0 +1
+  [0x005A] call_method              nargs=1    ; stack -2 +1
+  [0x005D] return_undef                ; stack -0 +0
+  ; ===== End Function #32 =====
+
+
+  ; ===== Function #33: function _builtin_0 =====
+  ;   args=1  vars=3  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=50  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=295  pc2line_len=1
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] a                    scope=0 next=0 kind=0 
+  ;   [ 1] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 2] new.target           scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (50 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0009] check_ctor                  ; stack -0 +0
+  [0x000A] rest                     0    ; stack -0 +1
+  [0x000D] put_arg0                    ; stack -1 +0
+  [0x000E] get_loc0                    ; stack -0 +1
+  [0x000F] get_super                   ; stack -1 +1
+  [0x0010] get_loc1                    ; stack -0 +1
+  [0x0011] array_from               nargs=0    ; stack -0 +1
+  [0x0014] push_0                      ; stack -0 +1
+  [0x0015] get_arg0                    ; stack -0 +1
+  [0x0016] append                      ; stack -3 +2
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] apply                    1    ; stack -3 +1
+  [0x001B] dup                         ; stack -1 +2
+  [0x001C] put_loc_check_init       2    ; stack -1 +0
+  [0x001F] get_var_ref_check        0    ; stack -0 +1
+  [0x0022] dup                         ; stack -1 +2
+  [0x0023] if_false8                -> 0x002C    ; stack -1 +0
+  [0x0025] get_loc_check            2    ; stack -0 +1
+  [0x0028] swap                        ; stack -2 +2
+  [0x0029] call_method              nargs=0    ; stack -2 +1
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] drop                        ; stack -1 +0
+  [0x002E] get_loc_check            2    ; stack -0 +1
+  [0x0031] return                      ; stack -1 +0
+  ; ===== End Function #33 =====
+
+
+  ; ===== Function #34: function <eval> =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=10  cpool=33  bytecode_len=295  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=94
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] DimensionCreateRoleBaseFormLogic scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ; ----- Closure Vars (10) -----
+  ;   [ 0] CFormLogic           var_idx=0 kind=0 const
+  ;   [ 1] PuertsEventRouter    var_idx=1 kind=0 const
+  ;   [ 2] Utils                var_idx=2 kind=0 const
+  ;   [ 3] appInstance          var_idx=3 kind=0 const
+  ;   [ 4] DimensionSystem      var_idx=4 kind=0 const
+  ;   [ 5] DimensionLogic       var_idx=5 kind=0 const
+  ;   [ 6] bqlog                var_idx=6 kind=0 const
+  ;   [ 7] CachableBinder       var_idx=7 kind=0 const
+  ;   [ 8] EnCreateRoleUIState  var_idx=0 kind=0 local 
+  ;   [ 9] DimensionCreateRoleBaseFormLogic var_idx=1 kind=0 local 
+  ; ----- Constant Pool (33 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ;   c[6] _function_7
+  ;   c[7] _function_8
+  ;   c[8] _function_9
+  ;   c[9] _function_10
+  ;   c[10] _function_11
+  ;   c[11] _function_12
+  ;   c[12] _function_13
+  ;   c[13] _function_14
+  ;   c[14] _function_15
+  ;   c[15] _function_16
+  ;   c[16] _function_17
+  ;   c[17] _function_18
+  ;   c[18] _function_19
+  ;   c[19] _function_20
+  ;   c[20] _function_21
+  ;   c[21] _function_22
+  ;   c[22] _function_23
+  ;   c[23] _function_24
+  ;   c[24] _function_25
+  ;   c[25] _function_26
+  ;   c[26] _function_27
+  ;   c[27] _function_28
+  ;   c[28] _function_29
+  ;   c[29] _function_30
+  ;   c[30] _function_31
+  ;   c[31] _function_32
+  ;   c[32] _function_33
+  ; ----- Bytecode (295 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] fclosure8                c[0]    ; stack -0 +1
+  [0x0006] get_var_ref              8    ; stack -0 +1
+  [0x0009] dup                         ; stack -1 +2
+  [0x000A] if_true8                 -> 0x0011    ; stack -1 +0
+  [0x000C] drop                        ; stack -1 +0
+  [0x000D] object                      ; stack -0 +1
+  [0x000E] set_var_ref              8    ; stack -1 +1
+  [0x0011] call1                       ; stack -1 +1
+  [0x0012] drop                        ; stack -1 +0
+  [0x0013] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0016] get_var_ref_check        0    ; stack -0 +1
+  [0x0019] set_loc_uninitialized    1    ; stack -0 +0
+  [0x001C] push_const8              c[32]    ; stack -0 +1
+  [0x001E] define_class             DimensionCreateRoleBaseFormLogic 1    ; stack -2 +2
+  [0x0024] fclosure8                c[1]    ; stack -0 +1
+  [0x0026] define_method            OnBegin 0    ; stack -2 +1
+  [0x002C] fclosure8                c[2]    ; stack -0 +1
+  [0x002E] define_method            OnEnd 0    ; stack -2 +1
+  [0x0034] fclosure8                c[3]    ; stack -0 +1
+  [0x0036] define_method            OnRegisterEvent 0    ; stack -2 +1
+  [0x003C] fclosure8                c[4]    ; stack -0 +1
+  [0x003E] define_method            OnUnregisterEvent 0    ; stack -2 +1
+  [0x0044] fclosure8                c[5]    ; stack -0 +1
+  [0x0046] define_method            OnDimensionCreateRoleClose 0    ; stack -2 +1
+  [0x004C] fclosure8                c[6]    ; stack -0 +1
+  [0x004E] define_method            ExitCreateRoleFormConfirm 0    ; stack -2 +1
+  [0x0054] fclosure8                c[7]    ; stack -0 +1
+  [0x0056] define_method            CleanupVideoBeforeExit 0    ; stack -2 +1
+  [0x005C] fclosure8                c[8]    ; stack -0 +1
+  [0x005E] define_method            ExitCreateRoleFormCancle 0    ; stack -2 +1
+  [0x0064] fclosure8                c[9]    ; stack -0 +1
+  [0x0066] define_method            OnSkinItemClick 0    ; stack -2 +1
+  [0x006C] fclosure8                c[10]    ; stack -0 +1
+  [0x006E] define_method            OnClosetItemClick 0    ; stack -2 +1
+  [0x0074] fclosure8                c[11]    ; stack -0 +1
+  [0x0076] define_method            OnCreateRoleRsp 0    ; stack -2 +1
+  [0x007C] fclosure8                c[12]    ; stack -0 +1
+  [0x007E] define_method            OnChangeGender 0    ; stack -2 +1
+  [0x0084] fclosure8                c[13]    ; stack -0 +1
+  [0x0086] define_method            MoveToNextStep 0    ; stack -2 +1
+  [0x008C] fclosure8                c[14]    ; stack -0 +1
+  [0x008E] define_method            MoveToTargetStep 0    ; stack -2 +1
+  [0x0094] fclosure8                c[15]    ; stack -0 +1
+  [0x0096] define_method            GetSkinColorList 0    ; stack -2 +1
+  [0x009C] fclosure8                c[16]    ; stack -0 +1
+  [0x009E] define_method            GetClosetList 0    ; stack -2 +1
+  [0x00A4] fclosure8                c[17]    ; stack -0 +1
+  [0x00A6] define_method            GetDefaultClosetUsable 0    ; stack -2 +1
+  [0x00AC] fclosure8                c[18]    ; stack -0 +1
+  [0x00AE] define_method            InitOutfitSetData 0    ; stack -2 +1
+  [0x00B4] fclosure8                c[19]    ; stack -0 +1
+  [0x00B6] define_method            OpenCheckMessageBox 0    ; stack -2 +1
+  [0x00BC] fclosure8                c[20]    ; stack -0 +1
+  [0x00BE] define_method            SaveBaseInfo 0    ; stack -2 +1
+  [0x00C4] fclosure8                c[21]    ; stack -0 +1
+  [0x00C6] define_method            CancleSaveBaseInfo 0    ; stack -2 +1
+  [0x00CC] fclosure8                c[22]    ; stack -0 +1
+  [0x00CE] define_method            SaveOutfit 0    ; stack -2 +1
+  [0x00D4] fclosure8                c[23]    ; stack -0 +1
+  [0x00D6] define_method            SyncUGCData 0    ; stack -2 +1
+  [0x00DC] fclosure8                c[24]    ; stack -0 +1
+  [0x00DE] define_method            GetUGCData 0    ; stack -2 +1
+  [0x00E4] fclosure8                c[25]    ; stack -0 +1
+  [0x00E6] define_method            GetSvrUGCData 0    ; stack -2 +1
+  [0x00EC] fclosure8                c[26]    ; stack -0 +1
+  [0x00EE] define_method            OnReceiveCampUGCData 0    ; stack -2 +1
+  [0x00F4] fclosure8                c[27]    ; stack -0 +1
+  [0x00F6] define_method            OnReceiveSvrUGCData 0    ; stack -2 +1
+  [0x00FC] fclosure8                c[28]    ; stack -0 +1
+  [0x00FE] define_method            OnUGCChange 0    ; stack -2 +1
+  [0x0104] fclosure8                c[29]    ; stack -0 +1
+  [0x0106] define_method            TryOpenSyncMessageBox 0    ; stack -2 +1
+  [0x010C] fclosure8                c[30]    ; stack -0 +1
+  [0x010E] define_method            JumpToUGCCampBtn 0    ; stack -2 +1
+  [0x0114] fclosure8                c[31]    ; stack -0 +1
+  [0x0116] define_method            OnFinish 0    ; stack -2 +1
+  [0x011C] undefined                   ; stack -0 +1
+  [0x011D] put_loc1                    ; stack -1 +0
+  [0x011E] drop                        ; stack -1 +0
+  [0x011F] set_loc0                    ; stack -1 +1
+  [0x0120] close_loc                1    ; stack -0 +0
+  [0x0123] put_var_ref              9    ; stack -1 +0
+  [0x0126] return_undef                ; stack -0 +0
+  ; ===== End Function #34 =====
+

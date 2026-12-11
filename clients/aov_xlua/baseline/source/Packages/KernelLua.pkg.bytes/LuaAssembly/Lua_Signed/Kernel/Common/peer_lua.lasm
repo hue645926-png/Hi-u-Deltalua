@@ -1,0 +1,333 @@
+.version	5.3
+
+.format	0
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.integer_format	8
+.float_format	8
+.endianness	LITTLE
+
+.op	0	loadnil
+.op	1	loadbool
+.op	2	tforcall
+.op	3	gettabup
+.op	4	call
+.op	5	getupval
+.op	6	setupval
+.op	7	settable
+.op	8	tforloop
+.op	9	setlist
+.op	10	newtable
+.op	11	return
+.op	12	closure
+.op	13	loadkx
+.op	14	loadk
+.op	15	eq
+.op	16	lt
+.op	17	le
+.op	18	move
+.op	19	gettable
+.op	20	jmp
+.op	21	concat
+.op	22	vararg
+.op	23	add
+.op	24	sub
+.op	25	mul
+.op	26	mod
+.op	27	pow
+.op	28	div
+.op	29	idiv
+.op	30	band
+.op	31	bor
+.op	32	bxor
+.op	33	shl
+.op	34	shr
+.op	35	unm
+.op	36	bnot
+.op	37	not
+.op	38	len
+.op	39	settabup
+.op	40	forloop
+.op	41	tailcall
+.op	42	testset
+.op	43	forprep
+.op	44	self
+.op	45	test
+.op	46	extraarg
+
+.function	main
+
+.source	"@Assets/Prefabs/Lua/Kernel/Common/peer.lua"
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	14
+
+.local	"assert"	10	23
+.local	"type"	10	23
+.local	"getmetatable"	10	23
+.local	"rawget"	10	23
+.local	"pcall"	10	23
+.local	"debug"	10	23
+.local	"rawset"	10	23
+.local	"pairs"	10	23
+.local	"setmetatable"	10	23
+.local	"UNITY_EDITOR"	10	23
+.local	"peer_table"	15	23
+.local	"setpeer"	16	23
+.local	"getpeer"	17	23
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"assert"
+.constant	k1	"type"
+.constant	k2	"getmetatable"
+.constant	k3	"rawget"
+.constant	k4	"pcall"
+.constant	k5	"debug"
+.constant	k6	"rawset"
+.constant	k7	"pairs"
+.constant	k8	"setmetatable"
+.constant	k9	"UNITY_EDITOR"
+.constant	k10	"__mode"
+.constant	k11	"k"
+.constant	k12	"setpeer"
+.constant	k13	"getpeer"
+.constant	k14	"peer_table"
+
+.line	3	gettabup      r0    u0    k0 ; k0 = "assert"
+.line	3	gettabup      r1    u0    k1 ; k1 = "type"
+.line	3	gettabup      r2    u0    k2 ; k2 = "getmetatable"
+.line	3	gettabup      r3    u0    k3 ; k3 = "rawget"
+.line	3	gettabup      r4    u0    k4 ; k4 = "pcall"
+.line	3	gettabup      r5    u0    k5 ; k5 = "debug"
+.line	3	gettabup      r6    u0    k6 ; k6 = "rawset"
+.line	3	gettabup      r7    u0    k7 ; k7 = "pairs"
+.line	3	gettabup      r8    u0    k8 ; k8 = "setmetatable"
+.line	3	gettabup      r9    u0    k9 ; k9 = "UNITY_EDITOR"
+.line	5	move         r10    r8
+.line	5	newtable     r11     0     0
+.line	5	newtable     r12     0     1
+.line	5	settable     r12   k10   k11 ; k11 = "k"
+.line	5	call         r10     3     2
+.line	46	closure      r11    f0
+.line	50	closure      r12    f1
+.line	52	newtable     r13     0     3
+.line	52	settable     r13   k12   r11 ; k12 = "setpeer"
+.line	52	settable     r13   k13   r12 ; k13 = "getpeer"
+.line	52	settable     r13   k14   r10 ; k14 = "peer_table"
+.line	52	return       r13     2
+.line	52	return        r0     1
+
+.function	main/f0
+
+.source	null
+.linedefined	14
+.lastlinedefined	46
+.numparams	3
+.is_vararg	0
+.maxstacksize	14
+
+.local	"userdata"	0	69
+.local	"peer"	0	69
+.local	"lifeHolderUI"	0	69
+.local	"csobj_mt"	15	69
+.local	"meta"	24	69
+.local	"(for generator)"	29	37
+.local	"(for state)"	29	37
+.local	"(for control)"	29	37
+.local	"k"	30	35
+.local	"v"	30	35
+.local	"csobj_index"	39	44
+.local	"csobj_newindex"	39	44
+.local	"holderPeer"	51	58
+
+.upvalue	"assert"	0	true
+.upvalue	"type"	1	true
+.upvalue	"peer_table"	10	true
+.upvalue	"getmetatable"	2	true
+.upvalue	"pairs"	7	true
+.upvalue	"rawset"	6	true
+.upvalue	"pcall"	4	true
+.upvalue	"debug"	5	true
+.upvalue	"UNITY_EDITOR"	9	true
+.upvalue	"_ENV"	0	false
+
+.constant	k0	nil
+.constant	k1	"table"
+.constant	k2	"__csobj_mt"
+.constant	k3	"__index"
+.constant	k4	"__newindex"
+.constant	k5	"setmetatable"
+.constant	k6	"__hold_userdata"
+.constant	k7	true
+.constant	k8	"print_err"
+.constant	k9	L"you should pass lifeHolder to hold life of userdata, or else it will be garbage collected"
+
+.line	15	getupval      r3    u0
+.line	15	eq             1    r1    k0 ; k0 = nil
+.line	15	jmp            0   l10
+.line	15	getupval      r4    u1
+.line	15	move          r5    r1
+.line	15	call          r4     2     2
+.line	15	eq             1    r4    k1 ; k1 = "table"
+.line	15	jmp            0   l10
+.line	15	loadbool      r4     0     1
+.label	l10
+.line	15	loadbool      r4     1     0
+.line	15	call          r3     2     1
+.line	16	settabup      u2    r0    r1
+.line	17	getupval      r3    u3
+.line	17	move          r4    r0
+.line	17	call          r3     2     2
+.line	18	gettable      r4    r3    k2 ; k2 = "__csobj_mt"
+.line	18	testset       r3    r4     1
+.line	18	jmp            0   l19
+.label	l19
+.line	19	eq             0    r1    k0 ; k0 = nil
+.line	19	jmp            0   l23
+.line	19	testset       r4    r3     1
+.line	19	jmp            0   l25
+.label	l23
+.line	19	newtable      r4     0     1
+.line	19	settable      r4    k2    r3 ; k2 = "__csobj_mt"
+.label	l25
+.line	20	eq             1    r1    k0 ; k0 = nil
+.line	20	jmp            0   l45
+.line	21	getupval      r5    u4
+.line	21	move          r6    r3
+.line	21	call          r5     2     4
+.line	21	jmp            0   l36
+.label	l31
+.line	21	getupval     r10    u5
+.line	21	move         r11    r4
+.line	21	move         r12    r8
+.line	21	move         r13    r9
+.line	21	call         r10     4     1
+.label	l36
+.line	21	tforcall      r5     2
+.line	21	tforloop      r7   l31
+.line	22	gettable      r5    r3    k3 ; k3 = "__index"
+.line	22	gettable      r6    r3    k4 ; k4 = "__newindex"
+.line	27	closure       r7    f0
+.line	27	settable      r4    k3    r7 ; k3 = "__index"
+.line	32	closure       r7    f1
+.line	32	settable      r4    k4    r7 ; k4 = "__newindex"
+.line	32	jmp            6   l45
+.label	l45
+.line	34	gettabup      r5    u7    k5 ; k5 = "setmetatable"
+.line	34	move          r6    r0
+.line	34	move          r7    r4
+.line	34	call          r5     3     1
+.line	35	test          r2     0
+.line	35	jmp            0   l60
+.line	36	gettabup      r5    u2    r2
+.line	37	gettable      r6    r5    k6 ; k6 = "__hold_userdata"
+.line	37	test          r6     1
+.line	37	jmp            0   l56
+.line	37	newtable      r6     0     0
+.label	l56
+.line	37	settable      r5    k6    r6 ; k6 = "__hold_userdata"
+.line	38	gettable      r6    r5    k6 ; k6 = "__hold_userdata"
+.line	38	settable      r6    r0    k7 ; k7 = true
+.line	38	jmp            0   l68
+.label	l60
+.line	40	eq             0    r2    k0 ; k0 = nil
+.line	40	jmp            0   l68
+.line	40	getupval      r5    u8
+.line	40	test          r5     0
+.line	40	jmp            0   l68
+.line	42	gettabup      r5    u9    k8 ; k8 = "print_err"
+.line	42	loadk         r6    k9 ; k9 = L"you should pass life" (truncated)
+.line	42	call          r5     2     1
+.label	l68
+.line	45	return        r1     2
+.line	46	return        r0     1
+
+.function	main/f0/f0
+
+.source	null
+.linedefined	23
+.lastlinedefined	27
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+
+.local	"obj"	0	10
+.local	"k"	0	10
+.local	"v"	1	10
+
+.upvalue	"peer"	1	true
+.upvalue	"csobj_index"	5	true
+
+.constant	k0	nil
+
+.line	24	gettabup      r2    u0    r1
+.line	25	eq             1    r2    k0 ; k0 = nil
+.line	25	jmp            0    l5
+.line	25	return        r2     2
+.label	l5
+.line	26	getupval      r3    u1
+.line	26	move          r4    r0
+.line	26	move          r5    r1
+.line	26	tailcall      r3     3
+.line	26	return        r3     0
+.line	27	return        r0     1
+
+.function	main/f0/f1
+
+.source	null
+.linedefined	28
+.lastlinedefined	32
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+
+.local	"obj"	0	15
+.local	"k"	0	15
+.local	"v"	0	15
+.local	"s"	11	15
+
+.upvalue	"peer"	1	true
+.upvalue	"pcall"	6	false
+.upvalue	"csobj_newindex"	6	true
+
+.constant	k0	nil
+
+.line	29	gettabup      r3    u0    r1
+.line	29	eq             1    r3    k0 ; k0 = nil
+.line	29	jmp            0    l6
+.line	29	settabup      u0    r1    r2
+.line	29	return        r0     1
+.label	l6
+.line	30	getupval      r3    u1
+.line	30	getupval      r4    u2
+.line	30	move          r5    r0
+.line	30	move          r6    r1
+.line	30	move          r7    r2
+.line	30	call          r3     5     2
+.line	31	test          r3     1
+.line	31	jmp            0   l15
+.line	31	settabup      u0    r1    r2
+.label	l15
+.line	32	return        r0     1
+
+.function	main/f1
+
+.source	null
+.linedefined	48
+.lastlinedefined	50
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+
+.local	"userdata"	0	3
+
+.upvalue	"peer_table"	10	true
+
+.line	49	gettabup      r1    u0    r0
+.line	49	return        r1     2
+.line	50	return        r0     1
+

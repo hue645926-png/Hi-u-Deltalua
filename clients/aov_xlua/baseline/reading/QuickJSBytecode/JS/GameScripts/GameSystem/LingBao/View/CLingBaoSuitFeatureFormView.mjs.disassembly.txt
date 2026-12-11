@@ -1,0 +1,559 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/LingBao/View/CLingBaoSuitFeatureFormView.mjs.qjbc
+; Size: 2522 bytes (2522 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "../System/CLingBaoSystem.mjs"
+;   from "../../../../MainApp.mjs"
+;   from "../../../../Plugins/BqLog.mjs"
+; Exports:
+;   export CLingBaoSuitFeatureFormViewData;
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=23  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=7  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (23 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] push_0                      ; stack -0 +1
+  [0x0011] put_field                suitId    ; stack -2 +0
+  [0x0016] return_undef                ; stack -0 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=52  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=12  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] enUIComponentWidgets_ListElement scope=0 next=0 kind=0 
+  ; ----- Bytecode (52 bytes) -----
+  [0x0000] get_arg0                    ; stack -0 +1
+  [0x0001] get_arg0                    ; stack -0 +1
+  [0x0002] push_atom_value          EN_Title_0    ; stack -0 +1
+  [0x0007] to_propkey2                 ; stack -2 +2
+  [0x0008] push_0                      ; stack -0 +1
+  [0x0009] insert3                     ; stack -3 +4
+  [0x000A] put_array_el                ; stack -3 +0
+  [0x000B] push_atom_value          EN_Title_0    ; stack -0 +1
+  [0x0010] put_array_el                ; stack -3 +0
+  [0x0011] get_arg0                    ; stack -0 +1
+  [0x0012] get_arg0                    ; stack -0 +1
+  [0x0013] push_atom_value          EN_ContentDesc_1    ; stack -0 +1
+  [0x0018] to_propkey2                 ; stack -2 +2
+  [0x0019] push_1                      ; stack -0 +1
+  [0x001A] insert3                     ; stack -3 +4
+  [0x001B] put_array_el                ; stack -3 +0
+  [0x001C] push_atom_value          EN_ContentDesc_1    ; stack -0 +1
+  [0x0021] put_array_el                ; stack -3 +0
+  [0x0022] get_arg0                    ; stack -0 +1
+  [0x0023] get_arg0                    ; stack -0 +1
+  [0x0024] push_atom_value          EN_Line_2    ; stack -0 +1
+  [0x0029] to_propkey2                 ; stack -2 +2
+  [0x002A] push_2                      ; stack -0 +1
+  [0x002B] insert3                     ; stack -3 +4
+  [0x002C] put_array_el                ; stack -3 +0
+  [0x002D] push_atom_value          EN_Line_2    ; stack -0 +1
+  [0x0032] put_array_el                ; stack -3 +0
+  [0x0033] return_undef                ; stack -0 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=132  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=18  pc2line_len=8
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 1] new.target           scope=0 next=0 kind=0 
+  ;   [ 2] arguments            scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=3 kind=0 local const
+  ; ----- Bytecode (132 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc2                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc2                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       3    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            3    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            3    ; stack -0 +1
+  [0x0030] get_var                  N    ; stack -0 +1
+  [0x0035] get_field                UI_BINDING    ; stack -1 +1
+  [0x003A] put_field                suitFearureList    ; stack -2 +0
+  [0x003F] get_loc_check            3    ; stack -0 +1
+  [0x0042] get_var                  N    ; stack -0 +1
+  [0x0047] get_field                UI_BINDING    ; stack -1 +1
+  [0x004C] put_field                listAdapterNum    ; stack -2 +0
+  [0x0051] get_loc_check            3    ; stack -0 +1
+  [0x0054] get_var                  N    ; stack -0 +1
+  [0x0059] get_field                UI_BINDING    ; stack -1 +1
+  [0x005E] put_field                elementHeight    ; stack -2 +0
+  [0x0063] get_loc_check            3    ; stack -0 +1
+  [0x0066] get_var                  N    ; stack -0 +1
+  [0x006B] get_field                UI_BINDING    ; stack -1 +1
+  [0x0070] put_field                listTransform    ; stack -2 +0
+  [0x0075] get_loc_check            3    ; stack -0 +1
+  [0x0078] array_from               nargs=0    ; stack -0 +1
+  [0x007B] put_field                validFeatureArray    ; stack -2 +0
+  [0x0080] get_loc_check            3    ; stack -0 +1
+  [0x0083] return                      ; stack -1 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=26  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=28  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=2 kind=0 const
+  ; ----- Bytecode (26 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x000A] push_i32                 1203742189 (0x47BFA5ED)    ; stack -0 +1
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] get_field                OnListElementValite    ; stack -1 +1
+  [0x0015] get_loc0                    ; stack -0 +1
+  [0x0016] call_method              nargs=3    ; stack -2 +1
+  [0x0019] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=26  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=31  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=2 kind=0 const
+  ; ----- Bytecode (26 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x000A] push_i32                 1203742189 (0x47BFA5ED)    ; stack -0 +1
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] get_field                OnListElementValite    ; stack -1 +1
+  [0x0015] get_loc0                    ; stack -0 +1
+  [0x0016] call_method              nargs=3    ; stack -2 +1
+  [0x0019] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=1  vars=5  defined_args=1  stack_size=6
+  ;   closure_vars=1  cpool=0  bytecode_len=317  locals=6
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=34  pc2line_len=21
+  ; ----- Locals / Args (6) -----
+  ;   [ 0] event                scope=0 next=0 kind=0 
+  ;   [ 1] index                scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] featureId            scope=1 next=0 kind=0 const lexical 
+  ;   [ 3] featureData          scope=1 next=1 kind=0 const lexical 
+  ;   [ 4] listElementGo        scope=1 next=2 kind=0 const lexical 
+  ;   [ 5] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] enUIComponentWidgets_ListElement var_idx=5 kind=0 
+  ; ----- Bytecode (317 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 4    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000C] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000F] get_arg0                    ; stack -0 +1
+  [0x0010] lnot                        ; stack -1 +1
+  [0x0011] if_false8                -> 0x0014    ; stack -1 +0
+  [0x0013] return_undef                ; stack -0 +0
+  [0x0014] get_arg0                    ; stack -0 +1
+  [0x0015] get_field                m_srcWidgetIndexInBelongedList    ; stack -1 +1
+  [0x001A] put_loc0                    ; stack -1 +0
+  [0x001B] get_loc_check            0    ; stack -0 +1
+  [0x001E] push_0                      ; stack -0 +1
+  [0x001F] lt                          ; stack -2 +1
+  [0x0020] dup                         ; stack -1 +2
+  [0x0021] if_true8                 -> 0x0030    ; stack -1 +0
+  [0x0023] drop                        ; stack -1 +0
+  [0x0024] get_loc_check            0    ; stack -0 +1
+  [0x0027] get_loc8                 4    ; stack -0 +1
+  [0x0029] get_field                validFeatureArray    ; stack -1 +1
+  [0x002E] get_length                  ; stack -1 +1
+  [0x002F] gte                         ; stack -2 +1
+  [0x0030] if_false8                -> 0x0033    ; stack -1 +0
+  [0x0032] return_undef                ; stack -0 +0
+  [0x0033] get_loc8                 4    ; stack -0 +1
+  [0x0035] get_field                validFeatureArray    ; stack -1 +1
+  [0x003A] get_loc_check            0    ; stack -0 +1
+  [0x003D] get_array_el                ; stack -2 +1
+  [0x003E] put_loc1                    ; stack -1 +0
+  [0x003F] get_var                  N    ; stack -0 +1
+  [0x0044] get_field                CLingBaoUtility    ; stack -1 +1
+  [0x0049] get_field2               GetLingBaoFeatureConf    ; stack -1 +2
+  [0x004E] get_loc_check            1    ; stack -0 +1
+  [0x0051] call_method              nargs=1    ; stack -2 +1
+  [0x0054] put_loc2                    ; stack -1 +0
+  [0x0055] get_loc8                 4    ; stack -0 +1
+  [0x0057] get_field                suitFearureList    ; stack -1 +1
+  [0x005C] get_field2               GetElemenet    ; stack -1 +2
+  [0x0061] get_loc_check            0    ; stack -0 +1
+  [0x0064] call_method              nargs=1    ; stack -2 +1
+  [0x0067] put_loc3                    ; stack -1 +0
+  [0x0068] get_loc_check            3    ; stack -0 +1
+  [0x006B] lnot                        ; stack -1 +1
+  [0x006C] if_false8                -> 0x006F    ; stack -1 +0
+  [0x006E] return_undef                ; stack -0 +0
+  [0x006F] get_var                  N    ; stack -0 +1
+  [0x0074] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0079] get_field2               SetObjText    ; stack -1 +2
+  [0x007E] get_loc_check            3    ; stack -0 +1
+  [0x0081] get_field2               GetWidget    ; stack -1 +2
+  [0x0086] get_var_ref0                ; stack -0 +1
+  [0x0087] get_field                EN_Title_0    ; stack -1 +1
+  [0x008C] call_method              nargs=1    ; stack -2 +1
+  [0x008F] get_var                  N    ; stack -0 +1
+  [0x0094] get_field                CTextManager    ; stack -1 +1
+  [0x0099] get_field                instance    ; stack -1 +1
+  [0x009E] get_field2               GetText    ; stack -1 +2
+  [0x00A3] get_loc_check            2    ; stack -0 +1
+  [0x00A6] get_field                szDetailTitle    ; stack -1 +1
+  [0x00AB] call_method              nargs=1    ; stack -2 +1
+  [0x00AE] call_method              nargs=2    ; stack -2 +1
+  [0x00B1] drop                        ; stack -1 +0
+  [0x00B2] get_var                  N    ; stack -0 +1
+  [0x00B7] get_field                CUICommonSystem    ; stack -1 +1
+  [0x00BC] get_field2               SetObjText    ; stack -1 +2
+  [0x00C1] get_loc_check            3    ; stack -0 +1
+  [0x00C4] get_field2               GetWidget    ; stack -1 +2
+  [0x00C9] get_var_ref0                ; stack -0 +1
+  [0x00CA] get_field                EN_ContentDesc_1    ; stack -1 +1
+  [0x00CF] call_method              nargs=1    ; stack -2 +1
+  [0x00D2] get_var                  N    ; stack -0 +1
+  [0x00D7] get_field                CTextManager    ; stack -1 +1
+  [0x00DC] get_field                instance    ; stack -1 +1
+  [0x00E1] get_field2               GetText    ; stack -1 +2
+  [0x00E6] get_loc_check            2    ; stack -0 +1
+  [0x00E9] get_field                szDetailDesc    ; stack -1 +1
+  [0x00EE] call_method              nargs=1    ; stack -2 +1
+  [0x00F1] call_method              nargs=2    ; stack -2 +1
+  [0x00F4] drop                        ; stack -1 +0
+  [0x00F5] get_loc_check            0    ; stack -0 +1
+  [0x00F8] get_loc8                 4    ; stack -0 +1
+  [0x00FA] get_field                validFeatureArray    ; stack -1 +1
+  [0x00FF] get_length                  ; stack -1 +1
+  [0x0100] push_1                      ; stack -0 +1
+  [0x0101] sub                         ; stack -2 +1
+  [0x0102] strict_eq                   ; stack -2 +1
+  [0x0103] if_false8                -> 0x0121    ; stack -1 +0
+  [0x0105] get_loc_check            3    ; stack -0 +1
+  [0x0108] get_field2               GetWidget    ; stack -1 +2
+  [0x010D] get_var_ref0                ; stack -0 +1
+  [0x010E] get_field                EN_Line_2    ; stack -1 +1
+  [0x0113] call_method              nargs=1    ; stack -2 +1
+  [0x0116] get_field2               SetActive    ; stack -1 +2
+  [0x011B] push_false                  ; stack -0 +1
+  [0x011C] call_method              nargs=1    ; stack -2 +1
+  [0x011F] drop                        ; stack -1 +0
+  [0x0120] return_undef                ; stack -0 +0
+  [0x0121] get_loc_check            3    ; stack -0 +1
+  [0x0124] get_field2               GetWidget    ; stack -1 +2
+  [0x0129] get_var_ref0                ; stack -0 +1
+  [0x012A] get_field                EN_Line_2    ; stack -1 +1
+  [0x012F] call_method              nargs=1    ; stack -2 +1
+  [0x0132] get_field2               SetActive    ; stack -1 +2
+  [0x0137] push_true                   ; stack -0 +1
+  [0x0138] call_method              nargs=1    ; stack -2 +1
+  [0x013B] drop                        ; stack -1 +0
+  [0x013C] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=0  vars=5  defined_args=0  stack_size=4
+  ;   closure_vars=3  cpool=0  bytecode_len=248  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=57  pc2line_len=18
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] lingBaoSys           scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] suitCfgData          scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] suitFeatureArray     scope=1 next=1 kind=0 const lexical 
+  ;   [ 3] i                    scope=8 next=2 kind=0 lexical 
+  ;   [ 4] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] appInstance          var_idx=2 kind=0 const
+  ;   [ 1] CLingBaoSystem       var_idx=1 kind=0 const
+  ;   [ 2] bqlog                var_idx=3 kind=0 const
+  ; ----- Bytecode (248 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 4    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000C] get_loc8                 4    ; stack -0 +1
+  [0x000E] get_field                m_data    ; stack -1 +1
+  [0x0013] lnot                        ; stack -1 +1
+  [0x0014] if_false8                -> 0x0017    ; stack -1 +0
+  [0x0016] return_undef                ; stack -0 +0
+  [0x0017] get_var_ref_check        0    ; stack -0 +1
+  [0x001A] get_field2               GetSystem    ; stack -1 +2
+  [0x001F] get_var_ref_check        1    ; stack -0 +1
+  [0x0022] call_method              nargs=1    ; stack -2 +1
+  [0x0025] put_loc0                    ; stack -1 +0
+  [0x0026] get_loc_check            0    ; stack -0 +1
+  [0x0029] lnot                        ; stack -1 +1
+  [0x002A] if_false8                -> 0x002D    ; stack -1 +0
+  [0x002C] return_undef                ; stack -0 +0
+  [0x002D] get_loc_check            0    ; stack -0 +1
+  [0x0030] get_field                suitMap    ; stack -1 +1
+  [0x0035] get_field2               get    ; stack -1 +2
+  [0x003A] get_loc8                 4    ; stack -0 +1
+  [0x003C] get_field                m_data    ; stack -1 +1
+  [0x0041] get_field                suitId    ; stack -1 +1
+  [0x0046] call_method              nargs=1    ; stack -2 +1
+  [0x0049] put_loc1                    ; stack -1 +0
+  [0x004A] get_loc_check            1    ; stack -0 +1
+  [0x004D] is_null                     ; stack -1 +1
+  [0x004E] dup                         ; stack -1 +2
+  [0x004F] if_true8                 -> 0x005B    ; stack -1 +0
+  [0x0051] drop                        ; stack -1 +0
+  [0x0052] get_loc_check            1    ; stack -0 +1
+  [0x0055] get_var                  undefined    ; stack -0 +1
+  [0x005A] strict_eq                   ; stack -2 +1
+  [0x005B] if_false8                -> 0x007F    ; stack -1 +0
+  [0x005D] get_var_ref_check        2    ; stack -0 +1
+  [0x0060] get_field                SGameLog    ; stack -1 +1
+  [0x0065] get_field2               info    ; stack -1 +2
+  [0x006A] push_atom_value          [LingBao] error suitCfgData is null  id:{0}    ; stack -0 +1
+  [0x006F] get_loc8                 4    ; stack -0 +1
+  [0x0071] get_field                m_data    ; stack -1 +1
+  [0x0076] get_field                suitId    ; stack -1 +1
+  [0x007B] call_method              nargs=2    ; stack -2 +1
+  [0x007E] return_undef                ; stack -0 +0
+  [0x007F] get_loc_check            1    ; stack -0 +1
+  [0x0082] get_field                Features    ; stack -1 +1
+  [0x0087] put_loc2                    ; stack -1 +0
+  [0x0088] get_loc8                 4    ; stack -0 +1
+  [0x008A] array_from               nargs=0    ; stack -0 +1
+  [0x008D] put_field                validFeatureArray    ; stack -2 +0
+  [0x0092] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0095] push_0                      ; stack -0 +1
+  [0x0096] put_loc3                    ; stack -1 +0
+  [0x0097] get_loc_check            3    ; stack -0 +1
+  [0x009A] get_loc_check            2    ; stack -0 +1
+  [0x009D] get_length                  ; stack -1 +1
+  [0x009E] lt                          ; stack -2 +1
+  [0x009F] if_false8                -> 0x00CD    ; stack -1 +0
+  [0x00A1] get_loc_check            2    ; stack -0 +1
+  [0x00A4] get_loc_check            3    ; stack -0 +1
+  [0x00A7] get_array_el                ; stack -2 +1
+  [0x00A8] push_0                      ; stack -0 +1
+  [0x00A9] gt                          ; stack -2 +1
+  [0x00AA] if_false8                -> 0x00C3    ; stack -1 +0
+  [0x00AC] get_loc8                 4    ; stack -0 +1
+  [0x00AE] get_field                validFeatureArray    ; stack -1 +1
+  [0x00B3] get_field2               push    ; stack -1 +2
+  [0x00B8] get_loc_check            2    ; stack -0 +1
+  [0x00BB] get_loc_check            3    ; stack -0 +1
+  [0x00BE] get_array_el                ; stack -2 +1
+  [0x00BF] call_method              nargs=1    ; stack -2 +1
+  [0x00C2] drop                        ; stack -1 +0
+  [0x00C3] get_loc_check            3    ; stack -0 +1
+  [0x00C6] post_inc                    ; stack -1 +2
+  [0x00C7] put_loc_check            3    ; stack -1 +0
+  [0x00CA] drop                        ; stack -1 +0
+  [0x00CB] goto8                    -> 0x0097    ; stack -0 +0
+  [0x00CD] get_loc8                 4    ; stack -0 +1
+  [0x00CF] get_field2               SetListHeight    ; stack -1 +2
+  [0x00D4] get_loc8                 4    ; stack -0 +1
+  [0x00D6] get_field                validFeatureArray    ; stack -1 +1
+  [0x00DB] get_length                  ; stack -1 +1
+  [0x00DC] call_method              nargs=1    ; stack -2 +1
+  [0x00DF] drop                        ; stack -1 +0
+  [0x00E0] get_loc8                 4    ; stack -0 +1
+  [0x00E2] get_field                suitFearureList    ; stack -1 +1
+  [0x00E7] get_field2               SetElementAmount    ; stack -1 +2
+  [0x00EC] get_loc8                 4    ; stack -0 +1
+  [0x00EE] get_field                validFeatureArray    ; stack -1 +1
+  [0x00F3] get_length                  ; stack -1 +1
+  [0x00F4] call_method              nargs=1    ; stack -2 +1
+  [0x00F7] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=1  vars=3  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=77  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=80  pc2line_len=4
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] arraySize            scope=0 next=0 kind=0 
+  ;   [ 1] realSize             scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] computeHeight        scope=1 next=0 kind=0 const lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (77 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0008] get_arg0                    ; stack -0 +1
+  [0x0009] get_loc2                    ; stack -0 +1
+  [0x000A] get_field                listAdapterNum    ; stack -1 +1
+  [0x000F] gt                          ; stack -2 +1
+  [0x0010] if_false8                -> 0x001A    ; stack -1 +0
+  [0x0012] get_loc2                    ; stack -0 +1
+  [0x0013] get_field                listAdapterNum    ; stack -1 +1
+  [0x0018] goto8                    -> 0x001B    ; stack -0 +0
+  [0x001A] get_arg0                    ; stack -0 +1
+  [0x001B] put_loc0                    ; stack -1 +0
+  [0x001C] get_loc2                    ; stack -0 +1
+  [0x001D] get_field                elementHeight    ; stack -1 +1
+  [0x0022] get_loc_check            0    ; stack -0 +1
+  [0x0025] mul                         ; stack -2 +1
+  [0x0026] put_loc1                    ; stack -1 +0
+  [0x0027] get_loc2                    ; stack -0 +1
+  [0x0028] get_field                listTransform    ; stack -1 +1
+  [0x002D] get_field2               SetSizeWithCurrentAnchors    ; stack -1 +2
+  [0x0032] get_var                  U    ; stack -0 +1
+  [0x0037] get_field                RectTransform    ; stack -1 +1
+  [0x003C] get_field                Axis    ; stack -1 +1
+  [0x0041] get_field                Vertical    ; stack -1 +1
+  [0x0046] get_loc_check            1    ; stack -0 +1
+  [0x0049] call_method              nargs=2    ; stack -2 +1
+  [0x004C] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function <eval> =====
+  ;   args=0  vars=4  defined_args=0  stack_size=3
+  ;   closure_vars=7  cpool=8  bytecode_len=112  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=26
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] CLingBaoSuitFeatureFormViewData scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ;   [ 2] CLingBaoSuitFeatureFormView scope=4 next=-1 kind=0 const lexical 
+  ;   [ 3] <class_fields_init>  scope=5 next=2 kind=0 const lexical captured
+  ; ----- Closure Vars (7) -----
+  ;   [ 0] CBusinessViewController var_idx=0 kind=0 const
+  ;   [ 1] CLingBaoSystem       var_idx=1 kind=0 const
+  ;   [ 2] appInstance          var_idx=2 kind=0 const
+  ;   [ 3] bqlog                var_idx=3 kind=0 const
+  ;   [ 4] CLingBaoSuitFeatureFormViewData var_idx=0 kind=0 local 
+  ;   [ 5] enUIComponentWidgets_ListElement var_idx=1 kind=0 local 
+  ;   [ 6] CLingBaoSuitFeatureFormView var_idx=2 kind=0 local 
+  ; ----- Constant Pool (8 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ;   c[6] _function_7
+  ;   c[7] _function_8
+  ; ----- Bytecode (112 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] undefined                   ; stack -0 +1
+  [0x0008] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000B] push_const8              c[0]    ; stack -0 +1
+  [0x000D] define_class             CLingBaoSuitFeatureFormViewData 0    ; stack -2 +2
+  [0x0013] undefined                   ; stack -0 +1
+  [0x0014] put_loc1                    ; stack -1 +0
+  [0x0015] drop                        ; stack -1 +0
+  [0x0016] set_loc0                    ; stack -1 +1
+  [0x0017] close_loc                1    ; stack -0 +0
+  [0x001A] put_var_ref              4    ; stack -1 +0
+  [0x001D] fclosure8                c[1]    ; stack -0 +1
+  [0x001F] get_var_ref              5    ; stack -0 +1
+  [0x0022] dup                         ; stack -1 +2
+  [0x0023] if_true8                 -> 0x002A    ; stack -1 +0
+  [0x0025] drop                        ; stack -1 +0
+  [0x0026] object                      ; stack -0 +1
+  [0x0027] set_var_ref              5    ; stack -1 +1
+  [0x002A] call1                       ; stack -1 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] set_loc_uninitialized    2    ; stack -0 +0
+  [0x002F] get_var_ref_check        0    ; stack -0 +1
+  [0x0032] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0035] push_const8              c[2]    ; stack -0 +1
+  [0x0037] define_class             CLingBaoSuitFeatureFormView 1    ; stack -2 +2
+  [0x003D] fclosure8                c[3]    ; stack -0 +1
+  [0x003F] define_method            DoBusinessInit 0    ; stack -2 +1
+  [0x0045] fclosure8                c[4]    ; stack -0 +1
+  [0x0047] define_method            DoBusinessUninit 0    ; stack -2 +1
+  [0x004D] fclosure8                c[5]    ; stack -0 +1
+  [0x004F] define_method            OnListElementValite 0    ; stack -2 +1
+  [0x0055] fclosure8                c[6]    ; stack -0 +1
+  [0x0057] define_method            RefreshUI 0    ; stack -2 +1
+  [0x005D] fclosure8                c[7]    ; stack -0 +1
+  [0x005F] define_method            SetListHeight 0    ; stack -2 +1
+  [0x0065] undefined                   ; stack -0 +1
+  [0x0066] put_loc3                    ; stack -1 +0
+  [0x0067] drop                        ; stack -1 +0
+  [0x0068] set_loc2                    ; stack -1 +1
+  [0x0069] close_loc                3    ; stack -0 +0
+  [0x006C] put_var_ref              6    ; stack -1 +0
+  [0x006F] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+

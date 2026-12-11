@@ -1,0 +1,894 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/LingBao/View/CLingBaoCatchphraseFormView.mjs.qjbc
+; Size: 4340 bytes (4340 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "../../../../Plugins/BqLog.mjs"
+;   from "../../../Util/cachableBinder.mjs"
+;   from "../../../../MainApp.mjs"
+;   from "../System/CLingBaoSystem.mjs"
+; Exports:
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=205  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=10  pc2line_len=12
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 1] new.target           scope=0 next=0 kind=0 
+  ;   [ 2] arguments            scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (205 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc2                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc2                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       3    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            3    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            3    ; stack -0 +1
+  [0x0030] get_var                  N    ; stack -0 +1
+  [0x0035] get_field                UI_BINDING    ; stack -1 +1
+  [0x003A] put_field                catchphraseDlg    ; stack -2 +0
+  [0x003F] get_loc_check            3    ; stack -0 +1
+  [0x0042] get_var                  N    ; stack -0 +1
+  [0x0047] get_field                UI_BINDING    ; stack -1 +1
+  [0x004C] put_field                btnChange    ; stack -2 +0
+  [0x0051] get_loc_check            3    ; stack -0 +1
+  [0x0054] get_var                  N    ; stack -0 +1
+  [0x0059] get_field                UI_BINDING    ; stack -1 +1
+  [0x005E] put_field                btnSure    ; stack -2 +0
+  [0x0063] get_loc_check            3    ; stack -0 +1
+  [0x0066] get_var                  N    ; stack -0 +1
+  [0x006B] get_field                UI_BINDING    ; stack -1 +1
+  [0x0070] put_field                notState    ; stack -2 +0
+  [0x0075] get_loc_check            3    ; stack -0 +1
+  [0x0078] get_var                  N    ; stack -0 +1
+  [0x007D] get_field                UI_BINDING    ; stack -1 +1
+  [0x0082] put_field                inputField2    ; stack -2 +0
+  [0x0087] get_loc_check            3    ; stack -0 +1
+  [0x008A] get_var                  N    ; stack -0 +1
+  [0x008F] get_field                UI_BINDING    ; stack -1 +1
+  [0x0094] put_field                btnEdit    ; stack -2 +0
+  [0x0099] get_loc_check            3    ; stack -0 +1
+  [0x009C] push_0                      ; stack -0 +1
+  [0x009D] put_field                timerid    ; stack -2 +0
+  [0x00A2] get_loc_check            3    ; stack -0 +1
+  [0x00A5] get_var                  N    ; stack -0 +1
+  [0x00AA] get_field                GameDataMgr    ; stack -1 +1
+  [0x00AF] get_field2               GetSrvGlobeValue    ; stack -1 +2
+  [0x00B4] push_i16                 1349    ; stack -0 +1
+  [0x00B7] push_7                      ; stack -0 +1
+  [0x00B8] call_method              nargs=2    ; stack -2 +1
+  [0x00BB] put_field                lingbaoNameCD    ; stack -2 +0
+  [0x00C0] get_loc_check            3    ; stack -0 +1
+  [0x00C3] push_false                  ; stack -0 +1
+  [0x00C4] put_field                isCD    ; stack -2 +0
+  [0x00C9] get_loc_check            3    ; stack -0 +1
+  [0x00CC] return                      ; stack -1 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=50  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=24  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (50 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               RefreshCD    ; stack -1 +2
+  [0x0008] call_method              nargs=0    ; stack -2 +1
+  [0x000B] drop                        ; stack -1 +0
+  [0x000C] get_loc0                    ; stack -0 +1
+  [0x000D] get_field                m_data    ; stack -1 +1
+  [0x0012] get_field                szCatchphraseName    ; stack -1 +1
+  [0x0017] push_empty_string           ; stack -0 +1
+  [0x0018] strict_neq                  ; stack -2 +1
+  [0x0019] if_false8                -> 0x0031    ; stack -1 +0
+  [0x001B] get_loc0                    ; stack -0 +1
+  [0x001C] get_field                inputField2    ; stack -1 +1
+  [0x0021] get_loc0                    ; stack -0 +1
+  [0x0022] get_field                m_data    ; stack -1 +1
+  [0x0027] get_field                szCatchphraseName    ; stack -1 +1
+  [0x002C] put_field                text    ; stack -2 +0
+  [0x0031] return_undef                ; stack -0 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=219  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=30  pc2line_len=14
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] currentTime          scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] timeDiff             scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] sevenDaysInSeconds   scope=1 next=1 kind=0 const lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (219 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc3                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0008] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000B] get_var                  Math    ; stack -0 +1
+  [0x0010] get_field2               floor    ; stack -1 +2
+  [0x0015] get_var                  N    ; stack -0 +1
+  [0x001A] get_field                CRoleInfo    ; stack -1 +1
+  [0x001F] get_field2               GetCurrentUTCTime    ; stack -1 +2
+  [0x0024] call_method              nargs=0    ; stack -2 +1
+  [0x0027] call_method              nargs=1    ; stack -2 +1
+  [0x002A] put_loc0                    ; stack -1 +0
+  [0x002B] get_loc_check            0    ; stack -0 +1
+  [0x002E] get_loc3                    ; stack -0 +1
+  [0x002F] get_field                m_data    ; stack -1 +1
+  [0x0034] get_field                dwLastChgNameTime    ; stack -1 +1
+  [0x0039] sub                         ; stack -2 +1
+  [0x003A] put_loc1                    ; stack -1 +0
+  [0x003B] get_loc3                    ; stack -0 +1
+  [0x003C] get_field                lingbaoNameCD    ; stack -1 +1
+  [0x0041] put_loc2                    ; stack -1 +0
+  [0x0042] get_loc_check            1    ; stack -0 +1
+  [0x0045] get_loc_check            2    ; stack -0 +1
+  [0x0048] lte                         ; stack -2 +1
+  [0x0049] if_false8                -> 0x0093    ; stack -1 +0
+  [0x004B] get_var                  N    ; stack -0 +1
+  [0x0050] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0055] get_field2               SetObjActive    ; stack -1 +2
+  [0x005A] get_loc3                    ; stack -0 +1
+  [0x005B] get_field                notState    ; stack -1 +1
+  [0x0060] get_field                gameObject    ; stack -1 +1
+  [0x0065] push_true                   ; stack -0 +1
+  [0x0066] call_method              nargs=2    ; stack -2 +1
+  [0x0069] drop                        ; stack -1 +0
+  [0x006A] get_loc3                    ; stack -0 +1
+  [0x006B] get_field                inputField2    ; stack -1 +1
+  [0x0070] push_false                  ; stack -0 +1
+  [0x0071] put_field                interactable    ; stack -2 +0
+  [0x0076] get_loc3                    ; stack -0 +1
+  [0x0077] push_true                   ; stack -0 +1
+  [0x0078] put_field                isCD    ; stack -2 +0
+  [0x007D] get_loc3                    ; stack -0 +1
+  [0x007E] get_field                btnEdit    ; stack -1 +1
+  [0x0083] get_field                gameObject    ; stack -1 +1
+  [0x0088] get_field2               SetActive    ; stack -1 +2
+  [0x008D] push_true                   ; stack -0 +1
+  [0x008E] call_method              nargs=1    ; stack -2 +1
+  [0x0091] drop                        ; stack -1 +0
+  [0x0092] return_undef                ; stack -0 +0
+  [0x0093] get_var                  N    ; stack -0 +1
+  [0x0098] get_field                CUICommonSystem    ; stack -1 +1
+  [0x009D] get_field2               SetObjActive    ; stack -1 +2
+  [0x00A2] get_loc3                    ; stack -0 +1
+  [0x00A3] get_field                notState    ; stack -1 +1
+  [0x00A8] get_field                gameObject    ; stack -1 +1
+  [0x00AD] push_false                  ; stack -0 +1
+  [0x00AE] call_method              nargs=2    ; stack -2 +1
+  [0x00B1] drop                        ; stack -1 +0
+  [0x00B2] get_loc3                    ; stack -0 +1
+  [0x00B3] get_field                inputField2    ; stack -1 +1
+  [0x00B8] push_true                   ; stack -0 +1
+  [0x00B9] put_field                interactable    ; stack -2 +0
+  [0x00BE] get_loc3                    ; stack -0 +1
+  [0x00BF] push_false                  ; stack -0 +1
+  [0x00C0] put_field                isCD    ; stack -2 +0
+  [0x00C5] get_loc3                    ; stack -0 +1
+  [0x00C6] get_field                btnEdit    ; stack -1 +1
+  [0x00CB] get_field                gameObject    ; stack -1 +1
+  [0x00D0] get_field2               SetActive    ; stack -1 +2
+  [0x00D5] push_false                  ; stack -0 +1
+  [0x00D6] call_method              nargs=1    ; stack -2 +1
+  [0x00D9] drop                        ; stack -1 +0
+  [0x00DA] return_undef                ; stack -0 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=12  defined_args=0  stack_size=8
+  ;   closure_vars=1  cpool=0  bytecode_len=541  locals=12
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=47  pc2line_len=26
+  ; ----- Locals / Args (12) -----
+  ;   [ 0] currentTime          scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] sevenDaysInSeconds   scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] timeDiff             scope=1 next=1 kind=0 lexical 
+  ;   [ 3] day_second           scope=1 next=2 kind=0 const lexical 
+  ;   [ 4] day                  scope=1 next=3 kind=0 const lexical 
+  ;   [ 5] hour                 scope=1 next=4 kind=0 const lexical 
+  ;   [ 6] min                  scope=1 next=5 kind=0 const lexical 
+  ;   [ 7] sec                  scope=1 next=6 kind=0 const lexical 
+  ;   [ 8] txtTips              scope=1 next=7 kind=0 lexical 
+  ;   [ 9] tips                 scope=1 next=8 kind=0 lexical 
+  ;   [10] e                    scope=4 next=9 kind=3 
+  ;   [11] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Bytecode (541 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 11    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    9    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    8    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    7    ; stack -0 +0
+  [0x000C] set_loc_uninitialized    6    ; stack -0 +0
+  [0x000F] set_loc_uninitialized    5    ; stack -0 +0
+  [0x0012] set_loc_uninitialized    4    ; stack -0 +0
+  [0x0015] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0018] set_loc_uninitialized    2    ; stack -0 +0
+  [0x001B] set_loc_uninitialized    1    ; stack -0 +0
+  [0x001E] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0021] get_var                  Math    ; stack -0 +1
+  [0x0026] get_field2               floor    ; stack -1 +2
+  [0x002B] get_var                  N    ; stack -0 +1
+  [0x0030] get_field                CRoleInfo    ; stack -1 +1
+  [0x0035] get_field2               GetCurrentUTCTime    ; stack -1 +2
+  [0x003A] call_method              nargs=0    ; stack -2 +1
+  [0x003D] call_method              nargs=1    ; stack -2 +1
+  [0x0040] put_loc0                    ; stack -1 +0
+  [0x0041] get_var_ref_check        0    ; stack -0 +1
+  [0x0044] get_field                SGameLog    ; stack -1 +1
+  [0x0049] get_field2               info    ; stack -1 +2
+  [0x004E] push_atom_value          GetCurrentUTCTime {} {} {}    ; stack -0 +1
+  [0x0053] get_var                  N    ; stack -0 +1
+  [0x0058] get_field                CRoleInfo    ; stack -1 +1
+  [0x005D] get_field2               GetCurrentUTCTime    ; stack -1 +2
+  [0x0062] call_method              nargs=0    ; stack -2 +1
+  [0x0065] get_loc8                 11    ; stack -0 +1
+  [0x0067] get_field                m_data    ; stack -1 +1
+  [0x006C] get_field                dwLastChgNameTime    ; stack -1 +1
+  [0x0071] get_loc8                 11    ; stack -0 +1
+  [0x0073] get_field                lingbaoNameCD    ; stack -1 +1
+  [0x0078] call_method              nargs=4    ; stack -2 +1
+  [0x007B] drop                        ; stack -1 +0
+  [0x007C] get_loc8                 11    ; stack -0 +1
+  [0x007E] get_field                lingbaoNameCD    ; stack -1 +1
+  [0x0083] put_loc1                    ; stack -1 +0
+  [0x0084] get_loc_check            1    ; stack -0 +1
+  [0x0087] get_loc_check            0    ; stack -0 +1
+  [0x008A] get_loc8                 11    ; stack -0 +1
+  [0x008C] get_field                m_data    ; stack -1 +1
+  [0x0091] get_field                dwLastChgNameTime    ; stack -1 +1
+  [0x0096] sub                         ; stack -2 +1
+  [0x0097] sub                         ; stack -2 +1
+  [0x0098] put_loc2                    ; stack -1 +0
+  [0x0099] get_loc_check            2    ; stack -0 +1
+  [0x009C] push_0                      ; stack -0 +1
+  [0x009D] lt                          ; stack -2 +1
+  [0x009E] if_false8                -> 0x00A3    ; stack -1 +0
+  [0x00A0] push_0                      ; stack -0 +1
+  [0x00A1] goto8                    -> 0x00A6    ; stack -0 +0
+  [0x00A3] get_loc_check            2    ; stack -0 +1
+  [0x00A6] dup                         ; stack -1 +2
+  [0x00A7] put_loc_check            2    ; stack -1 +0
+  [0x00AA] drop                        ; stack -1 +0
+  [0x00AB] push_i8                  24    ; stack -0 +1
+  [0x00AD] push_i8                  60    ; stack -0 +1
+  [0x00AF] mul                         ; stack -2 +1
+  [0x00B0] push_i8                  60    ; stack -0 +1
+  [0x00B2] mul                         ; stack -2 +1
+  [0x00B3] put_loc3                    ; stack -1 +0
+  [0x00B4] get_var                  Math    ; stack -0 +1
+  [0x00B9] get_field2               floor    ; stack -1 +2
+  [0x00BE] get_loc_check            2    ; stack -0 +1
+  [0x00C1] get_loc_check            3    ; stack -0 +1
+  [0x00C4] div                         ; stack -2 +1
+  [0x00C5] call_method              nargs=1    ; stack -2 +1
+  [0x00C8] put_loc8                 4    ; stack -1 +0
+  [0x00CA] get_var                  Math    ; stack -0 +1
+  [0x00CF] get_field2               floor    ; stack -1 +2
+  [0x00D4] get_loc_check            2    ; stack -0 +1
+  [0x00D7] get_loc_check            4    ; stack -0 +1
+  [0x00DA] get_loc_check            3    ; stack -0 +1
+  [0x00DD] mul                         ; stack -2 +1
+  [0x00DE] sub                         ; stack -2 +1
+  [0x00DF] push_i8                  60    ; stack -0 +1
+  [0x00E1] push_i8                  60    ; stack -0 +1
+  [0x00E3] mul                         ; stack -2 +1
+  [0x00E4] div                         ; stack -2 +1
+  [0x00E5] call_method              nargs=1    ; stack -2 +1
+  [0x00E8] put_loc8                 5    ; stack -1 +0
+  [0x00EA] get_var                  Math    ; stack -0 +1
+  [0x00EF] get_field2               floor    ; stack -1 +2
+  [0x00F4] get_loc_check            2    ; stack -0 +1
+  [0x00F7] get_loc_check            4    ; stack -0 +1
+  [0x00FA] get_loc_check            3    ; stack -0 +1
+  [0x00FD] mul                         ; stack -2 +1
+  [0x00FE] sub                         ; stack -2 +1
+  [0x00FF] get_loc_check            5    ; stack -0 +1
+  [0x0102] push_i16                 3600    ; stack -0 +1
+  [0x0105] mul                         ; stack -2 +1
+  [0x0106] sub                         ; stack -2 +1
+  [0x0107] push_i8                  60    ; stack -0 +1
+  [0x0109] div                         ; stack -2 +1
+  [0x010A] call_method              nargs=1    ; stack -2 +1
+  [0x010D] put_loc8                 6    ; stack -1 +0
+  [0x010F] get_var                  Math    ; stack -0 +1
+  [0x0114] get_field2               floor    ; stack -1 +2
+  [0x0119] get_loc_check            2    ; stack -0 +1
+  [0x011C] get_loc_check            4    ; stack -0 +1
+  [0x011F] get_loc_check            3    ; stack -0 +1
+  [0x0122] mul                         ; stack -2 +1
+  [0x0123] sub                         ; stack -2 +1
+  [0x0124] get_loc_check            5    ; stack -0 +1
+  [0x0127] push_i16                 3600    ; stack -0 +1
+  [0x012A] mul                         ; stack -2 +1
+  [0x012B] sub                         ; stack -2 +1
+  [0x012C] get_loc_check            6    ; stack -0 +1
+  [0x012F] push_i8                  60    ; stack -0 +1
+  [0x0131] mul                         ; stack -2 +1
+  [0x0132] sub                         ; stack -2 +1
+  [0x0133] call_method              nargs=1    ; stack -2 +1
+  [0x0136] put_loc8                 7    ; stack -1 +0
+  [0x0138] get_var                  N    ; stack -0 +1
+  [0x013D] get_field                CTextManager    ; stack -1 +1
+  [0x0142] get_field2               GetInstance    ; stack -1 +2
+  [0x0147] call_method              nargs=0    ; stack -2 +1
+  [0x014A] get_field2               GetText    ; stack -1 +2
+  [0x014F] push_atom_value          LINGBAO_CATCHPHRASE_CHANGE_FAIL    ; stack -0 +1
+  [0x0154] call_method              nargs=1    ; stack -2 +1
+  [0x0157] put_loc8                 8    ; stack -1 +0
+  [0x0159] get_loc_check            8    ; stack -0 +1
+  [0x015C] push_atom_value          LINGBAO_CATCHPHRASE_CHANGE_FAIL    ; stack -0 +1
+  [0x0161] strict_eq                   ; stack -2 +1
+  [0x0162] if_false8                -> 0x016E    ; stack -1 +0
+  [0x0164] push_atom_value          {0} {1} {2} {3} LINGBAO_CATCHPHRASE_CHANGE_FAIL    ; stack -0 +1
+  [0x0169] dup                         ; stack -1 +2
+  [0x016A] put_loc_check            8    ; stack -1 +0
+  [0x016D] drop                        ; stack -1 +0
+  [0x016E] push_empty_string           ; stack -0 +1
+  [0x016F] put_loc8                 9    ; stack -1 +0
+  [0x0171] catch                    -> 0x01C1    ; stack -0 +1
+  [0x0176] get_var_ref_check        0    ; stack -0 +1
+  [0x0179] get_field                SGameLog    ; stack -1 +1
+  [0x017E] get_field2               info    ; stack -1 +2
+  [0x0183] push_atom_value          format tips {} {} {} {}    ; stack -0 +1
+  [0x0188] get_loc_check            4    ; stack -0 +1
+  [0x018B] get_loc_check            5    ; stack -0 +1
+  [0x018E] get_loc_check            6    ; stack -0 +1
+  [0x0191] get_loc_check            7    ; stack -0 +1
+  [0x0194] call_method              nargs=5    ; stack -2 +1
+  [0x0197] drop                        ; stack -1 +0
+  [0x0198] get_var                  CSharp    ; stack -0 +1
+  [0x019D] get_field                StringHelper    ; stack -1 +1
+  [0x01A2] get_field2               Format    ; stack -1 +2
+  [0x01A7] get_loc_check            8    ; stack -0 +1
+  [0x01AA] get_loc_check            4    ; stack -0 +1
+  [0x01AD] get_loc_check            5    ; stack -0 +1
+  [0x01B0] get_loc_check            6    ; stack -0 +1
+  [0x01B3] get_loc_check            7    ; stack -0 +1
+  [0x01B6] call_method              nargs=5    ; stack -2 +1
+  [0x01B9] dup                         ; stack -1 +2
+  [0x01BA] put_loc_check            9    ; stack -1 +0
+  [0x01BD] drop                        ; stack -1 +0
+  [0x01BE] drop                        ; stack -1 +0
+  [0x01BF] goto8                    -> 0x01F4    ; stack -0 +0
+  [0x01C1] put_loc8                 10    ; stack -1 +0
+  [0x01C3] catch                    -> 0x01F3    ; stack -0 +1
+  [0x01C8] get_var                  CSharp    ; stack -0 +1
+  [0x01CD] get_field                StringHelper    ; stack -1 +1
+  [0x01D2] get_field2               Format    ; stack -1 +2
+  [0x01D7] push_atom_value          {0} {1} {2} {3} LINGBAO_CATCHPHRASE_CHANGE_FAIL    ; stack -0 +1
+  [0x01DC] get_loc_check            4    ; stack -0 +1
+  [0x01DF] get_loc_check            5    ; stack -0 +1
+  [0x01E2] get_loc_check            6    ; stack -0 +1
+  [0x01E5] get_loc_check            7    ; stack -0 +1
+  [0x01E8] call_method              nargs=5    ; stack -2 +1
+  [0x01EB] dup                         ; stack -1 +2
+  [0x01EC] put_loc_check            9    ; stack -1 +0
+  [0x01EF] drop                        ; stack -1 +0
+  [0x01F0] drop                        ; stack -1 +0
+  [0x01F1] goto8                    -> 0x01F4    ; stack -0 +0
+  [0x01F3] throw                       ; stack -1 +0
+  [0x01F4] get_var                  N    ; stack -0 +1
+  [0x01F9] get_field                OLDSYS_CUIManager    ; stack -1 +1
+  [0x01FE] get_field2               GetInstance    ; stack -1 +2
+  [0x0203] call_method              nargs=0    ; stack -2 +1
+  [0x0206] get_field2               OpenTips    ; stack -1 +2
+  [0x020B] get_loc_check            9    ; stack -0 +1
+  [0x020E] call_method              nargs=1    ; stack -2 +1
+  [0x0211] drop                        ; stack -1 +0
+  [0x0212] get_loc8                 11    ; stack -0 +1
+  [0x0214] get_field2               RefreshLingBaoHomeCatchphraseUI    ; stack -1 +2
+  [0x0219] call_method              nargs=0    ; stack -2 +1
+  [0x021C] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=28  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=75  pc2line_len=5
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] this                 var_idx=0 kind=0 local 
+  ; ----- Bytecode (28 bytes) -----
+  [0x0000] get_var_ref0                ; stack -0 +1
+  [0x0001] get_field                isCD    ; stack -1 +1
+  [0x0006] if_false8                -> 0x0012    ; stack -1 +0
+  [0x0008] get_var_ref0                ; stack -0 +1
+  [0x0009] get_field2               cd_tips    ; stack -1 +2
+  [0x000E] call_method              nargs=0    ; stack -2 +1
+  [0x0011] return_undef                ; stack -0 +0
+  [0x0012] get_var_ref0                ; stack -0 +1
+  [0x0013] get_field2               MakeSureChange    ; stack -1 +2
+  [0x0018] call_method              nargs=0    ; stack -2 +1
+  [0x001B] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=10  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=82  pc2line_len=2
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] this                 var_idx=0 kind=0 local 
+  ; ----- Bytecode (10 bytes) -----
+  [0x0000] get_var_ref0                ; stack -0 +1
+  [0x0001] get_field2               cd_tips    ; stack -1 +2
+  [0x0006] call_method              nargs=0    ; stack -2 +1
+  [0x0009] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=9
+  ;   closure_vars=1  cpool=3  bytecode_len=143  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=72  pc2line_len=11
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 captured
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] CachableBinder       var_idx=2 kind=0 const
+  ; ----- Constant Pool (3 entries) -----
+  ;   c[9] 16n
+  ;   c[10] _function_5
+  ;   c[11] _function_6
+  ; ----- Bytecode (143 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                inputField2    ; stack -1 +1
+  [0x0008] get_var                  Number    ; stack -0 +1
+  [0x000D] get_var                  N    ; stack -0 +1
+  [0x0012] get_field                ccs    ; stack -1 +1
+  [0x0017] get_field2               get_settings_value_integer    ; stack -1 +2
+  [0x001C] push_atom_value          bq.lingbao_name_length    ; stack -0 +1
+  [0x0021] push_const8              c[9]    ; stack -0 +1
+  [0x0023] call_method              nargs=2    ; stack -2 +1
+  [0x0026] call1                       ; stack -1 +1
+  [0x0027] put_field                characterLimit    ; stack -2 +0
+  [0x002C] get_loc0                    ; stack -0 +1
+  [0x002D] get_field                btnSure    ; stack -1 +1
+  [0x0032] get_field                onClick    ; stack -1 +1
+  [0x0037] get_field2               AddListener    ; stack -1 +2
+  [0x003C] fclosure8                c[10]    ; stack -0 +1
+  [0x003E] call_method              nargs=1    ; stack -2 +1
+  [0x0041] drop                        ; stack -1 +0
+  [0x0042] get_loc0                    ; stack -0 +1
+  [0x0043] get_field                btnEdit    ; stack -1 +1
+  [0x0048] get_field                onClick    ; stack -1 +1
+  [0x004D] get_field2               AddListener    ; stack -1 +2
+  [0x0052] fclosure8                c[11]    ; stack -0 +1
+  [0x0054] call_method              nargs=1    ; stack -2 +1
+  [0x0057] drop                        ; stack -1 +0
+  [0x0058] get_loc0                    ; stack -0 +1
+  [0x0059] get_var                  N    ; stack -0 +1
+  [0x005E] get_field                CTimerManager    ; stack -1 +1
+  [0x0063] get_field2               GetInstance    ; stack -1 +2
+  [0x0068] call_method              nargs=0    ; stack -2 +1
+  [0x006B] get_field2               AddTimer    ; stack -1 +2
+  [0x0070] push_i16                 5000    ; stack -0 +1
+  [0x0073] push_minus1                 ; stack -0 +1
+  [0x0074] get_var_ref_check        0    ; stack -0 +1
+  [0x0077] get_field2               bind    ; stack -1 +2
+  [0x007C] get_loc0                    ; stack -0 +1
+  [0x007D] get_field                OnTimerUpdate    ; stack -1 +1
+  [0x0082] get_loc0                    ; stack -0 +1
+  [0x0083] call_method              nargs=2    ; stack -2 +1
+  [0x0086] call_method              nargs=3    ; stack -2 +1
+  [0x0089] put_field                timerid    ; stack -2 +0
+  [0x008E] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=4
+  ;   closure_vars=2  cpool=0  bytecode_len=210  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=101  pc2line_len=10
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] rep                  scope=0 next=0 kind=0 
+  ;   [ 1] refValueRef          scope=1 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] bqlog                var_idx=0 kind=0 const
+  ;   [ 1] this                 var_idx=4 kind=0 local 
+  ; ----- Bytecode (210 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] get_field                SGameLog    ; stack -1 +1
+  [0x000B] get_field2               info    ; stack -1 +2
+  [0x0010] push_atom_value          send change text msg to server success    ; stack -0 +1
+  [0x0015] call_method              nargs=1    ; stack -2 +1
+  [0x0018] drop                        ; stack -1 +0
+  [0x0019] get_var_ref1                ; stack -0 +1
+  [0x001A] get_field                m_data    ; stack -1 +1
+  [0x001F] get_arg0                    ; stack -0 +1
+  [0x0020] get_field                Name    ; stack -1 +1
+  [0x0025] put_field                szCatchphraseName    ; stack -2 +0
+  [0x002A] get_var_ref1                ; stack -0 +1
+  [0x002B] get_field                m_data    ; stack -1 +1
+  [0x0030] get_arg0                    ; stack -0 +1
+  [0x0031] get_field                LastChgNameTime    ; stack -1 +1
+  [0x0036] put_field                dwLastChgNameTime    ; stack -2 +0
+  [0x003B] get_var_ref1                ; stack -0 +1
+  [0x003C] get_field                inputField2    ; stack -1 +1
+  [0x0041] get_var_ref1                ; stack -0 +1
+  [0x0042] get_field                m_data    ; stack -1 +1
+  [0x0047] get_field                szCatchphraseName    ; stack -1 +1
+  [0x004C] put_field                text    ; stack -2 +0
+  [0x0051] get_var                  N    ; stack -0 +1
+  [0x0056] get_field                CSacredAnimalSystem    ; stack -1 +1
+  [0x005B] get_field2               GetInstance    ; stack -1 +2
+  [0x0060] call_method              nargs=0    ; stack -2 +1
+  [0x0063] get_field                curSacredAnimalData    ; stack -1 +1
+  [0x0068] get_arg0                    ; stack -0 +1
+  [0x0069] get_field                LastChgNameTime    ; stack -1 +1
+  [0x006E] put_field                dwLastChgNameTime    ; stack -2 +0
+  [0x0073] get_var                  puerts    ; stack -0 +1
+  [0x0078] get_field2               $ref    ; stack -1 +2
+  [0x007D] get_var                  N    ; stack -0 +1
+  [0x0082] get_field                CSacredAnimalSystem    ; stack -1 +1
+  [0x0087] get_field2               GetInstance    ; stack -1 +2
+  [0x008C] call_method              nargs=0    ; stack -2 +1
+  [0x008F] get_field                curSacredAnimalData    ; stack -1 +1
+  [0x0094] get_field                szName    ; stack -1 +1
+  [0x0099] call_method              nargs=1    ; stack -2 +1
+  [0x009C] put_loc0                    ; stack -1 +0
+  [0x009D] get_var                  N    ; stack -0 +1
+  [0x00A2] get_field                StringHelper    ; stack -1 +1
+  [0x00A7] get_field2               StringToUTF8Bytes    ; stack -1 +2
+  [0x00AC] get_var_ref1                ; stack -0 +1
+  [0x00AD] get_field                m_data    ; stack -1 +1
+  [0x00B2] get_field                szCatchphraseName    ; stack -1 +1
+  [0x00B7] get_loc_check            0    ; stack -0 +1
+  [0x00BA] call_method              nargs=2    ; stack -2 +1
+  [0x00BD] drop                        ; stack -1 +0
+  [0x00BE] get_var_ref1                ; stack -0 +1
+  [0x00BF] get_field2               RefreshUI    ; stack -1 +2
+  [0x00C4] call_method              nargs=0    ; stack -2 +1
+  [0x00C7] drop                        ; stack -1 +0
+  [0x00C8] get_var_ref1                ; stack -0 +1
+  [0x00C9] get_field2               RefreshLingBaoHomeCatchphraseUI    ; stack -1 +2
+  [0x00CE] call_method              nargs=0    ; stack -2 +1
+  [0x00D1] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=0  vars=5  defined_args=0  stack_size=5
+  ;   closure_vars=3  cpool=2  bytecode_len=286  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=87  pc2line_len=16
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] txtTips              scope=3 next=3 kind=0 const lexical 
+  ;   [ 1] numCountLimit        scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] txtTips              scope=5 next=3 kind=0 const lexical 
+  ;   [ 3] system               scope=1 next=1 kind=0 const lexical 
+  ;   [ 4] this                 scope=0 next=0 kind=0 captured
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ;   [ 1] appInstance          var_idx=3 kind=0 const
+  ;   [ 2] CLingBaoSystem       var_idx=4 kind=0 const
+  ; ----- Constant Pool (2 entries) -----
+  ;   c[12] 16n
+  ;   c[13] _function_8
+  ; ----- Bytecode (286 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 4    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0009] get_loc8                 4    ; stack -0 +1
+  [0x000B] get_field                inputField2    ; stack -1 +1
+  [0x0010] get_field                text    ; stack -1 +1
+  [0x0015] push_empty_string           ; stack -0 +1
+  [0x0016] strict_eq                   ; stack -2 +1
+  [0x0017] if_false8                -> 0x005A    ; stack -1 +0
+  [0x0019] set_loc_uninitialized    0    ; stack -0 +0
+  [0x001C] get_var                  N    ; stack -0 +1
+  [0x0021] get_field                CTextManager    ; stack -1 +1
+  [0x0026] get_field2               GetInstance    ; stack -1 +2
+  [0x002B] call_method              nargs=0    ; stack -2 +1
+  [0x002E] get_field2               GetText    ; stack -1 +2
+  [0x0033] push_atom_value          LINGBAO_CATCHPHRASE_CHANGE_FAIL_EMPTY    ; stack -0 +1
+  [0x0038] call_method              nargs=1    ; stack -2 +1
+  [0x003B] put_loc0                    ; stack -1 +0
+  [0x003C] get_var                  N    ; stack -0 +1
+  [0x0041] get_field                OLDSYS_CUIManager    ; stack -1 +1
+  [0x0046] get_field2               GetInstance    ; stack -1 +2
+  [0x004B] call_method              nargs=0    ; stack -2 +1
+  [0x004E] get_field2               OpenTips    ; stack -1 +2
+  [0x0053] get_loc_check            0    ; stack -0 +1
+  [0x0056] call_method              nargs=1    ; stack -2 +1
+  [0x0059] return_undef                ; stack -0 +0
+  [0x005A] get_var                  Number    ; stack -0 +1
+  [0x005F] get_var                  N    ; stack -0 +1
+  [0x0064] get_field                ccs    ; stack -1 +1
+  [0x0069] get_field2               get_settings_value_integer    ; stack -1 +2
+  [0x006E] push_atom_value          bq.lingbao_name_length    ; stack -0 +1
+  [0x0073] push_const8              c[12]    ; stack -0 +1
+  [0x0075] call_method              nargs=2    ; stack -2 +1
+  [0x0078] call1                       ; stack -1 +1
+  [0x0079] put_loc1                    ; stack -1 +0
+  [0x007A] get_var                  N    ; stack -0 +1
+  [0x007F] get_field                Utility    ; stack -1 +1
+  [0x0084] get_field2               GetByteCount    ; stack -1 +2
+  [0x0089] get_loc8                 4    ; stack -0 +1
+  [0x008B] get_field                inputField2    ; stack -1 +1
+  [0x0090] get_field                text    ; stack -1 +1
+  [0x0095] call_method              nargs=1    ; stack -2 +1
+  [0x0098] get_loc_check            1    ; stack -0 +1
+  [0x009B] gt                          ; stack -2 +1
+  [0x009C] if_false8                -> 0x00DF    ; stack -1 +0
+  [0x009E] set_loc_uninitialized    2    ; stack -0 +0
+  [0x00A1] get_var                  N    ; stack -0 +1
+  [0x00A6] get_field                CTextManager    ; stack -1 +1
+  [0x00AB] get_field2               GetInstance    ; stack -1 +2
+  [0x00B0] call_method              nargs=0    ; stack -2 +1
+  [0x00B3] get_field2               GetText    ; stack -1 +2
+  [0x00B8] push_atom_value          LINGBAO_CATCHPHRASE_CHANGE_FAIL_Long    ; stack -0 +1
+  [0x00BD] call_method              nargs=1    ; stack -2 +1
+  [0x00C0] put_loc2                    ; stack -1 +0
+  [0x00C1] get_var                  N    ; stack -0 +1
+  [0x00C6] get_field                OLDSYS_CUIManager    ; stack -1 +1
+  [0x00CB] get_field2               GetInstance    ; stack -1 +2
+  [0x00D0] call_method              nargs=0    ; stack -2 +1
+  [0x00D3] get_field2               OpenTips    ; stack -1 +2
+  [0x00D8] get_loc_check            2    ; stack -0 +1
+  [0x00DB] call_method              nargs=1    ; stack -2 +1
+  [0x00DE] return_undef                ; stack -0 +0
+  [0x00DF] get_var_ref_check        0    ; stack -0 +1
+  [0x00E2] get_field                SGameLog    ; stack -1 +1
+  [0x00E7] get_field2               info    ; stack -1 +2
+  [0x00EC] push_atom_value          send change text msg to server    ; stack -0 +1
+  [0x00F1] call_method              nargs=1    ; stack -2 +1
+  [0x00F4] drop                        ; stack -1 +0
+  [0x00F5] get_var_ref_check        1    ; stack -0 +1
+  [0x00F8] get_field2               GetSystem    ; stack -1 +2
+  [0x00FD] get_var_ref_check        2    ; stack -0 +1
+  [0x0100] call_method              nargs=1    ; stack -2 +1
+  [0x0103] put_loc3                    ; stack -1 +0
+  [0x0104] get_loc_check            3    ; stack -0 +1
+  [0x0107] get_field2               SendChangeCatchphrase    ; stack -1 +2
+  [0x010C] get_loc8                 4    ; stack -0 +1
+  [0x010E] get_field                inputField2    ; stack -1 +1
+  [0x0113] get_field                text    ; stack -1 +1
+  [0x0118] fclosure8                c[13]    ; stack -0 +1
+  [0x011A] call_method              nargs=2    ; stack -2 +1
+  [0x011D] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=0  vars=3  defined_args=0  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=77  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=113  pc2line_len=5
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] logicPath            scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] step2Logic           scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] step2LogicInstance   scope=1 next=1 kind=0 const lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=3 kind=0 const
+  ; ----- Bytecode (77 bytes) -----
+  [0x0000] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0003] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0009] push_atom_value          InGamePath:JS/GameScripts/GameSystem/LingBao/Logic/CLingBaoHomeFormLogic.mjs    ; stack -0 +1
+  [0x000E] put_loc0                    ; stack -1 +0
+  [0x000F] undefined                   ; stack -0 +1
+  [0x0010] dup                         ; stack -1 +2
+  [0x0011] is_undefined                ; stack -1 +1
+  [0x0012] if_true8                 -> 0x001F    ; stack -1 +0
+  [0x0014] to_object                   ; stack -1 +1
+  [0x0015] dup                         ; stack -1 +2
+  [0x0016] get_field                default    ; stack -1 +1
+  [0x001B] put_loc1                    ; stack -1 +0
+  [0x001C] drop                        ; stack -1 +0
+  [0x001D] goto8                    -> 0x0032    ; stack -0 +0
+  [0x001F] drop                        ; stack -1 +0
+  [0x0020] get_var                  N    ; stack -0 +1
+  [0x0025] get_field2               importSync    ; stack -1 +2
+  [0x002A] get_loc_check            0    ; stack -0 +1
+  [0x002D] call_method              nargs=1    ; stack -2 +1
+  [0x0030] goto8                    -> 0x0014    ; stack -0 +0
+  [0x0032] get_var_ref_check        0    ; stack -0 +1
+  [0x0035] get_field2               GetLogic    ; stack -1 +2
+  [0x003A] get_loc_check            1    ; stack -0 +1
+  [0x003D] call_method              nargs=1    ; stack -2 +1
+  [0x0040] put_loc2                    ; stack -1 +0
+  [0x0041] get_loc_check            2    ; stack -0 +1
+  [0x0044] get_field2               RefreshCatchphraseUI    ; stack -1 +2
+  [0x0049] call_method              nargs=0    ; stack -2 +1
+  [0x004C] return_undef                ; stack -0 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function _builtin_0 =====
+  ;   args=1  vars=4  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=86  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=119  pc2line_len=8
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] _seq                 scope=0 next=0 kind=0 
+  ;   [ 1] currentTime          scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] timeDiff             scope=1 next=0 kind=0 const lexical 
+  ;   [ 3] sevenDaysInSeconds   scope=1 next=1 kind=0 const lexical 
+  ;   [ 4] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (86 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc3                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0008] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000B] get_var                  Math    ; stack -0 +1
+  [0x0010] get_field2               floor    ; stack -1 +2
+  [0x0015] get_var                  N    ; stack -0 +1
+  [0x001A] get_field                CRoleInfo    ; stack -1 +1
+  [0x001F] get_field2               GetCurrentUTCTime    ; stack -1 +2
+  [0x0024] call_method              nargs=0    ; stack -2 +1
+  [0x0027] call_method              nargs=1    ; stack -2 +1
+  [0x002A] put_loc0                    ; stack -1 +0
+  [0x002B] get_loc_check            0    ; stack -0 +1
+  [0x002E] get_loc3                    ; stack -0 +1
+  [0x002F] get_field                m_data    ; stack -1 +1
+  [0x0034] get_field                dwLastChgNameTime    ; stack -1 +1
+  [0x0039] sub                         ; stack -2 +1
+  [0x003A] put_loc1                    ; stack -1 +0
+  [0x003B] get_loc3                    ; stack -0 +1
+  [0x003C] get_field                lingbaoNameCD    ; stack -1 +1
+  [0x0041] put_loc2                    ; stack -1 +0
+  [0x0042] get_loc_check            1    ; stack -0 +1
+  [0x0045] get_loc_check            2    ; stack -0 +1
+  [0x0048] gt                          ; stack -2 +1
+  [0x0049] if_false8                -> 0x0055    ; stack -1 +0
+  [0x004B] get_loc3                    ; stack -0 +1
+  [0x004C] get_field2               RefreshCD    ; stack -1 +2
+  [0x0051] call_method              nargs=0    ; stack -2 +1
+  [0x0054] drop                        ; stack -1 +0
+  [0x0055] return_undef                ; stack -0 +0
+  ; ===== End Function #11 =====
+
+
+  ; ===== Function #12: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=55  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=130  pc2line_len=3
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (55 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                btnSure    ; stack -1 +1
+  [0x0008] get_field                onClick    ; stack -1 +1
+  [0x000D] get_field2               RemoveAllListeners    ; stack -1 +2
+  [0x0012] call_method              nargs=0    ; stack -2 +1
+  [0x0015] drop                        ; stack -1 +0
+  [0x0016] get_var                  N    ; stack -0 +1
+  [0x001B] get_field                CTimerManager    ; stack -1 +1
+  [0x0020] get_field2               GetInstance    ; stack -1 +2
+  [0x0025] call_method              nargs=0    ; stack -2 +1
+  [0x0028] get_field2               RemoveTimer    ; stack -1 +2
+  [0x002D] get_loc0                    ; stack -0 +1
+  [0x002E] get_field                timerid    ; stack -1 +1
+  [0x0033] call_method              nargs=1    ; stack -2 +1
+  [0x0036] return_undef                ; stack -0 +0
+  ; ===== End Function #12 =====
+
+
+  ; ===== Function #13: function <eval> =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=6  cpool=9  bytecode_len=96  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=30
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] CLingBaoCatchphraseFormView scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ; ----- Closure Vars (6) -----
+  ;   [ 0] CBusinessViewController var_idx=0 kind=0 const
+  ;   [ 1] bqlog                var_idx=1 kind=0 const
+  ;   [ 2] CachableBinder       var_idx=2 kind=0 const
+  ;   [ 3] appInstance          var_idx=3 kind=0 const
+  ;   [ 4] CLingBaoSystem       var_idx=4 kind=0 const
+  ;   [ 5] CLingBaoCatchphraseFormView var_idx=0 kind=0 local 
+  ; ----- Constant Pool (9 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_7
+  ;   c[5] _function_9
+  ;   c[6] _function_10
+  ;   c[7] _function_11
+  ;   c[8] _function_12
+  ; ----- Bytecode (96 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_var_ref_check        0    ; stack -0 +1
+  [0x000A] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000D] push_const8              c[0]    ; stack -0 +1
+  [0x000F] define_class             CLingBaoCatchphraseFormView 1    ; stack -2 +2
+  [0x0015] fclosure8                c[1]    ; stack -0 +1
+  [0x0017] define_method            RefreshUI 0    ; stack -2 +1
+  [0x001D] fclosure8                c[2]    ; stack -0 +1
+  [0x001F] define_method            RefreshCD 0    ; stack -2 +1
+  [0x0025] fclosure8                c[3]    ; stack -0 +1
+  [0x0027] define_method            cd_tips 0    ; stack -2 +1
+  [0x002D] fclosure8                c[4]    ; stack -0 +1
+  [0x002F] define_method            DoBusinessInit 0    ; stack -2 +1
+  [0x0035] fclosure8                c[5]    ; stack -0 +1
+  [0x0037] define_method            MakeSureChange 0    ; stack -2 +1
+  [0x003D] fclosure8                c[6]    ; stack -0 +1
+  [0x003F] define_method            RefreshLingBaoHomeCatchphraseUI 0    ; stack -2 +1
+  [0x0045] fclosure8                c[7]    ; stack -0 +1
+  [0x0047] define_method            OnTimerUpdate 0    ; stack -2 +1
+  [0x004D] fclosure8                c[8]    ; stack -0 +1
+  [0x004F] define_method            DoBusinessUninit 0    ; stack -2 +1
+  [0x0055] undefined                   ; stack -0 +1
+  [0x0056] put_loc1                    ; stack -1 +0
+  [0x0057] drop                        ; stack -1 +0
+  [0x0058] set_loc0                    ; stack -1 +1
+  [0x0059] close_loc                1    ; stack -0 +0
+  [0x005C] put_var_ref              5    ; stack -1 +0
+  [0x005F] return_undef                ; stack -0 +0
+  ; ===== End Function #13 =====
+

@@ -1,0 +1,533 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/Dimension/DimensionSystem.mjs.qjbc
+; Size: 2784 bytes (2784 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "../../../MainApp.mjs"
+;   from "./DimensionLogic.mjs"
+;   from "../../Util/Util.mjs"
+;   from "../../../Plugins/BqLog.mjs"
+; Exports:
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=33  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=8  pc2line_len=3
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (33 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] push_4                      ; stack -0 +1
+  [0x0011] push_i8                  60    ; stack -0 +1
+  [0x0013] mul                         ; stack -2 +1
+  [0x0014] put_field                createRoleTimeout    ; stack -2 +0
+  [0x0019] get_loc0                    ; stack -0 +1
+  [0x001A] push_0                      ; stack -0 +1
+  [0x001B] put_field                loadingStartTime    ; stack -2 +0
+  [0x0020] return_undef                ; stack -0 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=3
+  ;   closure_vars=2  cpool=0  bytecode_len=14  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=14  pc2line_len=1
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] appInstance          var_idx=0 kind=0 const
+  ;   [ 1] DimensionSystem      var_idx=0 kind=0 local const
+  ; ----- Bytecode (14 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] get_field2               GetSystem    ; stack -1 +2
+  [0x0008] get_var_ref_check        1    ; stack -0 +1
+  [0x000B] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=17  pc2line_len=3
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=22  pc2line_len=1
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=4
+  ;   closure_vars=5  cpool=0  bytecode_len=240  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=31  pc2line_len=13
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] createRoleRsp        scope=0 next=0 kind=0 
+  ;   [ 1] errCode              scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] ok                   scope=1 next=0 kind=0 const lexical 
+  ; ----- Closure Vars (5) -----
+  ;   [ 0] bqlog                var_idx=0 kind=0 const
+  ;   [ 1] this                 var_idx=0 kind=0 local 
+  ;   [ 2] Utils                var_idx=1 kind=0 const
+  ;   [ 3] DimensionLogic       var_idx=2 kind=0 const
+  ;   [ 4] appInstance          var_idx=3 kind=0 const
+  ; ----- Bytecode (240 bytes) -----
+  [0x0000] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0003] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0006] get_var                  N    ; stack -0 +1
+  [0x000B] get_field                CMessageBoxHelper    ; stack -1 +1
+  [0x0010] get_field                instance    ; stack -1 +1
+  [0x0015] get_field2               CloseSendMsgAlert    ; stack -1 +2
+  [0x001A] call_method              nargs=0    ; stack -2 +1
+  [0x001D] drop                        ; stack -1 +0
+  [0x001E] get_arg0                    ; stack -0 +1
+  [0x001F] get_field                Result    ; stack -1 +1
+  [0x0024] get_field                ResultId    ; stack -1 +1
+  [0x0029] put_loc0                    ; stack -1 +0
+  [0x002A] get_loc_check            0    ; stack -0 +1
+  [0x002D] push_0                      ; stack -0 +1
+  [0x002E] strict_eq                   ; stack -2 +1
+  [0x002F] put_loc1                    ; stack -1 +0
+  [0x0030] get_var_ref_check        0    ; stack -0 +1
+  [0x0033] get_field                SGameLog    ; stack -1 +1
+  [0x0038] get_field2               info    ; stack -1 +2
+  [0x003D] push_atom_value           DimensionSystem ReqCreateRole SCID_CREATE_DIMENSION_MAP_ROLE_RSP errorCode:{0}    ; stack -0 +1
+  [0x0042] get_loc_check            0    ; stack -0 +1
+  [0x0045] call_method              nargs=2    ; stack -2 +1
+  [0x0048] drop                        ; stack -1 +0
+  [0x0049] get_loc_check            1    ; stack -0 +1
+  [0x004C] if_false8                -> 0x0060    ; stack -1 +0
+  [0x004E] get_var_ref1                ; stack -0 +1
+  [0x004F] get_field2               SetDimensionInfo    ; stack -1 +2
+  [0x0054] get_arg0                    ; stack -0 +1
+  [0x0055] get_field                DimensionMapInfo    ; stack -1 +1
+  [0x005A] call_method              nargs=1    ; stack -2 +1
+  [0x005D] drop                        ; stack -1 +0
+  [0x005E] goto8                    -> 0x007B    ; stack -0 +0
+  [0x0060] get_var                  N    ; stack -0 +1
+  [0x0065] get_field                CDimensionSystem    ; stack -1 +1
+  [0x006A] get_field                instance    ; stack -1 +1
+  [0x006F] get_field2               ProcessProtocolResult    ; stack -1 +2
+  [0x0074] get_loc_check            0    ; stack -0 +1
+  [0x0077] call_method              nargs=1    ; stack -2 +1
+  [0x007A] drop                        ; stack -1 +0
+  [0x007B] get_var_ref_check        2    ; stack -0 +1
+  [0x007E] get_field2               TsDispatchEvent    ; stack -1 +2
+  [0x0083] get_var_ref_check        3    ; stack -0 +1
+  [0x0086] get_field                Events    ; stack -1 +1
+  [0x008B] get_field                CreateRoleRsp    ; stack -1 +1
+  [0x0090] get_arg0                    ; stack -0 +1
+  [0x0091] call_method              nargs=2    ; stack -2 +1
+  [0x0094] drop                        ; stack -1 +0
+  [0x0095] get_var_ref_check        4    ; stack -0 +1
+  [0x0098] get_field2               BroadCastEvent    ; stack -1 +2
+  [0x009D] get_var                  N    ; stack -0 +1
+  [0x00A2] get_field                EventIDNew    ; stack -1 +1
+  [0x00A7] get_field                Dimension_CreateRole_Rsp    ; stack -1 +1
+  [0x00AC] call_method              nargs=1    ; stack -2 +1
+  [0x00AF] drop                        ; stack -1 +0
+  [0x00B0] get_var                  N    ; stack -0 +1
+  [0x00B5] get_field                OLDSYS_CUIEventManager    ; stack -1 +1
+  [0x00BA] get_field2               GetInstance    ; stack -1 +2
+  [0x00BF] call_method              nargs=0    ; stack -2 +1
+  [0x00C2] get_field2               DispatchUIEvent    ; stack -1 +2
+  [0x00C7] push_i32                 35419 (0x8A5B)    ; stack -0 +1
+  [0x00CC] call_method              nargs=1    ; stack -2 +1
+  [0x00CF] drop                        ; stack -1 +0
+  [0x00D0] get_var                  N    ; stack -0 +1
+  [0x00D5] get_field                CUIEventManager    ; stack -1 +1
+  [0x00DA] get_field2               GetInstance    ; stack -1 +2
+  [0x00DF] call_method              nargs=0    ; stack -2 +1
+  [0x00E2] get_field2               DispatchUIEvent    ; stack -1 +2
+  [0x00E7] push_i32                 -152126027 (0xF6EEBDB5)    ; stack -0 +1
+  [0x00EC] call_method              nargs=1    ; stack -2 +1
+  [0x00EF] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=4
+  ;   closure_vars=1  cpool=0  bytecode_len=23  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=50  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] reson                scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=0 kind=0 const
+  ; ----- Bytecode (23 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] get_field                SGameLog    ; stack -1 +1
+  [0x0008] get_field2               error    ; stack -1 +2
+  [0x000D] push_atom_value           DimensionSystem ReqCreateRole exception:    ; stack -0 +1
+  [0x0012] get_arg0                    ; stack -0 +1
+  [0x0013] call_method              nargs=2    ; stack -2 +1
+  [0x0016] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=2  vars=1  defined_args=2  stack_size=7
+  ;   closure_vars=4  cpool=2  bytecode_len=116  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=22  pc2line_len=17
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] gender               scope=0 next=0 kind=0 
+  ;   [ 1] skinColorID          scope=0 next=0 kind=0 
+  ;   [ 2] this                 scope=0 next=0 kind=0 captured
+  ; ----- Closure Vars (4) -----
+  ;   [ 0] bqlog                var_idx=3 kind=0 const
+  ;   [ 1] Utils                var_idx=2 kind=0 const
+  ;   [ 2] DimensionLogic       var_idx=1 kind=0 const
+  ;   [ 3] appInstance          var_idx=0 kind=0 const
+  ; ----- Constant Pool (2 entries) -----
+  ;   c[8] _function_5
+  ;   c[9] _function_6
+  ; ----- Bytecode (116 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var                  N    ; stack -0 +1
+  [0x0007] get_field                CMessageBoxHelper    ; stack -1 +1
+  [0x000C] get_field                instance    ; stack -1 +1
+  [0x0011] get_field2               OpenSendMsgAlert    ; stack -1 +2
+  [0x0016] call_method              nargs=0    ; stack -2 +1
+  [0x0019] drop                        ; stack -1 +0
+  [0x001A] get_var_ref_check        0    ; stack -0 +1
+  [0x001D] get_field                SGameLog    ; stack -1 +1
+  [0x0022] get_field2               info    ; stack -1 +2
+  [0x0027] push_atom_value           DimensionSystem ReqCreateRole CSID_CREATE_DIMENSION_MAP_ROLE_REQ gender: {0}, skinColorID: {1}    ; stack -0 +1
+  [0x002C] get_arg0                    ; stack -0 +1
+  [0x002D] get_arg1                    ; stack -0 +1
+  [0x002E] call_method              nargs=3    ; stack -2 +1
+  [0x0031] drop                        ; stack -1 +0
+  [0x0032] get_var                  N    ; stack -0 +1
+  [0x0037] get_field                TdrProto    ; stack -1 +1
+  [0x003C] get_field2               SendMsgPromise    ; stack -1 +2
+  [0x0041] push_i16                 22920    ; stack -0 +1
+  [0x0044] push_i16                 22921    ; stack -0 +1
+  [0x0047] object                      ; stack -0 +1
+  [0x0048] object                      ; stack -0 +1
+  [0x0049] get_arg0                    ; stack -0 +1
+  [0x004A] define_field             Gender    ; stack -2 +1
+  [0x004F] get_arg1                    ; stack -0 +1
+  [0x0050] define_field             SkinColorID    ; stack -2 +1
+  [0x0055] define_field             RoleInfo    ; stack -2 +1
+  [0x005A] get_loc0                    ; stack -0 +1
+  [0x005B] push_true                   ; stack -0 +1
+  [0x005C] call_method              nargs=5    ; stack -2 +1
+  [0x005F] get_field2               then    ; stack -1 +2
+  [0x0064] fclosure8                c[8]    ; stack -0 +1
+  [0x0066] call_method              nargs=1    ; stack -2 +1
+  [0x0069] get_field2               catch    ; stack -1 +2
+  [0x006E] fclosure8                c[9]    ; stack -0 +1
+  [0x0070] call_method              nargs=1    ; stack -2 +1
+  [0x0073] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=6
+  ;   closure_vars=1  cpool=0  bytecode_len=142  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=71  pc2line_len=7
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] msgDimensionMapInfo  scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=3 kind=0 const
+  ; ----- Bytecode (142 bytes) -----
+  [0x0000] get_var                  N    ; stack -0 +1
+  [0x0005] get_field                CDimensionSystem    ; stack -1 +1
+  [0x000A] get_field2               SetGenderFromServer    ; stack -1 +2
+  [0x000F] get_arg0                    ; stack -0 +1
+  [0x0010] get_field                RoleInfo    ; stack -1 +1
+  [0x0015] get_field                Gender    ; stack -1 +1
+  [0x001A] call_method              nargs=1    ; stack -2 +1
+  [0x001D] drop                        ; stack -1 +0
+  [0x001E] get_var                  N    ; stack -0 +1
+  [0x0023] get_field                CDimensionSystem    ; stack -1 +1
+  [0x0028] get_field2               SetSkinColorIDFromServer    ; stack -1 +2
+  [0x002D] get_arg0                    ; stack -0 +1
+  [0x002E] get_field                RoleInfo    ; stack -1 +1
+  [0x0033] get_field                SkinColorID    ; stack -1 +1
+  [0x0038] call_method              nargs=1    ; stack -2 +1
+  [0x003B] drop                        ; stack -1 +0
+  [0x003C] get_var                  N    ; stack -0 +1
+  [0x0041] get_field                CDimensionSystem    ; stack -1 +1
+  [0x0046] get_arg0                    ; stack -0 +1
+  [0x0047] get_field                HasRole    ; stack -1 +1
+  [0x004C] push_0                      ; stack -0 +1
+  [0x004D] strict_neq                  ; stack -2 +1
+  [0x004E] put_field                IsRoleCreated    ; stack -2 +0
+  [0x0053] get_var_ref_check        0    ; stack -0 +1
+  [0x0056] get_field                SGameLog    ; stack -1 +1
+  [0x005B] get_field2               info    ; stack -1 +2
+  [0x0060] push_atom_value          SetDimensionInfo IsRoleCreated:{0}, Gender:{1}, SkinColorID:{2}    ; stack -0 +1
+  [0x0065] get_var                  N    ; stack -0 +1
+  [0x006A] get_field                CDimensionSystem    ; stack -1 +1
+  [0x006F] get_field                IsRoleCreated    ; stack -1 +1
+  [0x0074] get_arg0                    ; stack -0 +1
+  [0x0075] get_field                RoleInfo    ; stack -1 +1
+  [0x007A] get_field                Gender    ; stack -1 +1
+  [0x007F] get_arg0                    ; stack -0 +1
+  [0x0080] get_field                RoleInfo    ; stack -1 +1
+  [0x0085] get_field                SkinColorID    ; stack -1 +1
+  [0x008A] call_method              nargs=4    ; stack -2 +1
+  [0x008D] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=4
+  ;   closure_vars=2  cpool=0  bytecode_len=78  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=82  pc2line_len=4
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] rsp                  scope=0 next=0 kind=0 
+  ;   [ 1] dimensionSystem      scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] ok                   scope=1 next=0 kind=0 const lexical 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] Utils                var_idx=0 kind=0 const
+  ;   [ 1] DimensionLogic       var_idx=1 kind=0 const
+  ; ----- Bytecode (78 bytes) -----
+  [0x0000] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0003] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0006] get_var                  N    ; stack -0 +1
+  [0x000B] get_field                CDimensionSystem    ; stack -1 +1
+  [0x0010] get_field2               GetInstance    ; stack -1 +2
+  [0x0015] call_method              nargs=0    ; stack -2 +1
+  [0x0018] put_loc0                    ; stack -1 +0
+  [0x0019] get_loc_check            0    ; stack -0 +1
+  [0x001C] get_field2               ProcessProtocolResult    ; stack -1 +2
+  [0x0021] get_arg0                    ; stack -0 +1
+  [0x0022] get_field                Result    ; stack -1 +1
+  [0x0027] get_field                ResultId    ; stack -1 +1
+  [0x002C] call_method              nargs=1    ; stack -2 +1
+  [0x002F] push_0                      ; stack -0 +1
+  [0x0030] strict_eq                   ; stack -2 +1
+  [0x0031] put_loc1                    ; stack -1 +0
+  [0x0032] get_var_ref_check        0    ; stack -0 +1
+  [0x0035] get_field2               TsDispatchEvent    ; stack -1 +2
+  [0x003A] get_var_ref_check        1    ; stack -0 +1
+  [0x003D] get_field                Events    ; stack -1 +1
+  [0x0042] get_field                ChangeGenderRsp    ; stack -1 +1
+  [0x0047] get_loc_check            1    ; stack -0 +1
+  [0x004A] call_method              nargs=2    ; stack -2 +1
+  [0x004D] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=4
+  ;   closure_vars=2  cpool=0  bytecode_len=51  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=87  pc2line_len=3
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] ex                   scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] Utils                var_idx=0 kind=0 const
+  ;   [ 1] DimensionLogic       var_idx=1 kind=0 const
+  ; ----- Bytecode (51 bytes) -----
+  [0x0000] get_var                  N    ; stack -0 +1
+  [0x0005] get_field                console    ; stack -1 +1
+  [0x000A] get_field2               error    ; stack -1 +2
+  [0x000F] push_atom_value          DimensionSystem ReqSwitchGender exception:    ; stack -0 +1
+  [0x0014] get_arg0                    ; stack -0 +1
+  [0x0015] call_method              nargs=2    ; stack -2 +1
+  [0x0018] drop                        ; stack -1 +0
+  [0x0019] get_var_ref_check        0    ; stack -0 +1
+  [0x001C] get_field2               TsDispatchEvent    ; stack -1 +2
+  [0x0021] get_var_ref_check        1    ; stack -0 +1
+  [0x0024] get_field                Events    ; stack -1 +1
+  [0x0029] get_field                ChangeGenderRsp    ; stack -1 +1
+  [0x002E] push_false                  ; stack -0 +1
+  [0x002F] call_method              nargs=2    ; stack -2 +1
+  [0x0032] return_undef                ; stack -0 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=7
+  ;   closure_vars=2  cpool=2  bytecode_len=72  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=77  pc2line_len=11
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] changeData           scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] Utils                var_idx=2 kind=0 const
+  ;   [ 1] DimensionLogic       var_idx=1 kind=0 const
+  ; ----- Constant Pool (2 entries) -----
+  ;   c[10] _function_9
+  ;   c[11] _function_10
+  ; ----- Bytecode (72 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var                  N    ; stack -0 +1
+  [0x0007] get_field                TdrProto    ; stack -1 +1
+  [0x000C] get_field2               SendMsgPromise    ; stack -1 +2
+  [0x0011] push_i16                 22902    ; stack -0 +1
+  [0x0014] push_i16                 22903    ; stack -0 +1
+  [0x0017] object                      ; stack -0 +1
+  [0x0018] get_arg0                    ; stack -0 +1
+  [0x0019] get_field                gender    ; stack -1 +1
+  [0x001E] define_field             Gender    ; stack -2 +1
+  [0x0023] get_arg0                    ; stack -0 +1
+  [0x0024] get_field                skinColorID    ; stack -1 +1
+  [0x0029] define_field             SkinColorID    ; stack -2 +1
+  [0x002E] get_loc0                    ; stack -0 +1
+  [0x002F] push_true                   ; stack -0 +1
+  [0x0030] call_method              nargs=5    ; stack -2 +1
+  [0x0033] get_field2               then    ; stack -1 +2
+  [0x0038] fclosure8                c[10]    ; stack -0 +1
+  [0x003A] call_method              nargs=1    ; stack -2 +1
+  [0x003D] get_field2               catch    ; stack -1 +2
+  [0x0042] fclosure8                c[11]    ; stack -0 +1
+  [0x0044] call_method              nargs=1    ; stack -2 +1
+  [0x0047] return_undef                ; stack -0 +0
+  ; ===== End Function #11 =====
+
+
+  ; ===== Function #12: function _builtin_0 =====
+  ;   args=0  vars=3  defined_args=0  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=95  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=92  pc2line_len=7
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] skinColorList        scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] skinColorArray       scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] i                    scope=2 next=1 kind=0 lexical 
+  ; ----- Bytecode (95 bytes) -----
+  [0x0000] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0003] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0006] get_var                  N    ; stack -0 +1
+  [0x000B] get_field                CDimensionSystem    ; stack -1 +1
+  [0x0010] get_field2               GetSkinColorList    ; stack -1 +2
+  [0x0015] push_true                   ; stack -0 +1
+  [0x0016] call_method              nargs=1    ; stack -2 +1
+  [0x0019] put_loc0                    ; stack -1 +0
+  [0x001A] get_var                  Array    ; stack -0 +1
+  [0x001F] dup                         ; stack -1 +2
+  [0x0020] call_constructor         nargs=0    ; stack -2 +1
+  [0x0023] put_loc1                    ; stack -1 +0
+  [0x0024] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0027] push_0                      ; stack -0 +1
+  [0x0028] put_loc2                    ; stack -1 +0
+  [0x0029] get_loc_check            2    ; stack -0 +1
+  [0x002C] get_loc_check            0    ; stack -0 +1
+  [0x002F] get_field                Count    ; stack -1 +1
+  [0x0034] lt                          ; stack -2 +1
+  [0x0035] if_false8                -> 0x005B    ; stack -1 +0
+  [0x0037] get_loc_check            1    ; stack -0 +1
+  [0x003A] get_field2               push    ; stack -1 +2
+  [0x003F] get_loc_check            0    ; stack -0 +1
+  [0x0042] get_field2               get_Item    ; stack -1 +2
+  [0x0047] get_loc_check            2    ; stack -0 +1
+  [0x004A] call_method              nargs=1    ; stack -2 +1
+  [0x004D] call_method              nargs=1    ; stack -2 +1
+  [0x0050] drop                        ; stack -1 +0
+  [0x0051] get_loc_check            2    ; stack -0 +1
+  [0x0054] post_inc                    ; stack -1 +2
+  [0x0055] put_loc_check            2    ; stack -1 +0
+  [0x0058] drop                        ; stack -1 +0
+  [0x0059] goto8                    -> 0x0029    ; stack -0 +0
+  [0x005B] get_loc_check            1    ; stack -0 +1
+  [0x005E] return                      ; stack -1 +0
+  ; ===== End Function #12 =====
+
+
+  ; ===== Function #13: function <eval> =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=5  cpool=8  bytecode_len=91  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=25
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] DimensionSystem      scope=2 next=-1 kind=0 const lexical captured
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ; ----- Closure Vars (5) -----
+  ;   [ 0] appInstance          var_idx=0 kind=0 const
+  ;   [ 1] DimensionLogic       var_idx=1 kind=0 const
+  ;   [ 2] Utils                var_idx=2 kind=0 const
+  ;   [ 3] bqlog                var_idx=3 kind=0 const
+  ;   [ 4] DimensionSystem      var_idx=0 kind=0 local 
+  ; ----- Constant Pool (8 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_7
+  ;   c[5] _function_8
+  ;   c[6] _function_11
+  ;   c[7] _function_12
+  ; ----- Bytecode (91 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] undefined                   ; stack -0 +1
+  [0x0008] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000B] push_const8              c[0]    ; stack -0 +1
+  [0x000D] define_class             DimensionSystem 0    ; stack -2 +2
+  [0x0013] swap                        ; stack -2 +2
+  [0x0014] fclosure8                c[1]    ; stack -0 +1
+  [0x0016] define_method            GetSelf 0    ; stack -2 +1
+  [0x001C] swap                        ; stack -2 +2
+  [0x001D] fclosure8                c[2]    ; stack -0 +1
+  [0x001F] define_method            Init 0    ; stack -2 +1
+  [0x0025] fclosure8                c[3]    ; stack -0 +1
+  [0x0027] define_method            UnInit 0    ; stack -2 +1
+  [0x002D] fclosure8                c[4]    ; stack -0 +1
+  [0x002F] define_method            ReqCreateRole 0    ; stack -2 +1
+  [0x0035] fclosure8                c[5]    ; stack -0 +1
+  [0x0037] define_method            SetDimensionInfo 0    ; stack -2 +1
+  [0x003D] fclosure8                c[6]    ; stack -0 +1
+  [0x003F] define_method            ReqChangeGender 0    ; stack -2 +1
+  [0x0045] fclosure8                c[7]    ; stack -0 +1
+  [0x0047] define_method            GetSkinColorList 0    ; stack -2 +1
+  [0x004D] undefined                   ; stack -0 +1
+  [0x004E] put_loc1                    ; stack -1 +0
+  [0x004F] drop                        ; stack -1 +0
+  [0x0050] set_loc0                    ; stack -1 +1
+  [0x0051] close_loc                1    ; stack -0 +0
+  [0x0054] close_loc                0    ; stack -0 +0
+  [0x0057] put_var_ref              4    ; stack -1 +0
+  [0x005A] return_undef                ; stack -0 +0
+  ; ===== End Function #13 =====
+

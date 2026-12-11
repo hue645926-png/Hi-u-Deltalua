@@ -1,5 +1,22 @@
 # Ngữ cảnh và tiến độ hiện tại
 
+## AOV XLua riêng — 11/12/2026, nhánh aov-xlua-login-v1
+
+Theo yêu cầu chủ: Liên Quân dùng adapter XLua/IFix riêng; không chạy client
+Slua/UE của Delta Force. `src/aov_xlua.mjs` cung cấp API `/api/aov/v1/`,
+ABI `aov-xlua-5013-v1`, ID `AOV1_…`, Unity device profile và claim game/ABI
+có chữ ký. Dùng chung core key/expiry/device/session/revoke của Worker.
+Client và source `.5013` nằm ở `clients/aov_xlua/`, hướng dẫn triển khai
+ở [AOV_XLUA_VI.md](AOV_XLUA_VI.md). Bảng GUI gốc giữ nguyên; request native
+không trao đổi userdata/function/object array qua XLua.
+
+Kiểm thử: server 69/69; client 23; baseline 18; codec 14; Swift Foundation
+đọc cấu trúc gói đạt. Worker/D1 loopback thật đi hết signed login, đổi key,
+refresh và revoke với key test riêng đã khóa. Native C#/IFix vẫn mô hình hóa,
+không phải test game/iPad. Dry-run Worker đạt. **Chưa deploy production hoặc
+đăng ký release AOV**, do chưa có phiên Cloudflare OAuth; không dùng lại mã
+device hết hạn. Không đổi stable DFM, database hoặc secret production.
+
 ## Cập nhật hiện tại — V20.5, 10/12/2026 giờ Việt Nam
 
 Kênh `stable` đã chọn `menu-05f7d97d-3f29-43cf-98a9-527095ccddc9`, nhãn

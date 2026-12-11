@@ -1,0 +1,470 @@
+# HeroSkin_1 · VM 2 · tên vai trò tổng hợp: OnBeginDrag
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::OnBeginDrag(UnityEngine.EventSystems.PointerEventData)
+.function M00002
+
+L00000:
+    StackSpace     locals=4 stack=17
+L00001:
+    Ldc_I4         25908
+L00002:
+    CallExtern     E0004 argc=1  # System.Boolean bq.TsHotfixCommonHelper::CheckNeedHot(System.Int32)
+L00003:
+    Brfalse        L00026
+L00004:
+    Ldc_I4         25908
+L00005:
+    Ldloca         0
+L00006:
+    Ldloca         1
+L00007:
+    Ldarg          0
+L00008:
+    Ldstr          S00003  # "o"
+L00009:
+    Ldarg          1
+L00010:
+    Ldnull         0
+L00011:
+    Ldnull         0
+L00012:
+    Ldnull         0
+L00013:
+    Ldnull         0
+L00014:
+    Ldnull         0
+L00015:
+    Ldnull         0
+L00016:
+    Ldnull         0
+L00017:
+    Ldnull         0
+L00018:
+    Ldnull         0
+L00019:
+    Ldnull         0
+L00020:
+    Ldnull         0
+L00021:
+    CallExtern     E0014 argc=17  # System.Boolean bq.TsHotfixCommonHelper::TryExecuteHotUpdateUnsafe(System.Int32, System.Boolean&, System.Object&, System.Object, System.String, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object)
+L00022:
+    Brfalse        L00026
+L00023:
+    Ldloc          0
+L00024:
+    Brfalse        L00026
+L00025:
+    Ret            0
+L00026:
+    Ldarg          0
+L00027:
+    Ldfld          F0004  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.UI.OLDSYS_CUIComponent::m_belongedFormScript
+L00028:
+    Ldnull         0
+L00029:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00030:
+    Brfalse        L00044
+L00031:
+    Ldarg          0
+L00032:
+    Ldfld          F0004  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.UI.OLDSYS_CUIComponent::m_belongedFormScript
+L00033:
+    CallExtern     E0016 argc=1  # System.Boolean Assets.Scripts.UI.UIForm::IsHided()
+L00034:
+    Brtrue         L00043
+L00035:
+    Ldarg          0
+L00036:
+    Ldfld          F0004  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.UI.OLDSYS_CUIComponent::m_belongedFormScript
+L00037:
+    CallExtern     E0017 argc=1  # System.Boolean Assets.Scripts.UI.UIForm::IsInFadeIn()
+L00038:
+    Brtrue         L00043
+L00039:
+    Ldarg          0
+L00040:
+    Ldfld          F0004  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.UI.OLDSYS_CUIComponent::m_belongedFormScript
+L00041:
+    CallExtern     E0018 argc=1  # System.Boolean Assets.Scripts.UI.UIForm::IsInFadeOut()
+L00042:
+    Brfalse        L00044
+L00043:
+    Ret            0
+L00044:
+    Ldarg          0
+L00045:
+    Ldfld          F0004  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.UI.OLDSYS_CUIComponent::m_belongedFormScript
+L00046:
+    Ldnull         0
+L00047:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00048:
+    Brfalse        L00065
+L00049:
+    Ldarg          0
+L00050:
+    Ldfld          F0004  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.UI.OLDSYS_CUIComponent::m_belongedFormScript
+L00051:
+    Ldfld          F0005  # System.String Assets.Scripts.UI.UIForm::m_formPath
+L00052:
+    Ldsfld         F0006  # System.String Assets.Scripts.GameSystem.CLobbySystem::FRIENDRANK_FORM_PATH
+L00053:
+    CallExtern     E0019 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00054:
+    Brfalse        L00065
+L00055:
+    Ldstr          S00004  # "lobby.friend_rank.gesture_lua_guard"
+L00056:
+    Ldc_I4         1
+L00057:
+    Ldc_I4         0
+L00058:
+    CallExtern     E0020 argc=3  # System.Boolean bq.ccs::get_settings_value_bool(System.String, System.Boolean, System.Boolean)
+L00059:
+    Brfalse        L00065
+L00060:
+    Ldstr          S00005  # "AOV.Lobby.LobbyFriendRankWnd"
+L00061:
+    Ldstr          S00006  # "CanProcessLobbyGesture"
+L00062:
+    CallExtern     E0021 argc=2  # System.Boolean Assets.LuaAdapter.LuaInteraction::CallStatic(System.String, System.String)
+L00063:
+    Brtrue         L00065
+L00064:
+    Ret            0
+L00065:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00066:
+    Ldstr          S00007  # "[OLDSYS_MultiGesture] OnBeginDrag pointerId={0}, pos={1}, driverEnabled={2}, slotsCount={3}"
+L00067:
+    Ldc_I4         4
+L00068:
+    Newarr         T0012  # System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00069:
+    Dup            0
+L00070:
+    Ldc_I4         0
+L00071:
+    Ldarg          1
+L00072:
+    CallExtern     E0022 argc=1  # System.Int32 UnityEngine.EventSystems.PointerEventData::get_pointerId()
+L00073:
+    Box            T0007  # System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00074:
+    Stelem_Ref     0
+L00075:
+    Dup            0
+L00076:
+    Ldc_I4         1
+L00077:
+    Ldarg          1
+L00078:
+    CallExtern     E0023 argc=1  # UnityEngine.Vector2 UnityEngine.EventSystems.PointerEventData::get_position()
+L00079:
+    Box            T0027  # UnityEngine.Vector2, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00080:
+    Stelem_Ref     0
+L00081:
+    Dup            0
+L00082:
+    Ldc_I4         2
+L00083:
+    Ldarg          0
+L00084:
+    Ldfld          F0007  # System.Boolean Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_driverEnabled
+L00085:
+    Box            T0002  # System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00086:
+    Stelem_Ref     0
+L00087:
+    Dup            0
+L00088:
+    Ldc_I4         3
+L00089:
+    Ldarg          0
+L00090:
+    Ldfld          F0008  # Assets.Scripts.UI.OLDSYS_GestureSlot[] Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_gestureSlots
+L00091:
+    Dup            0
+L00092:
+    Brtrue         L00096
+L00093:
+    Pop            0
+L00094:
+    Ldc_I4         0
+L00095:
+    Br             L00098
+L00096:
+    Ldlen          0
+L00097:
+    Conv_I4        0
+L00098:
+    Box            T0007  # System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00099:
+    Stelem_Ref     0
+L00100:
+    CallExtern     E0024 argc=2  # System.String System.String::Format(System.String, System.Object[])
+L00101:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00102:
+    Pop            0
+L00103:
+    Ldarg          0
+L00104:
+    Ldfld          F0007  # System.Boolean Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_driverEnabled
+L00105:
+    Brfalse        L00109
+L00106:
+    Ldarg          0
+L00107:
+    Ldfld          F0009  # System.Boolean Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_deviceLevelAllowed
+L00108:
+    Brtrue         L00110
+L00109:
+    Ret            0
+L00110:
+    Ldarg          0
+L00111:
+    CallExtern     E0025 argc=1  # System.Boolean Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::get_HasActivePointer()
+L00112:
+    Brfalse        L00125
+L00113:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00114:
+    Ldstr          S00008  # "[OLDSYS_MultiGesture] OnBeginDrag IGNORE: pointerId={0}, activePointerId={1}"
+L00115:
+    Ldarg          1
+L00116:
+    CallExtern     E0022 argc=1  # System.Int32 UnityEngine.EventSystems.PointerEventData::get_pointerId()
+L00117:
+    Box            T0007  # System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00118:
+    Ldarg          0
+L00119:
+    Ldfld          F0010  # System.Int32 Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_activePointerId
+L00120:
+    Box            T0007  # System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00121:
+    CallExtern     E0026 argc=3  # System.String System.String::Format(System.String, System.Object, System.Object)
+L00122:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00123:
+    Pop            0
+L00124:
+    Ret            0
+L00125:
+    Ldarg          0
+L00126:
+    Ldarg          1
+L00127:
+    CallExtern     E0022 argc=1  # System.Int32 UnityEngine.EventSystems.PointerEventData::get_pointerId()
+L00128:
+    Stfld          F0010  # System.Int32 Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_activePointerId
+L00129:
+    Ldarg          0
+L00130:
+    Ldfld          F0008  # Assets.Scripts.UI.OLDSYS_GestureSlot[] Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_gestureSlots
+L00131:
+    Brfalse        L00195
+L00132:
+    Ldc_I4         0
+L00133:
+    Stloc          2
+L00134:
+    Br             L00189
+L00135:
+    Ldarg          0
+L00136:
+    Ldfld          F0008  # Assets.Scripts.UI.OLDSYS_GestureSlot[] Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_gestureSlots
+L00137:
+    Ldloc          2
+L00138:
+    Ldelem_Ref     0
+L00139:
+    Stloc          3
+L00140:
+    Ldloc          3
+L00141:
+    Brfalse        L00185
+L00142:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00143:
+    Ldstr          S00009  # "  [BeginDrag] slot[{0}] dir={1}, enabled={2}, triggered={3}, targets={4}"
+L00144:
+    Ldc_I4         5
+L00145:
+    Newarr         T0012  # System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00146:
+    Dup            0
+L00147:
+    Ldc_I4         0
+L00148:
+    Ldloc          2
+L00149:
+    Box            T0007  # System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00150:
+    Stelem_Ref     0
+L00151:
+    Dup            0
+L00152:
+    Ldc_I4         1
+L00153:
+    Ldloc          3
+L00154:
+    Ldfld          F0011  # Assets.Scripts.UI.MultiGestureDirection Assets.Scripts.UI.OLDSYS_GestureSlot::direction
+L00155:
+    Box            T0031  # Assets.Scripts.UI.MultiGestureDirection, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00156:
+    Stelem_Ref     0
+L00157:
+    Dup            0
+L00158:
+    Ldc_I4         2
+L00159:
+    Ldloc          3
+L00160:
+    Ldfld          F0012  # System.Boolean Assets.Scripts.UI.OLDSYS_GestureSlot::enabled
+L00161:
+    Box            T0002  # System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00162:
+    Stelem_Ref     0
+L00163:
+    Dup            0
+L00164:
+    Ldc_I4         3
+L00165:
+    Ldloc          3
+L00166:
+    Ldfld          F0013  # System.Boolean Assets.Scripts.UI.OLDSYS_GestureSlot::triggered
+L00167:
+    Box            T0002  # System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00168:
+    Stelem_Ref     0
+L00169:
+    Dup            0
+L00170:
+    Ldc_I4         4
+L00171:
+    Ldloc          3
+L00172:
+    Ldfld          F0014  # Assets.Scripts.UI.GestureProgressTarget[] Assets.Scripts.UI.OLDSYS_GestureSlot::progressTargets
+L00173:
+    Dup            0
+L00174:
+    Brtrue         L00178
+L00175:
+    Pop            0
+L00176:
+    Ldc_I4         0
+L00177:
+    Br             L00180
+L00178:
+    Ldlen          0
+L00179:
+    Conv_I4        0
+L00180:
+    Box            T0007  # System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00181:
+    Stelem_Ref     0
+L00182:
+    CallExtern     E0024 argc=2  # System.String System.String::Format(System.String, System.Object[])
+L00183:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00184:
+    Pop            0
+L00185:
+    Ldloc          2
+L00186:
+    Ldc_I4         1
+L00187:
+    Add            0
+L00188:
+    Stloc          2
+L00189:
+    Ldloc          2
+L00190:
+    Ldarg          0
+L00191:
+    Ldfld          F0008  # Assets.Scripts.UI.OLDSYS_GestureSlot[] Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_gestureSlots
+L00192:
+    Ldlen          0
+L00193:
+    Conv_I4        0
+L00194:
+    Blt            L00135
+L00195:
+    Ldarg          0
+L00196:
+    Ldarg          1
+L00197:
+    CallExtern     E0023 argc=1  # UnityEngine.Vector2 UnityEngine.EventSystems.PointerEventData::get_position()
+L00198:
+    Stfld          F0015  # UnityEngine.Vector2 Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_startPosition
+L00199:
+    Ldarg          0
+L00200:
+    CallExtern     E0027 argc=0  # UnityEngine.Vector2 UnityEngine.Vector2::get_zero()
+L00201:
+    Stfld          F0016  # UnityEngine.Vector2 Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_pendingDelta
+L00202:
+    Ldarg          0
+L00203:
+    Ldc_I4         0
+L00204:
+    Stfld          F0017  # System.Boolean Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_isDirectionLocked
+L00205:
+    Ldarg          0
+L00206:
+    Ldnull         0
+L00207:
+    Stfld          F0018  # Assets.Scripts.UI.OLDSYS_GestureSlot Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_lockedSlot
+L00208:
+    Ldarg          0
+L00209:
+    CallExtern     E0028 argc=1  # System.Void Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::CancelV2Settle()
+L00210:
+    Ldarg          0
+L00211:
+    CallExtern     E0029 argc=1  # System.Void Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::ReleaseV2Lease()
+L00212:
+    Ldarg          0
+L00213:
+    Ldc_I4         0
+L00214:
+    Stfld          F0019  # System.Boolean Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_v2FanoutActive
+L00215:
+    Ldarg          0
+L00216:
+    Ldc_I4         0
+L00217:
+    Stfld          F0020  # System.Boolean Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_v2DragThresholdMet
+L00218:
+    Ldarg          0
+L00219:
+    Ldc_R4         bits=0x00000000  # Giá trị float: 0.0
+L00220:
+    Stfld          F0021  # System.Single Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_v2Velocity
+L00221:
+    Ldarg          0
+L00222:
+    Ldc_I4         0
+L00223:
+    Stfld          F0022  # System.Boolean Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_bubbledToScrollRect
+L00224:
+    Ldarg          0
+L00225:
+    Ldc_I4         0
+L00226:
+    Stfld          F0023  # System.Boolean Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_hasMeaningfulDrag
+L00227:
+    Ldarg          0
+L00228:
+    Ldc_I4         0
+L00229:
+    Stfld          F0024  # System.Int32 Assets.Scripts.UI.OLDSYS_CUIMultiGestureDriver::m_dragLogCount
+L00230:
+    Ret            0
+L00231:
+.end

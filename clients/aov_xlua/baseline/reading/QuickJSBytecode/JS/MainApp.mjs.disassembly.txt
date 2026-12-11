@@ -1,0 +1,691 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/MainApp.mjs.qjbc
+; Size: 2496 bytes (2496 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "./GameScripts/GameState/GameStateCtrl.mjs"
+; Exports:
+;   export appInstance;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=2  cpool=0  bytecode_len=82  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=5  pc2line_len=6
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 1] new.target           scope=0 next=0 kind=0 
+  ;   [ 2] arguments            scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ;   [ 1] GameStateCtrl        var_idx=5 kind=0 const
+  ; ----- Bytecode (82 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc2                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc2                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       3    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            3    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            3    ; stack -0 +1
+  [0x0030] get_var_ref_check        1    ; stack -0 +1
+  [0x0033] dup                         ; stack -1 +2
+  [0x0034] call_constructor         nargs=0    ; stack -2 +1
+  [0x0037] put_field                m_gameStateManager    ; stack -2 +0
+  [0x003C] get_loc_check            3    ; stack -0 +1
+  [0x003F] push_0                      ; stack -0 +1
+  [0x0040] put_field                m_GameInitTaskSeq    ; stack -2 +0
+  [0x0045] get_loc_check            3    ; stack -0 +1
+  [0x0048] push_0                      ; stack -0 +1
+  [0x0049] put_field                m_GameLogicStartTaskSeq    ; stack -2 +0
+  [0x004E] get_loc_check            3    ; stack -0 +1
+  [0x0051] return                      ; stack -1 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=1
+  ;   closure_vars=0  cpool=0  bytecode_len=9  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=11  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (9 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                m_GameInitTaskSeq    ; stack -1 +1
+  [0x0008] return                      ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=58  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=14  pc2line_len=3
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] state                scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (58 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_var                  N    ; stack -0 +1
+  [0x000A] get_field                CLobbyTaskManager    ; stack -1 +1
+  [0x000F] get_field2               GetInstance    ; stack -1 +2
+  [0x0014] call_method              nargs=0    ; stack -2 +1
+  [0x0017] get_field2               GetTaskStateBySeq    ; stack -1 +2
+  [0x001C] get_loc1                    ; stack -0 +1
+  [0x001D] get_field                m_GameInitTaskSeq    ; stack -1 +1
+  [0x0022] call_method              nargs=1    ; stack -2 +1
+  [0x0025] put_loc0                    ; stack -1 +0
+  [0x0026] get_loc_check            0    ; stack -0 +1
+  [0x0029] get_var                  N    ; stack -0 +1
+  [0x002E] get_field                enLobbyTaskState    ; stack -1 +1
+  [0x0033] get_field                Done    ; stack -1 +1
+  [0x0038] strict_eq                   ; stack -2 +1
+  [0x0039] return                      ; stack -1 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=1
+  ;   closure_vars=0  cpool=0  bytecode_len=9  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=18  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (9 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                m_GameLogicStartTaskSeq    ; stack -1 +1
+  [0x0008] return                      ; stack -1 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=58  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=21  pc2line_len=3
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] state                scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (58 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_var                  N    ; stack -0 +1
+  [0x000A] get_field                CLobbyTaskManager    ; stack -1 +1
+  [0x000F] get_field2               GetInstance    ; stack -1 +2
+  [0x0014] call_method              nargs=0    ; stack -2 +1
+  [0x0017] get_field2               GetTaskStateBySeq    ; stack -1 +2
+  [0x001C] get_loc1                    ; stack -0 +1
+  [0x001D] get_field                m_GameLogicStartTaskSeq    ; stack -1 +1
+  [0x0022] call_method              nargs=1    ; stack -2 +1
+  [0x0025] put_loc0                    ; stack -1 +0
+  [0x0026] get_loc_check            0    ; stack -0 +1
+  [0x0029] get_var                  N    ; stack -0 +1
+  [0x002E] get_field                enLobbyTaskState    ; stack -1 +1
+  [0x0033] get_field                Done    ; stack -1 +1
+  [0x0038] strict_eq                   ; stack -2 +1
+  [0x0039] return                      ; stack -1 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=1
+  ;   closure_vars=0  cpool=0  bytecode_len=2  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=25  pc2line_len=2
+  ; ----- Bytecode (2 bytes) -----
+  [0x0000] push_true                   ; stack -0 +1
+  [0x0001] return                      ; stack -1 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=23  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=28  pc2line_len=1
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] T                    scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] PuertsSystemManager  var_idx=2 kind=0 const
+  ; ----- Bytecode (23 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               GetManager    ; stack -1 +2
+  [0x0008] get_var_ref_check        0    ; stack -0 +1
+  [0x000B] call_method              nargs=1    ; stack -2 +1
+  [0x000E] get_field2               GetSystem    ; stack -1 +2
+  [0x0013] get_arg0                    ; stack -0 +1
+  [0x0014] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=23  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=31  pc2line_len=1
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] T                    scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] PuertsSystemManager  var_idx=2 kind=0 const
+  ; ----- Bytecode (23 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               GetManager    ; stack -1 +2
+  [0x0008] get_var_ref_check        0    ; stack -0 +1
+  [0x000B] call_method              nargs=1    ; stack -2 +1
+  [0x000E] get_field2               RegistSystem    ; stack -1 +2
+  [0x0013] get_arg0                    ; stack -0 +1
+  [0x0014] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=24  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=34  pc2line_len=2
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] T                    scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] PuertsSystemManager  var_idx=2 kind=0 const
+  ; ----- Bytecode (24 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               GetManager    ; stack -1 +2
+  [0x0008] get_var_ref_check        0    ; stack -0 +1
+  [0x000B] call_method              nargs=1    ; stack -2 +1
+  [0x000E] get_field2               UnRegistSystem    ; stack -1 +2
+  [0x0013] get_arg0                    ; stack -0 +1
+  [0x0014] call_method              nargs=1    ; stack -2 +1
+  [0x0017] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=2  vars=1  defined_args=2  stack_size=4
+  ;   closure_vars=1  cpool=0  bytecode_len=24  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=37  pc2line_len=1
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] ctr                  scope=0 next=0 kind=0 
+  ;   [ 1] param                scope=0 next=0 kind=0 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] PuertsLogicManager   var_idx=1 kind=0 const
+  ; ----- Bytecode (24 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               GetManager    ; stack -1 +2
+  [0x0008] get_var_ref_check        0    ; stack -0 +1
+  [0x000B] call_method              nargs=1    ; stack -2 +1
+  [0x000E] get_field2               StartLogic    ; stack -1 +2
+  [0x0013] get_arg0                    ; stack -0 +1
+  [0x0014] get_arg1                    ; stack -0 +1
+  [0x0015] tail_call_method         nargs=2    ; stack -2 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=24  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=40  pc2line_len=2
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] logic                scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] PuertsLogicManager   var_idx=1 kind=0 const
+  ; ----- Bytecode (24 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               GetManager    ; stack -1 +2
+  [0x0008] get_var_ref_check        0    ; stack -0 +1
+  [0x000B] call_method              nargs=1    ; stack -2 +1
+  [0x000E] get_field2               StopLogic    ; stack -1 +2
+  [0x0013] get_arg0                    ; stack -0 +1
+  [0x0014] call_method              nargs=1    ; stack -2 +1
+  [0x0017] return_undef                ; stack -0 +0
+  ; ===== End Function #11 =====
+
+
+  ; ===== Function #12: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=23  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=43  pc2line_len=1
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] ctr                  scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] PuertsLogicManager   var_idx=1 kind=0 const
+  ; ----- Bytecode (23 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               GetManager    ; stack -1 +2
+  [0x0008] get_var_ref_check        0    ; stack -0 +1
+  [0x000B] call_method              nargs=1    ; stack -2 +1
+  [0x000E] get_field2               GetLogic    ; stack -1 +2
+  [0x0013] get_arg0                    ; stack -0 +1
+  [0x0014] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #12 =====
+
+
+  ; ===== Function #13: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=33  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=1  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=46  pc2line_len=3
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ;   [ 1] <home_object>        scope=0 next=0 kind=0 
+  ; ----- Bytecode (33 bytes) -----
+  [0x0000] special_object           4    ; stack -0 +1
+  [0x0002] put_loc1                    ; stack -1 +0
+  [0x0003] push_this                   ; stack -0 +1
+  [0x0004] put_loc0                    ; stack -1 +0
+  [0x0005] get_loc0                    ; stack -0 +1
+  [0x0006] get_loc1                    ; stack -0 +1
+  [0x0007] get_super                   ; stack -1 +1
+  [0x0008] push_atom_value          Init    ; stack -0 +1
+  [0x000D] get_array_el                ; stack -2 +1
+  [0x000E] call_method              nargs=0    ; stack -2 +1
+  [0x0011] drop                        ; stack -1 +0
+  [0x0012] get_loc0                    ; stack -0 +1
+  [0x0013] get_field                m_gameStateManager    ; stack -1 +1
+  [0x0018] get_field2               Init    ; stack -1 +2
+  [0x001D] call_method              nargs=0    ; stack -2 +1
+  [0x0020] return_undef                ; stack -0 +0
+  ; ===== End Function #13 =====
+
+
+  ; ===== Function #14: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=33  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=1  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=50  pc2line_len=3
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ;   [ 1] <home_object>        scope=0 next=0 kind=0 
+  ; ----- Bytecode (33 bytes) -----
+  [0x0000] special_object           4    ; stack -0 +1
+  [0x0002] put_loc1                    ; stack -1 +0
+  [0x0003] push_this                   ; stack -0 +1
+  [0x0004] put_loc0                    ; stack -1 +0
+  [0x0005] get_loc0                    ; stack -0 +1
+  [0x0006] get_loc1                    ; stack -0 +1
+  [0x0007] get_super                   ; stack -1 +1
+  [0x0008] push_atom_value          UnInit    ; stack -0 +1
+  [0x000D] get_array_el                ; stack -2 +1
+  [0x000E] call_method              nargs=0    ; stack -2 +1
+  [0x0011] drop                        ; stack -1 +0
+  [0x0012] get_loc0                    ; stack -0 +1
+  [0x0013] get_field                m_gameStateManager    ; stack -1 +1
+  [0x0018] get_field2               Clear    ; stack -1 +2
+  [0x001D] call_method              nargs=0    ; stack -2 +1
+  [0x0020] return_undef                ; stack -0 +0
+  ; ===== End Function #14 =====
+
+
+  ; ===== Function #15: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=18  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=1  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=54  pc2line_len=1
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] t                    scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ;   [ 2] <home_object>        scope=0 next=0 kind=0 
+  ; ----- Bytecode (18 bytes) -----
+  [0x0000] special_object           4    ; stack -0 +1
+  [0x0002] put_loc1                    ; stack -1 +0
+  [0x0003] push_this                   ; stack -0 +1
+  [0x0004] put_loc0                    ; stack -1 +0
+  [0x0005] get_loc0                    ; stack -0 +1
+  [0x0006] get_loc1                    ; stack -0 +1
+  [0x0007] get_super                   ; stack -1 +1
+  [0x0008] push_atom_value          GetManager    ; stack -0 +1
+  [0x000D] get_array_el                ; stack -2 +1
+  [0x000E] get_arg0                    ; stack -0 +1
+  [0x000F] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #15 =====
+
+
+  ; ===== Function #16: function _builtin_0 =====
+  ;   args=3  vars=2  defined_args=3  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=39  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=58  pc2line_len=4
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] eventID              scope=0 next=0 kind=0 
+  ;   [ 1] callBack             scope=0 next=0 kind=0 
+  ;   [ 2] target               scope=0 next=0 kind=0 
+  ;   [ 3] uiEventMgr           scope=1 next=-1 kind=0 const lexical 
+  ;   [ 4] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] PuertsUIEventManager var_idx=4 kind=0 const
+  ; ----- Bytecode (39 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field2               GetManager    ; stack -1 +2
+  [0x000B] get_var_ref_check        0    ; stack -0 +1
+  [0x000E] call_method              nargs=1    ; stack -2 +1
+  [0x0011] put_loc0                    ; stack -1 +0
+  [0x0012] get_loc_check            0    ; stack -0 +1
+  [0x0015] if_false8                -> 0x0026    ; stack -1 +0
+  [0x0017] get_loc_check            0    ; stack -0 +1
+  [0x001A] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x001F] get_arg0                    ; stack -0 +1
+  [0x0020] get_arg1                    ; stack -0 +1
+  [0x0021] get_arg2                    ; stack -0 +1
+  [0x0022] call_method              nargs=3    ; stack -2 +1
+  [0x0025] drop                        ; stack -1 +0
+  [0x0026] return_undef                ; stack -0 +0
+  ; ===== End Function #16 =====
+
+
+  ; ===== Function #17: function _builtin_0 =====
+  ;   args=3  vars=2  defined_args=3  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=39  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=65  pc2line_len=4
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] eventID              scope=0 next=0 kind=0 
+  ;   [ 1] callBack             scope=0 next=0 kind=0 
+  ;   [ 2] target               scope=0 next=0 kind=0 
+  ;   [ 3] uiEventMgr           scope=1 next=-1 kind=0 const lexical 
+  ;   [ 4] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] PuertsUIEventManager var_idx=4 kind=0 const
+  ; ----- Bytecode (39 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field2               GetManager    ; stack -1 +2
+  [0x000B] get_var_ref_check        0    ; stack -0 +1
+  [0x000E] call_method              nargs=1    ; stack -2 +1
+  [0x0011] put_loc0                    ; stack -1 +0
+  [0x0012] get_loc_check            0    ; stack -0 +1
+  [0x0015] if_false8                -> 0x0026    ; stack -1 +0
+  [0x0017] get_loc_check            0    ; stack -0 +1
+  [0x001A] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x001F] get_arg0                    ; stack -0 +1
+  [0x0020] get_arg1                    ; stack -0 +1
+  [0x0021] get_arg2                    ; stack -0 +1
+  [0x0022] call_method              nargs=3    ; stack -2 +1
+  [0x0025] drop                        ; stack -1 +0
+  [0x0026] return_undef                ; stack -0 +0
+  ; ===== End Function #17 =====
+
+
+  ; ===== Function #18: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=96  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=71  pc2line_len=7
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] eventID              scope=0 next=0 kind=0 
+  ;   [ 1] uiEventMgr           scope=3 next=-1 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] PuertsUIEventManager var_idx=4 kind=0 const
+  ; ----- Bytecode (96 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] get_arg0                    ; stack -0 +1
+  [0x0003] typeof                      ; stack -1 +1
+  [0x0004] push_atom_value          string    ; stack -0 +1
+  [0x0009] strict_eq                   ; stack -2 +1
+  [0x000A] if_false8                -> 0x0046    ; stack -1 +0
+  [0x000C] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] get_field2               GetManager    ; stack -1 +2
+  [0x0015] get_var_ref_check        0    ; stack -0 +1
+  [0x0018] call_method              nargs=1    ; stack -2 +1
+  [0x001B] put_loc0                    ; stack -1 +0
+  [0x001C] get_loc_check            0    ; stack -0 +1
+  [0x001F] if_false8                -> 0x005F    ; stack -1 +0
+  [0x0021] get_loc_check            0    ; stack -0 +1
+  [0x0024] get_field2               DispatchUIEvent    ; stack -1 +2
+  [0x0029] get_arg0                    ; stack -0 +1
+  [0x002A] get_var                  N    ; stack -0 +1
+  [0x002F] get_field                CUIEventManager    ; stack -1 +1
+  [0x0034] get_field                instance    ; stack -1 +1
+  [0x0039] get_field2               GetUIEvent    ; stack -1 +2
+  [0x003E] call_method              nargs=0    ; stack -2 +1
+  [0x0041] call_method              nargs=2    ; stack -2 +1
+  [0x0044] drop                        ; stack -1 +0
+  [0x0045] return_undef                ; stack -0 +0
+  [0x0046] get_var                  N    ; stack -0 +1
+  [0x004B] get_field                CUIEventManager    ; stack -1 +1
+  [0x0050] get_field                instance    ; stack -1 +1
+  [0x0055] get_field2               DispatchUIEvent    ; stack -1 +2
+  [0x005A] get_arg0                    ; stack -0 +1
+  [0x005B] call_method              nargs=1    ; stack -2 +1
+  [0x005E] drop                        ; stack -1 +0
+  [0x005F] return_undef                ; stack -0 +0
+  ; ===== End Function #18 =====
+
+
+  ; ===== Function #19: function _builtin_0 =====
+  ;   args=2  vars=3  defined_args=2  stack_size=4
+  ;   closure_vars=1  cpool=0  bytecode_len=113  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=83  pc2line_len=9
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] eventID              scope=0 next=0 kind=0 
+  ;   [ 1] param                scope=0 next=0 kind=0 
+  ;   [ 2] uiEventMgr           scope=3 next=-1 kind=0 const lexical 
+  ;   [ 3] event                scope=5 next=0 kind=0 const lexical 
+  ;   [ 4] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] PuertsUIEventManager var_idx=4 kind=0 const
+  ; ----- Bytecode (113 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] get_arg0                    ; stack -0 +1
+  [0x0003] typeof                      ; stack -1 +1
+  [0x0004] push_atom_value          string    ; stack -0 +1
+  [0x0009] strict_eq                   ; stack -2 +1
+  [0x000A] if_false8                -> 0x0056    ; stack -1 +0
+  [0x000C] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000F] get_loc2                    ; stack -0 +1
+  [0x0010] get_field2               GetManager    ; stack -1 +2
+  [0x0015] get_var_ref_check        0    ; stack -0 +1
+  [0x0018] call_method              nargs=1    ; stack -2 +1
+  [0x001B] put_loc0                    ; stack -1 +0
+  [0x001C] get_loc_check            0    ; stack -0 +1
+  [0x001F] if_false8                -> 0x0070    ; stack -1 +0
+  [0x0021] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0024] get_var                  N    ; stack -0 +1
+  [0x0029] get_field                CUIEventManager    ; stack -1 +1
+  [0x002E] get_field                instance    ; stack -1 +1
+  [0x0033] get_field2               GetUIEvent    ; stack -1 +2
+  [0x0038] call_method              nargs=0    ; stack -2 +1
+  [0x003B] put_loc1                    ; stack -1 +0
+  [0x003C] get_loc_check            1    ; stack -0 +1
+  [0x003F] get_arg1                    ; stack -0 +1
+  [0x0040] put_field                m_customizedParams    ; stack -2 +0
+  [0x0045] get_loc_check            0    ; stack -0 +1
+  [0x0048] get_field2               DispatchUIEvent    ; stack -1 +2
+  [0x004D] get_arg0                    ; stack -0 +1
+  [0x004E] get_loc_check            1    ; stack -0 +1
+  [0x0051] call_method              nargs=2    ; stack -2 +1
+  [0x0054] drop                        ; stack -1 +0
+  [0x0055] return_undef                ; stack -0 +0
+  [0x0056] get_var                  N    ; stack -0 +1
+  [0x005B] get_field                CUIEventManager    ; stack -1 +1
+  [0x0060] get_field                instance    ; stack -1 +1
+  [0x0065] get_field2               DispatchUIEvent    ; stack -1 +2
+  [0x006A] get_arg0                    ; stack -0 +1
+  [0x006B] get_arg1                    ; stack -0 +1
+  [0x006C] call_method              nargs=2    ; stack -2 +1
+  [0x006F] drop                        ; stack -1 +0
+  [0x0070] return_undef                ; stack -0 +0
+  ; ===== End Function #19 =====
+
+
+  ; ===== Function #20: function <eval> =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=8  cpool=19  bytecode_len=201  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=43
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] MainApp              scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ; ----- Closure Vars (8) -----
+  ;   [ 0] AppManager           var_idx=0 kind=0 const
+  ;   [ 1] PuertsLogicManager   var_idx=1 kind=0 const
+  ;   [ 2] PuertsSystemManager  var_idx=2 kind=0 const
+  ;   [ 3] BaseApp              var_idx=3 kind=0 const
+  ;   [ 4] PuertsUIEventManager var_idx=4 kind=0 const
+  ;   [ 5] GameStateCtrl        var_idx=5 kind=0 const
+  ;   [ 6] MainApp              var_idx=0 kind=0 local 
+  ;   [ 7] appInstance          var_idx=1 kind=0 local const
+  ; ----- Constant Pool (19 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ;   c[6] _function_7
+  ;   c[7] _function_8
+  ;   c[8] _function_9
+  ;   c[9] _function_10
+  ;   c[10] _function_11
+  ;   c[11] _function_12
+  ;   c[12] _function_13
+  ;   c[13] _function_14
+  ;   c[14] _function_15
+  ;   c[15] _function_16
+  ;   c[16] _function_17
+  ;   c[17] _function_18
+  ;   c[18] _function_19
+  ; ----- Bytecode (201 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_var_ref_check        3    ; stack -0 +1
+  [0x000A] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000D] push_const8              c[0]    ; stack -0 +1
+  [0x000F] define_class             MainApp 1    ; stack -2 +2
+  [0x0015] fclosure8                c[1]    ; stack -0 +1
+  [0x0017] define_method            GetGameInitTaskSeq 0    ; stack -2 +1
+  [0x001D] fclosure8                c[2]    ; stack -0 +1
+  [0x001F] define_method            IsGameInitTaskDone 0    ; stack -2 +1
+  [0x0025] fclosure8                c[3]    ; stack -0 +1
+  [0x0027] define_method            GetGameLogicStartTaskSeq 0    ; stack -2 +1
+  [0x002D] fclosure8                c[4]    ; stack -0 +1
+  [0x002F] define_method            IsGameLogicStartTaskDone 0    ; stack -2 +1
+  [0x0035] fclosure8                c[5]    ; stack -0 +1
+  [0x0037] define_method            IsIngame 0    ; stack -2 +1
+  [0x003D] fclosure8                c[6]    ; stack -0 +1
+  [0x003F] define_method            GetSystem 0    ; stack -2 +1
+  [0x0045] fclosure8                c[7]    ; stack -0 +1
+  [0x0047] define_method            RegistSystem 0    ; stack -2 +1
+  [0x004D] fclosure8                c[8]    ; stack -0 +1
+  [0x004F] define_method            UnRegistSystem 0    ; stack -2 +1
+  [0x0055] fclosure8                c[9]    ; stack -0 +1
+  [0x0057] define_method            StartLogic 0    ; stack -2 +1
+  [0x005D] fclosure8                c[10]    ; stack -0 +1
+  [0x005F] define_method            StopLogic 0    ; stack -2 +1
+  [0x0065] fclosure8                c[11]    ; stack -0 +1
+  [0x0067] define_method            GetLogic 0    ; stack -2 +1
+  [0x006D] fclosure8                c[12]    ; stack -0 +1
+  [0x006F] define_method            Init 0    ; stack -2 +1
+  [0x0075] fclosure8                c[13]    ; stack -0 +1
+  [0x0077] define_method            UnInit 0    ; stack -2 +1
+  [0x007D] fclosure8                c[14]    ; stack -0 +1
+  [0x007F] define_method            GetManager 0    ; stack -2 +1
+  [0x0085] fclosure8                c[15]    ; stack -0 +1
+  [0x0087] define_method            AddUIEventListener 0    ; stack -2 +1
+  [0x008D] fclosure8                c[16]    ; stack -0 +1
+  [0x008F] define_method            RemoveUIEventListener 0    ; stack -2 +1
+  [0x0095] fclosure8                c[17]    ; stack -0 +1
+  [0x0097] define_method            DispatchUIEvent_NoParam 0    ; stack -2 +1
+  [0x009D] fclosure8                c[18]    ; stack -0 +1
+  [0x009F] define_method            DispatchUIEvent 0    ; stack -2 +1
+  [0x00A5] undefined                   ; stack -0 +1
+  [0x00A6] put_loc1                    ; stack -1 +0
+  [0x00A7] drop                        ; stack -1 +0
+  [0x00A8] set_loc0                    ; stack -1 +1
+  [0x00A9] close_loc                1    ; stack -0 +0
+  [0x00AC] put_var_ref              6    ; stack -1 +0
+  [0x00AF] get_var_ref_check        0    ; stack -0 +1
+  [0x00B2] get_field2               GetInstance    ; stack -1 +2
+  [0x00B7] call_method              nargs=0    ; stack -2 +1
+  [0x00BA] get_field2               RegisteApp    ; stack -1 +2
+  [0x00BF] get_var_ref_check        6    ; stack -0 +1
+  [0x00C2] call_method              nargs=1    ; stack -2 +1
+  [0x00C5] put_var_ref              7    ; stack -1 +0
+  [0x00C8] return_undef                ; stack -0 +0
+  ; ===== End Function #20 =====
+

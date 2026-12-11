@@ -1,0 +1,173 @@
+{
+  "methods": [
+    {
+      "resolved": true,
+      "metadata_method_index": 189559,
+      "token": "0x6000fee",
+      "owner": "System.Object",
+      "name": "GetHashCode",
+      "return_type": "System.Int32",
+      "parameters": [],
+      "parameter_names": [],
+      "is_static": false,
+      "flags": "0x1c6",
+      "return_type_index": 45660,
+      "generic_arguments": [],
+      "signature": "System.Int32 System.Object::GetHashCode()"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 197819,
+      "token": "0x6003032",
+      "owner": "System.Collections.Generic.Dictionary`2<System.Int32,System.UInt64>",
+      "name": "TryGetValue",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.Int32",
+        "System.UInt64&"
+      ],
+      "parameter_names": [
+        "key",
+        "value"
+      ],
+      "is_static": false,
+      "flags": "0x1e6",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean System.Collections.Generic.Dictionary`2<System.Int32,System.UInt64>::TryGetValue(System.Int32, System.UInt64&)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 246601,
+      "token": "0x60002f2",
+      "owner": "ResCore.DLC.DLCDownloaderMgrImp",
+      "name": "IsDLCItemNeedDownload",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "ResCore.DLC.DLCItem",
+        "System.UInt64"
+      ],
+      "parameter_names": [
+        "item",
+        "savedCRC"
+      ],
+      "is_static": false,
+      "flags": "0x81",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean ResCore.DLC.DLCDownloaderMgrImp::IsDLCItemNeedDownload(ResCore.DLC.DLCItem, System.UInt64)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 244527,
+      "token": "0x6000b70",
+      "owner": "System.Collections.Generic.HashSet`1<System.String>",
+      "name": "Contains",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "item"
+      ],
+      "is_static": false,
+      "flags": "0x1e6",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean System.Collections.Generic.HashSet`1<System.String>::Contains(System.String)"
+    },
+    {
+      "resolved": true,
+      "metadata_method_index": 246724,
+      "token": "0x600036d",
+      "owner": "ResCore.DLC.DLCFileDownloadSession",
+      "name": "IsFileExistInServer",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "System.String"
+      ],
+      "parameter_names": [
+        "filepath"
+      ],
+      "is_static": false,
+      "flags": "0x86",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean ResCore.DLC.DLCFileDownloadSession::IsFileExistInServer(System.String)"
+    }
+  ],
+  "hooks": [
+    {
+      "vm": 0,
+      "resolved": true,
+      "metadata_method_index": 246540,
+      "token": "0x60002b5",
+      "owner": "ResCore.DLC.DLCDownloaderMgrImp",
+      "name": "IsDLCItemDownloadedWithoutSideEffect",
+      "return_type": "System.Boolean",
+      "parameters": [
+        "ResCore.DLC.DLCItem"
+      ],
+      "parameter_names": [
+        "item"
+      ],
+      "is_static": false,
+      "flags": "0x81",
+      "return_type_index": 29575,
+      "generic_arguments": [],
+      "signature": "System.Boolean ResCore.DLC.DLCDownloaderMgrImp::IsDLCItemDownloadedWithoutSideEffect(ResCore.DLC.DLCItem)"
+    }
+  ],
+  "fields": [
+    {
+      "resolved": true,
+      "owner": "ResCore.DLC.DLCItem",
+      "name": "ResPath",
+      "field_type": "System.String",
+      "metadata_field_index": 308088,
+      "token": "0x40002ba",
+      "is_static": false,
+      "signature": "System.String ResCore.DLC.DLCItem::ResPath"
+    },
+    {
+      "resolved": true,
+      "owner": "ResCore.DLC.DLCDownloaderMgrImp",
+      "name": "_DLCdownloadSession",
+      "field_type": "ResCore.DLC.DLCFileDownloadSession",
+      "metadata_field_index": 307964,
+      "token": "0x400023e",
+      "is_static": false,
+      "signature": "ResCore.DLC.DLCFileDownloadSession ResCore.DLC.DLCDownloaderMgrImp::_DLCdownloadSession"
+    },
+    {
+      "resolved": true,
+      "owner": "ResCore.DLC.DLCDownloaderMgrImp",
+      "name": "_downloadedFiles",
+      "field_type": "System.Collections.Generic.Dictionary`2<System.Int32,System.UInt64>",
+      "metadata_field_index": 307959,
+      "token": "0x4000239",
+      "is_static": false,
+      "signature": "System.Collections.Generic.Dictionary`2<System.Int32,System.UInt64> ResCore.DLC.DLCDownloaderMgrImp::_downloadedFiles"
+    },
+    {
+      "resolved": true,
+      "owner": "ResCore.DLC.DLCDownloaderMgrImp",
+      "name": "optimizeRecordResCrc",
+      "field_type": "System.Boolean",
+      "metadata_field_index": 307958,
+      "token": "0x4000238",
+      "is_static": false,
+      "signature": "System.Boolean ResCore.DLC.DLCDownloaderMgrImp::optimizeRecordResCrc"
+    },
+    {
+      "resolved": true,
+      "owner": "ResCore.DLC.DLCDownloaderMgrImp",
+      "name": "_delayCRCCheckPath",
+      "field_type": "System.Collections.Generic.HashSet`1<System.String>",
+      "metadata_field_index": 307960,
+      "token": "0x400023a",
+      "is_static": false,
+      "signature": "System.Collections.Generic.HashSet`1<System.String> ResCore.DLC.DLCDownloaderMgrImp::_delayCRCCheckPath"
+    }
+  ]
+}

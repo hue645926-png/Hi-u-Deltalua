@@ -1,0 +1,29 @@
+# HeroSkin_4 · VM 9 · tên vai trò tổng hợp: BytesToLowerHex
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00009
+
+L00000:
+    StackSpace     locals=1 stack=3
+L00001:
+    Ldarg          0
+L00002:
+    CallExtern     E0031 argc=1  # System.String System.BitConverter::ToString(System.Byte[])
+L00003:
+    Ldstr          S00010  # "-"
+L00004:
+    Ldstr          S00004  # ""
+L00005:
+    CallExtern     E0032 argc=3  # System.String System.String::Replace(System.String, System.String)
+L00006:
+    CallExtern     E0033 argc=1  # System.String System.String::ToLowerInvariant()
+L00007:
+    Stloc          0
+L00008:
+    Br             L00009
+L00009:
+    Ldloc          0
+L00010:
+    Ret            1
+L00011:
+.end

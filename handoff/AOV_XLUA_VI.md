@@ -1,0 +1,57 @@
+# Nhánh Liên Quân XLua riêng
+
+Module server: `src/aov_xlua.mjs`. Client được lưu tại `clients/aov_xlua/`.
+
+| Phần | Liên Quân | Delta Force hiện có |
+|---|---|---|
+| Runtime | XLua + IFix, iOS arm64 build 1.64.1.1810130 | UE/Slua |
+| API login | `/api/aov/v1/auth/{install,challenge,login,refresh}` | `/api/auth/*` |
+| ABI | `aov-xlua-5013-v1` | `dfm-lua53-v1` |
+| HTTP | GET + header base64url JSON cho WebRequest gốc | POST JSON |
+| ID cài đặt | `AOV1_` + 43 ký tự | ID cũ giữ nguyên |
+| Runtime menu | Tài nguyên `.5013` của LQ | Channel/menu compiler hiện có |
+
+Kho key, giới hạn thiết bị, thời hạn, chữ ký RS256, nonce và thu hồi dùng chung core policy. AOV từ chối channel/release DFM, nhận Unity device source riêng và kiểm tra claim `game`/`client_abi`. Không import schema/backup, không đổi secret, signing key hoặc stable channel.
+
+Server không thực thi XLua của game. Adapter engine chạy trong client; module server cung cấp giao thức và kiểm tra đúng runtime. Không nạp bytecode/menu của DFM vào LQ.
+
+## Client
+
+Transport mới không đọc `_G` qua `LuaEnv.DoString`, không trả function/object array từ Lua và không gọi `LuaFunction.Call`. Input là chuỗi qua handler chat đã chặn trước đường gửi game; request/async/stream nằm trong một virtual static slot IFix. Output là chuỗi Lua được escape bằng helper gốc. Key/token không ghi vào PlayerPrefs; PlayerPrefs chỉ giữ mã trace/loại exception.
+
+Native GET dùng WebRequest/Headers/BeginGetResponse gốc, polling IAsyncResult và đọc stream bất đồng bộ. Header `X-Resource-Manifest-Context` chứa base64url của JSON, không đưa key lên URL. Base64 chỉ là encoding; kết nối vẫn phải HTTPS. Bản client kiểm thử HTTP loopback có cờ `test_only` và không được xuất thành gói production.
+
+## Kiểm tra
+
+```sh
+npm ci
+node --test tests/aov-xlua.test.mjs tests/api.test.mjs tests/device-api.test.mjs
+LUA=/path/to/lua53 LUAC=/path/to/luac53 npm test
+python3 clients/aov_xlua/auth/local_integration.py --server-root "$PWD"
+```
+
+Toàn dự án server: 69/69 pass. Client: 23 auth/native/GUI + 18 baseline + 14 codec pass. Tích hợp Worker/D1 cục bộ qua HTTP thật đi hết login, RS256, đổi key, refresh và thu hồi; output IFix chạy bằng Lua thật. Native C#/IFix vẫn được mô hình hóa/diễn giải, chưa chạy trên iPad.
+
+## Triển khai đúng Worker hiện có
+
+```sh
+node handoff/prepare-production-local.mjs
+npx wrangler login --device --browser=false --scopes account:read user:read workers:write workers_scripts:write
+npx wrangler whoami
+npx wrangler deploy --dry-run --config .state/production/wrangler.json
+npx wrangler deploy --config .state/production/wrangler.json
+```
+
+Không chạy `scripts/deploy.mjs` first-time; không tạo lại secret/D1. Kiểm tra tài khoản có account ID trong config trước deploy. Dry-run đã build thành công module mới; deployment chỉ được coi xong khi config API và smoke production mới qua.
+
+Sau deploy:
+
+```sh
+python3 clients/aov_xlua/auth/smoke_aov.py \
+  --owner-backup owner-backup/NVHMOD_OWNER_PRIVATE_HANDOFF.zip \
+  --lua /path/to/lua53
+```
+
+Smoke kiểm tra `/api/aov/v1/config` trước mọi thay đổi admin, đăng ký release client tương ứng, dùng key test riêng, khóa key và logout. Không dùng key trong ảnh/điện thoại của chủ. Gói client v13 chỉ nên thử trên thiết bị sau khi module đã deploy và release được đăng ký; trước đó endpoint mới trả 404.
+
+Trạng thái triển khai xem báo cáo đi kèm; source/commit và dry-run không chứng minh đã deploy hoặc chạy game.

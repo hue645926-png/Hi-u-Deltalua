@@ -1,0 +1,210 @@
+# HeroSkin_1 · VM 12 · tên vai trò tổng hợp: PlayEnterLobbyAnim
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.CLobbySystem::PlayEnterLobbyAnim()
+.function M00012
+
+L00000:
+    StackSpace     locals=3 stack=9
+L00001:
+    Ldc_I4         26050
+L00002:
+    CallExtern     E0004 argc=1  # System.Boolean bq.TsHotfixCommonHelper::CheckNeedHot(System.Int32)
+L00003:
+    Brfalse        L00013
+L00004:
+    Ldc_I4         26050
+L00005:
+    Ldloca         1
+L00006:
+    Ldloca         2
+L00007:
+    Ldarg          0
+L00008:
+    CallExtern     E0048 argc=4  # System.Boolean bq.TsHotfixCommonHelper::TryExecuteHotUpdateUnsafe(System.Int32, System.Boolean&, System.Object&, System.Object)
+L00009:
+    Brfalse        L00013
+L00010:
+    Ldloc          1
+L00011:
+    Brfalse        L00013
+L00012:
+    Ret            0
+L00013:
+    Ldarg          0
+L00014:
+    Ldfld          F0055  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.CLobbySystem::m_LobbyForm
+L00015:
+    Ldnull         0
+L00016:
+    CallExtern     E0055 argc=2  # System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)
+L00017:
+    Brtrue         L00024
+L00018:
+    Ldarg          0
+L00019:
+    Ldfld          F0055  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.CLobbySystem::m_LobbyForm
+L00020:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00021:
+    Ldnull         0
+L00022:
+    CallExtern     E0055 argc=2  # System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)
+L00023:
+    Brfalse        L00032
+L00024:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00025:
+    Ldstr          S00047  # "[ghostban LobbySystem] PlayEnterLobbyAnim m_LobbyForm == null, return"
+L00026:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00027:
+    Pop            0
+L00028:
+    Ldarg          0
+L00029:
+    Ldc_I4         1
+L00030:
+    Stfld          F0056  # System.Boolean Assets.Scripts.GameSystem.CLobbySystem::bAlradyPlay
+L00031:
+    Ret            0
+L00032:
+    Ldarg          0
+L00033:
+    Ldfld          F0055  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.CLobbySystem::m_LobbyForm
+L00034:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00035:
+    Ldstr          S00048  # "RefreshUI"
+L00036:
+    CallExtern     E0100 argc=2  # UnityEngine.GameObject Utility::FindChild(UnityEngine.GameObject, System.String)
+L00037:
+    Stloc          0
+L00038:
+    Ldloc          0
+L00039:
+    Ldnull         0
+L00040:
+    CallExtern     E0055 argc=2  # System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)
+L00041:
+    Brfalse        L00046
+L00042:
+    Ldarg          0
+L00043:
+    Ldc_I4         1
+L00044:
+    Stfld          F0056  # System.Boolean Assets.Scripts.GameSystem.CLobbySystem::bAlradyPlay
+L00045:
+    Ret            0
+L00046:
+    Ldarg          0
+L00047:
+    CallExtern     E0101 argc=1  # System.Boolean Assets.Scripts.GameSystem.CLobbySystem::IsPlayEnterLobbyAnim()
+L00048:
+    Ldarg          0
+L00049:
+    CallExtern     E0102 argc=1  # System.Void Assets.Scripts.GameSystem.CLobbySystem::SetUI50LobbyAnimGuideLable()
+L00050:
+    Brtrue         L00066
+L00051:
+    Ldloc          0
+L00052:
+    Ldnull         0
+L00053:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00054:
+    Brfalse        L00058
+L00055:
+    Ldloc          0
+L00056:
+    Ldc_I4         0
+L00057:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00058:
+    Ldarg          0
+L00059:
+    Ldc_I4         1
+L00060:
+    Stfld          F0056  # System.Boolean Assets.Scripts.GameSystem.CLobbySystem::bAlradyPlay
+L00061:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00062:
+    Ldstr          S00049  # "[ghostban LobbySystem] PlayEnterLobbyAnim PlayEnterLobbyAnim() Go == false"
+L00063:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00064:
+    Pop            0
+L00065:
+    Ret            0
+L00066:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00067:
+    Ldstr          S00050  # "[ghostban LobbySystem] PlayEnterLobbyAnim PlayEnterLobbyAnim() Success"
+L00068:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00069:
+    Pop            0
+L00070:
+    Ldloc          0
+L00071:
+    Ldnull         0
+L00072:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00073:
+    Brfalse        L00077
+L00074:
+    Ldloc          0
+L00075:
+    Ldc_I4         1
+L00076:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00077:
+    CallExtern     E0103 argc=0  # Assets.Scripts.GameLogic.TLogReport.TLogReportMgr Singleton`1<Assets.Scripts.GameLogic.TLogReport.TLogReportMgr>::get_instance()
+L00078:
+    Ldc_I4         5250
+L00079:
+    Ldc_I4         0
+L00080:
+    Ldc_I4         0
+L00081:
+    Ldc_I4         0
+L00082:
+    Ldstr          S00030  # ""
+L00083:
+    Ldstr          S00030  # ""
+L00084:
+    Ldstr          S00030  # ""
+L00085:
+    Ldstr          S00030  # ""
+L00086:
+    CallExtern     E0082 argc=9  # System.Void Assets.Scripts.GameLogic.TLogReport.TLogReportMgr::ReportCustomEvent(Assets.Scripts.GameLogic.TLogReport.TLogReportMgr+TLOG_CLIENT_CUSTOM_EVENT_ID, System.UInt32, System.UInt32, System.UInt32, System.String, System.String, System.String, System.String)
+L00087:
+    Ldarg          0
+L00088:
+    Ldc_I4         1
+L00089:
+    CallExtern     E0104 argc=2  # System.Void Assets.Scripts.GameSystem.CLobbySystem::SetEnterLobbyAnimState(System.Boolean)
+L00090:
+    CallExtern     E0105 argc=0  # Assets.Scripts.GameSystem.CLobbySystem Singleton`1<Assets.Scripts.GameSystem.CLobbySystem>::GetInstance()
+L00091:
+    Ldfld          F0057  # UnityEngine.Coroutine Assets.Scripts.GameSystem.CLobbySystem::EnterLobbyAnimCoroutine
+L00092:
+    Brtrue         L00100
+L00093:
+    CallExtern     E0106 argc=0  # Assets.Scripts.GameSystem.CLobbySystem Singleton`1<Assets.Scripts.GameSystem.CLobbySystem>::GetInstance()
+L00094:
+    CallExtern     E0107 argc=0  # Assets.Scripts.Framework.GameFramework MonoSingleton`1<Assets.Scripts.Framework.GameFramework>::get_instance()
+L00095:
+    Ldarg          0
+L00096:
+    Ldc_R4         bits=0x40c00000  # Giá trị float: 6.0
+L00097:
+    CallExtern     E0108 argc=2  # System.Collections.IEnumerator Assets.Scripts.GameSystem.CLobbySystem::EnterLobbyAnimFinish(System.Single)
+L00098:
+    CallExtern     E0109 argc=2  # UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+L00099:
+    Stfld          F0057  # UnityEngine.Coroutine Assets.Scripts.GameSystem.CLobbySystem::EnterLobbyAnimCoroutine
+L00100:
+    Ret            0
+L00101:
+.end

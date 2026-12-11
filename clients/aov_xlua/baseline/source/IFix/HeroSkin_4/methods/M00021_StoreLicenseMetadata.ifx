@@ -1,0 +1,282 @@
+# HeroSkin_4 · VM 21 · tên vai trò tổng hợp: StoreLicenseMetadata
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00021
+
+.handler kind=0 type=T0014 try=L00009:L00133 body=L00133:L00136
+L00000:
+    StackSpace     locals=8 stack=4
+L00001:
+    Ldarg          0
+L00002:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00003:
+    Ldc_I4         0
+L00004:
+    Ceq            0
+L00005:
+    Stloc          7
+L00006:
+    Ldloc          7
+L00007:
+    Brtrue         L00009
+L00008:
+    Br             L00136
+L00009:
+    Ldstr          S00040  # "\""
+L00010:
+    Ldstr          S00041  # "d5330cbc4e074697170bafac39d9aad24da5" · XOR giải ra: "세션자격토큰"
+L00011:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00012:
+    Ldstr          S00042  # "\":"
+L00013:
+    CallExtern     E0045 argc=3  # System.String System.String::Concat(System.String, System.String, System.String)
+L00014:
+    Stloc          0
+L00015:
+    Ldarg          0
+L00016:
+    Ldloc          0
+L00017:
+    Ldc_I4         4
+L00018:
+    CallExtern     E0080 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00019:
+    Stloc          1
+L00020:
+    Ldloc          1
+L00021:
+    Ldc_I4         0
+L00022:
+    Clt            0
+L00023:
+    Stloc          7
+L00024:
+    Ldloc          7
+L00025:
+    Brtrue         L00064
+L00026:
+    Ldarg          0
+L00027:
+    Ldc_I4         34
+L00028:
+    Ldloc          1
+L00029:
+    Ldloc          0
+L00030:
+    CallExtern     E0010 argc=1  # System.Int32 System.String::get_Length()
+L00031:
+    Add            0
+L00032:
+    CallExtern     E0081 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00033:
+    Stloc          2
+L00034:
+    Ldloc          2
+L00035:
+    Ldc_I4         0
+L00036:
+    Clt            0
+L00037:
+    Stloc          7
+L00038:
+    Ldloc          7
+L00039:
+    Brtrue         L00064
+L00040:
+    Ldloc          2
+L00041:
+    Stloc          3
+L00042:
+    Ldarg          0
+L00043:
+    Ldloca         3
+L00044:
+    Call           M00022 argc=2  # ReadJsonQuotedString
+L00045:
+    Stloc          4
+L00046:
+    Ldloc          4
+L00047:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00048:
+    Brtrue         L00057
+L00049:
+    Ldloc          4
+L00050:
+    Ldstr          S00008  # "74e3fb1b94" · XOR giải ra: "MTOK_"
+L00051:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00052:
+    Ldc_I4         4
+L00053:
+    CallExtern     E0027 argc=3  # System.Boolean System.String::StartsWith(System.String, System.StringComparison)
+L00054:
+    Ldc_I4         0
+L00055:
+    Ceq            0
+L00056:
+    Br             L00058
+L00057:
+    Ldc_I4         1
+L00058:
+    Stloc          7
+L00059:
+    Ldloc          7
+L00060:
+    Brtrue         L00064
+L00061:
+    Ldloc          4
+L00062:
+    Ldarg          1
+L00063:
+    Call           M00023 argc=2  # SaveCredential
+L00064:
+    Ldarg          0
+L00065:
+    Ldstr          S00043  # "\"렌더링파이프라인.전장유닛외형.활성화\":0"
+L00066:
+    Ldc_I4         4
+L00067:
+    CallExtern     E0080 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00068:
+    Ldc_I4         0
+L00069:
+    Clt            0
+L00070:
+    Stloc          7
+L00071:
+    Ldloc          7
+L00072:
+    Brtrue         L00076
+L00073:
+    Ldstr          S00044  # "d21738bb460b41ae060c918938c2bed258916b62bb05105c35d303124eb99539a5175fdb507333b16a79882b39c78ed352b96c5f8605174df18f31" · XOR giải ra: "렌더링파이프라인.전장유닛외형.현재적용값"
+L00074:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00075:
+    CallExtern     E0085 argc=1  # System.Void UnityEngine.PlayerPrefs::DeleteKey(System.String)
+L00076:
+    Ldarg          0
+L00077:
+    Ldstr          S00045  # "\"카메라투영행렬.시야거리배율.활성화\":0"
+L00078:
+    Ldc_I4         4
+L00079:
+    CallExtern     E0080 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00080:
+    Ldc_I4         0
+L00081:
+    Clt            0
+L00082:
+    Stloc          7
+L00083:
+    Ldloc          7
+L00084:
+    Brtrue         L00088
+L00085:
+    Ldstr          S00046  # "d50e00bb620b41943b0c95a938c78bd25a9c6b5fabc7616f87d3362a4896803e9f1b5fe07b7336a1a90bae8138d792" · XOR giải ra: "카메라투영행렬.시야거리배율.계수"
+L00086:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00087:
+    Call           M00024 argc=1  # ClearPreferenceLock
+L00088:
+    Ldarg          0
+L00089:
+    Ldstr          S00049  # "\"구성매개변수매핑\":"
+L00090:
+    Ldc_I4         4
+L00091:
+    CallExtern     E0080 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00092:
+    Stloc          5
+L00093:
+    Ldloc          5
+L00094:
+    Ldc_I4         0
+L00095:
+    Clt            0
+L00096:
+    Ldc_I4         0
+L00097:
+    Ceq            0
+L00098:
+    Stloc          7
+L00099:
+    Ldloc          7
+L00100:
+    Brtrue         L00106
+L00101:
+    Ldarg          0
+L00102:
+    Ldstr          S00050  # "\"_prefs\":"
+L00103:
+    Ldc_I4         4
+L00104:
+    CallExtern     E0080 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00105:
+    Stloc          5
+L00106:
+    Ldloc          5
+L00107:
+    Ldc_I4         0
+L00108:
+    Clt            0
+L00109:
+    Stloc          7
+L00110:
+    Ldloc          7
+L00111:
+    Brtrue         L00130
+L00112:
+    Ldarg          0
+L00113:
+    Ldc_I4         123
+L00114:
+    Ldloc          5
+L00115:
+    Ldc_I4         3
+L00116:
+    Add            0
+L00117:
+    CallExtern     E0081 argc=3  # System.Int32 System.String::IndexOf(System.Char, System.Int32)
+L00118:
+    Stloc          6
+L00119:
+    Ldloc          6
+L00120:
+    Ldc_I4         0
+L00121:
+    Clt            0
+L00122:
+    Stloc          7
+L00123:
+    Ldloc          7
+L00124:
+    Brtrue         L00130
+L00125:
+    Ldarg          0
+L00126:
+    Ldloc          6
+L00127:
+    Ldc_I4         1
+L00128:
+    Add            0
+L00129:
+    Call           M00025 argc=2  # ApplyPreferenceObject
+L00130:
+    CallExtern     E0084 argc=0  # System.Void UnityEngine.PlayerPrefs::Save()
+L00131:
+    Br             L00136
+L00132:
+    Nop            0
+L00133:
+    Pop            0
+L00134:
+    Br             L00136
+L00135:
+    Nop            0
+L00136:
+    Ret            0
+L00137:
+.end

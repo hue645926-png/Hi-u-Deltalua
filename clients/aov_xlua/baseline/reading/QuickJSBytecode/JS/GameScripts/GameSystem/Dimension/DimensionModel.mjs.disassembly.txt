@@ -1,0 +1,174 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/Dimension/DimensionModel.mjs.qjbc
+; Size: 591 bytes (591 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Exports:
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=35  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=2  pc2line_len=4
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] DimensionModel       var_idx=0 kind=0 local const
+  ; ----- Bytecode (35 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] get_field                Instance    ; stack -1 +1
+  [0x0008] lnot                        ; stack -1 +1
+  [0x0009] if_false8                -> 0x001A    ; stack -1 +0
+  [0x000B] get_var_ref_check        0    ; stack -0 +1
+  [0x000E] get_var_ref_check        0    ; stack -0 +1
+  [0x0011] dup                         ; stack -1 +2
+  [0x0012] call_constructor         nargs=0    ; stack -2 +1
+  [0x0015] put_field                Instance    ; stack -2 +0
+  [0x001A] get_var_ref_check        0    ; stack -0 +1
+  [0x001D] get_field                Instance    ; stack -1 +1
+  [0x0022] return                      ; stack -1 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=2  vars=6  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=126  locals=8
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=9  pc2line_len=9
+  ; ----- Locals / Args (8) -----
+  ;   [ 0] key                  scope=0 next=0 kind=0 
+  ;   [ 1] maxCount             scope=0 next=0 kind=0 
+  ;   [ 2] key                  scope=1 next=-2 kind=0 lexical 
+  ;   [ 3] maxCount             scope=1 next=0 kind=0 lexical 
+  ;   [ 4] ruleTexts            scope=2 next=-1 kind=0 const lexical 
+  ;   [ 5] i                    scope=3 next=2 kind=0 lexical 
+  ;   [ 6] ruleKey              scope=4 next=3 kind=0 const lexical 
+  ;   [ 7] ruleText             scope=4 next=4 kind=0 const lexical 
+  ; ----- Bytecode (126 bytes) -----
+  [0x0000] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0003] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0006] get_arg0                    ; stack -0 +1
+  [0x0007] put_loc0                    ; stack -1 +0
+  [0x0008] get_arg1                    ; stack -0 +1
+  [0x0009] dup                         ; stack -1 +2
+  [0x000A] is_undefined                ; stack -1 +1
+  [0x000B] if_false8                -> 0x0010    ; stack -1 +0
+  [0x000D] drop                        ; stack -1 +0
+  [0x000E] push_5                      ; stack -0 +1
+  [0x000F] set_arg1                    ; stack -1 +1
+  [0x0010] put_loc1                    ; stack -1 +0
+  [0x0011] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0014] array_from               nargs=0    ; stack -0 +1
+  [0x0017] put_loc2                    ; stack -1 +0
+  [0x0018] set_loc_uninitialized    3    ; stack -0 +0
+  [0x001B] push_1                      ; stack -0 +1
+  [0x001C] put_loc3                    ; stack -1 +0
+  [0x001D] get_loc_check            3    ; stack -0 +1
+  [0x0020] get_arg1                    ; stack -0 +1
+  [0x0021] lte                         ; stack -2 +1
+  [0x0022] if_false8                -> 0x007A    ; stack -1 +0
+  [0x0024] set_loc_uninitialized    5    ; stack -0 +0
+  [0x0027] set_loc_uninitialized    4    ; stack -0 +0
+  [0x002A] push_empty_string           ; stack -0 +1
+  [0x002B] get_field2               concat    ; stack -1 +2
+  [0x0030] get_arg0                    ; stack -0 +1
+  [0x0031] get_loc_check            3    ; stack -0 +1
+  [0x0034] call_method              nargs=2    ; stack -2 +1
+  [0x0037] put_loc8                 4    ; stack -1 +0
+  [0x0039] get_var                  N    ; stack -0 +1
+  [0x003E] get_field                CTextManager    ; stack -1 +1
+  [0x0043] get_field2               GetInstance    ; stack -1 +2
+  [0x0048] call_method              nargs=0    ; stack -2 +1
+  [0x004B] get_field2               GetText    ; stack -1 +2
+  [0x0050] get_loc_check            4    ; stack -0 +1
+  [0x0053] call_method              nargs=1    ; stack -2 +1
+  [0x0056] put_loc8                 5    ; stack -1 +0
+  [0x0058] get_loc_check            5    ; stack -0 +1
+  [0x005B] get_loc_check            4    ; stack -0 +1
+  [0x005E] strict_neq                  ; stack -2 +1
+  [0x005F] if_false8                -> 0x0070    ; stack -1 +0
+  [0x0061] get_loc_check            2    ; stack -0 +1
+  [0x0064] get_field2               push    ; stack -1 +2
+  [0x0069] get_loc_check            5    ; stack -0 +1
+  [0x006C] call_method              nargs=1    ; stack -2 +1
+  [0x006F] drop                        ; stack -1 +0
+  [0x0070] get_loc_check            3    ; stack -0 +1
+  [0x0073] post_inc                    ; stack -1 +2
+  [0x0074] put_loc_check            3    ; stack -1 +0
+  [0x0077] drop                        ; stack -1 +0
+  [0x0078] goto8                    -> 0x001D    ; stack -0 +0
+  [0x007A] get_loc_check            2    ; stack -0 +1
+  [0x007D] return                      ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=15  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=21  pc2line_len=1
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (15 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] return_undef                ; stack -0 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function <eval> =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=1  cpool=3  bytecode_len=51  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=12
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] DimensionModel       scope=2 next=-1 kind=0 const lexical captured
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] DimensionModel       var_idx=0 kind=0 local 
+  ; ----- Constant Pool (3 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ; ----- Bytecode (51 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] undefined                   ; stack -0 +1
+  [0x0008] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000B] push_const8              c[2]    ; stack -0 +1
+  [0x000D] define_class             DimensionModel 0    ; stack -2 +2
+  [0x0013] swap                        ; stack -2 +2
+  [0x0014] fclosure8                c[0]    ; stack -0 +1
+  [0x0016] define_method            GetInstance 0    ; stack -2 +1
+  [0x001C] swap                        ; stack -2 +2
+  [0x001D] swap                        ; stack -2 +2
+  [0x001E] fclosure8                c[1]    ; stack -0 +1
+  [0x0020] define_method            GetLocalRules 0    ; stack -2 +1
+  [0x0026] swap                        ; stack -2 +2
+  [0x0027] undefined                   ; stack -0 +1
+  [0x0028] put_loc1                    ; stack -1 +0
+  [0x0029] drop                        ; stack -1 +0
+  [0x002A] set_loc0                    ; stack -1 +1
+  [0x002B] close_loc                1    ; stack -0 +0
+  [0x002E] close_loc                0    ; stack -0 +0
+  [0x0031] put_var_ref0                ; stack -1 +0
+  [0x0032] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+

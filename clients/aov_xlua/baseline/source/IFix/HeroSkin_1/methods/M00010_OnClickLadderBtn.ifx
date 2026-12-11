@@ -1,0 +1,328 @@
+# HeroSkin_1 · VM 10 · tên vai trò tổng hợp: OnClickLadderBtn
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.CLobbySystem::OnClickLadderBtn(Assets.Scripts.UI.OLDSYS_CUIEvent)
+.function M00010
+
+L00000:
+    StackSpace     locals=9 stack=17
+L00001:
+    Ldc_I4         15317
+L00002:
+    CallExtern     E0004 argc=1  # System.Boolean bq.TsHotfixCommonHelper::CheckNeedHot(System.Int32)
+L00003:
+    Brfalse        L00026
+L00004:
+    Ldc_I4         15317
+L00005:
+    Ldloca         0
+L00006:
+    Ldloca         1
+L00007:
+    Ldarg          0
+L00008:
+    Ldstr          S00003  # "o"
+L00009:
+    Ldarg          1
+L00010:
+    Ldnull         0
+L00011:
+    Ldnull         0
+L00012:
+    Ldnull         0
+L00013:
+    Ldnull         0
+L00014:
+    Ldnull         0
+L00015:
+    Ldnull         0
+L00016:
+    Ldnull         0
+L00017:
+    Ldnull         0
+L00018:
+    Ldnull         0
+L00019:
+    Ldnull         0
+L00020:
+    Ldnull         0
+L00021:
+    CallExtern     E0014 argc=17  # System.Boolean bq.TsHotfixCommonHelper::TryExecuteHotUpdateUnsafe(System.Int32, System.Boolean&, System.Object&, System.Object, System.String, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object)
+L00022:
+    Brfalse        L00026
+L00023:
+    Ldloc          0
+L00024:
+    Brfalse        L00026
+L00025:
+    Ret            0
+L00026:
+    Ldstr          S00031  # "lobby.rank_entry.interaction_guard"
+L00027:
+    Ldc_I4         0
+L00028:
+    Ldc_I4         0
+L00029:
+    CallExtern     E0020 argc=3  # System.Boolean bq.ccs::get_settings_value_bool(System.String, System.Boolean, System.Boolean)
+L00030:
+    Brfalse        L00132
+L00031:
+    CallExtern     E0083 argc=0  # Assets.Scripts.UI.OLDSYS_CUIManager Singleton`1<Assets.Scripts.UI.OLDSYS_CUIManager>::GetInstance()
+L00032:
+    Dup            0
+L00033:
+    Ldsfld         F0052  # System.String Assets.Scripts.GameSystem.CLobbySystem::LOBBY_FORM_PATH
+L00034:
+    CallExtern     E0084 argc=2  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.UI.OLDSYS_CUIManager::GetForm(System.String)
+L00035:
+    Stloc          2
+L00036:
+    Dup            0
+L00037:
+    Ldsfld         F0053  # System.String Assets.Scripts.GameSystem.CLobbySystem::SYSENTRY_FORM_PATH
+L00038:
+    CallExtern     E0084 argc=2  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.UI.OLDSYS_CUIManager::GetForm(System.String)
+L00039:
+    Stloc          3
+L00040:
+    Ldsfld         F0006  # System.String Assets.Scripts.GameSystem.CLobbySystem::FRIENDRANK_FORM_PATH
+L00041:
+    CallExtern     E0084 argc=2  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.UI.OLDSYS_CUIManager::GetForm(System.String)
+L00042:
+    Stloc          4
+L00043:
+    Ldloc          2
+L00044:
+    Ldnull         0
+L00045:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00046:
+    Brfalse        L00053
+L00047:
+    Ldloc          2
+L00048:
+    CallExtern     E0017 argc=1  # System.Boolean Assets.Scripts.UI.UIForm::IsInFadeIn()
+L00049:
+    Brtrue         L00073
+L00050:
+    Ldloc          2
+L00051:
+    CallExtern     E0018 argc=1  # System.Boolean Assets.Scripts.UI.UIForm::IsInFadeOut()
+L00052:
+    Brtrue         L00073
+L00053:
+    Ldloc          3
+L00054:
+    Ldnull         0
+L00055:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00056:
+    Brfalse        L00063
+L00057:
+    Ldloc          3
+L00058:
+    CallExtern     E0017 argc=1  # System.Boolean Assets.Scripts.UI.UIForm::IsInFadeIn()
+L00059:
+    Brtrue         L00073
+L00060:
+    Ldloc          3
+L00061:
+    CallExtern     E0018 argc=1  # System.Boolean Assets.Scripts.UI.UIForm::IsInFadeOut()
+L00062:
+    Brtrue         L00073
+L00063:
+    Ldloc          4
+L00064:
+    Ldnull         0
+L00065:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00066:
+    Brfalse        L00078
+L00067:
+    Ldloc          4
+L00068:
+    CallExtern     E0017 argc=1  # System.Boolean Assets.Scripts.UI.UIForm::IsInFadeIn()
+L00069:
+    Brtrue         L00073
+L00070:
+    Ldloc          4
+L00071:
+    CallExtern     E0018 argc=1  # System.Boolean Assets.Scripts.UI.UIForm::IsInFadeOut()
+L00072:
+    Brfalse        L00078
+L00073:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00074:
+    Ldstr          S00032  # "[LobbyRankInteractionGuard] stage=click blocked=fade"
+L00075:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00076:
+    Pop            0
+L00077:
+    Ret            0
+L00078:
+    Ldc_I4         2
+L00079:
+    Newarr         T0004  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00080:
+    Dup            0
+L00081:
+    Ldc_I4         0
+L00082:
+    Ldstr          S00033  # "ch_lobby_menu"
+L00083:
+    Stelem_Ref     0
+L00084:
+    Dup            0
+L00085:
+    Ldc_I4         1
+L00086:
+    Ldstr          S00034  # "ch_lobby_friend_rank_expand"
+L00087:
+    Stelem_Ref     0
+L00088:
+    Stloc          5
+L00089:
+    Ldc_I4         0
+L00090:
+    Stloc          6
+L00091:
+    Br             L00127
+L00092:
+    Ldloc          5
+L00093:
+    Ldloc          6
+L00094:
+    Ldelem_Ref     0
+L00095:
+    Stloc          7
+L00096:
+    Ldloc          7
+L00097:
+    Ldloca         8
+L00098:
+    CallExtern     E0085 argc=2  # System.Boolean Assets.Scripts.UI.TimelineControlArbitrator::IsTargetOccupied(System.String, Assets.Scripts.UI.TimelineControlLease&)
+L00099:
+    Brfalse        L00112
+L00100:
+    Ldloc          8
+L00101:
+    Ldfld          F0054  # Assets.Scripts.UI.TimelineControlSource Assets.Scripts.UI.TimelineControlLease::source
+L00102:
+    Brfalse        L00107
+L00103:
+    Ldloc          8
+L00104:
+    Ldfld          F0054  # Assets.Scripts.UI.TimelineControlSource Assets.Scripts.UI.TimelineControlLease::source
+L00105:
+    Ldc_I4         1
+L00106:
+    Bne_Un         L00112
+L00107:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00108:
+    Ldstr          S00035  # "[LobbyRankInteractionGuard] stage=click blocked=lease"
+L00109:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00110:
+    Pop            0
+L00111:
+    Ret            0
+L00112:
+    Ldloc          7
+L00113:
+    CallExtern     E0086 argc=1  # System.Boolean Assets.Scripts.UI.CUITimelineChannelBase::IsChannelRegistered(System.String)
+L00114:
+    Brfalse        L00123
+L00115:
+    Ldloc          7
+L00116:
+    CallExtern     E0087 argc=1  # System.Boolean Assets.Scripts.UI.CUITimelineChannelBase::IsChannelPlayingSegment(System.String)
+L00117:
+    Brfalse        L00123
+L00118:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00119:
+    Ldstr          S00036  # "[LobbyRankInteractionGuard] stage=click blocked=playing"
+L00120:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00121:
+    Pop            0
+L00122:
+    Ret            0
+L00123:
+    Ldloc          6
+L00124:
+    Ldc_I4         1
+L00125:
+    Add            0
+L00126:
+    Stloc          6
+L00127:
+    Ldloc          6
+L00128:
+    Ldloc          5
+L00129:
+    Ldlen          0
+L00130:
+    Conv_I4        0
+L00131:
+    Blt            L00092
+L00132:
+    Ldstr          S00037  # "AOV.VersionUpdate.VersionUpdateBannerSys"
+L00133:
+    Ldstr          S00038  # "NeedShowVersionUpdate"
+L00134:
+    Ldc_I4         0
+L00135:
+    CallExtern     E0088 argc=3  # System.Boolean Assets.LuaAdapter.LuaInteraction::CallStatic(System.String, System.String, System.Boolean)
+L00136:
+    Brfalse        L00142
+L00137:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00138:
+    Ldstr          S00039  # "Client version too old!"
+L00139:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00140:
+    Pop            0
+L00141:
+    Ret            0
+L00142:
+    Ldc_I4         1
+L00143:
+    CallExtern     E0089 argc=1  # System.Boolean Assets.Scripts.GameSystem.CUICommonSystem::IsOldClientVersion(System.Boolean)
+L00144:
+    Brfalse        L00150
+L00145:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00146:
+    Ldstr          S00039  # "Client version too old!"
+L00147:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00148:
+    Pop            0
+L00149:
+    Ret            0
+L00150:
+    CallExtern     E0090 argc=0  # Assets.Scripts.GameLogic.TLogReport.TLogReportMgr Singleton`1<Assets.Scripts.GameLogic.TLogReport.TLogReportMgr>::GetInstance()
+L00151:
+    Ldc_I4         127
+L00152:
+    Ldc_I4         0
+L00153:
+    CallExtern     E0091 argc=3  # System.Void Assets.Scripts.GameLogic.TLogReport.TLogReportMgr::ReportClickPanelTLog(CSProtocol.CS_PANEL_ID, System.Boolean)
+L00154:
+    CallExtern     E0092 argc=0  # Assets.Scripts.UI.OLDSYS_CUIEventManager Singleton`1<Assets.Scripts.UI.OLDSYS_CUIEventManager>::GetInstance()
+L00155:
+    Ldc_I4         437
+L00156:
+    Ldc_I4         0
+L00157:
+    Ldnull         0
+L00158:
+    CallExtern     E0093 argc=4  # System.Void Assets.Scripts.UI.OLDSYS_CUIEventManager::DispatchUIEvent(Assets.Scripts.UI.OLDSYS_enUIEventID, System.Boolean, Assets.Scripts.UI.OLDSYS_CUIEventManager+ExceptionHandler)
+L00159:
+    Ret            0
+L00160:
+.end

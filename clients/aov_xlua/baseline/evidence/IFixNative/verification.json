@@ -1,0 +1,104 @@
+{
+  "native_sha256": "02924578304c18e61fd84f0365a87e8f3b6fc628b1bf6da90dcece366b37cd9c",
+  "metadata_sha256": "b2eff588a822dad60fb4ce74004eed32ab9b6322e8b695814387548f2ac15561",
+  "codegen_module_rva": "0xc7aa8a0",
+  "module_name": "IFix.Core.dll",
+  "method_pointer_count": 160,
+  "method_mappings": {
+    "0x2": {
+      "metadata_method_index": 262634,
+      "owner": "IFix.Core.PatchManager",
+      "name": "readMethod",
+      "token": "0x6000002",
+      "rva": "0x3a2ec4c"
+    },
+    "0x94": {
+      "metadata_method_index": 262780,
+      "owner": "IFix.Core.VirtualMachine",
+      "name": "Execute",
+      "token": "0x6000094",
+      "rva": "0x3a2062c"
+    },
+    "0x95": {
+      "metadata_method_index": 262781,
+      "owner": "IFix.Core.VirtualMachine",
+      "name": "Execute",
+      "token": "0x6000095",
+      "rva": "0x3a20334"
+    },
+    "0x97": {
+      "metadata_method_index": 262783,
+      "owner": "IFix.Core.VirtualMachine",
+      "name": "getExceptionHandler",
+      "token": "0x6000097",
+      "rva": "0x3a2dff0"
+    },
+    "0x9b": {
+      "metadata_method_index": 262787,
+      "owner": "IFix.Core.VirtualMachine",
+      "name": "Execute",
+      "token": "0x600009b",
+      "rva": "0x3a20674"
+    }
+  },
+  "dispatch_table_rva": "0xb12df90",
+  "dispatch_entries": 180,
+  "all_dispatch_targets_in_execute": true,
+  "leave_falls_through_confirmed": true,
+  "regions": [
+    {
+      "name": "dispatch",
+      "rva_start": "0x3a20ba0",
+      "rva_end_exclusive": "0x3a20bc4",
+      "instructions": 9,
+      "machine_code_sha256": "27f3f87c033ff06c5fe935a5c5bd424cb9250dc34735d81c6adeb8489abac8b2"
+    },
+    {
+      "name": "Leave",
+      "rva_start": "0x3a248cc",
+      "rva_end_exclusive": "0x3a248dc",
+      "instructions": 4,
+      "machine_code_sha256": "41d05d8991a6d0e048b6137550b98f177248bb88714a51d8834d5c53447e7ebc"
+    },
+    {
+      "name": "Endfinally",
+      "rva_start": "0x3a20bdc",
+      "rva_end_exclusive": "0x3a20c64",
+      "instructions": 34,
+      "machine_code_sha256": "18e8f55045c858c3e00ae4412769e8c39e28041506b6c69efcb9e6a4953938eb"
+    },
+    {
+      "name": "Endfinally_outermost_resume",
+      "rva_start": "0x3a21200",
+      "rva_end_exclusive": "0x3a21218",
+      "instructions": 6,
+      "machine_code_sha256": "96247151162d6d88f3328a98584e8350497426888b3ba3bc27c2a3d94d54d2c6"
+    },
+    {
+      "name": "Endfinally_exception_stack_top",
+      "rva_start": "0x3a286e4",
+      "rva_end_exclusive": "0x3a286fc",
+      "instructions": 6,
+      "machine_code_sha256": "c51108956f5b25fa24555b5a31c8322f4738fb63e7c8da23e818aef44433224b"
+    },
+    {
+      "name": "Endfinally_exception_object_read",
+      "rva_start": "0x3a28a44",
+      "rva_end_exclusive": "0x3a28a88",
+      "instructions": 17,
+      "machine_code_sha256": "e9c5285ff87448dc0a8b355006bc45bf622d14f7eff2dd9bfc80e12b5a23a3bb"
+    },
+    {
+      "name": "exception_handler_stack_reset",
+      "rva_start": "0x3a2dcd8",
+      "rva_end_exclusive": "0x3a2dd20",
+      "instructions": 18,
+      "machine_code_sha256": "a61448dfb95d32cb1048d59dac5aaa569e3462f20cc0200b66620118ed60045a"
+    }
+  ],
+  "runtime_execution_performed": false,
+  "unresolved": [
+    "Nested catch/finally contexts in HeroSkin_4 VM18 retain diagnostics.",
+    "Two op_Implicit bindings have indistinguishable serialized signatures; runtime selection not verified."
+  ]
+}

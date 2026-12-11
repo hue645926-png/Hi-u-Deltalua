@@ -1,0 +1,570 @@
+# HeroSkin_4 · VM 19 · tên vai trò tổng hợp: VerifyAndDecryptResponse
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00019
+
+.handler kind=2 type=none try=L00154:L00160 body=L00160:L00169
+.handler kind=2 type=none try=L00252:L00260 body=L00260:L00269
+.handler kind=2 type=none try=L00231:L00269 body=L00269:L00278
+L00000:
+    StackSpace     locals=15 stack=5
+L00001:
+    Ldarg          8
+L00002:
+    Ldc_I4         0
+L00003:
+    Stind_I1       0
+L00004:
+    Ldarg          0
+L00005:
+    Brfalse        L00014
+L00006:
+    Ldarg          0
+L00007:
+    Ldlen          0
+L00008:
+    Conv_I4        0
+L00009:
+    Ldc_I4         57
+L00010:
+    Clt            0
+L00011:
+    Ldc_I4         0
+L00012:
+    Ceq            0
+L00013:
+    Br             L00015
+L00014:
+    Ldc_I4         0
+L00015:
+    Stloc          13
+L00016:
+    Ldloc          13
+L00017:
+    Brtrue         L00021
+L00018:
+    Ldnull         0
+L00019:
+    Stloc          12
+L00020:
+    Br             L00278
+L00021:
+    Ldarg          0
+L00022:
+    Ldc_I4         0
+L00023:
+    Ldelem_U1      0
+L00024:
+    Ldarg          1
+L00025:
+    Bne_Un         L00042
+L00026:
+    Ldarg          0
+L00027:
+    Ldc_I4         1
+L00028:
+    Ldelem_U1      0
+L00029:
+    Ldarg          2
+L00030:
+    Bne_Un         L00042
+L00031:
+    Ldarg          0
+L00032:
+    Ldc_I4         2
+L00033:
+    Ldelem_U1      0
+L00034:
+    Ldarg          3
+L00035:
+    Bne_Un         L00042
+L00036:
+    Ldarg          0
+L00037:
+    Ldc_I4         3
+L00038:
+    Ldelem_U1      0
+L00039:
+    Ldarg          4
+L00040:
+    Ceq            0
+L00041:
+    Br             L00043
+L00042:
+    Ldc_I4         0
+L00043:
+    Stloc          13
+L00044:
+    Ldloc          13
+L00045:
+    Brtrue         L00049
+L00046:
+    Ldnull         0
+L00047:
+    Stloc          12
+L00048:
+    Br             L00278
+L00049:
+    Ldarg          8
+L00050:
+    Ldarg          0
+L00051:
+    Ldc_I4         4
+L00052:
+    Ldelem_U1      0
+L00053:
+    Stind_I1       0
+L00054:
+    Ldarg          0
+L00055:
+    Ldc_I4         21
+L00056:
+    CallExtern     E0069 argc=2  # System.Int32 System.BitConverter::ToInt32(System.Byte[], System.Int32)
+L00057:
+    Stloc          0
+L00058:
+    Ldloc          0
+L00059:
+    Ldc_I4         0
+L00060:
+    Ble            L00075
+L00061:
+    Ldloc          0
+L00062:
+    Ldc_I4         15
+L00063:
+    And            0
+L00064:
+    Brtrue         L00075
+L00065:
+    Ldc_I4         25
+L00066:
+    Ldloc          0
+L00067:
+    Add            0
+L00068:
+    Ldc_I4         32
+L00069:
+    Add            0
+L00070:
+    Ldarg          0
+L00071:
+    Ldlen          0
+L00072:
+    Conv_I4        0
+L00073:
+    Ceq            0
+L00074:
+    Br             L00076
+L00075:
+    Ldc_I4         0
+L00076:
+    Stloc          13
+L00077:
+    Ldloc          13
+L00078:
+    Brtrue         L00082
+L00079:
+    Ldnull         0
+L00080:
+    Stloc          12
+L00081:
+    Br             L00278
+L00082:
+    Ldc_I4         5
+L00083:
+    Newarr         T0006  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00084:
+    Stloc          14
+L00085:
+    Ldloc          14
+L00086:
+    Ldc_I4         0
+L00087:
+    Ldarg          5
+L00088:
+    Stelem_Ref     0
+L00089:
+    Ldloc          14
+L00090:
+    Ldc_I4         1
+L00091:
+    Ldstr          S00038  # "45fce60f8ee3" · XOR giải ra: "|KR_E|"
+L00092:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00093:
+    Stelem_Ref     0
+L00094:
+    Ldloc          14
+L00095:
+    Ldc_I4         2
+L00096:
+    Ldarg          6
+L00097:
+    Stelem_Ref     0
+L00098:
+    Ldloc          14
+L00099:
+    Ldc_I4         3
+L00100:
+    Ldstr          S00014  # "|"
+L00101:
+    Stelem_Ref     0
+L00102:
+    Ldloc          14
+L00103:
+    Ldc_I4         4
+L00104:
+    Ldarg          7
+L00105:
+    Stelem_Ref     0
+L00106:
+    Ldloc          14
+L00107:
+    CallExtern     E0046 argc=1  # System.String System.String::Concat(System.String[])
+L00108:
+    Call           M00020 argc=1  # HashUtf8
+L00109:
+    Stloc          1
+L00110:
+    Ldc_I4         5
+L00111:
+    Newarr         T0006  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00112:
+    Stloc          14
+L00113:
+    Ldloc          14
+L00114:
+    Ldc_I4         0
+L00115:
+    Ldarg          5
+L00116:
+    Stelem_Ref     0
+L00117:
+    Ldloc          14
+L00118:
+    Ldc_I4         1
+L00119:
+    Ldstr          S00039  # "45fce60f86e3" · XOR giải ra: "|KR_M|"
+L00120:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00121:
+    Stelem_Ref     0
+L00122:
+    Ldloc          14
+L00123:
+    Ldc_I4         2
+L00124:
+    Ldarg          6
+L00125:
+    Stelem_Ref     0
+L00126:
+    Ldloc          14
+L00127:
+    Ldc_I4         3
+L00128:
+    Ldstr          S00014  # "|"
+L00129:
+    Stelem_Ref     0
+L00130:
+    Ldloc          14
+L00131:
+    Ldc_I4         4
+L00132:
+    Ldarg          7
+L00133:
+    Stelem_Ref     0
+L00134:
+    Ldloc          14
+L00135:
+    CallExtern     E0046 argc=1  # System.String System.String::Concat(System.String[])
+L00136:
+    Call           M00020 argc=1  # HashUtf8
+L00137:
+    Stloc          2
+L00138:
+    Ldc_I4         25
+L00139:
+    Ldloc          0
+L00140:
+    Add            0
+L00141:
+    Stloc          3
+L00142:
+    Ldloc          3
+L00143:
+    Newarr         T0015  # System.Byte, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00144:
+    Stloc          4
+L00145:
+    Ldarg          0
+L00146:
+    Ldc_I4         0
+L00147:
+    Ldloc          4
+L00148:
+    Ldc_I4         0
+L00149:
+    Ldloc          3
+L00150:
+    CallExtern     E0034 argc=5  # System.Void System.Buffer::BlockCopy(System.Array, System.Int32, System.Array, System.Int32, System.Int32)
+L00151:
+    Ldloc          2
+L00152:
+    Newobj         E0047 argc=1  # System.Void System.Security.Cryptography.HMACSHA256::.ctor(System.Byte[])
+L00153:
+    Stloc          6
+L00154:
+    Ldloc          6
+L00155:
+    Ldloc          4
+L00156:
+    CallExtern     E0025 argc=2  # System.Byte[] System.Security.Cryptography.HashAlgorithm::ComputeHash(System.Byte[])
+L00157:
+    Stloc          5
+L00158:
+    Leave          L00169  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00159:
+    Br             L00160
+L00160:
+    Ldloc          6
+L00161:
+    Ldnull         0
+L00162:
+    Ceq            0
+L00163:
+    Stloc          13
+L00164:
+    Ldloc          13
+L00165:
+    Brtrue         L00168
+L00166:
+    Ldloc          6
+L00167:
+    CallExtern     E0026 argc=1  # System.Void System.IDisposable::Dispose()
+L00168:
+    Endfinally     -1
+L00169:
+    Ldloc          5
+L00170:
+    Brfalse        L00177
+L00171:
+    Ldloc          5
+L00172:
+    Ldlen          0
+L00173:
+    Conv_I4        0
+L00174:
+    Ldc_I4         32
+L00175:
+    Ceq            0
+L00176:
+    Br             L00178
+L00177:
+    Ldc_I4         0
+L00178:
+    Stloc          13
+L00179:
+    Ldloc          13
+L00180:
+    Brtrue         L00184
+L00181:
+    Ldnull         0
+L00182:
+    Stloc          12
+L00183:
+    Br             L00278
+L00184:
+    Ldc_I4         0
+L00185:
+    Stloc          7
+L00186:
+    Ldc_I4         0
+L00187:
+    Stloc          8
+L00188:
+    Br             L00205
+L00189:
+    Ldloc          7
+L00190:
+    Ldloc          5
+L00191:
+    Ldloc          8
+L00192:
+    Ldelem_U1      0
+L00193:
+    Ldarg          0
+L00194:
+    Ldloc          3
+L00195:
+    Ldloc          8
+L00196:
+    Add            0
+L00197:
+    Ldelem_U1      0
+L00198:
+    Xor            0
+L00199:
+    Or             0
+L00200:
+    Stloc          7
+L00201:
+    Ldloc          8
+L00202:
+    Ldc_I4         1
+L00203:
+    Add            0
+L00204:
+    Stloc          8
+L00205:
+    Ldloc          8
+L00206:
+    Ldc_I4         32
+L00207:
+    Clt            0
+L00208:
+    Stloc          13
+L00209:
+    Ldloc          13
+L00210:
+    Brtrue         L00189
+L00211:
+    Ldloc          7
+L00212:
+    Ldc_I4         0
+L00213:
+    Ceq            0
+L00214:
+    Stloc          13
+L00215:
+    Ldloc          13
+L00216:
+    Brtrue         L00220
+L00217:
+    Ldnull         0
+L00218:
+    Stloc          12
+L00219:
+    Br             L00278
+L00220:
+    Ldc_I4         16
+L00221:
+    Newarr         T0015  # System.Byte, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00222:
+    Stloc          9
+L00223:
+    Ldarg          0
+L00224:
+    Ldc_I4         5
+L00225:
+    Ldloc          9
+L00226:
+    Ldc_I4         0
+L00227:
+    Ldc_I4         16
+L00228:
+    CallExtern     E0034 argc=5  # System.Void System.Buffer::BlockCopy(System.Array, System.Int32, System.Array, System.Int32, System.Int32)
+L00229:
+    Newobj         E0070 argc=0  # System.Void System.Security.Cryptography.RijndaelManaged::.ctor()
+L00230:
+    Stloc          10
+L00231:
+    Ldloc          10
+L00232:
+    Ldc_I4         256
+L00233:
+    CallExtern     E0071 argc=2  # System.Void System.Security.Cryptography.SymmetricAlgorithm::set_KeySize(System.Int32)
+L00234:
+    Ldloc          10
+L00235:
+    Ldc_I4         128
+L00236:
+    CallExtern     E0072 argc=2  # System.Void System.Security.Cryptography.SymmetricAlgorithm::set_BlockSize(System.Int32)
+L00237:
+    Ldloc          10
+L00238:
+    Ldc_I4         1
+L00239:
+    CallExtern     E0073 argc=2  # System.Void System.Security.Cryptography.SymmetricAlgorithm::set_Mode(System.Security.Cryptography.CipherMode)
+L00240:
+    Ldloc          10
+L00241:
+    Ldc_I4         2
+L00242:
+    CallExtern     E0074 argc=2  # System.Void System.Security.Cryptography.SymmetricAlgorithm::set_Padding(System.Security.Cryptography.PaddingMode)
+L00243:
+    Ldloc          10
+L00244:
+    Ldloc          1
+L00245:
+    CallExtern     E0075 argc=2  # System.Void System.Security.Cryptography.SymmetricAlgorithm::set_Key(System.Byte[])
+L00246:
+    Ldloc          10
+L00247:
+    Ldloc          9
+L00248:
+    CallExtern     E0076 argc=2  # System.Void System.Security.Cryptography.SymmetricAlgorithm::set_IV(System.Byte[])
+L00249:
+    Ldloc          10
+L00250:
+    CallExtern     E0077 argc=1  # System.Security.Cryptography.ICryptoTransform System.Security.Cryptography.SymmetricAlgorithm::CreateDecryptor()
+L00251:
+    Stloc          11
+L00252:
+    Ldloc          11
+L00253:
+    Ldarg          0
+L00254:
+    Ldc_I4         25
+L00255:
+    Ldloc          0
+L00256:
+    CallExtern     E0078 argc=4  # System.Byte[] System.Security.Cryptography.ICryptoTransform::TransformFinalBlock(System.Byte[], System.Int32, System.Int32)
+L00257:
+    Stloc          12
+L00258:
+    Leave          L00278  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00259:
+    Br             L00260
+L00260:
+    Ldloc          11
+L00261:
+    Ldnull         0
+L00262:
+    Ceq            0
+L00263:
+    Stloc          13
+L00264:
+    Ldloc          13
+L00265:
+    Brtrue         L00268
+L00266:
+    Ldloc          11
+L00267:
+    CallExtern     E0026 argc=1  # System.Void System.IDisposable::Dispose()
+L00268:
+    Endfinally     2
+L00269:
+    Ldloc          10
+L00270:
+    Ldnull         0
+L00271:
+    Ceq            0
+L00272:
+    Stloc          13
+L00273:
+    Ldloc          13
+L00274:
+    Brtrue         L00277
+L00275:
+    Ldloc          10
+L00276:
+    CallExtern     E0026 argc=1  # System.Void System.IDisposable::Dispose()
+L00277:
+    Endfinally     -1
+L00278:
+    Ldloc          12
+L00279:
+    Ret            1
+L00280:
+.end

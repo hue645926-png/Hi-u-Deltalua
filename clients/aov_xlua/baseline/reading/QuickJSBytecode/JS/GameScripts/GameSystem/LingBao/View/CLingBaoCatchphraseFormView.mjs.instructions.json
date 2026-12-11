@@ -1,0 +1,4899 @@
+{
+  "format": "instruction-listing-v1",
+  "input_sha256": "f00c6253611721bd5a3a1938dd38ee490d86be43f2897bf16199b95dc8920566",
+  "note": "Operands and constants retain textual rendering; raw qjbc is authoritative. Not executable source.",
+  "functions": [
+    {
+      "id": 1,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=4  defined_args=0  stack_size=5",
+        "  ;   closure_vars=1  cpool=0  bytecode_len=205  locals=4",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=10  pc2line_len=12",
+        "  ; ----- Locals / Args (4) -----",
+        "  ;   [ 0] this.active_func     scope=0 next=0 kind=0 ",
+        "  ;   [ 1] new.target           scope=0 next=0 kind=0 ",
+        "  ;   [ 2] arguments            scope=0 next=0 kind=0 ",
+        "  ;   [ 3] this                 scope=0 next=0 kind=0 lexical ",
+        "  ; ----- Closure Vars (1) -----",
+        "  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const",
+        "  ; ----- Bytecode (205 bytes) -----",
+        "  ; ===== End Function #1 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "special_object",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 2,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "special_object",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 5,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 6,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 9,
+          "opcode": "special_object",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 11,
+          "opcode": "put_loc2",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 12,
+          "opcode": "check_ctor",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 13,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 14,
+          "opcode": "get_super",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 15,
+          "opcode": "get_loc1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 16,
+          "opcode": "array_from",
+          "operand_text": "nargs=0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 19,
+          "opcode": "push_0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 20,
+          "opcode": "get_loc2",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 21,
+          "opcode": "append",
+          "operand_text": "",
+          "stack_pop": 3,
+          "stack_push": 2
+        },
+        {
+          "pc": 22,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 23,
+          "opcode": "apply",
+          "operand_text": "1",
+          "stack_pop": 3,
+          "stack_push": 1
+        },
+        {
+          "pc": 26,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 27,
+          "opcode": "put_loc_check_init",
+          "operand_text": "3",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 30,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 33,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 34,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x002B",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 36,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 39,
+          "opcode": "swap",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 40,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 43,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 44,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 45,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 48,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 53,
+          "opcode": "get_field",
+          "operand_text": "UI_BINDING",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 58,
+          "opcode": "put_field",
+          "operand_text": "catchphraseDlg",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 63,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 66,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 71,
+          "opcode": "get_field",
+          "operand_text": "UI_BINDING",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 76,
+          "opcode": "put_field",
+          "operand_text": "btnChange",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 81,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 84,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 89,
+          "opcode": "get_field",
+          "operand_text": "UI_BINDING",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 94,
+          "opcode": "put_field",
+          "operand_text": "btnSure",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 99,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 102,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 107,
+          "opcode": "get_field",
+          "operand_text": "UI_BINDING",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 112,
+          "opcode": "put_field",
+          "operand_text": "notState",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 117,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 120,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 125,
+          "opcode": "get_field",
+          "operand_text": "UI_BINDING",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 130,
+          "opcode": "put_field",
+          "operand_text": "inputField2",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 135,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 138,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 143,
+          "opcode": "get_field",
+          "operand_text": "UI_BINDING",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 148,
+          "opcode": "put_field",
+          "operand_text": "btnEdit",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 153,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 156,
+          "opcode": "push_0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 157,
+          "opcode": "put_field",
+          "operand_text": "timerid",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 162,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 165,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 170,
+          "opcode": "get_field",
+          "operand_text": "GameDataMgr",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 175,
+          "opcode": "get_field2",
+          "operand_text": "GetSrvGlobeValue",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 180,
+          "opcode": "push_i16",
+          "operand_text": "1349",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 183,
+          "opcode": "push_7",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 184,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 187,
+          "opcode": "put_field",
+          "operand_text": "lingbaoNameCD",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 192,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 195,
+          "opcode": "push_false",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 196,
+          "opcode": "put_field",
+          "operand_text": "isCD",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 201,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 204,
+          "opcode": "return",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=1  defined_args=0  stack_size=2",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=50  locals=1",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=24  pc2line_len=4",
+        "  ; ----- Locals / Args (1) -----",
+        "  ;   [ 0] this                 scope=0 next=0 kind=0 ",
+        "  ; ----- Bytecode (50 bytes) -----",
+        "  ; ===== End Function #2 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 2,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 3,
+          "opcode": "get_field2",
+          "operand_text": "RefreshCD",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 8,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 11,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 12,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 13,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 18,
+          "opcode": "get_field",
+          "operand_text": "szCatchphraseName",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "push_empty_string",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 24,
+          "opcode": "strict_neq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 25,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0031",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 27,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 28,
+          "opcode": "get_field",
+          "operand_text": "inputField2",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 33,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 34,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 39,
+          "opcode": "get_field",
+          "operand_text": "szCatchphraseName",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 44,
+          "opcode": "put_field",
+          "operand_text": "text",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 49,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=4  defined_args=0  stack_size=4",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=219  locals=4",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=30  pc2line_len=14",
+        "  ; ----- Locals / Args (4) -----",
+        "  ;   [ 0] currentTime          scope=1 next=-1 kind=0 const lexical ",
+        "  ;   [ 1] timeDiff             scope=1 next=0 kind=0 const lexical ",
+        "  ;   [ 2] sevenDaysInSeconds   scope=1 next=1 kind=0 const lexical ",
+        "  ;   [ 3] this                 scope=0 next=0 kind=0 ",
+        "  ; ----- Bytecode (219 bytes) -----",
+        "  ; ===== End Function #3 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "put_loc3",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 2,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 5,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 8,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 11,
+          "opcode": "get_var",
+          "operand_text": "Math",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 16,
+          "opcode": "get_field2",
+          "operand_text": "floor",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 21,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 26,
+          "opcode": "get_field",
+          "operand_text": "CRoleInfo",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 31,
+          "opcode": "get_field2",
+          "operand_text": "GetCurrentUTCTime",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 36,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 39,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 42,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 43,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 46,
+          "opcode": "get_loc3",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 47,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 52,
+          "opcode": "get_field",
+          "operand_text": "dwLastChgNameTime",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 57,
+          "opcode": "sub",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 58,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 59,
+          "opcode": "get_loc3",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 60,
+          "opcode": "get_field",
+          "operand_text": "lingbaoNameCD",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 65,
+          "opcode": "put_loc2",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 66,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 69,
+          "opcode": "get_loc_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 72,
+          "opcode": "lte",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 73,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0093",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 75,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 80,
+          "opcode": "get_field",
+          "operand_text": "CUICommonSystem",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 85,
+          "opcode": "get_field2",
+          "operand_text": "SetObjActive",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 90,
+          "opcode": "get_loc3",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 91,
+          "opcode": "get_field",
+          "operand_text": "notState",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 96,
+          "opcode": "get_field",
+          "operand_text": "gameObject",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 101,
+          "opcode": "push_true",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 102,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 105,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 106,
+          "opcode": "get_loc3",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 107,
+          "opcode": "get_field",
+          "operand_text": "inputField2",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 112,
+          "opcode": "push_false",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 113,
+          "opcode": "put_field",
+          "operand_text": "interactable",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 118,
+          "opcode": "get_loc3",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 119,
+          "opcode": "push_true",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 120,
+          "opcode": "put_field",
+          "operand_text": "isCD",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 125,
+          "opcode": "get_loc3",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 126,
+          "opcode": "get_field",
+          "operand_text": "btnEdit",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 131,
+          "opcode": "get_field",
+          "operand_text": "gameObject",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 136,
+          "opcode": "get_field2",
+          "operand_text": "SetActive",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 141,
+          "opcode": "push_true",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 142,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 145,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 146,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 147,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 152,
+          "opcode": "get_field",
+          "operand_text": "CUICommonSystem",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 157,
+          "opcode": "get_field2",
+          "operand_text": "SetObjActive",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 162,
+          "opcode": "get_loc3",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 163,
+          "opcode": "get_field",
+          "operand_text": "notState",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 168,
+          "opcode": "get_field",
+          "operand_text": "gameObject",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 173,
+          "opcode": "push_false",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 174,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 177,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 178,
+          "opcode": "get_loc3",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 179,
+          "opcode": "get_field",
+          "operand_text": "inputField2",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 184,
+          "opcode": "push_true",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 185,
+          "opcode": "put_field",
+          "operand_text": "interactable",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 190,
+          "opcode": "get_loc3",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 191,
+          "opcode": "push_false",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 192,
+          "opcode": "put_field",
+          "operand_text": "isCD",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 197,
+          "opcode": "get_loc3",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 198,
+          "opcode": "get_field",
+          "operand_text": "btnEdit",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 203,
+          "opcode": "get_field",
+          "operand_text": "gameObject",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 208,
+          "opcode": "get_field2",
+          "operand_text": "SetActive",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 213,
+          "opcode": "push_false",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 214,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 217,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 218,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=12  defined_args=0  stack_size=8",
+        "  ;   closure_vars=1  cpool=0  bytecode_len=541  locals=12",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=47  pc2line_len=26",
+        "  ; ----- Locals / Args (12) -----",
+        "  ;   [ 0] currentTime          scope=1 next=-1 kind=0 const lexical ",
+        "  ;   [ 1] sevenDaysInSeconds   scope=1 next=0 kind=0 const lexical ",
+        "  ;   [ 2] timeDiff             scope=1 next=1 kind=0 lexical ",
+        "  ;   [ 3] day_second           scope=1 next=2 kind=0 const lexical ",
+        "  ;   [ 4] day                  scope=1 next=3 kind=0 const lexical ",
+        "  ;   [ 5] hour                 scope=1 next=4 kind=0 const lexical ",
+        "  ;   [ 6] min                  scope=1 next=5 kind=0 const lexical ",
+        "  ;   [ 7] sec                  scope=1 next=6 kind=0 const lexical ",
+        "  ;   [ 8] txtTips              scope=1 next=7 kind=0 lexical ",
+        "  ;   [ 9] tips                 scope=1 next=8 kind=0 lexical ",
+        "  ;   [10] e                    scope=4 next=9 kind=3 ",
+        "  ;   [11] this                 scope=0 next=0 kind=0 ",
+        "  ; ----- Closure Vars (1) -----",
+        "  ;   [ 0] bqlog                var_idx=1 kind=0 const",
+        "  ; ----- Bytecode (541 bytes) -----",
+        "  ; ===== End Function #4 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "put_loc8",
+          "operand_text": "11",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "9",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 6,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "8",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 9,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "7",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 12,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "6",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 15,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "5",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 18,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 21,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 24,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 27,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 30,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 33,
+          "opcode": "get_var",
+          "operand_text": "Math",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 38,
+          "opcode": "get_field2",
+          "operand_text": "floor",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 43,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 48,
+          "opcode": "get_field",
+          "operand_text": "CRoleInfo",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 53,
+          "opcode": "get_field2",
+          "operand_text": "GetCurrentUTCTime",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 58,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 61,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 64,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 65,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 68,
+          "opcode": "get_field",
+          "operand_text": "SGameLog",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 73,
+          "opcode": "get_field2",
+          "operand_text": "info",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 78,
+          "opcode": "push_atom_value",
+          "operand_text": "GetCurrentUTCTime {} {} {}",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 83,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 88,
+          "opcode": "get_field",
+          "operand_text": "CRoleInfo",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 93,
+          "opcode": "get_field2",
+          "operand_text": "GetCurrentUTCTime",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 98,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 101,
+          "opcode": "get_loc8",
+          "operand_text": "11",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 103,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 108,
+          "opcode": "get_field",
+          "operand_text": "dwLastChgNameTime",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 113,
+          "opcode": "get_loc8",
+          "operand_text": "11",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 115,
+          "opcode": "get_field",
+          "operand_text": "lingbaoNameCD",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 120,
+          "opcode": "call_method",
+          "operand_text": "nargs=4",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 123,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 124,
+          "opcode": "get_loc8",
+          "operand_text": "11",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 126,
+          "opcode": "get_field",
+          "operand_text": "lingbaoNameCD",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 131,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 132,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 135,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 138,
+          "opcode": "get_loc8",
+          "operand_text": "11",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 140,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 145,
+          "opcode": "get_field",
+          "operand_text": "dwLastChgNameTime",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 150,
+          "opcode": "sub",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 151,
+          "opcode": "sub",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 152,
+          "opcode": "put_loc2",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 153,
+          "opcode": "get_loc_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 156,
+          "opcode": "push_0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 157,
+          "opcode": "lt",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 158,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x00A3",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 160,
+          "opcode": "push_0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 161,
+          "opcode": "goto8",
+          "operand_text": "-> 0x00A6",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 163,
+          "opcode": "get_loc_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 166,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 167,
+          "opcode": "put_loc_check",
+          "operand_text": "2",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 170,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 171,
+          "opcode": "push_i8",
+          "operand_text": "24",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 173,
+          "opcode": "push_i8",
+          "operand_text": "60",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 175,
+          "opcode": "mul",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 176,
+          "opcode": "push_i8",
+          "operand_text": "60",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 178,
+          "opcode": "mul",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 179,
+          "opcode": "put_loc3",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 180,
+          "opcode": "get_var",
+          "operand_text": "Math",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 185,
+          "opcode": "get_field2",
+          "operand_text": "floor",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 190,
+          "opcode": "get_loc_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 193,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 196,
+          "opcode": "div",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 197,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 200,
+          "opcode": "put_loc8",
+          "operand_text": "4",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 202,
+          "opcode": "get_var",
+          "operand_text": "Math",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 207,
+          "opcode": "get_field2",
+          "operand_text": "floor",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 212,
+          "opcode": "get_loc_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 215,
+          "opcode": "get_loc_check",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 218,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 221,
+          "opcode": "mul",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 222,
+          "opcode": "sub",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 223,
+          "opcode": "push_i8",
+          "operand_text": "60",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 225,
+          "opcode": "push_i8",
+          "operand_text": "60",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 227,
+          "opcode": "mul",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 228,
+          "opcode": "div",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 229,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 232,
+          "opcode": "put_loc8",
+          "operand_text": "5",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 234,
+          "opcode": "get_var",
+          "operand_text": "Math",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 239,
+          "opcode": "get_field2",
+          "operand_text": "floor",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 244,
+          "opcode": "get_loc_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 247,
+          "opcode": "get_loc_check",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 250,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 253,
+          "opcode": "mul",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 254,
+          "opcode": "sub",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 255,
+          "opcode": "get_loc_check",
+          "operand_text": "5",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 258,
+          "opcode": "push_i16",
+          "operand_text": "3600",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 261,
+          "opcode": "mul",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 262,
+          "opcode": "sub",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 263,
+          "opcode": "push_i8",
+          "operand_text": "60",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 265,
+          "opcode": "div",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 266,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 269,
+          "opcode": "put_loc8",
+          "operand_text": "6",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 271,
+          "opcode": "get_var",
+          "operand_text": "Math",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 276,
+          "opcode": "get_field2",
+          "operand_text": "floor",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 281,
+          "opcode": "get_loc_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 284,
+          "opcode": "get_loc_check",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 287,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 290,
+          "opcode": "mul",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 291,
+          "opcode": "sub",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 292,
+          "opcode": "get_loc_check",
+          "operand_text": "5",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 295,
+          "opcode": "push_i16",
+          "operand_text": "3600",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 298,
+          "opcode": "mul",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 299,
+          "opcode": "sub",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 300,
+          "opcode": "get_loc_check",
+          "operand_text": "6",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 303,
+          "opcode": "push_i8",
+          "operand_text": "60",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 305,
+          "opcode": "mul",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 306,
+          "opcode": "sub",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 307,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 310,
+          "opcode": "put_loc8",
+          "operand_text": "7",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 312,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 317,
+          "opcode": "get_field",
+          "operand_text": "CTextManager",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 322,
+          "opcode": "get_field2",
+          "operand_text": "GetInstance",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 327,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 330,
+          "opcode": "get_field2",
+          "operand_text": "GetText",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 335,
+          "opcode": "push_atom_value",
+          "operand_text": "LINGBAO_CATCHPHRASE_CHANGE_FAIL",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 340,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 343,
+          "opcode": "put_loc8",
+          "operand_text": "8",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 345,
+          "opcode": "get_loc_check",
+          "operand_text": "8",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 348,
+          "opcode": "push_atom_value",
+          "operand_text": "LINGBAO_CATCHPHRASE_CHANGE_FAIL",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 353,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 354,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x016E",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 356,
+          "opcode": "push_atom_value",
+          "operand_text": "{0} {1} {2} {3} LINGBAO_CATCHPHRASE_CHANGE_FAIL",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 361,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 362,
+          "opcode": "put_loc_check",
+          "operand_text": "8",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 365,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 366,
+          "opcode": "push_empty_string",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 367,
+          "opcode": "put_loc8",
+          "operand_text": "9",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 369,
+          "opcode": "catch",
+          "operand_text": "-> 0x01C1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 374,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 377,
+          "opcode": "get_field",
+          "operand_text": "SGameLog",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 382,
+          "opcode": "get_field2",
+          "operand_text": "info",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 387,
+          "opcode": "push_atom_value",
+          "operand_text": "format tips {} {} {} {}",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 392,
+          "opcode": "get_loc_check",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 395,
+          "opcode": "get_loc_check",
+          "operand_text": "5",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 398,
+          "opcode": "get_loc_check",
+          "operand_text": "6",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 401,
+          "opcode": "get_loc_check",
+          "operand_text": "7",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 404,
+          "opcode": "call_method",
+          "operand_text": "nargs=5",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 407,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 408,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 413,
+          "opcode": "get_field",
+          "operand_text": "StringHelper",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 418,
+          "opcode": "get_field2",
+          "operand_text": "Format",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 423,
+          "opcode": "get_loc_check",
+          "operand_text": "8",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 426,
+          "opcode": "get_loc_check",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 429,
+          "opcode": "get_loc_check",
+          "operand_text": "5",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 432,
+          "opcode": "get_loc_check",
+          "operand_text": "6",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 435,
+          "opcode": "get_loc_check",
+          "operand_text": "7",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 438,
+          "opcode": "call_method",
+          "operand_text": "nargs=5",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 441,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 442,
+          "opcode": "put_loc_check",
+          "operand_text": "9",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 445,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 446,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 447,
+          "opcode": "goto8",
+          "operand_text": "-> 0x01F4",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 449,
+          "opcode": "put_loc8",
+          "operand_text": "10",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 451,
+          "opcode": "catch",
+          "operand_text": "-> 0x01F3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 456,
+          "opcode": "get_var",
+          "operand_text": "CSharp",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 461,
+          "opcode": "get_field",
+          "operand_text": "StringHelper",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 466,
+          "opcode": "get_field2",
+          "operand_text": "Format",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 471,
+          "opcode": "push_atom_value",
+          "operand_text": "{0} {1} {2} {3} LINGBAO_CATCHPHRASE_CHANGE_FAIL",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 476,
+          "opcode": "get_loc_check",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 479,
+          "opcode": "get_loc_check",
+          "operand_text": "5",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 482,
+          "opcode": "get_loc_check",
+          "operand_text": "6",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 485,
+          "opcode": "get_loc_check",
+          "operand_text": "7",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 488,
+          "opcode": "call_method",
+          "operand_text": "nargs=5",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 491,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 492,
+          "opcode": "put_loc_check",
+          "operand_text": "9",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 495,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 496,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 497,
+          "opcode": "goto8",
+          "operand_text": "-> 0x01F4",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 499,
+          "opcode": "throw",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 500,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 505,
+          "opcode": "get_field",
+          "operand_text": "OLDSYS_CUIManager",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 510,
+          "opcode": "get_field2",
+          "operand_text": "GetInstance",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 515,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 518,
+          "opcode": "get_field2",
+          "operand_text": "OpenTips",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 523,
+          "opcode": "get_loc_check",
+          "operand_text": "9",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 526,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 529,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 530,
+          "opcode": "get_loc8",
+          "operand_text": "11",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 532,
+          "opcode": "get_field2",
+          "operand_text": "RefreshLingBaoHomeCatchphraseUI",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 537,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 540,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=0  defined_args=0  stack_size=2",
+        "  ;   closure_vars=1  cpool=0  bytecode_len=28  locals=0",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=75  pc2line_len=5",
+        "  ; ----- Closure Vars (1) -----",
+        "  ;   [ 0] this                 var_idx=0 kind=0 local ",
+        "  ; ----- Bytecode (28 bytes) -----",
+        "  ; ===== End Function #5 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_var_ref0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "get_field",
+          "operand_text": "isCD",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 6,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0012",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 8,
+          "opcode": "get_var_ref0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 9,
+          "opcode": "get_field2",
+          "operand_text": "cd_tips",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 14,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 17,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 18,
+          "opcode": "get_var_ref0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 19,
+          "opcode": "get_field2",
+          "operand_text": "MakeSureChange",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 24,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 27,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=0  defined_args=0  stack_size=2",
+        "  ;   closure_vars=1  cpool=0  bytecode_len=10  locals=0",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=82  pc2line_len=2",
+        "  ; ----- Closure Vars (1) -----",
+        "  ;   [ 0] this                 var_idx=0 kind=0 local ",
+        "  ; ----- Bytecode (10 bytes) -----",
+        "  ; ===== End Function #6 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "get_var_ref0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "get_field2",
+          "operand_text": "cd_tips",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 6,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 9,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=1  defined_args=0  stack_size=9",
+        "  ;   closure_vars=1  cpool=3  bytecode_len=143  locals=1",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=72  pc2line_len=11",
+        "  ; ----- Locals / Args (1) -----",
+        "  ;   [ 0] this                 scope=0 next=0 kind=0 captured",
+        "  ; ----- Closure Vars (1) -----",
+        "  ;   [ 0] CachableBinder       var_idx=2 kind=0 const",
+        "  ; ----- Constant Pool (3 entries) -----",
+        "  ;   c[9] 16n",
+        "  ;   c[10] _function_5",
+        "  ;   c[11] _function_6",
+        "  ; ----- Bytecode (143 bytes) -----",
+        "  ; ===== End Function #7 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 2,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 3,
+          "opcode": "get_field",
+          "operand_text": "inputField2",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 8,
+          "opcode": "get_var",
+          "operand_text": "Number",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 13,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 18,
+          "opcode": "get_field",
+          "operand_text": "ccs",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "get_field2",
+          "operand_text": "get_settings_value_integer",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 28,
+          "opcode": "push_atom_value",
+          "operand_text": "bq.lingbao_name_length",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 33,
+          "opcode": "push_const8",
+          "operand_text": "c[9]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 35,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 38,
+          "opcode": "call1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 39,
+          "opcode": "put_field",
+          "operand_text": "characterLimit",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 44,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 45,
+          "opcode": "get_field",
+          "operand_text": "btnSure",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 50,
+          "opcode": "get_field",
+          "operand_text": "onClick",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 55,
+          "opcode": "get_field2",
+          "operand_text": "AddListener",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 60,
+          "opcode": "fclosure8",
+          "operand_text": "c[10]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 62,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 65,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 66,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 67,
+          "opcode": "get_field",
+          "operand_text": "btnEdit",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 72,
+          "opcode": "get_field",
+          "operand_text": "onClick",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 77,
+          "opcode": "get_field2",
+          "operand_text": "AddListener",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 82,
+          "opcode": "fclosure8",
+          "operand_text": "c[11]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 84,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 87,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 88,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 89,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 94,
+          "opcode": "get_field",
+          "operand_text": "CTimerManager",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 99,
+          "opcode": "get_field2",
+          "operand_text": "GetInstance",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 104,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 107,
+          "opcode": "get_field2",
+          "operand_text": "AddTimer",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 112,
+          "opcode": "push_i16",
+          "operand_text": "5000",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 115,
+          "opcode": "push_minus1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 116,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 119,
+          "opcode": "get_field2",
+          "operand_text": "bind",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 124,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 125,
+          "opcode": "get_field",
+          "operand_text": "OnTimerUpdate",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 130,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 131,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 134,
+          "opcode": "call_method",
+          "operand_text": "nargs=3",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 137,
+          "opcode": "put_field",
+          "operand_text": "timerid",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 142,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=1  defined_args=1  stack_size=4",
+        "  ;   closure_vars=2  cpool=0  bytecode_len=210  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=101  pc2line_len=10",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] rep                  scope=0 next=0 kind=0 ",
+        "  ;   [ 1] refValueRef          scope=1 next=-1 kind=0 const lexical ",
+        "  ; ----- Closure Vars (2) -----",
+        "  ;   [ 0] bqlog                var_idx=0 kind=0 const",
+        "  ;   [ 1] this                 var_idx=4 kind=0 local ",
+        "  ; ----- Bytecode (210 bytes) -----",
+        "  ; ===== End Function #8 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 6,
+          "opcode": "get_field",
+          "operand_text": "SGameLog",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 11,
+          "opcode": "get_field2",
+          "operand_text": "info",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 16,
+          "opcode": "push_atom_value",
+          "operand_text": "send change text msg to server success",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 21,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 24,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 25,
+          "opcode": "get_var_ref1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 26,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 31,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 32,
+          "opcode": "get_field",
+          "operand_text": "Name",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 37,
+          "opcode": "put_field",
+          "operand_text": "szCatchphraseName",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 42,
+          "opcode": "get_var_ref1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 43,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 48,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 49,
+          "opcode": "get_field",
+          "operand_text": "LastChgNameTime",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 54,
+          "opcode": "put_field",
+          "operand_text": "dwLastChgNameTime",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 59,
+          "opcode": "get_var_ref1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 60,
+          "opcode": "get_field",
+          "operand_text": "inputField2",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 65,
+          "opcode": "get_var_ref1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 66,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 71,
+          "opcode": "get_field",
+          "operand_text": "szCatchphraseName",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 76,
+          "opcode": "put_field",
+          "operand_text": "text",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 81,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 86,
+          "opcode": "get_field",
+          "operand_text": "CSacredAnimalSystem",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 91,
+          "opcode": "get_field2",
+          "operand_text": "GetInstance",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 96,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 99,
+          "opcode": "get_field",
+          "operand_text": "curSacredAnimalData",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 104,
+          "opcode": "get_arg0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 105,
+          "opcode": "get_field",
+          "operand_text": "LastChgNameTime",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 110,
+          "opcode": "put_field",
+          "operand_text": "dwLastChgNameTime",
+          "stack_pop": 2,
+          "stack_push": 0
+        },
+        {
+          "pc": 115,
+          "opcode": "get_var",
+          "operand_text": "puerts",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 120,
+          "opcode": "get_field2",
+          "operand_text": "$ref",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 125,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 130,
+          "opcode": "get_field",
+          "operand_text": "CSacredAnimalSystem",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 135,
+          "opcode": "get_field2",
+          "operand_text": "GetInstance",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 140,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 143,
+          "opcode": "get_field",
+          "operand_text": "curSacredAnimalData",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 148,
+          "opcode": "get_field",
+          "operand_text": "szName",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 153,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 156,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 157,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 162,
+          "opcode": "get_field",
+          "operand_text": "StringHelper",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 167,
+          "opcode": "get_field2",
+          "operand_text": "StringToUTF8Bytes",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 172,
+          "opcode": "get_var_ref1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 173,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 178,
+          "opcode": "get_field",
+          "operand_text": "szCatchphraseName",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 183,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 186,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 189,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 190,
+          "opcode": "get_var_ref1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 191,
+          "opcode": "get_field2",
+          "operand_text": "RefreshUI",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 196,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 199,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 200,
+          "opcode": "get_var_ref1",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 201,
+          "opcode": "get_field2",
+          "operand_text": "RefreshLingBaoHomeCatchphraseUI",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 206,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 209,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=5  defined_args=0  stack_size=5",
+        "  ;   closure_vars=3  cpool=2  bytecode_len=286  locals=5",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=87  pc2line_len=16",
+        "  ; ----- Locals / Args (5) -----",
+        "  ;   [ 0] txtTips              scope=3 next=3 kind=0 const lexical ",
+        "  ;   [ 1] numCountLimit        scope=1 next=-1 kind=0 const lexical ",
+        "  ;   [ 2] txtTips              scope=5 next=3 kind=0 const lexical ",
+        "  ;   [ 3] system               scope=1 next=1 kind=0 const lexical ",
+        "  ;   [ 4] this                 scope=0 next=0 kind=0 captured",
+        "  ; ----- Closure Vars (3) -----",
+        "  ;   [ 0] bqlog                var_idx=1 kind=0 const",
+        "  ;   [ 1] appInstance          var_idx=3 kind=0 const",
+        "  ;   [ 2] CLingBaoSystem       var_idx=4 kind=0 const",
+        "  ; ----- Constant Pool (2 entries) -----",
+        "  ;   c[12] 16n",
+        "  ;   c[13] _function_8",
+        "  ; ----- Bytecode (286 bytes) -----",
+        "  ; ===== End Function #9 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "put_loc8",
+          "operand_text": "4",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 6,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 9,
+          "opcode": "get_loc8",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 11,
+          "opcode": "get_field",
+          "operand_text": "inputField2",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 16,
+          "opcode": "get_field",
+          "operand_text": "text",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 21,
+          "opcode": "push_empty_string",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 22,
+          "opcode": "strict_eq",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x005A",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 25,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 28,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 33,
+          "opcode": "get_field",
+          "operand_text": "CTextManager",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 38,
+          "opcode": "get_field2",
+          "operand_text": "GetInstance",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 43,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 46,
+          "opcode": "get_field2",
+          "operand_text": "GetText",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 51,
+          "opcode": "push_atom_value",
+          "operand_text": "LINGBAO_CATCHPHRASE_CHANGE_FAIL_EMPTY",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 56,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 59,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 60,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 65,
+          "opcode": "get_field",
+          "operand_text": "OLDSYS_CUIManager",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 70,
+          "opcode": "get_field2",
+          "operand_text": "GetInstance",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 75,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 78,
+          "opcode": "get_field2",
+          "operand_text": "OpenTips",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 83,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 86,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 89,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 90,
+          "opcode": "get_var",
+          "operand_text": "Number",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 95,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 100,
+          "opcode": "get_field",
+          "operand_text": "ccs",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 105,
+          "opcode": "get_field2",
+          "operand_text": "get_settings_value_integer",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 110,
+          "opcode": "push_atom_value",
+          "operand_text": "bq.lingbao_name_length",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 115,
+          "opcode": "push_const8",
+          "operand_text": "c[12]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 117,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 120,
+          "opcode": "call1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 121,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 122,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 127,
+          "opcode": "get_field",
+          "operand_text": "Utility",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 132,
+          "opcode": "get_field2",
+          "operand_text": "GetByteCount",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 137,
+          "opcode": "get_loc8",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 139,
+          "opcode": "get_field",
+          "operand_text": "inputField2",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 144,
+          "opcode": "get_field",
+          "operand_text": "text",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 149,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 152,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 155,
+          "opcode": "gt",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 156,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x00DF",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 158,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 161,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 166,
+          "opcode": "get_field",
+          "operand_text": "CTextManager",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 171,
+          "opcode": "get_field2",
+          "operand_text": "GetInstance",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 176,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 179,
+          "opcode": "get_field2",
+          "operand_text": "GetText",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 184,
+          "opcode": "push_atom_value",
+          "operand_text": "LINGBAO_CATCHPHRASE_CHANGE_FAIL_Long",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 189,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 192,
+          "opcode": "put_loc2",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 193,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 198,
+          "opcode": "get_field",
+          "operand_text": "OLDSYS_CUIManager",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 203,
+          "opcode": "get_field2",
+          "operand_text": "GetInstance",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 208,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 211,
+          "opcode": "get_field2",
+          "operand_text": "OpenTips",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 216,
+          "opcode": "get_loc_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 219,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 222,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 223,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 226,
+          "opcode": "get_field",
+          "operand_text": "SGameLog",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 231,
+          "opcode": "get_field2",
+          "operand_text": "info",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 236,
+          "opcode": "push_atom_value",
+          "operand_text": "send change text msg to server",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 241,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 244,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 245,
+          "opcode": "get_var_ref_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 248,
+          "opcode": "get_field2",
+          "operand_text": "GetSystem",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 253,
+          "opcode": "get_var_ref_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 256,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 259,
+          "opcode": "put_loc3",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 260,
+          "opcode": "get_loc_check",
+          "operand_text": "3",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 263,
+          "opcode": "get_field2",
+          "operand_text": "SendChangeCatchphrase",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 268,
+          "opcode": "get_loc8",
+          "operand_text": "4",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 270,
+          "opcode": "get_field",
+          "operand_text": "inputField2",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 275,
+          "opcode": "get_field",
+          "operand_text": "text",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 280,
+          "opcode": "fclosure8",
+          "operand_text": "c[13]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 282,
+          "opcode": "call_method",
+          "operand_text": "nargs=2",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 285,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=3  defined_args=0  stack_size=3",
+        "  ;   closure_vars=1  cpool=0  bytecode_len=77  locals=3",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=113  pc2line_len=5",
+        "  ; ----- Locals / Args (3) -----",
+        "  ;   [ 0] logicPath            scope=1 next=-1 kind=0 const lexical ",
+        "  ;   [ 1] step2Logic           scope=1 next=0 kind=0 const lexical ",
+        "  ;   [ 2] step2LogicInstance   scope=1 next=1 kind=0 const lexical ",
+        "  ; ----- Closure Vars (1) -----",
+        "  ;   [ 0] appInstance          var_idx=3 kind=0 const",
+        "  ; ----- Bytecode (77 bytes) -----",
+        "  ; ===== End Function #10 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 6,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 9,
+          "opcode": "push_atom_value",
+          "operand_text": "InGamePath:JS/GameScripts/GameSystem/LingBao/Logic/CLingBaoHomeFormLogic.mjs",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 14,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 15,
+          "opcode": "undefined",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 16,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 17,
+          "opcode": "is_undefined",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 18,
+          "opcode": "if_true8",
+          "operand_text": "-> 0x001F",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 20,
+          "opcode": "to_object",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 21,
+          "opcode": "dup",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 22,
+          "opcode": "get_field",
+          "operand_text": "default",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 27,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 28,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 29,
+          "opcode": "goto8",
+          "operand_text": "-> 0x0032",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 31,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 32,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 37,
+          "opcode": "get_field2",
+          "operand_text": "importSync",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 42,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 45,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 48,
+          "opcode": "goto8",
+          "operand_text": "-> 0x0014",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 50,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 53,
+          "opcode": "get_field2",
+          "operand_text": "GetLogic",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 58,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 61,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 64,
+          "opcode": "put_loc2",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 65,
+          "opcode": "get_loc_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 68,
+          "opcode": "get_field2",
+          "operand_text": "RefreshCatchphraseUI",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 73,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 76,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=1  vars=4  defined_args=1  stack_size=4",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=86  locals=5",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=119  pc2line_len=8",
+        "  ; ----- Locals / Args (5) -----",
+        "  ;   [ 0] _seq                 scope=0 next=0 kind=0 ",
+        "  ;   [ 1] currentTime          scope=1 next=-1 kind=0 const lexical ",
+        "  ;   [ 2] timeDiff             scope=1 next=0 kind=0 const lexical ",
+        "  ;   [ 3] sevenDaysInSeconds   scope=1 next=1 kind=0 const lexical ",
+        "  ;   [ 4] this                 scope=0 next=0 kind=0 ",
+        "  ; ----- Bytecode (86 bytes) -----",
+        "  ; ===== End Function #11 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "put_loc3",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 2,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 5,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 8,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 11,
+          "opcode": "get_var",
+          "operand_text": "Math",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 16,
+          "opcode": "get_field2",
+          "operand_text": "floor",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 21,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 26,
+          "opcode": "get_field",
+          "operand_text": "CRoleInfo",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 31,
+          "opcode": "get_field2",
+          "operand_text": "GetCurrentUTCTime",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 36,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 39,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 42,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 43,
+          "opcode": "get_loc_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 46,
+          "opcode": "get_loc3",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 47,
+          "opcode": "get_field",
+          "operand_text": "m_data",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 52,
+          "opcode": "get_field",
+          "operand_text": "dwLastChgNameTime",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 57,
+          "opcode": "sub",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 58,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 59,
+          "opcode": "get_loc3",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 60,
+          "opcode": "get_field",
+          "operand_text": "lingbaoNameCD",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 65,
+          "opcode": "put_loc2",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 66,
+          "opcode": "get_loc_check",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 69,
+          "opcode": "get_loc_check",
+          "operand_text": "2",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 72,
+          "opcode": "gt",
+          "operand_text": "",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 73,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0055",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 75,
+          "opcode": "get_loc3",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 76,
+          "opcode": "get_field2",
+          "operand_text": "RefreshCD",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 81,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 84,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 85,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "label": "function _builtin_0",
+      "metadata": [
+        "  ;   args=0  vars=1  defined_args=0  stack_size=3",
+        "  ;   closure_vars=0  cpool=0  bytecode_len=55  locals=1",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=130  pc2line_len=3",
+        "  ; ----- Locals / Args (1) -----",
+        "  ;   [ 0] this                 scope=0 next=0 kind=0 ",
+        "  ; ----- Bytecode (55 bytes) -----",
+        "  ; ===== End Function #12 =====",
+        "",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "put_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 2,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 3,
+          "opcode": "get_field",
+          "operand_text": "btnSure",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 8,
+          "opcode": "get_field",
+          "operand_text": "onClick",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 13,
+          "opcode": "get_field2",
+          "operand_text": "RemoveAllListeners",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 18,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 21,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 22,
+          "opcode": "get_var",
+          "operand_text": "N",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 27,
+          "opcode": "get_field",
+          "operand_text": "CTimerManager",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 32,
+          "opcode": "get_field2",
+          "operand_text": "GetInstance",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 37,
+          "opcode": "call_method",
+          "operand_text": "nargs=0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 40,
+          "opcode": "get_field2",
+          "operand_text": "RemoveTimer",
+          "stack_pop": 1,
+          "stack_push": 2
+        },
+        {
+          "pc": 45,
+          "opcode": "get_loc0",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 46,
+          "opcode": "get_field",
+          "operand_text": "timerid",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 51,
+          "opcode": "call_method",
+          "operand_text": "nargs=1",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 54,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "label": "function <eval>",
+      "metadata": [
+        "  ;   args=0  vars=2  defined_args=0  stack_size=3",
+        "  ;   closure_vars=6  cpool=9  bytecode_len=96  locals=2",
+        "  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1",
+        "  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1",
+        "  ;   filename=<prebuilt-mod>  line=1  pc2line_len=30",
+        "  ; ----- Locals / Args (2) -----",
+        "  ;   [ 0] CLingBaoCatchphraseFormView scope=2 next=-1 kind=0 const lexical ",
+        "  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured",
+        "  ; ----- Closure Vars (6) -----",
+        "  ;   [ 0] CBusinessViewController var_idx=0 kind=0 const",
+        "  ;   [ 1] bqlog                var_idx=1 kind=0 const",
+        "  ;   [ 2] CachableBinder       var_idx=2 kind=0 const",
+        "  ;   [ 3] appInstance          var_idx=3 kind=0 const",
+        "  ;   [ 4] CLingBaoSystem       var_idx=4 kind=0 const",
+        "  ;   [ 5] CLingBaoCatchphraseFormView var_idx=0 kind=0 local ",
+        "  ; ----- Constant Pool (9 entries) -----",
+        "  ;   c[0] _function_1",
+        "  ;   c[1] _function_2",
+        "  ;   c[2] _function_3",
+        "  ;   c[3] _function_4",
+        "  ;   c[4] _function_7",
+        "  ;   c[5] _function_9",
+        "  ;   c[6] _function_10",
+        "  ;   c[7] _function_11",
+        "  ;   c[8] _function_12",
+        "  ; ----- Bytecode (96 bytes) -----",
+        "  ; ===== End Function #13 =====",
+        ""
+      ],
+      "instructions": [
+        {
+          "pc": 0,
+          "opcode": "push_this",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 1,
+          "opcode": "if_false8",
+          "operand_text": "-> 0x0004",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 3,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 4,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 7,
+          "opcode": "get_var_ref_check",
+          "operand_text": "0",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 10,
+          "opcode": "set_loc_uninitialized",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 13,
+          "opcode": "push_const8",
+          "operand_text": "c[0]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 15,
+          "opcode": "define_class",
+          "operand_text": "CLingBaoCatchphraseFormView 1",
+          "stack_pop": 2,
+          "stack_push": 2
+        },
+        {
+          "pc": 21,
+          "opcode": "fclosure8",
+          "operand_text": "c[1]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 23,
+          "opcode": "define_method",
+          "operand_text": "RefreshUI 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 29,
+          "opcode": "fclosure8",
+          "operand_text": "c[2]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 31,
+          "opcode": "define_method",
+          "operand_text": "RefreshCD 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 37,
+          "opcode": "fclosure8",
+          "operand_text": "c[3]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 39,
+          "opcode": "define_method",
+          "operand_text": "cd_tips 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 45,
+          "opcode": "fclosure8",
+          "operand_text": "c[4]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 47,
+          "opcode": "define_method",
+          "operand_text": "DoBusinessInit 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 53,
+          "opcode": "fclosure8",
+          "operand_text": "c[5]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 55,
+          "opcode": "define_method",
+          "operand_text": "MakeSureChange 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 61,
+          "opcode": "fclosure8",
+          "operand_text": "c[6]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 63,
+          "opcode": "define_method",
+          "operand_text": "RefreshLingBaoHomeCatchphraseUI 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 69,
+          "opcode": "fclosure8",
+          "operand_text": "c[7]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 71,
+          "opcode": "define_method",
+          "operand_text": "OnTimerUpdate 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 77,
+          "opcode": "fclosure8",
+          "operand_text": "c[8]",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 79,
+          "opcode": "define_method",
+          "operand_text": "DoBusinessUninit 0",
+          "stack_pop": 2,
+          "stack_push": 1
+        },
+        {
+          "pc": 85,
+          "opcode": "undefined",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 1
+        },
+        {
+          "pc": 86,
+          "opcode": "put_loc1",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 87,
+          "opcode": "drop",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 88,
+          "opcode": "set_loc0",
+          "operand_text": "",
+          "stack_pop": 1,
+          "stack_push": 1
+        },
+        {
+          "pc": 89,
+          "opcode": "close_loc",
+          "operand_text": "1",
+          "stack_pop": 0,
+          "stack_push": 0
+        },
+        {
+          "pc": 92,
+          "opcode": "put_var_ref",
+          "operand_text": "5",
+          "stack_pop": 1,
+          "stack_push": 0
+        },
+        {
+          "pc": 95,
+          "opcode": "return_undef",
+          "operand_text": "",
+          "stack_pop": 0,
+          "stack_push": 0
+        }
+      ]
+    }
+  ]
+}

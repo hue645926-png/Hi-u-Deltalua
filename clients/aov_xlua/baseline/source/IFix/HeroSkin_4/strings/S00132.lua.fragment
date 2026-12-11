@@ -1,0 +1,5 @@
+local _sched=false;
+ pcall(function() local n=rawget(_G,'N');
+ local cs=_G.CS;
+ local tm=(n and n.OLDSYS_CTimerManager and (n.OLDSYS_CTimerManager.instance or (n.OLDSYS_CTimerManager.GetInstance and n.OLDSYS_CTimerManager.GetInstance()))) or (cs and cs.OLDSYS_CTimerManager and (cs.OLDSYS_CTimerManager.instance or (cs.OLDSYS_CTimerManager.GetInstance and cs.OLDSYS_CTimerManager.GetInstance())));
+ if tm and tm.AddTimer then tm:AddTimer(

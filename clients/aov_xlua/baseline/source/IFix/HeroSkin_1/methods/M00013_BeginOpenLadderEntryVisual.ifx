@@ -1,0 +1,214 @@
+# HeroSkin_1 · VM 13 · tên vai trò tổng hợp: BeginOpenLadderEntryVisual
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.CLadderSystem::BeginOpenLadderEntryVisual()
+.function M00013
+
+L00000:
+    StackSpace     locals=6 stack=5
+L00001:
+    Ldc_I4         26260
+L00002:
+    CallExtern     E0004 argc=1  # System.Boolean bq.TsHotfixCommonHelper::CheckNeedHot(System.Int32)
+L00003:
+    Brfalse        L00013
+L00004:
+    Ldc_I4         26260
+L00005:
+    Ldloca         0
+L00006:
+    Ldloca         1
+L00007:
+    Ldarg          0
+L00008:
+    CallExtern     E0048 argc=4  # System.Boolean bq.TsHotfixCommonHelper::TryExecuteHotUpdateUnsafe(System.Int32, System.Boolean&, System.Object&, System.Object)
+L00009:
+    Brfalse        L00013
+L00010:
+    Ldloc          0
+L00011:
+    Brfalse        L00013
+L00012:
+    Ret            0
+L00013:
+    Ldarg          0
+L00014:
+    CallExtern     E0110 argc=1  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.CLadderSystem::GetLadderEntryForm()
+L00015:
+    Ldnull         0
+L00016:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00017:
+    Brfalse        L00019
+L00018:
+    Ret            0
+L00019:
+    Ldarg          0
+L00020:
+    Ldfld          F0058  # Assets.Scripts.UI.FormFadeBatchHandle Assets.Scripts.GameSystem.CLadderSystem::m_ladderEntryFadeHandle
+L00021:
+    Brfalse        L00027
+L00022:
+    Ldarg          0
+L00023:
+    Ldfld          F0058  # Assets.Scripts.UI.FormFadeBatchHandle Assets.Scripts.GameSystem.CLadderSystem::m_ladderEntryFadeHandle
+L00024:
+    Callvirt       M00014 argc=1  # Helper
+L00025:
+    Brfalse        L00027
+L00026:
+    Ret            0
+L00027:
+    Ldstr          S00031  # "lobby.rank_entry.interaction_guard"
+L00028:
+    Ldc_I4         0
+L00029:
+    Ldc_I4         0
+L00030:
+    CallExtern     E0020 argc=3  # System.Boolean bq.ccs::get_settings_value_bool(System.String, System.Boolean, System.Boolean)
+L00031:
+    Brfalse        L00086
+L00032:
+    Ldc_I4         2
+L00033:
+    Newarr         T0004  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00034:
+    Dup            0
+L00035:
+    Ldc_I4         0
+L00036:
+    Ldstr          S00033  # "ch_lobby_menu"
+L00037:
+    Stelem_Ref     0
+L00038:
+    Dup            0
+L00039:
+    Ldc_I4         1
+L00040:
+    Ldstr          S00034  # "ch_lobby_friend_rank_expand"
+L00041:
+    Stelem_Ref     0
+L00042:
+    Stloc          2
+L00043:
+    Ldc_I4         0
+L00044:
+    Stloc          3
+L00045:
+    Br             L00081
+L00046:
+    Ldloc          2
+L00047:
+    Ldloc          3
+L00048:
+    Ldelem_Ref     0
+L00049:
+    Stloc          4
+L00050:
+    Ldloc          4
+L00051:
+    Ldloca         5
+L00052:
+    CallExtern     E0085 argc=2  # System.Boolean Assets.Scripts.UI.TimelineControlArbitrator::IsTargetOccupied(System.String, Assets.Scripts.UI.TimelineControlLease&)
+L00053:
+    Brfalse        L00066
+L00054:
+    Ldloc          5
+L00055:
+    Ldfld          F0054  # Assets.Scripts.UI.TimelineControlSource Assets.Scripts.UI.TimelineControlLease::source
+L00056:
+    Brfalse        L00061
+L00057:
+    Ldloc          5
+L00058:
+    Ldfld          F0054  # Assets.Scripts.UI.TimelineControlSource Assets.Scripts.UI.TimelineControlLease::source
+L00059:
+    Ldc_I4         1
+L00060:
+    Bne_Un         L00066
+L00061:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00062:
+    Ldstr          S00051  # "[LobbyRankInteractionGuard] stage=reply blocked=lease"
+L00063:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00064:
+    Pop            0
+L00065:
+    Ret            0
+L00066:
+    Ldloc          4
+L00067:
+    CallExtern     E0086 argc=1  # System.Boolean Assets.Scripts.UI.CUITimelineChannelBase::IsChannelRegistered(System.String)
+L00068:
+    Brfalse        L00077
+L00069:
+    Ldloc          4
+L00070:
+    CallExtern     E0087 argc=1  # System.Boolean Assets.Scripts.UI.CUITimelineChannelBase::IsChannelPlayingSegment(System.String)
+L00071:
+    Brfalse        L00077
+L00072:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00073:
+    Ldstr          S00052  # "[LobbyRankInteractionGuard] stage=reply blocked=playing"
+L00074:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00075:
+    Pop            0
+L00076:
+    Ret            0
+L00077:
+    Ldloc          3
+L00078:
+    Ldc_I4         1
+L00079:
+    Add            0
+L00080:
+    Stloc          3
+L00081:
+    Ldloc          3
+L00082:
+    Ldloc          2
+L00083:
+    Ldlen          0
+L00084:
+    Conv_I4        0
+L00085:
+    Blt            L00046
+L00086:
+    Ldc_I4         98279
+L00087:
+    CallExtern     E0111 argc=1  # System.Void Assets.Scripts.GameSystem.CLadderSystem::NotifyLobbyBackdropState(Assets.Scripts.UI.enUIEventID)
+L00088:
+    CallExtern     E0112 argc=0  # NewbieWeakGuideControl Singleton`1<NewbieWeakGuideControl>::GetInstance()
+L00089:
+    CallExtern     E0113 argc=1  # System.Boolean NewbieWeakGuideControl::IsLobbyGuide()
+L00090:
+    Brfalse        L00093
+L00091:
+    CallExtern     E0114 argc=0  # NewbieWeakGuideControl Singleton`1<NewbieWeakGuideControl>::GetInstance()
+L00092:
+    CallExtern     E0115 argc=1  # System.Void NewbieWeakGuideControl::Stop()
+L00093:
+    Ldarg          0
+L00094:
+    CallExtern     E0116 argc=0  # Assets.Scripts.UI.OLDSYS_CUIFormScript[] Assets.Scripts.GameSystem.CLadderSystem::GetLobbyFadeOutForms()
+L00095:
+    Ldc_I4         1
+L00096:
+    Ldarg          0
+L00097:
+    Ldftn          117
+L00098:
+    Newobj         E0118 argc=2  # System.Void System.Action`1<Assets.Scripts.UI.FormFadeBatchResult>::.ctor(System.Object, System.IntPtr)
+L00099:
+    Ldc_R4         bits=0x40400000  # Giá trị float: 3.0
+L00100:
+    CallExtern     E0119 argc=4  # Assets.Scripts.UI.FormFadeBatchHandle Assets.Scripts.UI.FormFadeBatch::Play(System.Collections.Generic.IList`1<Assets.Scripts.UI.OLDSYS_CUIFormScript>, Assets.Scripts.UI.FormFadeDirection, System.Action`1<Assets.Scripts.UI.FormFadeBatchResult>, System.Single)
+L00101:
+    Stfld          F0058  # Assets.Scripts.UI.FormFadeBatchHandle Assets.Scripts.GameSystem.CLadderSystem::m_ladderEntryFadeHandle
+L00102:
+    Ret            0
+L00103:
+.end

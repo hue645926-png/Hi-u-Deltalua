@@ -1,0 +1,343 @@
+# HeroSkin_4 · VM 38 · tên vai trò tổng hợp: HandleKeyCommand
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00038
+
+.handler kind=0 type=T0014 try=L00075:L00091 body=L00091:L00094
+.handler kind=0 type=T0014 try=L00001:L00160 body=L00160:L00165
+L00000:
+    StackSpace     locals=10 stack=5
+L00001:
+    Ldarg          0
+L00002:
+    Ldloca         0
+L00003:
+    Call           M00039 argc=2  # ParseKeyCommand
+L00004:
+    Stloc          1
+L00005:
+    Ldloc          0
+L00006:
+    Brtrue         L00012
+L00007:
+    Ldloc          1
+L00008:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00009:
+    Ldc_I4         0
+L00010:
+    Ceq            0
+L00011:
+    Br             L00013
+L00012:
+    Ldc_I4         1
+L00013:
+    Stloc          9
+L00014:
+    Ldloc          9
+L00015:
+    Brtrue         L00020
+L00016:
+    Ldc_I4         0
+L00017:
+    Stloc          8
+L00018:
+    Br             L00165
+L00019:
+    Nop            0
+L00020:
+    Ldloc          0
+L00021:
+    Brtrue         L00030
+L00022:
+    Ldstr          S00003  # "d21118bc4d134683230a929c3ee7bad255816c6683022e68f6ae3f7a29ba" · XOR giải ra: "리소스동기화완료표식"
+L00023:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00024:
+    CallExtern     E0015 argc=1  # UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+L00025:
+    Ldnull         0
+L00026:
+    CallExtern     E0004 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00027:
+    Ldc_I4         0
+L00028:
+    Ceq            0
+L00029:
+    Br             L00031
+L00030:
+    Ldc_I4         1
+L00031:
+    Stloc          9
+L00032:
+    Ldloc          9
+L00033:
+    Brtrue         L00038
+L00034:
+    Ldc_I4         0
+L00035:
+    Stloc          8
+L00036:
+    Br             L00165
+L00037:
+    Nop            0
+L00038:
+    Ldloc          1
+L00039:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00040:
+    Ldc_I4         0
+L00041:
+    Ceq            0
+L00042:
+    Stloc          9
+L00043:
+    Ldloc          9
+L00044:
+    Brtrue         L00053
+L00045:
+    Ldstr          S00004  # ""
+L00046:
+    Ldstr          S00004  # ""
+L00047:
+    Ldc_I4         0
+L00048:
+    Call           M00036 argc=3  # BuildLoginGui
+L00049:
+    Ldc_I4         1
+L00050:
+    Stloc          8
+L00051:
+    Br             L00165
+L00052:
+    Nop            0
+L00053:
+    Ldloc          1
+L00054:
+    Ldstr          S00141  # "off"
+L00055:
+    Ldc_I4         5
+L00056:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00057:
+    Brtrue         L00070
+L00058:
+    Ldloc          1
+L00059:
+    Ldstr          S00142  # "clear"
+L00060:
+    Ldc_I4         5
+L00061:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00062:
+    Brtrue         L00070
+L00063:
+    Ldloc          1
+L00064:
+    Ldstr          S00143  # "reset"
+L00065:
+    Ldc_I4         5
+L00066:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00067:
+    Ldc_I4         0
+L00068:
+    Ceq            0
+L00069:
+    Br             L00071
+L00070:
+    Ldc_I4         0
+L00071:
+    Stloc          9
+L00072:
+    Ldloc          9
+L00073:
+    Brtrue         L00102
+L00074:
+    Call           M00028 argc=0  # ClearSavedCredential
+L00075:
+    Ldstr          S00003  # "d21118bc4d134683230a929c3ee7bad255816c6683022e68f6ae3f7a29ba" · XOR giải ra: "리소스동기화완료표식"
+L00076:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00077:
+    CallExtern     E0015 argc=1  # UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+L00078:
+    Stloc          2
+L00079:
+    Ldloc          2
+L00080:
+    Ldnull         0
+L00081:
+    CallExtern     E0004 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00082:
+    Ldc_I4         0
+L00083:
+    Ceq            0
+L00084:
+    Stloc          9
+L00085:
+    Ldloc          9
+L00086:
+    Brtrue         L00089
+L00087:
+    Ldloc          2
+L00088:
+    CallExtern     E0104 argc=1  # System.Void UnityEngine.Object::Destroy(UnityEngine.Object)
+L00089:
+    Br             L00094
+L00090:
+    Nop            0
+L00091:
+    Pop            0
+L00092:
+    Br             L00094
+L00093:
+    Nop            0
+L00094:
+    Ldstr          S00144  # "Đã xóa bản quyền cũ khỏi thiết bị. Vui lòng dán mã mới để kích hoạt."
+L00095:
+    Ldstr          S00004  # ""
+L00096:
+    Ldc_I4         0
+L00097:
+    Call           M00036 argc=3  # BuildLoginGui
+L00098:
+    Ldc_I4         1
+L00099:
+    Stloc          8
+L00100:
+    Br             L00165
+L00101:
+    Nop            0
+L00102:
+    CallExtern     E0016 argc=0  # System.String UnityEngine.SystemInfo::get_deviceUniqueIdentifier()
+L00103:
+    Stloc          3
+L00104:
+    Ldloc          3
+L00105:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00106:
+    Ldc_I4         0
+L00107:
+    Ceq            0
+L00108:
+    Stloc          9
+L00109:
+    Ldloc          9
+L00110:
+    Brtrue         L00119
+L00111:
+    Ldc_I4         0
+L00112:
+    Ldstr          S00145  # "LỖI THIẾT BỊ"
+L00113:
+    Ldstr          S00146  # "Không thể đọc mã định danh thiết bị."
+L00114:
+    Call           M00040 argc=3  # ShowAuthResult
+L00115:
+    Ldc_I4         1
+L00116:
+    Stloc          8
+L00117:
+    Br             L00165
+L00118:
+    Nop            0
+L00119:
+    CallExtern     E0017 argc=0  # System.String UnityEngine.SystemInfo::get_deviceModel()
+L00120:
+    Stloc          4
+L00121:
+    Ldloc          4
+L00122:
+    Ldnull         0
+L00123:
+    Ceq            0
+L00124:
+    Ldc_I4         0
+L00125:
+    Ceq            0
+L00126:
+    Stloc          9
+L00127:
+    Ldloc          9
+L00128:
+    Brtrue         L00131
+L00129:
+    Ldstr          S00004  # ""
+L00130:
+    Stloc          4
+L00131:
+    Newobj         E0018 argc=0  # System.Void System.Security.Cryptography.RNGCryptoServiceProvider::.ctor()
+L00132:
+    Stloc          5
+L00133:
+    Ldloc          1
+L00134:
+    Ldloc          3
+L00135:
+    Ldloc          4
+L00136:
+    Ldloc          5
+L00137:
+    Ldloca         6
+L00138:
+    Call           M00007 argc=5  # LicenseExchange
+L00139:
+    Stloc          7
+L00140:
+    Ldloc          7
+L00141:
+    Ldc_I4         0
+L00142:
+    Ceq            0
+L00143:
+    Stloc          9
+L00144:
+    Ldloc          9
+L00145:
+    Brtrue         L00151
+L00146:
+    Ldc_I4         1
+L00147:
+    Ldstr          S00090  # "KÍCH HOẠT THÀNH CÔNG"
+L00148:
+    Ldstr          S00154  # "Bản quyền đã được gắn vĩnh viễn cho thiết bị này.\nLần mở game tiếp theo hệ thống sẽ tự động đăng nhập."
+L00149:
+    Call           M00040 argc=3  # ShowAuthResult
+L00150:
+    Br             L00156
+L00151:
+    Ldc_I4         0
+L00152:
+    Ldstr          S00155  # "XÁC THỰC THẤT BẠI"
+L00153:
+    Ldloc          6
+L00154:
+    Call           M00035 argc=1  # ExplainAuthError
+L00155:
+    Call           M00040 argc=3  # ShowAuthResult
+L00156:
+    Ldc_I4         1
+L00157:
+    Stloc          8
+L00158:
+    Br             L00165
+L00159:
+    Nop            0
+L00160:
+    Pop            0
+L00161:
+    Ldc_I4         1
+L00162:
+    Stloc          8
+L00163:
+    Br             L00165
+L00164:
+    Nop            0
+L00165:
+    Ldloc          8
+L00166:
+    Ret            1
+L00167:
+.end

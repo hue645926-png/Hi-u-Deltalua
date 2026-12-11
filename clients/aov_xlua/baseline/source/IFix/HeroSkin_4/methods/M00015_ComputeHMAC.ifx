@@ -1,0 +1,64 @@
+# HeroSkin_4 · VM 15 · tên vai trò tổng hợp: ComputeHMAC
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00015
+
+.handler kind=2 type=none try=L00006:L00017 body=L00017:L00026
+L00000:
+    StackSpace     locals=4 stack=3
+L00001:
+    CallExtern     E0012 argc=0  # System.Text.Encoding System.Text.Encoding::get_UTF8()
+L00002:
+    Ldarg          0
+L00003:
+    CallExtern     E0024 argc=2  # System.Byte[] System.Text.Encoding::GetBytes(System.String)
+L00004:
+    Newobj         E0047 argc=1  # System.Void System.Security.Cryptography.HMACSHA256::.ctor(System.Byte[])
+L00005:
+    Stloc          0
+L00006:
+    Ldloc          0
+L00007:
+    CallExtern     E0012 argc=0  # System.Text.Encoding System.Text.Encoding::get_UTF8()
+L00008:
+    Ldarg          1
+L00009:
+    CallExtern     E0024 argc=2  # System.Byte[] System.Text.Encoding::GetBytes(System.String)
+L00010:
+    CallExtern     E0025 argc=2  # System.Byte[] System.Security.Cryptography.HashAlgorithm::ComputeHash(System.Byte[])
+L00011:
+    Stloc          1
+L00012:
+    Ldloc          1
+L00013:
+    Call           M00009 argc=1  # BytesToLowerHex
+L00014:
+    Stloc          2
+L00015:
+    Leave          L00026  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00016:
+    Br             L00017
+L00017:
+    Ldloc          0
+L00018:
+    Ldnull         0
+L00019:
+    Ceq            0
+L00020:
+    Stloc          3
+L00021:
+    Ldloc          3
+L00022:
+    Brtrue         L00025
+L00023:
+    Ldloc          0
+L00024:
+    CallExtern     E0026 argc=1  # System.Void System.IDisposable::Dispose()
+L00025:
+    Endfinally     -1
+L00026:
+    Ldloc          2
+L00027:
+    Ret            1
+L00028:
+.end

@@ -1,0 +1,132 @@
+# HeroSkin_1 · VM 7 · tên vai trò tổng hợp: ApplyListHostHeroInfoTaskNodeRect
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.HeroSelectBanPickWindow::ApplyListHostHeroInfoTaskNodeRect(System.Boolean)
+.function M00007
+
+L00000:
+    StackSpace     locals=3 stack=18
+L00001:
+    Ldc_I4         26104
+L00002:
+    CallExtern     E0004 argc=1  # System.Boolean bq.TsHotfixCommonHelper::CheckNeedHot(System.Int32)
+L00003:
+    Brfalse        L00028
+L00004:
+    Ldc_I4         26104
+L00005:
+    Ldloca         1
+L00006:
+    Ldloca         2
+L00007:
+    Ldarg          0
+L00008:
+    Ldstr          S00001  # "b"
+L00009:
+    Ldarga         1
+L00010:
+    Conv_U         0
+L00011:
+    Ldnull         0
+L00012:
+    Ldnull         0
+L00013:
+    Ldnull         0
+L00014:
+    Ldnull         0
+L00015:
+    Ldnull         0
+L00016:
+    Ldnull         0
+L00017:
+    Ldnull         0
+L00018:
+    Ldnull         0
+L00019:
+    Ldnull         0
+L00020:
+    Ldnull         0
+L00021:
+    Ldnull         0
+L00022:
+    Ldnull         0
+L00023:
+    CallExtern     E0005 argc=18  # System.Boolean bq.TsHotfixCommonHelper::TryExecuteHotUpdateUnsafe(System.Int32, System.Boolean&, System.Object&, System.Object, System.String, System.Void*, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object)
+L00024:
+    Brfalse        L00028
+L00025:
+    Ldloc          1
+L00026:
+    Brfalse        L00028
+L00027:
+    Ret            0
+L00028:
+    Ldarg          0
+L00029:
+    Ldfld          F0029  # UnityEngine.GameObject Assets.Scripts.GameSystem.HeroSelectBanPickWindow::ListHostHeroInfo
+L00030:
+    Ldnull         0
+L00031:
+    CallExtern     E0055 argc=2  # System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)
+L00032:
+    Brfalse        L00034
+L00033:
+    Ret            0
+L00034:
+    Ldarg          1
+L00035:
+    Brtrue         L00038
+L00036:
+    Ldstr          S00024  # "NoTask"
+L00037:
+    Br             L00039
+L00038:
+    Ldstr          S00025  # "WithTask"
+L00039:
+    Stloc          0
+L00040:
+    Ldloc          0
+L00041:
+    Ldarg          0
+L00042:
+    Ldfld          F0030  # Assets.Scripts.UI.CUIRectTransformStatus Assets.Scripts.GameSystem.HeroSelectBanPickWindow::listRectTransformStatus
+L00043:
+    CallExtern     E0056 argc=1  # Assets.Scripts.UI.CUIRectTransformStatus+StatusData Assets.Scripts.UI.CUIStatus`1<Assets.Scripts.UI.CUIRectTransformStatus+StatusData>::get_CurrentStatus()
+L00044:
+    Ldfld          F0031  # System.String Assets.Scripts.UI.CUIStatusData::key
+L00045:
+    CallExtern     E0019 argc=2  # System.Boolean System.String::op_Equality(System.String, System.String)
+L00046:
+    Brfalse        L00048
+L00047:
+    Ret            0
+L00048:
+    Ldarg          0
+L00049:
+    Ldfld          F0030  # Assets.Scripts.UI.CUIRectTransformStatus Assets.Scripts.GameSystem.HeroSelectBanPickWindow::listRectTransformStatus
+L00050:
+    Ldloc          0
+L00051:
+    Ldc_I4         0
+L00052:
+    CallExtern     E0057 argc=3  # System.Void Assets.Scripts.UI.CUIStatus`1<Assets.Scripts.UI.CUIRectTransformStatus+StatusData>::SetStatus(System.String, System.Boolean)
+L00053:
+    Ldarg          0
+L00054:
+    Ldfld          F0032  # Assets.Scripts.UI.OLDSYS_CUIListScript Assets.Scripts.GameSystem.HeroSelectBanPickWindow::HeroListScript
+L00055:
+    Ldnull         0
+L00056:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00057:
+    Brfalse        L00061
+L00058:
+    Ldarg          0
+L00059:
+    Ldfld          F0032  # Assets.Scripts.UI.OLDSYS_CUIListScript Assets.Scripts.GameSystem.HeroSelectBanPickWindow::HeroListScript
+L00060:
+    CallExtern     E0058 argc=1  # System.Void Assets.Scripts.UI.UIList::ResetScrollAreaSize()
+L00061:
+    Ret            0
+L00062:
+.end

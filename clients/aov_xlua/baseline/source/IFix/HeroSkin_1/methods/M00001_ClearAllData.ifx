@@ -1,0 +1,110 @@
+# HeroSkin_1 · VM 1 · tên vai trò tổng hợp: ClearAllData
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.UI.EventPatchManager::ClearAllData(System.Boolean)
+.function M00001
+
+L00000:
+    StackSpace     locals=2 stack=18
+L00001:
+    Ldc_I4         23426
+L00002:
+    CallExtern     E0004 argc=1  # System.Boolean bq.TsHotfixCommonHelper::CheckNeedHot(System.Int32)
+L00003:
+    Brfalse        L00028
+L00004:
+    Ldc_I4         23426
+L00005:
+    Ldloca         0
+L00006:
+    Ldloca         1
+L00007:
+    Ldarg          0
+L00008:
+    Ldstr          S00001  # "b"
+L00009:
+    Ldarga         1
+L00010:
+    Conv_U         0
+L00011:
+    Ldnull         0
+L00012:
+    Ldnull         0
+L00013:
+    Ldnull         0
+L00014:
+    Ldnull         0
+L00015:
+    Ldnull         0
+L00016:
+    Ldnull         0
+L00017:
+    Ldnull         0
+L00018:
+    Ldnull         0
+L00019:
+    Ldnull         0
+L00020:
+    Ldnull         0
+L00021:
+    Ldnull         0
+L00022:
+    Ldnull         0
+L00023:
+    CallExtern     E0005 argc=18  # System.Boolean bq.TsHotfixCommonHelper::TryExecuteHotUpdateUnsafe(System.Int32, System.Boolean&, System.Object&, System.Object, System.String, System.Void*, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object)
+L00024:
+    Brfalse        L00028
+L00025:
+    Ldloc          0
+L00026:
+    Brfalse        L00028
+L00027:
+    Ret            0
+L00028:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00029:
+    Ldstr          S00002  # "[PaiLianTrace] ClearAllData isLogout={0} BattleListCount(before)={1}"
+L00030:
+    Ldarg          1
+L00031:
+    CallExtern     E0006 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Boolean)
+L00032:
+    Ldarg          0
+L00033:
+    Ldfld          F0001  # ListView`1<Assets.Scripts.UI.LobbyTipMessageBoxEventItem> Assets.Scripts.UI.EventPatchManager::m_BattleToLobbyTipMessageBoxEventList
+L00034:
+    CallExtern     E0007 argc=1  # System.Int32 ListViewBase::get_Count()
+L00035:
+    CallExtern     E0008 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00036:
+    CallExtern     E0009 argc=4  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper, bq.impl.param_wrapper)
+L00037:
+    Pop            0
+L00038:
+    Ldarg          1
+L00039:
+    Brfalse        L00046
+L00040:
+    Ldarg          0
+L00041:
+    Ldc_I4         0
+L00042:
+    Stfld          F0002  # System.Boolean Assets.Scripts.UI.EventPatchManager::HasRsp
+L00043:
+    Ldarg          0
+L00044:
+    Ldfld          F0003  # DictionaryView`2<System.String,ResData.ResTipShowCdnPriorityCfg> Assets.Scripts.UI.EventPatchManager::m_PriorityConfigItemMap
+L00045:
+    CallExtern     E0010 argc=1  # System.Void DictionaryView`2<System.String,ResData.ResTipShowCdnPriorityCfg>::Clear()
+L00046:
+    CallExtern     E0011 argc=0  # Assets.Scripts.GameSystem.CLobbySystem Singleton`1<Assets.Scripts.GameSystem.CLobbySystem>::get_instance()
+L00047:
+    CallExtern     E0012 argc=1  # System.Void Assets.Scripts.GameSystem.CLobbySystem::ResetOpenTipsData()
+L00048:
+    Ldarg          0
+L00049:
+    CallExtern     E0013 argc=1  # System.Void Assets.Scripts.UI.EventPatchManager::ResetState()
+L00050:
+    Ret            0
+L00051:
+.end

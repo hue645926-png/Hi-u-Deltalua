@@ -1,0 +1,1935 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/LobbyBackdrop/LobbyBackdropFormLogic.mjs.qjbc
+; Size: 7739 bytes (7739 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "./LobbyBackdropFormView.mjs"
+;   from "./LobbyBackdropConfig.mjs"
+;   from "../../../MainApp.mjs"
+;   from "../../../Plugins/BqLog.mjs"
+;   from "../../Util/cachableBinder.mjs"
+;   from "./LobbyBackdropLogic.mjs"
+;   from "./LobbyBackdropVariantResolver.mjs"
+; Exports:
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=141  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=11  pc2line_len=11
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 1] new.target           scope=0 next=0 kind=0 
+  ;   [ 2] arguments            scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (141 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc2                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc2                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       3    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            3    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            3    ; stack -0 +1
+  [0x0030] null                        ; stack -0 +1
+  [0x0031] put_field                config    ; stack -2 +0
+  [0x0036] get_loc_check            3    ; stack -0 +1
+  [0x0039] null                        ; stack -0 +1
+  [0x003A] put_field                variantResolver    ; stack -2 +0
+  [0x003F] get_loc_check            3    ; stack -0 +1
+  [0x0042] null                        ; stack -0 +1
+  [0x0043] put_field                activeVariant    ; stack -2 +0
+  [0x0048] get_loc_check            3    ; stack -0 +1
+  [0x004B] push_atom_value          lobby    ; stack -0 +1
+  [0x0050] put_field                currentState    ; stack -2 +0
+  [0x0055] get_loc_check            3    ; stack -0 +1
+  [0x0058] push_atom_value          lobby    ; stack -0 +1
+  [0x005D] put_field                committedState    ; stack -2 +0
+  [0x0062] get_loc_check            3    ; stack -0 +1
+  [0x0065] null                        ; stack -0 +1
+  [0x0066] put_field                modelTransitionTarget    ; stack -2 +0
+  [0x006B] get_loc_check            3    ; stack -0 +1
+  [0x006E] push_atom_value          none    ; stack -0 +1
+  [0x0073] put_field                pendingRankModelEnterMode    ; stack -2 +0
+  [0x0078] get_loc_check            3    ; stack -0 +1
+  [0x007B] get_var                  Set    ; stack -0 +1
+  [0x0080] dup                         ; stack -1 +2
+  [0x0081] call_constructor         nargs=0    ; stack -2 +1
+  [0x0084] put_field                failedContentKeys    ; stack -2 +0
+  [0x0089] get_loc_check            3    ; stack -0 +1
+  [0x008C] return                      ; stack -1 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=1
+  ;   closure_vars=1  cpool=0  bytecode_len=4  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=22  pc2line_len=2
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=4 kind=0 const
+  ; ----- Bytecode (4 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] return                      ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=1
+  ;   closure_vars=1  cpool=0  bytecode_len=9  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=25  pc2line_len=2
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] LobbyBackdropLogic   var_idx=7 kind=0 const
+  ; ----- Bytecode (9 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] get_field                LobbyBackdropFormPath    ; stack -1 +1
+  [0x0008] return                      ; stack -1 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=9  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=28  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] cmp                  scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] LobbyBackdropFormView var_idx=1 kind=0 const
+  ; ----- Bytecode (9 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] dup                         ; stack -1 +2
+  [0x0004] get_arg0                    ; stack -0 +1
+  [0x0005] call_constructor         nargs=1    ; stack -2 +1
+  [0x0008] return                      ; stack -1 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=7
+  ;   closure_vars=2  cpool=0  bytecode_len=228  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=31  pc2line_len=8
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] appInstance          var_idx=4 kind=0 const
+  ;   [ 1] CachableBinder       var_idx=6 kind=0 const
+  ; ----- Bytecode (228 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x000A] push_i32                 98279 (0x17FE7)    ; stack -0 +1
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] get_field                OnEnterRank    ; stack -1 +1
+  [0x0015] get_loc0                    ; stack -0 +1
+  [0x0016] call_method              nargs=3    ; stack -2 +1
+  [0x0019] drop                        ; stack -1 +0
+  [0x001A] get_var_ref_check        0    ; stack -0 +1
+  [0x001D] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x0022] push_i32                 98280 (0x17FE8)    ; stack -0 +1
+  [0x0027] get_loc0                    ; stack -0 +1
+  [0x0028] get_field                OnLeaveRank    ; stack -1 +1
+  [0x002D] get_loc0                    ; stack -0 +1
+  [0x002E] call_method              nargs=3    ; stack -2 +1
+  [0x0031] drop                        ; stack -1 +0
+  [0x0032] get_var_ref_check        0    ; stack -0 +1
+  [0x0035] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x003A] push_i32                 515531051 (0x1EBA612B)    ; stack -0 +1
+  [0x003F] get_loc0                    ; stack -0 +1
+  [0x0040] get_field                OnLobbyBackdropDlcStateChanged    ; stack -1 +1
+  [0x0045] get_loc0                    ; stack -0 +1
+  [0x0046] call_method              nargs=3    ; stack -2 +1
+  [0x0049] drop                        ; stack -1 +0
+  [0x004A] get_var                  N    ; stack -0 +1
+  [0x004F] get_field                OLDSYS_CUIEventManager    ; stack -1 +1
+  [0x0054] get_field2               GetInstance    ; stack -1 +2
+  [0x0059] call_method              nargs=0    ; stack -2 +1
+  [0x005C] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x0061] push_i16                 9059    ; stack -0 +1
+  [0x0064] get_var_ref_check        1    ; stack -0 +1
+  [0x0067] get_field2               bind    ; stack -1 +2
+  [0x006C] get_loc0                    ; stack -0 +1
+  [0x006D] get_field                OnLadderEntryOpened    ; stack -1 +1
+  [0x0072] get_loc0                    ; stack -0 +1
+  [0x0073] call_method              nargs=2    ; stack -2 +1
+  [0x0076] call_method              nargs=2    ; stack -2 +1
+  [0x0079] drop                        ; stack -1 +0
+  [0x007A] get_var                  N    ; stack -0 +1
+  [0x007F] get_field                OLDSYS_CUIEventManager    ; stack -1 +1
+  [0x0084] get_field2               GetInstance    ; stack -1 +2
+  [0x0089] call_method              nargs=0    ; stack -2 +1
+  [0x008C] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x0091] push_i16                 9034    ; stack -0 +1
+  [0x0094] get_var_ref_check        1    ; stack -0 +1
+  [0x0097] get_field2               bind    ; stack -1 +2
+  [0x009C] get_loc0                    ; stack -0 +1
+  [0x009D] get_field                OnLadderEntryAppear    ; stack -1 +1
+  [0x00A2] get_loc0                    ; stack -0 +1
+  [0x00A3] call_method              nargs=2    ; stack -2 +1
+  [0x00A6] call_method              nargs=2    ; stack -2 +1
+  [0x00A9] drop                        ; stack -1 +0
+  [0x00AA] get_var                  N    ; stack -0 +1
+  [0x00AF] get_field                OLDSYS_CUIEventManager    ; stack -1 +1
+  [0x00B4] get_field2               GetInstance    ; stack -1 +2
+  [0x00B9] call_method              nargs=0    ; stack -2 +1
+  [0x00BC] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x00C1] push_i16                 272    ; stack -0 +1
+  [0x00C4] get_var_ref_check        1    ; stack -0 +1
+  [0x00C7] get_field2               bind    ; stack -1 +2
+  [0x00CC] get_loc0                    ; stack -0 +1
+  [0x00CD] get_field                OnLobbyFormVisible    ; stack -1 +1
+  [0x00D2] get_loc0                    ; stack -0 +1
+  [0x00D3] call_method              nargs=2    ; stack -2 +1
+  [0x00D6] call_method              nargs=2    ; stack -2 +1
+  [0x00D9] drop                        ; stack -1 +0
+  [0x00DA] get_loc0                    ; stack -0 +1
+  [0x00DB] get_field2               OnBegin    ; stack -1 +2
+  [0x00E0] call_method              nargs=0    ; stack -2 +1
+  [0x00E3] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=7
+  ;   closure_vars=2  cpool=0  bytecode_len=228  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=40  pc2line_len=8
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] appInstance          var_idx=4 kind=0 const
+  ;   [ 1] CachableBinder       var_idx=6 kind=0 const
+  ; ----- Bytecode (228 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x000A] push_i32                 98279 (0x17FE7)    ; stack -0 +1
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] get_field                OnEnterRank    ; stack -1 +1
+  [0x0015] get_loc0                    ; stack -0 +1
+  [0x0016] call_method              nargs=3    ; stack -2 +1
+  [0x0019] drop                        ; stack -1 +0
+  [0x001A] get_var_ref_check        0    ; stack -0 +1
+  [0x001D] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x0022] push_i32                 98280 (0x17FE8)    ; stack -0 +1
+  [0x0027] get_loc0                    ; stack -0 +1
+  [0x0028] get_field                OnLeaveRank    ; stack -1 +1
+  [0x002D] get_loc0                    ; stack -0 +1
+  [0x002E] call_method              nargs=3    ; stack -2 +1
+  [0x0031] drop                        ; stack -1 +0
+  [0x0032] get_var_ref_check        0    ; stack -0 +1
+  [0x0035] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x003A] push_i32                 515531051 (0x1EBA612B)    ; stack -0 +1
+  [0x003F] get_loc0                    ; stack -0 +1
+  [0x0040] get_field                OnLobbyBackdropDlcStateChanged    ; stack -1 +1
+  [0x0045] get_loc0                    ; stack -0 +1
+  [0x0046] call_method              nargs=3    ; stack -2 +1
+  [0x0049] drop                        ; stack -1 +0
+  [0x004A] get_var                  N    ; stack -0 +1
+  [0x004F] get_field                OLDSYS_CUIEventManager    ; stack -1 +1
+  [0x0054] get_field2               GetInstance    ; stack -1 +2
+  [0x0059] call_method              nargs=0    ; stack -2 +1
+  [0x005C] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x0061] push_i16                 9059    ; stack -0 +1
+  [0x0064] get_var_ref_check        1    ; stack -0 +1
+  [0x0067] get_field2               bind    ; stack -1 +2
+  [0x006C] get_loc0                    ; stack -0 +1
+  [0x006D] get_field                OnLadderEntryOpened    ; stack -1 +1
+  [0x0072] get_loc0                    ; stack -0 +1
+  [0x0073] call_method              nargs=2    ; stack -2 +1
+  [0x0076] call_method              nargs=2    ; stack -2 +1
+  [0x0079] drop                        ; stack -1 +0
+  [0x007A] get_var                  N    ; stack -0 +1
+  [0x007F] get_field                OLDSYS_CUIEventManager    ; stack -1 +1
+  [0x0084] get_field2               GetInstance    ; stack -1 +2
+  [0x0089] call_method              nargs=0    ; stack -2 +1
+  [0x008C] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x0091] push_i16                 9034    ; stack -0 +1
+  [0x0094] get_var_ref_check        1    ; stack -0 +1
+  [0x0097] get_field2               bind    ; stack -1 +2
+  [0x009C] get_loc0                    ; stack -0 +1
+  [0x009D] get_field                OnLadderEntryAppear    ; stack -1 +1
+  [0x00A2] get_loc0                    ; stack -0 +1
+  [0x00A3] call_method              nargs=2    ; stack -2 +1
+  [0x00A6] call_method              nargs=2    ; stack -2 +1
+  [0x00A9] drop                        ; stack -1 +0
+  [0x00AA] get_var                  N    ; stack -0 +1
+  [0x00AF] get_field                OLDSYS_CUIEventManager    ; stack -1 +1
+  [0x00B4] get_field2               GetInstance    ; stack -1 +2
+  [0x00B9] call_method              nargs=0    ; stack -2 +1
+  [0x00BC] get_field2               RemoveUIEventListener    ; stack -1 +2
+  [0x00C1] push_i16                 272    ; stack -0 +1
+  [0x00C4] get_var_ref_check        1    ; stack -0 +1
+  [0x00C7] get_field2               bind    ; stack -1 +2
+  [0x00CC] get_loc0                    ; stack -0 +1
+  [0x00CD] get_field                OnLobbyFormVisible    ; stack -1 +1
+  [0x00D2] get_loc0                    ; stack -0 +1
+  [0x00D3] call_method              nargs=2    ; stack -2 +1
+  [0x00D6] call_method              nargs=2    ; stack -2 +1
+  [0x00D9] drop                        ; stack -1 +0
+  [0x00DA] get_loc0                    ; stack -0 +1
+  [0x00DB] get_field2               OnEnd    ; stack -1 +2
+  [0x00E0] call_method              nargs=0    ; stack -2 +1
+  [0x00E3] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=4
+  ;   closure_vars=1  cpool=0  bytecode_len=125  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=49  pc2line_len=7
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=5 kind=0 const
+  ; ----- Bytecode (125 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_loc0                    ; stack -0 +1
+  [0x0004] get_field2               ShouldSnapRankModelForNewbie    ; stack -1 +2
+  [0x0009] call_method              nargs=0    ; stack -2 +1
+  [0x000C] if_false8                -> 0x0015    ; stack -1 +0
+  [0x000E] push_atom_value          snapOnOpened    ; stack -0 +1
+  [0x0013] goto8                    -> 0x001A    ; stack -0 +0
+  [0x0015] push_atom_value          animate    ; stack -0 +1
+  [0x001A] put_field                pendingRankModelEnterMode    ; stack -2 +0
+  [0x001F] get_var_ref_check        0    ; stack -0 +1
+  [0x0022] get_field                SGameLog    ; stack -1 +1
+  [0x0027] get_field2               info    ; stack -1 +2
+  [0x002C] push_atom_value          [LobbyBackdrop][Logic] rank model enter mode={0}, source=request    ; stack -0 +1
+  [0x0031] get_loc0                    ; stack -0 +1
+  [0x0032] get_field                pendingRankModelEnterMode    ; stack -1 +1
+  [0x0037] call_method              nargs=2    ; stack -2 +1
+  [0x003A] drop                        ; stack -1 +0
+  [0x003B] get_loc0                    ; stack -0 +1
+  [0x003C] get_field                pendingRankModelEnterMode    ; stack -1 +1
+  [0x0041] push_atom_value          animate    ; stack -0 +1
+  [0x0046] strict_eq                   ; stack -2 +1
+  [0x0047] if_false8                -> 0x0058    ; stack -1 +0
+  [0x0049] get_loc0                    ; stack -0 +1
+  [0x004A] get_field2               beginStateTransition    ; stack -1 +2
+  [0x004F] push_atom_value          rank    ; stack -0 +1
+  [0x0054] call_method              nargs=1    ; stack -2 +1
+  [0x0057] drop                        ; stack -1 +0
+  [0x0058] get_loc0                    ; stack -0 +1
+  [0x0059] get_field2               IsFormVisible    ; stack -1 +2
+  [0x005E] get_var                  N    ; stack -0 +1
+  [0x0063] get_field                CLadderSystem    ; stack -1 +1
+  [0x0068] get_field                FORM_LADDER_ENTRY    ; stack -1 +1
+  [0x006D] call_method              nargs=1    ; stack -2 +1
+  [0x0070] if_false8                -> 0x007C    ; stack -1 +0
+  [0x0072] get_loc0                    ; stack -0 +1
+  [0x0073] get_field2               CommitRankEntryOpened    ; stack -1 +2
+  [0x0078] call_method              nargs=0    ; stack -2 +1
+  [0x007B] drop                        ; stack -1 +0
+  [0x007C] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=97  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=61  pc2line_len=6
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (97 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] push_atom_value          none    ; stack -0 +1
+  [0x0008] put_field                pendingRankModelEnterMode    ; stack -2 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_field2               beginStateTransition    ; stack -1 +2
+  [0x0013] push_atom_value          lobby    ; stack -0 +1
+  [0x0018] call_method              nargs=1    ; stack -2 +1
+  [0x001B] drop                        ; stack -1 +0
+  [0x001C] get_loc0                    ; stack -0 +1
+  [0x001D] get_field2               IsFormVisible    ; stack -1 +2
+  [0x0022] get_var                  N    ; stack -0 +1
+  [0x0027] get_field                CLobbySystem    ; stack -1 +1
+  [0x002C] get_field                LOBBY_FORM_PATH    ; stack -1 +1
+  [0x0031] call_method              nargs=1    ; stack -2 +1
+  [0x0034] if_false8                -> 0x0060    ; stack -1 +0
+  [0x0036] get_loc0                    ; stack -0 +1
+  [0x0037] get_field2               IsFormAlive    ; stack -1 +2
+  [0x003C] get_var                  N    ; stack -0 +1
+  [0x0041] get_field                CLadderSystem    ; stack -1 +1
+  [0x0046] get_field                FORM_LADDER_ENTRY    ; stack -1 +1
+  [0x004B] call_method              nargs=1    ; stack -2 +1
+  [0x004E] lnot                        ; stack -1 +1
+  [0x004F] if_false8                -> 0x0060    ; stack -1 +0
+  [0x0051] get_loc0                    ; stack -0 +1
+  [0x0052] get_field2               commitState    ; stack -1 +2
+  [0x0057] push_atom_value          lobby    ; stack -0 +1
+  [0x005C] call_method              nargs=1    ; stack -2 +1
+  [0x005F] drop                        ; stack -1 +0
+  [0x0060] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=12  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=69  pc2line_len=2
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] _uiEvent             scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (12 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               CommitRankEntryOpened    ; stack -1 +2
+  [0x0008] call_method              nargs=0    ; stack -2 +1
+  [0x000B] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=83  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=72  pc2line_len=7
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] _uiEvent             scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (83 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] push_atom_value          none    ; stack -0 +1
+  [0x0008] put_field                pendingRankModelEnterMode    ; stack -2 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_field                activeVariant    ; stack -1 +1
+  [0x0013] if_false8                -> 0x0035    ; stack -1 +0
+  [0x0015] get_loc0                    ; stack -0 +1
+  [0x0016] get_field2               shouldUseTimeline    ; stack -1 +2
+  [0x001B] get_loc0                    ; stack -0 +1
+  [0x001C] get_field                activeVariant    ; stack -1 +1
+  [0x0021] call_method              nargs=1    ; stack -2 +1
+  [0x0024] if_false8                -> 0x0035    ; stack -1 +0
+  [0x0026] get_loc0                    ; stack -0 +1
+  [0x0027] get_field2               commitStateWithoutTransition    ; stack -1 +2
+  [0x002C] push_atom_value          rank    ; stack -0 +1
+  [0x0031] call_method              nargs=1    ; stack -2 +1
+  [0x0034] return_undef                ; stack -0 +0
+  [0x0035] get_loc0                    ; stack -0 +1
+  [0x0036] get_field2               beginStateTransition    ; stack -1 +2
+  [0x003B] push_atom_value          rank    ; stack -0 +1
+  [0x0040] call_method              nargs=1    ; stack -2 +1
+  [0x0043] drop                        ; stack -1 +0
+  [0x0044] get_loc0                    ; stack -0 +1
+  [0x0045] get_field2               commitState    ; stack -1 +2
+  [0x004A] push_atom_value          rank    ; stack -0 +1
+  [0x004F] call_method              nargs=1    ; stack -2 +1
+  [0x0052] return_undef                ; stack -0 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=43  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=81  pc2line_len=4
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] _uiEvent             scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (43 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] push_atom_value          none    ; stack -0 +1
+  [0x0008] put_field                pendingRankModelEnterMode    ; stack -2 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_field2               beginStateTransition    ; stack -1 +2
+  [0x0013] push_atom_value          lobby    ; stack -0 +1
+  [0x0018] call_method              nargs=1    ; stack -2 +1
+  [0x001B] drop                        ; stack -1 +0
+  [0x001C] get_loc0                    ; stack -0 +1
+  [0x001D] get_field2               commitState    ; stack -1 +2
+  [0x0022] push_atom_value          lobby    ; stack -0 +1
+  [0x0027] call_method              nargs=1    ; stack -2 +1
+  [0x002A] return_undef                ; stack -0 +0
+  ; ===== End Function #11 =====
+
+
+  ; ===== Function #12: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=148  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=86  pc2line_len=12
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] resolvedVariant      scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (148 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                config    ; stack -1 +1
+  [0x000B] dup                         ; stack -1 +2
+  [0x000C] is_undefined_or_null        ; stack -1 +1
+  [0x000D] if_false8                -> 0x0013    ; stack -1 +0
+  [0x000F] drop                        ; stack -1 +0
+  [0x0010] undefined                   ; stack -0 +1
+  [0x0011] goto8                    -> 0x0018    ; stack -0 +0
+  [0x0013] get_field                useNewBackdrop    ; stack -1 +1
+  [0x0018] lnot                        ; stack -1 +1
+  [0x0019] dup                         ; stack -1 +2
+  [0x001A] if_true8                 -> 0x0024    ; stack -1 +0
+  [0x001C] drop                        ; stack -1 +0
+  [0x001D] get_loc1                    ; stack -0 +1
+  [0x001E] get_field                variantResolver    ; stack -1 +1
+  [0x0023] lnot                        ; stack -1 +1
+  [0x0024] if_false8                -> 0x0027    ; stack -1 +0
+  [0x0026] return_undef                ; stack -0 +0
+  [0x0027] get_loc1                    ; stack -0 +1
+  [0x0028] get_field2               ResolveVariantForCurrentState    ; stack -1 +2
+  [0x002D] call_method              nargs=0    ; stack -2 +1
+  [0x0030] put_loc0                    ; stack -1 +0
+  [0x0031] get_loc_check            0    ; stack -0 +1
+  [0x0034] lnot                        ; stack -1 +1
+  [0x0035] dup                         ; stack -1 +2
+  [0x0036] if_true8                 -> 0x0055    ; stack -1 +0
+  [0x0038] drop                        ; stack -1 +0
+  [0x0039] get_loc_check            0    ; stack -0 +1
+  [0x003C] get_field                variantId    ; stack -1 +1
+  [0x0041] get_loc1                    ; stack -0 +1
+  [0x0042] get_field                activeVariant    ; stack -1 +1
+  [0x0047] dup                         ; stack -1 +2
+  [0x0048] is_undefined_or_null        ; stack -1 +1
+  [0x0049] if_false8                -> 0x004F    ; stack -1 +0
+  [0x004B] drop                        ; stack -1 +0
+  [0x004C] undefined                   ; stack -0 +1
+  [0x004D] goto8                    -> 0x0054    ; stack -0 +0
+  [0x004F] get_field                variantId    ; stack -1 +1
+  [0x0054] strict_eq                   ; stack -2 +1
+  [0x0055] if_false8                -> 0x0058    ; stack -1 +0
+  [0x0057] return_undef                ; stack -0 +0
+  [0x0058] get_loc1                    ; stack -0 +1
+  [0x0059] get_loc_check            0    ; stack -0 +1
+  [0x005C] put_field                activeVariant    ; stack -2 +0
+  [0x0061] get_loc1                    ; stack -0 +1
+  [0x0062] get_field                committedState    ; stack -1 +1
+  [0x0067] get_loc1                    ; stack -0 +1
+  [0x0068] get_field                currentState    ; stack -1 +1
+  [0x006D] strict_eq                   ; stack -2 +1
+  [0x006E] if_false8                -> 0x007B    ; stack -1 +0
+  [0x0070] get_loc1                    ; stack -0 +1
+  [0x0071] get_field2               showActiveVariant    ; stack -1 +2
+  [0x0076] call_method              nargs=0    ; stack -2 +1
+  [0x0079] drop                        ; stack -1 +0
+  [0x007A] return_undef                ; stack -0 +0
+  [0x007B] get_loc1                    ; stack -0 +1
+  [0x007C] get_field                m_view    ; stack -1 +1
+  [0x0081] get_field2               PrepareContent    ; stack -1 +2
+  [0x0086] get_loc_check            0    ; stack -0 +1
+  [0x0089] get_loc1                    ; stack -0 +1
+  [0x008A] get_field                currentState    ; stack -1 +1
+  [0x008F] call_method              nargs=2    ; stack -2 +1
+  [0x0092] drop                        ; stack -1 +0
+  [0x0093] return_undef                ; stack -0 +0
+  ; ===== End Function #12 =====
+
+
+  ; ===== Function #13: function _builtin_0 =====
+  ;   args=0  vars=3  defined_args=0  stack_size=5
+  ;   closure_vars=3  cpool=0  bytecode_len=255  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=104  pc2line_len=21
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] profile              scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] system               scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] bqlog                var_idx=5 kind=0 const
+  ;   [ 1] getLobbyBackdropConfig var_idx=3 kind=0 const
+  ;   [ 2] LobbyBackdropVariantResolver var_idx=8 kind=0 const
+  ; ----- Bytecode (255 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0008] get_loc2                    ; stack -0 +1
+  [0x0009] get_field                m_view    ; stack -1 +1
+  [0x000E] get_field2               GetBackdropProfile    ; stack -1 +2
+  [0x0013] call_method              nargs=0    ; stack -2 +1
+  [0x0016] put_loc0                    ; stack -1 +0
+  [0x0017] get_loc_check            0    ; stack -0 +1
+  [0x001A] lnot                        ; stack -1 +1
+  [0x001B] if_false8                -> 0x0033    ; stack -1 +0
+  [0x001D] get_var_ref_check        0    ; stack -0 +1
+  [0x0020] get_field                SGameLog    ; stack -1 +1
+  [0x0025] get_field2               error    ; stack -1 +2
+  [0x002A] push_atom_value          [LobbyBackdrop][Logic] backdrop profile binding is missing    ; stack -0 +1
+  [0x002F] call_method              nargs=1    ; stack -2 +1
+  [0x0032] return_undef                ; stack -0 +0
+  [0x0033] get_loc2                    ; stack -0 +1
+  [0x0034] get_var_ref_check        1    ; stack -0 +1
+  [0x0037] get_loc_check            0    ; stack -0 +1
+  [0x003A] call1                       ; stack -1 +1
+  [0x003B] put_field                config    ; stack -2 +0
+  [0x0040] get_var                  N    ; stack -0 +1
+  [0x0045] get_field                CLobbyBackdropSystem    ; stack -1 +1
+  [0x004A] get_field2               GetInstance    ; stack -1 +2
+  [0x004F] call_method              nargs=0    ; stack -2 +1
+  [0x0052] put_loc1                    ; stack -1 +0
+  [0x0053] get_loc_check            1    ; stack -0 +1
+  [0x0056] lnot                        ; stack -1 +1
+  [0x0057] if_false8                -> 0x006F    ; stack -1 +0
+  [0x0059] get_var_ref_check        0    ; stack -0 +1
+  [0x005C] get_field                SGameLog    ; stack -1 +1
+  [0x0061] get_field2               error    ; stack -1 +2
+  [0x0066] push_atom_value          [LobbyBackdrop][Logic] backdrop system is unavailable    ; stack -0 +1
+  [0x006B] call_method              nargs=1    ; stack -2 +1
+  [0x006E] return_undef                ; stack -0 +0
+  [0x006F] get_loc2                    ; stack -0 +1
+  [0x0070] get_var_ref_check        2    ; stack -0 +1
+  [0x0073] dup                         ; stack -1 +2
+  [0x0074] get_loc2                    ; stack -0 +1
+  [0x0075] get_field                config    ; stack -1 +1
+  [0x007A] get_loc_check            1    ; stack -0 +1
+  [0x007D] call_constructor         nargs=2    ; stack -2 +1
+  [0x0080] put_field                variantResolver    ; stack -2 +0
+  [0x0085] get_loc2                    ; stack -0 +1
+  [0x0086] get_loc2                    ; stack -0 +1
+  [0x0087] get_field2               ResolveInitialState    ; stack -1 +2
+  [0x008C] call_method              nargs=0    ; stack -2 +1
+  [0x008F] put_field                currentState    ; stack -2 +0
+  [0x0094] get_loc2                    ; stack -0 +1
+  [0x0095] get_loc2                    ; stack -0 +1
+  [0x0096] get_field                currentState    ; stack -1 +1
+  [0x009B] put_field                committedState    ; stack -2 +0
+  [0x00A0] get_loc2                    ; stack -0 +1
+  [0x00A1] null                        ; stack -0 +1
+  [0x00A2] put_field                modelTransitionTarget    ; stack -2 +0
+  [0x00A7] get_loc2                    ; stack -0 +1
+  [0x00A8] push_atom_value          none    ; stack -0 +1
+  [0x00AD] put_field                pendingRankModelEnterMode    ; stack -2 +0
+  [0x00B2] get_loc2                    ; stack -0 +1
+  [0x00B3] get_field                failedContentKeys    ; stack -1 +1
+  [0x00B8] get_field2               clear    ; stack -1 +2
+  [0x00BD] call_method              nargs=0    ; stack -2 +1
+  [0x00C0] drop                        ; stack -1 +0
+  [0x00C1] get_loc2                    ; stack -0 +1
+  [0x00C2] get_loc2                    ; stack -0 +1
+  [0x00C3] get_field2               ResolveVariantForCurrentState    ; stack -1 +2
+  [0x00C8] call_method              nargs=0    ; stack -2 +1
+  [0x00CB] put_field                activeVariant    ; stack -2 +0
+  [0x00D0] get_loc2                    ; stack -0 +1
+  [0x00D1] get_field                m_view    ; stack -1 +1
+  [0x00D6] get_field2               SetContentLoadFailureHandler    ; stack -1 +2
+  [0x00DB] get_loc2                    ; stack -0 +1
+  [0x00DC] get_field                OnContentLoadFailed    ; stack -1 +1
+  [0x00E1] get_loc2                    ; stack -0 +1
+  [0x00E2] call_method              nargs=2    ; stack -2 +1
+  [0x00E5] drop                        ; stack -1 +0
+  [0x00E6] get_loc2                    ; stack -0 +1
+  [0x00E7] get_field                config    ; stack -1 +1
+  [0x00EC] get_field                useNewBackdrop    ; stack -1 +1
+  [0x00F1] lnot                        ; stack -1 +1
+  [0x00F2] if_false8                -> 0x00F5    ; stack -1 +0
+  [0x00F4] return_undef                ; stack -0 +0
+  [0x00F5] get_loc2                    ; stack -0 +1
+  [0x00F6] get_field2               showActiveVariant    ; stack -1 +2
+  [0x00FB] call_method              nargs=0    ; stack -2 +1
+  [0x00FE] return_undef                ; stack -0 +0
+  ; ===== End Function #13 =====
+
+
+  ; ===== Function #14: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=72  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=129  pc2line_len=8
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (72 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                m_view    ; stack -1 +1
+  [0x0008] get_field2               SetContentLoadFailureHandler    ; stack -1 +2
+  [0x000D] null                        ; stack -0 +1
+  [0x000E] call_method              nargs=1    ; stack -2 +1
+  [0x0011] drop                        ; stack -1 +0
+  [0x0012] get_loc0                    ; stack -0 +1
+  [0x0013] null                        ; stack -0 +1
+  [0x0014] put_field                config    ; stack -2 +0
+  [0x0019] get_loc0                    ; stack -0 +1
+  [0x001A] null                        ; stack -0 +1
+  [0x001B] put_field                variantResolver    ; stack -2 +0
+  [0x0020] get_loc0                    ; stack -0 +1
+  [0x0021] null                        ; stack -0 +1
+  [0x0022] put_field                activeVariant    ; stack -2 +0
+  [0x0027] get_loc0                    ; stack -0 +1
+  [0x0028] null                        ; stack -0 +1
+  [0x0029] put_field                modelTransitionTarget    ; stack -2 +0
+  [0x002E] get_loc0                    ; stack -0 +1
+  [0x002F] push_atom_value          none    ; stack -0 +1
+  [0x0034] put_field                pendingRankModelEnterMode    ; stack -2 +0
+  [0x0039] get_loc0                    ; stack -0 +1
+  [0x003A] get_field                failedContentKeys    ; stack -1 +1
+  [0x003F] get_field2               clear    ; stack -1 +2
+  [0x0044] call_method              nargs=0    ; stack -2 +1
+  [0x0047] return_undef                ; stack -0 +0
+  ; ===== End Function #14 =====
+
+
+  ; ===== Function #15: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=4
+  ;   closure_vars=1  cpool=0  bytecode_len=129  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=138  pc2line_len=9
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] enterMode            scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=5 kind=0 const
+  ; ----- Bytecode (129 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                pendingRankModelEnterMode    ; stack -1 +1
+  [0x000B] put_loc0                    ; stack -1 +0
+  [0x000C] get_loc1                    ; stack -0 +1
+  [0x000D] push_atom_value          none    ; stack -0 +1
+  [0x0012] put_field                pendingRankModelEnterMode    ; stack -2 +0
+  [0x0017] get_var_ref_check        0    ; stack -0 +1
+  [0x001A] get_field                SGameLog    ; stack -1 +1
+  [0x001F] get_field2               info    ; stack -1 +2
+  [0x0024] push_atom_value          [LobbyBackdrop][Logic] commit rank entry mode={0}, source=opened    ; stack -0 +1
+  [0x0029] get_loc_check            0    ; stack -0 +1
+  [0x002C] call_method              nargs=2    ; stack -2 +1
+  [0x002F] drop                        ; stack -1 +0
+  [0x0030] get_loc_check            0    ; stack -0 +1
+  [0x0033] push_atom_value          animate    ; stack -0 +1
+  [0x0038] strict_neq                  ; stack -2 +1
+  [0x0039] if_false8                -> 0x0063    ; stack -1 +0
+  [0x003B] get_loc1                    ; stack -0 +1
+  [0x003C] get_field                activeVariant    ; stack -1 +1
+  [0x0041] if_false8                -> 0x0063    ; stack -1 +0
+  [0x0043] get_loc1                    ; stack -0 +1
+  [0x0044] get_field2               shouldUseTimeline    ; stack -1 +2
+  [0x0049] get_loc1                    ; stack -0 +1
+  [0x004A] get_field                activeVariant    ; stack -1 +1
+  [0x004F] call_method              nargs=1    ; stack -2 +1
+  [0x0052] if_false8                -> 0x0063    ; stack -1 +0
+  [0x0054] get_loc1                    ; stack -0 +1
+  [0x0055] get_field2               commitStateWithoutTransition    ; stack -1 +2
+  [0x005A] push_atom_value          rank    ; stack -0 +1
+  [0x005F] call_method              nargs=1    ; stack -2 +1
+  [0x0062] return_undef                ; stack -0 +0
+  [0x0063] get_loc1                    ; stack -0 +1
+  [0x0064] get_field2               beginStateTransition    ; stack -1 +2
+  [0x0069] push_atom_value          rank    ; stack -0 +1
+  [0x006E] call_method              nargs=1    ; stack -2 +1
+  [0x0071] drop                        ; stack -1 +0
+  [0x0072] get_loc1                    ; stack -0 +1
+  [0x0073] get_field2               commitState    ; stack -1 +2
+  [0x0078] push_atom_value          rank    ; stack -0 +1
+  [0x007D] call_method              nargs=1    ; stack -2 +1
+  [0x0080] return_undef                ; stack -0 +0
+  ; ===== End Function #15 =====
+
+
+  ; ===== Function #16: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=77  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=150  pc2line_len=5
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (77 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                activeVariant    ; stack -1 +1
+  [0x0008] lnot                        ; stack -1 +1
+  [0x0009] lnot                        ; stack -1 +1
+  [0x000A] dup                         ; stack -1 +2
+  [0x000B] if_false8                -> 0x004C    ; stack -1 +0
+  [0x000D] drop                        ; stack -1 +0
+  [0x000E] get_loc0                    ; stack -0 +1
+  [0x000F] get_field2               shouldUseTimeline    ; stack -1 +2
+  [0x0014] get_loc0                    ; stack -0 +1
+  [0x0015] get_field                activeVariant    ; stack -1 +1
+  [0x001A] call_method              nargs=1    ; stack -2 +1
+  [0x001D] dup                         ; stack -1 +2
+  [0x001E] if_false8                -> 0x004C    ; stack -1 +0
+  [0x0020] drop                        ; stack -1 +0
+  [0x0021] get_var                  N    ; stack -0 +1
+  [0x0026] get_field                CUICommonSystem    ; stack -1 +1
+  [0x002B] get_field2               GetCurrentDeviceIsLow    ; stack -1 +2
+  [0x0030] call_method              nargs=0    ; stack -2 +1
+  [0x0033] lnot                        ; stack -1 +1
+  [0x0034] dup                         ; stack -1 +2
+  [0x0035] if_false8                -> 0x004C    ; stack -1 +0
+  [0x0037] drop                        ; stack -1 +0
+  [0x0038] get_var                  N    ; stack -0 +1
+  [0x003D] get_field                CLadderSystem    ; stack -1 +1
+  [0x0042] get_field                instance    ; stack -1 +1
+  [0x0047] get_field                m_bFirstTime    ; stack -1 +1
+  [0x004C] return                      ; stack -1 +0
+  ; ===== End Function #16 =====
+
+
+  ; ===== Function #17: function _builtin_0 =====
+  ;   args=1  vars=4  defined_args=1  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=260  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=156  pc2line_len=22
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] state                scope=0 next=0 kind=0 
+  ;   [ 1] previousVariant      scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] previousState        scope=1 next=0 kind=0 const lexical 
+  ;   [ 3] played               scope=9 next=1 kind=0 const lexical 
+  ;   [ 4] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=5 kind=0 const
+  ; ----- Bytecode (260 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc3                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0008] get_loc3                    ; stack -0 +1
+  [0x0009] get_field                config    ; stack -1 +1
+  [0x000E] dup                         ; stack -1 +2
+  [0x000F] is_undefined_or_null        ; stack -1 +1
+  [0x0010] if_false8                -> 0x0016    ; stack -1 +0
+  [0x0012] drop                        ; stack -1 +0
+  [0x0013] undefined                   ; stack -0 +1
+  [0x0014] goto8                    -> 0x001B    ; stack -0 +0
+  [0x0016] get_field                useNewBackdrop    ; stack -1 +1
+  [0x001B] lnot                        ; stack -1 +1
+  [0x001C] dup                         ; stack -1 +2
+  [0x001D] if_true8                 -> 0x0027    ; stack -1 +0
+  [0x001F] drop                        ; stack -1 +0
+  [0x0020] get_loc3                    ; stack -0 +1
+  [0x0021] get_field                activeVariant    ; stack -1 +1
+  [0x0026] lnot                        ; stack -1 +1
+  [0x0027] if_false8                -> 0x002A    ; stack -1 +0
+  [0x0029] return_undef                ; stack -0 +0
+  [0x002A] get_loc3                    ; stack -0 +1
+  [0x002B] get_field                currentState    ; stack -1 +1
+  [0x0030] get_arg0                    ; stack -0 +1
+  [0x0031] strict_eq                   ; stack -2 +1
+  [0x0032] if_false8                -> 0x0035    ; stack -1 +0
+  [0x0034] return_undef                ; stack -0 +0
+  [0x0035] get_loc3                    ; stack -0 +1
+  [0x0036] get_field                activeVariant    ; stack -1 +1
+  [0x003B] put_loc0                    ; stack -1 +0
+  [0x003C] get_loc3                    ; stack -0 +1
+  [0x003D] get_field                currentState    ; stack -1 +1
+  [0x0042] put_loc1                    ; stack -1 +0
+  [0x0043] get_loc3                    ; stack -0 +1
+  [0x0044] get_arg0                    ; stack -0 +1
+  [0x0045] put_field                currentState    ; stack -2 +0
+  [0x004A] get_loc3                    ; stack -0 +1
+  [0x004B] get_loc3                    ; stack -0 +1
+  [0x004C] get_field2               ResolveVariantForCurrentState    ; stack -1 +2
+  [0x0051] call_method              nargs=0    ; stack -2 +1
+  [0x0054] put_field                activeVariant    ; stack -2 +0
+  [0x0059] get_loc3                    ; stack -0 +1
+  [0x005A] get_field                activeVariant    ; stack -1 +1
+  [0x005F] lnot                        ; stack -1 +1
+  [0x0060] if_false8                -> 0x008C    ; stack -1 +0
+  [0x0062] get_var_ref_check        0    ; stack -0 +1
+  [0x0065] get_field                SGameLog    ; stack -1 +1
+  [0x006A] get_field2               error    ; stack -1 +2
+  [0x006F] push_atom_value          [LobbyBackdrop][Logic] no usable variant for state {0}    ; stack -0 +1
+  [0x0074] get_arg0                    ; stack -0 +1
+  [0x0075] call_method              nargs=2    ; stack -2 +1
+  [0x0078] drop                        ; stack -1 +0
+  [0x0079] get_loc3                    ; stack -0 +1
+  [0x007A] get_loc_check            1    ; stack -0 +1
+  [0x007D] put_field                currentState    ; stack -2 +0
+  [0x0082] get_loc3                    ; stack -0 +1
+  [0x0083] get_loc_check            0    ; stack -0 +1
+  [0x0086] put_field                activeVariant    ; stack -2 +0
+  [0x008B] return_undef                ; stack -0 +0
+  [0x008C] get_loc_check            0    ; stack -0 +1
+  [0x008F] dup                         ; stack -1 +2
+  [0x0090] is_undefined_or_null        ; stack -1 +1
+  [0x0091] if_false8                -> 0x0097    ; stack -1 +0
+  [0x0093] drop                        ; stack -1 +0
+  [0x0094] undefined                   ; stack -0 +1
+  [0x0095] goto8                    -> 0x009C    ; stack -0 +0
+  [0x0097] get_field                variantId    ; stack -1 +1
+  [0x009C] get_loc3                    ; stack -0 +1
+  [0x009D] get_field                activeVariant    ; stack -1 +1
+  [0x00A2] get_field                variantId    ; stack -1 +1
+  [0x00A7] strict_eq                   ; stack -2 +1
+  [0x00A8] if_false8                -> 0x00E7    ; stack -1 +0
+  [0x00AA] get_loc3                    ; stack -0 +1
+  [0x00AB] get_field2               shouldUseTimeline    ; stack -1 +2
+  [0x00B0] get_loc3                    ; stack -0 +1
+  [0x00B1] get_field                activeVariant    ; stack -1 +1
+  [0x00B6] call_method              nargs=1    ; stack -2 +1
+  [0x00B9] if_false8                -> 0x00E7    ; stack -1 +0
+  [0x00BB] set_loc_uninitialized    2    ; stack -0 +0
+  [0x00BE] get_loc3                    ; stack -0 +1
+  [0x00BF] get_field                m_view    ; stack -1 +1
+  [0x00C4] get_field2               PlayTimelineTransition    ; stack -1 +2
+  [0x00C9] get_loc3                    ; stack -0 +1
+  [0x00CA] get_field                activeVariant    ; stack -1 +1
+  [0x00CF] get_arg0                    ; stack -0 +1
+  [0x00D0] push_atom_value          rank    ; stack -0 +1
+  [0x00D5] strict_eq                   ; stack -2 +1
+  [0x00D6] call_method              nargs=2    ; stack -2 +1
+  [0x00D9] put_loc2                    ; stack -1 +0
+  [0x00DA] get_loc_check            2    ; stack -0 +1
+  [0x00DD] if_false8                -> 0x00E7    ; stack -1 +0
+  [0x00DF] get_loc3                    ; stack -0 +1
+  [0x00E0] get_arg0                    ; stack -0 +1
+  [0x00E1] put_field                modelTransitionTarget    ; stack -2 +0
+  [0x00E6] return_undef                ; stack -0 +0
+  [0x00E7] get_loc3                    ; stack -0 +1
+  [0x00E8] null                        ; stack -0 +1
+  [0x00E9] put_field                modelTransitionTarget    ; stack -2 +0
+  [0x00EE] get_loc3                    ; stack -0 +1
+  [0x00EF] get_field                m_view    ; stack -1 +1
+  [0x00F4] get_field2               PrepareContent    ; stack -1 +2
+  [0x00F9] get_loc3                    ; stack -0 +1
+  [0x00FA] get_field                activeVariant    ; stack -1 +1
+  [0x00FF] get_arg0                    ; stack -0 +1
+  [0x0100] call_method              nargs=2    ; stack -2 +1
+  [0x0103] return_undef                ; stack -0 +0
+  ; ===== End Function #17 =====
+
+
+  ; ===== Function #18: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=139  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=185  pc2line_len=14
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] state                scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (139 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                config    ; stack -1 +1
+  [0x0008] dup                         ; stack -1 +2
+  [0x0009] is_undefined_or_null        ; stack -1 +1
+  [0x000A] if_false8                -> 0x0010    ; stack -1 +0
+  [0x000C] drop                        ; stack -1 +0
+  [0x000D] undefined                   ; stack -0 +1
+  [0x000E] goto8                    -> 0x0015    ; stack -0 +0
+  [0x0010] get_field                useNewBackdrop    ; stack -1 +1
+  [0x0015] lnot                        ; stack -1 +1
+  [0x0016] dup                         ; stack -1 +2
+  [0x0017] if_true8                 -> 0x0021    ; stack -1 +0
+  [0x0019] drop                        ; stack -1 +0
+  [0x001A] get_loc0                    ; stack -0 +1
+  [0x001B] get_field                activeVariant    ; stack -1 +1
+  [0x0020] lnot                        ; stack -1 +1
+  [0x0021] if_false8                -> 0x0024    ; stack -1 +0
+  [0x0023] return_undef                ; stack -0 +0
+  [0x0024] get_loc0                    ; stack -0 +1
+  [0x0025] get_field                currentState    ; stack -1 +1
+  [0x002A] get_arg0                    ; stack -0 +1
+  [0x002B] strict_neq                  ; stack -2 +1
+  [0x002C] if_false8                -> 0x0039    ; stack -1 +0
+  [0x002E] get_loc0                    ; stack -0 +1
+  [0x002F] get_field2               beginStateTransition    ; stack -1 +2
+  [0x0034] get_arg0                    ; stack -0 +1
+  [0x0035] call_method              nargs=1    ; stack -2 +1
+  [0x0038] drop                        ; stack -1 +0
+  [0x0039] get_loc0                    ; stack -0 +1
+  [0x003A] get_field                currentState    ; stack -1 +1
+  [0x003F] get_arg0                    ; stack -0 +1
+  [0x0040] strict_neq                  ; stack -2 +1
+  [0x0041] dup                         ; stack -1 +2
+  [0x0042] if_true8                 -> 0x004D    ; stack -1 +0
+  [0x0044] drop                        ; stack -1 +0
+  [0x0045] get_loc0                    ; stack -0 +1
+  [0x0046] get_field                committedState    ; stack -1 +1
+  [0x004B] get_arg0                    ; stack -0 +1
+  [0x004C] strict_eq                   ; stack -2 +1
+  [0x004D] if_false8                -> 0x0050    ; stack -1 +0
+  [0x004F] return_undef                ; stack -0 +0
+  [0x0050] get_loc0                    ; stack -0 +1
+  [0x0051] get_arg0                    ; stack -0 +1
+  [0x0052] put_field                committedState    ; stack -2 +0
+  [0x0057] get_loc0                    ; stack -0 +1
+  [0x0058] get_field                modelTransitionTarget    ; stack -1 +1
+  [0x005D] get_arg0                    ; stack -0 +1
+  [0x005E] strict_eq                   ; stack -2 +1
+  [0x005F] if_false8                -> 0x007A    ; stack -1 +0
+  [0x0061] get_loc0                    ; stack -0 +1
+  [0x0062] get_field2               shouldUseTimeline    ; stack -1 +2
+  [0x0067] get_loc0                    ; stack -0 +1
+  [0x0068] get_field                activeVariant    ; stack -1 +1
+  [0x006D] call_method              nargs=1    ; stack -2 +1
+  [0x0070] if_false8                -> 0x007A    ; stack -1 +0
+  [0x0072] get_loc0                    ; stack -0 +1
+  [0x0073] null                        ; stack -0 +1
+  [0x0074] put_field                modelTransitionTarget    ; stack -2 +0
+  [0x0079] return_undef                ; stack -0 +0
+  [0x007A] get_loc0                    ; stack -0 +1
+  [0x007B] null                        ; stack -0 +1
+  [0x007C] put_field                modelTransitionTarget    ; stack -2 +0
+  [0x0081] get_loc0                    ; stack -0 +1
+  [0x0082] get_field2               showActiveVariant    ; stack -1 +2
+  [0x0087] call_method              nargs=0    ; stack -2 +1
+  [0x008A] return_undef                ; stack -0 +0
+  ; ===== End Function #18 =====
+
+
+  ; ===== Function #19: function _builtin_0 =====
+  ;   args=1  vars=3  defined_args=1  stack_size=4
+  ;   closure_vars=1  cpool=0  bytecode_len=195  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=205  pc2line_len=18
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] state                scope=0 next=0 kind=0 
+  ;   [ 1] previousVariant      scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] previousState        scope=1 next=0 kind=0 const lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=5 kind=0 const
+  ; ----- Bytecode (195 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0008] get_loc2                    ; stack -0 +1
+  [0x0009] get_field                config    ; stack -1 +1
+  [0x000E] dup                         ; stack -1 +2
+  [0x000F] is_undefined_or_null        ; stack -1 +1
+  [0x0010] if_false8                -> 0x0016    ; stack -1 +0
+  [0x0012] drop                        ; stack -1 +0
+  [0x0013] undefined                   ; stack -0 +1
+  [0x0014] goto8                    -> 0x001B    ; stack -0 +0
+  [0x0016] get_field                useNewBackdrop    ; stack -1 +1
+  [0x001B] lnot                        ; stack -1 +1
+  [0x001C] dup                         ; stack -1 +2
+  [0x001D] if_true8                 -> 0x0027    ; stack -1 +0
+  [0x001F] drop                        ; stack -1 +0
+  [0x0020] get_loc2                    ; stack -0 +1
+  [0x0021] get_field                variantResolver    ; stack -1 +1
+  [0x0026] lnot                        ; stack -1 +1
+  [0x0027] if_false8                -> 0x002A    ; stack -1 +0
+  [0x0029] return_undef                ; stack -0 +0
+  [0x002A] get_loc2                    ; stack -0 +1
+  [0x002B] get_field                currentState    ; stack -1 +1
+  [0x0030] get_arg0                    ; stack -0 +1
+  [0x0031] strict_eq                   ; stack -2 +1
+  [0x0032] if_false8                -> 0x003F    ; stack -1 +0
+  [0x0034] get_loc2                    ; stack -0 +1
+  [0x0035] get_field                committedState    ; stack -1 +1
+  [0x003A] get_arg0                    ; stack -0 +1
+  [0x003B] strict_eq                   ; stack -2 +1
+  [0x003C] if_false8                -> 0x003F    ; stack -1 +0
+  [0x003E] return_undef                ; stack -0 +0
+  [0x003F] get_loc2                    ; stack -0 +1
+  [0x0040] get_field                activeVariant    ; stack -1 +1
+  [0x0045] put_loc0                    ; stack -1 +0
+  [0x0046] get_loc2                    ; stack -0 +1
+  [0x0047] get_field                currentState    ; stack -1 +1
+  [0x004C] put_loc1                    ; stack -1 +0
+  [0x004D] get_loc2                    ; stack -0 +1
+  [0x004E] get_field                currentState    ; stack -1 +1
+  [0x0053] get_arg0                    ; stack -0 +1
+  [0x0054] strict_neq                  ; stack -2 +1
+  [0x0055] dup                         ; stack -1 +2
+  [0x0056] if_true8                 -> 0x0060    ; stack -1 +0
+  [0x0058] drop                        ; stack -1 +0
+  [0x0059] get_loc2                    ; stack -0 +1
+  [0x005A] get_field                activeVariant    ; stack -1 +1
+  [0x005F] lnot                        ; stack -1 +1
+  [0x0060] if_false8                -> 0x00AB    ; stack -1 +0
+  [0x0062] get_loc2                    ; stack -0 +1
+  [0x0063] get_arg0                    ; stack -0 +1
+  [0x0064] put_field                currentState    ; stack -2 +0
+  [0x0069] get_loc2                    ; stack -0 +1
+  [0x006A] get_loc2                    ; stack -0 +1
+  [0x006B] get_field2               ResolveVariantForCurrentState    ; stack -1 +2
+  [0x0070] call_method              nargs=0    ; stack -2 +1
+  [0x0073] put_field                activeVariant    ; stack -2 +0
+  [0x0078] get_loc2                    ; stack -0 +1
+  [0x0079] get_field                activeVariant    ; stack -1 +1
+  [0x007E] lnot                        ; stack -1 +1
+  [0x007F] if_false8                -> 0x00AB    ; stack -1 +0
+  [0x0081] get_var_ref_check        0    ; stack -0 +1
+  [0x0084] get_field                SGameLog    ; stack -1 +1
+  [0x0089] get_field2               error    ; stack -1 +2
+  [0x008E] push_atom_value          [LobbyBackdrop][Logic] no usable variant for immediate state {0}    ; stack -0 +1
+  [0x0093] get_arg0                    ; stack -0 +1
+  [0x0094] call_method              nargs=2    ; stack -2 +1
+  [0x0097] drop                        ; stack -1 +0
+  [0x0098] get_loc2                    ; stack -0 +1
+  [0x0099] get_loc_check            1    ; stack -0 +1
+  [0x009C] put_field                currentState    ; stack -2 +0
+  [0x00A1] get_loc2                    ; stack -0 +1
+  [0x00A2] get_loc_check            0    ; stack -0 +1
+  [0x00A5] put_field                activeVariant    ; stack -2 +0
+  [0x00AA] return_undef                ; stack -0 +0
+  [0x00AB] get_loc2                    ; stack -0 +1
+  [0x00AC] get_arg0                    ; stack -0 +1
+  [0x00AD] put_field                committedState    ; stack -2 +0
+  [0x00B2] get_loc2                    ; stack -0 +1
+  [0x00B3] null                        ; stack -0 +1
+  [0x00B4] put_field                modelTransitionTarget    ; stack -2 +0
+  [0x00B9] get_loc2                    ; stack -0 +1
+  [0x00BA] get_field2               showActiveVariant    ; stack -1 +2
+  [0x00BF] call_method              nargs=0    ; stack -2 +1
+  [0x00C2] return_undef                ; stack -0 +0
+  ; ===== End Function #19 =====
+
+
+  ; ===== Function #20: function _builtin_0 =====
+  ;   args=0  vars=3  defined_args=0  stack_size=6
+  ;   closure_vars=1  cpool=0  bytecode_len=259  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=229  pc2line_len=16
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] path                 scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] failureKey           scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] LobbyBackdropFormViewData var_idx=2 kind=0 const
+  ; ----- Bytecode (259 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0008] get_loc2                    ; stack -0 +1
+  [0x0009] get_field                activeVariant    ; stack -1 +1
+  [0x000E] lnot                        ; stack -1 +1
+  [0x000F] dup                         ; stack -1 +2
+  [0x0010] if_true8                 -> 0x001A    ; stack -1 +0
+  [0x0012] drop                        ; stack -1 +0
+  [0x0013] get_loc2                    ; stack -0 +1
+  [0x0014] get_field                variantResolver    ; stack -1 +1
+  [0x0019] lnot                        ; stack -1 +1
+  [0x001A] if_false8                -> 0x001D    ; stack -1 +0
+  [0x001C] return_undef                ; stack -0 +0
+  [0x001D] get_loc2                    ; stack -0 +1
+  [0x001E] get_field                variantResolver    ; stack -1 +1
+  [0x0023] get_field2               GetContentPath    ; stack -1 +2
+  [0x0028] get_loc2                    ; stack -0 +1
+  [0x0029] get_field                activeVariant    ; stack -1 +1
+  [0x002E] get_loc2                    ; stack -0 +1
+  [0x002F] get_field                currentState    ; stack -1 +1
+  [0x0034] call_method              nargs=2    ; stack -2 +1
+  [0x0037] put_loc0                    ; stack -1 +0
+  [0x0038] get_loc_check            0    ; stack -0 +1
+  [0x003B] lnot                        ; stack -1 +1
+  [0x003C] if_false8                -> 0x0077    ; stack -1 +0
+  [0x003E] get_loc2                    ; stack -0 +1
+  [0x003F] get_field                failedContentKeys    ; stack -1 +1
+  [0x0044] get_field2               add    ; stack -1 +2
+  [0x0049] get_loc2                    ; stack -0 +1
+  [0x004A] get_field2               GetContentFailureKey    ; stack -1 +2
+  [0x004F] get_loc2                    ; stack -0 +1
+  [0x0050] get_field                activeVariant    ; stack -1 +1
+  [0x0055] get_loc2                    ; stack -0 +1
+  [0x0056] get_field                currentState    ; stack -1 +1
+  [0x005B] call_method              nargs=2    ; stack -2 +1
+  [0x005E] call_method              nargs=1    ; stack -2 +1
+  [0x0061] drop                        ; stack -1 +0
+  [0x0062] get_loc2                    ; stack -0 +1
+  [0x0063] get_field2               fallbackFrom    ; stack -1 +2
+  [0x0068] get_loc2                    ; stack -0 +1
+  [0x0069] get_field                activeVariant    ; stack -1 +1
+  [0x006E] push_atom_value          content path is empty    ; stack -0 +1
+  [0x0073] call_method              nargs=2    ; stack -2 +1
+  [0x0076] return_undef                ; stack -0 +0
+  [0x0077] get_loc2                    ; stack -0 +1
+  [0x0078] get_field                variantResolver    ; stack -1 +1
+  [0x007D] get_field2               IsVariantAllowed    ; stack -1 +2
+  [0x0082] get_loc2                    ; stack -0 +1
+  [0x0083] get_field                activeVariant    ; stack -1 +1
+  [0x0088] call_method              nargs=1    ; stack -2 +1
+  [0x008B] lnot                        ; stack -1 +1
+  [0x008C] if_false8                -> 0x00A3    ; stack -1 +0
+  [0x008E] get_loc2                    ; stack -0 +1
+  [0x008F] get_field2               fallbackFrom    ; stack -1 +2
+  [0x0094] get_loc2                    ; stack -0 +1
+  [0x0095] get_field                activeVariant    ; stack -1 +1
+  [0x009A] push_atom_value          variant is unavailable    ; stack -0 +1
+  [0x009F] call_method              nargs=2    ; stack -2 +1
+  [0x00A2] return_undef                ; stack -0 +0
+  [0x00A3] get_loc2                    ; stack -0 +1
+  [0x00A4] get_field2               GetContentFailureKey    ; stack -1 +2
+  [0x00A9] get_loc2                    ; stack -0 +1
+  [0x00AA] get_field                activeVariant    ; stack -1 +1
+  [0x00AF] get_loc2                    ; stack -0 +1
+  [0x00B0] get_field                currentState    ; stack -1 +1
+  [0x00B5] call_method              nargs=2    ; stack -2 +1
+  [0x00B8] put_loc1                    ; stack -1 +0
+  [0x00B9] get_loc2                    ; stack -0 +1
+  [0x00BA] get_field                failedContentKeys    ; stack -1 +1
+  [0x00BF] get_field2               has    ; stack -1 +2
+  [0x00C4] get_loc_check            1    ; stack -0 +1
+  [0x00C7] call_method              nargs=1    ; stack -2 +1
+  [0x00CA] if_false8                -> 0x00E1    ; stack -1 +0
+  [0x00CC] get_loc2                    ; stack -0 +1
+  [0x00CD] get_field2               fallbackFrom    ; stack -1 +2
+  [0x00D2] get_loc2                    ; stack -0 +1
+  [0x00D3] get_field                activeVariant    ; stack -1 +1
+  [0x00D8] push_atom_value          content has already failed    ; stack -0 +1
+  [0x00DD] call_method              nargs=2    ; stack -2 +1
+  [0x00E0] return_undef                ; stack -0 +0
+  [0x00E1] get_loc2                    ; stack -0 +1
+  [0x00E2] get_field                m_view    ; stack -1 +1
+  [0x00E7] get_field2               SetData    ; stack -1 +2
+  [0x00EC] get_var_ref_check        0    ; stack -0 +1
+  [0x00EF] dup                         ; stack -1 +2
+  [0x00F0] get_loc2                    ; stack -0 +1
+  [0x00F1] get_field                activeVariant    ; stack -1 +1
+  [0x00F6] get_loc2                    ; stack -0 +1
+  [0x00F7] get_field                currentState    ; stack -1 +1
+  [0x00FC] call_constructor         nargs=2    ; stack -2 +1
+  [0x00FF] call_method              nargs=1    ; stack -2 +1
+  [0x0102] return_undef                ; stack -0 +0
+  ; ===== End Function #20 =====
+
+
+  ; ===== Function #21: function _builtin_0 =====
+  ;   args=3  vars=2  defined_args=3  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=108  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=250  pc2line_len=9
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] variant              scope=0 next=0 kind=0 
+  ;   [ 1] state                scope=0 next=0 kind=0 
+  ;   [ 2] reason               scope=0 next=0 kind=0 
+  ;   [ 3] failureKey           scope=1 next=-1 kind=0 const lexical 
+  ;   [ 4] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (108 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_arg0                    ; stack -0 +1
+  [0x0006] get_field                variantId    ; stack -1 +1
+  [0x000B] get_loc1                    ; stack -0 +1
+  [0x000C] get_field                activeVariant    ; stack -1 +1
+  [0x0011] dup                         ; stack -1 +2
+  [0x0012] is_undefined_or_null        ; stack -1 +1
+  [0x0013] if_false8                -> 0x0019    ; stack -1 +0
+  [0x0015] drop                        ; stack -1 +0
+  [0x0016] undefined                   ; stack -0 +1
+  [0x0017] goto8                    -> 0x001E    ; stack -0 +0
+  [0x0019] get_field                variantId    ; stack -1 +1
+  [0x001E] strict_neq                  ; stack -2 +1
+  [0x001F] dup                         ; stack -1 +2
+  [0x0020] if_true8                 -> 0x002B    ; stack -1 +0
+  [0x0022] drop                        ; stack -1 +0
+  [0x0023] get_arg1                    ; stack -0 +1
+  [0x0024] get_loc1                    ; stack -0 +1
+  [0x0025] get_field                currentState    ; stack -1 +1
+  [0x002A] strict_neq                  ; stack -2 +1
+  [0x002B] if_false8                -> 0x002E    ; stack -1 +0
+  [0x002D] return_undef                ; stack -0 +0
+  [0x002E] get_loc1                    ; stack -0 +1
+  [0x002F] get_field2               GetContentFailureKey    ; stack -1 +2
+  [0x0034] get_arg0                    ; stack -0 +1
+  [0x0035] get_arg1                    ; stack -0 +1
+  [0x0036] call_method              nargs=2    ; stack -2 +1
+  [0x0039] put_loc0                    ; stack -1 +0
+  [0x003A] get_loc1                    ; stack -0 +1
+  [0x003B] get_field                failedContentKeys    ; stack -1 +1
+  [0x0040] get_field2               has    ; stack -1 +2
+  [0x0045] get_loc_check            0    ; stack -0 +1
+  [0x0048] call_method              nargs=1    ; stack -2 +1
+  [0x004B] if_false8                -> 0x004E    ; stack -1 +0
+  [0x004D] return_undef                ; stack -0 +0
+  [0x004E] get_loc1                    ; stack -0 +1
+  [0x004F] get_field                failedContentKeys    ; stack -1 +1
+  [0x0054] get_field2               add    ; stack -1 +2
+  [0x0059] get_loc_check            0    ; stack -0 +1
+  [0x005C] call_method              nargs=1    ; stack -2 +1
+  [0x005F] drop                        ; stack -1 +0
+  [0x0060] get_loc1                    ; stack -0 +1
+  [0x0061] get_field2               fallbackFrom    ; stack -1 +2
+  [0x0066] get_arg0                    ; stack -0 +1
+  [0x0067] get_arg2                    ; stack -0 +1
+  [0x0068] call_method              nargs=2    ; stack -2 +1
+  [0x006B] return_undef                ; stack -0 +0
+  ; ===== End Function #21 =====
+
+
+  ; ===== Function #22: function _builtin_0 =====
+  ;   args=2  vars=2  defined_args=2  stack_size=6
+  ;   closure_vars=1  cpool=0  bytecode_len=148  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=262  pc2line_len=11
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] variant              scope=0 next=0 kind=0 
+  ;   [ 1] reason               scope=0 next=0 kind=0 
+  ;   [ 2] fallback             scope=1 next=-1 kind=0 const lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=5 kind=0 const
+  ; ----- Bytecode (148 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field2               FindUsableFallbackVariant    ; stack -1 +2
+  [0x000B] get_arg0                    ; stack -0 +1
+  [0x000C] call_method              nargs=1    ; stack -2 +1
+  [0x000F] put_loc0                    ; stack -1 +0
+  [0x0010] get_loc_check            0    ; stack -0 +1
+  [0x0013] lnot                        ; stack -1 +1
+  [0x0014] if_false8                -> 0x0033    ; stack -1 +0
+  [0x0016] get_var_ref_check        0    ; stack -0 +1
+  [0x0019] get_field                SGameLog    ; stack -1 +1
+  [0x001E] get_field2               error    ; stack -1 +2
+  [0x0023] push_atom_value          [LobbyBackdrop][Logic] no usable fallback for {0}: {1}    ; stack -0 +1
+  [0x0028] get_arg0                    ; stack -0 +1
+  [0x0029] get_field                variantId    ; stack -1 +1
+  [0x002E] get_arg1                    ; stack -0 +1
+  [0x002F] call_method              nargs=3    ; stack -2 +1
+  [0x0032] return_undef                ; stack -0 +0
+  [0x0033] get_var_ref_check        0    ; stack -0 +1
+  [0x0036] get_field                SGameLog    ; stack -1 +1
+  [0x003B] get_field2               warning    ; stack -1 +2
+  [0x0040] push_atom_value          [LobbyBackdrop][Logic] fallback {0} -> {1}: {2}    ; stack -0 +1
+  [0x0045] get_arg0                    ; stack -0 +1
+  [0x0046] get_field                variantId    ; stack -1 +1
+  [0x004B] get_loc_check            0    ; stack -0 +1
+  [0x004E] get_field                variantId    ; stack -1 +1
+  [0x0053] get_arg1                    ; stack -0 +1
+  [0x0054] call_method              nargs=4    ; stack -2 +1
+  [0x0057] drop                        ; stack -1 +0
+  [0x0058] get_loc1                    ; stack -0 +1
+  [0x0059] get_loc_check            0    ; stack -0 +1
+  [0x005C] put_field                activeVariant    ; stack -2 +0
+  [0x0061] get_loc1                    ; stack -0 +1
+  [0x0062] get_field                committedState    ; stack -1 +1
+  [0x0067] get_loc1                    ; stack -0 +1
+  [0x0068] get_field                currentState    ; stack -1 +1
+  [0x006D] strict_eq                   ; stack -2 +1
+  [0x006E] if_false8                -> 0x007B    ; stack -1 +0
+  [0x0070] get_loc1                    ; stack -0 +1
+  [0x0071] get_field2               showActiveVariant    ; stack -1 +2
+  [0x0076] call_method              nargs=0    ; stack -2 +1
+  [0x0079] drop                        ; stack -1 +0
+  [0x007A] return_undef                ; stack -0 +0
+  [0x007B] get_loc1                    ; stack -0 +1
+  [0x007C] get_field                m_view    ; stack -1 +1
+  [0x0081] get_field2               PrepareContent    ; stack -1 +2
+  [0x0086] get_loc_check            0    ; stack -0 +1
+  [0x0089] get_loc1                    ; stack -0 +1
+  [0x008A] get_field                currentState    ; stack -1 +1
+  [0x008F] call_method              nargs=2    ; stack -2 +1
+  [0x0092] drop                        ; stack -1 +0
+  [0x0093] return_undef                ; stack -0 +0
+  ; ===== End Function #22 =====
+
+
+  ; ===== Function #23: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=72  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=277  pc2line_len=5
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] variant              scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (72 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_arg0                    ; stack -0 +1
+  [0x0003] get_field                contentType    ; stack -1 +1
+  [0x0008] get_var                  N    ; stack -0 +1
+  [0x000D] get_field                LobbyBackdropContentType    ; stack -1 +1
+  [0x0012] get_field                Model    ; stack -1 +1
+  [0x0017] strict_eq                   ; stack -2 +1
+  [0x0018] dup                         ; stack -1 +2
+  [0x0019] if_false8                -> 0x0047    ; stack -1 +0
+  [0x001B] drop                        ; stack -1 +0
+  [0x001C] get_loc0                    ; stack -0 +1
+  [0x001D] get_field                config    ; stack -1 +1
+  [0x0022] dup                         ; stack -1 +2
+  [0x0023] is_undefined_or_null        ; stack -1 +1
+  [0x0024] if_false8                -> 0x002A    ; stack -1 +0
+  [0x0026] drop                        ; stack -1 +0
+  [0x0027] undefined                   ; stack -0 +1
+  [0x0028] goto8                    -> 0x002F    ; stack -0 +0
+  [0x002A] get_field                enableTransition    ; stack -1 +1
+  [0x002F] lnot                        ; stack -1 +1
+  [0x0030] lnot                        ; stack -1 +1
+  [0x0031] dup                         ; stack -1 +2
+  [0x0032] if_false8                -> 0x0047    ; stack -1 +0
+  [0x0034] drop                        ; stack -1 +0
+  [0x0035] get_arg0                    ; stack -0 +1
+  [0x0036] get_field                supportsTransition    ; stack -1 +1
+  [0x003B] dup                         ; stack -1 +2
+  [0x003C] if_false8                -> 0x0047    ; stack -1 +0
+  [0x003E] drop                        ; stack -1 +0
+  [0x003F] get_arg0                    ; stack -0 +1
+  [0x0040] get_field                transitionId    ; stack -1 +1
+  [0x0045] lnot                        ; stack -1 +1
+  [0x0046] lnot                        ; stack -1 +1
+  [0x0047] return                      ; stack -1 +0
+  ; ===== End Function #23 =====
+
+
+  ; ===== Function #24: function _builtin_0 =====
+  ;   args=1  vars=5  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=243  locals=6
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=283  pc2line_len=18
+  ; ----- Locals / Args (6) -----
+  ;   [ 0] variant              scope=0 next=0 kind=0 
+  ;   [ 1] visitedVariantIds    scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] candidate            scope=1 next=0 kind=0 lexical 
+  ;   [ 3] path                 scope=4 next=1 kind=0 const lexical 
+  ;   [ 4] failureKey           scope=4 next=2 kind=0 const lexical 
+  ;   [ 5] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (243 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 4    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0009] get_loc8                 4    ; stack -0 +1
+  [0x000B] get_field                variantResolver    ; stack -1 +1
+  [0x0010] lnot                        ; stack -1 +1
+  [0x0011] if_false8                -> 0x0015    ; stack -1 +0
+  [0x0013] null                        ; stack -0 +1
+  [0x0014] return                      ; stack -1 +0
+  [0x0015] get_var                  Set    ; stack -0 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] get_arg0                    ; stack -0 +1
+  [0x001C] get_field                variantId    ; stack -1 +1
+  [0x0021] array_from               nargs=1    ; stack -0 +1
+  [0x0024] call_constructor         nargs=1    ; stack -2 +1
+  [0x0027] put_loc0                    ; stack -1 +0
+  [0x0028] get_loc8                 4    ; stack -0 +1
+  [0x002A] get_field                variantResolver    ; stack -1 +1
+  [0x002F] get_field2               GetFallbackVariant    ; stack -1 +2
+  [0x0034] get_arg0                    ; stack -0 +1
+  [0x0035] call_method              nargs=1    ; stack -2 +1
+  [0x0038] put_loc1                    ; stack -1 +0
+  [0x0039] get_loc_check            1    ; stack -0 +1
+  [0x003C] if_false                 -> 0x00F1    ; stack -1 +0
+  [0x0041] get_loc_check            0    ; stack -0 +1
+  [0x0044] get_field2               has    ; stack -1 +2
+  [0x0049] get_loc_check            1    ; stack -0 +1
+  [0x004C] get_field                variantId    ; stack -1 +1
+  [0x0051] call_method              nargs=1    ; stack -2 +1
+  [0x0054] lnot                        ; stack -1 +1
+  [0x0055] if_false                 -> 0x00F1    ; stack -1 +0
+  [0x005A] set_loc_uninitialized    3    ; stack -0 +0
+  [0x005D] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0060] get_loc_check            0    ; stack -0 +1
+  [0x0063] get_field2               add    ; stack -1 +2
+  [0x0068] get_loc_check            1    ; stack -0 +1
+  [0x006B] get_field                variantId    ; stack -1 +1
+  [0x0070] call_method              nargs=1    ; stack -2 +1
+  [0x0073] drop                        ; stack -1 +0
+  [0x0074] get_loc8                 4    ; stack -0 +1
+  [0x0076] get_field                variantResolver    ; stack -1 +1
+  [0x007B] get_field2               GetContentPath    ; stack -1 +2
+  [0x0080] get_loc_check            1    ; stack -0 +1
+  [0x0083] get_loc8                 4    ; stack -0 +1
+  [0x0085] get_field                currentState    ; stack -1 +1
+  [0x008A] call_method              nargs=2    ; stack -2 +1
+  [0x008D] put_loc2                    ; stack -1 +0
+  [0x008E] get_loc8                 4    ; stack -0 +1
+  [0x0090] get_field2               GetContentFailureKey    ; stack -1 +2
+  [0x0095] get_loc_check            1    ; stack -0 +1
+  [0x0098] get_loc8                 4    ; stack -0 +1
+  [0x009A] get_field                currentState    ; stack -1 +1
+  [0x009F] call_method              nargs=2    ; stack -2 +1
+  [0x00A2] put_loc3                    ; stack -1 +0
+  [0x00A3] get_loc_check            2    ; stack -0 +1
+  [0x00A6] lnot                        ; stack -1 +1
+  [0x00A7] lnot                        ; stack -1 +1
+  [0x00A8] if_false8                -> 0x00D7    ; stack -1 +0
+  [0x00AA] get_loc8                 4    ; stack -0 +1
+  [0x00AC] get_field                variantResolver    ; stack -1 +1
+  [0x00B1] get_field2               IsVariantAllowed    ; stack -1 +2
+  [0x00B6] get_loc_check            1    ; stack -0 +1
+  [0x00B9] call_method              nargs=1    ; stack -2 +1
+  [0x00BC] if_false8                -> 0x00D7    ; stack -1 +0
+  [0x00BE] get_loc8                 4    ; stack -0 +1
+  [0x00C0] get_field                failedContentKeys    ; stack -1 +1
+  [0x00C5] get_field2               has    ; stack -1 +2
+  [0x00CA] get_loc_check            3    ; stack -0 +1
+  [0x00CD] call_method              nargs=1    ; stack -2 +1
+  [0x00D0] lnot                        ; stack -1 +1
+  [0x00D1] if_false8                -> 0x00D7    ; stack -1 +0
+  [0x00D3] get_loc_check            1    ; stack -0 +1
+  [0x00D6] return                      ; stack -1 +0
+  [0x00D7] get_loc8                 4    ; stack -0 +1
+  [0x00D9] get_field                variantResolver    ; stack -1 +1
+  [0x00DE] get_field2               GetFallbackVariant    ; stack -1 +2
+  [0x00E3] get_loc_check            1    ; stack -0 +1
+  [0x00E6] call_method              nargs=1    ; stack -2 +1
+  [0x00E9] dup                         ; stack -1 +2
+  [0x00EA] put_loc_check            1    ; stack -1 +0
+  [0x00ED] drop                        ; stack -1 +0
+  [0x00EE] goto16                   -> 0x0039    ; stack -0 +0
+  [0x00F1] null                        ; stack -0 +1
+  [0x00F2] return                      ; stack -1 +0
+  ; ===== End Function #24 =====
+
+
+  ; ===== Function #25: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=69  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=302  pc2line_len=11
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] preferred            scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (69 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                variantResolver    ; stack -1 +1
+  [0x000B] lnot                        ; stack -1 +1
+  [0x000C] if_false8                -> 0x0010    ; stack -1 +0
+  [0x000E] null                        ; stack -0 +1
+  [0x000F] return                      ; stack -1 +0
+  [0x0010] get_loc1                    ; stack -0 +1
+  [0x0011] get_field                variantResolver    ; stack -1 +1
+  [0x0016] get_field2               ResolvePreferredVariant    ; stack -1 +2
+  [0x001B] call_method              nargs=0    ; stack -2 +1
+  [0x001E] put_loc0                    ; stack -1 +0
+  [0x001F] get_loc_check            0    ; stack -0 +1
+  [0x0022] lnot                        ; stack -1 +1
+  [0x0023] if_false8                -> 0x0027    ; stack -1 +0
+  [0x0025] null                        ; stack -0 +1
+  [0x0026] return                      ; stack -1 +0
+  [0x0027] get_loc1                    ; stack -0 +1
+  [0x0028] get_field2               IsVariantUsableForCurrentState    ; stack -1 +2
+  [0x002D] get_loc_check            0    ; stack -0 +1
+  [0x0030] call_method              nargs=1    ; stack -2 +1
+  [0x0033] if_false8                -> 0x0039    ; stack -1 +0
+  [0x0035] get_loc_check            0    ; stack -0 +1
+  [0x0038] return                      ; stack -1 +0
+  [0x0039] get_loc1                    ; stack -0 +1
+  [0x003A] get_field2               FindUsableFallbackVariant    ; stack -1 +2
+  [0x003F] get_loc_check            0    ; stack -0 +1
+  [0x0042] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #25 =====
+
+
+  ; ===== Function #26: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=6
+  ;   closure_vars=0  cpool=0  bytecode_len=98  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=315  pc2line_len=8
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] variant              scope=0 next=0 kind=0 
+  ;   [ 1] path                 scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (98 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                variantResolver    ; stack -1 +1
+  [0x000B] lnot                        ; stack -1 +1
+  [0x000C] if_false8                -> 0x0010    ; stack -1 +0
+  [0x000E] push_false                  ; stack -0 +1
+  [0x000F] return                      ; stack -1 +0
+  [0x0010] get_loc1                    ; stack -0 +1
+  [0x0011] get_field                variantResolver    ; stack -1 +1
+  [0x0016] get_field2               GetContentPath    ; stack -1 +2
+  [0x001B] get_arg0                    ; stack -0 +1
+  [0x001C] get_loc1                    ; stack -0 +1
+  [0x001D] get_field                currentState    ; stack -1 +1
+  [0x0022] call_method              nargs=2    ; stack -2 +1
+  [0x0025] put_loc0                    ; stack -1 +0
+  [0x0026] get_loc_check            0    ; stack -0 +1
+  [0x0029] lnot                        ; stack -1 +1
+  [0x002A] lnot                        ; stack -1 +1
+  [0x002B] dup                         ; stack -1 +2
+  [0x002C] if_false8                -> 0x0061    ; stack -1 +0
+  [0x002E] drop                        ; stack -1 +0
+  [0x002F] get_loc1                    ; stack -0 +1
+  [0x0030] get_field                variantResolver    ; stack -1 +1
+  [0x0035] get_field2               IsVariantAllowed    ; stack -1 +2
+  [0x003A] get_arg0                    ; stack -0 +1
+  [0x003B] call_method              nargs=1    ; stack -2 +1
+  [0x003E] dup                         ; stack -1 +2
+  [0x003F] if_false8                -> 0x0061    ; stack -1 +0
+  [0x0041] drop                        ; stack -1 +0
+  [0x0042] get_loc1                    ; stack -0 +1
+  [0x0043] get_field                failedContentKeys    ; stack -1 +1
+  [0x0048] get_field2               has    ; stack -1 +2
+  [0x004D] get_loc1                    ; stack -0 +1
+  [0x004E] get_field2               GetContentFailureKey    ; stack -1 +2
+  [0x0053] get_arg0                    ; stack -0 +1
+  [0x0054] get_loc1                    ; stack -0 +1
+  [0x0055] get_field                currentState    ; stack -1 +1
+  [0x005A] call_method              nargs=2    ; stack -2 +1
+  [0x005D] call_method              nargs=1    ; stack -2 +1
+  [0x0060] lnot                        ; stack -1 +1
+  [0x0061] return                      ; stack -1 +0
+  ; ===== End Function #26 =====
+
+
+  ; ===== Function #27: function _builtin_0 =====
+  ;   args=2  vars=2  defined_args=2  stack_size=7
+  ;   closure_vars=0  cpool=0  bytecode_len=65  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=324  pc2line_len=2
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] variant              scope=0 next=0 kind=0 
+  ;   [ 1] state                scope=0 next=0 kind=0 
+  ;   [ 2] path                 scope=1 next=-1 kind=0 const lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (65 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                variantResolver    ; stack -1 +1
+  [0x000B] dup                         ; stack -1 +2
+  [0x000C] is_undefined_or_null        ; stack -1 +1
+  [0x000D] if_false8                -> 0x0013    ; stack -1 +0
+  [0x000F] drop                        ; stack -1 +0
+  [0x0010] undefined                   ; stack -0 +1
+  [0x0011] goto8                    -> 0x001D    ; stack -0 +0
+  [0x0013] get_field2               GetContentPath    ; stack -1 +2
+  [0x0018] get_arg0                    ; stack -0 +1
+  [0x0019] get_arg1                    ; stack -0 +1
+  [0x001A] call_method              nargs=2    ; stack -2 +1
+  [0x001D] dup                         ; stack -1 +2
+  [0x001E] is_undefined_or_null        ; stack -1 +1
+  [0x001F] if_false8                -> 0x0023    ; stack -1 +0
+  [0x0021] drop                        ; stack -1 +0
+  [0x0022] push_empty_string           ; stack -0 +1
+  [0x0023] put_loc0                    ; stack -1 +0
+  [0x0024] push_empty_string           ; stack -0 +1
+  [0x0025] get_field2               concat    ; stack -1 +2
+  [0x002A] get_arg0                    ; stack -0 +1
+  [0x002B] get_field                variantId    ; stack -1 +1
+  [0x0030] push_atom_value          |    ; stack -0 +1
+  [0x0035] get_arg1                    ; stack -0 +1
+  [0x0036] push_atom_value          |    ; stack -0 +1
+  [0x003B] get_loc_check            0    ; stack -0 +1
+  [0x003E] tail_call_method         nargs=5    ; stack -2 +0
+  ; ===== End Function #27 =====
+
+
+  ; ===== Function #28: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=104  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=328  pc2line_len=8
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (104 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               IsFormVisible    ; stack -1 +2
+  [0x0008] get_var                  N    ; stack -0 +1
+  [0x000D] get_field                CLadderSystem    ; stack -1 +1
+  [0x0012] get_field                FORM_LADDER_ENTRY    ; stack -1 +1
+  [0x0017] call_method              nargs=1    ; stack -2 +1
+  [0x001A] if_false8                -> 0x0022    ; stack -1 +0
+  [0x001C] push_atom_value          rank    ; stack -0 +1
+  [0x0021] return                      ; stack -1 +0
+  [0x0022] get_loc0                    ; stack -0 +1
+  [0x0023] get_field2               IsFormVisible    ; stack -1 +2
+  [0x0028] get_var                  N    ; stack -0 +1
+  [0x002D] get_field                CLobbySystem    ; stack -1 +1
+  [0x0032] get_field                LOBBY_FORM_PATH    ; stack -1 +1
+  [0x0037] call_method              nargs=1    ; stack -2 +1
+  [0x003A] if_false8                -> 0x0042    ; stack -1 +0
+  [0x003C] push_atom_value          lobby    ; stack -0 +1
+  [0x0041] return                      ; stack -1 +0
+  [0x0042] get_loc0                    ; stack -0 +1
+  [0x0043] get_field2               IsFormAlive    ; stack -1 +2
+  [0x0048] get_var                  N    ; stack -0 +1
+  [0x004D] get_field                CLadderSystem    ; stack -1 +1
+  [0x0052] get_field                FORM_LADDER_ENTRY    ; stack -1 +1
+  [0x0057] call_method              nargs=1    ; stack -2 +1
+  [0x005A] if_false8                -> 0x0062    ; stack -1 +0
+  [0x005C] push_atom_value          rank    ; stack -0 +1
+  [0x0061] return                      ; stack -1 +0
+  [0x0062] push_atom_value          lobby    ; stack -0 +1
+  [0x0067] return                      ; stack -1 +0
+  ; ===== End Function #28 =====
+
+
+  ; ===== Function #29: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=85  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=338  pc2line_len=5
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] formPath             scope=0 next=0 kind=0 
+  ;   [ 1] form                 scope=1 next=-1 kind=0 const lexical 
+  ; ----- Bytecode (85 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var                  N    ; stack -0 +1
+  [0x0008] get_field                OLDSYS_CUIManager    ; stack -1 +1
+  [0x000D] get_field2               GetInstance    ; stack -1 +2
+  [0x0012] call_method              nargs=0    ; stack -2 +1
+  [0x0015] get_field2               GetForm    ; stack -1 +2
+  [0x001A] get_arg0                    ; stack -0 +1
+  [0x001B] call_method              nargs=1    ; stack -2 +1
+  [0x001E] put_loc0                    ; stack -1 +0
+  [0x001F] get_loc_check            0    ; stack -0 +1
+  [0x0022] lnot                        ; stack -1 +1
+  [0x0023] lnot                        ; stack -1 +1
+  [0x0024] dup                         ; stack -1 +2
+  [0x0025] if_false8                -> 0x0054    ; stack -1 +0
+  [0x0027] drop                        ; stack -1 +0
+  [0x0028] get_loc_check            0    ; stack -0 +1
+  [0x002B] get_field2               IsHided    ; stack -1 +2
+  [0x0030] call_method              nargs=0    ; stack -2 +1
+  [0x0033] lnot                        ; stack -1 +1
+  [0x0034] dup                         ; stack -1 +2
+  [0x0035] if_false8                -> 0x0054    ; stack -1 +0
+  [0x0037] drop                        ; stack -1 +0
+  [0x0038] get_loc_check            0    ; stack -0 +1
+  [0x003B] get_field2               IsNeedClose    ; stack -1 +2
+  [0x0040] call_method              nargs=0    ; stack -2 +1
+  [0x0043] lnot                        ; stack -1 +1
+  [0x0044] dup                         ; stack -1 +2
+  [0x0045] if_false8                -> 0x0054    ; stack -1 +0
+  [0x0047] drop                        ; stack -1 +0
+  [0x0048] get_loc_check            0    ; stack -0 +1
+  [0x004B] get_field2               IsClosed    ; stack -1 +2
+  [0x0050] call_method              nargs=0    ; stack -2 +1
+  [0x0053] lnot                        ; stack -1 +1
+  [0x0054] return                      ; stack -1 +0
+  ; ===== End Function #29 =====
+
+
+  ; ===== Function #30: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=69  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=342  pc2line_len=3
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] formPath             scope=0 next=0 kind=0 
+  ;   [ 1] form                 scope=1 next=-1 kind=0 const lexical 
+  ; ----- Bytecode (69 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var                  N    ; stack -0 +1
+  [0x0008] get_field                OLDSYS_CUIManager    ; stack -1 +1
+  [0x000D] get_field2               GetInstance    ; stack -1 +2
+  [0x0012] call_method              nargs=0    ; stack -2 +1
+  [0x0015] get_field2               GetForm    ; stack -1 +2
+  [0x001A] get_arg0                    ; stack -0 +1
+  [0x001B] call_method              nargs=1    ; stack -2 +1
+  [0x001E] put_loc0                    ; stack -1 +0
+  [0x001F] get_loc_check            0    ; stack -0 +1
+  [0x0022] lnot                        ; stack -1 +1
+  [0x0023] lnot                        ; stack -1 +1
+  [0x0024] dup                         ; stack -1 +2
+  [0x0025] if_false8                -> 0x0044    ; stack -1 +0
+  [0x0027] drop                        ; stack -1 +0
+  [0x0028] get_loc_check            0    ; stack -0 +1
+  [0x002B] get_field2               IsNeedClose    ; stack -1 +2
+  [0x0030] call_method              nargs=0    ; stack -2 +1
+  [0x0033] lnot                        ; stack -1 +1
+  [0x0034] dup                         ; stack -1 +2
+  [0x0035] if_false8                -> 0x0044    ; stack -1 +0
+  [0x0037] drop                        ; stack -1 +0
+  [0x0038] get_loc_check            0    ; stack -0 +1
+  [0x003B] get_field2               IsClosed    ; stack -1 +2
+  [0x0040] call_method              nargs=0    ; stack -2 +1
+  [0x0043] lnot                        ; stack -1 +1
+  [0x0044] return                      ; stack -1 +0
+  ; ===== End Function #30 =====
+
+
+  ; ===== Function #31: function <eval> =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=10  cpool=30  bytecode_len=264  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=87
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] LobbyBackdropFormLogic scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ; ----- Closure Vars (10) -----
+  ;   [ 0] CFormLogic           var_idx=0 kind=0 const
+  ;   [ 1] LobbyBackdropFormView var_idx=1 kind=0 const
+  ;   [ 2] LobbyBackdropFormViewData var_idx=2 kind=0 const
+  ;   [ 3] getLobbyBackdropConfig var_idx=3 kind=0 const
+  ;   [ 4] appInstance          var_idx=4 kind=0 const
+  ;   [ 5] bqlog                var_idx=5 kind=0 const
+  ;   [ 6] CachableBinder       var_idx=6 kind=0 const
+  ;   [ 7] LobbyBackdropLogic   var_idx=7 kind=0 const
+  ;   [ 8] LobbyBackdropVariantResolver var_idx=8 kind=0 const
+  ;   [ 9] LobbyBackdropFormLogic var_idx=0 kind=0 local 
+  ; ----- Constant Pool (30 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ;   c[6] _function_7
+  ;   c[7] _function_8
+  ;   c[8] _function_9
+  ;   c[9] _function_10
+  ;   c[10] _function_11
+  ;   c[11] _function_12
+  ;   c[12] _function_13
+  ;   c[13] _function_14
+  ;   c[14] _function_15
+  ;   c[15] _function_16
+  ;   c[16] _function_17
+  ;   c[17] _function_18
+  ;   c[18] _function_19
+  ;   c[19] _function_20
+  ;   c[20] _function_21
+  ;   c[21] _function_22
+  ;   c[22] _function_23
+  ;   c[23] _function_24
+  ;   c[24] _function_25
+  ;   c[25] _function_26
+  ;   c[26] _function_27
+  ;   c[27] _function_28
+  ;   c[28] _function_29
+  ;   c[29] _function_30
+  ; ----- Bytecode (264 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_var_ref_check        0    ; stack -0 +1
+  [0x000A] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000D] push_const8              c[0]    ; stack -0 +1
+  [0x000F] define_class             LobbyBackdropFormLogic 1    ; stack -2 +2
+  [0x0015] fclosure8                c[1]    ; stack -0 +1
+  [0x0017] define_method            GetCurentApp 0    ; stack -2 +1
+  [0x001D] fclosure8                c[2]    ; stack -0 +1
+  [0x001F] define_method            m_formPath 0    ; stack -2 +1
+  [0x0025] fclosure8                c[3]    ; stack -0 +1
+  [0x0027] define_method            SetView 0    ; stack -2 +1
+  [0x002D] fclosure8                c[4]    ; stack -0 +1
+  [0x002F] define_method            OnEnter 0    ; stack -2 +1
+  [0x0035] fclosure8                c[5]    ; stack -0 +1
+  [0x0037] define_method            OnLeave 0    ; stack -2 +1
+  [0x003D] fclosure8                c[6]    ; stack -0 +1
+  [0x003F] define_method            OnEnterRank 0    ; stack -2 +1
+  [0x0045] fclosure8                c[7]    ; stack -0 +1
+  [0x0047] define_method            OnLeaveRank 0    ; stack -2 +1
+  [0x004D] fclosure8                c[8]    ; stack -0 +1
+  [0x004F] define_method            OnLadderEntryOpened 0    ; stack -2 +1
+  [0x0055] fclosure8                c[9]    ; stack -0 +1
+  [0x0057] define_method            OnLadderEntryAppear 0    ; stack -2 +1
+  [0x005D] fclosure8                c[10]    ; stack -0 +1
+  [0x005F] define_method            OnLobbyFormVisible 0    ; stack -2 +1
+  [0x0065] fclosure8                c[11]    ; stack -0 +1
+  [0x0067] define_method            OnLobbyBackdropDlcStateChanged 0    ; stack -2 +1
+  [0x006D] fclosure8                c[12]    ; stack -0 +1
+  [0x006F] define_method            OnBegin 0    ; stack -2 +1
+  [0x0075] fclosure8                c[13]    ; stack -0 +1
+  [0x0077] define_method            OnEnd 0    ; stack -2 +1
+  [0x007D] fclosure8                c[14]    ; stack -0 +1
+  [0x007F] define_method            CommitRankEntryOpened 0    ; stack -2 +1
+  [0x0085] fclosure8                c[15]    ; stack -0 +1
+  [0x0087] define_method            ShouldSnapRankModelForNewbie 0    ; stack -2 +1
+  [0x008D] fclosure8                c[16]    ; stack -0 +1
+  [0x008F] define_method            beginStateTransition 0    ; stack -2 +1
+  [0x0095] fclosure8                c[17]    ; stack -0 +1
+  [0x0097] define_method            commitState 0    ; stack -2 +1
+  [0x009D] fclosure8                c[18]    ; stack -0 +1
+  [0x009F] define_method            commitStateWithoutTransition 0    ; stack -2 +1
+  [0x00A5] fclosure8                c[19]    ; stack -0 +1
+  [0x00A7] define_method            showActiveVariant 0    ; stack -2 +1
+  [0x00AD] fclosure8                c[20]    ; stack -0 +1
+  [0x00AF] define_method            OnContentLoadFailed 0    ; stack -2 +1
+  [0x00B5] fclosure8                c[21]    ; stack -0 +1
+  [0x00B7] define_method            fallbackFrom 0    ; stack -2 +1
+  [0x00BD] fclosure8                c[22]    ; stack -0 +1
+  [0x00BF] define_method            shouldUseTimeline 0    ; stack -2 +1
+  [0x00C5] fclosure8                c[23]    ; stack -0 +1
+  [0x00C7] define_method            FindUsableFallbackVariant 0    ; stack -2 +1
+  [0x00CD] fclosure8                c[24]    ; stack -0 +1
+  [0x00CF] define_method            ResolveVariantForCurrentState 0    ; stack -2 +1
+  [0x00D5] fclosure8                c[25]    ; stack -0 +1
+  [0x00D7] define_method            IsVariantUsableForCurrentState 0    ; stack -2 +1
+  [0x00DD] fclosure8                c[26]    ; stack -0 +1
+  [0x00DF] define_method            GetContentFailureKey 0    ; stack -2 +1
+  [0x00E5] fclosure8                c[27]    ; stack -0 +1
+  [0x00E7] define_method            ResolveInitialState 0    ; stack -2 +1
+  [0x00ED] fclosure8                c[28]    ; stack -0 +1
+  [0x00EF] define_method            IsFormVisible 0    ; stack -2 +1
+  [0x00F5] fclosure8                c[29]    ; stack -0 +1
+  [0x00F7] define_method            IsFormAlive 0    ; stack -2 +1
+  [0x00FD] undefined                   ; stack -0 +1
+  [0x00FE] put_loc1                    ; stack -1 +0
+  [0x00FF] drop                        ; stack -1 +0
+  [0x0100] set_loc0                    ; stack -1 +1
+  [0x0101] close_loc                1    ; stack -0 +0
+  [0x0104] put_var_ref              9    ; stack -1 +0
+  [0x0107] return_undef                ; stack -0 +0
+  ; ===== End Function #31 =====
+

@@ -1,0 +1,86 @@
+.version	5.3
+
+.format	0
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.integer_format	8
+.float_format	8
+.endianness	LITTLE
+
+.op	0	loadnil
+.op	1	loadbool
+.op	2	tforcall
+.op	3	gettabup
+.op	4	call
+.op	5	getupval
+.op	6	setupval
+.op	7	settable
+.op	8	tforloop
+.op	9	setlist
+.op	10	newtable
+.op	11	return
+.op	12	closure
+.op	13	loadkx
+.op	14	loadk
+.op	15	eq
+.op	16	lt
+.op	17	le
+.op	18	move
+.op	19	gettable
+.op	20	jmp
+.op	21	concat
+.op	22	vararg
+.op	23	add
+.op	24	sub
+.op	25	mul
+.op	26	mod
+.op	27	pow
+.op	28	div
+.op	29	idiv
+.op	30	band
+.op	31	bor
+.op	32	bxor
+.op	33	shl
+.op	34	shr
+.op	35	unm
+.op	36	bnot
+.op	37	not
+.op	38	len
+.op	39	settabup
+.op	40	forloop
+.op	41	tailcall
+.op	42	testset
+.op	43	forprep
+.op	44	self
+.op	45	test
+.op	46	extraarg
+
+.function	main
+
+.source	"@Assets/Prefabs/Lua/Kernel/Entry/print.lua"
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	2
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"print"
+.constant	k1	"CS"
+.constant	k2	"DebugHelper"
+.constant	k3	"Log"
+.constant	k4	"print_err"
+.constant	k5	"LogError"
+
+.line	1	gettabup      r0    u0    k1 ; k1 = "CS"
+.line	1	gettable      r0    r0    k2 ; k2 = "DebugHelper"
+.line	1	gettable      r0    r0    k3 ; k3 = "Log"
+.line	1	settabup      u0    k0    r0 ; k0 = "print"
+.line	2	gettabup      r0    u0    k1 ; k1 = "CS"
+.line	2	gettable      r0    r0    k2 ; k2 = "DebugHelper"
+.line	2	gettable      r0    r0    k5 ; k5 = "LogError"
+.line	2	settabup      u0    k4    r0 ; k4 = "print_err"
+.line	2	return        r0     1
+

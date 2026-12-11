@@ -1,0 +1,1362 @@
+# HeroSkin_1 · VM 15 · tên vai trò tổng hợp: OnMatching_OpenConfirmBox
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.CMatchingSystem::OnMatching_OpenConfirmBox(Assets.Scripts.UI.OLDSYS_CUIEvent)
+.function M00015
+
+L00000:
+    StackSpace     locals=45 stack=17
+L00001:
+    Ldloca         16
+L00002:
+    Initobj        T0111  # ResData.RES_ENTERTAINMENT_MAP_SUB_TYPE, AovTdr, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00003:
+    Ldloca         44
+L00004:
+    Initobj        T0112  # Assets.Scripts.UI.stUIEventParams, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00005:
+    Newanon        0
+L00006:
+    Stloc          0
+L00007:
+    Ldloc          0
+L00008:
+    Ldarg          0
+L00009:
+    Stfld          A0000  # Trường anonymous storey; slot = -(operand+1)
+L00010:
+    Ldc_I4         17697
+L00011:
+    CallExtern     E0004 argc=1  # System.Boolean bq.TsHotfixCommonHelper::CheckNeedHot(System.Int32)
+L00012:
+    Brfalse        L00035
+L00013:
+    Ldc_I4         17697
+L00014:
+    Ldloca         6
+L00015:
+    Ldloca         7
+L00016:
+    Ldarg          0
+L00017:
+    Ldstr          S00003  # "o"
+L00018:
+    Ldarg          1
+L00019:
+    Ldnull         0
+L00020:
+    Ldnull         0
+L00021:
+    Ldnull         0
+L00022:
+    Ldnull         0
+L00023:
+    Ldnull         0
+L00024:
+    Ldnull         0
+L00025:
+    Ldnull         0
+L00026:
+    Ldnull         0
+L00027:
+    Ldnull         0
+L00028:
+    Ldnull         0
+L00029:
+    Ldnull         0
+L00030:
+    CallExtern     E0014 argc=17  # System.Boolean bq.TsHotfixCommonHelper::TryExecuteHotUpdateUnsafe(System.Int32, System.Boolean&, System.Object&, System.Object, System.String, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object)
+L00031:
+    Brfalse        L00035
+L00032:
+    Ldloc          6
+L00033:
+    Brfalse        L00035
+L00034:
+    Ret            0
+L00035:
+    CallExtern     E0124 argc=0  # NewbieWeakGuideControl Singleton`1<NewbieWeakGuideControl>::GetInstance()
+L00036:
+    Ldfld          F0060  # ResData.NewbieWeakGuideMainLineConf NewbieWeakGuideControl::curWeakMainLineConf
+L00037:
+    Brfalse        L00047
+L00038:
+    CallExtern     E0125 argc=0  # NewbieWeakGuideControl Singleton`1<NewbieWeakGuideControl>::GetInstance()
+L00039:
+    Ldfld          F0060  # ResData.NewbieWeakGuideMainLineConf NewbieWeakGuideControl::curWeakMainLineConf
+L00040:
+    Ldfld          F0061  # System.UInt32 ResData.NewbieWeakGuideMainLineConf::dwID
+L00041:
+    Ldc_I4         449
+L00042:
+    Bne_Un         L00047
+L00043:
+    CallExtern     E0126 argc=0  # NewbieWeakGuideControl Singleton`1<NewbieWeakGuideControl>::GetInstance()
+L00044:
+    Ldc_I4         449
+L00045:
+    Ldc_I4         0
+L00046:
+    CallExtern     E0127 argc=3  # System.Void NewbieWeakGuideControl::Complete(System.UInt32, System.UInt32)
+L00047:
+    CallExtern     E0128 argc=0  # System.Double UnityEngine.Time::get_realtimeSinceStartupAsDouble()
+L00048:
+    Stloc          1
+L00049:
+    Ldstr          S00054  # "进入匹配倒计时界面"
+L00050:
+    Stloc          2
+L00051:
+    Ldarg          0
+L00052:
+    Ldfld          F0062  # System.Boolean Assets.Scripts.GameSystem.CMatchingSystem::IsUseGM
+L00053:
+    Brfalse        L00059
+L00054:
+    Ldarg          0
+L00055:
+    Ldarg          0
+L00056:
+    Ldfld          F0063  # System.Int32 Assets.Scripts.GameSystem.CMatchingSystem::GMPlayerCount
+L00057:
+    Call           M00018 argc=2  # Helper
+L00058:
+    Br             L00066
+L00059:
+    Ldarg          0
+L00060:
+    Ldarg          0
+L00061:
+    Ldfld          F0065  # System.UInt32 Assets.Scripts.GameSystem.CMatchingSystem::mapId
+L00062:
+    Ldarg          0
+L00063:
+    Ldfld          F0066  # CSProtocol.COM_BATTLE_MAP_TYPE Assets.Scripts.GameSystem.CMatchingSystem::mapType
+L00064:
+    CallExtern     E0129 argc=2  # System.Int32 Assets.Scripts.GameSystem.CLevelCfgLogicManager::GetMapPlayerNum(System.UInt32, CSProtocol.COM_BATTLE_MAP_TYPE)
+L00065:
+    Call           M00018 argc=2  # Helper
+L00066:
+    CallExtern     E0130 argc=0  # Assets.Scripts.UI.OLDSYS_CUIEventManager Singleton`1<Assets.Scripts.UI.OLDSYS_CUIEventManager>::get_instance()
+L00067:
+    Ldc_I4         1501
+L00068:
+    Ldc_I4         0
+L00069:
+    Ldnull         0
+L00070:
+    CallExtern     E0093 argc=4  # System.Void Assets.Scripts.UI.OLDSYS_CUIEventManager::DispatchUIEvent(Assets.Scripts.UI.OLDSYS_enUIEventID, System.Boolean, Assets.Scripts.UI.OLDSYS_CUIEventManager+ExceptionHandler)
+L00071:
+    Ldarg          0
+L00072:
+    CallExtern     E0131 argc=1  # System.Void Assets.Scripts.GameSystem.CMatchingSystem::ProcessTeamRoom2MatchEvent()
+L00073:
+    Ldarg          0
+L00074:
+    Ldc_I4         0
+L00075:
+    Stfld          F0067  # System.Int32 Assets.Scripts.GameSystem.CMatchingSystem::confirmPlayerNum
+L00076:
+    CallExtern     E0132 argc=0  # Assets.Scripts.GameSystem.CRoomSystem Singleton`1<Assets.Scripts.GameSystem.CRoomSystem>::GetInstance()
+L00077:
+    Ldfld          F0068  # Assets.Scripts.GameSystem.RoomInfo Assets.Scripts.GameSystem.CRoomSystem::roomInfo
+L00078:
+    Stloc          3
+L00079:
+    Ldarg          0
+L00080:
+    Ldc_I4         1
+L00081:
+    Call           M00019 argc=2  # Helper
+L00082:
+    Ldarg          0
+L00083:
+    Ldnull         0
+L00084:
+    Stfld          F0070  # System.Collections.IEnumerator Assets.Scripts.GameSystem.CMatchingSystem::LoadConfirm2v2Func
+L00085:
+    Ldarg          0
+L00086:
+    Ldnull         0
+L00087:
+    Stfld          F0071  # Assets.Scripts.GameSystem.MatchingConfirmBox2v2Ctrl Assets.Scripts.GameSystem.CMatchingSystem::MatchingView2v2Ctrl
+L00088:
+    CallExtern     E0133 argc=0  # Assets.Scripts.GameSystem.CMatchingSystem Singleton`1<Assets.Scripts.GameSystem.CMatchingSystem>::GetInstance()
+L00089:
+    CallExtern     E0134 argc=1  # Assets.Scripts.GameSystem.MatchingTeamWindowViewNew Assets.Scripts.GameSystem.CMatchingSystem::GetTeamWindowView()
+L00090:
+    Stloc          4
+L00091:
+    Ldloc          4
+L00092:
+    Ldnull         0
+L00093:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00094:
+    Brfalse        L00099
+L00095:
+    Ldloc          4
+L00096:
+    CallExtern     E0135 argc=1  # System.Void Assets.Scripts.GameSystem.MatchingTeamWindowViewNew::CloseReturnFlowRewardTips()
+L00097:
+    Ldloc          4
+L00098:
+    CallExtern     E0136 argc=1  # System.Void Assets.Scripts.GameSystem.MatchingTeamWindowViewNew::CloseWanWuBoxRewardTips()
+L00099:
+    Ldloc          3
+L00100:
+    Brfalse        L00624
+L00101:
+    Ldloc          3
+L00102:
+    CallExtern     E0137 argc=1  # System.Boolean Assets.Scripts.GameSystem.RoomInfo::IsFiveCamp()
+L00103:
+    Ldloc          3
+L00104:
+    CallExtern     E0138 argc=1  # System.Boolean Assets.Scripts.GameSystem.RoomInfo::IsPlentyMode()
+L00105:
+    Pop            0
+L00106:
+    Ldloc          3
+L00107:
+    CallExtern     E0139 argc=1  # System.Boolean Assets.Scripts.GameSystem.RoomInfo::IsAutoChessMode()
+L00108:
+    Stloc          8
+L00109:
+    Ldloc          3
+L00110:
+    CallExtern     E0140 argc=1  # System.Boolean Assets.Scripts.GameSystem.RoomInfo::IsMasterMatchingMode()
+L00111:
+    Stloc          9
+L00112:
+    Ldloc          3
+L00113:
+    CallExtern     E0141 argc=1  # System.Boolean Assets.Scripts.GameSystem.RoomInfo::IsRaceMode()
+L00114:
+    Stloc          10
+L00115:
+    Ldloc          3
+L00116:
+    CallExtern     E0142 argc=1  # System.Boolean Assets.Scripts.GameSystem.RoomInfo::IsMiniRaceMode()
+L00117:
+    Stloc          11
+L00118:
+    Ldloc          3
+L00119:
+    CallExtern     E0143 argc=1  # System.Boolean Assets.Scripts.GameSystem.RoomInfo::Is2v2Mode()
+L00120:
+    Stloc          12
+L00121:
+    Ldloc          3
+L00122:
+    CallExtern     E0144 argc=1  # System.Boolean Assets.Scripts.GameSystem.RoomInfo::IsGuangAn()
+L00123:
+    Stloc          13
+L00124:
+    Ldloc          3
+L00125:
+    CallExtern     E0145 argc=1  # System.Boolean Assets.Scripts.GameSystem.RoomInfo::IsBossRush()
+L00126:
+    Stloc          14
+L00127:
+    Ldloc          10
+L00128:
+    Or             0
+L00129:
+    Brtrue         L00133
+L00130:
+    Ldloc          3
+L00131:
+    CallExtern     E0146 argc=1  # System.Boolean Assets.Scripts.GameSystem.RoomInfo::IsTinyArena()
+L00132:
+    Brfalse        L00160
+L00133:
+    Ldarg          0
+L00134:
+    Ldsfld         F0072  # System.String Assets.Scripts.GameSystem.CMatchingSystem::PATH_MATCHING_CONFIRMBOX_FiveCamp
+L00135:
+    Ldc_I4         0
+L00136:
+    CallExtern     E0147 argc=3  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.CMatchingSystem::OpenSubForm(System.String, System.Boolean)
+L00137:
+    Stloc          15
+L00138:
+    CallExtern     E0148 argc=0  # Assets.Scripts.Sound.CSoundManager MonoSingleton`1<Assets.Scripts.Sound.CSoundManager>::GetInstance()
+L00139:
+    Ldstr          S00055  # "Play_UI_Matching_Scrimmage_Suc"
+L00140:
+    Ldnull         0
+L00141:
+    CallExtern     E0149 argc=3  # System.UInt32 Assets.Scripts.Sound.CSoundManager::PostEvent(System.String, UnityEngine.GameObject)
+L00142:
+    Pop            0
+L00143:
+    CallExtern     E0150 argc=0  # System.Void Utility::VibrateHelper()
+L00144:
+    Ldloc          15
+L00145:
+    CallExtern     E0151 argc=1  # System.Void Assets.Scripts.GameSystem.CMatchingView::AddDynamicObjectForFiveCamp(Assets.Scripts.UI.OLDSYS_CUIFormScript)
+L00146:
+    Ldloc          15
+L00147:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00148:
+    Ldarg          0
+L00149:
+    Call           M00020 argc=1  # Helper
+L00150:
+    Ldloca         3
+L00151:
+    Ldloc          15
+L00152:
+    CallExtern     E0152 argc=4  # System.Void Assets.Scripts.GameSystem.CMatchingView::InitConfirmBoxForFiveCamp(UnityEngine.GameObject, System.Int32, Assets.Scripts.GameSystem.RoomInfo&, Assets.Scripts.UI.OLDSYS_CUIFormScript)
+L00153:
+    Ldarg          0
+L00154:
+    Ldloc          15
+L00155:
+    Ldc_I4         1
+L00156:
+    Ldc_I4         0
+L00157:
+    Ldc_I4         0
+L00158:
+    CallExtern     E0121 argc=5  # System.Void Assets.Scripts.GameSystem.CMatchingSystem::SetMatchingConfirmTitle(Assets.Scripts.UI.OLDSYS_CUIFormScript, System.Boolean, System.Boolean, System.Boolean)
+L00159:
+    Br             L00622
+L00160:
+    Ldloc          8
+L00161:
+    Brfalse        L00188
+L00162:
+    Ldloc          3
+L00163:
+    Ldfld          F0045  # Assets.Scripts.GameSystem.RoomAttrib Assets.Scripts.GameSystem.RoomInfo::roomAttrib
+L00164:
+    Ldfld          F0073  # System.UInt32 Assets.Scripts.GameSystem.RoomAttrib::dwMapId
+L00165:
+    CallExtern     E0153 argc=1  # System.Int32 Assets.Scripts.Framework.GameDataMgr::GetEntertainmentSubType(System.Int32)
+L00166:
+    Stloc          16
+L00167:
+    CallExtern     E0150 argc=0  # System.Void Utility::VibrateHelper()
+L00168:
+    Ldarg          0
+L00169:
+    Ldsfld         F0074  # System.String Assets.Scripts.GameSystem.CMatchingSystem::PATH_MATCHING_CONFIRMBOX_AUTOCHESS
+L00170:
+    Ldc_I4         0
+L00171:
+    CallExtern     E0147 argc=3  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.CMatchingSystem::OpenSubForm(System.String, System.Boolean)
+L00172:
+    Stloc          17
+L00173:
+    Ldarg          0
+L00174:
+    Ldloc          17
+L00175:
+    Ldc_I4         0
+L00176:
+    Ldc_I4         0
+L00177:
+    Ldc_I4         1
+L00178:
+    CallExtern     E0121 argc=5  # System.Void Assets.Scripts.GameSystem.CMatchingSystem::SetMatchingConfirmTitle(Assets.Scripts.UI.OLDSYS_CUIFormScript, System.Boolean, System.Boolean, System.Boolean)
+L00179:
+    Ldloc          17
+L00180:
+    Ldarg          0
+L00181:
+    Call           M00020 argc=1  # Helper
+L00182:
+    Ldloca         3
+L00183:
+    Ldloc          16
+L00184:
+    Ldc_I4         10
+L00185:
+    Ceq            0
+L00186:
+    CallExtern     E0154 argc=4  # System.Void Assets.Scripts.GameSystem.CMatchingView::InitAutoChessConfirmBox(Assets.Scripts.UI.OLDSYS_CUIFormScript, System.Int32, Assets.Scripts.GameSystem.RoomInfo&, System.Boolean)
+L00187:
+    Br             L00622
+L00188:
+    Ldloc          9
+L00189:
+    Brfalse        L00197
+L00190:
+    CallExtern     E0155 argc=0  # XLua.LuaEnv Assets.LuaAdapter.LuaRoot::get_LuaEnv()
+L00191:
+    CallExtern     E0156 argc=1  # XLua.LuaTable XLua.LuaEnv::NewTable()
+L00192:
+    Stloc          18
+L00193:
+    Ldstr          S00056  # "AOV.MasterMatch.MasterMatchingConfirm"
+L00194:
+    Ldloc          18
+L00195:
+    CallExtern     E0157 argc=2  # System.Void Assets.LuaAdapter.CUILuaView::Open(System.String, XLua.LuaTable)
+L00196:
+    Br             L00622
+L00197:
+    Ldloc          12
+L00198:
+    Brfalse        L00202
+L00199:
+    Ldarg          0
+L00200:
+    CallExtern     E0158 argc=1  # System.Void Assets.Scripts.GameSystem.CMatchingSystem::Load2v2ConfirmBoxPanel()
+L00201:
+    Br             L00622
+L00202:
+    Ldloc          13
+L00203:
+    Brfalse        L00262
+L00204:
+    CallExtern     E0159 argc=0  # System.Boolean Assets.Scripts.GameSystem.CUICommonSystem::GetCurrentDeviceIsLow()
+L00205:
+    Stloc          19
+L00206:
+    CallExtern     E0150 argc=0  # System.Void Utility::VibrateHelper()
+L00207:
+    CallExtern     E0160 argc=0  # Assets.Scripts.UI.OLDSYS_CUIManager Singleton`1<Assets.Scripts.UI.OLDSYS_CUIManager>::GetInstance()
+L00208:
+    Ldc_I4         1
+L00209:
+    CallExtern     E0161 argc=2  # System.Void Assets.Scripts.UI.OLDSYS_CUIManager::CloseAllFormExceptLobbyAndMatchingTeam(System.Boolean)
+L00210:
+    Ldarg          0
+L00211:
+    Ldsfld         F0075  # System.String Assets.Scripts.GameSystem.CMatchingSystem::PATH_MATCHING_CONFIRMBOX
+L00212:
+    Ldc_I4         0
+L00213:
+    CallExtern     E0147 argc=3  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.CMatchingSystem::OpenSubForm(System.String, System.Boolean)
+L00214:
+    Stloc          20
+L00215:
+    Ldloc          20
+L00216:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00217:
+    Ldstr          S00057  # "PanelDynamicBG"
+L00218:
+    CallExtern     E0100 argc=2  # UnityEngine.GameObject Utility::FindChild(UnityEngine.GameObject, System.String)
+L00219:
+    Stloc          21
+L00220:
+    CallExtern     E0162 argc=0  # Assets.Scripts.GameSystem.CUICommonSystem Singleton`1<Assets.Scripts.GameSystem.CUICommonSystem>::GetInstance()
+L00221:
+    Ldloc          20
+L00222:
+    Ldloc          21
+L00223:
+    Ldstr          S00058  # "MatchingConfirmHolidayGuangAnBG"
+L00224:
+    Ldstr          S00058  # "MatchingConfirmHolidayGuangAnBG"
+L00225:
+    Ldc_I4         0
+L00226:
+    Ldloc          19
+L00227:
+    CallExtern     E0163 argc=7  # UnityEngine.GameObject Assets.Scripts.GameSystem.CUICommonSystem::LoadHolidayDynamic(Assets.Scripts.UI.OLDSYS_CUIFormScript, UnityEngine.GameObject, System.String, System.String, System.Boolean, System.Boolean)
+L00228:
+    Pop            0
+L00229:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00230:
+    Ldstr          S00059  # "加载光暗对决的特殊资源{0}"
+L00231:
+    CallExtern     E0164 argc=0  # System.Int32 UnityEngine.Time::get_frameCount()
+L00232:
+    CallExtern     E0008 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00233:
+    CallExtern     E0044 argc=3  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper)
+L00234:
+    Pop            0
+L00235:
+    Ldc_I4         0
+L00236:
+    CallExtern     E0122 argc=1  # Assets.Scripts.GameSystem.MatchingConfirmBoxHolidayView Assets.Scripts.GameSystem.CMatchingSystem::GetMatchingConfirmBoxHolidayView(System.Boolean)
+L00237:
+    Stloc          22
+L00238:
+    Ldarg          0
+L00239:
+    Ldloc          3
+L00240:
+    Ldfld          F0045  # Assets.Scripts.GameSystem.RoomAttrib Assets.Scripts.GameSystem.RoomInfo::roomAttrib
+L00241:
+    Ldfld          F0076  # System.Byte Assets.Scripts.GameSystem.RoomAttrib::bMapType
+L00242:
+    CallExtern     E0165 argc=2  # System.Int32 Assets.Scripts.GameSystem.CMatchingSystem::checkTeamLaderGradeMax(System.Int32)
+L00243:
+    Stloc          23
+L00244:
+    Ldarg          0
+L00245:
+    Ldnull         0
+L00246:
+    Ldc_I4         0
+L00247:
+    Ldc_I4         0
+L00248:
+    Ldc_I4         0
+L00249:
+    CallExtern     E0121 argc=5  # System.Void Assets.Scripts.GameSystem.CMatchingSystem::SetMatchingConfirmTitle(Assets.Scripts.UI.OLDSYS_CUIFormScript, System.Boolean, System.Boolean, System.Boolean)
+L00250:
+    Ldloc          22
+L00251:
+    Ldnull         0
+L00252:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00253:
+    Brfalse        L00622
+L00254:
+    Ldloc          22
+L00255:
+    Ldloc          20
+L00256:
+    Ldarg          0
+L00257:
+    Call           M00020 argc=1  # Helper
+L00258:
+    Ldloca         3
+L00259:
+    Ldloc          23
+L00260:
+    CallExtern     E0123 argc=5  # System.Void Assets.Scripts.GameSystem.MatchingConfirmBoxHolidayView::InitHeroCampListInfo(Assets.Scripts.UI.OLDSYS_CUIFormScript, System.Int32, Assets.Scripts.GameSystem.RoomInfo&, System.Int32)
+L00261:
+    Br             L00622
+L00262:
+    Ldloc          14
+L00263:
+    Brfalse        L00322
+L00264:
+    CallExtern     E0159 argc=0  # System.Boolean Assets.Scripts.GameSystem.CUICommonSystem::GetCurrentDeviceIsLow()
+L00265:
+    Stloc          24
+L00266:
+    CallExtern     E0150 argc=0  # System.Void Utility::VibrateHelper()
+L00267:
+    CallExtern     E0166 argc=0  # Assets.Scripts.UI.OLDSYS_CUIManager Singleton`1<Assets.Scripts.UI.OLDSYS_CUIManager>::GetInstance()
+L00268:
+    Ldc_I4         1
+L00269:
+    CallExtern     E0161 argc=2  # System.Void Assets.Scripts.UI.OLDSYS_CUIManager::CloseAllFormExceptLobbyAndMatchingTeam(System.Boolean)
+L00270:
+    Ldarg          0
+L00271:
+    Ldsfld         F0075  # System.String Assets.Scripts.GameSystem.CMatchingSystem::PATH_MATCHING_CONFIRMBOX
+L00272:
+    Ldc_I4         0
+L00273:
+    CallExtern     E0147 argc=3  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.CMatchingSystem::OpenSubForm(System.String, System.Boolean)
+L00274:
+    Stloc          25
+L00275:
+    Ldloc          25
+L00276:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00277:
+    Ldstr          S00057  # "PanelDynamicBG"
+L00278:
+    CallExtern     E0100 argc=2  # UnityEngine.GameObject Utility::FindChild(UnityEngine.GameObject, System.String)
+L00279:
+    Stloc          26
+L00280:
+    CallExtern     E0167 argc=0  # Assets.Scripts.GameSystem.CUICommonSystem Singleton`1<Assets.Scripts.GameSystem.CUICommonSystem>::GetInstance()
+L00281:
+    Ldloc          25
+L00282:
+    Ldloc          26
+L00283:
+    Ldstr          S00060  # "MatchingConfirmHolidayBossRushBG"
+L00284:
+    Ldstr          S00060  # "MatchingConfirmHolidayBossRushBG"
+L00285:
+    Ldc_I4         0
+L00286:
+    Ldloc          24
+L00287:
+    CallExtern     E0163 argc=7  # UnityEngine.GameObject Assets.Scripts.GameSystem.CUICommonSystem::LoadHolidayDynamic(Assets.Scripts.UI.OLDSYS_CUIFormScript, UnityEngine.GameObject, System.String, System.String, System.Boolean, System.Boolean)
+L00288:
+    Pop            0
+L00289:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00290:
+    Ldstr          S00061  # "加载BossRush的特殊资源{0}"
+L00291:
+    CallExtern     E0164 argc=0  # System.Int32 UnityEngine.Time::get_frameCount()
+L00292:
+    CallExtern     E0008 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00293:
+    CallExtern     E0044 argc=3  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper)
+L00294:
+    Pop            0
+L00295:
+    Ldc_I4         0
+L00296:
+    CallExtern     E0122 argc=1  # Assets.Scripts.GameSystem.MatchingConfirmBoxHolidayView Assets.Scripts.GameSystem.CMatchingSystem::GetMatchingConfirmBoxHolidayView(System.Boolean)
+L00297:
+    Stloc          27
+L00298:
+    Ldarg          0
+L00299:
+    Ldloc          3
+L00300:
+    Ldfld          F0045  # Assets.Scripts.GameSystem.RoomAttrib Assets.Scripts.GameSystem.RoomInfo::roomAttrib
+L00301:
+    Ldfld          F0076  # System.Byte Assets.Scripts.GameSystem.RoomAttrib::bMapType
+L00302:
+    CallExtern     E0165 argc=2  # System.Int32 Assets.Scripts.GameSystem.CMatchingSystem::checkTeamLaderGradeMax(System.Int32)
+L00303:
+    Stloc          28
+L00304:
+    Ldarg          0
+L00305:
+    Ldnull         0
+L00306:
+    Ldc_I4         0
+L00307:
+    Ldc_I4         0
+L00308:
+    Ldc_I4         0
+L00309:
+    CallExtern     E0121 argc=5  # System.Void Assets.Scripts.GameSystem.CMatchingSystem::SetMatchingConfirmTitle(Assets.Scripts.UI.OLDSYS_CUIFormScript, System.Boolean, System.Boolean, System.Boolean)
+L00310:
+    Ldloc          27
+L00311:
+    Ldnull         0
+L00312:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00313:
+    Brfalse        L00622
+L00314:
+    Ldloc          27
+L00315:
+    Ldloc          25
+L00316:
+    Ldarg          0
+L00317:
+    Call           M00020 argc=1  # Helper
+L00318:
+    Ldloca         3
+L00319:
+    Ldloc          28
+L00320:
+    CallExtern     E0123 argc=5  # System.Void Assets.Scripts.GameSystem.MatchingConfirmBoxHolidayView::InitHeroCampListInfo(Assets.Scripts.UI.OLDSYS_CUIFormScript, System.Int32, Assets.Scripts.GameSystem.RoomInfo&, System.Int32)
+L00321:
+    Br             L00622
+L00322:
+    Ldarg          0
+L00323:
+    Ldloc          3
+L00324:
+    Ldfld          F0045  # Assets.Scripts.GameSystem.RoomAttrib Assets.Scripts.GameSystem.RoomInfo::roomAttrib
+L00325:
+    Ldfld          F0076  # System.Byte Assets.Scripts.GameSystem.RoomAttrib::bMapType
+L00326:
+    CallExtern     E0165 argc=2  # System.Int32 Assets.Scripts.GameSystem.CMatchingSystem::checkTeamLaderGradeMax(System.Int32)
+L00327:
+    Stloc          29
+L00328:
+    CallExtern     E0159 argc=0  # System.Boolean Assets.Scripts.GameSystem.CUICommonSystem::GetCurrentDeviceIsLow()
+L00329:
+    Stloc          30
+L00330:
+    CallExtern     E0168 argc=0  # NewbieGuideManager MonoSingleton`1<NewbieGuideManager>::GetInstance()
+L00331:
+    CallExtern     E0169 argc=1  # System.Void NewbieGuideManager::StopCurrentGuide()
+L00332:
+    CallExtern     E0170 argc=0  # NewbieGuideManager MonoSingleton`1<NewbieGuideManager>::GetInstance()
+L00333:
+    Ldc_I4         39
+L00334:
+    CallExtern     E0171 argc=0  # System.UInt32[] System.Array::Empty()
+L00335:
+    CallExtern     E0172 argc=3  # System.Boolean NewbieGuideManager::CheckTriggerTime(NewbieGuideTriggerTimeType, System.UInt32[])
+L00336:
+    Brtrue         L00346
+L00337:
+    Ldsfld         F0077  # System.Boolean CUIAnimSystem::ignoreAnim
+L00338:
+    Brtrue         L00346
+L00339:
+    Ldarg          0
+L00340:
+    Ldfld          F0078  # System.Boolean Assets.Scripts.GameSystem.CMatchingSystem::formMultiMatchingIsShowWhenMatchingSuc
+L00341:
+    Brfalse        L00346
+L00342:
+    Ldloc          11
+L00343:
+    Ldc_I4         0
+L00344:
+    Ceq            0
+L00345:
+    Br             L00347
+L00346:
+    Ldc_I4         0
+L00347:
+    CallExtern     E0173 argc=0  # Assets.Scripts.GameSystem.CMatchingSystem Singleton`1<Assets.Scripts.GameSystem.CMatchingSystem>::GetInstance()
+L00348:
+    CallExtern     E0134 argc=1  # Assets.Scripts.GameSystem.MatchingTeamWindowViewNew Assets.Scripts.GameSystem.CMatchingSystem::GetTeamWindowView()
+L00349:
+    Stloc          31
+L00350:
+    Ldloc          31
+L00351:
+    Ldnull         0
+L00352:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00353:
+    Brfalse        L00356
+L00354:
+    Ldloc          31
+L00355:
+    CallExtern     E0174 argc=1  # System.Void Assets.Scripts.GameSystem.MatchingTeamWindowViewNew::HideStarProtect()
+L00356:
+    Brfalse        L00427
+L00357:
+    Ldloc          31
+L00358:
+    Ldnull         0
+L00359:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00360:
+    Brfalse        L00427
+L00361:
+    Ldloc          31
+L00362:
+    Ldfld          F0079  # Assets.Scripts.GameSystem.MatchingTeamWindowViewNewBgCtrl Assets.Scripts.GameSystem.MatchingTeamWindowViewNew::BGCtrl
+L00363:
+    CallExtern     E0067 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00364:
+    Brfalse        L00427
+L00365:
+    Ldloc          31
+L00366:
+    Ldfld          F0079  # Assets.Scripts.GameSystem.MatchingTeamWindowViewNewBgCtrl Assets.Scripts.GameSystem.MatchingTeamWindowViewNew::BGCtrl
+L00367:
+    Ldfld          F0080  # Assets.Scripts.GameSystem.UITemplateCommonBgView Assets.Scripts.GameSystem.MatchingTeamWindowViewNewBgCtrl::DynamicNormalBigBgView
+L00368:
+    CallExtern     E0067 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00369:
+    Brfalse        L00427
+L00370:
+    Ldloc          31
+L00371:
+    Ldfld          F0079  # Assets.Scripts.GameSystem.MatchingTeamWindowViewNewBgCtrl Assets.Scripts.GameSystem.MatchingTeamWindowViewNew::BGCtrl
+L00372:
+    Ldfld          F0080  # Assets.Scripts.GameSystem.UITemplateCommonBgView Assets.Scripts.GameSystem.MatchingTeamWindowViewNewBgCtrl::DynamicNormalBigBgView
+L00373:
+    CallExtern     E0175 argc=1  # Assets.Scripts.UI.CUITimelineScript UnityEngine.Component::GetComponentInChildren()
+L00374:
+    Ldnull         0
+L00375:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00376:
+    Brfalse        L00427
+L00377:
+    CallExtern     E0176 argc=0  # Assets.Scripts.UI.OLDSYS_CUIManager Singleton`1<Assets.Scripts.UI.OLDSYS_CUIManager>::GetInstance()
+L00378:
+    Ldsfld         F0081  # System.String Assets.Scripts.GameSystem.CMatchingSystem::PATH_MATCHING_MULTI
+L00379:
+    CallExtern     E0084 argc=2  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.UI.OLDSYS_CUIManager::GetForm(System.String)
+L00380:
+    Stloc          32
+L00381:
+    Ldloc          31
+L00382:
+    Ldloc          11
+L00383:
+    CallExtern     E0177 argc=2  # System.Void Assets.Scripts.GameSystem.MatchingTeamWindowViewNew::LoadMatchConfirmRes(System.Boolean)
+L00384:
+    Ldloc          31
+L00385:
+    Ldfld          F0082  # UnityEngine.GameObject Assets.Scripts.GameSystem.MatchingTeamWindowViewNew::formBlocker
+L00386:
+    Ldc_I4         1
+L00387:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00388:
+    Ldloc          31
+L00389:
+    Ldc_I4         0
+L00390:
+    CallExtern     E0178 argc=2  # System.Void Assets.Scripts.GameSystem.MatchingTeamWindowViewNew::SetchatListShow(System.Boolean)
+L00391:
+    Ldloc          31
+L00392:
+    Ldfld          F0083  # Assets.Scripts.GameSystem.DynamicLoadPrefabView Assets.Scripts.GameSystem.MatchingTeamWindowViewNew::DynamicVipShareSkinInfoPanel
+L00393:
+    CallExtern     E0179 argc=1  # UnityEngine.Transform UnityEngine.Component::get_transform()
+L00394:
+    Ldc_I4         0
+L00395:
+    CallExtern     E0180 argc=2  # System.Void ComponentExt::CustomSetActive(UnityEngine.Component, System.Boolean)
+L00396:
+    Ldloc          31
+L00397:
+    CallExtern     E0135 argc=1  # System.Void Assets.Scripts.GameSystem.MatchingTeamWindowViewNew::CloseReturnFlowRewardTips()
+L00398:
+    Ldloc          31
+L00399:
+    CallExtern     E0181 argc=1  # System.Void Assets.Scripts.GameSystem.MatchingTeamWindowViewNew::CloseFriendApplyInvitePanel()
+L00400:
+    Ldc_I4         0
+L00401:
+    CallExtern     E0122 argc=1  # Assets.Scripts.GameSystem.MatchingConfirmBoxHolidayView Assets.Scripts.GameSystem.CMatchingSystem::GetMatchingConfirmBoxHolidayView(System.Boolean)
+L00402:
+    Stloc          33
+L00403:
+    Ldarg          0
+L00404:
+    Ldnull         0
+L00405:
+    Ldc_I4         0
+L00406:
+    Ldc_I4         0
+L00407:
+    Ldc_I4         0
+L00408:
+    CallExtern     E0121 argc=5  # System.Void Assets.Scripts.GameSystem.CMatchingSystem::SetMatchingConfirmTitle(Assets.Scripts.UI.OLDSYS_CUIFormScript, System.Boolean, System.Boolean, System.Boolean)
+L00409:
+    Ldloc          33
+L00410:
+    Ldnull         0
+L00411:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00412:
+    Brfalse        L00420
+L00413:
+    Ldloc          33
+L00414:
+    Ldloc          32
+L00415:
+    Ldarg          0
+L00416:
+    Call           M00020 argc=1  # Helper
+L00417:
+    Ldloca         3
+L00418:
+    Ldloc          29
+L00419:
+    CallExtern     E0123 argc=5  # System.Void Assets.Scripts.GameSystem.MatchingConfirmBoxHolidayView::InitHeroCampListInfo(Assets.Scripts.UI.OLDSYS_CUIFormScript, System.Int32, Assets.Scripts.GameSystem.RoomInfo&, System.Int32)
+L00420:
+    CallExtern     E0182 argc=0  # Assets.Scripts.GameSystem.CInviteSystem Singleton`1<Assets.Scripts.GameSystem.CInviteSystem>::get_instance()
+L00421:
+    Ldc_I4         0
+L00422:
+    CallExtern     E0183 argc=2  # System.Void Assets.Scripts.GameSystem.CInviteSystem::SwitchClickable(System.Boolean)
+L00423:
+    Ldstr          S00062  # "MulltiMatching_ComeToMatchingConfirm"
+L00424:
+    Ldnull         0
+L00425:
+    CallExtern     E0184 argc=2  # System.Void CUIAnimSystem::BroadCastAnimEvent(System.String, AnimContext)
+L00426:
+    Br             L00620
+L00427:
+    Ldloc          31
+L00428:
+    Ldnull         0
+L00429:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00430:
+    Brfalse        L00467
+L00431:
+    Ldloc          31
+L00432:
+    Ldfld          F0079  # Assets.Scripts.GameSystem.MatchingTeamWindowViewNewBgCtrl Assets.Scripts.GameSystem.MatchingTeamWindowViewNew::BGCtrl
+L00433:
+    CallExtern     E0067 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00434:
+    Brfalse        L00467
+L00435:
+    Ldloc          31
+L00436:
+    Ldfld          F0079  # Assets.Scripts.GameSystem.MatchingTeamWindowViewNewBgCtrl Assets.Scripts.GameSystem.MatchingTeamWindowViewNew::BGCtrl
+L00437:
+    Ldfld          F0080  # Assets.Scripts.GameSystem.UITemplateCommonBgView Assets.Scripts.GameSystem.MatchingTeamWindowViewNewBgCtrl::DynamicNormalBigBgView
+L00438:
+    CallExtern     E0067 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00439:
+    Brfalse        L00467
+L00440:
+    Ldloc          31
+L00441:
+    Ldfld          F0079  # Assets.Scripts.GameSystem.MatchingTeamWindowViewNewBgCtrl Assets.Scripts.GameSystem.MatchingTeamWindowViewNew::BGCtrl
+L00442:
+    Ldfld          F0080  # Assets.Scripts.GameSystem.UITemplateCommonBgView Assets.Scripts.GameSystem.MatchingTeamWindowViewNewBgCtrl::DynamicNormalBigBgView
+L00443:
+    CallExtern     E0185 argc=1  # UnityEngine.Animator UnityEngine.Component::GetComponent()
+L00444:
+    Ldnull         0
+L00445:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00446:
+    Brtrue         L00454
+L00447:
+    Ldloc          31
+L00448:
+    Ldfld          F0079  # Assets.Scripts.GameSystem.MatchingTeamWindowViewNewBgCtrl Assets.Scripts.GameSystem.MatchingTeamWindowViewNew::BGCtrl
+L00449:
+    Ldfld          F0080  # Assets.Scripts.GameSystem.UITemplateCommonBgView Assets.Scripts.GameSystem.MatchingTeamWindowViewNewBgCtrl::DynamicNormalBigBgView
+L00450:
+    CallExtern     E0186 argc=1  # UnityEngine.Animator UnityEngine.Component::GetComponentInChildren()
+L00451:
+    Ldnull         0
+L00452:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00453:
+    Brfalse        L00467
+L00454:
+    Ldarg          0
+L00455:
+    Ldloc          31
+L00456:
+    Ldloc          11
+L00457:
+    Ldloc          30
+L00458:
+    Ldloc          3
+L00459:
+    Ldloc          29
+L00460:
+    CallExtern     E0187 argc=6  # System.Collections.IEnumerator Assets.Scripts.GameSystem.CMatchingSystem::LoadConfirm(Assets.Scripts.GameSystem.MatchingTeamWindowViewNew, System.Boolean, System.Boolean, Assets.Scripts.GameSystem.RoomInfo, System.Int32)
+L00461:
+    Stloc          34
+L00462:
+    CallExtern     E0188 argc=0  # Assets.Scripts.Framework.GameFramework MonoSingleton`1<Assets.Scripts.Framework.GameFramework>::get_instance()
+L00463:
+    Ldloc          34
+L00464:
+    CallExtern     E0109 argc=2  # UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.Collections.IEnumerator)
+L00465:
+    Pop            0
+L00466:
+    Br             L00620
+L00467:
+    CallExtern     E0150 argc=0  # System.Void Utility::VibrateHelper()
+L00468:
+    CallExtern     E0189 argc=0  # Assets.Scripts.UI.OLDSYS_CUIManager Singleton`1<Assets.Scripts.UI.OLDSYS_CUIManager>::GetInstance()
+L00469:
+    Ldc_I4         1
+L00470:
+    CallExtern     E0161 argc=2  # System.Void Assets.Scripts.UI.OLDSYS_CUIManager::CloseAllFormExceptLobbyAndMatchingTeam(System.Boolean)
+L00471:
+    Ldarg          0
+L00472:
+    Ldsfld         F0075  # System.String Assets.Scripts.GameSystem.CMatchingSystem::PATH_MATCHING_CONFIRMBOX
+L00473:
+    Ldc_I4         0
+L00474:
+    CallExtern     E0147 argc=3  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.GameSystem.CMatchingSystem::OpenSubForm(System.String, System.Boolean)
+L00475:
+    Stloc          35
+L00476:
+    Ldloc          35
+L00477:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00478:
+    Ldstr          S00057  # "PanelDynamicBG"
+L00479:
+    CallExtern     E0100 argc=2  # UnityEngine.GameObject Utility::FindChild(UnityEngine.GameObject, System.String)
+L00480:
+    Stloc          36
+L00481:
+    Ldloc          11
+L00482:
+    Brfalse        L00494
+L00483:
+    CallExtern     E0190 argc=0  # Assets.Scripts.GameSystem.CUICommonSystem Singleton`1<Assets.Scripts.GameSystem.CUICommonSystem>::GetInstance()
+L00484:
+    Ldloc          35
+L00485:
+    Ldloc          36
+L00486:
+    Ldstr          S00063  # "MiniRaceMatching/MatchingConfirmHoliday"
+L00487:
+    Ldstr          S00064  # "MatchingConfirmHolidayBG"
+L00488:
+    Ldc_I4         0
+L00489:
+    Ldloc          30
+L00490:
+    CallExtern     E0191 argc=7  # System.Void Assets.Scripts.GameSystem.CUICommonSystem::LoadMiniRaceDynamic(Assets.Scripts.UI.OLDSYS_CUIFormScript, UnityEngine.GameObject, System.String, System.String, System.Boolean, System.Boolean)
+L00491:
+    Ldc_I4         1
+L00492:
+    CallExtern     E0192 argc=1  # System.Void Assets.Scripts.GameSystem.CMatchingSystem::SwitchMiniRaceBgm(System.Boolean)
+L00493:
+    Br             L00617
+L00494:
+    Ldloc          13
+L00495:
+    Brfalse        L00512
+L00496:
+    CallExtern     E0193 argc=0  # Assets.Scripts.GameSystem.CUICommonSystem Singleton`1<Assets.Scripts.GameSystem.CUICommonSystem>::GetInstance()
+L00497:
+    Ldloc          35
+L00498:
+    Ldloc          36
+L00499:
+    Ldstr          S00058  # "MatchingConfirmHolidayGuangAnBG"
+L00500:
+    Ldstr          S00058  # "MatchingConfirmHolidayGuangAnBG"
+L00501:
+    Ldc_I4         0
+L00502:
+    Ldloc          30
+L00503:
+    CallExtern     E0163 argc=7  # UnityEngine.GameObject Assets.Scripts.GameSystem.CUICommonSystem::LoadHolidayDynamic(Assets.Scripts.UI.OLDSYS_CUIFormScript, UnityEngine.GameObject, System.String, System.String, System.Boolean, System.Boolean)
+L00504:
+    Pop            0
+L00505:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00506:
+    Ldstr          S00059  # "加载光暗对决的特殊资源{0}"
+L00507:
+    CallExtern     E0164 argc=0  # System.Int32 UnityEngine.Time::get_frameCount()
+L00508:
+    CallExtern     E0008 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Int32)
+L00509:
+    CallExtern     E0044 argc=3  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper)
+L00510:
+    Pop            0
+L00511:
+    Br             L00617
+L00512:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00513:
+    Ldstr          S00065  # "[CMatchingSystem] 这里开始加载氛围资源"
+L00514:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00515:
+    Pop            0
+L00516:
+    CallExtern     E0194 argc=0  # Assets.Scripts.GameSystem.CUICommonSystem Singleton`1<Assets.Scripts.GameSystem.CUICommonSystem>::GetInstance()
+L00517:
+    CallExtern     E0195 argc=1  # System.Int32 Assets.Scripts.GameSystem.CUICommonSystem::GetTinyAppID()
+L00518:
+    Stloc          37
+L00519:
+    CallExtern     E0196 argc=0  # Assets.Scripts.GameSystem.CUICommonSystem Singleton`1<Assets.Scripts.GameSystem.CUICommonSystem>::GetInstance()
+L00520:
+    CallExtern     E0197 argc=1  # System.Int32 Assets.Scripts.GameSystem.CUICommonSystem::GetHolidayFallbackID()
+L00521:
+    Stloc          38
+L00522:
+    Ldloc          37
+L00523:
+    Ldc_I4         2000
+L00524:
+    Ble            L00528
+L00525:
+    Ldloc          37
+L00526:
+    Ldc_I4         100000
+L00527:
+    Blt            L00532
+L00528:
+    Ldloc          38
+L00529:
+    Ldc_I4         0
+L00530:
+    Cgt            0
+L00531:
+    Br             L00533
+L00532:
+    Ldc_I4         1
+L00533:
+    Brfalse        L00565
+L00534:
+    Ldloc          0
+L00535:
+    Ldloc          35
+L00536:
+    Stfld          A0001  # Trường anonymous storey; slot = -(operand+1)
+L00537:
+    Ldloc          0
+L00538:
+    Ldarg          0
+L00539:
+    Call           M00020 argc=1  # Helper
+L00540:
+    Stfld          A0002  # Trường anonymous storey; slot = -(operand+1)
+L00541:
+    Ldloc          0
+L00542:
+    Ldloc          3
+L00543:
+    Stfld          A0003  # Trường anonymous storey; slot = -(operand+1)
+L00544:
+    Ldloc          0
+L00545:
+    Ldloc          29
+L00546:
+    Stfld          A0004  # Trường anonymous storey; slot = -(operand+1)
+L00547:
+    Ldloc          0
+L00548:
+    Ldc_I4         17
+L00549:
+    Newobj         E0198 argc=2  # System.Void System.Action::.ctor(System.Object, System.IntPtr)
+L00550:
+    Stloc          39
+L00551:
+    CallExtern     E0199 argc=0  # Assets.Scripts.GameSystem.CUICommonSystem Singleton`1<Assets.Scripts.GameSystem.CUICommonSystem>::GetInstance()
+L00552:
+    Ldloc          35
+L00553:
+    Ldloc          36
+L00554:
+    Ldstr          S00064  # "MatchingConfirmHolidayBG"
+L00555:
+    Ldstr          S00064  # "MatchingConfirmHolidayBG"
+L00556:
+    Ldc_I4         0
+L00557:
+    Ldloc          30
+L00558:
+    Ldloc          39
+L00559:
+    Ldloc          39
+L00560:
+    Ldc_I4         1
+L00561:
+    Ldloc          39
+L00562:
+    CallExtern     E0200 argc=11  # UnityEngine.GameObject Assets.Scripts.GameSystem.CUICommonSystem::TryLoadHolidayTinyResource(Assets.Scripts.UI.OLDSYS_CUIFormScript, UnityEngine.GameObject, System.String, System.String, System.Boolean, System.Boolean, System.Action, System.Action, System.Boolean, System.Action)
+L00563:
+    Pop            0
+L00564:
+    Br             L00617
+L00565:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00566:
+    Ldstr          S00066  # "[CMatchingSystem] 非小应用模式，使用传统加载方式"
+L00567:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00568:
+    Pop            0
+L00569:
+    CallExtern     E0201 argc=0  # Assets.Scripts.GameSystem.CUICommonSystem Singleton`1<Assets.Scripts.GameSystem.CUICommonSystem>::GetInstance()
+L00570:
+    Ldloc          35
+L00571:
+    Ldloc          36
+L00572:
+    Ldstr          S00064  # "MatchingConfirmHolidayBG"
+L00573:
+    Ldstr          S00064  # "MatchingConfirmHolidayBG"
+L00574:
+    Ldc_I4         0
+L00575:
+    Ldloc          30
+L00576:
+    CallExtern     E0163 argc=7  # UnityEngine.GameObject Assets.Scripts.GameSystem.CUICommonSystem::LoadHolidayDynamic(Assets.Scripts.UI.OLDSYS_CUIFormScript, UnityEngine.GameObject, System.String, System.String, System.Boolean, System.Boolean)
+L00577:
+    Pop            0
+L00578:
+    Ldarg          0
+L00579:
+    Ldnull         0
+L00580:
+    Ldc_I4         0
+L00581:
+    Ldc_I4         0
+L00582:
+    Ldc_I4         0
+L00583:
+    CallExtern     E0121 argc=5  # System.Void Assets.Scripts.GameSystem.CMatchingSystem::SetMatchingConfirmTitle(Assets.Scripts.UI.OLDSYS_CUIFormScript, System.Boolean, System.Boolean, System.Boolean)
+L00584:
+    Ldc_I4         0
+L00585:
+    CallExtern     E0122 argc=1  # Assets.Scripts.GameSystem.MatchingConfirmBoxHolidayView Assets.Scripts.GameSystem.CMatchingSystem::GetMatchingConfirmBoxHolidayView(System.Boolean)
+L00586:
+    Stloc          40
+L00587:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00588:
+    Ldstr          S00067  # "[CMatchingSystem] GetMatchingConfirmBoxHolidayView返回: {0}"
+L00589:
+    Ldloc          40
+L00590:
+    Ldnull         0
+L00591:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00592:
+    CallExtern     E0006 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Boolean)
+L00593:
+    CallExtern     E0044 argc=3  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper)
+L00594:
+    Pop            0
+L00595:
+    Ldloc          40
+L00596:
+    Ldnull         0
+L00597:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00598:
+    Brfalse        L00617
+L00599:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00600:
+    Ldstr          S00068  # "[CMatchingSystem] 准备调用InitHeroCampListInfo"
+L00601:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00602:
+    Pop            0
+L00603:
+    Ldc_I4         1
+L00604:
+    Newobj         E0202 argc=1  # System.Void System.Diagnostics.StackTrace::.ctor(System.Boolean)
+L00605:
+    Pop            0
+L00606:
+    Ldloc          40
+L00607:
+    Ldloc          35
+L00608:
+    Ldarg          0
+L00609:
+    Call           M00020 argc=1  # Helper
+L00610:
+    Ldloca         3
+L00611:
+    Ldloc          29
+L00612:
+    CallExtern     E0123 argc=5  # System.Void Assets.Scripts.GameSystem.MatchingConfirmBoxHolidayView::InitHeroCampListInfo(Assets.Scripts.UI.OLDSYS_CUIFormScript, System.Int32, Assets.Scripts.GameSystem.RoomInfo&, System.Int32)
+L00613:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00614:
+    Ldstr          S00069  # "[CMatchingSystem] InitHeroCampListInfo调用完成"
+L00615:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00616:
+    Pop            0
+L00617:
+    Ldstr          S00070  # "MatchingConfirm_Come"
+L00618:
+    Ldnull         0
+L00619:
+    CallExtern     E0184 argc=2  # System.Void CUIAnimSystem::BroadCastAnimEvent(System.String, AnimContext)
+L00620:
+    Ldloc          11
+L00621:
+    CallExtern     E0203 argc=1  # System.Void Assets.Scripts.GameSystem.CMatchingSystem::SwitchHolidayBgm(System.Boolean)
+L00622:
+    Ldarg          0
+L00623:
+    CallExtern     E0204 argc=1  # System.Void Assets.Scripts.GameSystem.CMatchingSystem::ProcessLingBaoMatchSpecialStatus()
+L00624:
+    CallExtern     E0128 argc=0  # System.Double UnityEngine.Time::get_realtimeSinceStartupAsDouble()
+L00625:
+    Ldloc          1
+L00626:
+    Sub            0
+L00627:
+    Stloc          5
+L00628:
+    CallExtern     E0205 argc=0  # ApolloDataReport Singleton`1<ApolloDataReport>::get_instance()
+L00629:
+    Ldloc          2
+L00630:
+    Ldloc          5
+L00631:
+    Ldc_R8         bits=0x408f400000000000 arg=0  # Giá trị: 1000.0
+L00633:
+    Mul            0
+L00634:
+    Ldc_I4         0
+L00635:
+    CallExtern     E0206 argc=4  # System.Void ApolloDataReport::CostReportAndProfiler(System.String, System.Double, System.Int32)
+L00636:
+    CallExtern     E0159 argc=0  # System.Boolean Assets.Scripts.GameSystem.CUICommonSystem::GetCurrentDeviceIsLow()
+L00637:
+    CallExtern     E0098 argc=0  # ResCore.DLC.DLCDownloaderMgrImp ResCore.DLC.DLCDownloaderMgrImp::get_instance()
+L00638:
+    Ldsfld         F0084  # System.String Assets.Scripts.GameSystem.DLCUtils::Holiday
+L00639:
+    Ldc_I4         0
+L00640:
+    CallExtern     E0099 argc=3  # System.Boolean Assets.Scripts.GameSystem.DLCDowloanderMgrExten::IsTypedDLCDownload(ResCore.DLC.DLCDownloaderMgr, System.String, System.Int32)
+L00641:
+    Stloc          41
+L00642:
+    Ldc_I4         0
+L00643:
+    Ceq            0
+L00644:
+    Ldloc          41
+L00645:
+    And            0
+L00646:
+    Brfalse        L00677
+L00647:
+    Ldc_I4         0
+L00648:
+    CallExtern     E0122 argc=1  # Assets.Scripts.GameSystem.MatchingConfirmBoxHolidayView Assets.Scripts.GameSystem.CMatchingSystem::GetMatchingConfirmBoxHolidayView(System.Boolean)
+L00649:
+    Stloc          42
+L00650:
+    Ldnull         0
+L00651:
+    Stloc          43
+L00652:
+    Ldloc          42
+L00653:
+    Ldnull         0
+L00654:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00655:
+    Brfalse        L00665
+L00656:
+    Ldloc          42
+L00657:
+    Ldfld          F0085  # System.String Assets.Scripts.GameSystem.MatchingConfirmBoxHolidayView::HeroSelectTransition
+L00658:
+    Stloc          43
+L00659:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00660:
+    Ldstr          S00071  # "[HeroSelectTransition] 确认界面获取的 heroSelectTransition = {0}"
+L00661:
+    Ldloc          43
+L00662:
+    CallExtern     E0207 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.String)
+L00663:
+    CallExtern     E0044 argc=3  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper)
+L00664:
+    Pop            0
+L00665:
+    Ldloc          43
+L00666:
+    CallExtern     E0208 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00667:
+    Brtrue         L00677
+L00668:
+    Ldloca         44
+L00669:
+    Initobj        T0112  # Assets.Scripts.UI.stUIEventParams, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00670:
+    Ldloca         44
+L00671:
+    Ldloc          43
+L00672:
+    Stfld          F0086  # System.String Assets.Scripts.UI.stUIEventParams::tagStr
+L00673:
+    CallExtern     E0209 argc=0  # Assets.Scripts.UI.CUIEventManager Singleton`1<Assets.Scripts.UI.CUIEventManager>::GetInstance()
+L00674:
+    Ldc_I4         -908513575
+L00675:
+    Ldloc          44
+L00676:
+    CallExtern     E0210 argc=3  # System.Void Assets.Scripts.UI.CUIEventManager::DispatchUIEvent(Assets.Scripts.UI.enUIEventID, Assets.Scripts.UI.stUIEventParams)
+L00677:
+    Ret            0
+L00678:
+.end

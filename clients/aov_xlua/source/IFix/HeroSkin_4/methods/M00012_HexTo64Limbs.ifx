@@ -1,0 +1,103 @@
+# HeroSkin_4 · VM 12 · tên vai trò tổng hợp: HexTo64Limbs
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00012
+
+L00000:
+    StackSpace     locals=6 stack=4
+L00001:
+    Ldc_I4         256
+L00002:
+    Newarr         T0015  # System.Byte, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00003:
+    Stloc          0
+L00004:
+    Ldc_I4         0
+L00005:
+    Stloc          1
+L00006:
+    Br             L00036
+L00007:
+    Ldarg          0
+L00008:
+    Ldloc          1
+L00009:
+    Ldc_I4         2
+L00010:
+    Mul            0
+L00011:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00012:
+    Call           M00004 argc=1  # HexNibble
+L00013:
+    Stloc          2
+L00014:
+    Ldarg          0
+L00015:
+    Ldloc          1
+L00016:
+    Ldc_I4         2
+L00017:
+    Mul            0
+L00018:
+    Ldc_I4         1
+L00019:
+    Add            0
+L00020:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00021:
+    Call           M00004 argc=1  # HexNibble
+L00022:
+    Stloc          3
+L00023:
+    Ldloc          0
+L00024:
+    Ldloc          1
+L00025:
+    Ldloc          2
+L00026:
+    Ldc_I4         4
+L00027:
+    Shl            0
+L00028:
+    Ldloc          3
+L00029:
+    Or             0
+L00030:
+    Conv_U1        0
+L00031:
+    Stelem_I1      0
+L00032:
+    Ldloc          1
+L00033:
+    Ldc_I4         1
+L00034:
+    Add            0
+L00035:
+    Stloc          1
+L00036:
+    Ldloc          1
+L00037:
+    Ldc_I4         256
+L00038:
+    Clt            0
+L00039:
+    Stloc          5
+L00040:
+    Ldloc          5
+L00041:
+    Brtrue         L00007
+L00042:
+    Ldloc          0
+L00043:
+    Call           M00011 argc=1  # BigEndianBytesToLimbs
+L00044:
+    Stloc          4
+L00045:
+    Br             L00046
+L00046:
+    Ldloc          4
+L00047:
+    Ret            1
+L00048:
+.end

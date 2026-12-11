@@ -1,0 +1,756 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameInit.mjs.qjbc
+; Size: 5279 bytes (5279 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "../MainApp.mjs"
+;   from "./Common/EventId.mjs"
+;   from "../Manager/CUITsPartLogicManager.mjs"
+;   from "./GameSystem/LingBao/Business/CLingBaoWardrobeBussinessLogic.mjs"
+;   from "./GameSystem/LingBao/Business/CLingBaoHomeFormBusinessLogic.mjs"
+;   from "./GameSystem/LingBao/System/CLingBaoSystem.mjs"
+;   from "./GameSystem/LingBao/Business/CLingBaoWardrobeDetailInfoBusinessLogic.mjs"
+;   from "./GameSystem/LingBao/Business/CLingBaoWardrobeDisplayTipBusinessLogic.mjs"
+;   from "../Plugins/BqLog.mjs"
+;   from "./Util/cachableBinder.mjs"
+;   from "./GameSystem/Dimension/DimensionLogic.mjs"
+;   from "./GameSystem/RandomTalent/Business/CRandomTalentBusinessLogic.mjs"
+;   from "./GameSystem/SettlementLuckyDraw/SettlementLuckyDrawBusinessLogic.mjs"
+;   from "./GameSystem/SettlementComplaintByVoice/SettlementComplaintByVoiceBusinessLogic.mjs"
+;   from "./GameSystem/HonorRoad/Logic/CHonorRoadBusinessLogic.mjs"
+;   from "./GameSystem/HeroSelectTransition/HeroSelectTransitionBusinessLogic.mjs"
+; Exports:
+;   export GameInit;
+
+
+  ; ===== Function #1: function* _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=5
+  ;   closure_vars=3  cpool=0  bytecode_len=121  locals=2
+  ;   js_mode=0x01  func_kind=1  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=34  pc2line_len=11
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] i                    scope=2 next=-1 kind=0 lexical 
+  ;   [ 1] e                    scope=5 next=0 kind=3 
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] GameInit             var_idx=0 kind=0 const
+  ;   [ 1] appInstance          var_idx=1 kind=0 const
+  ;   [ 2] bqlog                var_idx=2 kind=0 const
+  ; ----- Bytecode (121 bytes) -----
+  [0x0000] initial_yield               ; stack -0 +0
+  [0x0001] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0004] push_0                      ; stack -0 +1
+  [0x0005] put_loc0                    ; stack -1 +0
+  [0x0006] get_loc_check            0    ; stack -0 +1
+  [0x0009] get_var_ref_check        0    ; stack -0 +1
+  [0x000C] get_field                LogicSet    ; stack -1 +1
+  [0x0011] get_length                  ; stack -1 +1
+  [0x0012] lt                          ; stack -2 +1
+  [0x0013] if_false8                -> 0x0077    ; stack -1 +0
+  [0x0015] catch                    -> 0x0035    ; stack -0 +1
+  [0x001A] get_var_ref_check        1    ; stack -0 +1
+  [0x001D] get_field2               StartLogic    ; stack -1 +2
+  [0x0022] get_var_ref_check        0    ; stack -0 +1
+  [0x0025] get_field                LogicSet    ; stack -1 +1
+  [0x002A] get_loc_check            0    ; stack -0 +1
+  [0x002D] get_array_el                ; stack -2 +1
+  [0x002E] call_method              nargs=1    ; stack -2 +1
+  [0x0031] drop                        ; stack -1 +0
+  [0x0032] drop                        ; stack -1 +0
+  [0x0033] goto8                    -> 0x0067    ; stack -0 +0
+  [0x0035] put_loc1                    ; stack -1 +0
+  [0x0036] catch                    -> 0x0066    ; stack -0 +1
+  [0x003B] get_loc1                    ; stack -0 +1
+  [0x003C] get_var                  Error    ; stack -0 +1
+  [0x0041] instanceof                  ; stack -2 +1
+  [0x0042] if_false8                -> 0x0063    ; stack -1 +0
+  [0x0044] get_var_ref_check        2    ; stack -0 +1
+  [0x0047] get_field                SGameLog    ; stack -1 +1
+  [0x004C] get_field2               error    ; stack -1 +2
+  [0x0051] get_loc1                    ; stack -0 +1
+  [0x0052] get_field                message    ; stack -1 +1
+  [0x0057] get_field2               toString    ; stack -1 +2
+  [0x005C] call_method              nargs=0    ; stack -2 +1
+  [0x005F] call_method              nargs=1    ; stack -2 +1
+  [0x0062] drop                        ; stack -1 +0
+  [0x0063] drop                        ; stack -1 +0
+  [0x0064] goto8                    -> 0x0067    ; stack -0 +0
+  [0x0066] throw                       ; stack -1 +0
+  [0x0067] null                        ; stack -0 +1
+  [0x0068] yield                       ; stack -1 +2
+  [0x0069] if_false8                -> 0x006C    ; stack -1 +0
+  [0x006B] return_async                ; stack -1 +0
+  [0x006C] drop                        ; stack -1 +0
+  [0x006D] get_loc_check            0    ; stack -0 +1
+  [0x0070] post_inc                    ; stack -1 +2
+  [0x0071] put_loc_check            0    ; stack -1 +0
+  [0x0074] drop                        ; stack -1 +0
+  [0x0075] goto8                    -> 0x0006    ; stack -0 +0
+  [0x0077] undefined                   ; stack -0 +1
+  [0x0078] return_async                ; stack -1 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function* _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=8
+  ;   closure_vars=4  cpool=1  bytecode_len=559  locals=2
+  ;   js_mode=0x01  func_kind=1  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=21  pc2line_len=26
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] scene                scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] isLowMemoryDevice    scope=1 next=0 kind=0 const lexical 
+  ; ----- Closure Vars (4) -----
+  ;   [ 0] GameInit             var_idx=0 kind=0 local const
+  ;   [ 1] appInstance          var_idx=8 kind=0 const
+  ;   [ 2] bqlog                var_idx=16 kind=0 const
+  ;   [ 3] CachableBinder       var_idx=17 kind=0 const
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[9] _function_1
+  ; ----- Bytecode (559 bytes) -----
+  [0x0000] initial_yield               ; stack -0 +0
+  [0x0001] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_var_ref_check        2    ; stack -0 +1
+  [0x000A] get_field                SGameLog    ; stack -1 +1
+  [0x000F] get_field2               info    ; stack -1 +2
+  [0x0014] push_atom_value          GameInit start-----------------------------!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!    ; stack -0 +1
+  [0x0019] call_method              nargs=1    ; stack -2 +1
+  [0x001C] drop                        ; stack -1 +0
+  [0x001D] get_var                  N    ; stack -0 +1
+  [0x0022] get_field                CLingBaoUtility    ; stack -1 +1
+  [0x0027] get_field2               GetCurrentScene    ; stack -1 +2
+  [0x002C] call_method              nargs=0    ; stack -2 +1
+  [0x002F] put_loc0                    ; stack -1 +0
+  [0x0030] get_var_ref_check        2    ; stack -0 +1
+  [0x0033] get_field                SGameLog    ; stack -1 +1
+  [0x0038] get_field2               info    ; stack -1 +2
+  [0x003D] push_atom_value          GameInit Start, Current Scene is     ; stack -0 +1
+  [0x0042] get_field2               concat    ; stack -1 +2
+  [0x0047] get_loc_check            0    ; stack -0 +1
+  [0x004A] call_method              nargs=1    ; stack -2 +1
+  [0x004D] call_method              nargs=1    ; stack -2 +1
+  [0x0050] drop                        ; stack -1 +0
+  [0x0051] get_var                  N    ; stack -0 +1
+  [0x0056] get_field                CUICommonSystem    ; stack -1 +1
+  [0x005B] get_field2               IsLowMemoryDevice    ; stack -1 +2
+  [0x0060] call_method              nargs=0    ; stack -2 +1
+  [0x0063] put_loc1                    ; stack -1 +0
+  [0x0064] get_var_ref_check        2    ; stack -0 +1
+  [0x0067] get_field                SGameLog    ; stack -1 +1
+  [0x006C] get_field2               info    ; stack -1 +2
+  [0x0071] push_atom_value          GameInit Start, IsLowMemoryDevice:     ; stack -0 +1
+  [0x0076] get_field2               concat    ; stack -1 +2
+  [0x007B] get_loc_check            1    ; stack -0 +1
+  [0x007E] call_method              nargs=1    ; stack -2 +1
+  [0x0081] call_method              nargs=1    ; stack -2 +1
+  [0x0084] drop                        ; stack -1 +0
+  [0x0085] get_var_ref_check        2    ; stack -0 +1
+  [0x0088] get_field                SGameLog    ; stack -1 +1
+  [0x008D] get_field2               info    ; stack -1 +2
+  [0x0092] push_atom_value          GameInit RegistManager Start    ; stack -0 +1
+  [0x0097] call_method              nargs=1    ; stack -2 +1
+  [0x009A] drop                        ; stack -1 +0
+  [0x009B] get_var_ref_check        2    ; stack -0 +1
+  [0x009E] get_field                SGameLog    ; stack -1 +1
+  [0x00A3] get_field2               info    ; stack -1 +2
+  [0x00A8] push_atom_value          GameInit RegistManager Start    ; stack -0 +1
+  [0x00AD] call_method              nargs=1    ; stack -2 +1
+  [0x00B0] drop                        ; stack -1 +0
+  [0x00B1] get_var                  M    ; stack -0 +1
+  [0x00B6] get_field                ACTIVITY_MOCK    ; stack -1 +1
+  [0x00BB] lnot                        ; stack -1 +1
+  [0x00BC] if_false                 -> 0x022D    ; stack -1 +0
+  [0x00C1] get_var_ref_check        2    ; stack -0 +1
+  [0x00C4] get_field                SGameLog    ; stack -1 +1
+  [0x00C9] get_field2               info    ; stack -1 +2
+  [0x00CE] push_atom_value          GameInit RegistSystem StartGlobLogic    ; stack -0 +1
+  [0x00D3] call_method              nargs=1    ; stack -2 +1
+  [0x00D6] drop                        ; stack -1 +0
+  [0x00D7] get_var_ref_check        2    ; stack -0 +1
+  [0x00DA] get_field                SGameLog    ; stack -1 +1
+  [0x00DF] get_field2               info    ; stack -1 +2
+  [0x00E4] push_atom_value          GameInit RegistSystem    ; stack -0 +1
+  [0x00E9] call_method              nargs=1    ; stack -2 +1
+  [0x00EC] drop                        ; stack -1 +0
+  [0x00ED] get_var_ref_check        0    ; stack -0 +1
+  [0x00F0] get_field2               RegistSystem    ; stack -1 +2
+  [0x00F5] call_method              nargs=0    ; stack -2 +1
+  [0x00F8] drop                        ; stack -1 +0
+  [0x00F9] get_var                  N    ; stack -0 +1
+  [0x00FE] get_field                PandoraSys    ; stack -1 +1
+  [0x0103] get_field                instance    ; stack -1 +1
+  [0x0108] get_field2               IsUseTsOptimize    ; stack -1 +2
+  [0x010D] call_method              nargs=0    ; stack -2 +1
+  [0x0110] if_false                 -> 0x01D5    ; stack -1 +0
+  [0x0115] get_var_ref_check        1    ; stack -0 +1
+  [0x0118] get_var                  N    ; stack -0 +1
+  [0x011D] get_field                CLobbyTaskManager    ; stack -1 +1
+  [0x0122] get_field                instance    ; stack -1 +1
+  [0x0127] get_field2               RegistTask    ; stack -1 +2
+  [0x012C] get_var                  puerts    ; stack -0 +1
+  [0x0131] get_field2               cs_generator    ; stack -1 +2
+  [0x0136] fclosure8                c[9]    ; stack -0 +1
+  [0x0138] call_method              nargs=1    ; stack -2 +1
+  [0x013B] get_var_ref_check        3    ; stack -0 +1
+  [0x013E] get_field2               bind    ; stack -1 +2
+  [0x0143] get_var                  N    ; stack -0 +1
+  [0x0148] get_field                NetworkModule    ; stack -1 +1
+  [0x014D] get_field                instance    ; stack -1 +1
+  [0x0152] get_field                ProcessTsDelayMsg    ; stack -1 +1
+  [0x0157] get_var                  N    ; stack -0 +1
+  [0x015C] get_field                NetworkModule    ; stack -1 +1
+  [0x0161] get_field                instance    ; stack -1 +1
+  [0x0166] call_method              nargs=2    ; stack -2 +1
+  [0x0169] call_method              nargs=2    ; stack -2 +1
+  [0x016C] put_field                m_GameLogicStartTaskSeq    ; stack -2 +0
+  [0x0171] get_var                  N    ; stack -0 +1
+  [0x0176] get_field                PandoraSys    ; stack -1 +1
+  [0x017B] get_field                instance    ; stack -1 +1
+  [0x0180] get_var_ref_check        1    ; stack -0 +1
+  [0x0183] get_field                m_GameLogicStartTaskSeq    ; stack -1 +1
+  [0x0188] put_field                m_GameLogicStartTaskSeq    ; stack -2 +0
+  [0x018D] get_var_ref_check        1    ; stack -0 +1
+  [0x0190] get_field                m_gameStateManager    ; stack -1 +1
+  [0x0195] get_field2               ChangeState    ; stack -1 +2
+  [0x019A] get_var                  N    ; stack -0 +1
+  [0x019F] get_field                GameStateCtrl    ; stack -1 +1
+  [0x01A4] get_field2               GetInstance    ; stack -1 +2
+  [0x01A9] call_method              nargs=0    ; stack -2 +1
+  [0x01AC] get_field                currentStateName    ; stack -1 +1
+  [0x01B1] call_method              nargs=1    ; stack -2 +1
+  [0x01B4] drop                        ; stack -1 +0
+  [0x01B5] get_var_ref_check        2    ; stack -0 +1
+  [0x01B8] get_field                SGameLog    ; stack -1 +1
+  [0x01BD] get_field2               info    ; stack -1 +2
+  [0x01C2] push_atom_value          GameLogicStartTaskSeq:{0}    ; stack -0 +1
+  [0x01C7] get_var_ref_check        1    ; stack -0 +1
+  [0x01CA] get_field                m_GameLogicStartTaskSeq    ; stack -1 +1
+  [0x01CF] call_method              nargs=2    ; stack -2 +1
+  [0x01D2] drop                        ; stack -1 +0
+  [0x01D3] goto8                    -> 0x022D    ; stack -0 +0
+  [0x01D5] get_var_ref_check        0    ; stack -0 +1
+  [0x01D8] get_field2               StartLogic    ; stack -1 +2
+  [0x01DD] call_method              nargs=0    ; stack -2 +1
+  [0x01E0] for_of_start                ; stack -1 +3
+  [0x01E1] drop                        ; stack -1 +0
+  [0x01E2] undefined                   ; stack -0 +1
+  [0x01E3] undefined                   ; stack -0 +1
+  [0x01E4] iterator_next               ; stack -4 +4
+  [0x01E5] iterator_check_object       ; stack -1 +1
+  [0x01E6] get_field2               done    ; stack -1 +2
+  [0x01EB] if_true8                 -> 0x0224    ; stack -1 +0
+  [0x01ED] yield_star                  ; stack -1 +2
+  [0x01EE] dup                         ; stack -1 +2
+  [0x01EF] if_true8                 -> 0x01F4    ; stack -1 +0
+  [0x01F1] drop                        ; stack -1 +0
+  [0x01F2] goto8                    -> 0x01E4    ; stack -0 +0
+  [0x01F4] push_2                      ; stack -0 +1
+  [0x01F5] strict_eq                   ; stack -2 +1
+  [0x01F6] if_true8                 -> 0x020D    ; stack -1 +0
+  [0x01F8] iterator_call            0    ; stack -4 +5
+  [0x01FA] if_true8                 -> 0x0209    ; stack -1 +0
+  [0x01FC] iterator_check_object       ; stack -1 +1
+  [0x01FD] get_field2               done    ; stack -1 +2
+  [0x0202] if_false8                -> 0x01ED    ; stack -1 +0
+  [0x0204] get_field                value    ; stack -1 +1
+  [0x0209] nip                         ; stack -2 +1
+  [0x020A] nip                         ; stack -2 +1
+  [0x020B] nip                         ; stack -2 +1
+  [0x020C] return_async                ; stack -1 +0
+  [0x020D] iterator_call            1    ; stack -4 +5
+  [0x020F] if_true8                 -> 0x021B    ; stack -1 +0
+  [0x0211] iterator_check_object       ; stack -1 +1
+  [0x0212] get_field2               done    ; stack -1 +2
+  [0x0217] if_false8                -> 0x01ED    ; stack -1 +0
+  [0x0219] goto8                    -> 0x0224    ; stack -0 +0
+  [0x021B] iterator_call            2    ; stack -4 +5
+  [0x021D] drop                        ; stack -1 +0
+  [0x021E] throw_error              _builtin_0 4    ; stack -0 +0
+  [0x0224] get_field                value    ; stack -1 +1
+  [0x0229] nip                         ; stack -2 +1
+  [0x022A] nip                         ; stack -2 +1
+  [0x022B] nip                         ; stack -2 +1
+  [0x022C] drop                        ; stack -1 +0
+  [0x022D] undefined                   ; stack -0 +1
+  [0x022E] return_async                ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function* _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=4
+  ;   closure_vars=2  cpool=0  bytecode_len=97  locals=1
+  ;   js_mode=0x01  func_kind=1  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=70  pc2line_len=5
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] i                    scope=2 next=-1 kind=0 lexical 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] GameInit             var_idx=0 kind=0 local const
+  ;   [ 1] appInstance          var_idx=8 kind=0 const
+  ; ----- Bytecode (97 bytes) -----
+  [0x0000] initial_yield               ; stack -0 +0
+  [0x0001] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0004] push_0                      ; stack -0 +1
+  [0x0005] put_loc0                    ; stack -1 +0
+  [0x0006] get_loc_check            0    ; stack -0 +1
+  [0x0009] get_var_ref_check        0    ; stack -0 +1
+  [0x000C] get_field                LogicSet    ; stack -1 +1
+  [0x0011] get_length                  ; stack -1 +1
+  [0x0012] lt                          ; stack -2 +1
+  [0x0013] if_false8                -> 0x0037    ; stack -1 +0
+  [0x0015] get_var_ref_check        1    ; stack -0 +1
+  [0x0018] get_field2               StartLogic    ; stack -1 +2
+  [0x001D] get_var_ref_check        0    ; stack -0 +1
+  [0x0020] get_field                LogicSet    ; stack -1 +1
+  [0x0025] get_loc_check            0    ; stack -0 +1
+  [0x0028] get_array_el                ; stack -2 +1
+  [0x0029] call_method              nargs=1    ; stack -2 +1
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            0    ; stack -0 +1
+  [0x0030] post_inc                    ; stack -1 +2
+  [0x0031] put_loc_check            0    ; stack -1 +0
+  [0x0034] drop                        ; stack -1 +0
+  [0x0035] goto8                    -> 0x0006    ; stack -0 +0
+  [0x0037] get_var_ref_check        1    ; stack -0 +1
+  [0x003A] get_field                m_gameStateManager    ; stack -1 +1
+  [0x003F] get_field2               ChangeState    ; stack -1 +2
+  [0x0044] get_var                  N    ; stack -0 +1
+  [0x0049] get_field                GameStateCtrl    ; stack -1 +1
+  [0x004E] get_field2               GetInstance    ; stack -1 +2
+  [0x0053] call_method              nargs=0    ; stack -2 +1
+  [0x0056] get_field                currentStateName    ; stack -1 +1
+  [0x005B] call_method              nargs=1    ; stack -2 +1
+  [0x005E] drop                        ; stack -1 +0
+  [0x005F] undefined                   ; stack -0 +1
+  [0x0060] return_async                ; stack -1 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=5
+  ;   closure_vars=12  cpool=0  bytecode_len=169  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=77  pc2line_len=11
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] router               scope=1 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (12) -----
+  ;   [ 0] appInstance          var_idx=8 kind=0 const
+  ;   [ 1] PuertsLogicManager   var_idx=4 kind=0 const
+  ;   [ 2] PuertsSystemManager  var_idx=5 kind=0 const
+  ;   [ 3] PuertsTimerManager   var_idx=6 kind=0 const
+  ;   [ 4] PuertsEventRouter    var_idx=2 kind=0 const
+  ;   [ 5] CSharpEventRouterManager var_idx=0 kind=0 const
+  ;   [ 6] PuertsUIEventManager var_idx=7 kind=0 const
+  ;   [ 7] CUITsPartLogicManager var_idx=10 kind=0 const
+  ;   [ 8] CUITsViewManager     var_idx=1 kind=0 const
+  ;   [ 9] PuertsGameCommandRouter var_idx=3 kind=0 const
+  ;   [10] GameCommand          var_idx=9 kind=0 const
+  ;   [11] GameInit             var_idx=0 kind=0 local const
+  ; ----- Bytecode (169 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] get_field2               RegistManager    ; stack -1 +2
+  [0x000B] get_var_ref_check        1    ; stack -0 +1
+  [0x000E] call_method              nargs=1    ; stack -2 +1
+  [0x0011] drop                        ; stack -1 +0
+  [0x0012] get_var_ref_check        0    ; stack -0 +1
+  [0x0015] get_field2               RegistManager    ; stack -1 +2
+  [0x001A] get_var_ref_check        2    ; stack -0 +1
+  [0x001D] call_method              nargs=1    ; stack -2 +1
+  [0x0020] drop                        ; stack -1 +0
+  [0x0021] get_var_ref_check        0    ; stack -0 +1
+  [0x0024] get_field2               RegistManager    ; stack -1 +2
+  [0x0029] get_var_ref_check        3    ; stack -0 +1
+  [0x002C] call_method              nargs=1    ; stack -2 +1
+  [0x002F] drop                        ; stack -1 +0
+  [0x0030] get_var_ref_check        0    ; stack -0 +1
+  [0x0033] get_field2               RegistManager    ; stack -1 +2
+  [0x0038] get_var_ref_check        4    ; stack -0 +1
+  [0x003B] call_method              nargs=1    ; stack -2 +1
+  [0x003E] drop                        ; stack -1 +0
+  [0x003F] get_var_ref_check        0    ; stack -0 +1
+  [0x0042] get_field2               RegistManager    ; stack -1 +2
+  [0x0047] get_var_ref_check        5    ; stack -0 +1
+  [0x004A] call_method              nargs=1    ; stack -2 +1
+  [0x004D] drop                        ; stack -1 +0
+  [0x004E] get_var_ref_check        0    ; stack -0 +1
+  [0x0051] get_field2               RegistManager    ; stack -1 +2
+  [0x0056] get_var_ref_check        6    ; stack -0 +1
+  [0x0059] call_method              nargs=1    ; stack -2 +1
+  [0x005C] drop                        ; stack -1 +0
+  [0x005D] get_var_ref_check        0    ; stack -0 +1
+  [0x0060] get_field2               RegistManager    ; stack -1 +2
+  [0x0065] get_var_ref_check        7    ; stack -0 +1
+  [0x0068] call_method              nargs=1    ; stack -2 +1
+  [0x006B] drop                        ; stack -1 +0
+  [0x006C] get_var_ref_check        0    ; stack -0 +1
+  [0x006F] get_field2               RegistManager    ; stack -1 +2
+  [0x0074] get_var_ref_check        8    ; stack -0 +1
+  [0x0077] call_method              nargs=1    ; stack -2 +1
+  [0x007A] drop                        ; stack -1 +0
+  [0x007B] get_var_ref_check        0    ; stack -0 +1
+  [0x007E] get_field2               RegistManager    ; stack -1 +2
+  [0x0083] get_var_ref_check        9    ; stack -0 +1
+  [0x0086] call_method              nargs=1    ; stack -2 +1
+  [0x0089] put_loc0                    ; stack -1 +0
+  [0x008A] get_loc_check            0    ; stack -0 +1
+  [0x008D] get_field2               AddGameCommandListener    ; stack -1 +2
+  [0x0092] get_var_ref_check        10    ; stack -0 +1
+  [0x0095] get_field                OnGameStateChange    ; stack -1 +1
+  [0x009A] get_var_ref_check        11    ; stack -0 +1
+  [0x009D] get_field                OnGameStateChange    ; stack -1 +1
+  [0x00A2] get_var_ref_check        11    ; stack -0 +1
+  [0x00A5] call_method              nargs=3    ; stack -2 +1
+  [0x00A8] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=3
+  ;   closure_vars=2  cpool=0  bytecode_len=15  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=89  pc2line_len=4
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] appInstance          var_idx=8 kind=0 const
+  ;   [ 1] CLingBaoSystem       var_idx=13 kind=0 const
+  ; ----- Bytecode (15 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] get_field2               RegistSystem    ; stack -1 +2
+  [0x0008] get_var_ref_check        1    ; stack -0 +1
+  [0x000B] call_method              nargs=1    ; stack -2 +1
+  [0x000E] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=4
+  ;   closure_vars=1  cpool=0  bytecode_len=55  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=95  pc2line_len=4
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=8 kind=0 const
+  ; ----- Bytecode (55 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] get_field                m_gameStateManager    ; stack -1 +1
+  [0x0008] get_field2               ChangeState    ; stack -1 +2
+  [0x000D] get_var                  CSharp    ; stack -0 +1
+  [0x0012] get_field                Assets    ; stack -1 +1
+  [0x0017] get_field                Scripts    ; stack -1 +1
+  [0x001C] get_field                Framework    ; stack -1 +1
+  [0x0021] get_field                GameStateCtrl    ; stack -1 +1
+  [0x0026] get_field2               GetInstance    ; stack -1 +2
+  [0x002B] call_method              nargs=0    ; stack -2 +1
+  [0x002E] get_field                currentStateName    ; stack -1 +1
+  [0x0033] call_method              nargs=1    ; stack -2 +1
+  [0x0036] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=23  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=98  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] arg                  scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=8 kind=0 const
+  ; ----- Bytecode (23 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] get_field                m_gameStateManager    ; stack -1 +1
+  [0x0008] get_field2               ChangeState    ; stack -1 +2
+  [0x000D] get_arg0                    ; stack -0 +1
+  [0x000E] get_field                content    ; stack -1 +1
+  [0x0013] call_method              nargs=1    ; stack -2 +1
+  [0x0016] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=0  vars=3  defined_args=0  stack_size=6
+  ;   closure_vars=1  cpool=0  bytecode_len=395  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=105  pc2line_len=24
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] mCheatCommandRegister scope=3 next=-1 kind=0 const lexical 
+  ;   [ 1] error                scope=7 next=0 kind=3 
+  ;   [ 2] error                scope=12 next=0 kind=3 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=16 kind=0 const
+  ; ----- Bytecode (395 bytes) -----
+  [0x0000] get_var                  M    ; stack -0 +1
+  [0x0005] get_field                SGAME_TEST    ; stack -1 +1
+  [0x000A] dup                         ; stack -1 +2
+  [0x000B] if_true8                 -> 0x003A    ; stack -1 +0
+  [0x000D] drop                        ; stack -1 +0
+  [0x000E] get_var                  M    ; stack -0 +1
+  [0x0013] get_field                UNITY_EDITOR    ; stack -1 +1
+  [0x0018] dup                         ; stack -1 +2
+  [0x0019] if_true8                 -> 0x003A    ; stack -1 +0
+  [0x001B] drop                        ; stack -1 +0
+  [0x001C] get_var                  CSharp    ; stack -0 +1
+  [0x0021] get_field                Assets    ; stack -1 +1
+  [0x0026] get_field                Scripts    ; stack -1 +1
+  [0x002B] get_field                GameLogic    ; stack -1 +1
+  [0x0030] get_field                LobbyMsgHandler    ; stack -1 +1
+  [0x0035] get_field                isHostGMAcnt    ; stack -1 +1
+  [0x003A] if_false                 -> 0x018A    ; stack -1 +0
+  [0x003F] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0042] get_var_ref_check        0    ; stack -0 +1
+  [0x0045] get_field                SGameLog    ; stack -1 +1
+  [0x004A] get_field2               info    ; stack -1 +2
+  [0x004F] push_atom_value          jersay CheatCommandInitialize Begin    ; stack -0 +1
+  [0x0054] call_method              nargs=1    ; stack -2 +1
+  [0x0057] drop                        ; stack -1 +0
+  [0x0058] undefined                   ; stack -0 +1
+  [0x0059] dup                         ; stack -1 +2
+  [0x005A] is_undefined                ; stack -1 +1
+  [0x005B] if_true8                 -> 0x0068    ; stack -1 +0
+  [0x005D] to_object                   ; stack -1 +1
+  [0x005E] dup                         ; stack -1 +2
+  [0x005F] get_field                CheatCommandRegister    ; stack -1 +1
+  [0x0064] put_loc0                    ; stack -1 +0
+  [0x0065] drop                        ; stack -1 +0
+  [0x0066] goto8                    -> 0x007D    ; stack -0 +0
+  [0x0068] drop                        ; stack -1 +0
+  [0x0069] get_var                  N    ; stack -0 +1
+  [0x006E] get_field2               importSync    ; stack -1 +2
+  [0x0073] push_atom_value          InGamePath:JS/GameScripts/Util/CheatCommand/CheatCommandUtils.mjs    ; stack -0 +1
+  [0x0078] call_method              nargs=1    ; stack -2 +1
+  [0x007B] goto8                    -> 0x005D    ; stack -0 +0
+  [0x007D] get_loc_check            0    ; stack -0 +1
+  [0x0080] push_0                      ; stack -0 +1
+  [0x0081] put_field                TotalGMCount    ; stack -2 +0
+  [0x0086] get_var                  M    ; stack -0 +1
+  [0x008B] get_field                AUTOTEST_PERFORMANCE    ; stack -1 +1
+  [0x0090] if_false8                -> 0x010E    ; stack -1 +0
+  [0x0092] catch                    -> 0x00E6    ; stack -0 +1
+  [0x0097] get_var                  CSharp    ; stack -0 +1
+  [0x009C] get_field                Assets    ; stack -1 +1
+  [0x00A1] get_field                Scripts    ; stack -1 +1
+  [0x00A6] get_field                GameSystem    ; stack -1 +1
+  [0x00AB] get_field                JSInterface    ; stack -1 +1
+  [0x00B0] get_field2               ImportSync    ; stack -1 +2
+  [0x00B5] push_atom_value          InGamePath:JS/GameScripts/Util/CheatCommand/CheatCommand_AutoTest.mjs    ; stack -0 +1
+  [0x00BA] call_method              nargs=1    ; stack -2 +1
+  [0x00BD] drop                        ; stack -1 +0
+  [0x00BE] get_var_ref_check        0    ; stack -0 +1
+  [0x00C1] get_field                SGameLog    ; stack -1 +1
+  [0x00C6] get_field2               info    ; stack -1 +2
+  [0x00CB] push_atom_value          jersay CheatCommandInitialize CheatCommand_AutoTest.mjs End, Total GM Count:    ; stack -0 +1
+  [0x00D0] get_field2               concat    ; stack -1 +2
+  [0x00D5] get_loc_check            0    ; stack -0 +1
+  [0x00D8] get_field                TotalGMCount    ; stack -1 +1
+  [0x00DD] call_method              nargs=1    ; stack -2 +1
+  [0x00E0] call_method              nargs=1    ; stack -2 +1
+  [0x00E3] drop                        ; stack -1 +0
+  [0x00E4] drop                        ; stack -1 +0
+  [0x00E5] return_undef                ; stack -0 +0
+  [0x00E6] put_loc1                    ; stack -1 +0
+  [0x00E7] catch                    -> 0x010D    ; stack -0 +1
+  [0x00EC] get_var_ref_check        0    ; stack -0 +1
+  [0x00EF] get_field                SGameLog    ; stack -1 +1
+  [0x00F4] get_field2               error    ; stack -1 +2
+  [0x00F9] push_atom_value          import CheatCommand_AutoTest.mjs error:     ; stack -0 +1
+  [0x00FE] get_field2               concat    ; stack -1 +2
+  [0x0103] get_loc1                    ; stack -0 +1
+  [0x0104] call_method              nargs=1    ; stack -2 +1
+  [0x0107] call_method              nargs=1    ; stack -2 +1
+  [0x010A] drop                        ; stack -1 +0
+  [0x010B] drop                        ; stack -1 +0
+  [0x010C] return_undef                ; stack -0 +0
+  [0x010D] throw                       ; stack -1 +0
+  [0x010E] catch                    -> 0x0162    ; stack -0 +1
+  [0x0113] get_var                  CSharp    ; stack -0 +1
+  [0x0118] get_field                Assets    ; stack -1 +1
+  [0x011D] get_field                Scripts    ; stack -1 +1
+  [0x0122] get_field                GameSystem    ; stack -1 +1
+  [0x0127] get_field                JSInterface    ; stack -1 +1
+  [0x012C] get_field2               ImportSync    ; stack -1 +2
+  [0x0131] push_atom_value          InGamePath:JS/GameScripts/Util/CheatCommand/CheatCommand.mjs    ; stack -0 +1
+  [0x0136] call_method              nargs=1    ; stack -2 +1
+  [0x0139] drop                        ; stack -1 +0
+  [0x013A] get_var_ref_check        0    ; stack -0 +1
+  [0x013D] get_field                SGameLog    ; stack -1 +1
+  [0x0142] get_field2               info    ; stack -1 +2
+  [0x0147] push_atom_value          jersay CheatCommandInitialize CheatCommand.mjs End, Total GM Count:    ; stack -0 +1
+  [0x014C] get_field2               concat    ; stack -1 +2
+  [0x0151] get_loc_check            0    ; stack -0 +1
+  [0x0154] get_field                TotalGMCount    ; stack -1 +1
+  [0x0159] call_method              nargs=1    ; stack -2 +1
+  [0x015C] call_method              nargs=1    ; stack -2 +1
+  [0x015F] drop                        ; stack -1 +0
+  [0x0160] drop                        ; stack -1 +0
+  [0x0161] return_undef                ; stack -0 +0
+  [0x0162] put_loc2                    ; stack -1 +0
+  [0x0163] catch                    -> 0x0189    ; stack -0 +1
+  [0x0168] get_var_ref_check        0    ; stack -0 +1
+  [0x016B] get_field                SGameLog    ; stack -1 +1
+  [0x0170] get_field2               error    ; stack -1 +2
+  [0x0175] push_atom_value          import CheatCommand.mjs error:     ; stack -0 +1
+  [0x017A] get_field2               concat    ; stack -1 +2
+  [0x017F] get_loc2                    ; stack -0 +1
+  [0x0180] call_method              nargs=1    ; stack -2 +1
+  [0x0183] call_method              nargs=1    ; stack -2 +1
+  [0x0186] drop                        ; stack -1 +0
+  [0x0187] drop                        ; stack -1 +0
+  [0x0188] return_undef                ; stack -0 +0
+  [0x0189] throw                       ; stack -1 +0
+  [0x018A] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=134  pc2line_len=3
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=15  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=159  pc2line_len=1
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (15 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] return_undef                ; stack -0 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function <eval> =====
+  ;   args=0  vars=2  defined_args=0  stack_size=11
+  ;   closure_vars=25  cpool=9  bytecode_len=154  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=35
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] GameInit             scope=2 next=-1 kind=0 const lexical captured
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ; ----- Closure Vars (25) -----
+  ;   [ 0] CSharpEventRouterManager var_idx=0 kind=0 const
+  ;   [ 1] CUITsViewManager     var_idx=1 kind=0 const
+  ;   [ 2] PuertsEventRouter    var_idx=2 kind=0 const
+  ;   [ 3] PuertsGameCommandRouter var_idx=3 kind=0 const
+  ;   [ 4] PuertsLogicManager   var_idx=4 kind=0 const
+  ;   [ 5] PuertsSystemManager  var_idx=5 kind=0 const
+  ;   [ 6] PuertsTimerManager   var_idx=6 kind=0 const
+  ;   [ 7] PuertsUIEventManager var_idx=7 kind=0 const
+  ;   [ 8] appInstance          var_idx=8 kind=0 const
+  ;   [ 9] GameCommand          var_idx=9 kind=0 const
+  ;   [10] CUITsPartLogicManager var_idx=10 kind=0 const
+  ;   [11] CLingBaoWardrobeBusinessLogic var_idx=11 kind=0 const
+  ;   [12] CLingBaoHomeFormBusinessLogic var_idx=12 kind=0 const
+  ;   [13] CLingBaoSystem       var_idx=13 kind=0 const
+  ;   [14] CLingBaoWardrobeDetailInfoBusinessLogic var_idx=14 kind=0 const
+  ;   [15] CLingBaoWardrobeDisplayTipBusinessLogic var_idx=15 kind=0 const
+  ;   [16] bqlog                var_idx=16 kind=0 const
+  ;   [17] CachableBinder       var_idx=17 kind=0 const
+  ;   [18] DimensionLogic       var_idx=18 kind=0 const
+  ;   [19] CRandomTalentBusinessLogic var_idx=19 kind=0 const
+  ;   [20] SettlementLuckyDrawBusinessLogic var_idx=20 kind=0 const
+  ;   [21] SettlementComplaintByVoiceBusinessLogic var_idx=21 kind=0 const
+  ;   [22] CHonorRoadBusinessLogic var_idx=22 kind=0 const
+  ;   [23] HeroSelectTransitionBusinessLogic var_idx=23 kind=0 const
+  ;   [24] GameInit             var_idx=0 kind=0 local 
+  ; ----- Constant Pool (9 entries) -----
+  ;   c[0] _function_2
+  ;   c[1] _function_3
+  ;   c[2] _function_4
+  ;   c[3] _function_5
+  ;   c[4] _function_6
+  ;   c[5] _function_7
+  ;   c[6] _function_8
+  ;   c[7] _function_9
+  ;   c[8] _function_10
+  ; ----- Bytecode (154 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] undefined                   ; stack -0 +1
+  [0x0008] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000B] push_const8              c[8]    ; stack -0 +1
+  [0x000D] define_class             GameInit 0    ; stack -2 +2
+  [0x0013] swap                        ; stack -2 +2
+  [0x0014] fclosure8                c[0]    ; stack -0 +1
+  [0x0016] define_method            Start 0    ; stack -2 +1
+  [0x001C] swap                        ; stack -2 +2
+  [0x001D] swap                        ; stack -2 +2
+  [0x001E] fclosure8                c[1]    ; stack -0 +1
+  [0x0020] define_method            StartLogic 0    ; stack -2 +1
+  [0x0026] swap                        ; stack -2 +2
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] fclosure8                c[2]    ; stack -0 +1
+  [0x002A] define_method            RegistManager 0    ; stack -2 +1
+  [0x0030] swap                        ; stack -2 +2
+  [0x0031] swap                        ; stack -2 +2
+  [0x0032] fclosure8                c[3]    ; stack -0 +1
+  [0x0034] define_method            RegistSystem 0    ; stack -2 +1
+  [0x003A] swap                        ; stack -2 +2
+  [0x003B] swap                        ; stack -2 +2
+  [0x003C] fclosure8                c[4]    ; stack -0 +1
+  [0x003E] define_method            StartGlobLogic 0    ; stack -2 +1
+  [0x0044] swap                        ; stack -2 +2
+  [0x0045] swap                        ; stack -2 +2
+  [0x0046] fclosure8                c[5]    ; stack -0 +1
+  [0x0048] define_method            OnGameStateChange 0    ; stack -2 +1
+  [0x004E] swap                        ; stack -2 +2
+  [0x004F] swap                        ; stack -2 +2
+  [0x0050] fclosure8                c[6]    ; stack -0 +1
+  [0x0052] define_method            OnCheatCommandInitialize 0    ; stack -2 +1
+  [0x0058] swap                        ; stack -2 +2
+  [0x0059] swap                        ; stack -2 +2
+  [0x005A] fclosure8                c[7]    ; stack -0 +1
+  [0x005C] define_method            InitAutoTest 0    ; stack -2 +1
+  [0x0062] swap                        ; stack -2 +2
+  [0x0063] undefined                   ; stack -0 +1
+  [0x0064] put_loc1                    ; stack -1 +0
+  [0x0065] drop                        ; stack -1 +0
+  [0x0066] set_loc0                    ; stack -1 +1
+  [0x0067] close_loc                1    ; stack -0 +0
+  [0x006A] close_loc                0    ; stack -0 +0
+  [0x006D] put_var_ref              24    ; stack -1 +0
+  [0x0070] get_var_ref_check        24    ; stack -0 +1
+  [0x0073] get_var_ref_check        12    ; stack -0 +1
+  [0x0076] get_var_ref_check        11    ; stack -0 +1
+  [0x0079] get_var_ref_check        14    ; stack -0 +1
+  [0x007C] get_var_ref_check        15    ; stack -0 +1
+  [0x007F] get_var_ref_check        18    ; stack -0 +1
+  [0x0082] get_var_ref_check        19    ; stack -0 +1
+  [0x0085] get_var_ref_check        20    ; stack -0 +1
+  [0x0088] get_var_ref_check        21    ; stack -0 +1
+  [0x008B] get_var_ref_check        22    ; stack -0 +1
+  [0x008E] get_var_ref_check        23    ; stack -0 +1
+  [0x0091] array_from               nargs=10    ; stack -0 +1
+  [0x0094] put_field                LogicSet    ; stack -2 +0
+  [0x0099] return_undef                ; stack -0 +0
+  ; ===== End Function #11 =====
+

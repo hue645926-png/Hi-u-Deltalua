@@ -1,0 +1,112 @@
+# HeroSkin_2 · VM 0 · tên vai trò tổng hợp: SetRectTransform
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Text2::SetRectTransform()
+.function M00000
+
+L00000:
+    StackSpace     locals=0 stack=5
+L00001:
+    Ldarg          0
+L00002:
+    Ldfld          F0000  # UnityEngine.RectTransform Text2::textRect
+L00003:
+    Ldnull         0
+L00004:
+    CallExtern     E0000 argc=2  # System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)
+L00005:
+    Brfalse        L00010
+L00006:
+    Ldarg          0
+L00007:
+    Ldarg          0
+L00008:
+    CallExtern     E0001 argc=1  # UnityEngine.RectTransform UnityEngine.Component::GetComponent()
+L00009:
+    Stfld          F0000  # UnityEngine.RectTransform Text2::textRect
+L00010:
+    Ldsfld         F0001  # hoklog bqlog::SGameLog
+L00011:
+    Ldstr          S00000  # " SetRectTransform : {0} | {1}"
+L00012:
+    Ldc_I4         0
+L00013:
+    Box            T0007  # System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00014:
+    Ldc_I4         1
+L00015:
+    Box            T0007  # System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00016:
+    CallExtern     E0002 argc=3  # System.String System.String::Format(System.String, System.Object, System.Object)
+L00017:
+    Ldarg          0
+L00018:
+    Ldfld          F0002  # UnityEngine.RectTransform Text2::parentTextRect
+L00019:
+    Ldnull         0
+L00020:
+    CallExtern     E0000 argc=2  # System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)
+L00021:
+    CallExtern     E0003 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Boolean)
+L00022:
+    Ldarg          0
+L00023:
+    CallExtern     E0004 argc=1  # UnityEngine.Transform UnityEngine.Component::get_transform()
+L00024:
+    CallExtern     E0005 argc=1  # UnityEngine.Transform UnityEngine.Transform::get_parent()
+L00025:
+    Ldnull         0
+L00026:
+    CallExtern     E0006 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00027:
+    CallExtern     E0003 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.Boolean)
+L00028:
+    CallExtern     E0007 argc=4  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper, bq.impl.param_wrapper)
+L00029:
+    Pop            0
+L00030:
+    Ldarg          0
+L00031:
+    Ldfld          F0002  # UnityEngine.RectTransform Text2::parentTextRect
+L00032:
+    Ldnull         0
+L00033:
+    CallExtern     E0000 argc=2  # System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)
+L00034:
+    Brfalse        L00047
+L00035:
+    Ldarg          0
+L00036:
+    CallExtern     E0004 argc=1  # UnityEngine.Transform UnityEngine.Component::get_transform()
+L00037:
+    CallExtern     E0005 argc=1  # UnityEngine.Transform UnityEngine.Transform::get_parent()
+L00038:
+    Ldnull         0
+L00039:
+    CallExtern     E0006 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00040:
+    Brfalse        L00047
+L00041:
+    Ldarg          0
+L00042:
+    Ldarg          0
+L00043:
+    CallExtern     E0004 argc=1  # UnityEngine.Transform UnityEngine.Component::get_transform()
+L00044:
+    CallExtern     E0005 argc=1  # UnityEngine.Transform UnityEngine.Transform::get_parent()
+L00045:
+    CallExtern     E0008 argc=1  # UnityEngine.RectTransform UnityEngine.Component::GetComponent()
+L00046:
+    Stfld          F0002  # UnityEngine.RectTransform Text2::parentTextRect
+L00047:
+    Ldsfld         F0001  # hoklog bqlog::SGameLog
+L00048:
+    Ldstr          S00001  # " SetRectTransform end"
+L00049:
+    CallExtern     E0009 argc=2  # System.Boolean bq.log::info(System.String)
+L00050:
+    Pop            0
+L00051:
+    Ret            0
+L00052:
+.end

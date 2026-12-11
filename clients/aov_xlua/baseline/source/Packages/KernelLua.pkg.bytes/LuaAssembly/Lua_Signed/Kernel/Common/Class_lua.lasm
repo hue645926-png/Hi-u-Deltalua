@@ -1,0 +1,566 @@
+.version	5.3
+
+.format	0
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.integer_format	8
+.float_format	8
+.endianness	LITTLE
+
+.op	0	loadnil
+.op	1	loadbool
+.op	2	tforcall
+.op	3	gettabup
+.op	4	call
+.op	5	getupval
+.op	6	setupval
+.op	7	settable
+.op	8	tforloop
+.op	9	setlist
+.op	10	newtable
+.op	11	return
+.op	12	closure
+.op	13	loadkx
+.op	14	loadk
+.op	15	eq
+.op	16	lt
+.op	17	le
+.op	18	move
+.op	19	gettable
+.op	20	jmp
+.op	21	concat
+.op	22	vararg
+.op	23	add
+.op	24	sub
+.op	25	mul
+.op	26	mod
+.op	27	pow
+.op	28	div
+.op	29	idiv
+.op	30	band
+.op	31	bor
+.op	32	bxor
+.op	33	shl
+.op	34	shr
+.op	35	unm
+.op	36	bnot
+.op	37	not
+.op	38	len
+.op	39	settabup
+.op	40	forloop
+.op	41	tailcall
+.op	42	testset
+.op	43	forprep
+.op	44	self
+.op	45	test
+.op	46	extraarg
+
+.function	main
+
+.source	"@Assets/Prefabs/Lua/Kernel/Common/Class.lua"
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	2
+
+.local	"PROPERTY_ACCESS_META"	7	12
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"ExtendClass"
+.constant	k1	"__index"
+.constant	k2	"__newindex"
+.constant	k3	"EnablePropertyAccess"
+.constant	k4	"Class"
+
+.line	16	closure       r0    f0
+.line	1	settabup      u0    k0    r0 ; k0 = "ExtendClass"
+.line	18	newtable      r0     0     2
+.line	28	closure       r1    f1
+.line	28	settable      r0    k1    r1 ; k1 = "__index"
+.line	37	closure       r1    f2
+.line	37	settable      r0    k2    r1 ; k2 = "__newindex"
+.line	42	closure       r1    f3
+.line	40	settabup      u0    k3    r1 ; k3 = "EnablePropertyAccess"
+.line	108	closure       r1    f4
+.line	49	settabup      u0    k4    r1 ; k4 = "Class"
+.line	108	return        r0     1
+
+.function	main/f0
+
+.source	null
+.linedefined	1
+.lastlinedefined	16
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+
+.local	"clazz"	0	42
+.local	"csobj"	0	42
+.local	"cls"	10	42
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	nil
+.constant	k1	"xlua"
+.constant	k2	"setpeer"
+.constant	k3	"type"
+.constant	k4	"string"
+.constant	k5	"require"
+.constant	k6	"table"
+.constant	k7	"error"
+.constant	k8	L"arg1 : clazz, expect nil or string or table"
+.constant	k9	"setmetatable"
+.constant	k10	"__csobj"
+
+.line	2	eq             0    r0    k0 ; k0 = nil
+.line	2	jmp            0   l10
+.line	3	gettabup      r2    u0    k1 ; k1 = "xlua"
+.line	3	gettable      r2    r2    k2 ; k2 = "setpeer"
+.line	3	move          r3    r1
+.line	3	loadnil       r4     0
+.line	3	call          r2     3     1
+.line	4	loadnil       r2     0
+.line	4	return        r2     2
+.label	l10
+.line	6	loadnil       r2     0
+.line	7	gettabup      r3    u0    k3 ; k3 = "type"
+.line	7	move          r4    r0
+.line	7	call          r3     2     2
+.line	7	eq             0    r3    k4 ; k4 = "string"
+.line	7	jmp            0   l21
+.line	8	gettabup      r3    u0    k5 ; k5 = "require"
+.line	8	move          r4    r0
+.line	8	call          r3     2     2
+.line	8	move          r2    r3
+.line	8	jmp            0   l31
+.label	l21
+.line	9	gettabup      r3    u0    k3 ; k3 = "type"
+.line	9	move          r4    r0
+.line	9	call          r3     2     2
+.line	9	eq             0    r3    k6 ; k6 = "table"
+.line	9	jmp            0   l28
+.line	10	move          r2    r0
+.line	10	jmp            0   l31
+.label	l28
+.line	12	gettabup      r3    u0    k7 ; k7 = "error"
+.line	12	loadk         r4    k8 ; k8 = L"arg1 : clazz, expect" (truncated)
+.line	12	call          r3     2     1
+.label	l31
+.line	15	gettabup      r3    u0    k1 ; k1 = "xlua"
+.line	15	gettable      r3    r3    k2 ; k2 = "setpeer"
+.line	15	move          r4    r1
+.line	15	gettabup      r5    u0    k9 ; k9 = "setmetatable"
+.line	15	newtable      r6     0     1
+.line	15	settable      r6   k10    r1 ; k10 = "__csobj"
+.line	15	move          r7    r2
+.line	15	call          r5     3     2
+.line	15	loadbool      r6     0     0
+.line	15	tailcall      r3     4
+.line	15	return        r3     0
+.line	16	return        r0     1
+
+.function	main/f1
+
+.source	null
+.linedefined	19
+.lastlinedefined	28
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+
+.local	"t"	0	25
+.local	"k"	0	25
+.local	"c"	1	25
+.local	"f"	5	24
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"class"
+.constant	k1	"rawget"
+.constant	k2	"get_"
+.constant	k3	"super"
+.constant	k4	nil
+
+.line	20	gettable      r2    r0    k0 ; k0 = "class"
+.label	l2
+.line	22	gettabup      r3    u0    k1 ; k1 = "rawget"
+.line	22	move          r4    r2
+.line	22	move          r5    r1
+.line	22	call          r3     3     2
+.line	23	test          r3     0
+.line	23	jmp            0    l9
+.line	23	return        r3     2
+.label	l9
+.line	24	gettabup      r4    u0    k1 ; k1 = "rawget"
+.line	24	move          r5    r2
+.line	24	loadk         r6    k2 ; k2 = "get_"
+.line	24	move          r7    r1
+.line	24	concat        r6    r6    r7
+.line	24	call          r4     3     2
+.line	24	move          r3    r4
+.line	25	test          r3     0
+.line	25	jmp            0   l22
+.line	25	move          r4    r3
+.line	25	move          r5    r0
+.line	25	tailcall      r4     2
+.line	25	return        r4     0
+.label	l22
+.line	26	gettable      r2    r2    k3 ; k3 = "super"
+.line	27	eq             0    r2    k4 ; k4 = nil
+.line	27	jmp            0    l2
+.line	28	return        r0     1
+
+.function	main/f2
+
+.source	null
+.linedefined	29
+.lastlinedefined	37
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+
+.local	"t"	0	23
+.local	"k"	0	23
+.local	"v"	0	23
+.local	"c"	1	23
+.local	"setter"	7	17
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"class"
+.constant	k1	"rawget"
+.constant	k2	"set_"
+.constant	k3	"super"
+.constant	k4	nil
+.constant	k5	"rawset"
+
+.line	30	gettable      r3    r0    k0 ; k0 = "class"
+.label	l2
+.line	32	gettabup      r4    u0    k1 ; k1 = "rawget"
+.line	32	move          r5    r3
+.line	32	loadk         r6    k2 ; k2 = "set_"
+.line	32	move          r7    r1
+.line	32	concat        r6    r6    r7
+.line	32	call          r4     3     2
+.line	33	test          r4     0
+.line	33	jmp            0   l15
+.line	33	move          r5    r4
+.line	33	move          r6    r0
+.line	33	move          r7    r2
+.line	33	call          r5     3     1
+.line	33	return        r0     1
+.label	l15
+.line	34	gettable      r3    r3    k3 ; k3 = "super"
+.line	35	eq             0    r3    k4 ; k4 = nil
+.line	35	jmp            0    l2
+.line	36	gettabup      r4    u0    k5 ; k5 = "rawset"
+.line	36	move          r5    r0
+.line	36	move          r6    r1
+.line	36	move          r7    r2
+.line	36	call          r4     4     1
+.line	37	return        r0     1
+
+.function	main/f3
+
+.source	null
+.linedefined	40
+.lastlinedefined	42
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+
+.local	"obj"	0	5
+
+.upvalue	"_ENV"	0	false
+.upvalue	"PROPERTY_ACCESS_META"	0	true
+
+.constant	k0	"setmetatable"
+
+.line	41	gettabup      r1    u0    k0 ; k0 = "setmetatable"
+.line	41	move          r2    r0
+.line	41	getupval      r3    u1
+.line	41	call          r1     3     1
+.line	42	return        r0     1
+
+.function	main/f4
+
+.source	null
+.linedefined	49
+.lastlinedefined	108
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+
+.local	"classname"	0	96
+.local	"super"	0	96
+.local	"cls"	2	96
+.local	"superType"	5	96
+.local	"csharp_type"	42	61
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"__cname"
+.constant	k1	"type"
+.constant	k2	"assert"
+.constant	k3	"nil"
+.constant	k4	"table"
+.constant	k5	"function"
+.constant	k6	"string"
+.constant	k7	"format"
+.constant	k8	L"class() - create class \"%s\" with invalid super class type \"%s\""
+.constant	k9	"__create"
+.constant	k10	nil
+.constant	k11	L"class() - create class \"%s\" with more than one creating function"
+.constant	k12	"typeof"
+.constant	k13	L"class() - create class \"%s\" with more than one creating function or native class"
+.constant	k14	"super"
+.constant	k15	"error"
+.constant	k16	L"class() - create class \"%s\" with invalid super type"
+.constant	k17	0
+.constant	k18	"__index"
+.constant	k19	"setmetatable"
+.constant	k20	"ctor"
+.constant	k21	"new"
+.constant	k22	"IsSubClassOf"
+
+.line	50	newtable      r2     0     1
+.line	50	settable      r2    k0    r0 ; k0 = "__cname"
+.line	51	gettabup      r3    u0    k1 ; k1 = "type"
+.line	51	move          r4    r1
+.line	51	call          r3     2     2
+.line	52	gettabup      r4    u0    k2 ; k2 = "assert"
+.line	52	eq             1    r3    k3 ; k3 = "nil"
+.line	52	jmp            0   l14
+.line	52	eq             1    r3    k4 ; k4 = "table"
+.line	52	jmp            0   l14
+.line	52	eq             1    r3    k5 ; k5 = "function"
+.line	52	jmp            0   l14
+.line	52	loadbool      r5     0     1
+.label	l14
+.line	52	loadbool      r5     1     0
+.line	52	gettabup      r6    u0    k6 ; k6 = "string"
+.line	52	gettable      r6    r6    k7 ; k7 = "format"
+.line	52	loadk         r7    k8 ; k8 = L"class() - create cla" (truncated)
+.line	52	move          r8    r0
+.line	52	move          r9    r3
+.line	52	call          r6     4     0
+.line	52	call          r4     0     1
+.line	54	eq             0    r3    k5 ; k5 = "function"
+.line	54	jmp            0   l38
+.line	55	gettabup      r4    u0    k2 ; k2 = "assert"
+.line	55	gettable      r5    r2    k9 ; k9 = "__create"
+.line	55	eq             1    r5   k10 ; k10 = nil
+.line	55	jmp            0   l29
+.line	55	loadbool      r5     0     1
+.label	l29
+.line	55	loadbool      r5     1     0
+.line	55	gettabup      r6    u0    k6 ; k6 = "string"
+.line	55	gettable      r6    r6    k7 ; k7 = "format"
+.line	55	loadk         r7   k11 ; k11 = L"class() - create cla" (truncated)
+.line	55	move          r8    r0
+.line	55	call          r6     3     0
+.line	55	call          r4     0     1
+.line	57	settable      r2    k9    r1 ; k9 = "__create"
+.line	57	jmp            0   l73
+.label	l38
+.line	58	eq             0    r3    k4 ; k4 = "table"
+.line	58	jmp            0   l63
+.line	59	gettabup      r4    u0   k12 ; k12 = "typeof"
+.line	59	move          r5    r1
+.line	59	call          r4     2     2
+.line	60	test          r4     0
+.line	60	jmp            0   l61
+.line	62	gettabup      r5    u0    k2 ; k2 = "assert"
+.line	62	gettable      r6    r2    k9 ; k9 = "__create"
+.line	62	eq             1    r6   k10 ; k10 = nil
+.line	62	jmp            0   l50
+.line	62	loadbool      r6     0     1
+.label	l50
+.line	62	loadbool      r6     1     0
+.line	62	gettabup      r7    u0    k6 ; k6 = "string"
+.line	62	gettable      r7    r7    k7 ; k7 = "format"
+.line	62	loadk         r8   k13 ; k13 = L"class() - create cla" (truncated)
+.line	62	move          r9    r0
+.line	62	call          r7     3     0
+.line	62	call          r5     0     1
+.line	63	settable      r2   k14    r1 ; k14 = "super"
+.line	64	closure       r5    f0
+.line	64	settable      r2    k9    r5 ; k9 = "__create"
+.line	64	jmp            0   l73
+.label	l61
+.line	67	settable      r2   k14    r1 ; k14 = "super"
+.line	68	jmp            0   l73
+.label	l63
+.line	69	eq             1    r3    k3 ; k3 = "nil"
+.line	69	jmp            0   l73
+.line	70	gettabup      r4    u0   k15 ; k15 = "error"
+.line	70	gettabup      r5    u0    k6 ; k6 = "string"
+.line	70	gettable      r5    r5    k7 ; k7 = "format"
+.line	70	loadk         r6   k16 ; k16 = L"class() - create cla" (truncated)
+.line	70	move          r7    r0
+.line	70	call          r5     3     2
+.line	70	loadk         r6   k17 ; k17 = 0
+.line	70	call          r4     3     1
+.label	l73
+.line	73	settable      r2   k18    r2 ; k18 = "__index"
+.line	74	gettable      r4    r2    k9 ; k9 = "__create"
+.line	74	test          r4     1
+.line	74	jmp            0   l86
+.line	74	gettable      r4    r2   k14 ; k14 = "super"
+.line	74	test          r4     0
+.line	74	jmp            0   l86
+.line	75	gettabup      r4    u0   k19 ; k19 = "setmetatable"
+.line	75	move          r5    r2
+.line	75	newtable      r6     0     1
+.line	75	gettable      r7    r2   k14 ; k14 = "super"
+.line	75	settable      r6   k18    r7 ; k18 = "__index"
+.line	75	call          r4     3     1
+.label	l86
+.line	77	gettable      r4    r2   k20 ; k20 = "ctor"
+.line	77	test          r4     1
+.line	77	jmp            0   l91
+.line	79	closure       r4    f1
+.line	79	settable      r2   k20    r4 ; k20 = "ctor"
+.label	l91
+.line	97	closure       r4    f2
+.line	97	settable      r2   k21    r4 ; k21 = "new"
+.line	106	closure       r4    f3
+.line	106	settable      r2   k22    r4 ; k22 = "IsSubClassOf"
+.line	107	return        r2     2
+.line	108	return        r0     1
+
+.function	main/f4/f0
+
+.source	null
+.linedefined	64
+.lastlinedefined	64
+.numparams	0
+.is_vararg	1
+.maxstacksize	2
+
+.upvalue	"super"	1	true
+
+.line	64	getupval      r0    u0
+.line	64	vararg        r1     0
+.line	64	tailcall      r0     0
+.line	64	return        r0     0
+.line	64	return        r0     1
+
+.function	main/f4/f1
+
+.source	null
+.linedefined	79
+.lastlinedefined	79
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.line	79	return        r0     1
+
+.function	main/f4/f2
+
+.source	null
+.linedefined	81
+.lastlinedefined	97
+.numparams	0
+.is_vararg	1
+.maxstacksize	4
+
+.local	"instance"	1	32
+
+.upvalue	"cls"	2	true
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"__create"
+.constant	k1	"type"
+.constant	k2	"userdata"
+.constant	k3	"ExtendClass"
+.constant	k4	"setmetatable"
+.constant	k5	"class"
+.constant	k6	"ctor"
+
+.line	82	loadnil       r0     0
+.line	83	gettabup      r1    u0    k0 ; k0 = "__create"
+.line	83	test          r1     0
+.line	83	jmp            0   l10
+.line	84	gettabup      r1    u0    k0 ; k0 = "__create"
+.line	84	vararg        r2     0
+.line	84	call          r1     0     2
+.line	84	move          r0    r1
+.line	84	jmp            0   l12
+.label	l10
+.line	86	newtable      r1     0     0
+.line	86	move          r0    r1
+.label	l12
+.line	89	gettabup      r1    u1    k1 ; k1 = "type"
+.line	89	move          r2    r0
+.line	89	call          r1     2     2
+.line	89	eq             0    r1    k2 ; k2 = "userdata"
+.line	89	jmp            0   l22
+.line	90	gettabup      r1    u1    k3 ; k3 = "ExtendClass"
+.line	90	getupval      r2    u0
+.line	90	move          r3    r0
+.line	90	call          r1     3     1
+.line	90	jmp            0   l26
+.label	l22
+.line	92	gettabup      r1    u1    k4 ; k4 = "setmetatable"
+.line	92	move          r2    r0
+.line	92	getupval      r3    u0
+.line	92	call          r1     3     1
+.label	l26
+.line	94	getupval      r1    u0
+.line	94	settable      r0    k5    r1 ; k5 = "class"
+.line	95	self          r1    r0    k6 ; k6 = "ctor"
+.line	95	vararg        r3     0
+.line	95	call          r1     0     1
+.line	96	return        r0     2
+.line	97	return        r0     1
+
+.function	main/f4/f3
+
+.source	null
+.linedefined	99
+.lastlinedefined	106
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+
+.local	"target"	0	25
+
+.upvalue	"cls"	2	true
+
+.constant	k0	"super"
+.constant	k1	"IsSubClassOf"
+
+.line	100	getupval      r1    u0
+.line	100	eq             0    r1    r0
+.line	100	jmp            0    l6
+.line	100	loadbool      r1     0     0
+.line	100	return        r1     2
+.label	l6
+.line	101	gettabup      r1    u0    k0 ; k0 = "super"
+.line	101	eq             0    r1    r0
+.line	101	jmp            0   l11
+.line	101	loadbool      r1     1     0
+.line	101	return        r1     2
+.label	l11
+.line	102	gettabup      r1    u0    k0 ; k0 = "super"
+.line	102	test          r1     0
+.line	102	jmp            0   l23
+.line	102	gettabup      r1    u0    k0 ; k0 = "super"
+.line	102	gettable      r1    r1    k1 ; k1 = "IsSubClassOf"
+.line	102	test          r1     0
+.line	102	jmp            0   l23
+.line	103	gettabup      r1    u0    k0 ; k0 = "super"
+.line	103	gettable      r1    r1    k1 ; k1 = "IsSubClassOf"
+.line	103	move          r2    r0
+.line	103	tailcall      r1     2
+.line	103	return        r1     0
+.label	l23
+.line	105	loadbool      r1     0     0
+.line	105	return        r1     2
+.line	106	return        r0     1
+

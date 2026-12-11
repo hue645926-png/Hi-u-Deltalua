@@ -1,0 +1,644 @@
+.version	5.3
+
+.format	0
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.integer_format	8
+.float_format	8
+.endianness	LITTLE
+
+.op	0	loadnil
+.op	1	loadbool
+.op	2	tforcall
+.op	3	gettabup
+.op	4	call
+.op	5	getupval
+.op	6	setupval
+.op	7	settable
+.op	8	tforloop
+.op	9	setlist
+.op	10	newtable
+.op	11	return
+.op	12	closure
+.op	13	loadkx
+.op	14	loadk
+.op	15	eq
+.op	16	lt
+.op	17	le
+.op	18	move
+.op	19	gettable
+.op	20	jmp
+.op	21	concat
+.op	22	vararg
+.op	23	add
+.op	24	sub
+.op	25	mul
+.op	26	mod
+.op	27	pow
+.op	28	div
+.op	29	idiv
+.op	30	band
+.op	31	bor
+.op	32	bxor
+.op	33	shl
+.op	34	shr
+.op	35	unm
+.op	36	bnot
+.op	37	not
+.op	38	len
+.op	39	settabup
+.op	40	forloop
+.op	41	tailcall
+.op	42	testset
+.op	43	forprep
+.op	44	self
+.op	45	test
+.op	46	extraarg
+
+.function	main
+
+.source	"@Assets/Prefabs/Lua/Kernel/Util/debugger/debugger.lua"
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	10
+
+.local	"DEBUGGER_MODULE"	7	46
+.local	"StartDebug"	10	46
+.local	"util"	13	46
+.local	"U"	15	46
+.local	"(for generator)"	24	29
+.local	"(for state)"	24	29
+.local	"(for control)"	24	29
+.local	"k"	25	27
+.local	"v"	25	27
+.local	"debugger"	30	46
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"jit"
+.constant	k1	"Kernel.Util.debugger.LuaDebugjit"
+.constant	k2	"Kernel.Util.debugger.LuaDebug"
+.constant	k3	"require"
+.constant	k4	"Kernel.Util.xlua.util"
+.constant	k5	"CS"
+.constant	k6	"UnityEngine"
+.constant	k7	"INIT_LOADED_MODULES"
+.constant	k8	"pairs"
+.constant	k9	"package"
+.constant	k10	"loaded"
+.constant	k11	true
+.constant	k12	"wait1second"
+.constant	k13	"WaitForSeconds"
+.constant	k14	1
+.constant	k15	"AttachDebuggerLuaIde"
+.constant	k16	"AttachDebuggerPanda"
+.constant	k17	"ReloadModule"
+.constant	k18	"ReloadAllModules"
+.constant	k19	"DumpPeer"
+
+.line	2	gettabup      r0    u0    k0 ; k0 = "jit"
+.line	2	test          r0     0
+.line	2	jmp            0    l7
+.line	2	loadk         r0    k1 ; k1 = "Kernel.Util.debugger" (truncated)
+.line	2	test          r0     1
+.line	2	jmp            0    l8
+.label	l7
+.line	2	loadk         r0    k2 ; k2 = "Kernel.Util.debugger" (truncated)
+.label	l8
+.line	3	gettabup      r1    u0    k3 ; k3 = "require"
+.line	3	move          r2    r0
+.line	3	call          r1     2     2
+.line	4	gettabup      r2    u0    k3 ; k3 = "require"
+.line	4	loadk         r3    k4 ; k4 = "Kernel.Util.xlua.uti" (truncated)
+.line	4	call          r2     2     2
+.line	5	gettabup      r3    u0    k5 ; k5 = "CS"
+.line	5	gettable      r3    r3    k6 ; k6 = "UnityEngine"
+.line	8	gettabup      r4    u0    k7 ; k7 = "INIT_LOADED_MODULES"
+.line	8	test          r4     1
+.line	8	jmp            0   l30
+.line	9	newtable      r4     0     0
+.line	9	settabup      u0    k7    r4 ; k7 = "INIT_LOADED_MODULES"
+.line	10	gettabup      r4    u0    k8 ; k8 = "pairs"
+.line	10	gettabup      r5    u0    k9 ; k9 = "package"
+.line	10	gettable      r5    r5   k10 ; k10 = "loaded"
+.line	10	call          r4     2     4
+.line	10	jmp            0   l28
+.label	l26
+.line	11	gettabup      r9    u0    k7 ; k7 = "INIT_LOADED_MODULES"
+.line	11	settable      r9    r7   k11 ; k11 = true
+.label	l28
+.line	10	tforcall      r4     2
+.line	10	tforloop      r6   l26
+.label	l30
+.line	15	newtable      r4     0     0
+.line	16	gettable      r5    r3   k13 ; k13 = "WaitForSeconds"
+.line	16	loadk         r6   k14 ; k14 = 1
+.line	16	call          r5     2     2
+.line	16	settable      r4   k12    r5 ; k12 = "wait1second"
+.line	35	closure       r5    f0
+.line	18	settable      r4   k15    r5 ; k15 = "AttachDebuggerLuaIde"
+.line	39	closure       r5    f1
+.line	37	settable      r4   k16    r5 ; k16 = "AttachDebuggerPanda"
+.line	79	closure       r5    f2
+.line	41	settable      r4   k17    r5 ; k17 = "ReloadModule"
+.line	90	closure       r5    f3
+.line	82	settable      r4   k18    r5 ; k18 = "ReloadAllModules"
+.line	117	closure       r5    f4
+.line	93	settable      r4   k19    r5 ; k19 = "DumpPeer"
+.line	119	return        r4     2
+.line	119	return        r0     1
+
+.function	main/f0
+
+.source	null
+.linedefined	18
+.lastlinedefined	35
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+
+.local	"behaviour"	0	20
+.local	"socket"	3	20
+.local	"breakSocketHandle"	13	20
+.local	"debugXpCall"	13	20
+
+.upvalue	"_ENV"	0	false
+.upvalue	"StartDebug"	1	true
+.upvalue	"util"	2	true
+.upvalue	"U"	3	true
+.upvalue	"debugger"	4	true
+
+.constant	k0	"StopAllCoroutines"
+.constant	k1	"pcall"
+.constant	k2	"localhost"
+.constant	k3	7003
+.constant	k4	"StartCoroutine"
+.constant	k5	"cs_generator"
+
+.line	19	self          r1    r0    k0 ; k0 = "StopAllCoroutines"
+.line	19	call          r1     2     1
+.line	20	loadnil       r1     0
+.line	21	gettabup      r2    u0    k1 ; k1 = "pcall"
+.line	21	closure       r3    f0
+.line	21	call          r2     2     1
+.line	22	test          r1     1
+.line	22	jmp            0   l10
+.line	22	return        r0     1
+.label	l10
+.line	23	getupval      r2    u1
+.line	23	loadk         r3    k2 ; k2 = "localhost"
+.line	23	loadk         r4    k3 ; k3 = 7003
+.line	23	call          r2     3     3
+.line	24	self          r4    r0    k4 ; k4 = "StartCoroutine"
+.line	24	gettabup      r6    u2    k5 ; k5 = "cs_generator"
+.line	34	closure       r7    f1
+.line	24	call          r6     2     0
+.line	24	tailcall      r4     0
+.line	34	return        r4     0
+.line	35	return        r0     1
+
+.function	main/f0/f0
+
+.source	null
+.linedefined	21
+.lastlinedefined	21
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.upvalue	"socket"	1	true
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"require"
+.constant	k1	"socket"
+
+.line	21	gettabup      r0    u1    k0 ; k0 = "require"
+.line	21	loadk         r1    k1 ; k1 = "socket"
+.line	21	call          r0     2     2
+.line	21	setupval      r0    u0
+.line	21	return        r0     1
+
+.function	main/f0/f1
+
+.source	null
+.linedefined	24
+.lastlinedefined	34
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.upvalue	"U"	3	false
+.upvalue	"debugger"	4	false
+.upvalue	"breakSocketHandle"	2	true
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"Input"
+.constant	k1	"GetKey"
+.constant	k2	"KeyCode"
+.constant	k3	"Period"
+.constant	k4	"ReloadAllModules"
+.constant	k5	"coroutine"
+.constant	k6	"yield"
+.constant	k7	"wait1second"
+
+.label	l1
+.line	26	gettabup      r0    u0    k0 ; k0 = "Input"
+.line	26	gettable      r0    r0    k1 ; k1 = "GetKey"
+.line	26	gettabup      r1    u0    k2 ; k2 = "KeyCode"
+.line	26	gettable      r1    r1    k3 ; k3 = "Period"
+.line	26	call          r0     2     2
+.line	26	test          r0     0
+.line	26	jmp            0   l10
+.line	27	gettabup      r0    u1    k4 ; k4 = "ReloadAllModules"
+.line	27	call          r0     1     1
+.label	l10
+.line	29	getupval      r0    u2
+.line	29	test          r0     0
+.line	29	jmp            0   l15
+.line	30	getupval      r0    u2
+.line	30	call          r0     1     1
+.label	l15
+.line	32	gettabup      r0    u3    k5 ; k5 = "coroutine"
+.line	32	gettable      r0    r0    k6 ; k6 = "yield"
+.line	32	gettabup      r1    u1    k7 ; k7 = "wait1second"
+.line	32	call          r0     2     1
+.line	32	jmp            0    l1
+.line	34	return        r0     1
+
+.function	main/f1
+
+.source	null
+.linedefined	37
+.lastlinedefined	39
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+
+.local	"behaviour"	0	8
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"require"
+.constant	k1	"Kernel.Util.debugger.LuaPanda"
+.constant	k2	"start"
+.constant	k3	"127.0.0.1"
+.constant	k4	8818
+
+.line	38	gettabup      r1    u0    k0 ; k0 = "require"
+.line	38	loadk         r2    k1 ; k1 = "Kernel.Util.debugger" (truncated)
+.line	38	call          r1     2     2
+.line	38	gettable      r1    r1    k2 ; k2 = "start"
+.line	38	loadk         r2    k3 ; k3 = "127.0.0.1"
+.line	38	loadk         r3    k4 ; k4 = 8818
+.line	38	call          r1     3     1
+.line	39	return        r0     1
+
+.function	main/f2
+
+.source	null
+.linedefined	41
+.lastlinedefined	79
+.numparams	1
+.is_vararg	0
+.maxstacksize	14
+
+.local	"moduleName"	0	101
+.local	"SerializationHelper"	3	101
+.local	"Manager"	6	101
+.local	"LuaGameFramework"	9	101
+.local	"oldModule"	12	101
+.local	"requiredName"	13	101
+.local	"(for generator)"	19	34
+.local	"(for state)"	19	34
+.local	"(for control)"	19	34
+.local	"k"	20	32
+.local	"newModule"	42	101
+.local	"isManager"	56	89
+.local	"oldClass"	61	77
+.local	"(for generator)"	85	89
+.local	"(for state)"	85	89
+.local	"(for control)"	85	89
+.local	"k"	86	87
+.local	"v"	86	87
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"require"
+.constant	k1	"AOV.Common.SerializationHelper"
+.constant	k2	"Kernel.Common.Manager"
+.constant	k3	"AOV.LuaGameFramework"
+.constant	k4	"package"
+.constant	k5	"loaded"
+.constant	k6	"pairs"
+.constant	k7	"lower"
+.constant	k8	"print_err"
+.constant	k9	L"[XLUA] module path case does not match {0} {1}"
+.constant	k10	"print"
+.constant	k11	"[debugger] reload module: {0}"
+.constant	k12	nil
+.constant	k13	"type"
+.constant	k14	"table"
+.constant	k15	"M"
+.constant	k16	"IsSubClassOf"
+.constant	k17	"UnInit"
+.constant	k18	"Class"
+.constant	k19	"rawset"
+.constant	k20	"_G"
+.constant	k21	"Init"
+
+.line	43	gettabup      r1    u0    k0 ; k0 = "require"
+.line	43	loadk         r2    k1 ; k1 = "AOV.Common.Serializa" (truncated)
+.line	43	call          r1     2     2
+.line	44	gettabup      r2    u0    k0 ; k0 = "require"
+.line	44	loadk         r3    k2 ; k2 = "Kernel.Common.Manage" (truncated)
+.line	44	call          r2     2     2
+.line	45	gettabup      r3    u0    k0 ; k0 = "require"
+.line	45	loadk         r4    k3 ; k3 = "AOV.LuaGameFramework"
+.line	45	call          r3     2     2
+.line	46	gettabup      r4    u0    k4 ; k4 = "package"
+.line	46	gettable      r4    r4    k5 ; k5 = "loaded"
+.line	46	gettable      r4    r4    r0
+.line	47	move          r5    r0
+.line	49	test          r4     1
+.line	49	jmp            0   l35
+.line	50	gettabup      r6    u0    k6 ; k6 = "pairs"
+.line	50	gettabup      r7    u0    k4 ; k4 = "package"
+.line	50	gettable      r7    r7    k5 ; k5 = "loaded"
+.line	50	call          r6     2     4
+.line	50	jmp            0   l33
+.label	l21
+.line	51	self         r10    r9    k7 ; k7 = "lower"
+.line	51	call         r10     2     2
+.line	51	self         r11    r0    k7 ; k7 = "lower"
+.line	51	call         r11     2     2
+.line	51	eq             0   r10   r11
+.line	51	jmp            0   l33
+.line	52	move          r5    r9
+.line	53	gettabup     r10    u0    k8 ; k8 = "print_err"
+.line	53	loadk        r11    k9 ; k9 = L"[XLUA] module path c" (truncated)
+.line	53	move         r12    r0
+.line	53	move         r13    r5
+.line	53	call         r10     4     1
+.label	l33
+.line	50	tforcall      r6     1
+.line	50	tforloop      r8   l21
+.label	l35
+.line	57	gettabup      r6    u0   k10 ; k10 = "print"
+.line	57	loadk         r7   k11 ; k11 = "[debugger] reload mo" (truncated)
+.line	57	move          r8    r5
+.line	57	call          r6     3     1
+.line	58	gettabup      r6    u0    k4 ; k4 = "package"
+.line	58	gettable      r6    r6    k5 ; k5 = "loaded"
+.line	58	settable      r6    r5   k12 ; k12 = nil
+.line	59	loadnil       r6     0
+.line	60	gettabup      r7    u0   k13 ; k13 = "type"
+.line	60	move          r8    r4
+.line	60	call          r7     2     2
+.line	60	eq             0    r7   k14 ; k14 = "table"
+.line	60	jmp            0   l91
+.line	60	gettabup      r7    u0   k15 ; k15 = "M"
+.line	60	eq             1    r4    r7
+.line	60	jmp            0   l91
+.line	61	gettable      r7    r4   k16 ; k16 = "IsSubClassOf"
+.line	61	test          r7     0
+.line	61	jmp            0   l57
+.line	61	gettable      r7    r4   k16 ; k16 = "IsSubClassOf"
+.line	61	move          r8    r2
+.line	61	call          r7     2     2
+.label	l57
+.line	62	test          r7     0
+.line	62	jmp            0   l79
+.line	63	self          r8    r4   k17 ; k17 = "UnInit"
+.line	63	call          r8     2     1
+.line	64	gettabup      r8    u0   k18 ; k18 = "Class"
+.line	65	gettabup      r9    u0   k19 ; k19 = "rawset"
+.line	65	gettabup     r10    u0   k20 ; k20 = "_G"
+.line	65	loadk        r11   k18 ; k18 = "Class"
+.line	65	closure      r12    f0
+.line	65	call          r9     4     1
+.line	66	gettabup      r9    u0    k0 ; k0 = "require"
+.line	66	move         r10    r5
+.line	66	call          r9     2     2
+.line	66	move          r6    r9
+.line	67	gettabup      r9    u0   k19 ; k19 = "rawset"
+.line	67	gettabup     r10    u0   k20 ; k20 = "_G"
+.line	67	loadk        r11   k18 ; k18 = "Class"
+.line	67	move         r12    r8
+.line	67	call          r9     4     1
+.line	68	self          r9    r4   k21 ; k21 = "Init"
+.line	68	call          r9     2     1
+.line	68	jmp            0   l95
+.label	l79
+.line	70	gettabup      r8    u0    k0 ; k0 = "require"
+.line	70	move          r9    r5
+.line	70	call          r8     2     2
+.line	70	move          r6    r8
+.line	71	gettabup      r8    u0    k6 ; k6 = "pairs"
+.line	71	move          r9    r6
+.line	71	call          r8     2     4
+.line	71	jmp            0   l88
+.label	l87
+.line	72	settable      r4   r11   r12
+.label	l88
+.line	71	tforcall      r8     2
+.line	71	tforloop     r10   l87
+.line	74	jmp            0   l95
+.label	l91
+.line	76	gettabup      r7    u0    k0 ; k0 = "require"
+.line	76	move          r8    r5
+.line	76	call          r7     2     2
+.line	76	move          r6    r7
+.label	l95
+.line	78	gettabup      r7    u0    k4 ; k4 = "package"
+.line	78	gettable      r7    r7    k5 ; k5 = "loaded"
+.line	78	testset       r8    r4     1
+.line	78	jmp            0  l100
+.line	78	move          r8    r6
+.label	l100
+.line	78	settable      r7    r5    r8
+.line	79	return        r0     1
+
+.function	main/f2/f0
+
+.source	null
+.linedefined	65
+.lastlinedefined	65
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.upvalue	"oldModule"	4	true
+
+.line	65	getupval      r0    u0
+.line	65	return        r0     2
+.line	65	return        r0     1
+
+.function	main/f3
+
+.source	null
+.linedefined	82
+.lastlinedefined	90
+.numparams	0
+.is_vararg	0
+.maxstacksize	8
+
+.local	"(for generator)"	4	21
+.local	"(for state)"	4	21
+.local	"(for control)"	4	21
+.local	"k"	5	19
+.local	"v"	5	19
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"pairs"
+.constant	k1	"package"
+.constant	k2	"loaded"
+.constant	k3	"INIT_LOADED_MODULES"
+.constant	k4	"print"
+.constant	k5	"[debugger] reload module: {0}"
+.constant	k6	nil
+.constant	k7	"require"
+
+.line	83	gettabup      r0    u0    k0 ; k0 = "pairs"
+.line	83	gettabup      r1    u0    k1 ; k1 = "package"
+.line	83	gettable      r1    r1    k2 ; k2 = "loaded"
+.line	83	call          r0     2     4
+.line	83	jmp            0   l20
+.label	l6
+.line	84	gettabup      r5    u0    k3 ; k3 = "INIT_LOADED_MODULES"
+.line	84	gettable      r5    r5    r3
+.line	84	test          r5     1
+.line	84	jmp            0   l20
+.line	85	gettabup      r5    u0    k4 ; k4 = "print"
+.line	85	loadk         r6    k5 ; k5 = "[debugger] reload mo" (truncated)
+.line	85	move          r7    r3
+.line	85	call          r5     3     1
+.line	86	gettabup      r5    u0    k1 ; k1 = "package"
+.line	86	gettable      r5    r5    k2 ; k2 = "loaded"
+.line	86	settable      r5    r3    k6 ; k6 = nil
+.line	87	gettabup      r5    u0    k7 ; k7 = "require"
+.line	87	move          r6    r3
+.line	87	call          r5     2     1
+.label	l20
+.line	83	tforcall      r0     2
+.line	83	tforloop      r2    l6
+.line	90	return        r0     1
+
+.function	main/f4
+
+.source	null
+.linedefined	93
+.lastlinedefined	117
+.numparams	0
+.is_vararg	0
+.maxstacksize	13
+
+.local	"fun"	3	68
+.local	"inspect"	6	68
+.local	"util"	9	68
+.local	"peer"	12	68
+.local	"info"	26	68
+.local	"of"	34	68
+.local	"info"	42	68
+.local	"of"	47	68
+.local	"info"	57	68
+.local	"of"	62	68
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"require"
+.constant	k1	"Kernel.Util.fun"
+.constant	k2	"Kernel.Util.inspect"
+.constant	k3	"Kernel.Util.xlua.util"
+.constant	k4	"Kernel.Common.peer"
+.constant	k5	"print"
+.constant	k6	"dump all lua functions referenced by C#"
+.constant	k7	"print_func_ref_by_csharp"
+.constant	k8	"PEER_TABLE count:"
+.constant	k9	"length"
+.constant	k10	"peer_table"
+.constant	k11	"\n"
+.constant	k12	"io"
+.constant	k13	"open"
+.constant	k14	"luap.txt"
+.constant	k15	"wb"
+.constant	k16	"write"
+.constant	k17	"close"
+.constant	k18	"_G"
+.constant	k19	"luag.txt"
+.constant	k20	"debug"
+.constant	k21	"getregistry"
+.constant	k22	"luar.txt"
+
+.line	94	gettabup      r0    u0    k0 ; k0 = "require"
+.line	94	loadk         r1    k1 ; k1 = "Kernel.Util.fun"
+.line	94	call          r0     2     2
+.line	95	gettabup      r1    u0    k0 ; k0 = "require"
+.line	95	loadk         r2    k2 ; k2 = "Kernel.Util.inspect"
+.line	95	call          r1     2     2
+.line	96	gettabup      r2    u0    k0 ; k0 = "require"
+.line	96	loadk         r3    k3 ; k3 = "Kernel.Util.xlua.uti" (truncated)
+.line	96	call          r2     2     2
+.line	97	gettabup      r3    u0    k0 ; k0 = "require"
+.line	97	loadk         r4    k4 ; k4 = "Kernel.Common.peer"
+.line	97	call          r3     2     2
+.line	100	gettabup      r4    u0    k5 ; k5 = "print"
+.line	100	loadk         r5    k6 ; k6 = "dump all lua functio" (truncated)
+.line	100	call          r4     2     1
+.line	101	gettable      r4    r2    k7 ; k7 = "print_func_ref_by_cs" (truncated)
+.line	101	call          r4     1     1
+.line	104	loadk         r4    k8 ; k8 = "PEER_TABLE count:"
+.line	104	gettabup      r5    u0    k9 ; k9 = "length"
+.line	104	gettable      r6    r3   k10 ; k10 = "peer_table"
+.line	104	call          r5     2     2
+.line	104	loadk         r6   k11 ; k11 = "\n"
+.line	104	move          r7    r1
+.line	104	gettable      r8    r3   k10 ; k10 = "peer_table"
+.line	104	call          r7     2     2
+.line	104	concat        r4    r4    r7
+.line	105	gettabup      r5    u0    k5 ; k5 = "print"
+.line	105	move          r6    r4
+.line	105	call          r5     2     1
+.line	106	gettabup      r5    u0   k12 ; k12 = "io"
+.line	106	gettable      r5    r5   k13 ; k13 = "open"
+.line	106	loadk         r6   k14 ; k14 = "luap.txt"
+.line	106	loadk         r7   k15 ; k15 = "wb"
+.line	106	call          r5     3     2
+.line	107	self          r6    r5   k16 ; k16 = "write"
+.line	107	move          r8    r4
+.line	107	call          r6     3     1
+.line	108	self          r6    r5   k17 ; k17 = "close"
+.line	108	call          r6     2     1
+.line	109	move          r6    r1
+.line	109	gettabup      r7    u0   k18 ; k18 = "_G"
+.line	109	call          r6     2     2
+.line	110	gettabup      r7    u0   k12 ; k12 = "io"
+.line	110	gettable      r7    r7   k13 ; k13 = "open"
+.line	110	loadk         r8   k19 ; k19 = "luag.txt"
+.line	110	loadk         r9   k15 ; k15 = "wb"
+.line	110	call          r7     3     2
+.line	111	self          r8    r7   k16 ; k16 = "write"
+.line	111	move         r10    r6
+.line	111	call          r8     3     1
+.line	112	self          r8    r7   k17 ; k17 = "close"
+.line	112	call          r8     2     1
+.line	113	move          r8    r1
+.line	113	gettabup      r9    u0   k20 ; k20 = "debug"
+.line	113	gettable      r9    r9   k21 ; k21 = "getregistry"
+.line	113	call          r9     1     0
+.line	113	call          r8     0     2
+.line	114	gettabup      r9    u0   k12 ; k12 = "io"
+.line	114	gettable      r9    r9   k13 ; k13 = "open"
+.line	114	loadk        r10   k22 ; k22 = "luar.txt"
+.line	114	loadk        r11   k15 ; k15 = "wb"
+.line	114	call          r9     3     2
+.line	115	self         r10    r9   k16 ; k16 = "write"
+.line	115	move         r12    r8
+.line	115	call         r10     3     1
+.line	116	self         r10    r9   k17 ; k17 = "close"
+.line	116	call         r10     2     1
+.line	117	return        r0     1
+

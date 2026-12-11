@@ -1,0 +1,819 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/Kernel/debug.mjs.qjbc
+; Size: 4962 bytes (4962 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "../GameScripts/Util/cachableBinder.mjs"
+; Exports:
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=3
+  ;   closure_vars=3  cpool=0  bytecode_len=178  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=6  pc2line_len=10
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] EventHandler         var_idx=0 kind=0 const
+  ;   [ 1] CachableBinder       var_idx=1 kind=0 const
+  ;   [ 2] Debug                var_idx=0 kind=0 local const
+  ; ----- Bytecode (178 bytes) -----
+  [0x0000] get_var                  console    ; stack -0 +1
+  [0x0005] get_field2               log    ; stack -1 +2
+  [0x000A] push_atom_value          Debug Setup    ; stack -0 +1
+  [0x000F] call_method              nargs=1    ; stack -2 +1
+  [0x0012] drop                        ; stack -1 +0
+  [0x0013] get_var                  M    ; stack -0 +1
+  [0x0018] get_field                UNITY_EDITOR    ; stack -1 +1
+  [0x001D] if_false8                -> 0x008A    ; stack -1 +0
+  [0x001F] get_var                  CSharp    ; stack -0 +1
+  [0x0024] get_field                com    ; stack -1 +1
+  [0x0029] get_field                tencent    ; stack -1 +1
+  [0x002E] get_field                pandora    ; stack -1 +1
+  [0x0033] get_field                JsEnvManager    ; stack -1 +1
+  [0x0038] get_field                JsBackendType    ; stack -1 +1
+  [0x003D] get_var                  CSharp    ; stack -0 +1
+  [0x0042] get_field                Puerts    ; stack -1 +1
+  [0x0047] get_field                BackendType    ; stack -1 +1
+  [0x004C] get_field                QuickJS    ; stack -1 +1
+  [0x0051] strict_eq                   ; stack -2 +1
+  [0x0052] if_false8                -> 0x008A    ; stack -1 +0
+  [0x0054] get_var_ref_check        0    ; stack -0 +1
+  [0x0057] get_field                prototype    ; stack -1 +1
+  [0x005C] get_var_ref_check        0    ; stack -0 +1
+  [0x005F] get_field                prototype    ; stack -1 +1
+  [0x0064] get_field                CallInEditor    ; stack -1 +1
+  [0x0069] put_field                Call    ; stack -2 +0
+  [0x006E] get_var_ref_check        1    ; stack -0 +1
+  [0x0071] get_var_ref_check        1    ; stack -0 +1
+  [0x0074] get_field                BindFunEditor    ; stack -1 +1
+  [0x0079] put_field                BindFun    ; stack -2 +0
+  [0x007E] get_var_ref_check        2    ; stack -0 +1
+  [0x0081] get_field2               StartQuickJSHotReload    ; stack -1 +2
+  [0x0086] call_method              nargs=0    ; stack -2 +1
+  [0x0089] drop                        ; stack -1 +0
+  [0x008A] get_var                  M    ; stack -0 +1
+  [0x008F] get_field                UNITY_EDITOR    ; stack -1 +1
+  [0x0094] if_false8                -> 0x00B1    ; stack -1 +0
+  [0x0096] get_var                  M    ; stack -0 +1
+  [0x009B] get_field                G_LOG_LEVEL    ; stack -1 +1
+  [0x00A0] push_i8                  -2    ; stack -0 +1
+  [0x00A2] strict_eq                   ; stack -2 +1
+  [0x00A3] if_false8                -> 0x00B1    ; stack -1 +0
+  [0x00A5] get_var_ref_check        2    ; stack -0 +1
+  [0x00A8] get_field2               SetupSourcemapStackTranslate    ; stack -1 +2
+  [0x00AD] call_method              nargs=0    ; stack -2 +1
+  [0x00B0] drop                        ; stack -1 +0
+  [0x00B1] return_undef                ; stack -0 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=56  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=29  pc2line_len=3
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] fn                   scope=0 next=0 kind=0 
+  ;   [ 1] propertyNames        scope=1 next=-1 kind=0 const lexical 
+  ; ----- Bytecode (56 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var                  Object    ; stack -0 +1
+  [0x0008] get_field2               getOwnPropertyNames    ; stack -1 +2
+  [0x000D] get_arg0                    ; stack -0 +1
+  [0x000E] call_method              nargs=1    ; stack -2 +1
+  [0x0011] put_loc0                    ; stack -1 +0
+  [0x0012] get_loc_check            0    ; stack -0 +1
+  [0x0015] get_field2               includes    ; stack -1 +2
+  [0x001A] push_atom_value          prototype    ; stack -0 +1
+  [0x001F] call_method              nargs=1    ; stack -2 +1
+  [0x0022] dup                         ; stack -1 +2
+  [0x0023] if_false8                -> 0x0037    ; stack -1 +0
+  [0x0025] drop                        ; stack -1 +0
+  [0x0026] get_loc_check            0    ; stack -0 +1
+  [0x0029] get_field2               includes    ; stack -1 +2
+  [0x002E] push_atom_value          arguments    ; stack -0 +1
+  [0x0033] call_method              nargs=1    ; stack -2 +1
+  [0x0036] lnot                        ; stack -1 +1
+  [0x0037] return                      ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: async function onFileChanged =====
+  ;   args=1  vars=16  defined_args=1  stack_size=13
+  ;   closure_vars=3  cpool=0  bytecode_len=1017  locals=17
+  ;   js_mode=0x01  func_kind=2  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=33  pc2line_len=55
+  ; ----- Locals / Args (17) -----
+  ;   [ 0] debugFilePath        scope=0 next=0 kind=0 
+  ;   [ 1] relPathRaw           scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] relPath              scope=1 next=0 kind=0 const lexical 
+  ;   [ 3] ext                  scope=1 next=1 kind=0 const lexical 
+  ;   [ 4] extHotLoad           scope=1 next=2 kind=0 const lexical 
+  ;   [ 5] hotloadRelPath       scope=1 next=3 kind=0 const lexical 
+  ;   [ 6] hotloadDistPath      scope=1 next=4 kind=0 const lexical 
+  ;   [ 7] jsEnv                scope=1 next=5 kind=0 const lexical 
+  ;   [ 8] oldModule            scope=1 next=6 kind=0 const lexical 
+  ;   [ 9] clearR               scope=1 next=7 kind=0 const lexical 
+  ;   [10] newModule            scope=1 next=8 kind=0 const lexical 
+  ;   [11] expNameToPatch       scope=6 next=9 kind=0 const lexical 
+  ;   [12] patchExp             scope=7 next=10 kind=0 const lexical 
+  ;   [13] bePatchExp           scope=9 next=11 kind=0 const lexical 
+  ;   [14] field                scope=12 next=12 kind=0 const lexical 
+  ;   [15] field                scope=16 next=12 kind=0 const lexical 
+  ;   [16] error                scope=23 next=12 kind=3 
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] watchDir             var_idx=2 kind=0 local const
+  ;   [ 1] isClass              var_idx=3 kind=0 local const
+  ;   [ 2] dynLoader            var_idx=1 kind=0 local const
+  ; ----- Bytecode (1017 bytes) -----
+  [0x0000] set_loc_uninitialized    9    ; stack -0 +0
+  [0x0003] set_loc_uninitialized    8    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    7    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    6    ; stack -0 +0
+  [0x000C] set_loc_uninitialized    5    ; stack -0 +0
+  [0x000F] set_loc_uninitialized    4    ; stack -0 +0
+  [0x0012] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0015] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0018] set_loc_uninitialized    1    ; stack -0 +0
+  [0x001B] set_loc_uninitialized    0    ; stack -0 +0
+  [0x001E] get_var                  console    ; stack -0 +1
+  [0x0023] get_field2               log    ; stack -1 +2
+  [0x0028] push_atom_value          [hotreload][quickjs] debug file changed:    ; stack -0 +1
+  [0x002D] get_arg0                    ; stack -0 +1
+  [0x002E] call_method              nargs=2    ; stack -2 +1
+  [0x0031] drop                        ; stack -1 +0
+  [0x0032] get_var                  global    ; stack -0 +1
+  [0x0037] get_field                CSharp    ; stack -1 +1
+  [0x003C] get_field                System    ; stack -1 +1
+  [0x0041] get_field                IO    ; stack -1 +1
+  [0x0046] get_field                Path    ; stack -1 +1
+  [0x004B] get_field2               GetRelativePath    ; stack -1 +2
+  [0x0050] get_var_ref_check        0    ; stack -0 +1
+  [0x0053] get_arg0                    ; stack -0 +1
+  [0x0054] call_method              nargs=2    ; stack -2 +1
+  [0x0057] put_loc0                    ; stack -1 +0
+  [0x0058] get_loc_check            0    ; stack -0 +1
+  [0x005B] get_field2               replaceAll    ; stack -1 +2
+  [0x0060] push_atom_value          \    ; stack -0 +1
+  [0x0065] push_atom_value          /    ; stack -0 +1
+  [0x006A] call_method              nargs=2    ; stack -2 +1
+  [0x006D] put_loc1                    ; stack -1 +0
+  [0x006E] push_atom_value          .    ; stack -0 +1
+  [0x0073] get_field2               concat    ; stack -1 +2
+  [0x0078] get_loc_check            1    ; stack -0 +1
+  [0x007B] get_field2               split    ; stack -1 +2
+  [0x0080] push_atom_value          .    ; stack -0 +1
+  [0x0085] call_method              nargs=1    ; stack -2 +1
+  [0x0088] get_field2               pop    ; stack -1 +2
+  [0x008D] call_method              nargs=0    ; stack -2 +1
+  [0x0090] call_method              nargs=1    ; stack -2 +1
+  [0x0093] put_loc2                    ; stack -1 +0
+  [0x0094] get_loc_check            2    ; stack -0 +1
+  [0x0097] push_atom_value          .mjs    ; stack -0 +1
+  [0x009C] strict_neq                  ; stack -2 +1
+  [0x009D] if_false8                -> 0x00AC    ; stack -1 +0
+  [0x009F] get_loc_check            2    ; stack -0 +1
+  [0x00A2] push_atom_value          .js    ; stack -0 +1
+  [0x00A7] strict_neq                  ; stack -2 +1
+  [0x00A8] if_false8                -> 0x00AC    ; stack -1 +0
+  [0x00AA] undefined                   ; stack -0 +1
+  [0x00AB] return_async                ; stack -1 +0
+  [0x00AC] push_atom_value          ___hotload    ; stack -0 +1
+  [0x00B1] get_field2               concat    ; stack -1 +2
+  [0x00B6] get_loc_check            2    ; stack -0 +1
+  [0x00B9] call_method              nargs=1    ; stack -2 +1
+  [0x00BC] put_loc3                    ; stack -1 +0
+  [0x00BD] get_loc_check            1    ; stack -0 +1
+  [0x00C0] get_field2               replace    ; stack -1 +2
+  [0x00C5] get_loc_check            2    ; stack -0 +1
+  [0x00C8] get_loc_check            3    ; stack -0 +1
+  [0x00CB] call_method              nargs=2    ; stack -2 +1
+  [0x00CE] put_loc8                 4    ; stack -1 +0
+  [0x00D0] push_atom_value          InGamePath:JS/    ; stack -0 +1
+  [0x00D5] get_field2               concat    ; stack -1 +2
+  [0x00DA] get_loc_check            4    ; stack -0 +1
+  [0x00DD] call_method              nargs=1    ; stack -2 +1
+  [0x00E0] put_loc8                 5    ; stack -1 +0
+  [0x00E2] get_var                  CSharp    ; stack -0 +1
+  [0x00E7] get_field                com    ; stack -1 +1
+  [0x00EC] get_field                tencent    ; stack -1 +1
+  [0x00F1] get_field                pandora    ; stack -1 +1
+  [0x00F6] get_field                JsEnvManager    ; stack -1 +1
+  [0x00FB] get_field2               GetJsEnv    ; stack -1 +2
+  [0x0100] call_method              nargs=0    ; stack -2 +1
+  [0x0103] put_loc8                 6    ; stack -1 +0
+  [0x0105] get_var                  N    ; stack -0 +1
+  [0x010A] get_field2               importSync    ; stack -1 +2
+  [0x010F] push_atom_value          InGamePath:JS/    ; stack -0 +1
+  [0x0114] get_field2               concat    ; stack -1 +2
+  [0x0119] get_loc_check            1    ; stack -0 +1
+  [0x011C] call_method              nargs=1    ; stack -2 +1
+  [0x011F] call_method              nargs=1    ; stack -2 +1
+  [0x0122] put_loc8                 7    ; stack -1 +0
+  [0x0124] get_loc_check            6    ; stack -0 +1
+  [0x0127] get_field2               ClearModuleCache    ; stack -1 +2
+  [0x012C] get_loc_check            5    ; stack -0 +1
+  [0x012F] call_method              nargs=1    ; stack -2 +1
+  [0x0132] put_loc8                 8    ; stack -1 +0
+  [0x0134] get_var                  console    ; stack -0 +1
+  [0x0139] get_field2               log    ; stack -1 +2
+  [0x013E] push_atom_value          [hotreload][quickjs] will patch module:    ; stack -0 +1
+  [0x0143] push_atom_value          old= InGamePath:JS/    ; stack -0 +1
+  [0x0148] get_field2               concat    ; stack -1 +2
+  [0x014D] get_loc_check            1    ; stack -0 +1
+  [0x0150] call_method              nargs=1    ; stack -2 +1
+  [0x0153] push_atom_value          new= InGamePath:JS/    ; stack -0 +1
+  [0x0158] get_field2               concat    ; stack -1 +2
+  [0x015D] get_loc_check            4    ; stack -0 +1
+  [0x0160] call_method              nargs=1    ; stack -2 +1
+  [0x0163] push_atom_value          clear=     ; stack -0 +1
+  [0x0168] get_field2               concat    ; stack -1 +2
+  [0x016D] get_loc_check            8    ; stack -0 +1
+  [0x0170] call_method              nargs=1    ; stack -2 +1
+  [0x0173] call_method              nargs=4    ; stack -2 +1
+  [0x0176] drop                        ; stack -1 +0
+  [0x0177] get_var                  N    ; stack -0 +1
+  [0x017C] get_field2               importSync    ; stack -1 +2
+  [0x0181] get_loc_check            5    ; stack -0 +1
+  [0x0184] call_method              nargs=1    ; stack -2 +1
+  [0x0187] put_loc8                 9    ; stack -1 +0
+  [0x0189] get_loc_check            9    ; stack -0 +1
+  [0x018C] lnot                        ; stack -1 +1
+  [0x018D] if_false8                -> 0x01A5    ; stack -1 +0
+  [0x018F] get_var                  console    ; stack -0 +1
+  [0x0194] get_field2               error    ; stack -1 +2
+  [0x0199] push_atom_value          hotload fail for not found:    ; stack -0 +1
+  [0x019E] get_loc_check            5    ; stack -0 +1
+  [0x01A1] call_method              nargs=2    ; stack -2 +1
+  [0x01A4] drop                        ; stack -1 +0
+  [0x01A5] set_loc_uninitialized    10    ; stack -0 +0
+  [0x01A8] get_var                  Object    ; stack -0 +1
+  [0x01AD] get_field2               getOwnPropertyNames    ; stack -1 +2
+  [0x01B2] get_loc_check            9    ; stack -0 +1
+  [0x01B5] call_method              nargs=1    ; stack -2 +1
+  [0x01B8] for_of_start                ; stack -1 +3
+  [0x01B9] goto16                   -> 0x03E1    ; stack -0 +0
+  [0x01BC] put_loc8                 10    ; stack -1 +0
+  [0x01BE] set_loc_uninitialized    11    ; stack -0 +0
+  [0x01C1] get_loc_check            9    ; stack -0 +1
+  [0x01C4] get_loc_check            10    ; stack -0 +1
+  [0x01C7] get_array_el                ; stack -2 +1
+  [0x01C8] put_loc8                 11    ; stack -1 +0
+  [0x01CA] get_loc_check            7    ; stack -0 +1
+  [0x01CD] get_loc_check            10    ; stack -0 +1
+  [0x01D0] get_array_el                ; stack -2 +1
+  [0x01D1] if_false                 -> 0x03B4    ; stack -1 +0
+  [0x01D6] set_loc_uninitialized    12    ; stack -0 +0
+  [0x01D9] get_loc_check            7    ; stack -0 +1
+  [0x01DC] get_loc_check            10    ; stack -0 +1
+  [0x01DF] get_array_el                ; stack -2 +1
+  [0x01E0] put_loc8                 12    ; stack -1 +0
+  [0x01E2] get_var_ref_check        1    ; stack -0 +1
+  [0x01E5] get_loc_check            12    ; stack -0 +1
+  [0x01E8] call1                       ; stack -1 +1
+  [0x01E9] if_false                 -> 0x02D6    ; stack -1 +0
+  [0x01EE] get_var_ref_check        1    ; stack -0 +1
+  [0x01F1] get_loc_check            11    ; stack -0 +1
+  [0x01F4] call1                       ; stack -1 +1
+  [0x01F5] if_false                 -> 0x02D6    ; stack -1 +0
+  [0x01FA] set_loc_uninitialized    13    ; stack -0 +0
+  [0x01FD] get_var                  Object    ; stack -0 +1
+  [0x0202] get_field2               getOwnPropertyNames    ; stack -1 +2
+  [0x0207] get_loc_check            11    ; stack -0 +1
+  [0x020A] call_method              nargs=1    ; stack -2 +1
+  [0x020D] for_of_start                ; stack -1 +3
+  [0x020E] goto8                    -> 0x0251    ; stack -0 +0
+  [0x0210] put_loc8                 13    ; stack -1 +0
+  [0x0212] get_loc_check            11    ; stack -0 +1
+  [0x0215] get_loc_check            13    ; stack -0 +1
+  [0x0218] get_array_el                ; stack -2 +1
+  [0x0219] typeof_is_function          ; stack -1 +1
+  [0x021A] if_false8                -> 0x0251    ; stack -1 +0
+  [0x021C] get_var                  console    ; stack -0 +1
+  [0x0221] get_field2               log    ; stack -1 +2
+  [0x0226] push_atom_value          [hotreload][quickjs] will patch export:    ; stack -0 +1
+  [0x022B] get_field2               concat    ; stack -1 +2
+  [0x0230] get_loc_check            10    ; stack -0 +1
+  [0x0233] push_atom_value          , static function filed:    ; stack -0 +1
+  [0x0238] get_loc_check            13    ; stack -0 +1
+  [0x023B] call_method              nargs=3    ; stack -2 +1
+  [0x023E] call_method              nargs=1    ; stack -2 +1
+  [0x0241] drop                        ; stack -1 +0
+  [0x0242] get_loc_check            12    ; stack -0 +1
+  [0x0245] get_loc_check            13    ; stack -0 +1
+  [0x0248] to_propkey2                 ; stack -2 +2
+  [0x0249] get_loc_check            11    ; stack -0 +1
+  [0x024C] get_loc_check            13    ; stack -0 +1
+  [0x024F] get_array_el                ; stack -2 +1
+  [0x0250] put_array_el                ; stack -3 +0
+  [0x0251] for_of_next              0    ; stack -3 +5
+  [0x0253] if_false8                -> 0x0210    ; stack -1 +0
+  [0x0255] drop                        ; stack -1 +0
+  [0x0256] iterator_close              ; stack -3 +0
+  [0x0257] set_loc_uninitialized    14    ; stack -0 +0
+  [0x025A] get_var                  Object    ; stack -0 +1
+  [0x025F] get_field2               getOwnPropertyNames    ; stack -1 +2
+  [0x0264] get_loc_check            11    ; stack -0 +1
+  [0x0267] get_field                prototype    ; stack -1 +1
+  [0x026C] call_method              nargs=1    ; stack -2 +1
+  [0x026F] for_of_start                ; stack -1 +3
+  [0x0270] goto8                    -> 0x02CD    ; stack -0 +0
+  [0x0272] put_loc8                 14    ; stack -1 +0
+  [0x0274] get_loc_check            14    ; stack -0 +1
+  [0x0277] push_atom_value          constructor    ; stack -0 +1
+  [0x027C] strict_neq                  ; stack -2 +1
+  [0x027D] if_false8                -> 0x02CD    ; stack -1 +0
+  [0x027F] get_loc_check            11    ; stack -0 +1
+  [0x0282] get_field                prototype    ; stack -1 +1
+  [0x0287] get_loc_check            14    ; stack -0 +1
+  [0x028A] get_array_el                ; stack -2 +1
+  [0x028B] typeof_is_function          ; stack -1 +1
+  [0x028C] if_false8                -> 0x02CD    ; stack -1 +0
+  [0x028E] get_var                  console    ; stack -0 +1
+  [0x0293] get_field2               log    ; stack -1 +2
+  [0x0298] push_atom_value          [hotreload][quickjs] will patch export:    ; stack -0 +1
+  [0x029D] get_field2               concat    ; stack -1 +2
+  [0x02A2] get_loc_check            10    ; stack -0 +1
+  [0x02A5] push_atom_value          , instance function filed:    ; stack -0 +1
+  [0x02AA] get_loc_check            14    ; stack -0 +1
+  [0x02AD] call_method              nargs=3    ; stack -2 +1
+  [0x02B0] call_method              nargs=1    ; stack -2 +1
+  [0x02B3] drop                        ; stack -1 +0
+  [0x02B4] get_loc_check            12    ; stack -0 +1
+  [0x02B7] get_field                prototype    ; stack -1 +1
+  [0x02BC] get_loc_check            14    ; stack -0 +1
+  [0x02BF] to_propkey2                 ; stack -2 +2
+  [0x02C0] get_loc_check            11    ; stack -0 +1
+  [0x02C3] get_field                prototype    ; stack -1 +1
+  [0x02C8] get_loc_check            14    ; stack -0 +1
+  [0x02CB] get_array_el                ; stack -2 +1
+  [0x02CC] put_array_el                ; stack -3 +0
+  [0x02CD] for_of_next              0    ; stack -3 +5
+  [0x02CF] if_false8                -> 0x0272    ; stack -1 +0
+  [0x02D1] drop                        ; stack -1 +0
+  [0x02D2] iterator_close              ; stack -3 +0
+  [0x02D3] goto16                   -> 0x03E1    ; stack -0 +0
+  [0x02D6] get_loc_check            12    ; stack -0 +1
+  [0x02D9] typeof_is_function          ; stack -1 +1
+  [0x02DA] if_false                 -> 0x03E1    ; stack -1 +0
+  [0x02DF] get_loc_check            11    ; stack -0 +1
+  [0x02E2] typeof_is_function          ; stack -1 +1
+  [0x02E3] if_false                 -> 0x03E1    ; stack -1 +0
+  [0x02E8] catch                    -> 0x0350    ; stack -0 +1
+  [0x02ED] get_var                  console    ; stack -0 +1
+  [0x02F2] get_field2               log    ; stack -1 +2
+  [0x02F7] push_atom_value          [hotreload][quickjs]     ; stack -0 +1
+  [0x02FC] get_field2               concat    ; stack -1 +2
+  [0x0301] get_loc_check            12    ; stack -0 +1
+  [0x0304] get_field2               toString    ; stack -1 +2
+  [0x0309] call_method              nargs=0    ; stack -2 +1
+  [0x030C] push_atom_value               ; stack -0 +1
+  [0x0311] get_loc_check            11    ; stack -0 +1
+  [0x0314] get_field2               toString    ; stack -1 +2
+  [0x0319] call_method              nargs=0    ; stack -2 +1
+  [0x031C] call_method              nargs=3    ; stack -2 +1
+  [0x031F] call_method              nargs=1    ; stack -2 +1
+  [0x0322] drop                        ; stack -1 +0
+  [0x0323] get_var                  console    ; stack -0 +1
+  [0x0328] get_field2               log    ; stack -1 +2
+  [0x032D] push_atom_value          [hotreload][quickjs] will patch export function:    ; stack -0 +1
+  [0x0332] get_field2               concat    ; stack -1 +2
+  [0x0337] get_loc_check            10    ; stack -0 +1
+  [0x033A] call_method              nargs=1    ; stack -2 +1
+  [0x033D] call_method              nargs=1    ; stack -2 +1
+  [0x0340] drop                        ; stack -1 +0
+  [0x0341] get_loc_check            7    ; stack -0 +1
+  [0x0344] get_loc_check            10    ; stack -0 +1
+  [0x0347] to_propkey2                 ; stack -2 +2
+  [0x0348] get_loc_check            11    ; stack -0 +1
+  [0x034B] put_array_el                ; stack -3 +0
+  [0x034C] drop                        ; stack -1 +0
+  [0x034D] goto16                   -> 0x03E1    ; stack -0 +0
+  [0x0350] put_loc8                 15    ; stack -1 +0
+  [0x0352] catch                    -> 0x03B3    ; stack -0 +1
+  [0x0357] get_var                  console    ; stack -0 +1
+  [0x035C] get_field2               error    ; stack -1 +2
+  [0x0361] push_atom_value          [hotreload][quickjs] fail for:     ; stack -0 +1
+  [0x0366] get_field2               concat    ; stack -1 +2
+  [0x036B] get_loc8                 15    ; stack -0 +1
+  [0x036D] call_method              nargs=1    ; stack -2 +1
+  [0x0370] call_method              nargs=1    ; stack -2 +1
+  [0x0373] drop                        ; stack -1 +0
+  [0x0374] get_var                  CSharp    ; stack -0 +1
+  [0x0379] get_field                Assets    ; stack -1 +1
+  [0x037E] get_field                Scripts    ; stack -1 +1
+  [0x0383] get_field                UI    ; stack -1 +1
+  [0x0388] get_field                CMessageBoxHelper    ; stack -1 +1
+  [0x038D] get_field                instance    ; stack -1 +1
+  [0x0392] get_field2               OpenTips    ; stack -1 +2
+  [0x0397] push_atom_value          export function     ; stack -0 +1
+  [0x039C] get_field2               concat    ; stack -1 +2
+  [0x03A1] get_loc_check            10    ; stack -0 +1
+  [0x03A4] push_atom_value           ä¸èƒ½çƒ­æ›´    ; stack -0 +1
+  [0x03A9] call_method              nargs=2    ; stack -2 +1
+  [0x03AC] call_method              nargs=1    ; stack -2 +1
+  [0x03AF] drop                        ; stack -1 +0
+  [0x03B0] drop                        ; stack -1 +0
+  [0x03B1] goto8                    -> 0x03E1    ; stack -0 +0
+  [0x03B3] throw                       ; stack -1 +0
+  [0x03B4] get_var                  console    ; stack -0 +1
+  [0x03B9] get_field2               log    ; stack -1 +2
+  [0x03BE] push_atom_value          [hotreload][quickjs] will patch export:    ; stack -0 +1
+  [0x03C3] get_field2               concat    ; stack -1 +2
+  [0x03C8] get_loc_check            10    ; stack -0 +1
+  [0x03CB] call_method              nargs=1    ; stack -2 +1
+  [0x03CE] call_method              nargs=1    ; stack -2 +1
+  [0x03D1] drop                        ; stack -1 +0
+  [0x03D2] get_loc_check            7    ; stack -0 +1
+  [0x03D5] get_loc_check            10    ; stack -0 +1
+  [0x03D8] to_propkey2                 ; stack -2 +2
+  [0x03D9] get_loc_check            9    ; stack -0 +1
+  [0x03DC] get_loc_check            10    ; stack -0 +1
+  [0x03DF] get_array_el                ; stack -2 +1
+  [0x03E0] put_array_el                ; stack -3 +0
+  [0x03E1] for_of_next              0    ; stack -3 +5
+  [0x03E3] if_false                 -> 0x01BC    ; stack -1 +0
+  [0x03E8] drop                        ; stack -1 +0
+  [0x03E9] iterator_close              ; stack -3 +0
+  [0x03EA] get_var_ref_check        2    ; stack -0 +1
+  [0x03ED] get_field2               DeleteHotLoadFile    ; stack -1 +2
+  [0x03F2] get_arg0                    ; stack -0 +1
+  [0x03F3] call_method              nargs=1    ; stack -2 +1
+  [0x03F6] drop                        ; stack -1 +0
+  [0x03F7] undefined                   ; stack -0 +1
+  [0x03F8] return_async                ; stack -1 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=4  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=91  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] debugFilePath        scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] onFileChanged        var_idx=4 kind=0 local 
+  ; ----- Bytecode (4 bytes) -----
+  [0x0000] get_var_ref0                ; stack -0 +1
+  [0x0001] get_arg0                    ; stack -0 +1
+  [0x0002] call1                       ; stack -1 +1
+  [0x0003] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=0  vars=5  defined_args=0  stack_size=5
+  ;   closure_vars=0  cpool=3  bytecode_len=272  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=19  pc2line_len=20
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] bootGo               scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] dynLoader            scope=1 next=0 kind=0 const lexical captured
+  ;   [ 2] watchDir             scope=1 next=1 kind=0 const lexical captured
+  ;   [ 3] isClass              scope=1 next=2 kind=0 const lexical captured
+  ;   [ 4] onFileChanged        scope=0 next=-1 kind=0 captured
+  ; ----- Constant Pool (3 entries) -----
+  ;   c[4] _function_2
+  ;   c[5] _function_3
+  ;   c[6] _function_4
+  ; ----- Bytecode (272 bytes) -----
+  [0x0000] fclosure8                c[5]    ; stack -0 +1
+  [0x0002] put_loc8                 4    ; stack -1 +0
+  [0x0004] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0007] set_loc_uninitialized    2    ; stack -0 +0
+  [0x000A] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000D] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0010] get_var                  CSharp    ; stack -0 +1
+  [0x0015] get_field                com    ; stack -1 +1
+  [0x001A] get_field                tencent    ; stack -1 +1
+  [0x001F] get_field                pandora    ; stack -1 +1
+  [0x0024] get_field                JsEnvManager    ; stack -1 +1
+  [0x0029] get_field                JsBackendType    ; stack -1 +1
+  [0x002E] get_var                  CSharp    ; stack -0 +1
+  [0x0033] get_field                Puerts    ; stack -1 +1
+  [0x0038] get_field                BackendType    ; stack -1 +1
+  [0x003D] get_field                QuickJS    ; stack -1 +1
+  [0x0042] strict_neq                  ; stack -2 +1
+  [0x0043] if_false8                -> 0x0046    ; stack -1 +0
+  [0x0045] return_undef                ; stack -0 +0
+  [0x0046] get_var                  CSharp    ; stack -0 +1
+  [0x004B] get_field                PuertsExt    ; stack -1 +1
+  [0x0050] get_field                CPuertsOnTheFlyLoader    ; stack -1 +1
+  [0x0055] lnot                        ; stack -1 +1
+  [0x0056] if_false8                -> 0x0059    ; stack -1 +0
+  [0x0058] return_undef                ; stack -0 +0
+  [0x0059] get_var                  U    ; stack -0 +1
+  [0x005E] get_field                GameObject    ; stack -1 +1
+  [0x0063] get_field2               Find    ; stack -1 +2
+  [0x0068] push_atom_value          BootObj    ; stack -0 +1
+  [0x006D] call_method              nargs=1    ; stack -2 +1
+  [0x0070] put_loc0                    ; stack -1 +0
+  [0x0071] get_loc_check            0    ; stack -0 +1
+  [0x0074] get_field2               GetComponent    ; stack -1 +2
+  [0x0079] get_var                  puerts    ; stack -0 +1
+  [0x007E] get_field2               $typeof    ; stack -1 +2
+  [0x0083] get_var                  CSharp    ; stack -0 +1
+  [0x0088] get_field                PuertsExt    ; stack -1 +1
+  [0x008D] get_field                CPuertsOnTheFlyLoader    ; stack -1 +1
+  [0x0092] call_method              nargs=1    ; stack -2 +1
+  [0x0095] call_method              nargs=1    ; stack -2 +1
+  [0x0098] dup                         ; stack -1 +2
+  [0x0099] is_undefined_or_null        ; stack -1 +1
+  [0x009A] if_false8                -> 0x00C4    ; stack -1 +0
+  [0x009C] drop                        ; stack -1 +0
+  [0x009D] get_loc_check            0    ; stack -0 +1
+  [0x00A0] get_field2               AddComponent    ; stack -1 +2
+  [0x00A5] get_var                  puerts    ; stack -0 +1
+  [0x00AA] get_field2               $typeof    ; stack -1 +2
+  [0x00AF] get_var                  CSharp    ; stack -0 +1
+  [0x00B4] get_field                PuertsExt    ; stack -1 +1
+  [0x00B9] get_field                CPuertsOnTheFlyLoader    ; stack -1 +1
+  [0x00BE] call_method              nargs=1    ; stack -2 +1
+  [0x00C1] call_method              nargs=1    ; stack -2 +1
+  [0x00C4] put_loc1                    ; stack -1 +0
+  [0x00C5] push_atom_value          RawAssets/AOV/Common/JS    ; stack -0 +1
+  [0x00CA] put_loc2                    ; stack -1 +0
+  [0x00CB] get_var                  console    ; stack -0 +1
+  [0x00D0] get_field2               log    ; stack -1 +2
+  [0x00D5] push_atom_value          [hotreload][quickjs] watch dir:    ; stack -0 +1
+  [0x00DA] get_loc_check            2    ; stack -0 +1
+  [0x00DD] call_method              nargs=2    ; stack -2 +1
+  [0x00E0] drop                        ; stack -1 +0
+  [0x00E1] fclosure8                c[4]    ; stack -0 +1
+  [0x00E3] set_name                 isClass    ; stack -1 +1
+  [0x00E8] put_loc3                    ; stack -1 +0
+  [0x00E9] get_var                  console    ; stack -0 +1
+  [0x00EE] get_field2               log    ; stack -1 +2
+  [0x00F3] push_atom_value          [hotreload][quickjs] start watch:-----    ; stack -0 +1
+  [0x00F8] get_loc_check            2    ; stack -0 +1
+  [0x00FB] call_method              nargs=2    ; stack -2 +1
+  [0x00FE] drop                        ; stack -1 +0
+  [0x00FF] get_loc_check            1    ; stack -0 +1
+  [0x0102] get_field2               StartWatch    ; stack -1 +2
+  [0x0107] get_loc_check            2    ; stack -0 +1
+  [0x010A] fclosure8                c[6]    ; stack -0 +1
+  [0x010C] call_method              nargs=2    ; stack -2 +1
+  [0x010F] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=3
+  ;   closure_vars=2  cpool=0  bytecode_len=10  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=197  pc2line_len=1
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] stacktrace           scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] translateStacktrace  var_idx=1 kind=0 local const
+  ;   [ 1] pathMapping          var_idx=2 kind=0 local const
+  ; ----- Bytecode (10 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] get_arg0                    ; stack -0 +1
+  [0x0004] get_var_ref_check        1    ; stack -0 +1
+  [0x0007] tail_call                nargs=2    ; stack -1 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=0  vars=5  defined_args=0  stack_size=8
+  ;   closure_vars=0  cpool=9  bytecode_len=449  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=181  pc2line_len=25
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] tsProjPath           scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] translateStacktrace  scope=2 next=0 kind=0 const lexical captured
+  ;   [ 2] pathMapping          scope=2 next=1 kind=0 const lexical captured
+  ;   [ 3] sourcemapDir         scope=2 next=2 kind=0 const lexical 
+  ;   [ 4] e                    scope=5 next=0 kind=3 
+  ; ----- Constant Pool (9 entries) -----
+  ;   c[7] "^InGamePath:JS(.*?)___hotload.mjs$"
+  ;   c[8] "\x00\x02\x00p\x00\x00\x00\b\x06\x00\x00\x00\x04\x07õÿÿÿ\x0b\x00\x05\x01I\x00\x01n\x00\x01G\x00\x01a\x00\x01m\x00\x01e\x00\x01P\x00\x01a\x00\x01t\x00\x01h\x00\x01:\x00\x01J\x00\x01S\x00\x0b\x01\b\x06\x00\x00\x00\x03\x07õÿÿÿ\f\x01\x01_\x00\x01_\x00\x01_\x00\x01h\x00\x01o\x00\x01t\x00\x01l\x00\x01o\x00\x01a\x00\x01d\x00\x03\x01m\x00\x01j\x00\x01s\x00\x06\f\x00\n"
+  ;   c[9] "^InGamePath:JS\\/(.*)$"
+  ;   c[10] "\x00\x02\x00S\x00\x00\x00\b\x06\x00\x00\x00\x04\x07õÿÿÿ\x0b\x00\x05\x01I\x00\x01n\x00\x01G\x00\x01a\x00\x01m\x00\x01e\x00\x01P\x00\x01a\x00\x01t\x00\x01h\x00\x01:\x00\x01J\x00\x01S\x00\x01/\x00\x0b\x01\x1c\x02\x00\x00\x00\x00\x00\x00\x00ÿÿÿ\x01\x00\x00\x00\x03\n\f\x01\x06\f\x00\n"
+  ;   c[11] "^gameframework$"
+  ;   c[12] "\x00\x01\x009\x00\x00\x00\b\x06\x00\x00\x00\x04\x07õÿÿÿ\x0b\x00\x05\x01g\x00\x01a\x00\x01m\x00\x01e\x00\x01f\x00\x01r\x00\x01a\x00\x01m\x00\x01e\x00\x01w\x00\x01o\x00\x01r\x00\x01k\x00\x06\f\x00\n"
+  ;   c[13] "^webpack:\\/\\/@tencent\\/pixide-puerts-framework\\/src"
+  ;   c[14] "\x00\x01\x00›\x00\x00\x00\b\x06\x00\x00\x00\x04\x07õÿÿÿ\x0b\x00\x05\x01w\x00\x01e\x00\x01b\x00\x01p\x00\x01a\x00\x01c\x00\x01k\x00\x01:\x00\x01/\x00\x01/\x00\x01@\x00\x01t\x00\x01e\x00\x01n\x00\x01c\x00\x01e\x00\x01n\x00\x01t\x00\x01/\x00\x01p\x00\x01i\x00\x01x\x00\x01i\x00\x01d\x00\x01e\x00\x01-\x00\x01p\x00\x01u\x00\x01e\x00\x01r\x00\x01t\x00\x01s\x00\x01-\x00\x01f\x00\x01r\x00\x01a\x00\x01m\x00\x01e\x00\x01w\x00\x01o\x00\x01r\x00\x01k\x00\x01/\x00\x01s\x00\x01r\x00\x01c\x00\f\x00\n"
+  ;   c[15] _function_6
+  ; ----- Bytecode (449 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var                  global    ; stack -0 +1
+  [0x0008] get_field                CSharp    ; stack -1 +1
+  [0x000D] get_field                System    ; stack -1 +1
+  [0x0012] get_field                IO    ; stack -1 +1
+  [0x0017] get_field                Path    ; stack -1 +1
+  [0x001C] get_field2               GetFullPath    ; stack -1 +2
+  [0x0021] push_empty_string           ; stack -0 +1
+  [0x0022] get_field2               concat    ; stack -1 +2
+  [0x0027] get_var                  global    ; stack -0 +1
+  [0x002C] get_field                CSharp    ; stack -1 +1
+  [0x0031] get_field                UnityEngine    ; stack -1 +1
+  [0x0036] get_field                Application    ; stack -1 +1
+  [0x003B] get_field                dataPath    ; stack -1 +1
+  [0x0040] push_atom_value          /../../TsScripts    ; stack -0 +1
+  [0x0045] call_method              nargs=2    ; stack -2 +1
+  [0x0048] call_method              nargs=1    ; stack -2 +1
+  [0x004B] get_field2               replaceAll    ; stack -1 +2
+  [0x0050] push_atom_value          \    ; stack -0 +1
+  [0x0055] push_atom_value          /    ; stack -0 +1
+  [0x005A] call_method              nargs=2    ; stack -2 +1
+  [0x005D] put_loc0                    ; stack -1 +0
+  [0x005E] get_var                  console    ; stack -0 +1
+  [0x0063] get_field2               log    ; stack -1 +2
+  [0x0068] push_atom_value          tsProjPath:    ; stack -0 +1
+  [0x006D] get_loc_check            0    ; stack -0 +1
+  [0x0070] call_method              nargs=2    ; stack -2 +1
+  [0x0073] drop                        ; stack -1 +0
+  [0x0074] catch                    -> 0x01A2    ; stack -0 +1
+  [0x0079] set_loc_uninitialized    3    ; stack -0 +0
+  [0x007C] set_loc_uninitialized    2    ; stack -0 +0
+  [0x007F] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0082] get_var                  N    ; stack -0 +1
+  [0x0087] get_field2               importSync    ; stack -1 +2
+  [0x008C] push_atom_value          InGamePath:JS/GameScripts/Util/CheatCommand/sourcemapper.js    ; stack -0 +1
+  [0x0091] call_method              nargs=1    ; stack -2 +1
+  [0x0094] get_field                default    ; stack -1 +1
+  [0x0099] put_loc1                    ; stack -1 +0
+  [0x009A] array_from               nargs=0    ; stack -0 +1
+  [0x009D] put_loc2                    ; stack -1 +0
+  [0x009E] get_var                  global    ; stack -0 +1
+  [0x00A3] get_field                CSharp    ; stack -1 +1
+  [0x00A8] get_field                JSInGameLoader    ; stack -1 +1
+  [0x00AD] get_field                EDITOR_DEBUG_SRC_PATH    ; stack -1 +1
+  [0x00B2] get_field2               replaceAll    ; stack -1 +2
+  [0x00B7] push_atom_value          \    ; stack -0 +1
+  [0x00BC] push_atom_value          /    ; stack -0 +1
+  [0x00C1] call_method              nargs=2    ; stack -2 +1
+  [0x00C4] put_loc3                    ; stack -1 +0
+  [0x00C5] get_var                  CSharp    ; stack -0 +1
+  [0x00CA] get_field                com    ; stack -1 +1
+  [0x00CF] get_field                tencent    ; stack -1 +1
+  [0x00D4] get_field                pandora    ; stack -1 +1
+  [0x00D9] get_field                JsEnvManager    ; stack -1 +1
+  [0x00DE] get_field                JsBackendType    ; stack -1 +1
+  [0x00E3] get_var                  CSharp    ; stack -0 +1
+  [0x00E8] get_field                Puerts    ; stack -1 +1
+  [0x00ED] get_field                BackendType    ; stack -1 +1
+  [0x00F2] get_field                QuickJS    ; stack -1 +1
+  [0x00F7] strict_eq                   ; stack -2 +1
+  [0x00F8] if_false8                -> 0x011F    ; stack -1 +0
+  [0x00FA] get_loc_check            2    ; stack -0 +1
+  [0x00FD] get_field2               push    ; stack -1 +2
+  [0x0102] push_const8              c[7]    ; stack -0 +1
+  [0x0104] push_const8              c[8]    ; stack -0 +1
+  [0x0106] regexp                      ; stack -2 +1
+  [0x0107] push_empty_string           ; stack -0 +1
+  [0x0108] get_field2               concat    ; stack -1 +2
+  [0x010D] get_loc_check            3    ; stack -0 +1
+  [0x0110] push_atom_value          $1.mjs.map    ; stack -0 +1
+  [0x0115] call_method              nargs=2    ; stack -2 +1
+  [0x0118] array_from               nargs=2    ; stack -0 +1
+  [0x011B] call_method              nargs=1    ; stack -2 +1
+  [0x011E] drop                        ; stack -1 +0
+  [0x011F] get_loc_check            2    ; stack -0 +1
+  [0x0122] get_field2               push    ; stack -1 +2
+  [0x0127] push_const8              c[9]    ; stack -0 +1
+  [0x0129] push_const8              c[10]    ; stack -0 +1
+  [0x012B] regexp                      ; stack -2 +1
+  [0x012C] push_empty_string           ; stack -0 +1
+  [0x012D] get_field2               concat    ; stack -1 +2
+  [0x0132] get_loc_check            3    ; stack -0 +1
+  [0x0135] push_atom_value          /$1.map    ; stack -0 +1
+  [0x013A] call_method              nargs=2    ; stack -2 +1
+  [0x013D] array_from               nargs=2    ; stack -0 +1
+  [0x0140] call_method              nargs=1    ; stack -2 +1
+  [0x0143] drop                        ; stack -1 +0
+  [0x0144] get_loc_check            2    ; stack -0 +1
+  [0x0147] get_field2               push    ; stack -1 +2
+  [0x014C] push_const8              c[11]    ; stack -0 +1
+  [0x014E] push_const8              c[12]    ; stack -0 +1
+  [0x0150] regexp                      ; stack -2 +1
+  [0x0151] push_empty_string           ; stack -0 +1
+  [0x0152] get_field2               concat    ; stack -1 +2
+  [0x0157] get_loc_check            3    ; stack -0 +1
+  [0x015A] push_atom_value          /gameframework.js.map    ; stack -0 +1
+  [0x015F] call_method              nargs=2    ; stack -2 +1
+  [0x0162] array_from               nargs=2    ; stack -0 +1
+  [0x0165] call_method              nargs=1    ; stack -2 +1
+  [0x0168] drop                        ; stack -1 +0
+  [0x0169] get_loc_check            2    ; stack -0 +1
+  [0x016C] get_field2               push    ; stack -1 +2
+  [0x0171] push_const8              c[13]    ; stack -0 +1
+  [0x0173] push_const8              c[14]    ; stack -0 +1
+  [0x0175] regexp                      ; stack -2 +1
+  [0x0176] push_empty_string           ; stack -0 +1
+  [0x0177] get_field2               concat    ; stack -1 +2
+  [0x017C] get_loc_check            0    ; stack -0 +1
+  [0x017F] push_atom_value          /packages/GameFrameWork/src    ; stack -0 +1
+  [0x0184] call_method              nargs=2    ; stack -2 +1
+  [0x0187] array_from               nargs=2    ; stack -0 +1
+  [0x018A] call_method              nargs=1    ; stack -2 +1
+  [0x018D] drop                        ; stack -1 +0
+  [0x018E] get_var                  N    ; stack -0 +1
+  [0x0193] fclosure8                c[15]    ; stack -0 +1
+  [0x0195] put_field                translateStacktrace    ; stack -2 +0
+  [0x019A] close_loc                2    ; stack -0 +0
+  [0x019D] close_loc                1    ; stack -0 +0
+  [0x01A0] drop                        ; stack -1 +0
+  [0x01A1] return_undef                ; stack -0 +0
+  [0x01A2] put_loc8                 4    ; stack -1 +0
+  [0x01A4] catch                    -> 0x01C0    ; stack -0 +1
+  [0x01A9] get_var                  console    ; stack -0 +1
+  [0x01AE] get_field2               log    ; stack -1 +2
+  [0x01B3] push_atom_value          SetupSourcemapStackTranslate Fail:    ; stack -0 +1
+  [0x01B8] get_loc8                 4    ; stack -0 +1
+  [0x01BA] call_method              nargs=2    ; stack -2 +1
+  [0x01BD] drop                        ; stack -1 +0
+  [0x01BE] drop                        ; stack -1 +0
+  [0x01BF] return_undef                ; stack -0 +0
+  [0x01C0] throw                       ; stack -1 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=15  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=205  pc2line_len=1
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (15 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function <eval> =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=3  cpool=4  bytecode_len=61  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=22
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] Debug                scope=2 next=-1 kind=0 const lexical captured
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] EventHandler         var_idx=0 kind=0 const
+  ;   [ 1] CachableBinder       var_idx=1 kind=0 const
+  ;   [ 2] Debug                var_idx=0 kind=0 local 
+  ; ----- Constant Pool (4 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_5
+  ;   c[2] _function_7
+  ;   c[3] _function_8
+  ; ----- Bytecode (61 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] undefined                   ; stack -0 +1
+  [0x0008] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000B] push_const8              c[3]    ; stack -0 +1
+  [0x000D] define_class             Debug 0    ; stack -2 +2
+  [0x0013] swap                        ; stack -2 +2
+  [0x0014] fclosure8                c[0]    ; stack -0 +1
+  [0x0016] define_method            Setup 0    ; stack -2 +1
+  [0x001C] swap                        ; stack -2 +2
+  [0x001D] swap                        ; stack -2 +2
+  [0x001E] fclosure8                c[1]    ; stack -0 +1
+  [0x0020] define_method            StartQuickJSHotReload 0    ; stack -2 +1
+  [0x0026] swap                        ; stack -2 +2
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] fclosure8                c[2]    ; stack -0 +1
+  [0x002A] define_method            SetupSourcemapStackTranslate 0    ; stack -2 +1
+  [0x0030] swap                        ; stack -2 +2
+  [0x0031] undefined                   ; stack -0 +1
+  [0x0032] put_loc1                    ; stack -1 +0
+  [0x0033] drop                        ; stack -1 +0
+  [0x0034] set_loc0                    ; stack -1 +1
+  [0x0035] close_loc                1    ; stack -0 +0
+  [0x0038] close_loc                0    ; stack -0 +0
+  [0x003B] put_var_ref2                ; stack -1 +0
+  [0x003C] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+

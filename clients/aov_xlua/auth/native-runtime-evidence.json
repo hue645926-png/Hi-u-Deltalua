@@ -1,0 +1,49 @@
+{
+  "build": "1.64.1.1810130",
+  "native_sha256": "02924578304c18e61fd84f0365a87e8f3b6fc628b1bf6da90dcece366b37cd9c",
+  "regions": [
+    {
+      "name": "virtual_static_load_dispatch",
+      "rva_start": "0x3a261f0",
+      "rva_end_exclusive": "0x3a26218",
+      "sha256": "0023024929d1b360e175df11df95a4a8752bb256c77a75f2d41eefeb25ca64e0"
+    },
+    {
+      "name": "virtual_static_store_dispatch",
+      "rva_start": "0x3a25e54",
+      "rva_end_exclusive": "0x3a25e7c",
+      "sha256": "791cfb26177871be7c45caace1757b2cbfa035041982149bbde77794892243b1"
+    },
+    {
+      "name": "virtual_static_load_storage",
+      "rva_start": "0x3a2803c",
+      "rva_end_exclusive": "0x3a28098",
+      "sha256": "fe17263fe6f08b34e056093fb5a1d54778957c1c364ca7029c2e851e043f5291"
+    },
+    {
+      "name": "virtual_static_store_storage",
+      "rva_start": "0x3a27e20",
+      "rva_end_exclusive": "0x3a27eb8",
+      "sha256": "c21b11b1c1de76722d41d5f22e64aabebbb598fdb9660d84f0ec05c18602fa52"
+    },
+    {
+      "name": "static_types_setter",
+      "rva_start": "0x3a2000c",
+      "rva_end_exclusive": "0x3a20088",
+      "sha256": "6122d729a609d3f2e589a9c18c5413ab51a65ab46a02b30a3c34796fb6065d24"
+    },
+    {
+      "name": "virtual_static_parser",
+      "rva_start": "0x3a313c0",
+      "rva_end_exclusive": "0x3a314f8",
+      "sha256": "4110b6447fd84bd9bb62c45ad8110b03daa879abba6437fbbf2d3dea391d0935"
+    }
+  ],
+  "observed": [
+    "Negative static field operands are complemented (~operand) to obtain a virtual slot index.",
+    "The loader reads each static-field type ID followed by its cctor VM index.",
+    "A negative cctor index skips initialization execution.",
+    "Generated AOV transport uses one Object[] virtual static slot; no native object crosses XLua."
+  ],
+  "device_runtime_executed": false
+}

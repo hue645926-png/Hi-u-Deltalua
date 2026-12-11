@@ -1,0 +1,9 @@
+03a20ba0 ldr      w21, [x19]
+03a20ba4 cmp      w21, #0xb3
+03a20ba8 b.hi     #0x3a287a8
+03a20bac adrp     x10, #0xb12d000
+03a20bb0 add      x10, x10, #0xf90
+03a20bb4 adr      x8, #0x3a20b84
+03a20bb8 ldrh     w9, [x10, x21, lsl #1]
+03a20bbc add      x8, x8, x9, lsl #2
+03a20bc0 br       x8

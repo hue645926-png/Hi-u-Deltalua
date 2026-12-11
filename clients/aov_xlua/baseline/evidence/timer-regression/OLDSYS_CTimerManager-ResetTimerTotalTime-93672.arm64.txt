@@ -1,0 +1,13 @@
+04e19db8 stp      x20, x19, [sp, #-0x20]!
+04e19dbc stp      x29, x30, [sp, #0x10]
+04e19dc0 add      x29, sp, #0x10
+04e19dc4 mov      x19, x2
+04e19dc8 bl       #0x4e19c54
+04e19dcc cbz      x0, #0x4e19de0
+04e19dd0 ldr      w8, [x0, #0x2c]
+04e19dd4 cmp      w8, w19
+04e19dd8 b.eq     #0x4e19de0
+04e19ddc stp      w19, wzr, [x0, #0x2c]
+04e19de0 ldp      x29, x30, [sp, #0x10]
+04e19de4 ldp      x20, x19, [sp], #0x20
+04e19de8 ret      

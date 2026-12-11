@@ -1,0 +1,114 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/Common/UIEventId.mjs.qjbc
+; Size: 1010 bytes (1010 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Exports:
+;   export UIEventId;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=15  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=3  pc2line_len=1
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (15 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] return_undef                ; stack -0 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function <eval> =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=1  cpool=1  bytecode_len=236  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=19
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] UIEventId            scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] UIEventId            var_idx=0 kind=0 local 
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[0] _function_1
+  ; ----- Bytecode (236 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] undefined                   ; stack -0 +1
+  [0x0008] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000B] push_const8              c[0]    ; stack -0 +1
+  [0x000D] define_class             UIEventId 0    ; stack -2 +2
+  [0x0013] undefined                   ; stack -0 +1
+  [0x0014] put_loc1                    ; stack -1 +0
+  [0x0015] drop                        ; stack -1 +0
+  [0x0016] set_loc0                    ; stack -1 +1
+  [0x0017] close_loc                1    ; stack -0 +0
+  [0x001A] put_var_ref0                ; stack -1 +0
+  [0x001B] get_var_ref_check        0    ; stack -0 +1
+  [0x001E] push_atom_value          DimensionRewardPopEvent    ; stack -0 +1
+  [0x0023] put_field                DimensionRewardPopEvent    ; stack -2 +0
+  [0x0028] get_var_ref_check        0    ; stack -0 +1
+  [0x002B] push_atom_value          SocialActivity_OpenCrazyFridayBet    ; stack -0 +1
+  [0x0030] put_field                SocialActivity_OpenCrazyFridayBet    ; stack -2 +0
+  [0x0035] get_var_ref_check        0    ; stack -0 +1
+  [0x0038] push_atom_value          SocialActivity_CloseCrazyFridayBet    ; stack -0 +1
+  [0x003D] put_field                SocialActivity_CloseCrazyFridayBet    ; stack -2 +0
+  [0x0042] get_var_ref_check        0    ; stack -0 +1
+  [0x0045] push_atom_value          SocialActivity_HideCrazyFridayBet    ; stack -0 +1
+  [0x004A] put_field                SocialActivity_HideOrShowCrazyFridayBet    ; stack -2 +0
+  [0x004F] get_var_ref_check        0    ; stack -0 +1
+  [0x0052] push_atom_value          SocialActivity_OpenCrazyFridayChooseBuff    ; stack -0 +1
+  [0x0057] put_field                SocialActivity_OpenCrazyFridayChooseBuff    ; stack -2 +0
+  [0x005C] get_var_ref_check        0    ; stack -0 +1
+  [0x005F] push_atom_value          SocialActivity_CloseCrazyFridayChooseBuff    ; stack -0 +1
+  [0x0064] put_field                SocialActivity_CloseCrazyFridayChooseBuff    ; stack -2 +0
+  [0x0069] get_var_ref_check        0    ; stack -0 +1
+  [0x006C] push_atom_value          SocialActivity_HeroSelect_CrazyFridayBet_OnClick    ; stack -0 +1
+  [0x0071] put_field                SocialActivity_HeroSelect_CrazyFridayBet_OnClick    ; stack -2 +0
+  [0x0076] get_var_ref_check        0    ; stack -0 +1
+  [0x0079] push_atom_value          SocialActivity_HeroSelect_CrazyFirdayBet_FinishBet    ; stack -0 +1
+  [0x007E] put_field                SocialActivity_HeroSelect_CrazyFirdayBet_FinishBet    ; stack -2 +0
+  [0x0083] get_var_ref_check        0    ; stack -0 +1
+  [0x0086] push_atom_value          SocialActivity_StartPartLogicForWager    ; stack -0 +1
+  [0x008B] put_field                SocialActivity_StartPartLogicForWager    ; stack -2 +0
+  [0x0090] get_var_ref_check        0    ; stack -0 +1
+  [0x0093] push_atom_value          SocialActivity_StopPartLogicForWager    ; stack -0 +1
+  [0x0098] put_field                SocialActivity_StopPartLogicForWager    ; stack -2 +0
+  [0x009D] get_var_ref_check        0    ; stack -0 +1
+  [0x00A0] push_atom_value          SocialActivity_OnPartLoad    ; stack -0 +1
+  [0x00A5] put_field                SocialActivity_OnPartLoad    ; stack -2 +0
+  [0x00AA] get_var_ref_check        0    ; stack -0 +1
+  [0x00AD] push_atom_value          SocialActivity_HideSwitchArrow    ; stack -0 +1
+  [0x00B2] put_field                SocialActivity_HideSwitchArrow    ; stack -2 +0
+  [0x00B7] get_var_ref_check        0    ; stack -0 +1
+  [0x00BA] push_atom_value          SocialActivity_ShowSwitchArrow    ; stack -0 +1
+  [0x00BF] put_field                SocialActivity_ShowSwitchArrow    ; stack -2 +0
+  [0x00C4] get_var_ref_check        0    ; stack -0 +1
+  [0x00C7] push_atom_value          SocialActivity_HideContent    ; stack -0 +1
+  [0x00CC] put_field                SocialActivity_HideContent    ; stack -2 +0
+  [0x00D1] get_var_ref_check        0    ; stack -0 +1
+  [0x00D4] push_atom_value          SocialActivity_ShowContent    ; stack -0 +1
+  [0x00D9] put_field                SocialActivity_ShowContent    ; stack -2 +0
+  [0x00DE] get_var_ref_check        0    ; stack -0 +1
+  [0x00E1] push_atom_value          JurassciActivity_OnJump    ; stack -0 +1
+  [0x00E6] put_field                JurassciActivity_OnJump    ; stack -2 +0
+  [0x00EB] return_undef                ; stack -0 +0
+  ; ===== End Function #2 =====
+

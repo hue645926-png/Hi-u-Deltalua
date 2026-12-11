@@ -1,0 +1,52 @@
+# HeroSkin_4 · VM 20 · tên vai trò tổng hợp: HashUtf8
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00020
+
+.handler kind=2 type=none try=L00003:L00011 body=L00011:L00020
+L00000:
+    StackSpace     locals=3 stack=3
+L00001:
+    Newobj         E0021 argc=0  # System.Void System.Security.Cryptography.SHA256Managed::.ctor()
+L00002:
+    Stloc          0
+L00003:
+    Ldloc          0
+L00004:
+    CallExtern     E0012 argc=0  # System.Text.Encoding System.Text.Encoding::get_UTF8()
+L00005:
+    Ldarg          0
+L00006:
+    CallExtern     E0024 argc=2  # System.Byte[] System.Text.Encoding::GetBytes(System.String)
+L00007:
+    CallExtern     E0025 argc=2  # System.Byte[] System.Security.Cryptography.HashAlgorithm::ComputeHash(System.Byte[])
+L00008:
+    Stloc          1
+L00009:
+    Leave          L00020  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00010:
+    Br             L00011
+L00011:
+    Ldloc          0
+L00012:
+    Ldnull         0
+L00013:
+    Ceq            0
+L00014:
+    Stloc          2
+L00015:
+    Ldloc          2
+L00016:
+    Brtrue         L00019
+L00017:
+    Ldloc          0
+L00018:
+    CallExtern     E0026 argc=1  # System.Void System.IDisposable::Dispose()
+L00019:
+    Endfinally     -1
+L00020:
+    Ldloc          1
+L00021:
+    Ret            1
+L00022:
+.end

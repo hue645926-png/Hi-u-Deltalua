@@ -1,0 +1,7 @@
+04e19d9c stp      x29, x30, [sp, #-0x10]!
+04e19da0 mov      x29, sp
+04e19da4 bl       #0x4e19c54
+04e19da8 cbz      x0, #0x4e19db0
+04e19dac str      wzr, [x0, #0x30]
+04e19db0 ldp      x29, x30, [sp], #0x10
+04e19db4 ret      

@@ -1,0 +1,31 @@
+# HeroSkin_4 · VM 24 · tên vai trò tổng hợp: ClearPreferenceLock
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00024
+
+L00000:
+    StackSpace     locals=0 stack=8
+L00001:
+    Ldstr          S00047  # "d53518bc51364697170ba8a938dbbbd35b816c5883c7616c83d42c0f498db53e990e58ca7b732ea96d57912b" · XOR giải ra: "사용자구성엔진.수동명령우선권."
+L00002:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00003:
+    Ldarg          0
+L00004:
+    CallExtern     E0023 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00005:
+    CallExtern     E0085 argc=1  # System.Void UnityEngine.PlayerPrefs::DeleteKey(System.String)
+L00006:
+    Ldstr          S00048  # "d53518bc51364697170ba8a938dbbbd35b816c5883c7616c83d42c0f498db53e990e5fe37f751e896d518f2b" · XOR giải ra: "사용자구성엔진.수동명령보관값."
+L00007:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00008:
+    Ldarg          0
+L00009:
+    CallExtern     E0023 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00010:
+    CallExtern     E0085 argc=1  # System.Void UnityEngine.PlayerPrefs::DeleteKey(System.String)
+L00011:
+    Ret            0
+L00012:
+.end

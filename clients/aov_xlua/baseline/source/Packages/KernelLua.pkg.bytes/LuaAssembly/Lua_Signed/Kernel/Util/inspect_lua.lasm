@@ -1,0 +1,1572 @@
+.version	5.3
+
+.format	0
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.integer_format	8
+.float_format	8
+.endianness	LITTLE
+
+.op	0	loadnil
+.op	1	loadbool
+.op	2	tforcall
+.op	3	gettabup
+.op	4	call
+.op	5	getupval
+.op	6	setupval
+.op	7	settable
+.op	8	tforloop
+.op	9	setlist
+.op	10	newtable
+.op	11	return
+.op	12	closure
+.op	13	loadkx
+.op	14	loadk
+.op	15	eq
+.op	16	lt
+.op	17	le
+.op	18	move
+.op	19	gettable
+.op	20	jmp
+.op	21	concat
+.op	22	vararg
+.op	23	add
+.op	24	sub
+.op	25	mul
+.op	26	mod
+.op	27	pow
+.op	28	div
+.op	29	idiv
+.op	30	band
+.op	31	bor
+.op	32	bxor
+.op	33	shl
+.op	34	shr
+.op	35	unm
+.op	36	bnot
+.op	37	not
+.op	38	len
+.op	39	settabup
+.op	40	forloop
+.op	41	tailcall
+.op	42	testset
+.op	43	forprep
+.op	44	self
+.op	45	test
+.op	46	extraarg
+
+.function	main
+
+.source	"@Assets/Prefabs/Lua/Kernel/Util/inspect.lua"
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	23
+
+.local	"inspect"	5	100
+.local	"tostring"	6	100
+.local	"rawpairs"	21	100
+.local	"smartQuote"	22	100
+.local	"shortControlCharEscapes"	30	100
+.local	"longControlCharEscapes"	31	100
+.local	"(for index)"	34	53
+.local	"(for limit)"	34	53
+.local	"(for step)"	34	53
+.local	"i"	35	52
+.local	"ch"	39	52
+.local	"escape"	54	100
+.local	"isIdentifier"	55	100
+.local	"isSequenceKey"	56	100
+.local	"defaultTypeOrders"	64	100
+.local	"sortKeys"	65	100
+.local	"getSequenceLength"	66	100
+.local	"getNonSequentialKeys"	67	100
+.local	"countTableAppearances"	68	100
+.local	"copySequence"	69	100
+.local	"makePath"	70	100
+.local	"processRecursive"	71	100
+.local	"Inspector"	72	100
+.local	"Inspector_mt"	74	100
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"_VERSION"
+.constant	k1	"inspect.lua 3.1.0"
+.constant	k2	"_URL"
+.constant	k3	"http://github.com/kikito/inspect.lua"
+.constant	k4	"_DESCRIPTION"
+.constant	k5	"human-readable representations of tables"
+.constant	k6	"_LICENSE"
+.constant	k7	L"    MIT LICENSE\n\n    Copyright (c) 2013 Enrique Garc\xc3\xada Cota\n\n    Permission is hereby granted, free of charge, to any person obtaining a\n    copy of this software and associated documentation files (the\n    \"Software\"), to deal in the Software without restriction, including\n    without limitation the rights to use, copy, modify, merge, publish,\n    distribute, sublicense, and/or sell copies of the Software, and to\n    permit persons to whom the Software is furnished to do so, subject to\n    the following conditions:\n\n    The above copyright notice and this permission notice shall be included\n    in all copies or substantial portions of the Software.\n\n    THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS\n    OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\n    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.\n    IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\n    CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,\n    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE\n    SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n  "
+.constant	k8	"tostring"
+.constant	k9	"KEY"
+.constant	k10	"setmetatable"
+.constant	k11	"__tostring"
+.constant	k12	"METATABLE"
+.constant	k13	"\a"
+.constant	k14	"\\a"
+.constant	k15	"\b"
+.constant	k16	"\\b"
+.constant	k17	"\f"
+.constant	k18	"\\f"
+.constant	k19	"\n"
+.constant	k20	"\\n"
+.constant	k21	"\r"
+.constant	k22	"\\r"
+.constant	k23	"\t"
+.constant	k24	"\\t"
+.constant	k25	"\v"
+.constant	k26	"\\v"
+.constant	k27	0
+.constant	k28	31
+.constant	k29	1
+.constant	k30	"string"
+.constant	k31	"char"
+.constant	k32	"\\"
+.constant	k33	"format"
+.constant	k34	"\\%03d"
+.constant	k35	"number"
+.constant	k36	1
+.constant	k37	"boolean"
+.constant	k38	2
+.constant	k39	"string"
+.constant	k40	3
+.constant	k41	"table"
+.constant	k42	4
+.constant	k43	"function"
+.constant	k44	5
+.constant	k45	"userdata"
+.constant	k46	6
+.constant	k47	"thread"
+.constant	k48	7
+.constant	k49	"__index"
+.constant	k50	"puts"
+.constant	k51	"down"
+.constant	k52	"tabify"
+.constant	k53	"alreadyVisited"
+.constant	k54	"getId"
+.constant	k55	"putKey"
+.constant	k56	"putTable"
+.constant	k57	"putValue"
+.constant	k58	"inspect"
+.constant	k59	"setmetatable"
+.constant	k60	"__call"
+
+.line	1	newtable      r0     0     4
+.line	2	settable      r0    k0    k1 ; k1 = "inspect.lua 3.1.0"
+.line	3	settable      r0    k2    k3 ; k3 = "http://github.com/ki" (truncated)
+.line	4	settable      r0    k4    k5 ; k5 = "human-readable repre" (truncated)
+.line	28	settable      r0    k6    k7 ; k7 = L"    MIT LICENSE\n\n   " (truncated)
+.line	31	gettabup      r1    u0    k8 ; k8 = "tostring"
+.line	34	gettabup      r2    u0   k10 ; k10 = "setmetatable"
+.line	34	newtable      r3     0     0
+.line	35	newtable      r4     0     1
+.line	38	closure       r5    f0
+.line	38	settable      r4   k11    r5 ; k11 = "__tostring"
+.line	34	call          r2     3     2
+.line	39	settable      r0    k9    r2 ; k9 = "KEY"
+.line	41	gettabup      r2    u0   k10 ; k10 = "setmetatable"
+.line	41	newtable      r3     0     0
+.line	42	newtable      r4     0     1
+.line	45	closure       r5    f1
+.line	45	settable      r4   k11    r5 ; k11 = "__tostring"
+.line	41	call          r2     3     2
+.line	46	settable      r0   k12    r2 ; k12 = "METATABLE"
+.line	50	closure       r2    f2
+.line	59	closure       r3    f3
+.line	62	newtable      r4     0     7
+.line	63	settable      r4   k13   k14 ; k14 = "\\a"
+.line	64	settable      r4   k15   k16 ; k16 = "\\b"
+.line	65	settable      r4   k17   k18 ; k18 = "\\f"
+.line	66	settable      r4   k19   k20 ; k20 = "\\n"
+.line	67	settable      r4   k21   k22 ; k22 = "\\r"
+.line	68	settable      r4   k23   k24 ; k24 = "\\t"
+.line	69	settable      r4   k25   k26 ; k26 = "\\v"
+.line	71	newtable      r5     0     0
+.line	72	loadk         r6   k27 ; k27 = 0
+.line	72	loadk         r7   k28 ; k28 = 31
+.line	72	loadk         r8   k29 ; k29 = 1
+.line	72	forprep       r6   l53
+.label	l36
+.line	73	gettabup     r10    u0   k30 ; k30 = "string"
+.line	73	gettable     r10   r10   k31 ; k31 = "char"
+.line	73	move         r11    r9
+.line	73	call         r10     2     2
+.line	74	gettable     r11    r4   r10
+.line	74	test         r11     1
+.line	74	jmp            0   l53
+.line	75	loadk        r11   k32 ; k32 = "\\"
+.line	75	move         r12    r9
+.line	75	concat       r11   r11   r12
+.line	75	settable      r4   r10   r11
+.line	76	gettabup     r11    u0   k30 ; k30 = "string"
+.line	76	gettable     r11   r11   k33 ; k33 = "format"
+.line	76	loadk        r12   k34 ; k34 = "\\%03d"
+.line	76	move         r13    r9
+.line	76	call         r11     3     2
+.line	76	settable      r5   r10   r11
+.label	l53
+.line	72	forloop       r6   l36
+.line	82	closure       r6    f4
+.line	86	closure       r7    f5
+.line	90	closure       r8    f6
+.line	92	newtable      r9     0     7
+.line	93	settable      r9   k35   k36 ; k36 = 1
+.line	94	settable      r9   k37   k38 ; k38 = 2
+.line	95	settable      r9   k39   k40 ; k40 = 3
+.line	96	settable      r9   k41   k42 ; k42 = 4
+.line	97	settable      r9   k43   k44 ; k44 = 5
+.line	98	settable      r9   k45   k46 ; k46 = 6
+.line	99	settable      r9   k47   k48 ; k48 = 7
+.line	122	closure      r10    f7
+.line	134	closure      r11    f8
+.line	147	closure      r12    f9
+.line	166	closure      r13   f10
+.line	174	closure      r14   f11
+.line	183	closure      r15   f12
+.line	214	closure      r16   f13
+.line	218	newtable     r17     0     0
+.line	219	newtable     r18     0     1
+.line	219	settable     r18   k49   r17 ; k49 = "__index"
+.line	229	closure      r19   f14
+.line	221	settable     r17   k50   r19 ; k50 = "puts"
+.line	235	closure      r19   f15
+.line	231	settable     r17   k51   r19 ; k51 = "down"
+.line	239	closure      r19   f16
+.line	237	settable     r17   k52   r19 ; k52 = "tabify"
+.line	243	closure      r19   f17
+.line	241	settable     r17   k53   r19 ; k53 = "alreadyVisited"
+.line	254	closure      r19   f18
+.line	245	settable     r17   k54   r19 ; k54 = "getId"
+.line	263	closure      r19   f19
+.line	256	settable     r17   k55   r19 ; k55 = "putKey"
+.line	324	closure      r19   f20
+.line	265	settable     r17   k56   r19 ; k56 = "putTable"
+.line	338	closure      r19   f21
+.line	326	settable     r17   k57   r19 ; k57 = "putValue"
+.line	372	closure      r19   f22
+.line	342	settable      r0   k58   r19 ; k58 = "inspect"
+.line	374	gettabup     r19    u0   k59 ; k59 = "setmetatable"
+.line	375	move         r20    r0
+.line	375	newtable     r21     0     1
+.line	378	closure      r22   f23
+.line	378	settable     r21   k60   r22 ; k60 = "__call"
+.line	374	call         r19     3     1
+.line	381	return        r0     2
+.line	381	return        r0     1
+
+.function	main/f0
+
+.source	null
+.linedefined	36
+.lastlinedefined	38
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.constant	k0	"inspect.KEY"
+
+.line	37	loadk         r0    k0 ; k0 = "inspect.KEY"
+.line	37	return        r0     2
+.line	38	return        r0     1
+
+.function	main/f1
+
+.source	null
+.linedefined	43
+.lastlinedefined	45
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.constant	k0	"inspect.METATABLE"
+
+.line	44	loadk         r0    k0 ; k0 = "inspect.METATABLE"
+.line	44	return        r0     2
+.line	45	return        r0     1
+
+.function	main/f2
+
+.source	null
+.linedefined	48
+.lastlinedefined	50
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+
+.local	"t"	0	5
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"next"
+
+.line	49	gettabup      r1    u0    k0 ; k0 = "next"
+.line	49	move          r2    r0
+.line	49	loadnil       r3     0
+.line	49	return        r1     4
+.line	50	return        r0     1
+
+.function	main/f3
+
+.source	null
+.linedefined	54
+.lastlinedefined	59
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+
+.local	"str"	0	24
+
+.constant	k0	"match"
+.constant	k1	"\""
+.constant	k2	"'"
+.constant	k3	"gsub"
+.constant	k4	"\\\""
+
+.line	55	self          r1    r0    k0 ; k0 = "match"
+.line	55	loadk         r3    k1 ; k1 = "\""
+.line	55	call          r1     3     2
+.line	55	test          r1     0
+.line	55	jmp            0   l16
+.line	55	self          r1    r0    k0 ; k0 = "match"
+.line	55	loadk         r3    k2 ; k2 = "'"
+.line	55	call          r1     3     2
+.line	55	test          r1     1
+.line	55	jmp            0   l16
+.line	56	loadk         r1    k2 ; k2 = "'"
+.line	56	move          r2    r0
+.line	56	loadk         r3    k2 ; k2 = "'"
+.line	56	concat        r1    r1    r3
+.line	56	return        r1     2
+.label	l16
+.line	58	loadk         r1    k1 ; k1 = "\""
+.line	58	self          r2    r0    k3 ; k3 = "gsub"
+.line	58	loadk         r4    k1 ; k1 = "\""
+.line	58	loadk         r5    k4 ; k4 = "\\\""
+.line	58	call          r2     4     2
+.line	58	loadk         r3    k1 ; k1 = "\""
+.line	58	concat        r1    r1    r3
+.line	58	return        r1     2
+.line	59	return        r0     1
+
+.function	main/f4
+
+.source	null
+.linedefined	80
+.lastlinedefined	82
+.numparams	1
+.is_vararg	0
+.maxstacksize	5
+
+.local	"str"	0	14
+
+.upvalue	"longControlCharEscapes"	5	true
+.upvalue	"shortControlCharEscapes"	4	true
+
+.constant	k0	"gsub"
+.constant	k1	"\\"
+.constant	k2	"\\\\"
+.constant	k3	"(%c)%f[0-9]"
+.constant	k4	"%c"
+
+.line	81	self          r1    r0    k0 ; k0 = "gsub"
+.line	81	loadk         r3    k1 ; k1 = "\\"
+.line	81	loadk         r4    k2 ; k2 = "\\\\"
+.line	81	call          r1     4     2
+.line	81	self          r1    r1    k0 ; k0 = "gsub"
+.line	81	loadk         r3    k3 ; k3 = "(%c)%f[0-9]"
+.line	81	getupval      r4    u0
+.line	81	call          r1     4     2
+.line	81	self          r1    r1    k0 ; k0 = "gsub"
+.line	81	loadk         r3    k4 ; k4 = "%c"
+.line	81	getupval      r4    u1
+.line	81	call          r1     4     2
+.line	81	return        r1     2
+.line	82	return        r0     1
+
+.function	main/f5
+
+.source	null
+.linedefined	84
+.lastlinedefined	86
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+
+.local	"str"	0	13
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"type"
+.constant	k1	"string"
+.constant	k2	"match"
+.constant	k3	"^[_%a][_%a%d]*$"
+
+.line	85	gettabup      r1    u0    k0 ; k0 = "type"
+.line	85	move          r2    r0
+.line	85	call          r1     2     2
+.line	85	eq             0    r1    k1 ; k1 = "string"
+.line	85	jmp            0   l10
+.line	85	self          r1    r0    k2 ; k2 = "match"
+.line	85	loadk         r3    k3 ; k3 = "^[_%a][_%a%d]*$"
+.line	85	call          r1     3     2
+.line	85	jmp            0   l12
+.label	l10
+.line	85	loadbool      r1     0     1
+.line	85	loadbool      r1     1     0
+.label	l12
+.line	85	return        r1     2
+.line	86	return        r0     1
+
+.function	main/f6
+
+.source	null
+.linedefined	88
+.lastlinedefined	90
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+
+.local	"k"	0	19
+.local	"sequenceLength"	0	19
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"type"
+.constant	k1	"number"
+.constant	k2	1
+.constant	k3	"math"
+.constant	k4	"floor"
+
+.line	89	gettabup      r2    u0    k0 ; k0 = "type"
+.line	89	move          r3    r0
+.line	89	call          r2     2     2
+.line	89	eq             0    r2    k1 ; k1 = "number"
+.line	89	jmp            0   l16
+.line	89	le             0    k2    r0 ; k2 = 1
+.line	89	jmp            0   l16
+.line	89	le             0    r0    r1
+.line	89	jmp            0   l16
+.line	89	gettabup      r2    u0    k3 ; k3 = "math"
+.line	89	gettable      r2    r2    k4 ; k4 = "floor"
+.line	89	move          r3    r0
+.line	89	call          r2     2     2
+.line	89	eq             1    r2    r0
+.line	89	jmp            0   l17
+.label	l16
+.line	89	loadbool      r2     0     1
+.label	l17
+.line	89	loadbool      r2     1     0
+.line	89	return        r2     2
+.line	90	return        r0     1
+
+.function	main/f7
+
+.source	null
+.linedefined	102
+.lastlinedefined	122
+.numparams	2
+.is_vararg	0
+.maxstacksize	8
+
+.local	"a"	0	46
+.local	"b"	0	46
+.local	"ta"	6	46
+.local	"tb"	6	46
+.local	"dta"	19	46
+.local	"dtb"	19	46
+
+.upvalue	"_ENV"	0	false
+.upvalue	"defaultTypeOrders"	9	true
+
+.constant	k0	"type"
+.constant	k1	"string"
+.constant	k2	"number"
+
+.line	103	gettabup      r2    u0    k0 ; k0 = "type"
+.line	103	move          r3    r0
+.line	103	call          r2     2     2
+.line	103	gettabup      r3    u0    k0 ; k0 = "type"
+.line	103	move          r4    r1
+.line	103	call          r3     2     2
+.line	106	eq             0    r2    r3
+.line	106	jmp            0   l18
+.line	106	eq             1    r2    k1 ; k1 = "string"
+.line	106	jmp            0   l13
+.line	106	eq             0    r2    k2 ; k2 = "number"
+.line	106	jmp            0   l18
+.label	l13
+.line	107	lt             1    r0    r1
+.line	107	jmp            0   l16
+.line	107	loadbool      r4     0     1
+.label	l16
+.line	107	loadbool      r4     1     0
+.line	107	return        r4     2
+.label	l18
+.line	110	gettabup      r4    u1    r2
+.line	110	gettabup      r5    u1    r3
+.line	112	test          r4     0
+.line	112	jmp            0   l32
+.line	112	test          r5     0
+.line	112	jmp            0   l32
+.line	113	gettabup      r6    u1    r2
+.line	113	gettabup      r7    u1    r3
+.line	113	lt             1    r6    r7
+.line	113	jmp            0   l29
+.line	113	loadbool      r6     0     1
+.label	l29
+.line	113	loadbool      r6     1     0
+.line	113	return        r6     2
+.line	113	jmp            0   l41
+.label	l32
+.line	114	test          r4     0
+.line	114	jmp            0   l37
+.line	115	loadbool      r6     1     0
+.line	115	return        r6     2
+.line	115	jmp            0   l41
+.label	l37
+.line	116	test          r5     0
+.line	116	jmp            0   l41
+.line	117	loadbool      r6     0     0
+.line	117	return        r6     2
+.label	l41
+.line	121	lt             1    r2    r3
+.line	121	jmp            0   l44
+.line	121	loadbool      r6     0     1
+.label	l44
+.line	121	loadbool      r6     1     0
+.line	121	return        r6     2
+.line	122	return        r0     1
+
+.function	main/f8
+
+.source	null
+.linedefined	126
+.lastlinedefined	134
+.numparams	1
+.is_vararg	0
+.maxstacksize	6
+
+.local	"t"	0	17
+.local	"len"	1	17
+.local	"v"	5	17
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	1
+.constant	k1	"rawget"
+.constant	k2	nil
+
+.line	127	loadk         r1    k0 ; k0 = 1
+.line	128	gettabup      r2    u0    k1 ; k1 = "rawget"
+.line	128	move          r3    r0
+.line	128	move          r4    r1
+.line	128	call          r2     3     2
+.label	l6
+.line	129	eq             1    r2    k2 ; k2 = nil
+.line	129	jmp            0   l15
+.line	130	add           r1    r1    k0 ; k0 = 1
+.line	131	gettabup      r3    u0    k1 ; k1 = "rawget"
+.line	131	move          r4    r0
+.line	131	move          r5    r1
+.line	131	call          r3     3     2
+.line	131	move          r2    r3
+.line	131	jmp            0    l6
+.label	l15
+.line	133	sub           r3    r1    k0 ; k0 = 1
+.line	133	return        r3     2
+.line	134	return        r0     1
+
+.function	main/f9
+
+.source	null
+.linedefined	136
+.lastlinedefined	147
+.numparams	1
+.is_vararg	0
+.maxstacksize	12
+
+.local	"t"	0	29
+.local	"keys"	2	29
+.local	"keysLength"	2	29
+.local	"sequenceLength"	5	29
+.local	"(for generator)"	8	19
+.local	"(for state)"	8	19
+.local	"(for control)"	8	19
+.local	"k"	9	17
+.local	"_"	9	17
+
+.upvalue	"getSequenceLength"	11	true
+.upvalue	"rawpairs"	2	true
+.upvalue	"isSequenceKey"	8	true
+.upvalue	"_ENV"	0	false
+.upvalue	"sortKeys"	10	true
+
+.constant	k0	0
+.constant	k1	1
+.constant	k2	"table"
+.constant	k3	"sort"
+
+.line	137	newtable      r1     0     0
+.line	137	loadk         r2    k0 ; k0 = 0
+.line	138	getupval      r3    u0
+.line	138	move          r4    r0
+.line	138	call          r3     2     2
+.line	139	getupval      r4    u1
+.line	139	move          r5    r0
+.line	139	call          r4     2     4
+.line	139	jmp            0   l18
+.label	l10
+.line	140	getupval      r9    u2
+.line	140	move         r10    r7
+.line	140	move         r11    r3
+.line	140	call          r9     3     2
+.line	140	test          r9     1
+.line	140	jmp            0   l18
+.line	141	add           r2    r2    k1 ; k1 = 1
+.line	142	settable      r1    r2    r7
+.label	l18
+.line	139	tforcall      r4     2
+.line	139	tforloop      r6   l10
+.line	145	gettabup      r4    u3    k2 ; k2 = "table"
+.line	145	gettable      r4    r4    k3 ; k3 = "sort"
+.line	145	move          r5    r1
+.line	145	getupval      r6    u4
+.line	145	call          r4     3     1
+.line	146	move          r4    r1
+.line	146	move          r5    r2
+.line	146	move          r6    r3
+.line	146	return        r4     4
+.line	147	return        r0     1
+
+.function	main/f10
+
+.source	null
+.linedefined	149
+.lastlinedefined	166
+.numparams	2
+.is_vararg	0
+.maxstacksize	10
+
+.local	"t"	0	39
+.local	"tableAppearances"	0	39
+.local	"(for generator)"	16	27
+.local	"(for state)"	16	27
+.local	"(for control)"	16	27
+.local	"k"	17	25
+.local	"v"	17	25
+
+.upvalue	"_ENV"	0	false
+.upvalue	"rawpairs"	2	true
+.upvalue	"countTableAppearances"	13	true
+
+.constant	k0	"type"
+.constant	k1	"table"
+.constant	k2	1
+.constant	k3	"getmetatable"
+
+.line	150	test          r1     1
+.line	150	jmp            0    l5
+.line	150	newtable      r2     0     0
+.line	150	move          r1    r2
+.label	l5
+.line	152	gettabup      r2    u0    k0 ; k0 = "type"
+.line	152	move          r3    r0
+.line	152	call          r2     2     2
+.line	152	eq             0    r2    k1 ; k1 = "table"
+.line	152	jmp            0   l38
+.line	153	gettable      r2    r1    r0
+.line	153	test          r2     1
+.line	153	jmp            0   l35
+.line	154	settable      r1    r0    k2 ; k2 = 1
+.line	155	getupval      r2    u1
+.line	155	move          r3    r0
+.line	155	call          r2     2     4
+.line	155	jmp            0   l26
+.label	l18
+.line	156	getupval      r7    u2
+.line	156	move          r8    r5
+.line	156	move          r9    r1
+.line	156	call          r7     3     1
+.line	157	getupval      r7    u2
+.line	157	move          r8    r6
+.line	157	move          r9    r1
+.line	157	call          r7     3     1
+.label	l26
+.line	155	tforcall      r2     2
+.line	155	tforloop      r4   l18
+.line	159	getupval      r2    u2
+.line	159	gettabup      r3    u0    k3 ; k3 = "getmetatable"
+.line	159	move          r4    r0
+.line	159	call          r3     2     2
+.line	159	move          r4    r1
+.line	159	call          r2     3     1
+.line	159	jmp            0   l38
+.label	l35
+.line	161	gettable      r2    r1    r0
+.line	161	add           r2    r2    k2 ; k2 = 1
+.line	161	settable      r1    r0    r2
+.label	l38
+.line	165	return        r1     2
+.line	166	return        r0     1
+
+.function	main/f11
+
+.source	null
+.linedefined	168
+.lastlinedefined	174
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+
+.local	"s"	0	13
+.local	"copy"	2	13
+.local	"len"	2	13
+.local	"(for index)"	5	9
+.local	"(for limit)"	5	9
+.local	"(for step)"	5	9
+.local	"i"	6	8
+
+.constant	k0	1
+
+.line	169	newtable      r1     0     0
+.line	169	len           r2    r0
+.line	170	loadk         r3    k0 ; k0 = 1
+.line	170	move          r4    r2
+.line	170	loadk         r5    k0 ; k0 = 1
+.line	170	forprep       r3    l9
+.label	l7
+.line	171	gettable      r7    r0    r6
+.line	171	settable      r1    r6    r7
+.label	l9
+.line	170	forloop       r3    l7
+.line	173	move          r3    r1
+.line	173	move          r4    r2
+.line	173	return        r3     3
+.line	174	return        r0     1
+
+.function	main/f12
+
+.source	null
+.linedefined	176
+.lastlinedefined	183
+.numparams	1
+.is_vararg	1
+.maxstacksize	10
+
+.local	"path"	0	16
+.local	"keys"	3	16
+.local	"newPath"	6	16
+.local	"len"	6	16
+.local	"(for index)"	9	14
+.local	"(for limit)"	9	14
+.local	"(for step)"	9	14
+.local	"i"	10	13
+
+.upvalue	"copySequence"	14	true
+
+.constant	k0	1
+
+.line	177	newtable      r1     0     0
+.line	177	vararg        r2     0
+.line	177	setlist       r1     0     1
+.line	178	getupval      r2    u0
+.line	178	move          r3    r0
+.line	178	call          r2     2     3
+.line	179	loadk         r4    k0 ; k0 = 1
+.line	179	len           r5    r1
+.line	179	loadk         r6    k0 ; k0 = 1
+.line	179	forprep       r4   l14
+.label	l11
+.line	180	add           r8    r3    r7
+.line	180	gettable      r9    r1    r7
+.line	180	settable      r2    r8    r9
+.label	l14
+.line	179	forloop       r4   l11
+.line	182	return        r2     2
+.line	183	return        r0     1
+
+.function	main/f13
+
+.source	null
+.linedefined	185
+.lastlinedefined	214
+.numparams	4
+.is_vararg	0
+.maxstacksize	19
+
+.local	"process"	0	74
+.local	"item"	0	74
+.local	"path"	0	74
+.local	"visited"	0	74
+.local	"processed"	13	74
+.local	"processedCopy"	19	72
+.local	"processedKey"	21	72
+.local	"(for generator)"	24	50
+.local	"(for state)"	24	50
+.local	"(for control)"	24	50
+.local	"k"	25	48
+.local	"v"	25	48
+.local	"mt"	61	72
+
+.upvalue	"_ENV"	0	false
+.upvalue	"rawpairs"	2	true
+.upvalue	"processRecursive"	16	true
+.upvalue	"makePath"	15	true
+.upvalue	"inspect"	0	true
+
+.constant	k0	nil
+.constant	k1	"type"
+.constant	k2	"table"
+.constant	k3	"KEY"
+.constant	k4	"getmetatable"
+.constant	k5	"METATABLE"
+.constant	k6	"setmetatable"
+
+.line	186	eq             0    r1    k0 ; k0 = nil
+.line	186	jmp            0    l5
+.line	187	loadnil       r4     0
+.line	187	return        r4     2
+.label	l5
+.line	189	gettable      r4    r3    r1
+.line	189	test          r4     0
+.line	189	jmp            0   l10
+.line	190	gettable      r4    r3    r1
+.line	190	return        r4     2
+.label	l10
+.line	193	move          r4    r0
+.line	193	move          r5    r1
+.line	193	move          r6    r2
+.line	193	call          r4     3     2
+.line	194	gettabup      r5    u0    k1 ; k1 = "type"
+.line	194	move          r6    r4
+.line	194	call          r5     2     2
+.line	194	eq             0    r5    k2 ; k2 = "table"
+.line	194	jmp            0   l73
+.line	195	newtable      r5     0     0
+.line	196	settable      r3    r1    r5
+.line	197	loadnil       r6     0
+.line	199	getupval      r7    u1
+.line	199	move          r8    r4
+.line	199	call          r7     2     4
+.line	199	jmp            0   l49
+.label	l26
+.line	200	getupval     r12    u2
+.line	200	move         r13    r0
+.line	200	move         r14   r10
+.line	200	getupval     r15    u3
+.line	200	move         r16    r2
+.line	200	move         r17   r10
+.line	200	gettabup     r18    u4    k3 ; k3 = "KEY"
+.line	200	call         r15     4     2
+.line	200	move         r16    r3
+.line	200	call         r12     5     2
+.line	200	move          r6   r12
+.line	201	eq             1    r6    k0 ; k0 = nil
+.line	201	jmp            0   l49
+.line	202	getupval     r12    u2
+.line	202	move         r13    r0
+.line	202	move         r14   r11
+.line	202	getupval     r15    u3
+.line	202	move         r16    r2
+.line	202	move         r17    r6
+.line	202	call         r15     3     2
+.line	202	move         r16    r3
+.line	202	call         r12     5     2
+.line	202	settable      r5    r6   r12
+.label	l49
+.line	199	tforcall      r7     2
+.line	199	tforloop      r9   l26
+.line	206	getupval      r7    u2
+.line	206	move          r8    r0
+.line	206	gettabup      r9    u0    k4 ; k4 = "getmetatable"
+.line	206	move         r10    r4
+.line	206	call          r9     2     2
+.line	206	getupval     r10    u3
+.line	206	move         r11    r2
+.line	206	gettabup     r12    u4    k5 ; k5 = "METATABLE"
+.line	206	call         r10     3     2
+.line	206	move         r11    r3
+.line	206	call          r7     5     2
+.line	207	gettabup      r8    u0    k1 ; k1 = "type"
+.line	207	move          r9    r7
+.line	207	call          r8     2     2
+.line	207	eq             1    r8    k2 ; k2 = "table"
+.line	207	jmp            0   l68
+.line	208	loadnil       r7     0
+.label	l68
+.line	210	gettabup      r8    u0    k6 ; k6 = "setmetatable"
+.line	210	move          r9    r5
+.line	210	move         r10    r7
+.line	210	call          r8     3     1
+.line	211	move          r4    r5
+.label	l73
+.line	213	return        r4     2
+.line	214	return        r0     1
+
+.function	main/f14
+
+.source	null
+.linedefined	221
+.lastlinedefined	229
+.numparams	1
+.is_vararg	1
+.maxstacksize	9
+
+.local	"self"	0	14
+.local	"args"	3	14
+.local	"buffer"	4	14
+.local	"len"	5	14
+.local	"(for index)"	8	13
+.local	"(for limit)"	8	13
+.local	"(for step)"	8	13
+.local	"i"	9	12
+
+.constant	k0	"buffer"
+.constant	k1	1
+
+.line	222	newtable      r1     0     0
+.line	222	vararg        r2     0
+.line	222	setlist       r1     0     1
+.line	223	gettable      r2    r0    k0 ; k0 = "buffer"
+.line	224	len           r3    r2
+.line	225	loadk         r4    k1 ; k1 = 1
+.line	225	len           r5    r1
+.line	225	loadk         r6    k1 ; k1 = 1
+.line	225	forprep       r4   l13
+.label	l10
+.line	226	add           r3    r3    k1 ; k1 = 1
+.line	227	gettable      r8    r1    r7
+.line	227	settable      r2    r3    r8
+.label	l13
+.line	225	forloop       r4   l10
+.line	229	return        r0     1
+
+.function	main/f15
+
+.source	null
+.linedefined	231
+.lastlinedefined	235
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+
+.local	"self"	0	9
+.local	"f"	0	9
+
+.constant	k0	"level"
+.constant	k1	1
+
+.line	232	gettable      r2    r0    k0 ; k0 = "level"
+.line	232	add           r2    r2    k1 ; k1 = 1
+.line	232	settable      r0    k0    r2 ; k0 = "level"
+.line	233	move          r2    r1
+.line	233	call          r2     1     1
+.line	234	gettable      r2    r0    k0 ; k0 = "level"
+.line	234	sub           r2    r2    k1 ; k1 = 1
+.line	234	settable      r0    k0    r2 ; k0 = "level"
+.line	235	return        r0     1
+
+.function	main/f16
+
+.source	null
+.linedefined	237
+.lastlinedefined	239
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+
+.local	"self"	0	9
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"puts"
+.constant	k1	"newline"
+.constant	k2	"string"
+.constant	k3	"rep"
+.constant	k4	"indent"
+.constant	k5	"level"
+
+.line	238	self          r1    r0    k0 ; k0 = "puts"
+.line	238	gettable      r3    r0    k1 ; k1 = "newline"
+.line	238	gettabup      r4    u0    k2 ; k2 = "string"
+.line	238	gettable      r4    r4    k3 ; k3 = "rep"
+.line	238	gettable      r5    r0    k4 ; k4 = "indent"
+.line	238	gettable      r6    r0    k5 ; k5 = "level"
+.line	238	call          r4     3     0
+.line	238	call          r1     0     1
+.line	239	return        r0     1
+
+.function	main/f17
+
+.source	null
+.linedefined	241
+.lastlinedefined	243
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+
+.local	"self"	0	8
+.local	"v"	0	8
+
+.constant	k0	"ids"
+.constant	k1	nil
+
+.line	242	gettable      r2    r0    k0 ; k0 = "ids"
+.line	242	gettable      r2    r2    r1
+.line	242	eq             0    r2    k1 ; k1 = nil
+.line	242	jmp            0    l6
+.line	242	loadbool      r2     0     1
+.label	l6
+.line	242	loadbool      r2     1     0
+.line	242	return        r2     2
+.line	243	return        r0     1
+
+.function	main/f18
+
+.source	null
+.linedefined	245
+.lastlinedefined	254
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+
+.local	"self"	0	22
+.local	"v"	0	22
+.local	"id"	2	22
+.local	"tv"	7	17
+
+.upvalue	"_ENV"	0	false
+.upvalue	"tostring"	1	true
+
+.constant	k0	"ids"
+.constant	k1	"type"
+.constant	k2	"maxIds"
+.constant	k3	0
+.constant	k4	1
+
+.line	246	gettable      r2    r0    k0 ; k0 = "ids"
+.line	246	gettable      r2    r2    r1
+.line	247	test          r2     1
+.line	247	jmp            0   l18
+.line	248	gettabup      r3    u0    k1 ; k1 = "type"
+.line	248	move          r4    r1
+.line	248	call          r3     2     2
+.line	249	gettable      r4    r0    k2 ; k2 = "maxIds"
+.line	249	gettable      r4    r4    r3
+.line	249	test          r4     1
+.line	249	jmp            0   l13
+.line	249	loadk         r4    k3 ; k3 = 0
+.label	l13
+.line	249	add           r2    r4    k4 ; k4 = 1
+.line	250	gettable      r4    r0    k2 ; k2 = "maxIds"
+.line	250	settable      r4    r3    r2
+.line	251	gettable      r4    r0    k0 ; k0 = "ids"
+.line	251	settable      r4    r1    r2
+.label	l18
+.line	253	getupval      r3    u1
+.line	253	move          r4    r2
+.line	253	tailcall      r3     2
+.line	253	return        r3     0
+.line	254	return        r0     1
+
+.function	main/f19
+
+.source	null
+.linedefined	256
+.lastlinedefined	263
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+
+.local	"self"	0	19
+.local	"k"	0	19
+
+.upvalue	"isIdentifier"	7	true
+
+.constant	k0	"puts"
+.constant	k1	"["
+.constant	k2	"putValue"
+.constant	k3	"]"
+
+.line	257	getupval      r2    u0
+.line	257	move          r3    r1
+.line	257	call          r2     2     2
+.line	257	test          r2     0
+.line	257	jmp            0   l10
+.line	258	self          r2    r0    k0 ; k0 = "puts"
+.line	258	move          r4    r1
+.line	258	tailcall      r2     3
+.line	258	return        r2     0
+.label	l10
+.line	260	self          r2    r0    k0 ; k0 = "puts"
+.line	260	loadk         r4    k1 ; k1 = "["
+.line	260	call          r2     3     1
+.line	261	self          r2    r0    k2 ; k2 = "putValue"
+.line	261	move          r4    r1
+.line	261	call          r2     3     1
+.line	262	self          r2    r0    k0 ; k0 = "puts"
+.line	262	loadk         r4    k3 ; k3 = "]"
+.line	262	call          r2     3     1
+.line	263	return        r0     1
+
+.function	main/f20
+
+.source	null
+.linedefined	265
+.lastlinedefined	324
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+
+.local	"self"	0	76
+.local	"t"	0	76
+.local	"nonSequentialKeys"	47	75
+.local	"nonSequentialKeysLength"	47	75
+.local	"sequenceLength"	47	75
+.local	"mt"	50	75
+
+.upvalue	"inspect"	0	true
+.upvalue	"tostring"	1	true
+.upvalue	"getNonSequentialKeys"	12	true
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"KEY"
+.constant	k1	"METATABLE"
+.constant	k2	"puts"
+.constant	k3	"alreadyVisited"
+.constant	k4	"<table "
+.constant	k5	"getId"
+.constant	k6	">"
+.constant	k7	"level"
+.constant	k8	"depth"
+.constant	k9	"{...}"
+.constant	k10	"tableAppearances"
+.constant	k11	1
+.constant	k12	"<"
+.constant	k13	"getmetatable"
+.constant	k14	"{"
+.constant	k15	"down"
+.constant	k16	0
+.constant	k17	"type"
+.constant	k18	"table"
+.constant	k19	"tabify"
+.constant	k20	" "
+.constant	k21	"}"
+
+.line	266	gettabup      r2    u0    k0 ; k0 = "KEY"
+.line	266	eq             1    r1    r2
+.line	266	jmp            0    l7
+.line	266	gettabup      r2    u0    k1 ; k1 = "METATABLE"
+.line	266	eq             0    r1    r2
+.line	266	jmp            0   l13
+.label	l7
+.line	267	self          r2    r0    k2 ; k2 = "puts"
+.line	267	getupval      r4    u1
+.line	267	move          r5    r1
+.line	267	call          r4     2     0
+.line	267	call          r2     0     1
+.line	267	jmp            0   l76
+.label	l13
+.line	268	self          r2    r0    k3 ; k3 = "alreadyVisited"
+.line	268	move          r4    r1
+.line	268	call          r2     3     2
+.line	268	test          r2     0
+.line	268	jmp            0   l26
+.line	269	self          r2    r0    k2 ; k2 = "puts"
+.line	269	loadk         r4    k4 ; k4 = "<table "
+.line	269	self          r5    r0    k5 ; k5 = "getId"
+.line	269	move          r7    r1
+.line	269	call          r5     3     2
+.line	269	loadk         r6    k6 ; k6 = ">"
+.line	269	call          r2     5     1
+.line	269	jmp            0   l76
+.label	l26
+.line	270	gettable      r2    r0    k7 ; k7 = "level"
+.line	270	gettable      r3    r0    k8 ; k8 = "depth"
+.line	270	le             0    r3    r2
+.line	270	jmp            0   l34
+.line	271	self          r2    r0    k2 ; k2 = "puts"
+.line	271	loadk         r4    k9 ; k9 = "{...}"
+.line	271	call          r2     3     1
+.line	271	jmp            0   l76
+.label	l34
+.line	273	gettable      r2    r0   k10 ; k10 = "tableAppearances"
+.line	273	gettable      r2    r2    r1
+.line	273	lt             0   k11    r2 ; k11 = 1
+.line	273	jmp            0   l45
+.line	274	self          r2    r0    k2 ; k2 = "puts"
+.line	274	loadk         r4   k12 ; k12 = "<"
+.line	274	self          r5    r0    k5 ; k5 = "getId"
+.line	274	move          r7    r1
+.line	274	call          r5     3     2
+.line	274	loadk         r6    k6 ; k6 = ">"
+.line	274	call          r2     5     1
+.label	l45
+.line	277	getupval      r2    u2
+.line	277	move          r3    r1
+.line	277	call          r2     2     4
+.line	278	gettabup      r5    u3   k13 ; k13 = "getmetatable"
+.line	278	move          r6    r1
+.line	278	call          r5     2     2
+.line	280	self          r6    r0    k2 ; k2 = "puts"
+.line	280	loadk         r8   k14 ; k14 = "{"
+.line	280	call          r6     3     1
+.line	281	self          r6    r0   k15 ; k15 = "down"
+.line	313	closure       r8    f0
+.line	281	call          r6     3     1
+.line	316	lt             1   k16    r3 ; k16 = 0
+.line	316	jmp            0   l64
+.line	316	gettabup      r6    u3   k17 ; k17 = "type"
+.line	316	move          r7    r5
+.line	316	call          r6     2     2
+.line	316	eq             0    r6   k18 ; k18 = "table"
+.line	316	jmp            0   l67
+.label	l64
+.line	317	self          r6    r0   k19 ; k19 = "tabify"
+.line	317	call          r6     2     1
+.line	317	jmp            0   l72
+.label	l67
+.line	318	lt             0   k16    r4 ; k16 = 0
+.line	318	jmp            0   l72
+.line	319	self          r6    r0    k2 ; k2 = "puts"
+.line	319	loadk         r8   k20 ; k20 = " "
+.line	319	call          r6     3     1
+.label	l72
+.line	322	self          r6    r0    k2 ; k2 = "puts"
+.line	322	loadk         r8   k21 ; k21 = "}"
+.line	322	call          r6     3     1
+.line	322	jmp            3   l76
+.label	l76
+.line	324	return        r0     1
+
+.function	main/f20/f0
+
+.source	null
+.linedefined	282
+.lastlinedefined	313
+.numparams	0
+.is_vararg	0
+.maxstacksize	9
+
+.local	"count"	1	72
+.local	"(for index)"	4	21
+.local	"(for limit)"	4	21
+.local	"(for step)"	4	21
+.local	"i"	5	20
+.local	"(for index)"	24	49
+.local	"(for limit)"	24	49
+.local	"(for step)"	24	49
+.local	"i"	25	48
+.local	"k"	26	48
+
+.upvalue	"sequenceLength"	4	true
+.upvalue	"self"	0	true
+.upvalue	"t"	1	true
+.upvalue	"nonSequentialKeysLength"	3	true
+.upvalue	"nonSequentialKeys"	2	true
+.upvalue	"_ENV"	3	false
+.upvalue	"mt"	5	true
+
+.constant	k0	0
+.constant	k1	1
+.constant	k2	"puts"
+.constant	k3	","
+.constant	k4	" "
+.constant	k5	"putValue"
+.constant	k6	"tabify"
+.constant	k7	"putKey"
+.constant	k8	" = "
+.constant	k9	"type"
+.constant	k10	"table"
+.constant	k11	"<metatable> = "
+
+.line	283	loadk         r0    k0 ; k0 = 0
+.line	284	loadk         r1    k1 ; k1 = 1
+.line	284	getupval      r2    u0
+.line	284	loadk         r3    k1 ; k1 = 1
+.line	284	forprep       r1   l21
+.label	l6
+.line	285	lt             0    k0    r0 ; k0 = 0
+.line	285	jmp            0   l12
+.line	286	getupval      r5    u1
+.line	286	self          r5    r5    k2 ; k2 = "puts"
+.line	286	loadk         r7    k3 ; k3 = ","
+.line	286	call          r5     3     1
+.label	l12
+.line	288	getupval      r5    u1
+.line	288	self          r5    r5    k2 ; k2 = "puts"
+.line	288	loadk         r7    k4 ; k4 = " "
+.line	288	call          r5     3     1
+.line	289	getupval      r5    u1
+.line	289	self          r5    r5    k5 ; k5 = "putValue"
+.line	289	gettabup      r7    u2    r4
+.line	289	call          r5     3     1
+.line	290	add           r0    r0    k1 ; k1 = 1
+.label	l21
+.line	284	forloop       r1    l6
+.line	293	loadk         r1    k1 ; k1 = 1
+.line	293	getupval      r2    u3
+.line	293	loadk         r3    k1 ; k1 = 1
+.line	293	forprep       r1   l49
+.label	l26
+.line	294	gettabup      r5    u4    r4
+.line	295	lt             0    k0    r0 ; k0 = 0
+.line	295	jmp            0   l33
+.line	296	getupval      r6    u1
+.line	296	self          r6    r6    k2 ; k2 = "puts"
+.line	296	loadk         r8    k3 ; k3 = ","
+.line	296	call          r6     3     1
+.label	l33
+.line	298	getupval      r6    u1
+.line	298	self          r6    r6    k6 ; k6 = "tabify"
+.line	298	call          r6     2     1
+.line	299	getupval      r6    u1
+.line	299	self          r6    r6    k7 ; k7 = "putKey"
+.line	299	move          r8    r5
+.line	299	call          r6     3     1
+.line	300	getupval      r6    u1
+.line	300	self          r6    r6    k2 ; k2 = "puts"
+.line	300	loadk         r8    k8 ; k8 = " = "
+.line	300	call          r6     3     1
+.line	301	getupval      r6    u1
+.line	301	self          r6    r6    k5 ; k5 = "putValue"
+.line	301	gettabup      r8    u2    r5
+.line	301	call          r6     3     1
+.line	302	add           r0    r0    k1 ; k1 = 1
+.label	l49
+.line	293	forloop       r1   l26
+.line	305	gettabup      r1    u5    k9 ; k9 = "type"
+.line	305	getupval      r2    u6
+.line	305	call          r1     2     2
+.line	305	eq             0    r1   k10 ; k10 = "table"
+.line	305	jmp            0   l72
+.line	306	lt             0    k0    r0 ; k0 = 0
+.line	306	jmp            0   l61
+.line	307	getupval      r1    u1
+.line	307	self          r1    r1    k2 ; k2 = "puts"
+.line	307	loadk         r3    k3 ; k3 = ","
+.line	307	call          r1     3     1
+.label	l61
+.line	309	getupval      r1    u1
+.line	309	self          r1    r1    k6 ; k6 = "tabify"
+.line	309	call          r1     2     1
+.line	310	getupval      r1    u1
+.line	310	self          r1    r1    k2 ; k2 = "puts"
+.line	310	loadk         r3   k11 ; k11 = "<metatable> = "
+.line	310	call          r1     3     1
+.line	311	getupval      r1    u1
+.line	311	self          r1    r1    k5 ; k5 = "putValue"
+.line	311	getupval      r3    u6
+.line	311	call          r1     3     1
+.label	l72
+.line	313	return        r0     1
+
+.function	main/f21
+
+.source	null
+.linedefined	326
+.lastlinedefined	338
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+
+.local	"self"	0	45
+.local	"v"	0	45
+.local	"tv"	3	45
+
+.upvalue	"_ENV"	0	false
+.upvalue	"smartQuote"	3	true
+.upvalue	"escape"	6	true
+.upvalue	"tostring"	1	true
+
+.constant	k0	"type"
+.constant	k1	"string"
+.constant	k2	"puts"
+.constant	k3	"number"
+.constant	k4	"boolean"
+.constant	k5	"nil"
+.constant	k6	"cdata"
+.constant	k7	"ctype"
+.constant	k8	"table"
+.constant	k9	"putTable"
+.constant	k10	"<"
+.constant	k11	" "
+.constant	k12	"getId"
+.constant	k13	">"
+
+.line	327	gettabup      r2    u0    k0 ; k0 = "type"
+.line	327	move          r3    r1
+.line	327	call          r2     2     2
+.line	329	eq             0    r2    k1 ; k1 = "string"
+.line	329	jmp            0   l14
+.line	330	self          r3    r0    k2 ; k2 = "puts"
+.line	330	getupval      r5    u1
+.line	330	getupval      r6    u2
+.line	330	move          r7    r1
+.line	330	call          r6     2     0
+.line	330	call          r5     0     0
+.line	330	call          r3     0     1
+.line	330	jmp            0   l45
+.label	l14
+.line	331	eq             1    r2    k3 ; k3 = "number"
+.line	331	jmp            0   l24
+.line	331	eq             1    r2    k4 ; k4 = "boolean"
+.line	331	jmp            0   l24
+.line	331	eq             1    r2    k5 ; k5 = "nil"
+.line	331	jmp            0   l24
+.line	331	eq             1    r2    k6 ; k6 = "cdata"
+.line	331	jmp            0   l24
+.line	331	eq             0    r2    k7 ; k7 = "ctype"
+.line	331	jmp            0   l30
+.label	l24
+.line	332	self          r3    r0    k2 ; k2 = "puts"
+.line	332	getupval      r5    u3
+.line	332	move          r6    r1
+.line	332	call          r5     2     0
+.line	332	call          r3     0     1
+.line	332	jmp            0   l45
+.label	l30
+.line	333	eq             0    r2    k8 ; k8 = "table"
+.line	333	jmp            0   l36
+.line	334	self          r3    r0    k9 ; k9 = "putTable"
+.line	334	move          r5    r1
+.line	334	call          r3     3     1
+.line	334	jmp            0   l45
+.label	l36
+.line	336	self          r3    r0    k2 ; k2 = "puts"
+.line	336	loadk         r5   k10 ; k10 = "<"
+.line	336	move          r6    r2
+.line	336	loadk         r7   k11 ; k11 = " "
+.line	336	self          r8    r0   k12 ; k12 = "getId"
+.line	336	move         r10    r1
+.line	336	call          r8     3     2
+.line	336	loadk         r9   k13 ; k13 = ">"
+.line	336	call          r3     7     1
+.label	l45
+.line	338	return        r0     1
+
+.function	main/f22
+
+.source	null
+.linedefined	342
+.lastlinedefined	372
+.numparams	2
+.is_vararg	0
+.maxstacksize	11
+
+.local	"root"	0	54
+.local	"options"	0	54
+.local	"depth"	9	54
+.local	"newline"	13	54
+.local	"indent"	17	54
+.local	"process"	18	54
+.local	"inspector"	45	54
+
+.upvalue	"_ENV"	0	false
+.upvalue	"processRecursive"	16	true
+.upvalue	"countTableAppearances"	13	true
+.upvalue	"Inspector_mt"	18	true
+
+.constant	k0	"depth"
+.constant	k1	"math"
+.constant	k2	"huge"
+.constant	k3	"newline"
+.constant	k4	"\n"
+.constant	k5	"indent"
+.constant	k6	"  "
+.constant	k7	"process"
+.constant	k8	"setmetatable"
+.constant	k9	"level"
+.constant	k10	0
+.constant	k11	"buffer"
+.constant	k12	"ids"
+.constant	k13	"maxIds"
+.constant	k14	"tableAppearances"
+.constant	k15	"putValue"
+.constant	k16	"table"
+.constant	k17	"concat"
+
+.line	343	test          r1     1
+.line	343	jmp            0    l5
+.line	343	newtable      r2     0     0
+.line	343	move          r1    r2
+.label	l5
+.line	345	gettable      r2    r1    k0 ; k0 = "depth"
+.line	345	test          r2     1
+.line	345	jmp            0   l10
+.line	345	gettabup      r2    u0    k1 ; k1 = "math"
+.line	345	gettable      r2    r2    k2 ; k2 = "huge"
+.label	l10
+.line	346	gettable      r3    r1    k3 ; k3 = "newline"
+.line	346	test          r3     1
+.line	346	jmp            0   l14
+.line	346	loadk         r3    k4 ; k4 = "\n"
+.label	l14
+.line	347	gettable      r4    r1    k5 ; k5 = "indent"
+.line	347	test          r4     1
+.line	347	jmp            0   l18
+.line	347	loadk         r4    k6 ; k6 = "  "
+.label	l18
+.line	348	gettable      r5    r1    k7 ; k7 = "process"
+.line	350	test          r5     0
+.line	350	jmp            0   l28
+.line	351	getupval      r6    u1
+.line	351	move          r7    r5
+.line	351	move          r8    r0
+.line	351	newtable      r9     0     0
+.line	351	newtable     r10     0     0
+.line	351	call          r6     5     2
+.line	351	move          r0    r6
+.label	l28
+.line	355	gettabup      r6    u0    k8 ; k8 = "setmetatable"
+.line	355	newtable      r7     0     8
+.line	357	settable      r7    k0    r2 ; k0 = "depth"
+.line	358	settable      r7    k9   k10 ; k10 = 0
+.line	359	newtable      r8     0     0
+.line	359	settable      r7   k11    r8 ; k11 = "buffer"
+.line	360	newtable      r8     0     0
+.line	360	settable      r7   k12    r8 ; k12 = "ids"
+.line	361	newtable      r8     0     0
+.line	361	settable      r7   k13    r8 ; k13 = "maxIds"
+.line	362	settable      r7    k3    r3 ; k3 = "newline"
+.line	363	settable      r7    k5    r4 ; k5 = "indent"
+.line	364	getupval      r8    u2
+.line	364	move          r9    r0
+.line	364	call          r8     2     2
+.line	364	settable      r7   k14    r8 ; k14 = "tableAppearances"
+.line	367	getupval      r8    u3
+.line	355	call          r6     3     2
+.line	369	self          r7    r6   k15 ; k15 = "putValue"
+.line	369	move          r9    r0
+.line	369	call          r7     3     1
+.line	371	gettabup      r7    u0   k16 ; k16 = "table"
+.line	371	gettable      r7    r7   k17 ; k17 = "concat"
+.line	371	gettable      r8    r6   k11 ; k11 = "buffer"
+.line	371	tailcall      r7     2
+.line	371	return        r7     0
+.line	372	return        r0     1
+
+.function	main/f23
+
+.source	null
+.linedefined	376
+.lastlinedefined	378
+.numparams	1
+.is_vararg	1
+.maxstacksize	3
+
+.local	"_"	0	5
+
+.upvalue	"inspect"	0	true
+
+.constant	k0	"inspect"
+
+.line	377	gettabup      r1    u0    k0 ; k0 = "inspect"
+.line	377	vararg        r2     0
+.line	377	tailcall      r1     0
+.line	377	return        r1     0
+.line	378	return        r0     1
+

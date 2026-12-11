@@ -1,0 +1,219 @@
+# HeroSkin_4 · VM 39 · tên vai trò tổng hợp: ParseKeyCommand
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00039
+
+L00000:
+    StackSpace     locals=3 stack=3
+L00001:
+    Ldarg          1
+L00002:
+    Ldc_I4         0
+L00003:
+    Stind_I1       0
+L00004:
+    Ldarg          0
+L00005:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00006:
+    Ldc_I4         0
+L00007:
+    Ceq            0
+L00008:
+    Stloc          2
+L00009:
+    Ldloc          2
+L00010:
+    Brtrue         L00014
+L00011:
+    Ldnull         0
+L00012:
+    Stloc          1
+L00013:
+    Br             L00104
+L00014:
+    Ldarg          0
+L00015:
+    CallExtern     E0022 argc=1  # System.String System.String::Trim()
+L00016:
+    Stloc          0
+L00017:
+    Ldloc          0
+L00018:
+    CallExtern     E0010 argc=1  # System.Int32 System.String::get_Length()
+L00019:
+    Ldc_I4         0
+L00020:
+    Ceq            0
+L00021:
+    Ldc_I4         0
+L00022:
+    Ceq            0
+L00023:
+    Stloc          2
+L00024:
+    Ldloc          2
+L00025:
+    Brtrue         L00029
+L00026:
+    Ldnull         0
+L00027:
+    Stloc          1
+L00028:
+    Br             L00104
+L00029:
+    Ldloc          0
+L00030:
+    Ldstr          S00082  # "/key "
+L00031:
+    Ldc_I4         5
+L00032:
+    CallExtern     E0027 argc=3  # System.Boolean System.String::StartsWith(System.String, System.StringComparison)
+L00033:
+    Brtrue         L00041
+L00034:
+    Ldloc          0
+L00035:
+    Ldstr          S00083  # "!key "
+L00036:
+    Ldc_I4         5
+L00037:
+    CallExtern     E0027 argc=3  # System.Boolean System.String::StartsWith(System.String, System.StringComparison)
+L00038:
+    Ldc_I4         0
+L00039:
+    Ceq            0
+L00040:
+    Br             L00042
+L00041:
+    Ldc_I4         0
+L00042:
+    Stloc          2
+L00043:
+    Ldloc          2
+L00044:
+    Brtrue         L00054
+L00045:
+    Ldarg          1
+L00046:
+    Ldc_I4         1
+L00047:
+    Stind_I1       0
+L00048:
+    Ldloc          0
+L00049:
+    Ldc_I4         5
+L00050:
+    CallExtern     E0112 argc=2  # System.String System.String::Substring(System.Int32)
+L00051:
+    CallExtern     E0022 argc=1  # System.String System.String::Trim()
+L00052:
+    Stloc          1
+L00053:
+    Br             L00104
+L00054:
+    Ldloc          0
+L00055:
+    Ldstr          S00136  # "/key"
+L00056:
+    Ldc_I4         5
+L00057:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00058:
+    Brtrue         L00081
+L00059:
+    Ldloc          0
+L00060:
+    Ldstr          S00137  # "!key"
+L00061:
+    Ldc_I4         5
+L00062:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00063:
+    Brtrue         L00081
+L00064:
+    Ldloc          0
+L00065:
+    Ldstr          S00138  # "/status"
+L00066:
+    Ldc_I4         5
+L00067:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00068:
+    Brtrue         L00081
+L00069:
+    Ldloc          0
+L00070:
+    Ldstr          S00139  # "!status"
+L00071:
+    Ldc_I4         5
+L00072:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00073:
+    Brtrue         L00081
+L00074:
+    Ldloc          0
+L00075:
+    Ldstr          S00140  # "/checkkey"
+L00076:
+    Ldc_I4         5
+L00077:
+    CallExtern     E0116 argc=3  # System.Boolean System.String::Equals(System.String, System.String, System.StringComparison)
+L00078:
+    Ldc_I4         0
+L00079:
+    Ceq            0
+L00080:
+    Br             L00082
+L00081:
+    Ldc_I4         0
+L00082:
+    Stloc          2
+L00083:
+    Ldloc          2
+L00084:
+    Brtrue         L00091
+L00085:
+    Ldarg          1
+L00086:
+    Ldc_I4         1
+L00087:
+    Stind_I1       0
+L00088:
+    Ldstr          S00004  # ""
+L00089:
+    Stloc          1
+L00090:
+    Br             L00104
+L00091:
+    Ldloc          0
+L00092:
+    Call           M00032 argc=1  # IsLicenseKeyShape
+L00093:
+    Ldc_I4         0
+L00094:
+    Ceq            0
+L00095:
+    Stloc          2
+L00096:
+    Ldloc          2
+L00097:
+    Brtrue         L00101
+L00098:
+    Ldloc          0
+L00099:
+    Stloc          1
+L00100:
+    Br             L00104
+L00101:
+    Ldnull         0
+L00102:
+    Stloc          1
+L00103:
+    Br             L00104
+L00104:
+    Ldloc          1
+L00105:
+    Ret            1
+L00106:
+.end

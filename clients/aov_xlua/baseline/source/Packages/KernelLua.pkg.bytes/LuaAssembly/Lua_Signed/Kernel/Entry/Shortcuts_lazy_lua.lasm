@@ -1,0 +1,1633 @@
+.version	5.3
+
+.format	0
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.integer_format	8
+.float_format	8
+.endianness	LITTLE
+
+.op	0	loadnil
+.op	1	loadbool
+.op	2	tforcall
+.op	3	gettabup
+.op	4	call
+.op	5	getupval
+.op	6	setupval
+.op	7	settable
+.op	8	tforloop
+.op	9	setlist
+.op	10	newtable
+.op	11	return
+.op	12	closure
+.op	13	loadkx
+.op	14	loadk
+.op	15	eq
+.op	16	lt
+.op	17	le
+.op	18	move
+.op	19	gettable
+.op	20	jmp
+.op	21	concat
+.op	22	vararg
+.op	23	add
+.op	24	sub
+.op	25	mul
+.op	26	mod
+.op	27	pow
+.op	28	div
+.op	29	idiv
+.op	30	band
+.op	31	bor
+.op	32	bxor
+.op	33	shl
+.op	34	shr
+.op	35	unm
+.op	36	bnot
+.op	37	not
+.op	38	len
+.op	39	settabup
+.op	40	forloop
+.op	41	tailcall
+.op	42	testset
+.op	43	forprep
+.op	44	self
+.op	45	test
+.op	46	extraarg
+
+.function	main
+
+.source	"@Assets/Prefabs/Lua/Kernel/Entry/Shortcuts_lazy.lua"
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	9
+
+.local	"LAZYN"	5	745
+.local	"N"	5	745
+.local	"C"	9	24
+.local	"NFASTMETA"	12	24
+.local	"LAZYN_NAMESPACES"	25	745
+.local	"LAZYN_ACCESS"	59	745
+.local	"NLAZYMETA"	63	78
+.local	"NFASTMETA"	66	78
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"N"
+.constant	k1	"__ENABLE_CHECKED_N__"
+.constant	k2	"getmetatable"
+.constant	k3	"setmetatable"
+.constant	k4	"__index"
+.constant	k5	"__newindex"
+.constant	k6	"CS"
+.constant	k7	"CSUI"
+.constant	k8	"Assets"
+.constant	k9	"Scripts"
+.constant	k10	"UI"
+.constant	k11	"CSGameSystem"
+.constant	k12	"GameSystem"
+.constant	k13	"CSFramework"
+.constant	k14	"Framework"
+.constant	k15	"CSGameLogic"
+.constant	k16	"GameLogic"
+.constant	k17	"INTLVideo"
+.constant	k18	"CSNucleusDrive"
+.constant	k19	"NucleusDrive"
+.constant	k20	"CSGamelet"
+.constant	k21	"com"
+.constant	k22	"vasd"
+.constant	k23	"gamelet"
+.constant	k24	"__index"
+.constant	k25	"__index"
+.constant	k26	"Apollo"
+.constant	k27	"CS.Apollo"
+.constant	k28	"ApolloHelper"
+.constant	k29	"CS.ApolloHelper"
+.constant	k30	"ApolloDataReport"
+.constant	k31	"CS.ApolloDataReport"
+.constant	k32	"enNewbieGuideBranch"
+.constant	k33	"CSGameSystem.enNewbieGuideBranch"
+.constant	k34	"enCONTAINER_TYPE"
+.constant	k35	"CSGameSystem.enCONTAINER_TYPE"
+.constant	k36	"enHeroHeadType"
+.constant	k37	"CSGameSystem.enHeroHeadType"
+.constant	k38	"enHeroJobType"
+.constant	k39	"CSGameSystem.enHeroJobType"
+.constant	k40	"RES_FLASH_ICON_SOURCEVIEW_TYPE"
+.constant	k41	L"CS.ResData.RES_FLASH_ICON_SOURCEVIEW_TYPE"
+.constant	k42	"RoleInfoOwnState"
+.constant	k43	"CSGameSystem.RoleInfoOwnState"
+.constant	k44	"EnmCDNType"
+.constant	k45	"CSGameSystem.EnmCDNType"
+.constant	k46	"enVirtualItemType"
+.constant	k47	"CSGameSystem.enVirtualItemType"
+.constant	k48	"enPayType"
+.constant	k49	"CSGameSystem.enPayType"
+.constant	k50	"Region"
+.constant	k51	"CS.BundleIdentification.Region"
+.constant	k52	"enTimerEventType"
+.constant	k53	"CSUI.enTimerEventType"
+.constant	k54	"CUITextAnimScript"
+.constant	k55	"CSUI.CUITextAnimScript"
+.constant	k56	"OLDSYS_CUIAnimatorScript"
+.constant	k57	"CSUI.OLDSYS_CUIAnimatorScript"
+.constant	k58	"CUITimelineScript"
+.constant	k59	"CSUI.CUITimelineScript"
+.constant	k60	"CUIAnimSystem"
+.constant	k61	"CS.CUIAnimSystem"
+.constant	k62	"OLDSYS_enAnimatorEventType"
+.constant	k63	"CSUI.OLDSYS_enAnimatorEventType"
+.constant	k64	"OLDSYS_CUIEvent"
+.constant	k65	"CSUI.OLDSYS_CUIEvent"
+.constant	k66	"OLDSYS_CUIEventManager"
+.constant	k67	"CSUI.OLDSYS_CUIEventManager"
+.constant	k68	"CUIEventManager"
+.constant	k69	"CSUI.CUIEventManager"
+.constant	k70	"OLDSYS_CUIEventScript"
+.constant	k71	"CSUI.OLDSYS_CUIEventScript"
+.constant	k72	"OLDSYS_CUIMiniEventScript"
+.constant	k73	"CSUI.OLDSYS_CUIMiniEventScript"
+.constant	k74	"OLDSYS_CUIFormScript"
+.constant	k75	"CSUI.OLDSYS_CUIFormScript"
+.constant	k76	"OLDSYS_CUICanvasAutoOrder"
+.constant	k77	"CSUI.OLDSYS_CUICanvasAutoOrder"
+.constant	k78	"CUITransformStatus"
+.constant	k79	"CSUI.CUITransformStatus"
+.constant	k80	"CUIFloatingWndSystem"
+.constant	k81	"CSUI.CUIFloatingWndSystem"
+.constant	k82	"DynamicLoadPrefabView"
+.constant	k83	"CSGameSystem.DynamicLoadPrefabView"
+.constant	k84	"FriendSysNetCore"
+.constant	k85	"CSGameSystem.FriendSysNetCore"
+.constant	k86	"AndriodBackEvent"
+.constant	k87	"CSUI.AndriodBackEvent"
+.constant	k88	"UtilityLimitInputField"
+.constant	k89	"CSUI.UtilityLimitInputField"
+.constant	k90	"EventID"
+.constant	k91	"CS.EventID"
+.constant	k92	"EventPatchManager"
+.constant	k93	"CSUI.EventPatchManager"
+.constant	k94	"OLDSYS_EventRouter"
+.constant	k95	"CS.OLDSYS_EventRouter"
+.constant	k96	"LuaFEvent"
+.constant	k97	"CS.Assets.LuaAdapter.LuaFEvent"
+.constant	k98	"LuaInteraction"
+.constant	k99	"CS.Assets.LuaAdapter.LuaInteraction"
+.constant	k100	"UITemplatePopBoxBgView"
+.constant	k101	"CSGameSystem.UITemplatePopBoxBgView"
+.constant	k102	"UITemplateRedPointView"
+.constant	k103	"CSGameSystem.UITemplateRedPointView"
+.constant	k104	"Utility"
+.constant	k105	"CS.Utility"
+.constant	k106	"ClipboardManager"
+.constant	k107	"CSUI.ClipboardManager"
+.constant	k108	"Gradient"
+.constant	k109	"CS.Gradient"
+.constant	k110	"CMallItemWidget"
+.constant	k111	"CS.CMallItemWidget"
+.constant	k112	"Billboard"
+.constant	k113	"CS.Billboard"
+.constant	k114	"OLDSYS_CUITimerScript"
+.constant	k115	"CSUI.OLDSYS_CUITimerScript"
+.constant	k116	"enTimerType"
+.constant	k117	"CSUI.enTimerType"
+.constant	k118	"OLDSYS_enTimerDisplayType"
+.constant	k119	"CSUI.OLDSYS_enTimerDisplayType"
+.constant	k120	"enSysEntryID"
+.constant	k121	"CSGameSystem.enSysEntryID"
+.constant	k122	"enROLEINFO_TYPE"
+.constant	k123	"CSGameSystem.enROLEINFO_TYPE"
+.constant	k124	"enSysEntryRedPointControlID"
+.constant	k125	"CSGameSystem.enSysEntryRedPointControlID"
+.constant	k126	"CUINumberSelector"
+.constant	k127	"CSUI.CUINumberSelector"
+.constant	k128	"SpriteAndMaterialUtility"
+.constant	k129	"CSUI.SpriteAndMaterialUtility"
+.constant	k130	"OLDSYS_CUIComponent"
+.constant	k131	"CSUI.OLDSYS_CUIComponent"
+.constant	k132	"LobbyEvent"
+.constant	k133	"CSGameSystem.LobbyEvent"
+.constant	k134	"CommonShareRectResizeType"
+.constant	k135	"CSGameSystem.CommonShareRectResizeType"
+.constant	k136	"OLDSYS_CUIParticleScript"
+.constant	k137	"CSUI.OLDSYS_CUIParticleScript"
+.constant	k138	"CUIAnimationEvent"
+.constant	k139	"CSUI.CUIAnimationEvent"
+.constant	k140	"CPandoraVideoPlayerComponent"
+.constant	k141	"CSUI.CPandoraVideoPlayerComponent"
+.constant	k142	"NewbieGuideScriptUtil"
+.constant	k143	"CS.NewbieGuideScriptUtil"
+.constant	k144	"CFunctionUnlockSys"
+.constant	k145	"CSGameSystem.CFunctionUnlockSys"
+.constant	k146	"CMatchingView"
+.constant	k147	"CSGameSystem.CMatchingView"
+.constant	k148	"InviteSys_Model_EventID"
+.constant	k149	"CSGameSystem.InviteSys_Model_EventID"
+.constant	k150	"CChatController"
+.constant	k151	"CSGameSystem.CChatController"
+.constant	k152	"CChatUT"
+.constant	k153	"CSGameSystem.CChatUT"
+.constant	k154	"VoiceSys"
+.constant	k155	"CSGameSystem.VoiceSys"
+.constant	k156	"EChatChannel"
+.constant	k157	"CSGameSystem.EChatChannel"
+.constant	k158	"CHeroDataFactory"
+.constant	k159	"CSGameSystem.CHeroDataFactory"
+.constant	k160	"CHeroInfo"
+.constant	k161	"CSGameSystem.CHeroInfo"
+.constant	k162	"CHeroInfoData"
+.constant	k163	"CSGameSystem.CHeroInfoData"
+.constant	k164	"CLobbySystem"
+.constant	k165	"CSGameSystem.CLobbySystem"
+.constant	k166	"CLiveEventSystem"
+.constant	k167	"CSGameSystem.CLiveEventSystem"
+.constant	k168	"CLobbyBackdropSystem"
+.constant	k169	"CSGameSystem.CLobbyBackdropSystem"
+.constant	k170	"CLobbyReturnFlowSystem"
+.constant	k171	"CSGameSystem.CLobbyReturnFlowSystem"
+.constant	k172	"ReturnFlowAddStarBuffSystem"
+.constant	k173	"CSGameSystem.ReturnFlowAddStarBuffSystem"
+.constant	k174	"CPaySystem"
+.constant	k175	"CSGameSystem.CPaySystem"
+.constant	k176	"CRoleInfo"
+.constant	k177	"CSGameSystem.CRoleInfo"
+.constant	k178	"CRoleInfoManager"
+.constant	k179	"CSGameSystem.CRoleInfoManager"
+.constant	k180	"CSkillData"
+.constant	k181	"CSGameSystem.CSkillData"
+.constant	k182	"CTask"
+.constant	k183	"CSGameSystem.CTask"
+.constant	k184	"CTaskSys"
+.constant	k185	"CSGameSystem.CTaskSys"
+.constant	k186	"CUICommonSystem"
+.constant	k187	"CSGameSystem.CUICommonSystem"
+.constant	k188	"WatchController"
+.constant	k189	"CSGameSystem.WatchController"
+.constant	k190	"RoomTeamPosView"
+.constant	k191	"CSGameSystem.RoomTeamPosView"
+.constant	k192	"CInviteView"
+.constant	k193	"CSGameSystem.CInviteView"
+.constant	k194	"CTurnTableLotterySystem"
+.constant	k195	"CSGameSystem.CTurnTableLotterySystem"
+.constant	k196	"CUseableManager"
+.constant	k197	"CSGameSystem.CUseableManager"
+.constant	k198	"DatabinTableBase"
+.constant	k199	"CSFramework.DatabinTableBase"
+.constant	k200	"EnergyCommon"
+.constant	k201	"CSGameLogic.EnergyCommon"
+.constant	k202	"HeroInfoEvent"
+.constant	k203	"CSGameSystem.HeroInfoEvent"
+.constant	k204	"HeroHelper"
+.constant	k205	"CSGameSystem.HeroHelper"
+.constant	k206	"InteractableUrl"
+.constant	k207	"CSGameSystem.InteractableUrl"
+.constant	k208	"MsgAssistantSys"
+.constant	k209	"CSGameSystem.MsgAssistantSys"
+.constant	k210	"ShareSys"
+.constant	k211	"CSGameSystem.ShareSys"
+.constant	k212	"stSkillTipParams"
+.constant	k213	"CSGameSystem.stSkillTipParams"
+.constant	k214	"TaskGuide"
+.constant	k215	"CSGameSystem.TaskGuide"
+.constant	k216	"TaskMsgHander"
+.constant	k217	"CSGameSystem.TaskMsgHander"
+.constant	k218	"UrlAction"
+.constant	k219	"CSGameSystem.UrlAction"
+.constant	k220	"ShortCodeGen"
+.constant	k221	"CSGameSystem.ShortCodeGen"
+.constant	k222	"InviteNewPlayerHelper"
+.constant	k223	"CSGameSystem.InviteNewPlayerHelper"
+.constant	k224	"TLogReportMgr"
+.constant	k225	"CSGameLogic.TLogReport.TLogReportMgr"
+.constant	k226	"CLadderSystem"
+.constant	k227	"CSGameSystem.CLadderSystem"
+.constant	k228	"CHonorRoadSystem"
+.constant	k229	"CSGameSystem.CHonorRoadSystem"
+.constant	k230	"TaskNewbieLogic"
+.constant	k231	"CS.TaskNewbieLogic"
+.constant	k232	"CHeroSelectNormalSystem"
+.constant	k233	"CSGameSystem.CHeroSelectNormalSystem"
+.constant	k234	"HeroViewType"
+.constant	k235	"CSGameSystem.HeroViewType"
+.constant	k236	"CItem"
+.constant	k237	"CSGameSystem.CItem"
+.constant	k238	"CMallItemList"
+.constant	k239	"CSGameSystem.CMallItemList"
+.constant	k240	"RewardsController"
+.constant	k241	"CSGameSystem.RewardsController"
+.constant	k242	"HeroSelectEvent"
+.constant	k243	"CSGameSystem.HeroSelectEvent"
+.constant	k244	"CInviteSystem"
+.constant	k245	"CSGameSystem.CInviteSystem"
+.constant	k246	"CInviteSystemenInvitePlat"
+.constant	k247	"CSGameSystem.CInviteSystem.enInvitePlat"
+.constant	k248	"FriendShower"
+.constant	k249	"CSGameSystem.FriendShower"
+.constant	k250	"UT"
+.constant	k251	"CSGameSystem.UT"
+.constant	k252	"CMallComponentModel"
+.constant	k253	"CSGameSystem.CMallComponentModel"
+.constant	k254	"HeadIconSys"
+.constant	k255	"CSGameSystem.HeadIconSys"
+.constant	k256	"CBindAccountSys"
+.constant	k257	"CSGameSystem.CBindAccountSys"
+.constant	k258	"CLevelCfgLogicManager"
+.constant	k259	"CSGameSystem.CLevelCfgLogicManager"
+.constant	k260	"CFriendModel"
+.constant	k261	"CSGameSystem.CFriendModel"
+.constant	k262	"CFriendView"
+.constant	k263	"CSGameSystem.CFriendView"
+.constant	k264	"CAchievementSystem"
+.constant	k265	"CSGameSystem.CAchievementSystem"
+.constant	k266	"DLCDownloadUISystem"
+.constant	k267	"CSGameSystem.DLCDownloadUISystem"
+.constant	k268	"DLCConfigMgrExtern"
+.constant	k269	"CSGameSystem.DLCConfigMgrExtern"
+.constant	k270	"DLCDataManager"
+.constant	k271	"CSGameSystem.DLCDataManager"
+.constant	k272	"CBattleGuideManager"
+.constant	k273	"CSGameLogic.CBattleGuideManager"
+.constant	k274	"CMiShuSystem"
+.constant	k275	"CSGameSystem.CMiShuSystem"
+.constant	k276	"enUIClickReprotID"
+.constant	k277	"CSGameSystem.enUIClickReprotID"
+.constant	k278	"AutoChessPlayerSkinRatity"
+.constant	k279	L"CSGameSystem.CAutoChessSystem.enAutoChessPlayerSkinRatity"
+.constant	k280	"CommonGetRewardBase"
+.constant	k281	"CSGameSystem.CommonGetRewardBase"
+.constant	k282	"CommonGetRewardState"
+.constant	k283	L"CSGameSystem.CommonGetRewardBase.RewardState"
+.constant	k284	"RES_COMMON_MODULE_REWARD_TYPE"
+.constant	k285	"CS.ResData.RES_COMMON_MODULE_REWARD_TYPE"
+.constant	k286	"SettlementSystem"
+.constant	k287	"CSGameSystem.SettlementSystem"
+.constant	k288	"CommonTools"
+.constant	k289	"CS.CommonTools"
+.constant	k290	"CRoomSystem"
+.constant	k291	"CSGameSystem.CRoomSystem"
+.constant	k292	"CharacterComponentSystem"
+.constant	k293	"CSGameSystem.CharacterComponentSystem"
+.constant	k294	"CDNCfgUrl"
+.constant	k295	"CSGameSystem.CDNCfgUrl"
+.constant	k296	"FriendSys_Model_EventID"
+.constant	k297	"CSGameSystem.FriendSys_Model_EventID"
+.constant	k298	"CHeroSelectBaseSystem"
+.constant	k299	"CSGameSystem.CHeroSelectBaseSystem"
+.constant	k300	"CHeroSelectBanPickSystem"
+.constant	k301	"CSGameSystem.CHeroSelectBanPickSystem"
+.constant	k302	"CHeroSelectLanePickSystem"
+.constant	k303	"CSGameSystem.CHeroSelectLanePickSystem"
+.constant	k304	"HeadFrameSys"
+.constant	k305	"CSGameSystem.HeadFrameSys"
+.constant	k306	"HeadChangeSystem"
+.constant	k307	"CSGameSystem.HeadChangeSystem"
+.constant	k308	"CSettingsSys"
+.constant	k309	"CSGameSystem.CSettingsSys"
+.constant	k310	"BuddleNotify"
+.constant	k311	"CSGameSystem.BuddleNotify"
+.constant	k312	"NotifyEventID"
+.constant	k313	"CSGameSystem.NotifyEventID"
+.constant	k314	"NotifyEvent"
+.constant	k315	"CSGameSystem.NotifyEvent"
+.constant	k316	"NotifySys"
+.constant	k317	"CSGameSystem.NotifySys"
+.constant	k318	"CChooseHeroHelperSys"
+.constant	k319	"CSGameSystem.CChooseHeroHelperSys"
+.constant	k320	"GameReplaySystem"
+.constant	k321	"CSGameSystem.GameReplaySystem"
+.constant	k322	"GameRecordInfo"
+.constant	k323	"CSGameSystem.GameRecordInfo"
+.constant	k324	"CShareSkinSystem"
+.constant	k325	"CSGameSystem.CShareSkinSystem"
+.constant	k326	"CSuitSystem"
+.constant	k327	"CSGameSystem.CSuitSystem"
+.constant	k328	"SkinResourceHelper"
+.constant	k329	"CSGameLogic.SkinResourceHelper"
+.constant	k330	"CHeroSelectSkillSystem"
+.constant	k331	"CSGameSystem.CHeroSelectSkillSystem"
+.constant	k332	"LSoldierRegion"
+.constant	k333	"CSNucleusDrive.Logic.LSoldierRegion"
+.constant	k334	"LMapWrapper"
+.constant	k335	"CSNucleusDrive.Logic.LMapWrapper"
+.constant	k336	"LSpawnGroup"
+.constant	k337	"CSNucleusDrive.Logic.LSpawnGroup"
+.constant	k338	"COM_PLAYERCAMP"
+.constant	k339	"CS.CSProtocol.COM_PLAYERCAMP"
+.constant	k340	"ActorMeta"
+.constant	k341	"CS.ActorMeta"
+.constant	k342	"LNavmeshCut"
+.constant	k343	L"CSNucleusDrive.Logic.Pathfinding.LNavmeshCut"
+.constant	k344	"LActorHelper"
+.constant	k345	"CSNucleusDrive.Logic.LActorHelper"
+.constant	k346	"ActorConfigData"
+.constant	k347	"CSNucleusDrive.Logic.ActorConfigData"
+.constant	k348	"ActionHelper"
+.constant	k349	"CSNucleusDrive.Logic.LAGE.ActionHelper"
+.constant	k350	"ActionHelperStorage"
+.constant	k351	L"CSNucleusDrive.Logic.LAGE.ActionHelperStorage"
+.constant	k352	"LAreaTrigger"
+.constant	k353	"CSNucleusDrive.Logic.LAreaTrigger"
+.constant	k354	"LAreaEventTriggerCustomArea"
+.constant	k355	L"CSNucleusDrive.Logic.LAreaEventTriggerCustomArea"
+.constant	k356	"BufConsumer"
+.constant	k357	"CSNucleusDrive.Logic.BufConsumer"
+.constant	k358	"ActorTypeDef"
+.constant	k359	"CS.ActorTypeDef"
+.constant	k360	"ActorTypeOrganSubType"
+.constant	k361	"CS.ActorTypeOrganSubType"
+.constant	k362	"LEngineGameObject"
+.constant	k363	L"CSNucleusDrive.VirtualEngine.LEngineGameObject"
+.constant	k364	"GameEventDef"
+.constant	k365	"CS.GameEventDef"
+.constant	k366	"enResourceType"
+.constant	k367	"CS.ResCore.enResourceType"
+.constant	k368	"AsyncLoadReq"
+.constant	k369	"CS.ResCore.AsyncLoadReq"
+.constant	k370	"CResourceManager"
+.constant	k371	"CS.ResCore.CResourceManager"
+.constant	k372	"CSoundManager"
+.constant	k373	"CS.Assets.Scripts.Sound.CSoundManager"
+.constant	k374	"CUILuaView"
+.constant	k375	"CS.Assets.LuaAdapter.CUILuaView"
+.constant	k376	"OLDSYS_CUIManager"
+.constant	k377	"CSUI.OLDSYS_CUIManager"
+.constant	k378	"GameDataMgr"
+.constant	k379	"CSFramework.GameDataMgr"
+.constant	k380	"ImmortalFramework"
+.constant	k381	"CSFramework.ImmortalFramework"
+.constant	k382	"LODMgr"
+.constant	k383	"CSFramework.LODMgr"
+.constant	k384	"LuaDataHandler"
+.constant	k385	"CS.Assets.LuaAdapter.LuaDataHandler"
+.constant	k386	"LuaLoader"
+.constant	k387	"CS.Assets.LuaAdapter.LuaLoader"
+.constant	k388	"LuaMsgHandler"
+.constant	k389	"CS.Assets.LuaAdapter.LuaMsgHandler"
+.constant	k390	"NetworkModule"
+.constant	k391	"CSFramework.NetworkModule"
+.constant	k392	"NewbieGuideManager"
+.constant	k393	"CS.NewbieGuideManager"
+.constant	k394	"ResourceLoader"
+.constant	k395	"CSFramework.ResourceLoader"
+.constant	k396	"InternationalMgr"
+.constant	k397	"CS.InternationalMgr"
+.constant	k398	"CTextManager"
+.constant	k399	"CS.CTextManager"
+.constant	k400	"LadderSettleRisingStarEffect"
+.constant	k401	"CS.LadderSettleRisingStarEffect"
+.constant	k402	"CLadderSeasonChallengeSystem"
+.constant	k403	L"CSGameSystem.CLadderSeasonChallengeSystem"
+.constant	k404	"BattleLogic"
+.constant	k405	"CS.Assets.Scripts.GameLogic.BattleLogic"
+.constant	k406	"CEquipSystem"
+.constant	k407	"CSGameSystem.CEquipSystem"
+.constant	k408	"CFriendController"
+.constant	k409	"CSGameSystem.CFriendController"
+.constant	k410	"PatSystem"
+.constant	k411	"CSGameSystem.PatSystem"
+.constant	k412	"CDimensionSystem"
+.constant	k413	"CSGameSystem.CDimensionSystem"
+.constant	k414	"CDimensionUtility"
+.constant	k415	"CSGameSystem.CDimensionUtility"
+.constant	k416	"CDimensionHelper"
+.constant	k417	"CSGameSystem.CDimensionHelper"
+.constant	k418	"COM_VIRTUAL_APPEARANCE_IMAGE_TYPE"
+.constant	k419	L"CSGameSystem.COM_VIRTUAL_APPEARANCE_IMAGE_TYPE"
+.constant	k420	"CPurchaseSys"
+.constant	k421	"CSGameSystem.CPurchaseSys"
+.constant	k422	"enDimensionActorAnimType"
+.constant	k423	"CSGameSystem.enDimensionActorAnimType"
+.constant	k424	"CDimensionAnimatorVars"
+.constant	k425	"CSGameSystem.CDimensionAnimatorVars"
+.constant	k426	"ResData"
+.constant	k427	"CS.ResData"
+.constant	k428	"RES_MONSTER_TYPE"
+.constant	k429	"CS.ResData.RES_MONSTER_TYPE"
+.constant	k430	"RES_SOLDIER_TYPE"
+.constant	k431	"CS.ResData.RES_SOLDIER_TYPE"
+.constant	k432	"RES_ORGAN_TYPE"
+.constant	k433	"CS.ResData.RES_ORGAN_TYPE"
+.constant	k434	"COM_ITEM_TYPE"
+.constant	k435	"CS.CSProtocol.COM_ITEM_TYPE"
+.constant	k436	"COM_HERO_STATS_GAMETYPE"
+.constant	k437	"CS.CSProtocol.COM_HERO_STATS_GAMETYPE"
+.constant	k438	"RES_RANK_LIMIT_TYPE"
+.constant	k439	"CS.ResData.RES_RANK_LIMIT_TYPE"
+.constant	k440	"COM_VALORPASS_BUYPASS_TYPE"
+.constant	k441	"CS.CSProtocol.COM_VALORPASS_BUYPASS_TYPE"
+.constant	k442	"RES_PRE_CHOSE_TYPES"
+.constant	k443	"CS.ResData.RES_PRE_CHOSE_TYPES"
+.constant	k444	"RES_REWARDS_TYPE"
+.constant	k445	"CS.ResData.RES_REWARDS_TYPE"
+.constant	k446	"ResCommMsgCfg"
+.constant	k447	"CS.ResData.ResCommMsgCfg"
+.constant	k448	"RES_SHOPDRAW_SUBTYPE"
+.constant	k449	"CS.ResData.RES_SHOPDRAW_SUBTYPE"
+.constant	k450	"RES_RANDOM_REWARD_TYPE"
+.constant	k451	"CS.ResData.RES_RANDOM_REWARD_TYPE"
+.constant	k452	"RES_LUCKYDRAW_ITEMTAG"
+.constant	k453	"CS.ResData.RES_LUCKYDRAW_ITEMTAG"
+.constant	k454	"MatchOpenState"
+.constant	k455	"CSGameSystem.enMatchOpenState"
+.constant	k456	"COM_REWARDS_TYPE"
+.constant	k457	"CS.CSProtocol.COM_REWARDS_TYPE"
+.constant	k458	"RES_PROP_TYPE_TYPE"
+.constant	k459	"CS.ResData.RES_PROP_TYPE_TYPE"
+.constant	k460	"COM_RANK_GOAL_GRADE_REWARD_STATUS"
+.constant	k461	L"CS.CSProtocol.COM_RANK_GOAL_GRADE_REWARD_STATUS"
+.constant	k462	"COM_GAME_TYPE"
+.constant	k463	"CS.CSProtocol.COM_GAME_TYPE"
+.constant	k464	"COMDT_WEB_CONF_RES_PAILIAN_JUMP"
+.constant	k465	L"CS.CSProtocol.COMDT_WEB_CONF_RES_PAILIAN_JUMP"
+.constant	k466	"COMDT_RES_MSG_CFG"
+.constant	k467	"CS.CSProtocol.COMDT_RES_MSG_CFG"
+.constant	k468	"ResLuckyDrawRewardForClient"
+.constant	k469	L"CS.CSProtocol.ResLuckyDrawRewardForClient"
+.constant	k470	"COMDT_LUCKY_TREE_DRAW_INFO"
+.constant	k471	"CS.CSProtocol.COMDT_LUCKY_TREE_DRAW_INFO"
+.constant	k472	"COM_SEASON_STATE_TYPE"
+.constant	k473	"CS.CSProtocol.COM_SEASON_STATE_TYPE"
+.constant	k474	"COM_BATTLE_MAP_TYPE"
+.constant	k475	"CS.CSProtocol.COM_BATTLE_MAP_TYPE"
+.constant	k476	"COM_MAIL_TYPE"
+.constant	k477	"CS.CSProtocol.COM_MAIL_TYPE"
+.constant	k478	"COM_PRESENT_MAIL_TYPE"
+.constant	k479	"CS.CSProtocol.COM_PRESENT_MAIL_TYPE"
+.constant	k480	"MAIL_OPT_MAILLISTTYPE"
+.constant	k481	"CS.CSProtocol.MAIL_OPT_MAILLISTTYPE"
+.constant	k482	"COM_MAILACCESS_TYPE"
+.constant	k483	"CS.CSProtocol.COM_MAILACCESS_TYPE"
+.constant	k484	"COM_MAILACCESSGET_TYPE"
+.constant	k485	"CS.CSProtocol.COM_MAILACCESSGET_TYPE"
+.constant	k486	"COM_MAILOPTRESULT_TYPE"
+.constant	k487	"CS.CSProtocol.COM_MAILOPTRESULT_TYPE"
+.constant	k488	"COM_RANKACTIVE_REWARD_TYPE"
+.constant	k489	"CS.CSProtocol.COM_RANKACTIVE_REWARD_TYPE"
+.constant	k490	"COM_RESERVE_MSG_RESULT_TYPE"
+.constant	k491	L"CS.CSProtocol.COM_RESERVE_MSG_RESULT_TYPE"
+.constant	k492	"NewbieGuideTriggerConditionType"
+.constant	k493	"CS.NewbieGuideTriggerConditionType"
+.constant	k494	"NewbieGuideSkipConditionType"
+.constant	k495	"CS.NewbieGuideSkipConditionType"
+.constant	k496	"INTLVideoAPI"
+.constant	k497	"INTLVideo.INTLVideoAPI"
+.constant	k498	"NewbieWeakGuideImpl"
+.constant	k499	"CS.NewbieWeakGuideImpl"
+.constant	k500	"CMallBoutiqueModel"
+.constant	k501	"CS.CMallBoutiqueModel"
+.constant	k502	"OLDSYS_CTimerManager"
+.constant	k503	"CS.OLDSYS_CTimerManager"
+.constant	k504	"MonthCheckSystem"
+.constant	k505	"CSGameSystem.MonthCheckSystem"
+.constant	k506	"ReturnSplashSystem"
+.constant	k507	"CSGameSystem.ReturnSplashSystem"
+.constant	k508	"CFileManager"
+.constant	k509	"CS.ResCore.CFileManager"
+.constant	k510	"CSkinComponent"
+.constant	k511	"CSGameSystem.CSkinComponent"
+.constant	k512	"CHeroSkin"
+.constant	k513	"CSGameSystem.CHeroSkin"
+.constant	k514	"CHeroItem"
+.constant	k515	"CSGameSystem.CHeroItem"
+.constant	k516	"OLDSYS_enFormPriority"
+.constant	k517	"CSUI.OLDSYS_enFormPriority"
+.constant	k518	"RankingInfo"
+.constant	k519	"CSGameSystem.RankingInfo"
+.constant	k520	"Ranking_Event"
+.constant	k521	"CSGameSystem.Ranking_Event"
+.constant	k522	"OfflineModeBattleEntry"
+.constant	k523	"CSGameSystem.OfflineModeBattleEntry"
+.constant	k524	"RES_MOTO_GAME_VALUE_TYPE"
+.constant	k525	"CS.ResData.RES_MOTO_GAME_VALUE_TYPE"
+.constant	k526	"CharacterCustomizationUtils"
+.constant	k527	"CSGameSystem.CharacterCustomizationUtils"
+.constant	k528	"CHeroAnimaHelper"
+.constant	k529	"CSGameSystem.CHeroAnimaHelper"
+.constant	k530	"EnmCDNDownloadState"
+.constant	k531	"CSGameSystem.EnmCDNDownloadState"
+.constant	k532	"EnmCDNPriority"
+.constant	k533	"CSGameSystem.EnmCDNPriority"
+.constant	k534	"UISys"
+.constant	k535	"CSGameSystem.UISys"
+.constant	k536	"BannerImageSys"
+.constant	k537	"CSGameSystem.BannerImageSys"
+.constant	k538	"MapManager"
+.constant	k539	"CSGameSystem.MapManager"
+.constant	k540	"CAMP_MEMBER_RANK_LIST_GET"
+.constant	k541	"CS.EventID.CAMP_MEMBER_RANK_LIST_GET"
+.constant	k542	"COM_LEGEND_TITLE_FLAG"
+.constant	k543	"CS.CSProtocol.COM_LEGEND_TITLE_FLAG"
+.constant	k544	"PuertsManager"
+.constant	k545	"CSGamelet.PuertsManager"
+.constant	k546	"InBattleMsgMgr"
+.constant	k547	"CSGameSystem.InBattleMsgMgr"
+.constant	k548	"CMatchGroundSystem"
+.constant	k549	"CSGameSystem.CMatchGroundSystem"
+.constant	k550	"CommonAttactType"
+.constant	k551	"CS.CommonAttactType"
+.constant	k552	"LastHitAndAttackOrganMode"
+.constant	k553	"CS.LastHitAndAttackOrganMode"
+.constant	k554	"CastType"
+.constant	k555	"CS.CastType"
+.constant	k556	"JoyStickShowType"
+.constant	k557	"CS.JoyStickShowType"
+.constant	k558	"EnumMoveLockTargetMode"
+.constant	k559	"CS.EnumMoveLockTargetMode"
+.constant	k560	"CameraMoveWithIndicator"
+.constant	k561	"CS.CameraMoveWithIndicator"
+.constant	k562	"SelectEnemyType"
+.constant	k563	"CS.SelectEnemyType"
+.constant	k564	"StorePosType"
+.constant	k565	"CS.StorePosType"
+.constant	k566	"MiniMapPosType"
+.constant	k567	"CS.MiniMapPosType"
+.constant	k568	"CWanWuBoxUseSys"
+.constant	k569	"CSGameSystem.CWanWuBoxUseSys"
+.constant	k570	"CLingBaoAwardFormLogic"
+.constant	k571	"CSGameSystem.CLingBaoAwardFormLogic"
+.constant	k572	"ComponentItem"
+.constant	k573	"CSGameSystem.ComponentItem"
+.constant	k574	"EUAgePolicy"
+.constant	k575	"CSGameSystem.EUAgePolicy"
+.constant	k576	"ProfilerUtility"
+.constant	k577	"CS.ProfilerUtility"
+.constant	k578	"SProfiler"
+.constant	k579	"CS.SProfiler"
+.constant	k580	"CLobbyTaskManager"
+.constant	k581	"CS.CLobbyTaskManager"
+.constant	k582	"enLobbyTaskState"
+.constant	k583	"CS.enLobbyTaskState"
+.constant	k584	"ClipJumpSys"
+.constant	k585	"CSGameSystem.ClipJumpSys"
+.constant	k586	"CExperienceCardSystem"
+.constant	k587	"CSGameSystem.CExperienceCardSystem"
+.constant	k588	"CSkinMotion"
+.constant	k589	"CSGameSystem.CSkinMotion"
+.constant	k590	"CRandomTalentsHelper"
+.constant	k591	"CSGameSystem.CRandomTalentsHelper"
+.constant	k592	"EChatTemplateType"
+.constant	k593	"CSGameSystem.EChatTemplateType"
+.constant	k594	"RedDotManagerSystem"
+.constant	k595	"CSGameSystem.RedDotManagerSystem"
+.constant	k596	"PandoraRedDataManager"
+.constant	k597	"CSGameSystem.PandoraRedDataManager"
+.constant	k598	"RES_REDDOTCONTROL_SCENE"
+.constant	k599	"CS.ResData.RES_REDDOTCONTROL_SCENE"
+.constant	k600	"RedDotParam"
+.constant	k601	"CSGameSystem.RedDotParam"
+.constant	k602	"CSuperSaturdaySystem"
+.constant	k603	"CSGameSystem.CSuperSaturdaySystem"
+.constant	k604	"CCoroutineManager"
+.constant	k605	L"CS.Assets.Scripts.Common.CCoroutineManager"
+.constant	k606	"CUITweenAnimAction"
+.constant	k607	"CSUI.CUITweenAnimAction"
+.constant	k608	"ListDragSelector"
+.constant	k609	"CSUI.ListDragSelector"
+
+.line	1	newtable      r0     0     0
+.line	1	gettabup      r1    u0    k0 ; k0 = "N"
+.line	1	test          r1     1
+.line	1	jmp            0    l6
+.line	1	newtable      r1     0     0
+.label	l6
+.line	2	gettabup      r2    u0    k1 ; k1 = "__ENABLE_CHECKED_N__"
+.line	2	test          r2     0
+.line	2	jmp            0   l25
+.line	3	newtable      r2     0     0
+.line	4	gettabup      r3    u0    k2 ; k2 = "getmetatable"
+.line	4	move          r4    r1
+.line	4	call          r3     2     2
+.line	5	gettabup      r4    u0    k3 ; k3 = "setmetatable"
+.line	5	testset       r5    r0     1
+.line	5	jmp            0   l17
+.line	5	newtable      r5     0     0
+.label	l17
+.line	5	newtable      r6     0     2
+.line	5	closure       r7    f0
+.line	5	settable      r6    k4    r7 ; k4 = "__index"
+.line	13	closure       r7    f1
+.line	13	settable      r6    k5    r7 ; k5 = "__newindex"
+.line	5	call          r4     3     2
+.line	13	move          r0    r4
+.line	13	jmp            3   l25
+.label	l25
+.line	16	newtable      r2     0     0
+.line	17	gettabup      r3    u0    k6 ; k6 = "CS"
+.line	17	settable      r2    k6    r3 ; k6 = "CS"
+.line	18	gettabup      r3    u0    k6 ; k6 = "CS"
+.line	18	gettable      r3    r3    k8 ; k8 = "Assets"
+.line	18	gettable      r3    r3    k9 ; k9 = "Scripts"
+.line	18	gettable      r3    r3   k10 ; k10 = "UI"
+.line	18	settable      r2    k7    r3 ; k7 = "CSUI"
+.line	19	gettabup      r3    u0    k6 ; k6 = "CS"
+.line	19	gettable      r3    r3    k8 ; k8 = "Assets"
+.line	19	gettable      r3    r3    k9 ; k9 = "Scripts"
+.line	19	gettable      r3    r3   k12 ; k12 = "GameSystem"
+.line	19	settable      r2   k11    r3 ; k11 = "CSGameSystem"
+.line	20	gettabup      r3    u0    k6 ; k6 = "CS"
+.line	20	gettable      r3    r3    k8 ; k8 = "Assets"
+.line	20	gettable      r3    r3    k9 ; k9 = "Scripts"
+.line	20	gettable      r3    r3   k14 ; k14 = "Framework"
+.line	20	settable      r2   k13    r3 ; k13 = "CSFramework"
+.line	21	gettabup      r3    u0    k6 ; k6 = "CS"
+.line	21	gettable      r3    r3    k8 ; k8 = "Assets"
+.line	21	gettable      r3    r3    k9 ; k9 = "Scripts"
+.line	21	gettable      r3    r3   k16 ; k16 = "GameLogic"
+.line	21	settable      r2   k15    r3 ; k15 = "CSGameLogic"
+.line	22	gettabup      r3    u0    k6 ; k6 = "CS"
+.line	22	gettable      r3    r3   k17 ; k17 = "INTLVideo"
+.line	22	settable      r2   k17    r3 ; k17 = "INTLVideo"
+.line	23	gettabup      r3    u0    k6 ; k6 = "CS"
+.line	23	gettable      r3    r3   k19 ; k19 = "NucleusDrive"
+.line	23	settable      r2   k18    r3 ; k18 = "CSNucleusDrive"
+.line	24	gettabup      r3    u0    k6 ; k6 = "CS"
+.line	24	gettable      r3    r3   k21 ; k21 = "com"
+.line	24	gettable      r3    r3   k22 ; k22 = "vasd"
+.line	24	gettable      r3    r3   k23 ; k23 = "gamelet"
+.line	24	settable      r2   k20    r3 ; k20 = "CSGamelet"
+.line	41	closure       r3    f2
+.line	43	gettabup      r4    u0    k1 ; k1 = "__ENABLE_CHECKED_N__"
+.line	43	test          r4     0
+.line	43	jmp            0   l80
+.line	44	newtable      r4     0     0
+.line	45	gettabup      r5    u0    k2 ; k2 = "getmetatable"
+.line	45	move          r6    r1
+.line	45	call          r5     2     2
+.line	53	closure       r6    f3
+.line	53	settable      r4   k24    r6 ; k24 = "__index"
+.line	54	gettable      r6    r5    k5 ; k5 = "__newindex"
+.line	54	settable      r4    k5    r6 ; k5 = "__newindex"
+.line	55	gettabup      r6    u0    k3 ; k3 = "setmetatable"
+.line	55	testset       r7    r1     1
+.line	55	jmp            0   l75
+.line	55	newtable      r7     0     0
+.label	l75
+.line	55	move          r8    r4
+.line	55	call          r6     3     2
+.line	55	move          r1    r6
+.line	55	jmp            5   l89
+.line	55	jmp            0   l89
+.label	l80
+.line	57	gettabup      r4    u0    k3 ; k3 = "setmetatable"
+.line	57	testset       r5    r1     1
+.line	57	jmp            0   l84
+.line	57	newtable      r5     0     0
+.label	l84
+.line	57	newtable      r6     0     1
+.line	57	closure       r7    f4
+.line	57	settable      r6   k25    r7 ; k25 = "__index"
+.line	57	call          r4     3     2
+.line	57	move          r1    r4
+.label	l89
+.line	60	settable      r0   k26   k27 ; k27 = "CS.Apollo"
+.line	61	settable      r0   k28   k29 ; k29 = "CS.ApolloHelper"
+.line	62	settable      r0   k30   k31 ; k31 = "CS.ApolloDataReport"
+.line	63	settable      r0   k32   k33 ; k33 = "CSGameSystem.enNewbi" (truncated)
+.line	64	settable      r0   k34   k35 ; k35 = "CSGameSystem.enCONTA" (truncated)
+.line	65	settable      r0   k36   k37 ; k37 = "CSGameSystem.enHeroH" (truncated)
+.line	66	settable      r0   k38   k39 ; k39 = "CSGameSystem.enHeroJ" (truncated)
+.line	67	settable      r0   k40   k41 ; k41 = L"CS.ResData.RES_FLASH" (truncated)
+.line	68	settable      r0   k42   k43 ; k43 = "CSGameSystem.RoleInf" (truncated)
+.line	69	settable      r0   k44   k45 ; k45 = "CSGameSystem.EnmCDNT" (truncated)
+.line	70	settable      r0   k46   k47 ; k47 = "CSGameSystem.enVirtu" (truncated)
+.line	71	settable      r0   k48   k49 ; k49 = "CSGameSystem.enPayTy" (truncated)
+.line	72	settable      r0   k50   k51 ; k51 = "CS.BundleIdentificat" (truncated)
+.line	73	settable      r0   k52   k53 ; k53 = "CSUI.enTimerEventTyp" (truncated)
+.line	74	settable      r0   k54   k55 ; k55 = "CSUI.CUITextAnimScri" (truncated)
+.line	75	settable      r0   k56   k57 ; k57 = "CSUI.OLDSYS_CUIAnima" (truncated)
+.line	76	settable      r0   k58   k59 ; k59 = "CSUI.CUITimelineScri" (truncated)
+.line	77	settable      r0   k60   k61 ; k61 = "CS.CUIAnimSystem"
+.line	78	settable      r0   k62   k63 ; k63 = "CSUI.OLDSYS_enAnimat" (truncated)
+.line	79	settable      r0   k64   k65 ; k65 = "CSUI.OLDSYS_CUIEvent"
+.line	80	settable      r0   k66   k67 ; k67 = "CSUI.OLDSYS_CUIEvent" (truncated)
+.line	81	settable      r0   k68   k69 ; k69 = "CSUI.CUIEventManager"
+.line	82	settable      r0   k70   k71 ; k71 = "CSUI.OLDSYS_CUIEvent" (truncated)
+.line	83	settable      r0   k72   k73 ; k73 = "CSUI.OLDSYS_CUIMiniE" (truncated)
+.line	84	settable      r0   k74   k75 ; k75 = "CSUI.OLDSYS_CUIFormS" (truncated)
+.line	85	settable      r0   k74   k75 ; k75 = "CSUI.OLDSYS_CUIFormS" (truncated)
+.line	86	settable      r0   k76   k77 ; k77 = "CSUI.OLDSYS_CUICanva" (truncated)
+.line	87	settable      r0   k78   k79 ; k79 = "CSUI.CUITransformSta" (truncated)
+.line	88	settable      r0   k80   k81 ; k81 = "CSUI.CUIFloatingWndS" (truncated)
+.line	89	settable      r0   k82   k83 ; k83 = "CSGameSystem.Dynamic" (truncated)
+.line	90	settable      r0   k84   k85 ; k85 = "CSGameSystem.FriendS" (truncated)
+.line	91	settable      r0   k86   k87 ; k87 = "CSUI.AndriodBackEven" (truncated)
+.line	92	settable      r0   k88   k89 ; k89 = "CSUI.UtilityLimitInp" (truncated)
+.line	93	settable      r0   k90   k91 ; k91 = "CS.EventID"
+.line	94	settable      r0   k92   k93 ; k93 = "CSUI.EventPatchManag" (truncated)
+.line	95	settable      r0   k94   k95 ; k95 = "CS.OLDSYS_EventRoute" (truncated)
+.line	96	settable      r0   k96   k97 ; k97 = "CS.Assets.LuaAdapter" (truncated)
+.line	97	settable      r0   k98   k99 ; k99 = "CS.Assets.LuaAdapter" (truncated)
+.line	98	settable      r0  k100  k101 ; k101 = "CSGameSystem.UITempl" (truncated)
+.line	99	settable      r0  k102  k103 ; k103 = "CSGameSystem.UITempl" (truncated)
+.line	100	settable      r0  k104  k105 ; k105 = "CS.Utility"
+.line	101	settable      r0  k106  k107 ; k107 = "CSUI.ClipboardManage" (truncated)
+.line	102	settable      r0  k108  k109 ; k109 = "CS.Gradient"
+.line	103	settable      r0  k110  k111 ; k111 = "CS.CMallItemWidget"
+.line	105	settable      r0  k112  k113 ; k113 = "CS.Billboard"
+.line	107	settable      r0  k114  k115 ; k115 = "CSUI.OLDSYS_CUITimer" (truncated)
+.line	108	settable      r0  k116  k117 ; k117 = "CSUI.enTimerType"
+.line	109	settable      r0  k118  k119 ; k119 = "CSUI.OLDSYS_enTimerD" (truncated)
+.line	110	settable      r0  k120  k121 ; k121 = "CSGameSystem.enSysEn" (truncated)
+.line	111	settable      r0  k122  k123 ; k123 = "CSGameSystem.enROLEI" (truncated)
+.line	112	settable      r0  k124  k125 ; k125 = "CSGameSystem.enSysEn" (truncated)
+.line	114	settable      r0  k126  k127 ; k127 = "CSUI.CUINumberSelect" (truncated)
+.line	115	settable      r0  k128  k129 ; k129 = "CSUI.SpriteAndMateri" (truncated)
+.line	116	settable      r0  k130  k131 ; k131 = "CSUI.OLDSYS_CUICompo" (truncated)
+.line	118	settable      r0  k132  k133 ; k133 = "CSGameSystem.LobbyEv" (truncated)
+.line	119	settable      r0  k134  k135 ; k135 = "CSGameSystem.CommonS" (truncated)
+.line	120	settable      r0  k136  k137 ; k137 = "CSUI.OLDSYS_CUIParti" (truncated)
+.line	121	settable      r0  k138  k139 ; k139 = "CSUI.CUIAnimationEve" (truncated)
+.line	122	settable      r0  k140  k141 ; k141 = "CSUI.CPandoraVideoPl" (truncated)
+.line	125	settable      r0  k142  k143 ; k143 = "CS.NewbieGuideScript" (truncated)
+.line	126	settable      r0  k144  k145 ; k145 = "CSGameSystem.CFuncti" (truncated)
+.line	128	settable      r0  k146  k147 ; k147 = "CSGameSystem.CMatchi" (truncated)
+.line	129	settable      r0  k148  k149 ; k149 = "CSGameSystem.InviteS" (truncated)
+.line	131	settable      r0  k150  k151 ; k151 = "CSGameSystem.CChatCo" (truncated)
+.line	132	settable      r0  k152  k153 ; k153 = "CSGameSystem.CChatUT"
+.line	133	settable      r0  k154  k155 ; k155 = "CSGameSystem.VoiceSy" (truncated)
+.line	134	settable      r0  k156  k157 ; k157 = "CSGameSystem.EChatCh" (truncated)
+.line	135	settable      r0  k158  k159 ; k159 = "CSGameSystem.CHeroDa" (truncated)
+.line	136	settable      r0  k160  k161 ; k161 = "CSGameSystem.CHeroIn" (truncated)
+.line	137	settable      r0  k162  k163 ; k163 = "CSGameSystem.CHeroIn" (truncated)
+.line	138	settable      r0  k164  k165 ; k165 = "CSGameSystem.CLobbyS" (truncated)
+.line	139	settable      r0  k166  k167 ; k167 = "CSGameSystem.CLiveEv" (truncated)
+.line	140	settable      r0  k168  k169 ; k169 = "CSGameSystem.CLobbyB" (truncated)
+.line	141	settable      r0  k170  k171 ; k171 = "CSGameSystem.CLobbyR" (truncated)
+.line	142	settable      r0  k172  k173 ; k173 = "CSGameSystem.ReturnF" (truncated)
+.line	143	settable      r0  k174  k175 ; k175 = "CSGameSystem.CPaySys" (truncated)
+.line	144	settable      r0  k176  k177 ; k177 = "CSGameSystem.CRoleIn" (truncated)
+.line	145	settable      r0  k178  k179 ; k179 = "CSGameSystem.CRoleIn" (truncated)
+.line	146	settable      r0  k180  k181 ; k181 = "CSGameSystem.CSkillD" (truncated)
+.line	147	settable      r0  k182  k183 ; k183 = "CSGameSystem.CTask"
+.line	148	settable      r0  k184  k185 ; k185 = "CSGameSystem.CTaskSy" (truncated)
+.line	149	settable      r0  k186  k187 ; k187 = "CSGameSystem.CUIComm" (truncated)
+.line	150	settable      r0  k188  k189 ; k189 = "CSGameSystem.WatchCo" (truncated)
+.line	151	settable      r0  k190  k191 ; k191 = "CSGameSystem.RoomTea" (truncated)
+.line	152	settable      r0  k192  k193 ; k193 = "CSGameSystem.CInvite" (truncated)
+.line	153	settable      r0  k194  k195 ; k195 = "CSGameSystem.CTurnTa" (truncated)
+.line	154	settable      r0  k196  k197 ; k197 = "CSGameSystem.CUseabl" (truncated)
+.line	155	settable      r0  k198  k199 ; k199 = "CSFramework.DatabinT" (truncated)
+.line	156	settable      r0  k200  k201 ; k201 = "CSGameLogic.EnergyCo" (truncated)
+.line	158	settable      r0  k202  k203 ; k203 = "CSGameSystem.HeroInf" (truncated)
+.line	160	settable      r0  k204  k205 ; k205 = "CSGameSystem.HeroHel" (truncated)
+.line	161	settable      r0  k206  k207 ; k207 = "CSGameSystem.Interac" (truncated)
+.line	162	settable      r0  k208  k209 ; k209 = "CSGameSystem.MsgAssi" (truncated)
+.line	163	settable      r0  k210  k211 ; k211 = "CSGameSystem.ShareSy" (truncated)
+.line	164	settable      r0  k212  k213 ; k213 = "CSGameSystem.stSkill" (truncated)
+.line	165	settable      r0  k214  k215 ; k215 = "CSGameSystem.TaskGui" (truncated)
+.line	166	settable      r0  k216  k217 ; k217 = "CSGameSystem.TaskMsg" (truncated)
+.line	167	settable      r0  k218  k219 ; k219 = "CSGameSystem.UrlActi" (truncated)
+.line	168	settable      r0  k220  k221 ; k221 = "CSGameSystem.ShortCo" (truncated)
+.line	169	settable      r0  k222  k223 ; k223 = "CSGameSystem.InviteN" (truncated)
+.line	170	settable      r0  k224  k225 ; k225 = "CSGameLogic.TLogRepo" (truncated)
+.line	171	settable      r0  k226  k227 ; k227 = "CSGameSystem.CLadder" (truncated)
+.line	172	settable      r0  k228  k229 ; k229 = "CSGameSystem.CHonorR" (truncated)
+.line	174	settable      r0  k230  k231 ; k231 = "CS.TaskNewbieLogic"
+.line	175	settable      r0  k232  k233 ; k233 = "CSGameSystem.CHeroSe" (truncated)
+.line	176	settable      r0  k234  k235 ; k235 = "CSGameSystem.HeroVie" (truncated)
+.line	177	settable      r0  k236  k237 ; k237 = "CSGameSystem.CItem"
+.line	178	settable      r0  k238  k239 ; k239 = "CSGameSystem.CMallIt" (truncated)
+.line	180	settable      r0  k240  k241 ; k241 = "CSGameSystem.Rewards" (truncated)
+.line	181	settable      r0  k242  k243 ; k243 = "CSGameSystem.HeroSel" (truncated)
+.line	182	settable      r0  k244  k245 ; k245 = "CSGameSystem.CInvite" (truncated)
+.line	183	settable      r0  k246  k247 ; k247 = "CSGameSystem.CInvite" (truncated)
+.line	184	settable      r0  k248  k249 ; k249 = "CSGameSystem.FriendS" (truncated)
+.line	185	settable      r0  k250  k251 ; k251 = "CSGameSystem.UT"
+.line	186	settable      r0  k252  k253 ; k253 = "CSGameSystem.CMallCo" (truncated)
+.line	187	settable      r0  k254  k255 ; k255 = "CSGameSystem.HeadIco" (truncated)
+.line	188	loadk         r4  k256 ; k256 = "CBindAccountSys"
+.line	188	loadk         r5  k257 ; k257 = "CSGameSystem.CBindAc" (truncated)
+.line	188	settable      r0    r4    r5
+.line	189	loadk         r4  k258 ; k258 = "CLevelCfgLogicManage" (truncated)
+.line	189	loadk         r5  k259 ; k259 = "CSGameSystem.CLevelC" (truncated)
+.line	189	settable      r0    r4    r5
+.line	190	loadk         r4  k260 ; k260 = "CFriendModel"
+.line	190	loadk         r5  k261 ; k261 = "CSGameSystem.CFriend" (truncated)
+.line	190	settable      r0    r4    r5
+.line	191	loadk         r4  k262 ; k262 = "CFriendView"
+.line	191	loadk         r5  k263 ; k263 = "CSGameSystem.CFriend" (truncated)
+.line	191	settable      r0    r4    r5
+.line	192	loadk         r4  k264 ; k264 = "CAchievementSystem"
+.line	192	loadk         r5  k265 ; k265 = "CSGameSystem.CAchiev" (truncated)
+.line	192	settable      r0    r4    r5
+.line	193	loadk         r4  k266 ; k266 = "DLCDownloadUISystem"
+.line	193	loadk         r5  k267 ; k267 = "CSGameSystem.DLCDown" (truncated)
+.line	193	settable      r0    r4    r5
+.line	194	loadk         r4  k268 ; k268 = "DLCConfigMgrExtern"
+.line	194	loadk         r5  k269 ; k269 = "CSGameSystem.DLCConf" (truncated)
+.line	194	settable      r0    r4    r5
+.line	195	loadk         r4  k270 ; k270 = "DLCDataManager"
+.line	195	loadk         r5  k271 ; k271 = "CSGameSystem.DLCData" (truncated)
+.line	195	settable      r0    r4    r5
+.line	198	loadk         r4  k272 ; k272 = "CBattleGuideManager"
+.line	198	loadk         r5  k273 ; k273 = "CSGameLogic.CBattleG" (truncated)
+.line	198	settable      r0    r4    r5
+.line	199	loadk         r4  k274 ; k274 = "CMiShuSystem"
+.line	199	loadk         r5  k275 ; k275 = "CSGameSystem.CMiShuS" (truncated)
+.line	199	settable      r0    r4    r5
+.line	200	loadk         r4  k276 ; k276 = "enUIClickReprotID"
+.line	200	loadk         r5  k277 ; k277 = "CSGameSystem.enUICli" (truncated)
+.line	200	settable      r0    r4    r5
+.line	201	loadk         r4  k278 ; k278 = "AutoChessPlayerSkinR" (truncated)
+.line	201	loadk         r5  k279 ; k279 = L"CSGameSystem.CAutoCh" (truncated)
+.line	201	settable      r0    r4    r5
+.line	202	loadk         r4  k280 ; k280 = "CommonGetRewardBase"
+.line	202	loadk         r5  k281 ; k281 = "CSGameSystem.CommonG" (truncated)
+.line	202	settable      r0    r4    r5
+.line	203	loadk         r4  k282 ; k282 = "CommonGetRewardState"
+.line	203	loadk         r5  k283 ; k283 = L"CSGameSystem.CommonG" (truncated)
+.line	203	settable      r0    r4    r5
+.line	204	loadk         r4  k284 ; k284 = "RES_COMMON_MODULE_RE" (truncated)
+.line	204	loadk         r5  k285 ; k285 = "CS.ResData.RES_COMMO" (truncated)
+.line	204	settable      r0    r4    r5
+.line	205	loadk         r4  k286 ; k286 = "SettlementSystem"
+.line	205	loadk         r5  k287 ; k287 = "CSGameSystem.Settlem" (truncated)
+.line	205	settable      r0    r4    r5
+.line	207	loadk         r4  k288 ; k288 = "CommonTools"
+.line	207	loadk         r5  k289 ; k289 = "CS.CommonTools"
+.line	207	settable      r0    r4    r5
+.line	209	loadk         r4  k290 ; k290 = "CRoomSystem"
+.line	209	loadk         r5  k291 ; k291 = "CSGameSystem.CRoomSy" (truncated)
+.line	209	settable      r0    r4    r5
+.line	211	loadk         r4  k292 ; k292 = "CharacterComponentSy" (truncated)
+.line	211	loadk         r5  k293 ; k293 = "CSGameSystem.Charact" (truncated)
+.line	211	settable      r0    r4    r5
+.line	213	loadk         r4  k294 ; k294 = "CDNCfgUrl"
+.line	213	loadk         r5  k295 ; k295 = "CSGameSystem.CDNCfgU" (truncated)
+.line	213	settable      r0    r4    r5
+.line	214	loadk         r4  k296 ; k296 = "FriendSys_Model_Even" (truncated)
+.line	214	loadk         r5  k297 ; k297 = "CSGameSystem.FriendS" (truncated)
+.line	214	settable      r0    r4    r5
+.line	216	loadk         r4  k298 ; k298 = "CHeroSelectBaseSyste" (truncated)
+.line	216	loadk         r5  k299 ; k299 = "CSGameSystem.CHeroSe" (truncated)
+.line	216	settable      r0    r4    r5
+.line	217	loadk         r4  k300 ; k300 = "CHeroSelectBanPickSy" (truncated)
+.line	217	loadk         r5  k301 ; k301 = "CSGameSystem.CHeroSe" (truncated)
+.line	217	settable      r0    r4    r5
+.line	218	loadk         r4  k302 ; k302 = "CHeroSelectLanePickS" (truncated)
+.line	218	loadk         r5  k303 ; k303 = "CSGameSystem.CHeroSe" (truncated)
+.line	218	settable      r0    r4    r5
+.line	219	loadk         r4  k304 ; k304 = "HeadFrameSys"
+.line	219	loadk         r5  k305 ; k305 = "CSGameSystem.HeadFra" (truncated)
+.line	219	settable      r0    r4    r5
+.line	220	loadk         r4  k306 ; k306 = "HeadChangeSystem"
+.line	220	loadk         r5  k307 ; k307 = "CSGameSystem.HeadCha" (truncated)
+.line	220	settable      r0    r4    r5
+.line	221	loadk         r4  k308 ; k308 = "CSettingsSys"
+.line	221	loadk         r5  k309 ; k309 = "CSGameSystem.CSettin" (truncated)
+.line	221	settable      r0    r4    r5
+.line	225	loadk         r4  k310 ; k310 = "BuddleNotify"
+.line	225	loadk         r5  k311 ; k311 = "CSGameSystem.BuddleN" (truncated)
+.line	225	settable      r0    r4    r5
+.line	226	loadk         r4  k312 ; k312 = "NotifyEventID"
+.line	226	loadk         r5  k313 ; k313 = "CSGameSystem.NotifyE" (truncated)
+.line	226	settable      r0    r4    r5
+.line	227	loadk         r4  k314 ; k314 = "NotifyEvent"
+.line	227	loadk         r5  k315 ; k315 = "CSGameSystem.NotifyE" (truncated)
+.line	227	settable      r0    r4    r5
+.line	228	loadk         r4  k316 ; k316 = "NotifySys"
+.line	228	loadk         r5  k317 ; k317 = "CSGameSystem.NotifyS" (truncated)
+.line	228	settable      r0    r4    r5
+.line	229	loadk         r4  k318 ; k318 = "CChooseHeroHelperSys"
+.line	229	loadk         r5  k319 ; k319 = "CSGameSystem.CChoose" (truncated)
+.line	229	settable      r0    r4    r5
+.line	230	loadk         r4  k320 ; k320 = "GameReplaySystem"
+.line	230	loadk         r5  k321 ; k321 = "CSGameSystem.GameRep" (truncated)
+.line	230	settable      r0    r4    r5
+.line	231	loadk         r4  k322 ; k322 = "GameRecordInfo"
+.line	231	loadk         r5  k323 ; k323 = "CSGameSystem.GameRec" (truncated)
+.line	231	settable      r0    r4    r5
+.line	232	loadk         r4  k324 ; k324 = "CShareSkinSystem"
+.line	232	loadk         r5  k325 ; k325 = "CSGameSystem.CShareS" (truncated)
+.line	232	settable      r0    r4    r5
+.line	233	loadk         r4  k326 ; k326 = "CSuitSystem"
+.line	233	loadk         r5  k327 ; k327 = "CSGameSystem.CSuitSy" (truncated)
+.line	233	settable      r0    r4    r5
+.line	234	loadk         r4  k328 ; k328 = "SkinResourceHelper"
+.line	234	loadk         r5  k329 ; k329 = "CSGameLogic.SkinReso" (truncated)
+.line	234	settable      r0    r4    r5
+.line	235	loadk         r4  k330 ; k330 = "CHeroSelectSkillSyst" (truncated)
+.line	235	loadk         r5  k331 ; k331 = "CSGameSystem.CHeroSe" (truncated)
+.line	235	settable      r0    r4    r5
+.line	237	loadk         r4  k332 ; k332 = "LSoldierRegion"
+.line	237	loadk         r5  k333 ; k333 = "CSNucleusDrive.Logic" (truncated)
+.line	237	settable      r0    r4    r5
+.line	238	loadk         r4  k334 ; k334 = "LMapWrapper"
+.line	238	loadk         r5  k335 ; k335 = "CSNucleusDrive.Logic" (truncated)
+.line	238	settable      r0    r4    r5
+.line	239	loadk         r4  k336 ; k336 = "LSpawnGroup"
+.line	239	loadk         r5  k337 ; k337 = "CSNucleusDrive.Logic" (truncated)
+.line	239	settable      r0    r4    r5
+.line	240	loadk         r4  k338 ; k338 = "COM_PLAYERCAMP"
+.line	240	loadk         r5  k339 ; k339 = "CS.CSProtocol.COM_PL" (truncated)
+.line	240	settable      r0    r4    r5
+.line	241	loadk         r4  k340 ; k340 = "ActorMeta"
+.line	241	loadk         r5  k341 ; k341 = "CS.ActorMeta"
+.line	241	settable      r0    r4    r5
+.line	242	loadk         r4  k342 ; k342 = "LNavmeshCut"
+.line	242	loadk         r5  k343 ; k343 = L"CSNucleusDrive.Logic" (truncated)
+.line	242	settable      r0    r4    r5
+.line	243	loadk         r4  k344 ; k344 = "LActorHelper"
+.line	243	loadk         r5  k345 ; k345 = "CSNucleusDrive.Logic" (truncated)
+.line	243	settable      r0    r4    r5
+.line	244	loadk         r4  k346 ; k346 = "ActorConfigData"
+.line	244	loadk         r5  k347 ; k347 = "CSNucleusDrive.Logic" (truncated)
+.line	244	settable      r0    r4    r5
+.line	245	loadk         r4  k348 ; k348 = "ActionHelper"
+.line	245	loadk         r5  k349 ; k349 = "CSNucleusDrive.Logic" (truncated)
+.line	245	settable      r0    r4    r5
+.line	246	loadk         r4  k350 ; k350 = "ActionHelperStorage"
+.line	246	loadk         r5  k351 ; k351 = L"CSNucleusDrive.Logic" (truncated)
+.line	246	settable      r0    r4    r5
+.line	247	loadk         r4  k352 ; k352 = "LAreaTrigger"
+.line	247	loadk         r5  k353 ; k353 = "CSNucleusDrive.Logic" (truncated)
+.line	247	settable      r0    r4    r5
+.line	248	loadk         r4  k354 ; k354 = "LAreaEventTriggerCus" (truncated)
+.line	248	loadk         r5  k355 ; k355 = L"CSNucleusDrive.Logic" (truncated)
+.line	248	settable      r0    r4    r5
+.line	249	loadk         r4  k356 ; k356 = "BufConsumer"
+.line	249	loadk         r5  k357 ; k357 = "CSNucleusDrive.Logic" (truncated)
+.line	249	settable      r0    r4    r5
+.line	250	loadk         r4  k358 ; k358 = "ActorTypeDef"
+.line	250	loadk         r5  k359 ; k359 = "CS.ActorTypeDef"
+.line	250	settable      r0    r4    r5
+.line	251	loadk         r4  k360 ; k360 = "ActorTypeOrganSubTyp" (truncated)
+.line	251	loadk         r5  k361 ; k361 = "CS.ActorTypeOrganSub" (truncated)
+.line	251	settable      r0    r4    r5
+.line	252	loadk         r4  k362 ; k362 = "LEngineGameObject"
+.line	252	loadk         r5  k363 ; k363 = L"CSNucleusDrive.Virtu" (truncated)
+.line	252	settable      r0    r4    r5
+.line	253	loadk         r4  k364 ; k364 = "GameEventDef"
+.line	253	loadk         r5  k365 ; k365 = "CS.GameEventDef"
+.line	253	settable      r0    r4    r5
+.line	255	loadk         r4  k366 ; k366 = "enResourceType"
+.line	255	loadk         r5  k367 ; k367 = "CS.ResCore.enResourc" (truncated)
+.line	255	settable      r0    r4    r5
+.line	256	loadk         r4  k368 ; k368 = "AsyncLoadReq"
+.line	256	loadk         r5  k369 ; k369 = "CS.ResCore.AsyncLoad" (truncated)
+.line	256	settable      r0    r4    r5
+.line	257	loadk         r4  k370 ; k370 = "CResourceManager"
+.line	257	loadk         r5  k371 ; k371 = "CS.ResCore.CResource" (truncated)
+.line	257	settable      r0    r4    r5
+.line	258	loadk         r4  k372 ; k372 = "CSoundManager"
+.line	258	loadk         r5  k373 ; k373 = "CS.Assets.Scripts.So" (truncated)
+.line	258	settable      r0    r4    r5
+.line	259	loadk         r4  k374 ; k374 = "CUILuaView"
+.line	259	loadk         r5  k375 ; k375 = "CS.Assets.LuaAdapter" (truncated)
+.line	259	settable      r0    r4    r5
+.line	260	loadk         r4  k376 ; k376 = "OLDSYS_CUIManager"
+.line	260	loadk         r5  k377 ; k377 = "CSUI.OLDSYS_CUIManag" (truncated)
+.line	260	settable      r0    r4    r5
+.line	261	loadk         r4  k378 ; k378 = "GameDataMgr"
+.line	261	loadk         r5  k379 ; k379 = "CSFramework.GameData" (truncated)
+.line	261	settable      r0    r4    r5
+.line	262	loadk         r4  k380 ; k380 = "ImmortalFramework"
+.line	262	loadk         r5  k381 ; k381 = "CSFramework.Immortal" (truncated)
+.line	262	settable      r0    r4    r5
+.line	263	loadk         r4  k382 ; k382 = "LODMgr"
+.line	263	loadk         r5  k383 ; k383 = "CSFramework.LODMgr"
+.line	263	settable      r0    r4    r5
+.line	264	loadk         r4  k384 ; k384 = "LuaDataHandler"
+.line	264	loadk         r5  k385 ; k385 = "CS.Assets.LuaAdapter" (truncated)
+.line	264	settable      r0    r4    r5
+.line	265	loadk         r4  k386 ; k386 = "LuaLoader"
+.line	265	loadk         r5  k387 ; k387 = "CS.Assets.LuaAdapter" (truncated)
+.line	265	settable      r0    r4    r5
+.line	266	loadk         r4  k388 ; k388 = "LuaMsgHandler"
+.line	266	loadk         r5  k389 ; k389 = "CS.Assets.LuaAdapter" (truncated)
+.line	266	settable      r0    r4    r5
+.line	267	loadk         r4  k390 ; k390 = "NetworkModule"
+.line	267	loadk         r5  k391 ; k391 = "CSFramework.NetworkM" (truncated)
+.line	267	settable      r0    r4    r5
+.line	268	loadk         r4  k392 ; k392 = "NewbieGuideManager"
+.line	268	loadk         r5  k393 ; k393 = "CS.NewbieGuideManage" (truncated)
+.line	268	settable      r0    r4    r5
+.line	269	loadk         r4  k394 ; k394 = "ResourceLoader"
+.line	269	loadk         r5  k395 ; k395 = "CSFramework.Resource" (truncated)
+.line	269	settable      r0    r4    r5
+.line	270	loadk         r4  k396 ; k396 = "InternationalMgr"
+.line	270	loadk         r5  k397 ; k397 = "CS.InternationalMgr"
+.line	270	settable      r0    r4    r5
+.line	272	loadk         r4  k398 ; k398 = "CTextManager"
+.line	272	loadk         r5  k399 ; k399 = "CS.CTextManager"
+.line	272	settable      r0    r4    r5
+.line	273	loadk         r4  k400 ; k400 = "LadderSettleRisingSt" (truncated)
+.line	273	loadk         r5  k401 ; k401 = "CS.LadderSettleRisin" (truncated)
+.line	273	settable      r0    r4    r5
+.line	274	loadk         r4  k402 ; k402 = "CLadderSeasonChallen" (truncated)
+.line	274	loadk         r5  k403 ; k403 = L"CSGameSystem.CLadder" (truncated)
+.line	274	settable      r0    r4    r5
+.line	275	loadk         r4  k404 ; k404 = "BattleLogic"
+.line	275	loadk         r5  k405 ; k405 = "CS.Assets.Scripts.Ga" (truncated)
+.line	275	settable      r0    r4    r5
+.line	278	loadk         r4  k406 ; k406 = "CEquipSystem"
+.line	278	loadk         r5  k407 ; k407 = "CSGameSystem.CEquipS" (truncated)
+.line	278	settable      r0    r4    r5
+.line	279	loadk         r4  k408 ; k408 = "CFriendController"
+.line	279	loadk         r5  k409 ; k409 = "CSGameSystem.CFriend" (truncated)
+.line	279	settable      r0    r4    r5
+.line	280	loadk         r4  k410 ; k410 = "PatSystem"
+.line	280	loadk         r5  k411 ; k411 = "CSGameSystem.PatSyst" (truncated)
+.line	280	settable      r0    r4    r5
+.line	281	loadk         r4  k412 ; k412 = "CDimensionSystem"
+.line	281	loadk         r5  k413 ; k413 = "CSGameSystem.CDimens" (truncated)
+.line	281	settable      r0    r4    r5
+.line	282	loadk         r4  k414 ; k414 = "CDimensionUtility"
+.line	282	loadk         r5  k415 ; k415 = "CSGameSystem.CDimens" (truncated)
+.line	282	settable      r0    r4    r5
+.line	283	loadk         r4  k416 ; k416 = "CDimensionHelper"
+.line	283	loadk         r5  k417 ; k417 = "CSGameSystem.CDimens" (truncated)
+.line	283	settable      r0    r4    r5
+.line	284	loadk         r4  k418 ; k418 = "COM_VIRTUAL_APPEARAN" (truncated)
+.line	284	loadk         r5  k419 ; k419 = L"CSGameSystem.COM_VIR" (truncated)
+.line	284	settable      r0    r4    r5
+.line	285	loadk         r4  k420 ; k420 = "CPurchaseSys"
+.line	285	loadk         r5  k421 ; k421 = "CSGameSystem.CPurcha" (truncated)
+.line	285	settable      r0    r4    r5
+.line	286	loadk         r4  k422 ; k422 = "enDimensionActorAnim" (truncated)
+.line	286	loadk         r5  k423 ; k423 = "CSGameSystem.enDimen" (truncated)
+.line	286	settable      r0    r4    r5
+.line	287	loadk         r4  k424 ; k424 = "CDimensionAnimatorVa" (truncated)
+.line	287	loadk         r5  k425 ; k425 = "CSGameSystem.CDimens" (truncated)
+.line	287	settable      r0    r4    r5
+.line	289	loadk         r4  k426 ; k426 = "ResData"
+.line	289	loadk         r5  k427 ; k427 = "CS.ResData"
+.line	289	settable      r0    r4    r5
+.line	290	loadk         r4  k428 ; k428 = "RES_MONSTER_TYPE"
+.line	290	loadk         r5  k429 ; k429 = "CS.ResData.RES_MONST" (truncated)
+.line	290	settable      r0    r4    r5
+.line	291	loadk         r4  k430 ; k430 = "RES_SOLDIER_TYPE"
+.line	291	loadk         r5  k431 ; k431 = "CS.ResData.RES_SOLDI" (truncated)
+.line	291	settable      r0    r4    r5
+.line	292	loadk         r4  k432 ; k432 = "RES_ORGAN_TYPE"
+.line	292	loadk         r5  k433 ; k433 = "CS.ResData.RES_ORGAN" (truncated)
+.line	292	settable      r0    r4    r5
+.line	293	loadk         r4  k434 ; k434 = "COM_ITEM_TYPE"
+.line	293	loadk         r5  k435 ; k435 = "CS.CSProtocol.COM_IT" (truncated)
+.line	293	settable      r0    r4    r5
+.line	294	loadk         r4  k436 ; k436 = "COM_HERO_STATS_GAMET" (truncated)
+.line	294	loadk         r5  k437 ; k437 = "CS.CSProtocol.COM_HE" (truncated)
+.line	294	settable      r0    r4    r5
+.line	295	loadk         r4  k438 ; k438 = "RES_RANK_LIMIT_TYPE"
+.line	295	loadk         r5  k439 ; k439 = "CS.ResData.RES_RANK_" (truncated)
+.line	295	settable      r0    r4    r5
+.line	296	loadk         r4  k440 ; k440 = "COM_VALORPASS_BUYPAS" (truncated)
+.line	296	loadk         r5  k441 ; k441 = "CS.CSProtocol.COM_VA" (truncated)
+.line	296	settable      r0    r4    r5
+.line	297	loadk         r4  k442 ; k442 = "RES_PRE_CHOSE_TYPES"
+.line	297	loadk         r5  k443 ; k443 = "CS.ResData.RES_PRE_C" (truncated)
+.line	297	settable      r0    r4    r5
+.line	298	loadk         r4  k444 ; k444 = "RES_REWARDS_TYPE"
+.line	298	loadk         r5  k445 ; k445 = "CS.ResData.RES_REWAR" (truncated)
+.line	298	settable      r0    r4    r5
+.line	299	loadk         r4  k446 ; k446 = "ResCommMsgCfg"
+.line	299	loadk         r5  k447 ; k447 = "CS.ResData.ResCommMs" (truncated)
+.line	299	settable      r0    r4    r5
+.line	300	loadk         r4  k448 ; k448 = "RES_SHOPDRAW_SUBTYPE"
+.line	300	loadk         r5  k449 ; k449 = "CS.ResData.RES_SHOPD" (truncated)
+.line	300	settable      r0    r4    r5
+.line	301	loadk         r4  k450 ; k450 = "RES_RANDOM_REWARD_TY" (truncated)
+.line	301	loadk         r5  k451 ; k451 = "CS.ResData.RES_RANDO" (truncated)
+.line	301	settable      r0    r4    r5
+.line	302	loadk         r4  k452 ; k452 = "RES_LUCKYDRAW_ITEMTA" (truncated)
+.line	302	loadk         r5  k453 ; k453 = "CS.ResData.RES_LUCKY" (truncated)
+.line	302	settable      r0    r4    r5
+.line	303	loadk         r4  k454 ; k454 = "MatchOpenState"
+.line	303	loadk         r5  k455 ; k455 = "CSGameSystem.enMatch" (truncated)
+.line	303	settable      r0    r4    r5
+.line	304	loadk         r4  k456 ; k456 = "COM_REWARDS_TYPE"
+.line	304	loadk         r5  k457 ; k457 = "CS.CSProtocol.COM_RE" (truncated)
+.line	304	settable      r0    r4    r5
+.line	305	loadk         r4  k458 ; k458 = "RES_PROP_TYPE_TYPE"
+.line	305	loadk         r5  k459 ; k459 = "CS.ResData.RES_PROP_" (truncated)
+.line	305	settable      r0    r4    r5
+.line	306	loadk         r4  k460 ; k460 = "COM_RANK_GOAL_GRADE_" (truncated)
+.line	306	loadk         r5  k461 ; k461 = L"CS.CSProtocol.COM_RA" (truncated)
+.line	306	settable      r0    r4    r5
+.line	307	loadk         r4  k462 ; k462 = "COM_GAME_TYPE"
+.line	307	loadk         r5  k463 ; k463 = "CS.CSProtocol.COM_GA" (truncated)
+.line	307	settable      r0    r4    r5
+.line	308	loadk         r4  k464 ; k464 = "COMDT_WEB_CONF_RES_P" (truncated)
+.line	308	loadk         r5  k465 ; k465 = L"CS.CSProtocol.COMDT_" (truncated)
+.line	308	settable      r0    r4    r5
+.line	309	loadk         r4  k466 ; k466 = "COMDT_RES_MSG_CFG"
+.line	309	loadk         r5  k467 ; k467 = "CS.CSProtocol.COMDT_" (truncated)
+.line	309	settable      r0    r4    r5
+.line	311	loadk         r4  k468 ; k468 = "ResLuckyDrawRewardFo" (truncated)
+.line	311	loadk         r5  k469 ; k469 = L"CS.CSProtocol.ResLuc" (truncated)
+.line	311	settable      r0    r4    r5
+.line	312	loadk         r4  k470 ; k470 = "COMDT_LUCKY_TREE_DRA" (truncated)
+.line	312	loadk         r5  k471 ; k471 = "CS.CSProtocol.COMDT_" (truncated)
+.line	312	settable      r0    r4    r5
+.line	313	loadk         r4  k472 ; k472 = "COM_SEASON_STATE_TYP" (truncated)
+.line	313	loadk         r5  k473 ; k473 = "CS.CSProtocol.COM_SE" (truncated)
+.line	313	settable      r0    r4    r5
+.line	314	loadk         r4  k474 ; k474 = "COM_BATTLE_MAP_TYPE"
+.line	314	loadk         r5  k475 ; k475 = "CS.CSProtocol.COM_BA" (truncated)
+.line	314	settable      r0    r4    r5
+.line	315	loadk         r4  k476 ; k476 = "COM_MAIL_TYPE"
+.line	315	loadk         r5  k477 ; k477 = "CS.CSProtocol.COM_MA" (truncated)
+.line	315	settable      r0    r4    r5
+.line	316	loadk         r4  k478 ; k478 = "COM_PRESENT_MAIL_TYP" (truncated)
+.line	316	loadk         r5  k479 ; k479 = "CS.CSProtocol.COM_PR" (truncated)
+.line	316	settable      r0    r4    r5
+.line	317	loadk         r4  k480 ; k480 = "MAIL_OPT_MAILLISTTYP" (truncated)
+.line	317	loadk         r5  k481 ; k481 = "CS.CSProtocol.MAIL_O" (truncated)
+.line	317	settable      r0    r4    r5
+.line	318	loadk         r4  k482 ; k482 = "COM_MAILACCESS_TYPE"
+.line	318	loadk         r5  k483 ; k483 = "CS.CSProtocol.COM_MA" (truncated)
+.line	318	settable      r0    r4    r5
+.line	319	loadk         r4  k484 ; k484 = "COM_MAILACCESSGET_TY" (truncated)
+.line	319	loadk         r5  k485 ; k485 = "CS.CSProtocol.COM_MA" (truncated)
+.line	319	settable      r0    r4    r5
+.line	320	loadk         r4  k486 ; k486 = "COM_MAILOPTRESULT_TY" (truncated)
+.line	320	loadk         r5  k487 ; k487 = "CS.CSProtocol.COM_MA" (truncated)
+.line	320	settable      r0    r4    r5
+.line	321	loadk         r4  k488 ; k488 = "COM_RANKACTIVE_REWAR" (truncated)
+.line	321	loadk         r5  k489 ; k489 = "CS.CSProtocol.COM_RA" (truncated)
+.line	321	settable      r0    r4    r5
+.line	322	loadk         r4  k490 ; k490 = "COM_RESERVE_MSG_RESU" (truncated)
+.line	322	loadk         r5  k491 ; k491 = L"CS.CSProtocol.COM_RE" (truncated)
+.line	322	settable      r0    r4    r5
+.line	323	loadk         r4  k492 ; k492 = "NewbieGuideTriggerCo" (truncated)
+.line	323	loadk         r5  k493 ; k493 = "CS.NewbieGuideTrigge" (truncated)
+.line	323	settable      r0    r4    r5
+.line	324	loadk         r4  k494 ; k494 = "NewbieGuideSkipCondi" (truncated)
+.line	324	loadk         r5  k495 ; k495 = "CS.NewbieGuideSkipCo" (truncated)
+.line	324	settable      r0    r4    r5
+.line	325	loadk         r4  k496 ; k496 = "INTLVideoAPI"
+.line	325	loadk         r5  k497 ; k497 = "INTLVideo.INTLVideoA" (truncated)
+.line	325	settable      r0    r4    r5
+.line	327	loadk         r4  k498 ; k498 = "NewbieWeakGuideImpl"
+.line	327	loadk         r5  k499 ; k499 = "CS.NewbieWeakGuideIm" (truncated)
+.line	327	settable      r0    r4    r5
+.line	329	loadk         r4  k500 ; k500 = "CMallBoutiqueModel"
+.line	329	loadk         r5  k501 ; k501 = "CS.CMallBoutiqueMode" (truncated)
+.line	329	settable      r0    r4    r5
+.line	330	loadk         r4  k502 ; k502 = "OLDSYS_CTimerManager"
+.line	330	loadk         r5  k503 ; k503 = "CS.OLDSYS_CTimerMana" (truncated)
+.line	330	settable      r0    r4    r5
+.line	331	loadk         r4  k504 ; k504 = "MonthCheckSystem"
+.line	331	loadk         r5  k505 ; k505 = "CSGameSystem.MonthCh" (truncated)
+.line	331	settable      r0    r4    r5
+.line	332	loadk         r4  k506 ; k506 = "ReturnSplashSystem"
+.line	332	loadk         r5  k507 ; k507 = "CSGameSystem.ReturnS" (truncated)
+.line	332	settable      r0    r4    r5
+.line	333	loadk         r4  k508 ; k508 = "CFileManager"
+.line	333	loadk         r5  k509 ; k509 = "CS.ResCore.CFileMana" (truncated)
+.line	333	settable      r0    r4    r5
+.line	334	loadk         r4  k510 ; k510 = "CSkinComponent"
+.line	334	loadk         r5  k511 ; k511 = "CSGameSystem.CSkinCo" (truncated)
+.line	334	settable      r0    r4    r5
+.line	335	loadk         r4  k512 ; k512 = "CHeroSkin"
+.line	335	loadk         r5  k513 ; k513 = "CSGameSystem.CHeroSk" (truncated)
+.line	335	settable      r0    r4    r5
+.line	336	loadk         r4  k514 ; k514 = "CHeroItem"
+.line	336	loadk         r5  k515 ; k515 = "CSGameSystem.CHeroIt" (truncated)
+.line	336	settable      r0    r4    r5
+.line	337	loadk         r4  k516 ; k516 = "OLDSYS_enFormPriorit" (truncated)
+.line	337	loadk         r5  k517 ; k517 = "CSUI.OLDSYS_enFormPr" (truncated)
+.line	337	settable      r0    r4    r5
+.line	338	loadk         r4  k518 ; k518 = "RankingInfo"
+.line	338	loadk         r5  k519 ; k519 = "CSGameSystem.Ranking" (truncated)
+.line	338	settable      r0    r4    r5
+.line	339	loadk         r4  k520 ; k520 = "Ranking_Event"
+.line	339	loadk         r5  k521 ; k521 = "CSGameSystem.Ranking" (truncated)
+.line	339	settable      r0    r4    r5
+.line	340	loadk         r4  k522 ; k522 = "OfflineModeBattleEnt" (truncated)
+.line	340	loadk         r5  k523 ; k523 = "CSGameSystem.Offline" (truncated)
+.line	340	settable      r0    r4    r5
+.line	341	loadk         r4  k524 ; k524 = "RES_MOTO_GAME_VALUE_" (truncated)
+.line	341	loadk         r5  k525 ; k525 = "CS.ResData.RES_MOTO_" (truncated)
+.line	341	settable      r0    r4    r5
+.line	342	loadk         r4  k526 ; k526 = "CharacterCustomizati" (truncated)
+.line	342	loadk         r5  k527 ; k527 = "CSGameSystem.Charact" (truncated)
+.line	342	settable      r0    r4    r5
+.line	343	loadk         r4  k528 ; k528 = "CHeroAnimaHelper"
+.line	343	loadk         r5  k529 ; k529 = "CSGameSystem.CHeroAn" (truncated)
+.line	343	settable      r0    r4    r5
+.line	344	loadk         r4  k530 ; k530 = "EnmCDNDownloadState"
+.line	344	loadk         r5  k531 ; k531 = "CSGameSystem.EnmCDND" (truncated)
+.line	344	settable      r0    r4    r5
+.line	345	loadk         r4  k532 ; k532 = "EnmCDNPriority"
+.line	345	loadk         r5  k533 ; k533 = "CSGameSystem.EnmCDNP" (truncated)
+.line	345	settable      r0    r4    r5
+.line	346	loadk         r4  k534 ; k534 = "UISys"
+.line	346	loadk         r5  k535 ; k535 = "CSGameSystem.UISys"
+.line	346	settable      r0    r4    r5
+.line	348	loadk         r4  k536 ; k536 = "BannerImageSys"
+.line	348	loadk         r5  k537 ; k537 = "CSGameSystem.BannerI" (truncated)
+.line	348	settable      r0    r4    r5
+.line	349	loadk         r4  k538 ; k538 = "MapManager"
+.line	349	loadk         r5  k539 ; k539 = "CSGameSystem.MapMana" (truncated)
+.line	349	settable      r0    r4    r5
+.line	350	loadk         r4  k540 ; k540 = "CAMP_MEMBER_RANK_LIS" (truncated)
+.line	350	loadk         r5  k541 ; k541 = "CS.EventID.CAMP_MEMB" (truncated)
+.line	350	settable      r0    r4    r5
+.line	351	loadk         r4  k542 ; k542 = "COM_LEGEND_TITLE_FLA" (truncated)
+.line	351	loadk         r5  k543 ; k543 = "CS.CSProtocol.COM_LE" (truncated)
+.line	351	settable      r0    r4    r5
+.line	352	loadk         r4  k544 ; k544 = "PuertsManager"
+.line	352	loadk         r5  k545 ; k545 = "CSGamelet.PuertsMana" (truncated)
+.line	352	settable      r0    r4    r5
+.line	353	loadk         r4  k546 ; k546 = "InBattleMsgMgr"
+.line	353	loadk         r5  k547 ; k547 = "CSGameSystem.InBattl" (truncated)
+.line	353	settable      r0    r4    r5
+.line	354	loadk         r4  k548 ; k548 = "CMatchGroundSystem"
+.line	354	loadk         r5  k549 ; k549 = "CSGameSystem.CMatchG" (truncated)
+.line	354	settable      r0    r4    r5
+.line	355	loadk         r4  k550 ; k550 = "CommonAttactType"
+.line	355	loadk         r5  k551 ; k551 = "CS.CommonAttactType"
+.line	355	settable      r0    r4    r5
+.line	356	loadk         r4  k552 ; k552 = "LastHitAndAttackOrga" (truncated)
+.line	356	loadk         r5  k553 ; k553 = "CS.LastHitAndAttackO" (truncated)
+.line	356	settable      r0    r4    r5
+.line	357	loadk         r4  k550 ; k550 = "CommonAttactType"
+.line	357	loadk         r5  k551 ; k551 = "CS.CommonAttactType"
+.line	357	settable      r0    r4    r5
+.line	358	loadk         r4  k554 ; k554 = "CastType"
+.line	358	loadk         r5  k555 ; k555 = "CS.CastType"
+.line	358	settable      r0    r4    r5
+.line	359	loadk         r4  k556 ; k556 = "JoyStickShowType"
+.line	359	loadk         r5  k557 ; k557 = "CS.JoyStickShowType"
+.line	359	settable      r0    r4    r5
+.line	360	loadk         r4  k558 ; k558 = "EnumMoveLockTargetMo" (truncated)
+.line	360	loadk         r5  k559 ; k559 = "CS.EnumMoveLockTarge" (truncated)
+.line	360	settable      r0    r4    r5
+.line	361	loadk         r4  k560 ; k560 = "CameraMoveWithIndica" (truncated)
+.line	361	loadk         r5  k561 ; k561 = "CS.CameraMoveWithInd" (truncated)
+.line	361	settable      r0    r4    r5
+.line	362	loadk         r4  k562 ; k562 = "SelectEnemyType"
+.line	362	loadk         r5  k563 ; k563 = "CS.SelectEnemyType"
+.line	362	settable      r0    r4    r5
+.line	363	loadk         r4  k564 ; k564 = "StorePosType"
+.line	363	loadk         r5  k565 ; k565 = "CS.StorePosType"
+.line	363	settable      r0    r4    r5
+.line	364	loadk         r4  k566 ; k566 = "MiniMapPosType"
+.line	364	loadk         r5  k567 ; k567 = "CS.MiniMapPosType"
+.line	364	settable      r0    r4    r5
+.line	365	loadk         r4  k548 ; k548 = "CMatchGroundSystem"
+.line	365	loadk         r5  k549 ; k549 = "CSGameSystem.CMatchG" (truncated)
+.line	365	settable      r0    r4    r5
+.line	366	loadk         r4  k546 ; k546 = "InBattleMsgMgr"
+.line	366	loadk         r5  k547 ; k547 = "CSGameSystem.InBattl" (truncated)
+.line	366	settable      r0    r4    r5
+.line	368	loadk         r4  k568 ; k568 = "CWanWuBoxUseSys"
+.line	368	loadk         r5  k569 ; k569 = "CSGameSystem.CWanWuB" (truncated)
+.line	368	settable      r0    r4    r5
+.line	369	loadk         r4  k570 ; k570 = "CLingBaoAwardFormLog" (truncated)
+.line	369	loadk         r5  k571 ; k571 = "CSGameSystem.CLingBa" (truncated)
+.line	369	settable      r0    r4    r5
+.line	370	loadk         r4  k572 ; k572 = "ComponentItem"
+.line	370	loadk         r5  k573 ; k573 = "CSGameSystem.Compone" (truncated)
+.line	370	settable      r0    r4    r5
+.line	371	loadk         r4  k574 ; k574 = "EUAgePolicy"
+.line	371	loadk         r5  k575 ; k575 = "CSGameSystem.EUAgePo" (truncated)
+.line	371	settable      r0    r4    r5
+.line	373	loadk         r4  k576 ; k576 = "ProfilerUtility"
+.line	373	loadk         r5  k577 ; k577 = "CS.ProfilerUtility"
+.line	373	settable      r0    r4    r5
+.line	374	loadk         r4  k578 ; k578 = "SProfiler"
+.line	374	loadk         r5  k579 ; k579 = "CS.SProfiler"
+.line	374	settable      r0    r4    r5
+.line	375	loadk         r4  k580 ; k580 = "CLobbyTaskManager"
+.line	375	loadk         r5  k581 ; k581 = "CS.CLobbyTaskManager"
+.line	375	settable      r0    r4    r5
+.line	376	loadk         r4  k582 ; k582 = "enLobbyTaskState"
+.line	376	loadk         r5  k583 ; k583 = "CS.enLobbyTaskState"
+.line	376	settable      r0    r4    r5
+.line	377	loadk         r4  k584 ; k584 = "ClipJumpSys"
+.line	377	loadk         r5  k585 ; k585 = "CSGameSystem.ClipJum" (truncated)
+.line	377	settable      r0    r4    r5
+.line	378	loadk         r4  k586 ; k586 = "CExperienceCardSyste" (truncated)
+.line	378	loadk         r5  k587 ; k587 = "CSGameSystem.CExperi" (truncated)
+.line	378	settable      r0    r4    r5
+.line	379	loadk         r4  k588 ; k588 = "CSkinMotion"
+.line	379	loadk         r5  k589 ; k589 = "CSGameSystem.CSkinMo" (truncated)
+.line	379	settable      r0    r4    r5
+.line	380	loadk         r4  k590 ; k590 = "CRandomTalentsHelper"
+.line	380	loadk         r5  k591 ; k591 = "CSGameSystem.CRandom" (truncated)
+.line	380	settable      r0    r4    r5
+.line	382	loadk         r4  k592 ; k592 = "EChatTemplateType"
+.line	382	loadk         r5  k593 ; k593 = "CSGameSystem.EChatTe" (truncated)
+.line	382	settable      r0    r4    r5
+.line	384	loadk         r4  k594 ; k594 = "RedDotManagerSystem"
+.line	384	loadk         r5  k595 ; k595 = "CSGameSystem.RedDotM" (truncated)
+.line	384	settable      r0    r4    r5
+.line	385	loadk         r4  k596 ; k596 = "PandoraRedDataManage" (truncated)
+.line	385	loadk         r5  k597 ; k597 = "CSGameSystem.Pandora" (truncated)
+.line	385	settable      r0    r4    r5
+.line	386	loadk         r4  k598 ; k598 = "RES_REDDOTCONTROL_SC" (truncated)
+.line	386	loadk         r5  k599 ; k599 = "CS.ResData.RES_REDDO" (truncated)
+.line	386	settable      r0    r4    r5
+.line	387	loadk         r4  k600 ; k600 = "RedDotParam"
+.line	387	loadk         r5  k601 ; k601 = "CSGameSystem.RedDotP" (truncated)
+.line	387	settable      r0    r4    r5
+.line	388	loadk         r4  k602 ; k602 = "CSuperSaturdaySystem"
+.line	388	loadk         r5  k603 ; k603 = "CSGameSystem.CSuperS" (truncated)
+.line	388	settable      r0    r4    r5
+.line	389	loadk         r4  k604 ; k604 = "CCoroutineManager"
+.line	389	loadk         r5  k605 ; k605 = L"CS.Assets.Scripts.Co" (truncated)
+.line	389	settable      r0    r4    r5
+.line	390	loadk         r4  k606 ; k606 = "CUITweenAnimAction"
+.line	390	loadk         r5  k607 ; k607 = "CSUI.CUITweenAnimAct" (truncated)
+.line	390	settable      r0    r4    r5
+.line	391	loadk         r4  k608 ; k608 = "ListDragSelector"
+.line	391	loadk         r5  k609 ; k609 = "CSUI.ListDragSelecto" (truncated)
+.line	391	settable      r0    r4    r5
+.line	391	return        r0     1
+
+.function	main/f0
+
+.source	null
+.linedefined	5
+.lastlinedefined	5
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+
+.local	"_"	0	3
+.local	"k"	0	3
+
+.upvalue	"C"	2	true
+
+.line	5	gettabup      r2    u0    r1
+.line	5	return        r2     2
+.line	5	return        r0     1
+
+.function	main/f1
+
+.source	null
+.linedefined	6
+.lastlinedefined	13
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+
+.local	"_"	0	16
+.local	"k"	0	16
+.local	"v"	0	16
+.local	"o"	7	16
+
+.upvalue	"C"	2	true
+.upvalue	"NFASTMETA"	3	true
+.upvalue	"N"	1	true
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"__index"
+.constant	k1	"print_err"
+.constant	k2	"Duplicated N:  {0}"
+
+.line	7	gettabup      r3    u0    r1
+.line	7	test          r3     1
+.line	7	jmp            0    l8
+.line	7	gettabup      r3    u1    k0 ; k0 = "__index"
+.line	7	getupval      r4    u2
+.line	7	move          r5    r1
+.line	7	call          r3     3     2
+.label	l8
+.line	8	test          r3     0
+.line	8	jmp            0   l15
+.line	9	gettabup      r4    u3    k1 ; k1 = "print_err"
+.line	9	loadk         r5    k2 ; k2 = "Duplicated N:  {0}"
+.line	9	move          r6    r1
+.line	9	call          r4     3     1
+.line	9	jmp            0   l16
+.label	l15
+.line	11	settabup      u0    r1    r2
+.label	l16
+.line	13	return        r0     1
+
+.function	main/f2
+
+.source	null
+.linedefined	26
+.lastlinedefined	41
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+
+.local	"k"	0	32
+.local	"accesses"	8	24
+.local	"access"	10	24
+.local	"(for index)"	13	17
+.local	"(for limit)"	13	17
+.local	"(for step)"	13	17
+.local	"i"	14	16
+
+.upvalue	"LAZYN"	0	true
+.upvalue	"_ENV"	0	false
+.upvalue	"LAZYN_NAMESPACES"	2	true
+
+.constant	k0	"string"
+.constant	k1	"split"
+.constant	k2	"."
+.constant	k3	1
+.constant	k4	2
+.constant	k5	"print_err"
+.constant	k6	L"\xe8\xab\x8b\xe6\xaa\xa2\xe6\x9f\xa5Shortcuts_lazy.lua\xe4\xb8\xad\xe9\x85\x8d\xe7\xbd\xae\xe8\xa8\xaa\xe5\x95\x8f\xe8\xb7\xaf\xe5\xbe\x91: N. {0}"
+.constant	k7	L"\xe8\xab\x8b\xe5\x9c\xa8Shortcuts_lazy.lua\xe4\xb8\xad\xe9\x85\x8d\xe7\xbd\xae\xe8\xa8\xaa\xe5\x95\x8f\xe8\xb7\xaf\xe5\xbe\x91: N. {0}"
+
+.line	27	gettabup      r1    u0    r0
+.line	27	test          r1     0
+.line	27	jmp            0   l26
+.line	28	gettabup      r1    u1    k0 ; k0 = "string"
+.line	28	gettable      r1    r1    k1 ; k1 = "split"
+.line	28	gettabup      r2    u0    r0
+.line	28	loadk         r3    k2 ; k2 = "."
+.line	28	call          r1     3     2
+.line	29	gettable      r2    r1    k3 ; k3 = 1
+.line	29	gettabup      r2    u2    r2
+.line	30	loadk         r3    k4 ; k4 = 2
+.line	30	len           r4    r1
+.line	30	loadk         r5    k3 ; k3 = 1
+.line	30	forprep       r3   l17
+.label	l15
+.line	31	gettable      r7    r1    r6
+.line	31	gettable      r2    r2    r7
+.label	l17
+.line	30	forloop       r3   l15
+.line	33	test          r2     1
+.line	33	jmp            0   l24
+.line	34	gettabup      r3    u1    k5 ; k5 = "print_err"
+.line	34	loadk         r4    k6 ; k6 = L"\xe8\xab\x8b\xe6\xaa\xa2\xe6\x9f\xa5Shortcuts_l" (truncated)
+.line	34	move          r5    r0
+.line	34	call          r3     3     1
+.label	l24
+.line	36	return        r2     2
+.line	36	jmp            0   l32
+.label	l26
+.line	38	gettabup      r1    u1    k5 ; k5 = "print_err"
+.line	38	loadk         r2    k7 ; k7 = L"\xe8\xab\x8b\xe5\x9c\xa8Shortcuts_lazy" (truncated)
+.line	38	move          r3    r0
+.line	38	call          r1     3     1
+.line	39	loadnil       r1     0
+.line	39	return        r1     2
+.label	l32
+.line	41	return        r0     1
+
+.function	main/f3
+
+.source	null
+.linedefined	46
+.lastlinedefined	53
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+
+.local	"t"	0	15
+.local	"k"	0	15
+.local	"v"	4	15
+
+.upvalue	"NFASTMETA"	5	true
+.upvalue	"LAZYN_ACCESS"	3	true
+
+.constant	k0	"__index"
+
+.line	47	gettabup      r2    u0    k0 ; k0 = "__index"
+.line	47	move          r3    r0
+.line	47	move          r4    r1
+.line	47	call          r2     3     2
+.line	48	test          r2     1
+.line	48	jmp            0   l14
+.line	49	getupval      r3    u1
+.line	49	move          r4    r1
+.line	49	call          r3     2     2
+.line	49	testset       r2    r3     1
+.line	49	jmp            0   l13
+.line	49	loadbool      r2     0     0
+.label	l13
+.line	50	settable      r0    r1    r2
+.label	l14
+.line	52	return        r2     2
+.line	53	return        r0     1
+
+.function	main/f4
+
+.source	null
+.linedefined	57
+.lastlinedefined	57
+.numparams	2
+.is_vararg	0
+.maxstacksize	4
+
+.local	"t"	0	10
+.local	"k"	0	10
+
+.upvalue	"LAZYN_ACCESS"	3	true
+
+.line	57	getupval      r2    u0
+.line	57	move          r3    r1
+.line	57	call          r2     2     2
+.line	57	test          r2     1
+.line	57	jmp            0    l7
+.line	57	loadbool      r2     0     0
+.label	l7
+.line	57	settable      r0    r1    r2
+.line	57	gettable      r2    r0    r1
+.line	57	return        r2     2
+.line	57	return        r0     1
+

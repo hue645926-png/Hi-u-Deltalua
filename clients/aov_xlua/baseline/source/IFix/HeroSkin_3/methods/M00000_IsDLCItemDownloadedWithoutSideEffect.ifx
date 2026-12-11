@@ -1,0 +1,98 @@
+# HeroSkin_3 · VM 0 · tên vai trò tổng hợp: IsDLCItemDownloadedWithoutSideEffect
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Boolean ResCore.DLC.DLCDownloaderMgrImp::IsDLCItemDownloadedWithoutSideEffect(ResCore.DLC.DLCItem)
+.function M00000
+
+L00000:
+    StackSpace     locals=2 stack=3
+L00001:
+    Ldc_I4         0
+L00002:
+    Conv_I8        0
+L00003:
+    Stloc          0
+L00004:
+    Ldarg          1
+L00005:
+    Ldfld          F0000  # System.String ResCore.DLC.DLCItem::ResPath
+L00006:
+    CallExtern     E0000 argc=1  # System.Int32 System.Object::GetHashCode()
+L00007:
+    Stloc          1
+L00008:
+    Ldarg          0
+L00009:
+    Ldfld          F0001  # ResCore.DLC.DLCFileDownloadSession ResCore.DLC.DLCDownloaderMgrImp::_DLCdownloadSession
+L00010:
+    Brtrue         L00013
+L00011:
+    Ldc_I4         0
+L00012:
+    Ret            1
+L00013:
+    Ldarg          0
+L00014:
+    Ldfld          F0002  # System.Collections.Generic.Dictionary`2<System.Int32,System.UInt64> ResCore.DLC.DLCDownloaderMgrImp::_downloadedFiles
+L00015:
+    Ldloc          1
+L00016:
+    Ldloca         0
+L00017:
+    CallExtern     E0001 argc=3  # System.Boolean System.Collections.Generic.Dictionary`2<System.Int32,System.UInt64>::TryGetValue(System.Int32, System.UInt64&)
+L00018:
+    Brfalse        L00026
+L00019:
+    Ldarg          0
+L00020:
+    Ldarg          1
+L00021:
+    Ldloc          0
+L00022:
+    CallExtern     E0002 argc=3  # System.Boolean ResCore.DLC.DLCDownloaderMgrImp::IsDLCItemNeedDownload(ResCore.DLC.DLCItem, System.UInt64)
+L00023:
+    Ldc_I4         0
+L00024:
+    Ceq            0
+L00025:
+    Ret            1
+L00026:
+    Ldarg          0
+L00027:
+    Ldfld          F0003  # System.Boolean ResCore.DLC.DLCDownloaderMgrImp::optimizeRecordResCrc
+L00028:
+    Brtrue         L00037
+L00029:
+    Ldarg          0
+L00030:
+    Ldfld          F0004  # System.Collections.Generic.HashSet`1<System.String> ResCore.DLC.DLCDownloaderMgrImp::_delayCRCCheckPath
+L00031:
+    Ldarg          1
+L00032:
+    Ldfld          F0000  # System.String ResCore.DLC.DLCItem::ResPath
+L00033:
+    CallExtern     E0003 argc=2  # System.Boolean System.Collections.Generic.HashSet`1<System.String>::Contains(System.String)
+L00034:
+    Brfalse        L00037
+L00035:
+    Ldc_I4         1
+L00036:
+    Ret            1
+L00037:
+    Ldarg          0
+L00038:
+    Ldfld          F0001  # ResCore.DLC.DLCFileDownloadSession ResCore.DLC.DLCDownloaderMgrImp::_DLCdownloadSession
+L00039:
+    Ldarg          1
+L00040:
+    Ldfld          F0000  # System.String ResCore.DLC.DLCItem::ResPath
+L00041:
+    CallExtern     E0004 argc=2  # System.Boolean ResCore.DLC.DLCFileDownloadSession::IsFileExistInServer(System.String)
+L00042:
+    Ldc_I4         0
+L00043:
+    Ceq            0
+L00044:
+    Ret            1
+L00045:
+.end

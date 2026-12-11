@@ -1,0 +1,34 @@
+03a20bdc ldr      w8, [sp, #0xac]
+03a20be0 cbz      w8, #0x3a286e4
+03a20be4 ldrsw    x8, [x19, #4]
+03a20be8 cmn      w8, #1
+03a20bec b.eq     #0x3a21200
+03a20bf0 ldr      x9, [sp, #0xb0]
+03a20bf4 ldr      x9, [x9, #0x18]
+03a20bf8 cbz      x9, #0x3a2891c
+03a20bfc ldr      w10, [x9, #0x10]
+03a20c00 ldr      x11, [sp, #0x90]
+03a20c04 cmp      w10, w11
+03a20c08 b.ls     #0x3a28914
+03a20c0c ldr      x10, [sp, #0x88]
+03a20c10 add      x9, x9, x10, lsl #3
+03a20c14 ldr      x9, [x9, #0x18]
+03a20c18 cbz      x9, #0x3a2893c
+03a20c1c ldr      w10, [x9, #0x10]
+03a20c20 cmp      w8, w10
+03a20c24 b.hs     #0x3a2894c
+03a20c28 add      x8, x9, x8, lsl #3
+03a20c2c ldr      x8, [x8, #0x18]
+03a20c30 cbz      x8, #0x3a2892c
+03a20c34 ldr      w9, [x8, #0x24]
+03a20c38 ldr      w10, [sp, #0xac]
+03a20c3c cmp      w10, w9
+03a20c40 b.lt     #0x3a21194
+03a20c44 ldr      w9, [x8, #0x20]
+03a20c48 cmp      w10, w9
+03a20c4c b.ge     #0x3a21194
+03a20c50 ldr      x8, [sp, #0x98]
+03a20c54 add      x19, x8, w10, sxtw #3
+03a20c58 str      wzr, [sp, #0xac]
+03a20c5c cbnz     x19, #0x3a20ba0
+03a20c60 b        #0x3a2148c

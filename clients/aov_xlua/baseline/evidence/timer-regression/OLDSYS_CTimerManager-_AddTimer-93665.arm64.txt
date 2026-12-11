@@ -1,0 +1,61 @@
+04e199c0 stp      x26, x25, [sp, #-0x50]!
+04e199c4 stp      x24, x23, [sp, #0x10]
+04e199c8 stp      x22, x21, [sp, #0x20]
+04e199cc stp      x20, x19, [sp, #0x30]
+04e199d0 stp      x29, x30, [sp, #0x40]
+04e199d4 add      x29, sp, #0x40
+04e199d8 mov      x21, x5
+04e199dc mov      x20, x4
+04e199e0 mov      x22, x3
+04e199e4 mov      x24, x2
+04e199e8 mov      x23, x1
+04e199ec mov      x19, x0
+04e199f0 adrp     x26, #0xd585000
+04e199f4 ldrb     w8, [x26, #0xa82]
+04e199f8 adrp     x25, #0xd0de000
+04e199fc add      x25, x25, #0xab8
+04e19a00 tbnz     w8, #0, #0x4e19a24
+04e19a04 adrp     x0, #0xd0de000
+04e19a08 add      x0, x0, #0xab8
+04e19a0c bl       #0xafa457c
+04e19a10 adrp     x0, #0xd0fa000
+04e19a14 add      x0, x0, #0x8c8
+04e19a18 bl       #0xafa457c
+04e19a1c mov      w8, #1
+04e19a20 strb     w8, [x26, #0xa82]
+04e19a24 ldr      w8, [x19, #0x10]
+04e19a28 add      w8, w8, #1
+04e19a2c str      w8, [x19, #0x10]
+04e19a30 ldr      x0, [x25]
+04e19a34 bl       #0x2c4c4a8
+04e19a38 cbz      x0, #0x4e19ab4
+04e19a3c mov      x1, x0
+04e19a40 ldr      w8, [x19, #0x10]
+04e19a44 cmp      w24, #0
+04e19a48 csinv    w9, w24, wzr, ne
+04e19a4c stp      w9, w23, [x0, #0x28]
+04e19a50 stp      x22, xzr, [x0, #0x18]
+04e19a54 str      wzr, [x0, #0x30]
+04e19a58 mov      w9, #0x100
+04e19a5c strh     w9, [x0, #0x34]
+04e19a60 stp      w8, wzr, [x0, #0x38]
+04e19a64 str      x21, [x0, #0x40]
+04e19a68 ldr      x8, [x19, #8]
+04e19a6c cbz      x8, #0x4e19ac0
+04e19a70 ldr      w9, [x8, #0x10]
+04e19a74 cmp      w9, w20
+04e19a78 b.ls     #0x4e19acc
+04e19a7c add      x8, x8, w20, sxtw #3
+04e19a80 ldr      x0, [x8, #0x18]
+04e19a84 cbz      x0, #0x4e19ad0
+04e19a88 adrp     x8, #0xd0fa000
+04e19a8c add      x8, x8, #0x8c8
+04e19a90 ldr      x2, [x8]
+04e19a94 bl       #0x198235c
+04e19a98 ldr      w0, [x19, #0x10]
+04e19a9c ldp      x29, x30, [sp, #0x40]
+04e19aa0 ldp      x20, x19, [sp, #0x30]
+04e19aa4 ldp      x22, x21, [sp, #0x20]
+04e19aa8 ldp      x24, x23, [sp, #0x10]
+04e19aac ldp      x26, x25, [sp], #0x50
+04e19ab0 ret      

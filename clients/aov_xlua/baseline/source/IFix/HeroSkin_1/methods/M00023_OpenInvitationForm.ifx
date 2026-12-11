@@ -1,0 +1,198 @@
+# HeroSkin_1 · VM 23 · tên vai trò tổng hợp: OpenInvitationForm
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.CInviteSystem::OpenInvitationForm(System.Boolean, System.Int32, System.Boolean)
+.function M00023
+
+L00000:
+    StackSpace     locals=5 stack=20
+L00001:
+    Ldc_I4         18402
+L00002:
+    CallExtern     E0004 argc=1  # System.Boolean bq.TsHotfixCommonHelper::CheckNeedHot(System.Int32)
+L00003:
+    Brfalse        L00032
+L00004:
+    Ldc_I4         18402
+L00005:
+    Ldloca         2
+L00006:
+    Ldloca         3
+L00007:
+    Ldarg          0
+L00008:
+    Ldstr          S00078  # "bib"
+L00009:
+    Ldarga         1
+L00010:
+    Conv_U         0
+L00011:
+    Ldarga         2
+L00012:
+    Conv_U         0
+L00013:
+    Ldarga         3
+L00014:
+    Conv_U         0
+L00015:
+    Ldnull         0
+L00016:
+    Ldnull         0
+L00017:
+    Ldnull         0
+L00018:
+    Ldnull         0
+L00019:
+    Ldnull         0
+L00020:
+    Ldnull         0
+L00021:
+    Ldnull         0
+L00022:
+    Ldnull         0
+L00023:
+    Ldnull         0
+L00024:
+    Ldnull         0
+L00025:
+    Ldnull         0
+L00026:
+    Ldnull         0
+L00027:
+    CallExtern     E0250 argc=20  # System.Boolean bq.TsHotfixCommonHelper::TryExecuteHotUpdateUnsafe(System.Int32, System.Boolean&, System.Object&, System.Object, System.String, System.Void*, System.Void*, System.Void*, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object, System.Object)
+L00028:
+    Brfalse        L00032
+L00029:
+    Ldloc          2
+L00030:
+    Brfalse        L00032
+L00031:
+    Ret            0
+L00032:
+    CallExtern     E0251 argc=0  # Assets.Scripts.UI.OLDSYS_CUIManager Singleton`1<Assets.Scripts.UI.OLDSYS_CUIManager>::GetInstance()
+L00033:
+    Ldsfld         F0125  # System.String Assets.Scripts.GameSystem.CInviteSystem::PATH_INVITATION_MSG_FORM
+L00034:
+    CallExtern     E0084 argc=2  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.UI.OLDSYS_CUIManager::GetForm(System.String)
+L00035:
+    Stloc          0
+L00036:
+    Ldloc          0
+L00037:
+    Ldnull         0
+L00038:
+    CallExtern     E0055 argc=2  # System.Boolean UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object)
+L00039:
+    Brfalse        L00075
+L00040:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00041:
+    Ldstr          S00079  # "没有get到邀请界面form，需要open"
+L00042:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00043:
+    Pop            0
+L00044:
+    CallExtern     E0252 argc=0  # Assets.Scripts.UI.OLDSYS_CUIManager Singleton`1<Assets.Scripts.UI.OLDSYS_CUIManager>::GetInstance()
+L00045:
+    Ldsfld         F0125  # System.String Assets.Scripts.GameSystem.CInviteSystem::PATH_INVITATION_MSG_FORM
+L00046:
+    Ldc_I4         0
+L00047:
+    Ldc_I4         1
+L00048:
+    Ldc_I4         0
+L00049:
+    Ldnull         0
+L00050:
+    Ldc_I4         0
+L00051:
+    Ldnull         0
+L00052:
+    Ldc_I4         0
+L00053:
+    Ldnull         0
+L00054:
+    Ldc_I4         0
+L00055:
+    CallExtern     E0253 argc=11  # Assets.Scripts.UI.OLDSYS_CUIFormScript Assets.Scripts.UI.OLDSYS_CUIManager::OpenForm(System.String, System.Boolean, System.Boolean, System.Boolean, Assets.Scripts.UI.FormParamBase, System.Boolean, System.String, System.Boolean, UnityEngine.GameObject, System.Int32)
+L00056:
+    Stloc          0
+L00057:
+    Ldloc          0
+L00058:
+    Ldnull         0
+L00059:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00060:
+    Brfalse        L00079
+L00061:
+    Ldloc          0
+L00062:
+    CallExtern     E0179 argc=1  # UnityEngine.Transform UnityEngine.Component::get_transform()
+L00063:
+    Ldstr          S00080  # "Panel/Right_TaskPanel"
+L00064:
+    CallExtern     E0254 argc=2  # UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+L00065:
+    Stloc          4
+L00066:
+    Ldloc          4
+L00067:
+    Ldnull         0
+L00068:
+    CallExtern     E0015 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00069:
+    Brfalse        L00079
+L00070:
+    Ldloc          4
+L00071:
+    CallExtern     E0062 argc=1  # UnityEngine.GameObject UnityEngine.Component::get_gameObject()
+L00072:
+    Ldc_I4         0
+L00073:
+    CallExtern     E0061 argc=2  # System.Void GameObjectExtension::CustomSetActive(UnityEngine.GameObject, System.Boolean)
+L00074:
+    Br             L00079
+L00075:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00076:
+    Ldstr          S00081  # "已经get到了邀请界面form，无需open"
+L00077:
+    CallExtern     E0000 argc=2  # System.Boolean bq.log::info(System.String)
+L00078:
+    Pop            0
+L00079:
+    Newobj         E0255 argc=0  # System.Void System.Collections.Generic.Dictionary`2<System.String,System.Object>::.ctor()
+L00080:
+    Dup            0
+L00081:
+    Ldstr          S00082  # "type"
+L00082:
+    Ldstr          S00083  # "OpenInvitationForm"
+L00083:
+    CallExtern     E0256 argc=3  # System.Void System.Collections.Generic.Dictionary`2<System.String,System.Object>::set_Item(System.String, System.Object)
+L00084:
+    CallExtern     E0257 argc=1  # System.String NGame.MiniJSON.Json::Serialize(System.Object)
+L00085:
+    Stloc          1
+L00086:
+    CallExtern     E0258 argc=0  # com.tencent.pandora.Pandora com.tencent.pandora.Pandora::get_Instance()
+L00087:
+    Ldloc          1
+L00088:
+    CallExtern     E0259 argc=2  # System.Void com.tencent.pandora.Pandora::DoJson(System.String)
+L00089:
+    Ldarg          0
+L00090:
+    Ldarg          1
+L00091:
+    Ldarg          2
+L00092:
+    Ldarg          3
+L00093:
+    CallExtern     E0260 argc=4  # System.Void Assets.Scripts.GameSystem.CInviteSystem::RefreshInvitationForm(System.Boolean, System.Int32, System.Boolean)
+L00094:
+    Ret            0
+L00095:
+.end

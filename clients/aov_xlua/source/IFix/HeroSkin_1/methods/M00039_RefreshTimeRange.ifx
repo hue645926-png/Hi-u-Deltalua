@@ -1,0 +1,94 @@
+# HeroSkin_1 · VM 39 · tên vai trò tổng hợp: RefreshTimeRange
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameLogic.AnniverseraryTitleMgr::RefreshTimeRange()
+.function M00039
+
+L00000:
+    StackSpace     locals=5 stack=4
+L00001:
+    Ldc_I4         24498
+L00002:
+    CallExtern     E0004 argc=1  # System.Boolean bq.TsHotfixCommonHelper::CheckNeedHot(System.Int32)
+L00003:
+    Brfalse        L00013
+L00004:
+    Ldc_I4         24498
+L00005:
+    Ldloca         3
+L00006:
+    Ldloca         4
+L00007:
+    Ldarg          0
+L00008:
+    CallExtern     E0048 argc=4  # System.Boolean bq.TsHotfixCommonHelper::TryExecuteHotUpdateUnsafe(System.Int32, System.Boolean&, System.Object&, System.Object)
+L00009:
+    Brfalse        L00013
+L00010:
+    Ldloc          3
+L00011:
+    Brfalse        L00013
+L00012:
+    Ret            0
+L00013:
+    CallExtern     E0621 argc=0  # System.Int32 Assets.Scripts.GameSystem.CRoleInfo::GetCurrentUTCTime()
+L00014:
+    Conv_I8        0
+L00015:
+    Stloc          0
+L00016:
+    Ldarg          0
+L00017:
+    Ldfld          F0184  # System.UInt64 Assets.Scripts.GameLogic.AnniverseraryTitleMgr::m_ullStartTime
+L00018:
+    CallExtern     E0622 argc=1  # System.UInt32 Utility::DatetimeToTimestamp(System.UInt64)
+L00019:
+    Conv_U8        0
+L00020:
+    Stloc          1
+L00021:
+    Ldarg          0
+L00022:
+    Ldfld          F0185  # System.UInt64 Assets.Scripts.GameLogic.AnniverseraryTitleMgr::m_ullEndTime
+L00023:
+    CallExtern     E0622 argc=1  # System.UInt32 Utility::DatetimeToTimestamp(System.UInt64)
+L00024:
+    Conv_U8        0
+L00025:
+    Stloc          2
+L00026:
+    Ldarg          0
+L00027:
+    Ldloc          1
+L00028:
+    Brfalse        L00032
+L00029:
+    Ldloc          1
+L00030:
+    Ldloc          0
+L00031:
+    Bge_Un         L00040
+L00032:
+    Ldloc          2
+L00033:
+    Brfalse        L00038
+L00034:
+    Ldloc          0
+L00035:
+    Ldloc          2
+L00036:
+    Clt_Un         0
+L00037:
+    Br             L00041
+L00038:
+    Ldc_I4         1
+L00039:
+    Br             L00041
+L00040:
+    Ldc_I4         0
+L00041:
+    Stfld          F0186  # System.Boolean Assets.Scripts.GameLogic.AnniverseraryTitleMgr::m_bInTimeRange
+L00042:
+    Ret            0
+L00043:
+.end

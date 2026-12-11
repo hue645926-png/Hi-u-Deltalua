@@ -1,0 +1,979 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/Util/MultiTouchRecognizer.mjs.qjbc
+; Size: 3396 bytes (3396 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Exports:
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=51  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=2  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (51 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] get_var                  U    ; stack -0 +1
+  [0x0015] get_field                Vector2    ; stack -1 +1
+  [0x001A] get_field                zero    ; stack -1 +1
+  [0x001F] put_field                pos    ; stack -2 +0
+  [0x0024] get_loc0                    ; stack -0 +1
+  [0x0025] push_0                      ; stack -0 +1
+  [0x0026] put_field                touchId    ; stack -2 +0
+  [0x002B] get_loc0                    ; stack -0 +1
+  [0x002C] push_false                  ; stack -0 +1
+  [0x002D] put_field                valid    ; stack -2 +0
+  [0x0032] return_undef                ; stack -0 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=2  cpool=1  bytecode_len=134  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=16  pc2line_len=12
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] <class_fields_init>  var_idx=3 kind=0 local const
+  ;   [ 1] TouchInfo            var_idx=0 kind=0 
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[19] 0.5
+  ; ----- Bytecode (134 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] push_const8              c[19]    ; stack -0 +1
+  [0x0012] put_field                doubleClickThreshold    ; stack -2 +0
+  [0x0017] get_loc0                    ; stack -0 +1
+  [0x0018] push_false                  ; stack -0 +1
+  [0x0019] put_field                isEnablePanWhenPitch    ; stack -2 +0
+  [0x001E] get_loc0                    ; stack -0 +1
+  [0x001F] get_var_ref_check        1    ; stack -0 +1
+  [0x0022] dup                         ; stack -1 +2
+  [0x0023] call_constructor         nargs=0    ; stack -2 +1
+  [0x0026] put_field                touch1    ; stack -2 +0
+  [0x002B] get_loc0                    ; stack -0 +1
+  [0x002C] get_var_ref_check        1    ; stack -0 +1
+  [0x002F] dup                         ; stack -1 +2
+  [0x0030] call_constructor         nargs=0    ; stack -2 +1
+  [0x0033] put_field                touch2    ; stack -2 +0
+  [0x0038] get_loc0                    ; stack -0 +1
+  [0x0039] push_0                      ; stack -0 +1
+  [0x003A] put_field                touchCount    ; stack -2 +0
+  [0x003F] get_loc0                    ; stack -0 +1
+  [0x0040] push_0                      ; stack -0 +1
+  [0x0041] put_field                pinchStartLength    ; stack -2 +0
+  [0x0046] get_loc0                    ; stack -0 +1
+  [0x0047] push_false                  ; stack -0 +1
+  [0x0048] put_field                hasPinchStartLength    ; stack -2 +0
+  [0x004D] get_loc0                    ; stack -0 +1
+  [0x004E] get_var                  U    ; stack -0 +1
+  [0x0053] get_field                Vector2    ; stack -1 +1
+  [0x0058] get_field                zero    ; stack -1 +1
+  [0x005D] put_field                pinchCenter    ; stack -2 +0
+  [0x0062] get_loc0                    ; stack -0 +1
+  [0x0063] get_var                  U    ; stack -0 +1
+  [0x0068] get_field                Vector2    ; stack -1 +1
+  [0x006D] get_field                zero    ; stack -1 +1
+  [0x0072] put_field                panBeginPos    ; stack -2 +0
+  [0x0077] get_loc0                    ; stack -0 +1
+  [0x0078] push_false                  ; stack -0 +1
+  [0x0079] put_field                hasPanBeginPos    ; stack -2 +0
+  [0x007E] get_loc0                    ; stack -0 +1
+  [0x007F] push_0                      ; stack -0 +1
+  [0x0080] put_field                lastClickTime    ; stack -2 +0
+  [0x0085] return_undef                ; stack -0 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=19  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=29  pc2line_len=3
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] processor            scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (19 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_arg0                    ; stack -0 +1
+  [0x0004] put_field                processor    ; stack -2 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] get_field2               Clear    ; stack -1 +2
+  [0x000F] call_method              nargs=0    ; stack -2 +1
+  [0x0012] return_undef                ; stack -0 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=48  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=33  pc2line_len=6
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (48 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                touch1    ; stack -1 +1
+  [0x0008] push_false                  ; stack -0 +1
+  [0x0009] put_field                valid    ; stack -2 +0
+  [0x000E] get_loc0                    ; stack -0 +1
+  [0x000F] get_field                touch2    ; stack -1 +1
+  [0x0014] push_false                  ; stack -0 +1
+  [0x0015] put_field                valid    ; stack -2 +0
+  [0x001A] get_loc0                    ; stack -0 +1
+  [0x001B] push_0                      ; stack -0 +1
+  [0x001C] put_field                touchCount    ; stack -2 +0
+  [0x0021] get_loc0                    ; stack -0 +1
+  [0x0022] push_false                  ; stack -0 +1
+  [0x0023] put_field                hasPinchStartLength    ; stack -2 +0
+  [0x0028] get_loc0                    ; stack -0 +1
+  [0x0029] push_false                  ; stack -0 +1
+  [0x002A] put_field                hasPanBeginPos    ; stack -2 +0
+  [0x002F] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=13  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=40  pc2line_len=2
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] touch                scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (13 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               RemoveTouch    ; stack -1 +2
+  [0x0008] get_arg0                    ; stack -0 +1
+  [0x0009] call_method              nargs=1    ; stack -2 +1
+  [0x000C] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=23  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=43  pc2line_len=3
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] touch                scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (23 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               AddTouch    ; stack -1 +2
+  [0x0008] get_arg0                    ; stack -0 +1
+  [0x0009] call_method              nargs=1    ; stack -2 +1
+  [0x000C] drop                        ; stack -1 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_field2               BeginTouchForPan    ; stack -1 +2
+  [0x0013] call_method              nargs=0    ; stack -2 +1
+  [0x0016] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=78  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=47  pc2line_len=6
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] uiEvent              scope=0 next=0 kind=0 
+  ;   [ 1] oldTime              scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (78 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                lastClickTime    ; stack -1 +1
+  [0x000B] put_loc0                    ; stack -1 +0
+  [0x000C] get_loc1                    ; stack -0 +1
+  [0x000D] get_var                  Date    ; stack -0 +1
+  [0x0012] dup                         ; stack -1 +2
+  [0x0013] call_constructor         nargs=0    ; stack -2 +1
+  [0x0016] get_field2               getTime    ; stack -1 +2
+  [0x001B] call_method              nargs=0    ; stack -2 +1
+  [0x001E] put_field                lastClickTime    ; stack -2 +0
+  [0x0023] get_loc1                    ; stack -0 +1
+  [0x0024] get_field                lastClickTime    ; stack -1 +1
+  [0x0029] get_loc_check            0    ; stack -0 +1
+  [0x002C] sub                         ; stack -2 +1
+  [0x002D] get_loc1                    ; stack -0 +1
+  [0x002E] get_field                doubleClickThreshold    ; stack -1 +1
+  [0x0033] lt                          ; stack -2 +1
+  [0x0034] if_false8                -> 0x004D    ; stack -1 +0
+  [0x0036] get_loc1                    ; stack -0 +1
+  [0x0037] push_0                      ; stack -0 +1
+  [0x0038] put_field                lastClickTime    ; stack -2 +0
+  [0x003D] get_loc1                    ; stack -0 +1
+  [0x003E] get_field                processor    ; stack -1 +1
+  [0x0043] get_field2               OnDoubleClick    ; stack -1 +2
+  [0x0048] get_arg0                    ; stack -0 +1
+  [0x0049] call_method              nargs=1    ; stack -2 +1
+  [0x004C] drop                        ; stack -1 +0
+  [0x004D] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=105  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=55  pc2line_len=11
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] touch                scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (105 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               RefreshTouch    ; stack -1 +2
+  [0x0008] get_arg0                    ; stack -0 +1
+  [0x0009] call_method              nargs=1    ; stack -2 +1
+  [0x000C] drop                        ; stack -1 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_field2               IsTouchAvailable    ; stack -1 +2
+  [0x0013] get_arg0                    ; stack -0 +1
+  [0x0014] call_method              nargs=1    ; stack -2 +1
+  [0x0017] lnot                        ; stack -1 +1
+  [0x0018] if_false8                -> 0x001B    ; stack -1 +0
+  [0x001A] return_undef                ; stack -0 +0
+  [0x001B] get_loc0                    ; stack -0 +1
+  [0x001C] get_field                touchCount    ; stack -1 +1
+  [0x0021] push_1                      ; stack -0 +1
+  [0x0022] strict_eq                   ; stack -2 +1
+  [0x0023] if_false8                -> 0x0039    ; stack -1 +0
+  [0x0025] get_loc0                    ; stack -0 +1
+  [0x0026] get_field2               OnGesturePan    ; stack -1 +2
+  [0x002B] get_loc0                    ; stack -0 +1
+  [0x002C] get_field2               GetPanLocation    ; stack -1 +2
+  [0x0031] call_method              nargs=0    ; stack -2 +1
+  [0x0034] call_method              nargs=1    ; stack -2 +1
+  [0x0037] drop                        ; stack -1 +0
+  [0x0038] return_undef                ; stack -0 +0
+  [0x0039] get_loc0                    ; stack -0 +1
+  [0x003A] get_field                touchCount    ; stack -1 +1
+  [0x003F] push_2                      ; stack -0 +1
+  [0x0040] strict_eq                   ; stack -2 +1
+  [0x0041] if_false8                -> 0x0068    ; stack -1 +0
+  [0x0043] get_loc0                    ; stack -0 +1
+  [0x0044] get_field                isEnablePanWhenPitch    ; stack -1 +1
+  [0x0049] if_false8                -> 0x005E    ; stack -1 +0
+  [0x004B] get_loc0                    ; stack -0 +1
+  [0x004C] get_field2               OnGesturePan    ; stack -1 +2
+  [0x0051] get_loc0                    ; stack -0 +1
+  [0x0052] get_field2               GetPanLocation    ; stack -1 +2
+  [0x0057] call_method              nargs=0    ; stack -2 +1
+  [0x005A] call_method              nargs=1    ; stack -2 +1
+  [0x005D] drop                        ; stack -1 +0
+  [0x005E] get_loc0                    ; stack -0 +1
+  [0x005F] get_field2               OnGesturePinch    ; stack -1 +2
+  [0x0064] call_method              nargs=0    ; stack -2 +1
+  [0x0067] drop                        ; stack -1 +0
+  [0x0068] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=136  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=70  pc2line_len=14
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] touch                scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (136 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                touchCount    ; stack -1 +1
+  [0x0008] push_2                      ; stack -0 +1
+  [0x0009] gte                         ; stack -2 +1
+  [0x000A] if_false8                -> 0x000E    ; stack -1 +0
+  [0x000C] push_false                  ; stack -0 +1
+  [0x000D] return                      ; stack -1 +0
+  [0x000E] get_loc0                    ; stack -0 +1
+  [0x000F] get_field2               touchCount    ; stack -1 +2
+  [0x0014] push_1                      ; stack -0 +1
+  [0x0015] add                         ; stack -2 +1
+  [0x0016] put_field                touchCount    ; stack -2 +0
+  [0x001B] get_loc0                    ; stack -0 +1
+  [0x001C] get_field                touch1    ; stack -1 +1
+  [0x0021] get_field                valid    ; stack -1 +1
+  [0x0026] if_false8                -> 0x0058    ; stack -1 +0
+  [0x0028] get_loc0                    ; stack -0 +1
+  [0x0029] get_field                touch2    ; stack -1 +1
+  [0x002E] get_arg0                    ; stack -0 +1
+  [0x002F] get_field                position    ; stack -1 +1
+  [0x0034] put_field                pos    ; stack -2 +0
+  [0x0039] get_loc0                    ; stack -0 +1
+  [0x003A] get_field                touch2    ; stack -1 +1
+  [0x003F] get_arg0                    ; stack -0 +1
+  [0x0040] get_field                pointerId    ; stack -1 +1
+  [0x0045] put_field                touchId    ; stack -2 +0
+  [0x004A] get_loc0                    ; stack -0 +1
+  [0x004B] get_field                touch2    ; stack -1 +1
+  [0x0050] push_true                   ; stack -0 +1
+  [0x0051] put_field                valid    ; stack -2 +0
+  [0x0056] goto8                    -> 0x0086    ; stack -0 +0
+  [0x0058] get_loc0                    ; stack -0 +1
+  [0x0059] get_field                touch1    ; stack -1 +1
+  [0x005E] get_arg0                    ; stack -0 +1
+  [0x005F] get_field                position    ; stack -1 +1
+  [0x0064] put_field                pos    ; stack -2 +0
+  [0x0069] get_loc0                    ; stack -0 +1
+  [0x006A] get_field                touch1    ; stack -1 +1
+  [0x006F] get_arg0                    ; stack -0 +1
+  [0x0070] get_field                pointerId    ; stack -1 +1
+  [0x0075] put_field                touchId    ; stack -2 +0
+  [0x007A] get_loc0                    ; stack -0 +1
+  [0x007B] get_field                touch1    ; stack -1 +1
+  [0x0080] push_true                   ; stack -0 +1
+  [0x0081] put_field                valid    ; stack -2 +0
+  [0x0086] push_true                   ; stack -0 +1
+  [0x0087] return                      ; stack -1 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=104  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=87  pc2line_len=6
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] touch                scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (104 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                touch1    ; stack -1 +1
+  [0x0008] get_field                valid    ; stack -1 +1
+  [0x000D] if_false8                -> 0x0035    ; stack -1 +0
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] get_field                touch1    ; stack -1 +1
+  [0x0015] get_field                touchId    ; stack -1 +1
+  [0x001A] get_arg0                    ; stack -0 +1
+  [0x001B] get_field                pointerId    ; stack -1 +1
+  [0x0020] strict_eq                   ; stack -2 +1
+  [0x0021] if_false8                -> 0x0035    ; stack -1 +0
+  [0x0023] get_loc0                    ; stack -0 +1
+  [0x0024] get_field                touch1    ; stack -1 +1
+  [0x0029] get_arg0                    ; stack -0 +1
+  [0x002A] get_field                position    ; stack -1 +1
+  [0x002F] put_field                pos    ; stack -2 +0
+  [0x0034] return_undef                ; stack -0 +0
+  [0x0035] get_loc0                    ; stack -0 +1
+  [0x0036] get_field                touch2    ; stack -1 +1
+  [0x003B] get_field                valid    ; stack -1 +1
+  [0x0040] if_false8                -> 0x0067    ; stack -1 +0
+  [0x0042] get_loc0                    ; stack -0 +1
+  [0x0043] get_field                touch2    ; stack -1 +1
+  [0x0048] get_field                touchId    ; stack -1 +1
+  [0x004D] get_arg0                    ; stack -0 +1
+  [0x004E] get_field                pointerId    ; stack -1 +1
+  [0x0053] strict_eq                   ; stack -2 +1
+  [0x0054] if_false8                -> 0x0067    ; stack -1 +0
+  [0x0056] get_loc0                    ; stack -0 +1
+  [0x0057] get_field                touch2    ; stack -1 +1
+  [0x005C] get_arg0                    ; stack -0 +1
+  [0x005D] get_field                position    ; stack -1 +1
+  [0x0062] put_field                pos    ; stack -2 +0
+  [0x0067] return_undef                ; stack -0 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=6
+  ;   closure_vars=0  cpool=1  bytecode_len=117  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=95  pc2line_len=9
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[20] 0.5
+  ; ----- Bytecode (117 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] push_true                   ; stack -0 +1
+  [0x0004] put_field                hasPanBeginPos    ; stack -2 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] get_field                touchCount    ; stack -1 +1
+  [0x000F] push_1                      ; stack -0 +1
+  [0x0010] strict_eq                   ; stack -2 +1
+  [0x0011] if_false8                -> 0x0044    ; stack -1 +0
+  [0x0013] get_loc0                    ; stack -0 +1
+  [0x0014] get_field                touch1    ; stack -1 +1
+  [0x0019] get_field                valid    ; stack -1 +1
+  [0x001E] if_false8                -> 0x0032    ; stack -1 +0
+  [0x0020] get_loc0                    ; stack -0 +1
+  [0x0021] get_loc0                    ; stack -0 +1
+  [0x0022] get_field                touch1    ; stack -1 +1
+  [0x0027] get_field                pos    ; stack -1 +1
+  [0x002C] put_field                panBeginPos    ; stack -2 +0
+  [0x0031] return_undef                ; stack -0 +0
+  [0x0032] get_loc0                    ; stack -0 +1
+  [0x0033] get_loc0                    ; stack -0 +1
+  [0x0034] get_field                touch2    ; stack -1 +1
+  [0x0039] get_field                pos    ; stack -1 +1
+  [0x003E] put_field                panBeginPos    ; stack -2 +0
+  [0x0043] return_undef                ; stack -0 +0
+  [0x0044] get_loc0                    ; stack -0 +1
+  [0x0045] get_var                  U    ; stack -0 +1
+  [0x004A] get_field                Vector2    ; stack -1 +1
+  [0x004F] get_field2               Lerp    ; stack -1 +2
+  [0x0054] get_loc0                    ; stack -0 +1
+  [0x0055] get_field                touch1    ; stack -1 +1
+  [0x005A] get_field                pos    ; stack -1 +1
+  [0x005F] get_loc0                    ; stack -0 +1
+  [0x0060] get_field                touch2    ; stack -1 +1
+  [0x0065] get_field                pos    ; stack -1 +1
+  [0x006A] push_const8              c[20]    ; stack -0 +1
+  [0x006C] call_method              nargs=3    ; stack -2 +1
+  [0x006F] put_field                panBeginPos    ; stack -2 +0
+  [0x0074] return_undef                ; stack -0 +0
+  ; ===== End Function #11 =====
+
+
+  ; ===== Function #12: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=59  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=109  pc2line_len=6
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (59 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                touchCount    ; stack -1 +1
+  [0x0008] push_2                      ; stack -0 +1
+  [0x0009] strict_eq                   ; stack -2 +1
+  [0x000A] if_false8                -> 0x001F    ; stack -1 +0
+  [0x000C] get_var                  console    ; stack -0 +1
+  [0x0011] get_field2               error    ; stack -1 +2
+  [0x0016] push_atom_value          ResetTouchForPan SHOULD NOT BE CALLED when m_touchCount==2!    ; stack -0 +1
+  [0x001B] call_method              nargs=1    ; stack -2 +1
+  [0x001E] drop                        ; stack -1 +0
+  [0x001F] get_loc0                    ; stack -0 +1
+  [0x0020] push_false                  ; stack -0 +1
+  [0x0021] put_field                hasPanBeginPos    ; stack -2 +0
+  [0x0026] get_loc0                    ; stack -0 +1
+  [0x0027] get_field                touchCount    ; stack -1 +1
+  [0x002C] push_1                      ; stack -0 +1
+  [0x002D] strict_eq                   ; stack -2 +1
+  [0x002E] if_false8                -> 0x003A    ; stack -1 +0
+  [0x0030] get_loc0                    ; stack -0 +1
+  [0x0031] get_field2               BeginTouchForPan    ; stack -1 +2
+  [0x0036] call_method              nargs=0    ; stack -2 +1
+  [0x0039] drop                        ; stack -1 +0
+  [0x003A] return_undef                ; stack -0 +0
+  ; ===== End Function #12 =====
+
+
+  ; ===== Function #13: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=188  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=120  pc2line_len=15
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] touch                scope=0 next=0 kind=0 
+  ;   [ 1] oldNum               scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (188 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                touchCount    ; stack -1 +1
+  [0x000B] push_0                      ; stack -0 +1
+  [0x000C] strict_eq                   ; stack -2 +1
+  [0x000D] if_false8                -> 0x0010    ; stack -1 +0
+  [0x000F] return_undef                ; stack -0 +0
+  [0x0010] get_loc1                    ; stack -0 +1
+  [0x0011] get_field                touchCount    ; stack -1 +1
+  [0x0016] put_loc0                    ; stack -1 +0
+  [0x0017] get_loc1                    ; stack -0 +1
+  [0x0018] get_field                touch1    ; stack -1 +1
+  [0x001D] get_field                valid    ; stack -1 +1
+  [0x0022] if_false8                -> 0x0053    ; stack -1 +0
+  [0x0024] get_loc1                    ; stack -0 +1
+  [0x0025] get_field                touch1    ; stack -1 +1
+  [0x002A] get_field                touchId    ; stack -1 +1
+  [0x002F] get_arg0                    ; stack -0 +1
+  [0x0030] get_field                pointerId    ; stack -1 +1
+  [0x0035] strict_eq                   ; stack -2 +1
+  [0x0036] if_false8                -> 0x0053    ; stack -1 +0
+  [0x0038] get_loc1                    ; stack -0 +1
+  [0x0039] get_field                touch1    ; stack -1 +1
+  [0x003E] push_false                  ; stack -0 +1
+  [0x003F] put_field                valid    ; stack -2 +0
+  [0x0044] get_loc1                    ; stack -0 +1
+  [0x0045] get_field2               touchCount    ; stack -1 +2
+  [0x004A] push_1                      ; stack -0 +1
+  [0x004B] sub                         ; stack -2 +1
+  [0x004C] put_field                touchCount    ; stack -2 +0
+  [0x0051] goto8                    -> 0x008D    ; stack -0 +0
+  [0x0053] get_loc1                    ; stack -0 +1
+  [0x0054] get_field                touch2    ; stack -1 +1
+  [0x0059] get_field                valid    ; stack -1 +1
+  [0x005E] if_false8                -> 0x008D    ; stack -1 +0
+  [0x0060] get_loc1                    ; stack -0 +1
+  [0x0061] get_field                touch2    ; stack -1 +1
+  [0x0066] get_field                touchId    ; stack -1 +1
+  [0x006B] get_arg0                    ; stack -0 +1
+  [0x006C] get_field                pointerId    ; stack -1 +1
+  [0x0071] strict_eq                   ; stack -2 +1
+  [0x0072] if_false8                -> 0x008D    ; stack -1 +0
+  [0x0074] get_loc1                    ; stack -0 +1
+  [0x0075] get_field                touch2    ; stack -1 +1
+  [0x007A] push_false                  ; stack -0 +1
+  [0x007B] put_field                valid    ; stack -2 +0
+  [0x0080] get_loc1                    ; stack -0 +1
+  [0x0081] get_field2               touchCount    ; stack -1 +2
+  [0x0086] push_1                      ; stack -0 +1
+  [0x0087] sub                         ; stack -2 +1
+  [0x0088] put_field                touchCount    ; stack -2 +0
+  [0x008D] get_loc_check            0    ; stack -0 +1
+  [0x0090] get_loc1                    ; stack -0 +1
+  [0x0091] get_field                touchCount    ; stack -1 +1
+  [0x0096] gt                          ; stack -2 +1
+  [0x0097] if_false8                -> 0x00A3    ; stack -1 +0
+  [0x0099] get_loc1                    ; stack -0 +1
+  [0x009A] get_field2               ResetTouchForPan    ; stack -1 +2
+  [0x009F] call_method              nargs=0    ; stack -2 +1
+  [0x00A2] drop                        ; stack -1 +0
+  [0x00A3] get_loc_check            0    ; stack -0 +1
+  [0x00A6] push_2                      ; stack -0 +1
+  [0x00A7] strict_eq                   ; stack -2 +1
+  [0x00A8] if_false8                -> 0x00BB    ; stack -1 +0
+  [0x00AA] get_loc1                    ; stack -0 +1
+  [0x00AB] get_field                touchCount    ; stack -1 +1
+  [0x00B0] push_1                      ; stack -0 +1
+  [0x00B1] lte                         ; stack -2 +1
+  [0x00B2] if_false8                -> 0x00BB    ; stack -1 +0
+  [0x00B4] get_loc1                    ; stack -0 +1
+  [0x00B5] push_false                  ; stack -0 +1
+  [0x00B6] put_field                hasPinchStartLength    ; stack -2 +0
+  [0x00BB] return_undef                ; stack -0 +0
+  ; ===== End Function #13 =====
+
+
+  ; ===== Function #14: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=73  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=142  pc2line_len=3
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] touch                scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (73 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                touch1    ; stack -1 +1
+  [0x0008] get_field                valid    ; stack -1 +1
+  [0x000D] dup                         ; stack -1 +2
+  [0x000E] if_false8                -> 0x0023    ; stack -1 +0
+  [0x0010] drop                        ; stack -1 +0
+  [0x0011] get_loc0                    ; stack -0 +1
+  [0x0012] get_field                touch1    ; stack -1 +1
+  [0x0017] get_field                touchId    ; stack -1 +1
+  [0x001C] get_arg0                    ; stack -0 +1
+  [0x001D] get_field                pointerId    ; stack -1 +1
+  [0x0022] strict_eq                   ; stack -2 +1
+  [0x0023] dup                         ; stack -1 +2
+  [0x0024] if_true8                 -> 0x0048    ; stack -1 +0
+  [0x0026] drop                        ; stack -1 +0
+  [0x0027] get_loc0                    ; stack -0 +1
+  [0x0028] get_field                touch2    ; stack -1 +1
+  [0x002D] get_field                valid    ; stack -1 +1
+  [0x0032] dup                         ; stack -1 +2
+  [0x0033] if_false8                -> 0x0048    ; stack -1 +0
+  [0x0035] drop                        ; stack -1 +0
+  [0x0036] get_loc0                    ; stack -0 +1
+  [0x0037] get_field                touch2    ; stack -1 +1
+  [0x003C] get_field                touchId    ; stack -1 +1
+  [0x0041] get_arg0                    ; stack -0 +1
+  [0x0042] get_field                pointerId    ; stack -1 +1
+  [0x0047] strict_eq                   ; stack -2 +1
+  [0x0048] return                      ; stack -1 +0
+  ; ===== End Function #14 =====
+
+
+  ; ===== Function #15: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=5
+  ;   closure_vars=0  cpool=1  bytecode_len=120  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=146  pc2line_len=9
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[21] 0.5
+  ; ----- Bytecode (120 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                touchCount    ; stack -1 +1
+  [0x0008] push_0                      ; stack -0 +1
+  [0x0009] strict_eq                   ; stack -2 +1
+  [0x000A] if_false8                -> 0x001F    ; stack -1 +0
+  [0x000C] get_var                  console    ; stack -0 +1
+  [0x0011] get_field2               error    ; stack -1 +2
+  [0x0016] push_atom_value          GetPanLocation should not be called when m_touchCount==0    ; stack -0 +1
+  [0x001B] call_method              nargs=1    ; stack -2 +1
+  [0x001E] drop                        ; stack -1 +0
+  [0x001F] get_loc0                    ; stack -0 +1
+  [0x0020] get_field                touchCount    ; stack -1 +1
+  [0x0025] push_1                      ; stack -0 +1
+  [0x0026] strict_neq                  ; stack -2 +1
+  [0x0027] if_false8                -> 0x0053    ; stack -1 +0
+  [0x0029] get_var                  U    ; stack -0 +1
+  [0x002E] get_field                Vector2    ; stack -1 +1
+  [0x0033] get_field2               Lerp    ; stack -1 +2
+  [0x0038] get_loc0                    ; stack -0 +1
+  [0x0039] get_field                touch1    ; stack -1 +1
+  [0x003E] get_field                pos    ; stack -1 +1
+  [0x0043] get_loc0                    ; stack -0 +1
+  [0x0044] get_field                touch2    ; stack -1 +1
+  [0x0049] get_field                pos    ; stack -1 +1
+  [0x004E] push_const8              c[21]    ; stack -0 +1
+  [0x0050] tail_call_method         nargs=3    ; stack -2 +0
+  [0x0053] get_loc0                    ; stack -0 +1
+  [0x0054] get_field                touch1    ; stack -1 +1
+  [0x0059] get_field                valid    ; stack -1 +1
+  [0x005E] if_false8                -> 0x006C    ; stack -1 +0
+  [0x0060] get_loc0                    ; stack -0 +1
+  [0x0061] get_field                touch1    ; stack -1 +1
+  [0x0066] get_field                pos    ; stack -1 +1
+  [0x006B] return                      ; stack -1 +0
+  [0x006C] get_loc0                    ; stack -0 +1
+  [0x006D] get_field                touch2    ; stack -1 +1
+  [0x0072] get_field                pos    ; stack -1 +1
+  [0x0077] return                      ; stack -1 +0
+  ; ===== End Function #15 =====
+
+
+  ; ===== Function #16: function _builtin_0 =====
+  ;   args=0  vars=3  defined_args=0  stack_size=6
+  ;   closure_vars=0  cpool=1  bytecode_len=198  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=158  pc2line_len=8
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] curLength            scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] delta                scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[22] 0.5
+  ; ----- Bytecode (198 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0008] get_loc2                    ; stack -0 +1
+  [0x0009] get_field                hasPinchStartLength    ; stack -1 +1
+  [0x000E] lnot                        ; stack -1 +1
+  [0x000F] if_false8                -> 0x0076    ; stack -1 +0
+  [0x0011] get_loc2                    ; stack -0 +1
+  [0x0012] push_true                   ; stack -0 +1
+  [0x0013] put_field                hasPinchStartLength    ; stack -2 +0
+  [0x0018] get_loc2                    ; stack -0 +1
+  [0x0019] get_var                  U    ; stack -0 +1
+  [0x001E] get_field                Vector2    ; stack -1 +1
+  [0x0023] get_field2               Distance    ; stack -1 +2
+  [0x0028] get_loc2                    ; stack -0 +1
+  [0x0029] get_field                touch2    ; stack -1 +1
+  [0x002E] get_field                pos    ; stack -1 +1
+  [0x0033] get_loc2                    ; stack -0 +1
+  [0x0034] get_field                touch1    ; stack -1 +1
+  [0x0039] get_field                pos    ; stack -1 +1
+  [0x003E] call_method              nargs=2    ; stack -2 +1
+  [0x0041] put_field                pinchStartLength    ; stack -2 +0
+  [0x0046] get_loc2                    ; stack -0 +1
+  [0x0047] get_var                  U    ; stack -0 +1
+  [0x004C] get_field                Vector2    ; stack -1 +1
+  [0x0051] get_field2               Lerp    ; stack -1 +2
+  [0x0056] get_loc2                    ; stack -0 +1
+  [0x0057] get_field                touch1    ; stack -1 +1
+  [0x005C] get_field                pos    ; stack -1 +1
+  [0x0061] get_loc2                    ; stack -0 +1
+  [0x0062] get_field                touch2    ; stack -1 +1
+  [0x0067] get_field                pos    ; stack -1 +1
+  [0x006C] push_const8              c[22]    ; stack -0 +1
+  [0x006E] call_method              nargs=3    ; stack -2 +1
+  [0x0071] put_field                pinchCenter    ; stack -2 +0
+  [0x0076] get_var                  U    ; stack -0 +1
+  [0x007B] get_field                Vector2    ; stack -1 +1
+  [0x0080] get_field2               Distance    ; stack -1 +2
+  [0x0085] get_loc2                    ; stack -0 +1
+  [0x0086] get_field                touch2    ; stack -1 +1
+  [0x008B] get_field                pos    ; stack -1 +1
+  [0x0090] get_loc2                    ; stack -0 +1
+  [0x0091] get_field                touch1    ; stack -1 +1
+  [0x0096] get_field                pos    ; stack -1 +1
+  [0x009B] call_method              nargs=2    ; stack -2 +1
+  [0x009E] put_loc0                    ; stack -1 +0
+  [0x009F] get_loc_check            0    ; stack -0 +1
+  [0x00A2] get_loc2                    ; stack -0 +1
+  [0x00A3] get_field                pinchStartLength    ; stack -1 +1
+  [0x00A8] sub                         ; stack -2 +1
+  [0x00A9] put_loc1                    ; stack -1 +0
+  [0x00AA] get_loc2                    ; stack -0 +1
+  [0x00AB] get_field2               UserPinch    ; stack -1 +2
+  [0x00B0] get_loc_check            1    ; stack -0 +1
+  [0x00B3] get_loc2                    ; stack -0 +1
+  [0x00B4] get_field                pinchCenter    ; stack -1 +1
+  [0x00B9] get_loc2                    ; stack -0 +1
+  [0x00BA] get_field                pinchStartLength    ; stack -1 +1
+  [0x00BF] get_loc_check            0    ; stack -0 +1
+  [0x00C2] call_method              nargs=4    ; stack -2 +1
+  [0x00C5] return_undef                ; stack -0 +0
+  ; ===== End Function #16 =====
+
+
+  ; ===== Function #17: function _builtin_0 =====
+  ;   args=4  vars=1  defined_args=4  stack_size=6
+  ;   closure_vars=0  cpool=0  bytecode_len=21  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=168  pc2line_len=2
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] delta                scope=0 next=0 kind=0 
+  ;   [ 1] pinchCenter          scope=0 next=0 kind=0 
+  ;   [ 2] startLength          scope=0 next=0 kind=0 
+  ;   [ 3] curLength            scope=0 next=0 kind=0 
+  ;   [ 4] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (21 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                processor    ; stack -1 +1
+  [0x0008] get_field2               PinchForMultiTouch    ; stack -1 +2
+  [0x000D] get_arg0                    ; stack -0 +1
+  [0x000E] get_arg1                    ; stack -0 +1
+  [0x000F] get_arg2                    ; stack -0 +1
+  [0x0010] get_arg3                    ; stack -0 +1
+  [0x0011] call_method              nargs=4    ; stack -2 +1
+  [0x0014] return_undef                ; stack -0 +0
+  ; ===== End Function #17 =====
+
+
+  ; ===== Function #18: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=82  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=171  pc2line_len=8
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] pos                  scope=0 next=0 kind=0 
+  ;   [ 1] offset               scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (82 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                hasPanBeginPos    ; stack -1 +1
+  [0x000B] lnot                        ; stack -1 +1
+  [0x000C] if_false8                -> 0x001D    ; stack -1 +0
+  [0x000E] get_loc1                    ; stack -0 +1
+  [0x000F] push_true                   ; stack -0 +1
+  [0x0010] put_field                hasPanBeginPos    ; stack -2 +0
+  [0x0015] get_loc1                    ; stack -0 +1
+  [0x0016] get_arg0                    ; stack -0 +1
+  [0x0017] put_field                panBeginPos    ; stack -2 +0
+  [0x001C] return_undef                ; stack -0 +0
+  [0x001D] get_var                  U    ; stack -0 +1
+  [0x0022] get_field                Vector2    ; stack -1 +1
+  [0x0027] get_field2               op_Subtraction    ; stack -1 +2
+  [0x002C] get_arg0                    ; stack -0 +1
+  [0x002D] get_loc1                    ; stack -0 +1
+  [0x002E] get_field                panBeginPos    ; stack -1 +1
+  [0x0033] call_method              nargs=2    ; stack -2 +1
+  [0x0036] put_loc0                    ; stack -1 +0
+  [0x0037] get_loc1                    ; stack -0 +1
+  [0x0038] get_field2               UserPan    ; stack -1 +2
+  [0x003D] get_loc_check            0    ; stack -0 +1
+  [0x0040] get_loc1                    ; stack -0 +1
+  [0x0041] get_field                panBeginPos    ; stack -1 +1
+  [0x0046] call_method              nargs=2    ; stack -2 +1
+  [0x0049] drop                        ; stack -1 +0
+  [0x004A] get_loc1                    ; stack -0 +1
+  [0x004B] get_arg0                    ; stack -0 +1
+  [0x004C] put_field                panBeginPos    ; stack -2 +0
+  [0x0051] return_undef                ; stack -0 +0
+  ; ===== End Function #18 =====
+
+
+  ; ===== Function #19: function _builtin_0 =====
+  ;   args=2  vars=1  defined_args=2  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=19  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=181  pc2line_len=2
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] offset               scope=0 next=0 kind=0 
+  ;   [ 1] startPoint           scope=0 next=0 kind=0 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (19 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                processor    ; stack -1 +1
+  [0x0008] get_field2               PanForMultiTouch    ; stack -1 +2
+  [0x000D] get_arg0                    ; stack -0 +1
+  [0x000E] get_arg1                    ; stack -0 +1
+  [0x000F] call_method              nargs=2    ; stack -2 +1
+  [0x0012] return_undef                ; stack -0 +0
+  ; ===== End Function #19 =====
+
+
+  ; ===== Function #20: function <eval> =====
+  ;   args=0  vars=4  defined_args=0  stack_size=3
+  ;   closure_vars=2  cpool=19  bytecode_len=187  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=55
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] TouchInfo            scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ;   [ 2] MultiTouchRecognizer scope=4 next=-1 kind=0 const lexical 
+  ;   [ 3] <class_fields_init>  scope=5 next=2 kind=0 const lexical captured
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] TouchInfo            var_idx=0 kind=0 local 
+  ;   [ 1] MultiTouchRecognizer var_idx=1 kind=0 local 
+  ; ----- Constant Pool (19 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ;   c[6] _function_7
+  ;   c[7] _function_8
+  ;   c[8] _function_9
+  ;   c[9] _function_10
+  ;   c[10] _function_11
+  ;   c[11] _function_12
+  ;   c[12] _function_13
+  ;   c[13] _function_14
+  ;   c[14] _function_15
+  ;   c[15] _function_16
+  ;   c[16] _function_17
+  ;   c[17] _function_18
+  ;   c[18] _function_19
+  ; ----- Bytecode (187 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] undefined                   ; stack -0 +1
+  [0x0008] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000B] push_const8              c[0]    ; stack -0 +1
+  [0x000D] define_class             TouchInfo 0    ; stack -2 +2
+  [0x0013] undefined                   ; stack -0 +1
+  [0x0014] put_loc1                    ; stack -1 +0
+  [0x0015] drop                        ; stack -1 +0
+  [0x0016] set_loc0                    ; stack -1 +1
+  [0x0017] close_loc                1    ; stack -0 +0
+  [0x001A] put_var_ref0                ; stack -1 +0
+  [0x001B] set_loc_uninitialized    2    ; stack -0 +0
+  [0x001E] undefined                   ; stack -0 +1
+  [0x001F] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0022] push_const8              c[1]    ; stack -0 +1
+  [0x0024] define_class             MultiTouchRecognizer 0    ; stack -2 +2
+  [0x002A] fclosure8                c[2]    ; stack -0 +1
+  [0x002C] define_method            Init 0    ; stack -2 +1
+  [0x0032] fclosure8                c[3]    ; stack -0 +1
+  [0x0034] define_method            Clear 0    ; stack -2 +1
+  [0x003A] fclosure8                c[4]    ; stack -0 +1
+  [0x003C] define_method            OnTouchEnd 0    ; stack -2 +1
+  [0x0042] fclosure8                c[5]    ; stack -0 +1
+  [0x0044] define_method            OnTouchBegin 0    ; stack -2 +1
+  [0x004A] fclosure8                c[6]    ; stack -0 +1
+  [0x004C] define_method            OnTouchClick 0    ; stack -2 +1
+  [0x0052] fclosure8                c[7]    ; stack -0 +1
+  [0x0054] define_method            OnTouchMove 0    ; stack -2 +1
+  [0x005A] fclosure8                c[8]    ; stack -0 +1
+  [0x005C] define_method            AddTouch 0    ; stack -2 +1
+  [0x0062] fclosure8                c[9]    ; stack -0 +1
+  [0x0064] define_method            RefreshTouch 0    ; stack -2 +1
+  [0x006A] fclosure8                c[10]    ; stack -0 +1
+  [0x006C] define_method            BeginTouchForPan 0    ; stack -2 +1
+  [0x0072] fclosure8                c[11]    ; stack -0 +1
+  [0x0074] define_method            ResetTouchForPan 0    ; stack -2 +1
+  [0x007A] fclosure8                c[12]    ; stack -0 +1
+  [0x007C] define_method            RemoveTouch 0    ; stack -2 +1
+  [0x0082] fclosure8                c[13]    ; stack -0 +1
+  [0x0084] define_method            IsTouchAvailable 0    ; stack -2 +1
+  [0x008A] fclosure8                c[14]    ; stack -0 +1
+  [0x008C] define_method            GetPanLocation 0    ; stack -2 +1
+  [0x0092] fclosure8                c[15]    ; stack -0 +1
+  [0x0094] define_method            OnGesturePinch 0    ; stack -2 +1
+  [0x009A] fclosure8                c[16]    ; stack -0 +1
+  [0x009C] define_method            UserPinch 0    ; stack -2 +1
+  [0x00A2] fclosure8                c[17]    ; stack -0 +1
+  [0x00A4] define_method            OnGesturePan 0    ; stack -2 +1
+  [0x00AA] fclosure8                c[18]    ; stack -0 +1
+  [0x00AC] define_method            UserPan 0    ; stack -2 +1
+  [0x00B2] undefined                   ; stack -0 +1
+  [0x00B3] put_loc3                    ; stack -1 +0
+  [0x00B4] drop                        ; stack -1 +0
+  [0x00B5] set_loc2                    ; stack -1 +1
+  [0x00B6] close_loc                3    ; stack -0 +0
+  [0x00B9] put_var_ref1                ; stack -1 +0
+  [0x00BA] return_undef                ; stack -0 +0
+  ; ===== End Function #20 =====
+

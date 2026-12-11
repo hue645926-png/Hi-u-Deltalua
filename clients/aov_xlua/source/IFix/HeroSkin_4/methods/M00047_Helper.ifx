@@ -1,0 +1,99 @@
+# HeroSkin_4 · VM 47 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00047
+
+.handler kind=0 type=T0014 try=L00009:L00012 body=L00012:L00013
+.handler kind=0 type=T0014 try=L00019:L00022 body=L00022:L00023
+.handler kind=0 type=T0014 try=L00029:L00032 body=L00032:L00033
+.handler kind=0 type=T0014 try=L00039:L00042 body=L00042:L00043
+L00000:
+    StackSpace     locals=1 stack=2
+L00001:
+    Ldarg          0
+L00002:
+    Brfalse        L00043
+L00003:
+    Ldarg          0
+L00004:
+    Ldc_I4         1
+L00005:
+    Ldelem_Ref     0
+L00006:
+    Stloc          0
+L00007:
+    Ldloc          0
+L00008:
+    Brfalse        L00013
+L00009:
+    Ldloc          0
+L00010:
+    CallExtern     E0060 argc=1  # System.Void System.Net.WebRequest::Abort()
+L00011:
+    Br             L00013
+L00012:
+    Pop            0
+L00013:
+    Ldarg          0
+L00014:
+    Ldc_I4         4
+L00015:
+    Ldelem_Ref     0
+L00016:
+    Stloc          0
+L00017:
+    Ldloc          0
+L00018:
+    Brfalse        L00023
+L00019:
+    Ldloc          0
+L00020:
+    CallExtern     E0026 argc=1  # System.Void System.IDisposable::Dispose()
+L00021:
+    Br             L00023
+L00022:
+    Pop            0
+L00023:
+    Ldarg          0
+L00024:
+    Ldc_I4         3
+L00025:
+    Ldelem_Ref     0
+L00026:
+    Stloc          0
+L00027:
+    Ldloc          0
+L00028:
+    Brfalse        L00033
+L00029:
+    Ldloc          0
+L00030:
+    CallExtern     E0026 argc=1  # System.Void System.IDisposable::Dispose()
+L00031:
+    Br             L00033
+L00032:
+    Pop            0
+L00033:
+    Ldarg          0
+L00034:
+    Ldc_I4         5
+L00035:
+    Ldelem_Ref     0
+L00036:
+    Stloc          0
+L00037:
+    Ldloc          0
+L00038:
+    Brfalse        L00043
+L00039:
+    Ldloc          0
+L00040:
+    CallExtern     E0026 argc=1  # System.Void System.IDisposable::Dispose()
+L00041:
+    Br             L00043
+L00042:
+    Pop            0
+L00043:
+    Ret            0
+L00044:
+.end

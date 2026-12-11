@@ -1,0 +1,128 @@
+# HeroSkin_4 · VM 31 · tên vai trò tổng hợp: ReadKeyFromClipboard
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00031
+
+.handler kind=0 type=T0014 try=L00001:L00053 body=L00053:L00058
+L00000:
+    StackSpace     locals=4 stack=3
+L00001:
+    CallExtern     E0111 argc=0  # System.String Assets.Scripts.UI.ClipboardManager::GetTextFromClipboard()
+L00002:
+    Stloc          0
+L00003:
+    Ldloc          0
+L00004:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00005:
+    Ldc_I4         0
+L00006:
+    Ceq            0
+L00007:
+    Stloc          3
+L00008:
+    Ldloc          3
+L00009:
+    Brtrue         L00014
+L00010:
+    Ldnull         0
+L00011:
+    Stloc          2
+L00012:
+    Br             L00058
+L00013:
+    Nop            0
+L00014:
+    Ldloc          0
+L00015:
+    CallExtern     E0022 argc=1  # System.String System.String::Trim()
+L00016:
+    Stloc          1
+L00017:
+    Ldloc          1
+L00018:
+    Ldstr          S00082  # "/key "
+L00019:
+    Ldc_I4         5
+L00020:
+    CallExtern     E0027 argc=3  # System.Boolean System.String::StartsWith(System.String, System.StringComparison)
+L00021:
+    Brtrue         L00029
+L00022:
+    Ldloc          1
+L00023:
+    Ldstr          S00083  # "!key "
+L00024:
+    Ldc_I4         5
+L00025:
+    CallExtern     E0027 argc=3  # System.Boolean System.String::StartsWith(System.String, System.StringComparison)
+L00026:
+    Ldc_I4         0
+L00027:
+    Ceq            0
+L00028:
+    Br             L00030
+L00029:
+    Ldc_I4         0
+L00030:
+    Stloc          3
+L00031:
+    Ldloc          3
+L00032:
+    Brtrue         L00038
+L00033:
+    Ldloc          1
+L00034:
+    Ldc_I4         5
+L00035:
+    CallExtern     E0112 argc=2  # System.String System.String::Substring(System.Int32)
+L00036:
+    CallExtern     E0022 argc=1  # System.String System.String::Trim()
+L00037:
+    Stloc          1
+L00038:
+    Ldloc          1
+L00039:
+    Call           M00032 argc=1  # IsLicenseKeyShape
+L00040:
+    Ldc_I4         0
+L00041:
+    Ceq            0
+L00042:
+    Stloc          3
+L00043:
+    Ldloc          3
+L00044:
+    Brtrue         L00049
+L00045:
+    Ldloc          1
+L00046:
+    Stloc          2
+L00047:
+    Br             L00058
+L00048:
+    Nop            0
+L00049:
+    Ldnull         0
+L00050:
+    Stloc          2
+L00051:
+    Br             L00058
+L00052:
+    Nop            0
+L00053:
+    Pop            0
+L00054:
+    Ldnull         0
+L00055:
+    Stloc          2
+L00056:
+    Br             L00058
+L00057:
+    Nop            0
+L00058:
+    Ldloc          2
+L00059:
+    Ret            1
+L00060:
+.end

@@ -1,0 +1,514 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/Plugins/BqLog.mjs.qjbc
+; Size: 1515 bytes (1515 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "../Kernel/jsinterface.mjs"
+; Exports:
+;   export hok_base;
+;   export bqlog;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=37  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=6  pc2line_len=0
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] arg                  scope=0 next=0 kind=0 
+  ; ----- Bytecode (37 bytes) -----
+  [0x0000] get_var                  CSharp    ; stack -0 +1
+  [0x0005] get_field                bq    ; stack -1 +1
+  [0x000A] get_field                impl    ; stack -1 +1
+  [0x000F] get_field                param_wrapper    ; stack -1 +1
+  [0x0014] get_field2               op_Implicit    ; stack -1 +2
+  [0x0019] get_arg0                    ; stack -0 +1
+  [0x001A] get_field2               toString    ; stack -1 +2
+  [0x001F] call_method              nargs=0    ; stack -2 +1
+  [0x0022] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=2  vars=1  defined_args=1  stack_size=5
+  ;   closure_vars=1  cpool=1  bytecode_len=58  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=5  pc2line_len=3
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] fmt                  scope=0 next=0 kind=0 
+  ;   [ 1] args                 scope=0 next=0 kind=0 
+  ;   [ 2] wrappedArgs          scope=1 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] hok_base             var_idx=1 kind=0 
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[8] _function_1
+  ; ----- Bytecode (58 bytes) -----
+  [0x0000] rest                     1    ; stack -0 +1
+  [0x0003] put_arg1                    ; stack -1 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_arg1                    ; stack -0 +1
+  [0x0008] get_field2               map    ; stack -1 +2
+  [0x000D] fclosure8                c[8]    ; stack -0 +1
+  [0x000F] call_method              nargs=1    ; stack -2 +1
+  [0x0012] put_loc0                    ; stack -1 +0
+  [0x0013] get_var_ref0                ; stack -0 +1
+  [0x0014] get_field                SGameLog    ; stack -1 +1
+  [0x0019] get_field2               verbose    ; stack -1 +2
+  [0x001E] push_atom_value          [JS]     ; stack -0 +1
+  [0x0023] get_field2               concat    ; stack -1 +2
+  [0x0028] get_arg0                    ; stack -0 +1
+  [0x0029] call_method              nargs=1    ; stack -2 +1
+  [0x002C] array_from               nargs=1    ; stack -0 +1
+  [0x002F] push_1                      ; stack -0 +1
+  [0x0030] get_loc_check            0    ; stack -0 +1
+  [0x0033] append                      ; stack -3 +2
+  [0x0034] drop                        ; stack -1 +0
+  [0x0035] perm3                       ; stack -3 +3
+  [0x0036] apply                    0    ; stack -3 +1
+  [0x0039] return_undef                ; stack -0 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=37  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=10  pc2line_len=0
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] arg                  scope=0 next=0 kind=0 
+  ; ----- Bytecode (37 bytes) -----
+  [0x0000] get_var                  CSharp    ; stack -0 +1
+  [0x0005] get_field                bq    ; stack -1 +1
+  [0x000A] get_field                impl    ; stack -1 +1
+  [0x000F] get_field                param_wrapper    ; stack -1 +1
+  [0x0014] get_field2               op_Implicit    ; stack -1 +2
+  [0x0019] get_arg0                    ; stack -0 +1
+  [0x001A] get_field2               toString    ; stack -1 +2
+  [0x001F] call_method              nargs=0    ; stack -2 +1
+  [0x0022] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=2  vars=1  defined_args=1  stack_size=5
+  ;   closure_vars=1  cpool=1  bytecode_len=58  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=9  pc2line_len=3
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] fmt                  scope=0 next=0 kind=0 
+  ;   [ 1] args                 scope=0 next=0 kind=0 
+  ;   [ 2] wrappedArgs          scope=1 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] hok_base             var_idx=1 kind=0 
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[9] _function_3
+  ; ----- Bytecode (58 bytes) -----
+  [0x0000] rest                     1    ; stack -0 +1
+  [0x0003] put_arg1                    ; stack -1 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_arg1                    ; stack -0 +1
+  [0x0008] get_field2               map    ; stack -1 +2
+  [0x000D] fclosure8                c[9]    ; stack -0 +1
+  [0x000F] call_method              nargs=1    ; stack -2 +1
+  [0x0012] put_loc0                    ; stack -1 +0
+  [0x0013] get_var_ref0                ; stack -0 +1
+  [0x0014] get_field                SGameLog    ; stack -1 +1
+  [0x0019] get_field2               debug    ; stack -1 +2
+  [0x001E] push_atom_value          [JS]     ; stack -0 +1
+  [0x0023] get_field2               concat    ; stack -1 +2
+  [0x0028] get_arg0                    ; stack -0 +1
+  [0x0029] call_method              nargs=1    ; stack -2 +1
+  [0x002C] array_from               nargs=1    ; stack -0 +1
+  [0x002F] push_1                      ; stack -0 +1
+  [0x0030] get_loc_check            0    ; stack -0 +1
+  [0x0033] append                      ; stack -3 +2
+  [0x0034] drop                        ; stack -1 +0
+  [0x0035] perm3                       ; stack -3 +3
+  [0x0036] apply                    0    ; stack -3 +1
+  [0x0039] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=37  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=14  pc2line_len=0
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] arg                  scope=0 next=0 kind=0 
+  ; ----- Bytecode (37 bytes) -----
+  [0x0000] get_var                  CSharp    ; stack -0 +1
+  [0x0005] get_field                bq    ; stack -1 +1
+  [0x000A] get_field                impl    ; stack -1 +1
+  [0x000F] get_field                param_wrapper    ; stack -1 +1
+  [0x0014] get_field2               op_Implicit    ; stack -1 +2
+  [0x0019] get_arg0                    ; stack -0 +1
+  [0x001A] get_field2               toString    ; stack -1 +2
+  [0x001F] call_method              nargs=0    ; stack -2 +1
+  [0x0022] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=2  vars=1  defined_args=1  stack_size=5
+  ;   closure_vars=1  cpool=1  bytecode_len=58  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=13  pc2line_len=3
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] fmt                  scope=0 next=0 kind=0 
+  ;   [ 1] args                 scope=0 next=0 kind=0 
+  ;   [ 2] wrappedArgs          scope=1 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] hok_base             var_idx=1 kind=0 
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[10] _function_5
+  ; ----- Bytecode (58 bytes) -----
+  [0x0000] rest                     1    ; stack -0 +1
+  [0x0003] put_arg1                    ; stack -1 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_arg1                    ; stack -0 +1
+  [0x0008] get_field2               map    ; stack -1 +2
+  [0x000D] fclosure8                c[10]    ; stack -0 +1
+  [0x000F] call_method              nargs=1    ; stack -2 +1
+  [0x0012] put_loc0                    ; stack -1 +0
+  [0x0013] get_var_ref0                ; stack -0 +1
+  [0x0014] get_field                SGameLog    ; stack -1 +1
+  [0x0019] get_field2               info    ; stack -1 +2
+  [0x001E] push_atom_value          [JS]     ; stack -0 +1
+  [0x0023] get_field2               concat    ; stack -1 +2
+  [0x0028] get_arg0                    ; stack -0 +1
+  [0x0029] call_method              nargs=1    ; stack -2 +1
+  [0x002C] array_from               nargs=1    ; stack -0 +1
+  [0x002F] push_1                      ; stack -0 +1
+  [0x0030] get_loc_check            0    ; stack -0 +1
+  [0x0033] append                      ; stack -3 +2
+  [0x0034] drop                        ; stack -1 +0
+  [0x0035] perm3                       ; stack -3 +3
+  [0x0036] apply                    0    ; stack -3 +1
+  [0x0039] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=37  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=18  pc2line_len=0
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] arg                  scope=0 next=0 kind=0 
+  ; ----- Bytecode (37 bytes) -----
+  [0x0000] get_var                  CSharp    ; stack -0 +1
+  [0x0005] get_field                bq    ; stack -1 +1
+  [0x000A] get_field                impl    ; stack -1 +1
+  [0x000F] get_field                param_wrapper    ; stack -1 +1
+  [0x0014] get_field2               op_Implicit    ; stack -1 +2
+  [0x0019] get_arg0                    ; stack -0 +1
+  [0x001A] get_field2               toString    ; stack -1 +2
+  [0x001F] call_method              nargs=0    ; stack -2 +1
+  [0x0022] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=2  vars=1  defined_args=1  stack_size=5
+  ;   closure_vars=1  cpool=1  bytecode_len=58  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=17  pc2line_len=3
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] fmt                  scope=0 next=0 kind=0 
+  ;   [ 1] args                 scope=0 next=0 kind=0 
+  ;   [ 2] wrappedArgs          scope=1 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] hok_base             var_idx=1 kind=0 
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[11] _function_7
+  ; ----- Bytecode (58 bytes) -----
+  [0x0000] rest                     1    ; stack -0 +1
+  [0x0003] put_arg1                    ; stack -1 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_arg1                    ; stack -0 +1
+  [0x0008] get_field2               map    ; stack -1 +2
+  [0x000D] fclosure8                c[11]    ; stack -0 +1
+  [0x000F] call_method              nargs=1    ; stack -2 +1
+  [0x0012] put_loc0                    ; stack -1 +0
+  [0x0013] get_var_ref0                ; stack -0 +1
+  [0x0014] get_field                SGameLog    ; stack -1 +1
+  [0x0019] get_field2               warning    ; stack -1 +2
+  [0x001E] push_atom_value          [JS]     ; stack -0 +1
+  [0x0023] get_field2               concat    ; stack -1 +2
+  [0x0028] get_arg0                    ; stack -0 +1
+  [0x0029] call_method              nargs=1    ; stack -2 +1
+  [0x002C] array_from               nargs=1    ; stack -0 +1
+  [0x002F] push_1                      ; stack -0 +1
+  [0x0030] get_loc_check            0    ; stack -0 +1
+  [0x0033] append                      ; stack -3 +2
+  [0x0034] drop                        ; stack -1 +0
+  [0x0035] perm3                       ; stack -3 +3
+  [0x0036] apply                    0    ; stack -3 +1
+  [0x0039] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=37  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=22  pc2line_len=0
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] arg                  scope=0 next=0 kind=0 
+  ; ----- Bytecode (37 bytes) -----
+  [0x0000] get_var                  CSharp    ; stack -0 +1
+  [0x0005] get_field                bq    ; stack -1 +1
+  [0x000A] get_field                impl    ; stack -1 +1
+  [0x000F] get_field                param_wrapper    ; stack -1 +1
+  [0x0014] get_field2               op_Implicit    ; stack -1 +2
+  [0x0019] get_arg0                    ; stack -0 +1
+  [0x001A] get_field2               toString    ; stack -1 +2
+  [0x001F] call_method              nargs=0    ; stack -2 +1
+  [0x0022] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=2  vars=1  defined_args=1  stack_size=6
+  ;   closure_vars=2  cpool=1  bytecode_len=62  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=21  pc2line_len=3
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] fmt                  scope=0 next=0 kind=0 
+  ;   [ 1] args                 scope=0 next=0 kind=0 
+  ;   [ 2] wrappedArgs          scope=1 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] hok_base             var_idx=1 kind=0 
+  ;   [ 1] GetStackTrace        var_idx=0 kind=0 const
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[12] _function_9
+  ; ----- Bytecode (62 bytes) -----
+  [0x0000] rest                     1    ; stack -0 +1
+  [0x0003] put_arg1                    ; stack -1 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_arg1                    ; stack -0 +1
+  [0x0008] get_field2               map    ; stack -1 +2
+  [0x000D] fclosure8                c[12]    ; stack -0 +1
+  [0x000F] call_method              nargs=1    ; stack -2 +1
+  [0x0012] put_loc0                    ; stack -1 +0
+  [0x0013] get_var_ref0                ; stack -0 +1
+  [0x0014] get_field                SGameLog    ; stack -1 +1
+  [0x0019] get_field2               error    ; stack -1 +2
+  [0x001E] push_atom_value          [JS]     ; stack -0 +1
+  [0x0023] get_field2               concat    ; stack -1 +2
+  [0x0028] get_arg0                    ; stack -0 +1
+  [0x0029] get_var_ref_check        1    ; stack -0 +1
+  [0x002C] call0                       ; stack -1 +1
+  [0x002D] call_method              nargs=2    ; stack -2 +1
+  [0x0030] array_from               nargs=1    ; stack -0 +1
+  [0x0033] push_1                      ; stack -0 +1
+  [0x0034] get_loc_check            0    ; stack -0 +1
+  [0x0037] append                      ; stack -3 +2
+  [0x0038] drop                        ; stack -1 +0
+  [0x0039] perm3                       ; stack -3 +3
+  [0x003A] apply                    0    ; stack -3 +1
+  [0x003D] return_undef                ; stack -0 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=37  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=26  pc2line_len=0
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] arg                  scope=0 next=0 kind=0 
+  ; ----- Bytecode (37 bytes) -----
+  [0x0000] get_var                  CSharp    ; stack -0 +1
+  [0x0005] get_field                bq    ; stack -1 +1
+  [0x000A] get_field                impl    ; stack -1 +1
+  [0x000F] get_field                param_wrapper    ; stack -1 +1
+  [0x0014] get_field2               op_Implicit    ; stack -1 +2
+  [0x0019] get_arg0                    ; stack -0 +1
+  [0x001A] get_field2               toString    ; stack -1 +2
+  [0x001F] call_method              nargs=0    ; stack -2 +1
+  [0x0022] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #11 =====
+
+
+  ; ===== Function #12: function _builtin_0 =====
+  ;   args=2  vars=1  defined_args=1  stack_size=6
+  ;   closure_vars=2  cpool=1  bytecode_len=62  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=25  pc2line_len=3
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] fmt                  scope=0 next=0 kind=0 
+  ;   [ 1] args                 scope=0 next=0 kind=0 
+  ;   [ 2] wrappedArgs          scope=1 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] hok_base             var_idx=1 kind=0 
+  ;   [ 1] GetStackTrace        var_idx=0 kind=0 const
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[13] _function_11
+  ; ----- Bytecode (62 bytes) -----
+  [0x0000] rest                     1    ; stack -0 +1
+  [0x0003] put_arg1                    ; stack -1 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_arg1                    ; stack -0 +1
+  [0x0008] get_field2               map    ; stack -1 +2
+  [0x000D] fclosure8                c[13]    ; stack -0 +1
+  [0x000F] call_method              nargs=1    ; stack -2 +1
+  [0x0012] put_loc0                    ; stack -1 +0
+  [0x0013] get_var_ref0                ; stack -0 +1
+  [0x0014] get_field                SGameLog    ; stack -1 +1
+  [0x0019] get_field2               fatal    ; stack -1 +2
+  [0x001E] push_atom_value          [JS]     ; stack -0 +1
+  [0x0023] get_field2               concat    ; stack -1 +2
+  [0x0028] get_arg0                    ; stack -0 +1
+  [0x0029] get_var_ref_check        1    ; stack -0 +1
+  [0x002C] call0                       ; stack -1 +1
+  [0x002D] call_method              nargs=2    ; stack -2 +1
+  [0x0030] array_from               nargs=1    ; stack -0 +1
+  [0x0033] push_1                      ; stack -0 +1
+  [0x0034] get_loc_check            0    ; stack -0 +1
+  [0x0037] append                      ; stack -3 +2
+  [0x0038] drop                        ; stack -1 +0
+  [0x0039] perm3                       ; stack -3 +3
+  [0x003A] apply                    0    ; stack -3 +1
+  [0x003D] return_undef                ; stack -0 +0
+  ; ===== End Function #12 =====
+
+
+  ; ===== Function #13: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=15  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=29  pc2line_len=1
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (15 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] return_undef                ; stack -0 +0
+  ; ===== End Function #13 =====
+
+
+  ; ===== Function #14: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=15  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=30  pc2line_len=1
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=3 kind=0 local const
+  ; ----- Bytecode (15 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] return_undef                ; stack -0 +0
+  ; ===== End Function #14 =====
+
+
+  ; ===== Function #15: function <eval> =====
+  ;   args=0  vars=4  defined_args=0  stack_size=3
+  ;   closure_vars=4  cpool=8  bytecode_len=125  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=25
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] WrapLog              scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ;   [ 2] bqlog                scope=4 next=-1 kind=0 const lexical 
+  ;   [ 3] <class_fields_init>  scope=5 next=2 kind=0 const lexical captured
+  ; ----- Closure Vars (4) -----
+  ;   [ 0] GetStackTrace        var_idx=0 kind=0 const
+  ;   [ 1] hok_base             var_idx=0 kind=0 local 
+  ;   [ 2] WrapLog              var_idx=1 kind=0 local 
+  ;   [ 3] bqlog                var_idx=2 kind=0 local 
+  ; ----- Constant Pool (8 entries) -----
+  ;   c[0] _function_2
+  ;   c[1] _function_4
+  ;   c[2] _function_6
+  ;   c[3] _function_8
+  ;   c[4] _function_10
+  ;   c[5] _function_12
+  ;   c[6] _function_13
+  ;   c[7] _function_14
+  ; ----- Bytecode (125 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] get_var                  CSharp    ; stack -0 +1
+  [0x0009] get_field                bqlog    ; stack -1 +1
+  [0x000E] put_var_ref1                ; stack -1 +0
+  [0x000F] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0012] undefined                   ; stack -0 +1
+  [0x0013] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0016] push_const8              c[6]    ; stack -0 +1
+  [0x0018] define_class             WrapLog 0    ; stack -2 +2
+  [0x001E] fclosure8                c[0]    ; stack -0 +1
+  [0x0020] define_method            verbose 0    ; stack -2 +1
+  [0x0026] fclosure8                c[1]    ; stack -0 +1
+  [0x0028] define_method            debug 0    ; stack -2 +1
+  [0x002E] fclosure8                c[2]    ; stack -0 +1
+  [0x0030] define_method            info 0    ; stack -2 +1
+  [0x0036] fclosure8                c[3]    ; stack -0 +1
+  [0x0038] define_method            warning 0    ; stack -2 +1
+  [0x003E] fclosure8                c[4]    ; stack -0 +1
+  [0x0040] define_method            error 0    ; stack -2 +1
+  [0x0046] fclosure8                c[5]    ; stack -0 +1
+  [0x0048] define_method            fatal 0    ; stack -2 +1
+  [0x004E] undefined                   ; stack -0 +1
+  [0x004F] put_loc1                    ; stack -1 +0
+  [0x0050] drop                        ; stack -1 +0
+  [0x0051] set_loc0                    ; stack -1 +1
+  [0x0052] close_loc                1    ; stack -0 +0
+  [0x0055] put_var_ref2                ; stack -1 +0
+  [0x0056] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0059] undefined                   ; stack -0 +1
+  [0x005A] set_loc_uninitialized    3    ; stack -0 +0
+  [0x005D] push_const8              c[7]    ; stack -0 +1
+  [0x005F] define_class             bqlog 0    ; stack -2 +2
+  [0x0065] undefined                   ; stack -0 +1
+  [0x0066] put_loc3                    ; stack -1 +0
+  [0x0067] drop                        ; stack -1 +0
+  [0x0068] set_loc2                    ; stack -1 +1
+  [0x0069] close_loc                3    ; stack -0 +0
+  [0x006C] put_var_ref3                ; stack -1 +0
+  [0x006D] get_var_ref_check        3    ; stack -0 +1
+  [0x0070] get_var_ref_check        2    ; stack -0 +1
+  [0x0073] dup                         ; stack -1 +2
+  [0x0074] call_constructor         nargs=0    ; stack -2 +1
+  [0x0077] put_field                SGameLog    ; stack -2 +0
+  [0x007C] return_undef                ; stack -0 +0
+  ; ===== End Function #15 =====
+

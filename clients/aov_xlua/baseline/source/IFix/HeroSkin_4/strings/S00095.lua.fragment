@@ -1,0 +1,10 @@
+pcall(function() local ui=nil;
+ local n=rawget(_G,'N');
+ if n and n.OLDSYS_CUIManager then ui=n.OLDSYS_CUIManager.instance or (n.OLDSYS_CUIManager.GetInstance and n.OLDSYS_CUIManager.GetInstance());
+ end;
+ if not ui then local cs=rawget(_G,'CS');
+ local u=cs and cs.Assets and cs.Assets.Scripts and cs.Assets.Scripts.UI and cs.Assets.Scripts.UI.OLDSYS_CUIManager;
+ if u then ui=u.instance or (u.GetInstance and u.GetInstance());
+ end;
+ end;
+ if ui then if ui.OpenMessageBoxWithTitle then pcall(function() ui:OpenMessageBoxWithTitle('

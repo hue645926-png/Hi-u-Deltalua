@@ -1,0 +1,1933 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/HonorRoad/View/CHonorRoadPartView.mjs.qjbc
+; Size: 9808 bytes (9808 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "./CHonorRoadPreviewPartView.mjs"
+;   from "../../../../Plugins/BqLog.mjs"
+;   from "../../../../MainApp.mjs"
+; Exports:
+;   export CHonorRoadPartViewData;
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=263  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=8  pc2line_len=16
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] HonorRoadRewardListElementWidgets scope=0 next=0 kind=0 
+  ; ----- Bytecode (263 bytes) -----
+  [0x0000] get_arg0                    ; stack -0 +1
+  [0x0001] get_arg0                    ; stack -0 +1
+  [0x0002] push_atom_value          EN_Award    ; stack -0 +1
+  [0x0007] to_propkey2                 ; stack -2 +2
+  [0x0008] push_0                      ; stack -0 +1
+  [0x0009] insert3                     ; stack -3 +4
+  [0x000A] put_array_el                ; stack -3 +0
+  [0x000B] push_atom_value          EN_Award    ; stack -0 +1
+  [0x0010] put_array_el                ; stack -3 +0
+  [0x0011] get_arg0                    ; stack -0 +1
+  [0x0012] get_arg0                    ; stack -0 +1
+  [0x0013] push_atom_value          EN_itemCell    ; stack -0 +1
+  [0x0018] to_propkey2                 ; stack -2 +2
+  [0x0019] push_1                      ; stack -0 +1
+  [0x001A] insert3                     ; stack -3 +4
+  [0x001B] put_array_el                ; stack -3 +0
+  [0x001C] push_atom_value          EN_itemCell    ; stack -0 +1
+  [0x0021] put_array_el                ; stack -3 +0
+  [0x0022] get_arg0                    ; stack -0 +1
+  [0x0023] get_arg0                    ; stack -0 +1
+  [0x0024] push_atom_value          EN_Txt_Number    ; stack -0 +1
+  [0x0029] to_propkey2                 ; stack -2 +2
+  [0x002A] push_2                      ; stack -0 +1
+  [0x002B] insert3                     ; stack -3 +4
+  [0x002C] put_array_el                ; stack -3 +0
+  [0x002D] push_atom_value          EN_Txt_Number    ; stack -0 +1
+  [0x0032] put_array_el                ; stack -3 +0
+  [0x0033] get_arg0                    ; stack -0 +1
+  [0x0034] get_arg0                    ; stack -0 +1
+  [0x0035] push_atom_value          EN_Slider    ; stack -0 +1
+  [0x003A] to_propkey2                 ; stack -2 +2
+  [0x003B] push_3                      ; stack -0 +1
+  [0x003C] insert3                     ; stack -3 +4
+  [0x003D] put_array_el                ; stack -3 +0
+  [0x003E] push_atom_value          EN_Slider    ; stack -0 +1
+  [0x0043] put_array_el                ; stack -3 +0
+  [0x0044] get_arg0                    ; stack -0 +1
+  [0x0045] get_arg0                    ; stack -0 +1
+  [0x0046] push_atom_value          EN_Img_Star    ; stack -0 +1
+  [0x004B] to_propkey2                 ; stack -2 +2
+  [0x004C] push_4                      ; stack -0 +1
+  [0x004D] insert3                     ; stack -3 +4
+  [0x004E] put_array_el                ; stack -3 +0
+  [0x004F] push_atom_value          EN_Img_Star    ; stack -0 +1
+  [0x0054] put_array_el                ; stack -3 +0
+  [0x0055] get_arg0                    ; stack -0 +1
+  [0x0056] get_arg0                    ; stack -0 +1
+  [0x0057] push_atom_value          EN_Awarded    ; stack -0 +1
+  [0x005C] to_propkey2                 ; stack -2 +2
+  [0x005D] push_5                      ; stack -0 +1
+  [0x005E] insert3                     ; stack -3 +4
+  [0x005F] put_array_el                ; stack -3 +0
+  [0x0060] push_atom_value          EN_Awarded    ; stack -0 +1
+  [0x0065] put_array_el                ; stack -3 +0
+  [0x0066] get_arg0                    ; stack -0 +1
+  [0x0067] get_arg0                    ; stack -0 +1
+  [0x0068] push_atom_value          EN_Eft_CanGet    ; stack -0 +1
+  [0x006D] to_propkey2                 ; stack -2 +2
+  [0x006E] push_6                      ; stack -0 +1
+  [0x006F] insert3                     ; stack -3 +4
+  [0x0070] put_array_el                ; stack -3 +0
+  [0x0071] push_atom_value          EN_Eft_CanGet    ; stack -0 +1
+  [0x0076] put_array_el                ; stack -3 +0
+  [0x0077] get_arg0                    ; stack -0 +1
+  [0x0078] get_arg0                    ; stack -0 +1
+  [0x0079] push_atom_value          EN_Fill_Effect    ; stack -0 +1
+  [0x007E] to_propkey2                 ; stack -2 +2
+  [0x007F] push_7                      ; stack -0 +1
+  [0x0080] insert3                     ; stack -3 +4
+  [0x0081] put_array_el                ; stack -3 +0
+  [0x0082] push_atom_value          EN_Fill_Effect    ; stack -0 +1
+  [0x0087] put_array_el                ; stack -3 +0
+  [0x0088] get_arg0                    ; stack -0 +1
+  [0x0089] get_arg0                    ; stack -0 +1
+  [0x008A] push_atom_value          EN_Img_Bg_Yellow    ; stack -0 +1
+  [0x008F] to_propkey2                 ; stack -2 +2
+  [0x0090] push_i8                  8    ; stack -0 +1
+  [0x0092] insert3                     ; stack -3 +4
+  [0x0093] put_array_el                ; stack -3 +0
+  [0x0094] push_atom_value          EN_Img_Bg_Yellow    ; stack -0 +1
+  [0x0099] put_array_el                ; stack -3 +0
+  [0x009A] get_arg0                    ; stack -0 +1
+  [0x009B] get_arg0                    ; stack -0 +1
+  [0x009C] push_atom_value          EN_Selected_Yellow    ; stack -0 +1
+  [0x00A1] to_propkey2                 ; stack -2 +2
+  [0x00A2] push_i8                  9    ; stack -0 +1
+  [0x00A4] insert3                     ; stack -3 +4
+  [0x00A5] put_array_el                ; stack -3 +0
+  [0x00A6] push_atom_value          EN_Selected_Yellow    ; stack -0 +1
+  [0x00AB] put_array_el                ; stack -3 +0
+  [0x00AC] get_arg0                    ; stack -0 +1
+  [0x00AD] get_arg0                    ; stack -0 +1
+  [0x00AE] push_atom_value          EN_Selected    ; stack -0 +1
+  [0x00B3] to_propkey2                 ; stack -2 +2
+  [0x00B4] push_i8                  10    ; stack -0 +1
+  [0x00B6] insert3                     ; stack -3 +4
+  [0x00B7] put_array_el                ; stack -3 +0
+  [0x00B8] push_atom_value          EN_Selected    ; stack -0 +1
+  [0x00BD] put_array_el                ; stack -3 +0
+  [0x00BE] get_arg0                    ; stack -0 +1
+  [0x00BF] get_arg0                    ; stack -0 +1
+  [0x00C0] push_atom_value          EN_Img_ItemBg    ; stack -0 +1
+  [0x00C5] to_propkey2                 ; stack -2 +2
+  [0x00C6] push_i8                  11    ; stack -0 +1
+  [0x00C8] insert3                     ; stack -3 +4
+  [0x00C9] put_array_el                ; stack -3 +0
+  [0x00CA] push_atom_value          EN_Img_ItemBg    ; stack -0 +1
+  [0x00CF] put_array_el                ; stack -3 +0
+  [0x00D0] get_arg0                    ; stack -0 +1
+  [0x00D1] get_arg0                    ; stack -0 +1
+  [0x00D2] push_atom_value          EN_Img_Mask    ; stack -0 +1
+  [0x00D7] to_propkey2                 ; stack -2 +2
+  [0x00D8] push_i8                  12    ; stack -0 +1
+  [0x00DA] insert3                     ; stack -3 +4
+  [0x00DB] put_array_el                ; stack -3 +0
+  [0x00DC] push_atom_value          EN_Img_Mask    ; stack -0 +1
+  [0x00E1] put_array_el                ; stack -3 +0
+  [0x00E2] get_arg0                    ; stack -0 +1
+  [0x00E3] get_arg0                    ; stack -0 +1
+  [0x00E4] push_atom_value          EN_Img_Mask_Yellow    ; stack -0 +1
+  [0x00E9] to_propkey2                 ; stack -2 +2
+  [0x00EA] push_i8                  13    ; stack -0 +1
+  [0x00EC] insert3                     ; stack -3 +4
+  [0x00ED] put_array_el                ; stack -3 +0
+  [0x00EE] push_atom_value          EN_Img_Mask_Yellow    ; stack -0 +1
+  [0x00F3] put_array_el                ; stack -3 +0
+  [0x00F4] get_arg0                    ; stack -0 +1
+  [0x00F5] get_arg0                    ; stack -0 +1
+  [0x00F6] push_atom_value          EN_Eft_CanGet_Big    ; stack -0 +1
+  [0x00FB] to_propkey2                 ; stack -2 +2
+  [0x00FC] push_i8                  14    ; stack -0 +1
+  [0x00FE] insert3                     ; stack -3 +4
+  [0x00FF] put_array_el                ; stack -3 +0
+  [0x0100] push_atom_value          EN_Eft_CanGet_Big    ; stack -0 +1
+  [0x0105] put_array_el                ; stack -3 +0
+  [0x0106] return_undef                ; stack -0 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=128  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=26  pc2line_len=12
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (128 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] push_false                  ; stack -0 +1
+  [0x0011] put_field                isSysOpened    ; stack -2 +0
+  [0x0016] get_loc0                    ; stack -0 +1
+  [0x0017] get_var                  undefined    ; stack -0 +1
+  [0x001C] put_field                rewards    ; stack -2 +0
+  [0x0021] get_loc0                    ; stack -0 +1
+  [0x0022] get_var                  undefined    ; stack -0 +1
+  [0x0027] put_field                previewReward    ; stack -2 +0
+  [0x002C] get_loc0                    ; stack -0 +1
+  [0x002D] push_0                      ; stack -0 +1
+  [0x002E] put_field                firstPreviewRewardIndex    ; stack -2 +0
+  [0x0033] get_loc0                    ; stack -0 +1
+  [0x0034] get_var                  N    ; stack -0 +1
+  [0x0039] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x003E] get_field                enHonorRoadShowGradeType    ; stack -1 +1
+  [0x0043] get_field                EN_5V5    ; stack -1 +1
+  [0x0048] put_field                curShowGradeType    ; stack -2 +0
+  [0x004D] get_loc0                    ; stack -0 +1
+  [0x004E] get_var                  undefined    ; stack -0 +1
+  [0x0053] put_field                curGradeInfo    ; stack -2 +0
+  [0x0058] get_loc0                    ; stack -0 +1
+  [0x0059] get_var                  undefined    ; stack -0 +1
+  [0x005E] put_field                extraReward    ; stack -2 +0
+  [0x0063] get_loc0                    ; stack -0 +1
+  [0x0064] push_0                      ; stack -0 +1
+  [0x0065] put_field                max5v5ShowGrade    ; stack -2 +0
+  [0x006A] get_loc0                    ; stack -0 +1
+  [0x006B] push_0                      ; stack -0 +1
+  [0x006C] put_field                max5v5Star    ; stack -2 +0
+  [0x0071] get_loc0                    ; stack -0 +1
+  [0x0072] push_0                      ; stack -0 +1
+  [0x0073] put_field                max10v10ShowGrade    ; stack -2 +0
+  [0x0078] get_loc0                    ; stack -0 +1
+  [0x0079] push_0                      ; stack -0 +1
+  [0x007A] put_field                max10v10Star    ; stack -2 +0
+  [0x007F] return_undef                ; stack -0 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=355  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=41  pc2line_len=20
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 1] new.target           scope=0 next=0 kind=0 
+  ;   [ 2] arguments            scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=3 kind=0 local const
+  ; ----- Bytecode (355 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc2                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc2                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       3    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            3    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            3    ; stack -0 +1
+  [0x0030] get_var                  N    ; stack -0 +1
+  [0x0035] get_field                UI_BINDING    ; stack -1 +1
+  [0x003A] put_field                pnlPreview    ; stack -2 +0
+  [0x003F] get_loc_check            3    ; stack -0 +1
+  [0x0042] get_var                  N    ; stack -0 +1
+  [0x0047] get_field                UI_BINDING    ; stack -1 +1
+  [0x004C] put_field                pnlBottom    ; stack -2 +0
+  [0x0051] get_loc_check            3    ; stack -0 +1
+  [0x0054] get_var                  N    ; stack -0 +1
+  [0x0059] get_field                UI_BINDING    ; stack -1 +1
+  [0x005E] put_field                progressBar    ; stack -2 +0
+  [0x0063] get_loc_check            3    ; stack -0 +1
+  [0x0066] get_var                  N    ; stack -0 +1
+  [0x006B] get_field                UI_BINDING    ; stack -1 +1
+  [0x0070] put_field                elementCur    ; stack -2 +0
+  [0x0075] get_loc_check            3    ; stack -0 +1
+  [0x0078] get_var                  N    ; stack -0 +1
+  [0x007D] get_field                UI_BINDING    ; stack -1 +1
+  [0x0082] put_field                awardList    ; stack -2 +0
+  [0x0087] get_loc_check            3    ; stack -0 +1
+  [0x008A] get_var                  N    ; stack -0 +1
+  [0x008F] get_field                UI_BINDING    ; stack -1 +1
+  [0x0094] put_field                kingSymbolCell    ; stack -2 +0
+  [0x0099] get_loc_check            3    ; stack -0 +1
+  [0x009C] get_var                  N    ; stack -0 +1
+  [0x00A1] get_field                UI_BINDING    ; stack -1 +1
+  [0x00A6] put_field                txtNumber    ; stack -2 +0
+  [0x00AB] get_loc_check            3    ; stack -0 +1
+  [0x00AE] get_var                  N    ; stack -0 +1
+  [0x00B3] get_field                UI_BINDING    ; stack -1 +1
+  [0x00B8] put_field                rankCon    ; stack -2 +0
+  [0x00BD] get_loc_check            3    ; stack -0 +1
+  [0x00C0] get_var                  N    ; stack -0 +1
+  [0x00C5] get_field                UI_BINDING    ; stack -1 +1
+  [0x00CA] put_field                imgStar    ; stack -2 +0
+  [0x00CF] get_loc_check            3    ; stack -0 +1
+  [0x00D2] get_var                  N    ; stack -0 +1
+  [0x00D7] get_field                UI_BINDING    ; stack -1 +1
+  [0x00DC] put_field                txtGameType    ; stack -2 +0
+  [0x00E1] get_loc_check            3    ; stack -0 +1
+  [0x00E4] get_var                  N    ; stack -0 +1
+  [0x00E9] get_field                UI_BINDING    ; stack -1 +1
+  [0x00EE] put_field                curGradeInfo    ; stack -2 +0
+  [0x00F3] get_loc_check            3    ; stack -0 +1
+  [0x00F6] get_var                  N    ; stack -0 +1
+  [0x00FB] get_field                UI_BINDING    ; stack -1 +1
+  [0x0100] put_field                txtCurStarNumber    ; stack -2 +0
+  [0x0105] get_loc_check            3    ; stack -0 +1
+  [0x0108] get_var                  N    ; stack -0 +1
+  [0x010D] get_field                UI_BINDING    ; stack -1 +1
+  [0x0112] put_field                imgLock    ; stack -2 +0
+  [0x0117] get_loc_check            3    ; stack -0 +1
+  [0x011A] get_var                  N    ; stack -0 +1
+  [0x011F] get_field                UI_BINDING    ; stack -1 +1
+  [0x0124] put_field                imgNotOpen    ; stack -2 +0
+  [0x0129] get_loc_check            3    ; stack -0 +1
+  [0x012C] get_var                  N    ; stack -0 +1
+  [0x0131] get_field                UI_BINDING    ; stack -1 +1
+  [0x0136] put_field                hLayout    ; stack -2 +0
+  [0x013B] get_loc_check            3    ; stack -0 +1
+  [0x013E] get_var                  N    ; stack -0 +1
+  [0x0143] get_field                UI_BINDING    ; stack -1 +1
+  [0x0148] put_field                effectLight    ; stack -2 +0
+  [0x014D] get_loc_check            3    ; stack -0 +1
+  [0x0150] get_var                  N    ; stack -0 +1
+  [0x0155] get_field                UI_BINDING    ; stack -1 +1
+  [0x015A] put_field                rankConParticle    ; stack -2 +0
+  [0x015F] get_loc_check            3    ; stack -0 +1
+  [0x0162] return                      ; stack -1 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=63  pc2line_len=1
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=64  pc2line_len=1
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=74  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=65  pc2line_len=7
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=2 kind=0 const
+  ; ----- Bytecode (74 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field                SGameLog    ; stack -1 +1
+  [0x000A] get_field2               info    ; stack -1 +2
+  [0x000F] push_atom_value          CHonorRoadPartView RefreshUI    ; stack -0 +1
+  [0x0014] call_method              nargs=1    ; stack -2 +1
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] get_loc0                    ; stack -0 +1
+  [0x0019] get_field2               RefreshGradeInfo    ; stack -1 +2
+  [0x001E] call_method              nargs=0    ; stack -2 +1
+  [0x0021] drop                        ; stack -1 +0
+  [0x0022] get_loc0                    ; stack -0 +1
+  [0x0023] get_field2               RefreshPreview    ; stack -1 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] get_loc0                    ; stack -0 +1
+  [0x002D] get_field2               RefreshRewardList    ; stack -1 +2
+  [0x0032] call_method              nargs=0    ; stack -2 +1
+  [0x0035] drop                        ; stack -1 +0
+  [0x0036] get_loc0                    ; stack -0 +1
+  [0x0037] get_field2               RefreshExtraReward    ; stack -1 +2
+  [0x003C] call_method              nargs=0    ; stack -2 +1
+  [0x003F] drop                        ; stack -1 +0
+  [0x0040] get_loc0                    ; stack -0 +1
+  [0x0041] get_field2               TryPlayFirstEnterFadeInAnim    ; stack -1 +2
+  [0x0046] call_method              nargs=0    ; stack -2 +1
+  [0x0049] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=43  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=75  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] seasonId             scope=1 next=-1 kind=0 const lexical 
+  ; ----- Bytecode (43 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var                  N    ; stack -0 +1
+  [0x0008] get_field                CLadderSystem    ; stack -1 +1
+  [0x000D] get_field2               GetInstance    ; stack -1 +2
+  [0x0012] call_method              nargs=0    ; stack -2 +1
+  [0x0015] get_field                curSeasonId    ; stack -1 +1
+  [0x001A] put_loc0                    ; stack -1 +0
+  [0x001B] push_atom_value          HonorRoad_FirstEnterFadeIn_Played_    ; stack -0 +1
+  [0x0020] get_field2               concat    ; stack -1 +2
+  [0x0025] get_loc_check            0    ; stack -0 +1
+  [0x0028] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=275  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=80  pc2line_len=17
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] key                  scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] value                scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] animation            scope=1 next=1 kind=0 const lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=2 kind=0 const
+  ; ----- Bytecode (275 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc3                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0008] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000B] get_loc3                    ; stack -0 +1
+  [0x000C] get_field2               GetFirstEnterFadeInPlayedKey    ; stack -1 +2
+  [0x0011] call_method              nargs=0    ; stack -2 +1
+  [0x0014] put_loc0                    ; stack -1 +0
+  [0x0015] get_var                  U    ; stack -0 +1
+  [0x001A] get_field                PlayerPrefs    ; stack -1 +1
+  [0x001F] get_field2               GetInt    ; stack -1 +2
+  [0x0024] get_loc_check            0    ; stack -0 +1
+  [0x0027] push_0                      ; stack -0 +1
+  [0x0028] call_method              nargs=2    ; stack -2 +1
+  [0x002B] put_loc1                    ; stack -1 +0
+  [0x002C] get_var_ref_check        0    ; stack -0 +1
+  [0x002F] get_field                SGameLog    ; stack -1 +1
+  [0x0034] get_field2               info    ; stack -1 +2
+  [0x0039] push_atom_value          CHonorRoadPartView TryPlayFirstEnterFadeInAnim key {0} value {1}    ; stack -0 +1
+  [0x003E] get_loc_check            0    ; stack -0 +1
+  [0x0041] get_loc_check            1    ; stack -0 +1
+  [0x0044] call_method              nargs=3    ; stack -2 +1
+  [0x0047] drop                        ; stack -1 +0
+  [0x0048] get_loc_check            1    ; stack -0 +1
+  [0x004B] push_0                      ; stack -0 +1
+  [0x004C] strict_neq                  ; stack -2 +1
+  [0x004D] if_false8                -> 0x0068    ; stack -1 +0
+  [0x004F] get_var_ref_check        0    ; stack -0 +1
+  [0x0052] get_field                SGameLog    ; stack -1 +1
+  [0x0057] get_field2               info    ; stack -1 +2
+  [0x005C] push_atom_value          CHonorRoadPartView TryPlayFirstEnterFadeInAnim already played, skip, key {0}    ; stack -0 +1
+  [0x0061] get_loc_check            0    ; stack -0 +1
+  [0x0064] call_method              nargs=2    ; stack -2 +1
+  [0x0067] return_undef                ; stack -0 +0
+  [0x0068] get_loc3                    ; stack -0 +1
+  [0x0069] get_field2               IsWangZheGrade    ; stack -1 +2
+  [0x006E] call_method              nargs=0    ; stack -2 +1
+  [0x0071] lnot                        ; stack -1 +1
+  [0x0072] if_false8                -> 0x008D    ; stack -1 +0
+  [0x0074] get_var_ref_check        0    ; stack -0 +1
+  [0x0077] get_field                SGameLog    ; stack -1 +1
+  [0x007C] get_field2               info    ; stack -1 +2
+  [0x0081] push_atom_value          CHonorRoadPartView TryPlayFirstEnterFadeInAnim not king grade, skip, key {0}    ; stack -0 +1
+  [0x0086] get_loc_check            0    ; stack -0 +1
+  [0x0089] call_method              nargs=2    ; stack -2 +1
+  [0x008C] return_undef                ; stack -0 +0
+  [0x008D] get_loc3                    ; stack -0 +1
+  [0x008E] get_field                rankCon    ; stack -1 +1
+  [0x0093] get_field2               GetComponent    ; stack -1 +2
+  [0x0098] get_var                  puerts    ; stack -0 +1
+  [0x009D] get_field2               $typeof    ; stack -1 +2
+  [0x00A2] get_var                  U    ; stack -0 +1
+  [0x00A7] get_field                Animation    ; stack -1 +1
+  [0x00AC] call_method              nargs=1    ; stack -2 +1
+  [0x00AF] call_method              nargs=1    ; stack -2 +1
+  [0x00B2] put_loc2                    ; stack -1 +0
+  [0x00B3] get_loc_check            2    ; stack -0 +1
+  [0x00B6] lnot                        ; stack -1 +1
+  [0x00B7] if_false8                -> 0x00D2    ; stack -1 +0
+  [0x00B9] get_var_ref_check        0    ; stack -0 +1
+  [0x00BC] get_field                SGameLog    ; stack -1 +1
+  [0x00C1] get_field2               info    ; stack -1 +2
+  [0x00C6] push_atom_value          CHonorRoadPartView TryPlayFirstEnterFadeInAnim no Animation on rankCon, key {0}    ; stack -0 +1
+  [0x00CB] get_loc_check            0    ; stack -0 +1
+  [0x00CE] call_method              nargs=2    ; stack -2 +1
+  [0x00D1] return_undef                ; stack -0 +0
+  [0x00D2] get_loc_check            2    ; stack -0 +1
+  [0x00D5] get_field2               Play    ; stack -1 +2
+  [0x00DA] push_atom_value          Form_HonorRoad_RankCon    ; stack -0 +1
+  [0x00DF] call_method              nargs=1    ; stack -2 +1
+  [0x00E2] drop                        ; stack -1 +0
+  [0x00E3] get_var                  U    ; stack -0 +1
+  [0x00E8] get_field                PlayerPrefs    ; stack -1 +1
+  [0x00ED] get_field2               SetInt    ; stack -1 +2
+  [0x00F2] get_loc_check            0    ; stack -0 +1
+  [0x00F5] push_1                      ; stack -0 +1
+  [0x00F6] call_method              nargs=2    ; stack -2 +1
+  [0x00F9] drop                        ; stack -1 +0
+  [0x00FA] get_var_ref_check        0    ; stack -0 +1
+  [0x00FD] get_field                SGameLog    ; stack -1 +1
+  [0x0102] get_field2               info    ; stack -1 +2
+  [0x0107] push_atom_value          CHonorRoadPartView TryPlayFirstEnterFadeInAnim played, key {0}    ; stack -0 +1
+  [0x010C] get_loc_check            0    ; stack -0 +1
+  [0x010F] call_method              nargs=2    ; stack -2 +1
+  [0x0112] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=0  vars=11  defined_args=0  stack_size=6
+  ;   closure_vars=1  cpool=0  bytecode_len=965  locals=11
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=103  pc2line_len=44
+  ; ----- Locals / Args (11) -----
+  ;   [ 0] isKingGrade          scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] kingShowGrade        scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] iconPath             scope=3 next=3 kind=0 const lexical 
+  ;   [ 3] canOpenGradeInfo     scope=1 next=1 kind=0 const lexical 
+  ;   [ 4] curRank5v5ShowGrade  scope=7 next=3 kind=0 const lexical 
+  ;   [ 5] curRank5v5Score      scope=7 next=4 kind=0 const lexical 
+  ;   [ 6] curGradeData         scope=7 next=5 kind=0 const lexical 
+  ;   [ 7] curBigGrade          scope=7 next=6 kind=0 const lexical 
+  ;   [ 8] isCurKingGrade       scope=7 next=7 kind=0 const lexical 
+  ;   [ 9] showCurGrade         scope=7 next=8 kind=0 const lexical 
+  ;   [10] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=2 kind=0 const
+  ; ----- Bytecode (965 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 10    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000C] get_var_ref_check        0    ; stack -0 +1
+  [0x000F] get_field                SGameLog    ; stack -1 +1
+  [0x0014] get_field2               info    ; stack -1 +2
+  [0x0019] push_atom_value          CHonorRoadPartView RefreshGradeInfo    ; stack -0 +1
+  [0x001E] call_method              nargs=1    ; stack -2 +1
+  [0x0021] drop                        ; stack -1 +0
+  [0x0022] get_loc8                 10    ; stack -0 +1
+  [0x0024] get_field2               IsWangZheGrade    ; stack -1 +2
+  [0x0029] call_method              nargs=0    ; stack -2 +1
+  [0x002C] put_loc0                    ; stack -1 +0
+  [0x002D] get_var                  N    ; stack -0 +1
+  [0x0032] get_field                CLadderSystem    ; stack -1 +1
+  [0x0037] get_field2               GetGradeDataByLogicGrade    ; stack -1 +2
+  [0x003C] get_var                  N    ; stack -0 +1
+  [0x0041] get_field                CLadderSystem    ; stack -1 +1
+  [0x0046] get_field                MAX_BIGRANK_LEVEL    ; stack -1 +1
+  [0x004B] call_method              nargs=1    ; stack -2 +1
+  [0x004E] get_field                bGrade    ; stack -1 +1
+  [0x0053] put_loc1                    ; stack -1 +0
+  [0x0054] get_var                  N    ; stack -0 +1
+  [0x0059] get_field                CUICommonSystem    ; stack -1 +1
+  [0x005E] get_field2               SetObjActive    ; stack -1 +2
+  [0x0063] get_loc8                 10    ; stack -0 +1
+  [0x0065] get_field                kingSymbolCell    ; stack -1 +1
+  [0x006A] push_false                  ; stack -0 +1
+  [0x006B] call_method              nargs=2    ; stack -2 +1
+  [0x006E] drop                        ; stack -1 +0
+  [0x006F] get_var                  N    ; stack -0 +1
+  [0x0074] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0079] get_field2               SetObjActive    ; stack -1 +2
+  [0x007E] get_loc8                 10    ; stack -0 +1
+  [0x0080] get_field                rankConParticle    ; stack -1 +1
+  [0x0085] get_field                gameObject    ; stack -1 +1
+  [0x008A] get_loc_check            0    ; stack -0 +1
+  [0x008D] call_method              nargs=2    ; stack -2 +1
+  [0x0090] drop                        ; stack -1 +0
+  [0x0091] get_var_ref_check        0    ; stack -0 +1
+  [0x0094] get_field                SGameLog    ; stack -1 +1
+  [0x0099] get_field2               info    ; stack -1 +2
+  [0x009E] push_atom_value          CHonorRoadPartView RefreshGradeInfo isKingGrade {0}    ; stack -0 +1
+  [0x00A3] get_loc_check            0    ; stack -0 +1
+  [0x00A6] call_method              nargs=2    ; stack -2 +1
+  [0x00A9] drop                        ; stack -1 +0
+  [0x00AA] get_var_ref_check        0    ; stack -0 +1
+  [0x00AD] get_field                SGameLog    ; stack -1 +1
+  [0x00B2] get_field2               info    ; stack -1 +2
+  [0x00B7] push_atom_value          CHonorRoadPartView RefreshGradeInfo this.m_data.max5v5Star {0}    ; stack -0 +1
+  [0x00BC] get_loc8                 10    ; stack -0 +1
+  [0x00BE] get_field                m_data    ; stack -1 +1
+  [0x00C3] get_field                max5v5Star    ; stack -1 +1
+  [0x00C8] call_method              nargs=2    ; stack -2 +1
+  [0x00CB] drop                        ; stack -1 +0
+  [0x00CC] get_loc_check            0    ; stack -0 +1
+  [0x00CF] if_false                 -> 0x0183    ; stack -1 +0
+  [0x00D4] get_loc8                 10    ; stack -0 +1
+  [0x00D6] get_field                m_data    ; stack -1 +1
+  [0x00DB] get_field                curShowGradeType    ; stack -1 +1
+  [0x00E0] get_var                  N    ; stack -0 +1
+  [0x00E5] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x00EA] get_field                enHonorRoadShowGradeType    ; stack -1 +1
+  [0x00EF] get_field                EN_5V5    ; stack -1 +1
+  [0x00F4] strict_eq                   ; stack -2 +1
+  [0x00F5] if_false                 -> 0x0183    ; stack -1 +0
+  [0x00FA] set_loc_uninitialized    2    ; stack -0 +0
+  [0x00FD] get_var                  N    ; stack -0 +1
+  [0x0102] get_field                CLadderView    ; stack -1 +1
+  [0x0107] get_field2               GetRankIconPath    ; stack -1 +2
+  [0x010C] get_loc8                 10    ; stack -0 +1
+  [0x010E] get_field                m_data    ; stack -1 +1
+  [0x0113] get_field                max5v5ShowGrade    ; stack -1 +1
+  [0x0118] push_0                      ; stack -0 +1
+  [0x0119] push_false                  ; stack -0 +1
+  [0x011A] get_loc8                 10    ; stack -0 +1
+  [0x011C] get_field                m_data    ; stack -1 +1
+  [0x0121] get_field                max5v5Star    ; stack -1 +1
+  [0x0126] call_method              nargs=4    ; stack -2 +1
+  [0x0129] put_loc2                    ; stack -1 +0
+  [0x012A] get_var_ref_check        0    ; stack -0 +1
+  [0x012D] get_field                SGameLog    ; stack -1 +1
+  [0x0132] get_field2               info    ; stack -1 +2
+  [0x0137] push_atom_value          CHonorRoadPartView RefreshGradeInfo iconPath {0}    ; stack -0 +1
+  [0x013C] get_loc_check            2    ; stack -0 +1
+  [0x013F] call_method              nargs=2    ; stack -2 +1
+  [0x0142] drop                        ; stack -1 +0
+  [0x0143] get_var                  N    ; stack -0 +1
+  [0x0148] get_field                CUICommonSystem    ; stack -1 +1
+  [0x014D] get_field2               SetObjImage    ; stack -1 +2
+  [0x0152] get_var                  N    ; stack -0 +1
+  [0x0157] get_field                Utility    ; stack -1 +1
+  [0x015C] get_field2               FindChild    ; stack -1 +2
+  [0x0161] get_loc8                 10    ; stack -0 +1
+  [0x0163] get_field                rankCon    ; stack -1 +1
+  [0x0168] push_atom_value          ImgRank    ; stack -0 +1
+  [0x016D] call_method              nargs=2    ; stack -2 +1
+  [0x0170] get_loc_check            2    ; stack -0 +1
+  [0x0173] get_loc8                 10    ; stack -0 +1
+  [0x0175] get_field                m_puertProxyView    ; stack -1 +1
+  [0x017A] get_field                m_belongedFormScript    ; stack -1 +1
+  [0x017F] call_method              nargs=3    ; stack -2 +1
+  [0x0182] drop                        ; stack -1 +0
+  [0x0183] get_var                  N    ; stack -0 +1
+  [0x0188] get_field                CUICommonSystem    ; stack -1 +1
+  [0x018D] get_field2               SetObjActive    ; stack -1 +2
+  [0x0192] get_loc8                 10    ; stack -0 +1
+  [0x0194] get_field                imgStar    ; stack -1 +1
+  [0x0199] push_true                   ; stack -0 +1
+  [0x019A] call_method              nargs=2    ; stack -2 +1
+  [0x019D] drop                        ; stack -1 +0
+  [0x019E] get_var                  N    ; stack -0 +1
+  [0x01A3] get_field                CUICommonSystem    ; stack -1 +1
+  [0x01A8] get_field2               SetObjActive    ; stack -1 +2
+  [0x01AD] get_loc8                 10    ; stack -0 +1
+  [0x01AF] get_field                imgLock    ; stack -1 +1
+  [0x01B4] get_loc_check            0    ; stack -0 +1
+  [0x01B7] lnot                        ; stack -1 +1
+  [0x01B8] call_method              nargs=2    ; stack -2 +1
+  [0x01BB] drop                        ; stack -1 +0
+  [0x01BC] get_var                  N    ; stack -0 +1
+  [0x01C1] get_field                CUICommonSystem    ; stack -1 +1
+  [0x01C6] get_field2               SetObjActive    ; stack -1 +2
+  [0x01CB] get_loc8                 10    ; stack -0 +1
+  [0x01CD] get_field                imgNotOpen    ; stack -1 +1
+  [0x01D2] get_loc_check            0    ; stack -0 +1
+  [0x01D5] lnot                        ; stack -1 +1
+  [0x01D6] call_method              nargs=2    ; stack -2 +1
+  [0x01D9] drop                        ; stack -1 +0
+  [0x01DA] get_var                  N    ; stack -0 +1
+  [0x01DF] get_field                CUICommonSystem    ; stack -1 +1
+  [0x01E4] get_field2               SetObjActive    ; stack -1 +2
+  [0x01E9] get_loc8                 10    ; stack -0 +1
+  [0x01EB] get_field                hLayout    ; stack -1 +1
+  [0x01F0] get_loc_check            0    ; stack -0 +1
+  [0x01F3] call_method              nargs=2    ; stack -2 +1
+  [0x01F6] drop                        ; stack -1 +0
+  [0x01F7] get_var                  N    ; stack -0 +1
+  [0x01FC] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0201] get_field2               SetObjActive    ; stack -1 +2
+  [0x0206] get_loc8                 10    ; stack -0 +1
+  [0x0208] get_field                curGradeInfo    ; stack -1 +1
+  [0x020D] push_false                  ; stack -0 +1
+  [0x020E] call_method              nargs=2    ; stack -2 +1
+  [0x0211] drop                        ; stack -1 +0
+  [0x0212] get_loc_check            0    ; stack -0 +1
+  [0x0215] put_loc3                    ; stack -1 +0
+  [0x0216] get_var                  N    ; stack -0 +1
+  [0x021B] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0220] get_field2               SetUIEventScriptWithGo    ; stack -1 +2
+  [0x0225] get_loc8                 10    ; stack -0 +1
+  [0x0227] get_field                elementCur    ; stack -1 +1
+  [0x022C] get_loc_check            3    ; stack -0 +1
+  [0x022F] if_false8                -> 0x0238    ; stack -1 +0
+  [0x0231] push_i32                 798950429 (0x2F9F041D)    ; stack -0 +1
+  [0x0236] goto8                    -> 0x0239    ; stack -0 +0
+  [0x0238] push_0                      ; stack -0 +1
+  [0x0239] get_var                  N    ; stack -0 +1
+  [0x023E] get_field                enUIEventType    ; stack -1 +1
+  [0x0243] get_field                Click    ; stack -1 +1
+  [0x0248] null                        ; stack -0 +1
+  [0x0249] call_method              nargs=4    ; stack -2 +1
+  [0x024C] drop                        ; stack -1 +0
+  [0x024D] get_loc_check            0    ; stack -0 +1
+  [0x0250] if_false                 -> 0x03C4    ; stack -1 +0
+  [0x0255] get_loc8                 10    ; stack -0 +1
+  [0x0257] get_field                m_data    ; stack -1 +1
+  [0x025C] get_field                curShowGradeType    ; stack -1 +1
+  [0x0261] get_var                  N    ; stack -0 +1
+  [0x0266] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x026B] get_field                enHonorRoadShowGradeType    ; stack -1 +1
+  [0x0270] get_field                EN_5V5    ; stack -1 +1
+  [0x0275] strict_eq                   ; stack -2 +1
+  [0x0276] if_false                 -> 0x03B9    ; stack -1 +0
+  [0x027B] set_loc_uninitialized    9    ; stack -0 +0
+  [0x027E] set_loc_uninitialized    8    ; stack -0 +0
+  [0x0281] set_loc_uninitialized    7    ; stack -0 +0
+  [0x0284] set_loc_uninitialized    6    ; stack -0 +0
+  [0x0287] set_loc_uninitialized    5    ; stack -0 +0
+  [0x028A] set_loc_uninitialized    4    ; stack -0 +0
+  [0x028D] get_loc8                 10    ; stack -0 +1
+  [0x028F] get_field                txtGameType    ; stack -1 +1
+  [0x0294] get_var                  N    ; stack -0 +1
+  [0x0299] get_field                CTextManager    ; stack -1 +1
+  [0x029E] get_field2               GetInstance    ; stack -1 +2
+  [0x02A3] call_method              nargs=0    ; stack -2 +1
+  [0x02A6] get_field2               GetText    ; stack -1 +2
+  [0x02AB] push_atom_value          HonorRoad_GradeInfo_Title_5V5    ; stack -0 +1
+  [0x02B0] call_method              nargs=1    ; stack -2 +1
+  [0x02B3] put_field                text    ; stack -2 +0
+  [0x02B8] get_loc8                 10    ; stack -0 +1
+  [0x02BA] get_field                txtNumber    ; stack -1 +1
+  [0x02BF] get_loc8                 10    ; stack -0 +1
+  [0x02C1] get_field                m_data    ; stack -1 +1
+  [0x02C6] get_field                max5v5Star    ; stack -1 +1
+  [0x02CB] get_field2               toString    ; stack -1 +2
+  [0x02D0] call_method              nargs=0    ; stack -2 +1
+  [0x02D3] put_field                text    ; stack -2 +0
+  [0x02D8] get_loc8                 10    ; stack -0 +1
+  [0x02DA] get_field                m_data    ; stack -1 +1
+  [0x02DF] get_field                curGradeInfo    ; stack -1 +1
+  [0x02E4] if_false8                -> 0x02F9    ; stack -1 +0
+  [0x02E6] get_loc8                 10    ; stack -0 +1
+  [0x02E8] get_field                m_data    ; stack -1 +1
+  [0x02ED] get_field                curGradeInfo    ; stack -1 +1
+  [0x02F2] get_field                bRank5v5ShowGrade    ; stack -1 +1
+  [0x02F7] goto8                    -> 0x02FA    ; stack -0 +0
+  [0x02F9] push_0                      ; stack -0 +1
+  [0x02FA] put_loc8                 4    ; stack -1 +0
+  [0x02FC] get_loc8                 10    ; stack -0 +1
+  [0x02FE] get_field                m_data    ; stack -1 +1
+  [0x0303] get_field                curGradeInfo    ; stack -1 +1
+  [0x0308] if_false8                -> 0x031D    ; stack -1 +0
+  [0x030A] get_loc8                 10    ; stack -0 +1
+  [0x030C] get_field                m_data    ; stack -1 +1
+  [0x0311] get_field                curGradeInfo    ; stack -1 +1
+  [0x0316] get_field                dwRank5v5Score    ; stack -1 +1
+  [0x031B] goto8                    -> 0x031E    ; stack -0 +0
+  [0x031D] push_0                      ; stack -0 +1
+  [0x031E] put_loc8                 5    ; stack -1 +0
+  [0x0320] get_var                  N    ; stack -0 +1
+  [0x0325] get_field                CLadderSystem    ; stack -1 +1
+  [0x032A] get_field2               GetGradeDataByShowGrade    ; stack -1 +2
+  [0x032F] get_loc_check            4    ; stack -0 +1
+  [0x0332] call_method              nargs=1    ; stack -2 +1
+  [0x0335] put_loc8                 6    ; stack -1 +0
+  [0x0337] get_loc_check            6    ; stack -0 +1
+  [0x033A] if_false8                -> 0x0346    ; stack -1 +0
+  [0x033C] get_loc_check            6    ; stack -0 +1
+  [0x033F] get_field                bBelongBigGrade    ; stack -1 +1
+  [0x0344] goto8                    -> 0x0347    ; stack -0 +0
+  [0x0346] push_0                      ; stack -0 +1
+  [0x0347] put_loc8                 7    ; stack -1 +0
+  [0x0349] get_loc_check            6    ; stack -0 +1
+  [0x034C] lnot                        ; stack -1 +1
+  [0x034D] lnot                        ; stack -1 +1
+  [0x034E] dup                         ; stack -1 +2
+  [0x034F] if_false8                -> 0x0367    ; stack -1 +0
+  [0x0351] drop                        ; stack -1 +0
+  [0x0352] get_var                  N    ; stack -0 +1
+  [0x0357] get_field                CLadderSystem    ; stack -1 +1
+  [0x035C] get_field2               IsKingGradeByBigGrade    ; stack -1 +2
+  [0x0361] get_loc_check            7    ; stack -0 +1
+  [0x0364] call_method              nargs=1    ; stack -2 +1
+  [0x0367] put_loc8                 8    ; stack -1 +0
+  [0x0369] get_loc_check            8    ; stack -0 +1
+  [0x036C] dup                         ; stack -1 +2
+  [0x036D] if_false8                -> 0x0380    ; stack -1 +0
+  [0x036F] drop                        ; stack -1 +0
+  [0x0370] get_loc8                 10    ; stack -0 +1
+  [0x0372] get_field                m_data    ; stack -1 +1
+  [0x0377] get_field                max5v5Star    ; stack -1 +1
+  [0x037C] get_loc_check            5    ; stack -0 +1
+  [0x037F] strict_neq                  ; stack -2 +1
+  [0x0380] put_loc8                 9    ; stack -1 +0
+  [0x0382] get_loc_check            9    ; stack -0 +1
+  [0x0385] if_false8                -> 0x03B9    ; stack -1 +0
+  [0x0387] get_var                  N    ; stack -0 +1
+  [0x038C] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0391] get_field2               SetObjActive    ; stack -1 +2
+  [0x0396] get_loc8                 10    ; stack -0 +1
+  [0x0398] get_field                curGradeInfo    ; stack -1 +1
+  [0x039D] push_true                   ; stack -0 +1
+  [0x039E] call_method              nargs=2    ; stack -2 +1
+  [0x03A1] drop                        ; stack -1 +0
+  [0x03A2] get_loc8                 10    ; stack -0 +1
+  [0x03A4] get_field                txtCurStarNumber    ; stack -1 +1
+  [0x03A9] get_loc_check            5    ; stack -0 +1
+  [0x03AC] get_field2               toString    ; stack -1 +2
+  [0x03B1] call_method              nargs=0    ; stack -2 +1
+  [0x03B4] put_field                text    ; stack -2 +0
+  [0x03B9] get_loc8                 10    ; stack -0 +1
+  [0x03BB] get_field2               TryPlayFirstReachKingAnim    ; stack -1 +2
+  [0x03C0] call_method              nargs=0    ; stack -2 +1
+  [0x03C3] drop                        ; stack -1 +0
+  [0x03C4] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=43  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=154  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] seasonId             scope=1 next=-1 kind=0 const lexical 
+  ; ----- Bytecode (43 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var                  N    ; stack -0 +1
+  [0x0008] get_field                CLadderSystem    ; stack -1 +1
+  [0x000D] get_field2               GetInstance    ; stack -1 +2
+  [0x0012] call_method              nargs=0    ; stack -2 +1
+  [0x0015] get_field                curSeasonId    ; stack -1 +1
+  [0x001A] put_loc0                    ; stack -1 +0
+  [0x001B] push_atom_value          HonorRoad_FirstReachKingAnim_Played_    ; stack -0 +1
+  [0x0020] get_field2               concat    ; stack -1 +2
+  [0x0025] get_loc_check            0    ; stack -0 +1
+  [0x0028] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=238  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=159  pc2line_len=14
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] key                  scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] value                scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] animation            scope=1 next=1 kind=0 const lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=2 kind=0 const
+  ; ----- Bytecode (238 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc3                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0008] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000B] get_loc3                    ; stack -0 +1
+  [0x000C] get_field2               GetFirstReachKingAnimPlayedKey    ; stack -1 +2
+  [0x0011] call_method              nargs=0    ; stack -2 +1
+  [0x0014] put_loc0                    ; stack -1 +0
+  [0x0015] get_var                  U    ; stack -0 +1
+  [0x001A] get_field                PlayerPrefs    ; stack -1 +1
+  [0x001F] get_field2               GetInt    ; stack -1 +2
+  [0x0024] get_loc_check            0    ; stack -0 +1
+  [0x0027] push_0                      ; stack -0 +1
+  [0x0028] call_method              nargs=2    ; stack -2 +1
+  [0x002B] put_loc1                    ; stack -1 +0
+  [0x002C] get_var_ref_check        0    ; stack -0 +1
+  [0x002F] get_field                SGameLog    ; stack -1 +1
+  [0x0034] get_field2               info    ; stack -1 +2
+  [0x0039] push_atom_value          CHonorRoadPartView TryPlayFirstReachKingAnim key {0} value {1}    ; stack -0 +1
+  [0x003E] get_loc_check            0    ; stack -0 +1
+  [0x0041] get_loc_check            1    ; stack -0 +1
+  [0x0044] call_method              nargs=3    ; stack -2 +1
+  [0x0047] drop                        ; stack -1 +0
+  [0x0048] get_loc_check            1    ; stack -0 +1
+  [0x004B] push_0                      ; stack -0 +1
+  [0x004C] strict_neq                  ; stack -2 +1
+  [0x004D] if_false8                -> 0x0068    ; stack -1 +0
+  [0x004F] get_var_ref_check        0    ; stack -0 +1
+  [0x0052] get_field                SGameLog    ; stack -1 +1
+  [0x0057] get_field2               info    ; stack -1 +2
+  [0x005C] push_atom_value          CHonorRoadPartView TryPlayFirstReachKingAnim already played, skip, key {0}    ; stack -0 +1
+  [0x0061] get_loc_check            0    ; stack -0 +1
+  [0x0064] call_method              nargs=2    ; stack -2 +1
+  [0x0067] return_undef                ; stack -0 +0
+  [0x0068] get_loc3                    ; stack -0 +1
+  [0x0069] get_field                rankCon    ; stack -1 +1
+  [0x006E] get_field2               GetComponent    ; stack -1 +2
+  [0x0073] get_var                  puerts    ; stack -0 +1
+  [0x0078] get_field2               $typeof    ; stack -1 +2
+  [0x007D] get_var                  U    ; stack -0 +1
+  [0x0082] get_field                Animation    ; stack -1 +1
+  [0x0087] call_method              nargs=1    ; stack -2 +1
+  [0x008A] call_method              nargs=1    ; stack -2 +1
+  [0x008D] put_loc2                    ; stack -1 +0
+  [0x008E] get_loc_check            2    ; stack -0 +1
+  [0x0091] lnot                        ; stack -1 +1
+  [0x0092] if_false8                -> 0x00AD    ; stack -1 +0
+  [0x0094] get_var_ref_check        0    ; stack -0 +1
+  [0x0097] get_field                SGameLog    ; stack -1 +1
+  [0x009C] get_field2               info    ; stack -1 +2
+  [0x00A1] push_atom_value          CHonorRoadPartView TryPlayFirstReachKingAnim no Animation on rankCon, key {0}    ; stack -0 +1
+  [0x00A6] get_loc_check            0    ; stack -0 +1
+  [0x00A9] call_method              nargs=2    ; stack -2 +1
+  [0x00AC] return_undef                ; stack -0 +0
+  [0x00AD] get_loc_check            2    ; stack -0 +1
+  [0x00B0] get_field2               Play    ; stack -1 +2
+  [0x00B5] push_atom_value          Form_HonorRoad_RankCon    ; stack -0 +1
+  [0x00BA] call_method              nargs=1    ; stack -2 +1
+  [0x00BD] drop                        ; stack -1 +0
+  [0x00BE] get_var                  U    ; stack -0 +1
+  [0x00C3] get_field                PlayerPrefs    ; stack -1 +1
+  [0x00C8] get_field2               SetInt    ; stack -1 +2
+  [0x00CD] get_loc_check            0    ; stack -0 +1
+  [0x00D0] push_1                      ; stack -0 +1
+  [0x00D1] call_method              nargs=2    ; stack -2 +1
+  [0x00D4] drop                        ; stack -1 +0
+  [0x00D5] get_var_ref_check        0    ; stack -0 +1
+  [0x00D8] get_field                SGameLog    ; stack -1 +1
+  [0x00DD] get_field2               info    ; stack -1 +2
+  [0x00E2] push_atom_value          CHonorRoadPartView TryPlayFirstReachKingAnim played, key {0}    ; stack -0 +1
+  [0x00E7] get_loc_check            0    ; stack -0 +1
+  [0x00EA] call_method              nargs=2    ; stack -2 +1
+  [0x00ED] return_undef                ; stack -0 +0
+  ; ===== End Function #11 =====
+
+
+  ; ===== Function #12: function _builtin_0 =====
+  ;   args=0  vars=3  defined_args=0  stack_size=8
+  ;   closure_vars=3  cpool=0  bytecode_len=372  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=177  pc2line_len=24
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] data                 scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] rewardInfo           scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] CHonorRoadPreviewPartViewData var_idx=1 kind=0 const
+  ;   [ 1] bqlog                var_idx=2 kind=0 const
+  ;   [ 2] appInstance          var_idx=3 kind=0 const
+  ; ----- Bytecode (372 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0008] get_var_ref_check        0    ; stack -0 +1
+  [0x000B] dup                         ; stack -1 +2
+  [0x000C] call_constructor         nargs=0    ; stack -2 +1
+  [0x000F] put_loc0                    ; stack -1 +0
+  [0x0010] get_loc2                    ; stack -0 +1
+  [0x0011] get_field                m_data    ; stack -1 +1
+  [0x0016] get_field                previewReward    ; stack -1 +1
+  [0x001B] put_loc1                    ; stack -1 +0
+  [0x001C] get_loc_check            1    ; stack -0 +1
+  [0x001F] if_false                 -> 0x0104    ; stack -1 +0
+  [0x0024] get_loc_check            0    ; stack -0 +1
+  [0x0027] get_loc_check            1    ; stack -0 +1
+  [0x002A] get_field                level    ; stack -1 +1
+  [0x002F] put_field                level    ; stack -2 +0
+  [0x0034] get_loc_check            0    ; stack -0 +1
+  [0x0037] get_loc_check            1    ; stack -0 +1
+  [0x003A] get_field                timeText    ; stack -1 +1
+  [0x003F] put_field                timeText    ; stack -2 +0
+  [0x0044] get_loc_check            0    ; stack -0 +1
+  [0x0047] get_loc_check            1    ; stack -0 +1
+  [0x004A] get_field                title    ; stack -1 +1
+  [0x004F] put_field                title    ; stack -2 +0
+  [0x0054] get_loc_check            0    ; stack -0 +1
+  [0x0057] get_loc_check            1    ; stack -0 +1
+  [0x005A] get_field                desc    ; stack -1 +1
+  [0x005F] put_field                desc    ; stack -2 +0
+  [0x0064] get_loc_check            0    ; stack -0 +1
+  [0x0067] get_loc_check            1    ; stack -0 +1
+  [0x006A] get_field                icon    ; stack -1 +1
+  [0x006F] put_field                icon    ; stack -2 +0
+  [0x0074] get_loc_check            0    ; stack -0 +1
+  [0x0077] get_loc_check            1    ; stack -0 +1
+  [0x007A] get_field                preview    ; stack -1 +1
+  [0x007F] put_field                previewIcon    ; stack -2 +0
+  [0x0084] get_loc_check            0    ; stack -0 +1
+  [0x0087] get_loc_check            1    ; stack -0 +1
+  [0x008A] get_field                url    ; stack -1 +1
+  [0x008F] put_field                url    ; stack -2 +0
+  [0x0094] get_loc_check            0    ; stack -0 +1
+  [0x0097] get_loc_check            1    ; stack -0 +1
+  [0x009A] get_field                isVideo    ; stack -1 +1
+  [0x009F] put_field                isVideo    ; stack -2 +0
+  [0x00A4] get_loc_check            0    ; stack -0 +1
+  [0x00A7] get_loc_check            1    ; stack -0 +1
+  [0x00AA] get_field                rank5v5showGrade    ; stack -1 +1
+  [0x00AF] put_field                rank5v5showGrade    ; stack -2 +0
+  [0x00B4] get_loc_check            0    ; stack -0 +1
+  [0x00B7] get_loc_check            1    ; stack -0 +1
+  [0x00BA] get_field                rank5v5star    ; stack -1 +1
+  [0x00BF] put_field                rank5v5star    ; stack -2 +0
+  [0x00C4] get_loc_check            0    ; stack -0 +1
+  [0x00C7] get_loc_check            1    ; stack -0 +1
+  [0x00CA] get_field                imageRewardType    ; stack -1 +1
+  [0x00CF] put_field                imageRewardType    ; stack -2 +0
+  [0x00D4] get_loc_check            0    ; stack -0 +1
+  [0x00D7] get_loc_check            1    ; stack -0 +1
+  [0x00DA] get_field                imageRewardId    ; stack -1 +1
+  [0x00DF] put_field                imageRewardId    ; stack -2 +0
+  [0x00E4] get_loc_check            0    ; stack -0 +1
+  [0x00E7] get_loc_check            1    ; stack -0 +1
+  [0x00EA] get_field                state    ; stack -1 +1
+  [0x00EF] put_field                state    ; stack -2 +0
+  [0x00F4] get_loc_check            0    ; stack -0 +1
+  [0x00F7] get_loc_check            1    ; stack -0 +1
+  [0x00FA] get_field                rewards    ; stack -1 +1
+  [0x00FF] put_field                rewards    ; stack -2 +0
+  [0x0104] get_var_ref_check        1    ; stack -0 +1
+  [0x0107] get_field                SGameLog    ; stack -1 +1
+  [0x010C] get_field2               info    ; stack -1 +2
+  [0x0111] push_atom_value          startzhou RefreshPreview {0}    ; stack -0 +1
+  [0x0116] get_loc2                    ; stack -0 +1
+  [0x0117] get_field                pnlPreview    ; stack -1 +1
+  [0x011C] get_field2               GetComponent    ; stack -1 +2
+  [0x0121] get_var                  puerts    ; stack -0 +1
+  [0x0126] get_field2               $typeof    ; stack -1 +2
+  [0x012B] get_var                  N    ; stack -0 +1
+  [0x0130] get_field                CUITsComponent    ; stack -1 +1
+  [0x0135] call_method              nargs=1    ; stack -2 +1
+  [0x0138] call_method              nargs=1    ; stack -2 +1
+  [0x013B] typeof                      ; stack -1 +1
+  [0x013C] call_method              nargs=2    ; stack -2 +1
+  [0x013F] drop                        ; stack -1 +0
+  [0x0140] get_var_ref_check        2    ; stack -0 +1
+  [0x0143] get_field2               SetTsViewData    ; stack -1 +2
+  [0x0148] get_loc2                    ; stack -0 +1
+  [0x0149] get_field                pnlPreview    ; stack -1 +1
+  [0x014E] get_field2               GetComponent    ; stack -1 +2
+  [0x0153] get_var                  puerts    ; stack -0 +1
+  [0x0158] get_field2               $typeof    ; stack -1 +2
+  [0x015D] get_var                  N    ; stack -0 +1
+  [0x0162] get_field                CUITsComponent    ; stack -1 +1
+  [0x0167] call_method              nargs=1    ; stack -2 +1
+  [0x016A] call_method              nargs=1    ; stack -2 +1
+  [0x016D] get_loc_check            0    ; stack -0 +1
+  [0x0170] call_method              nargs=2    ; stack -2 +1
+  [0x0173] return_undef                ; stack -0 +0
+  ; ===== End Function #12 =====
+
+
+  ; ===== Function #13: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=87  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=200  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=2 kind=0 const
+  ; ----- Bytecode (87 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                awardList    ; stack -1 +1
+  [0x0008] is_null                     ; stack -1 +1
+  [0x0009] if_true8                 -> 0x0056    ; stack -1 +0
+  [0x000B] get_var_ref_check        0    ; stack -0 +1
+  [0x000E] get_field                SGameLog    ; stack -1 +1
+  [0x0013] get_field2               info    ; stack -1 +2
+  [0x0018] push_atom_value          CHonorRoadPartView RefreshRewardList {0}    ; stack -0 +1
+  [0x001D] get_loc0                    ; stack -0 +1
+  [0x001E] get_field                awardList    ; stack -1 +1
+  [0x0023] null                        ; stack -0 +1
+  [0x0024] strict_neq                  ; stack -2 +1
+  [0x0025] call_method              nargs=2    ; stack -2 +1
+  [0x0028] drop                        ; stack -1 +0
+  [0x0029] get_loc0                    ; stack -0 +1
+  [0x002A] get_field                awardList    ; stack -1 +1
+  [0x002F] get_field2               SetElementAmount    ; stack -1 +2
+  [0x0034] get_loc0                    ; stack -0 +1
+  [0x0035] get_field                m_data    ; stack -1 +1
+  [0x003A] get_field                rewards    ; stack -1 +1
+  [0x003F] dup                         ; stack -1 +2
+  [0x0040] is_undefined_or_null        ; stack -1 +1
+  [0x0041] if_false8                -> 0x0047    ; stack -1 +0
+  [0x0043] drop                        ; stack -1 +0
+  [0x0044] undefined                   ; stack -0 +1
+  [0x0045] goto8                    -> 0x004C    ; stack -0 +0
+  [0x0047] get_field                Count    ; stack -1 +1
+  [0x004C] dup                         ; stack -1 +2
+  [0x004D] is_undefined_or_null        ; stack -1 +1
+  [0x004E] if_false8                -> 0x0052    ; stack -1 +0
+  [0x0050] drop                        ; stack -1 +0
+  [0x0051] push_0                      ; stack -0 +1
+  [0x0052] call_method              nargs=1    ; stack -2 +1
+  [0x0055] drop                        ; stack -1 +0
+  [0x0056] return_undef                ; stack -0 +0
+  ; ===== End Function #13 =====
+
+
+  ; ===== Function #14: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=164  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=206  pc2line_len=10
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] index                scope=3 next=-1 kind=0 lexical 
+  ;   [ 1] i                    scope=4 next=0 kind=0 lexical 
+  ;   [ 2] count                scope=4 next=1 kind=0 lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (164 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc3                    ; stack -1 +0
+  [0x0002] get_loc3                    ; stack -0 +1
+  [0x0003] get_field                m_data    ; stack -1 +1
+  [0x0008] get_field                rewards    ; stack -1 +1
+  [0x000D] if_false                 -> 0x00A3    ; stack -1 +0
+  [0x0012] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0015] get_loc3                    ; stack -0 +1
+  [0x0016] get_field                m_data    ; stack -1 +1
+  [0x001B] get_field                rewards    ; stack -1 +1
+  [0x0020] get_field                Count    ; stack -1 +1
+  [0x0025] push_1                      ; stack -0 +1
+  [0x0026] sub                         ; stack -2 +1
+  [0x0027] put_loc0                    ; stack -1 +0
+  [0x0028] set_loc_uninitialized    2    ; stack -0 +0
+  [0x002B] set_loc_uninitialized    1    ; stack -0 +0
+  [0x002E] push_0                      ; stack -0 +1
+  [0x002F] put_loc1                    ; stack -1 +0
+  [0x0030] get_loc3                    ; stack -0 +1
+  [0x0031] get_field                m_data    ; stack -1 +1
+  [0x0036] get_field                rewards    ; stack -1 +1
+  [0x003B] get_field                Count    ; stack -1 +1
+  [0x0040] put_loc2                    ; stack -1 +0
+  [0x0041] get_loc_check            1    ; stack -0 +1
+  [0x0044] get_loc_check            2    ; stack -0 +1
+  [0x0047] lt                          ; stack -2 +1
+  [0x0048] if_false8                -> 0x007D    ; stack -1 +0
+  [0x004A] get_loc3                    ; stack -0 +1
+  [0x004B] get_field                m_data    ; stack -1 +1
+  [0x0050] get_field                rewards    ; stack -1 +1
+  [0x0055] get_field2               get_Item    ; stack -1 +2
+  [0x005A] get_loc_check            1    ; stack -0 +1
+  [0x005D] call_method              nargs=1    ; stack -2 +1
+  [0x0060] get_field                state    ; stack -1 +1
+  [0x0065] push_1                      ; stack -0 +1
+  [0x0066] strict_eq                   ; stack -2 +1
+  [0x0067] if_false8                -> 0x0073    ; stack -1 +0
+  [0x0069] get_loc_check            1    ; stack -0 +1
+  [0x006C] dup                         ; stack -1 +2
+  [0x006D] put_loc_check            0    ; stack -1 +0
+  [0x0070] drop                        ; stack -1 +0
+  [0x0071] goto8                    -> 0x007D    ; stack -0 +0
+  [0x0073] get_loc_check            1    ; stack -0 +1
+  [0x0076] post_inc                    ; stack -1 +2
+  [0x0077] put_loc_check            1    ; stack -1 +0
+  [0x007A] drop                        ; stack -1 +0
+  [0x007B] goto8                    -> 0x0041    ; stack -0 +0
+  [0x007D] get_loc3                    ; stack -0 +1
+  [0x007E] get_field                awardList    ; stack -1 +1
+  [0x0083] get_field2               MoveElementInScrollArea    ; stack -1 +2
+  [0x0088] get_loc_check            0    ; stack -0 +1
+  [0x008B] push_true                   ; stack -0 +1
+  [0x008C] call_method              nargs=2    ; stack -2 +1
+  [0x008F] drop                        ; stack -1 +0
+  [0x0090] get_loc3                    ; stack -0 +1
+  [0x0091] get_field                awardList    ; stack -1 +1
+  [0x0096] get_field2               SelectElement    ; stack -1 +2
+  [0x009B] get_loc_check            0    ; stack -0 +1
+  [0x009E] push_false                  ; stack -0 +1
+  [0x009F] call_method              nargs=2    ; stack -2 +1
+  [0x00A2] drop                        ; stack -1 +0
+  [0x00A3] return_undef                ; stack -0 +0
+  ; ===== End Function #14 =====
+
+
+  ; ===== Function #15: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=219  pc2line_len=1
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #15 =====
+
+
+  ; ===== Function #16: function _builtin_0 =====
+  ;   args=3  vars=7  defined_args=3  stack_size=6
+  ;   closure_vars=2  cpool=0  bytecode_len=1184  locals=10
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=221  pc2line_len=50
+  ; ----- Locals / Args (10) -----
+  ;   [ 0] element              scope=0 next=0 kind=0 
+  ;   [ 1] data                 scope=0 next=0 kind=0 
+  ;   [ 2] prev                 scope=0 next=0 kind=0 
+  ;   [ 3] itemCell             scope=3 next=-1 kind=0 const lexical 
+  ;   [ 4] imgIcon              scope=5 next=5 kind=0 const lexical 
+  ;   [ 5] useYellowBg          scope=3 next=0 kind=0 const lexical 
+  ;   [ 6] sliderGo             scope=3 next=2 kind=0 const lexical 
+  ;   [ 7] slider               scope=3 next=3 kind=0 const lexical 
+  ;   [ 8] sliderValue          scope=3 next=4 kind=0 lexical 
+  ;   [ 9] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] bqlog                var_idx=2 kind=0 const
+  ;   [ 1] HonorRoadRewardListElementWidgets var_idx=4 kind=0 
+  ; ----- Bytecode (1184 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 6    ; stack -1 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] get_field                SGameLog    ; stack -1 +1
+  [0x000B] get_field2               info    ; stack -1 +2
+  [0x0010] push_atom_value          CHonorRoadPartView RefreshRewardListElement    ; stack -0 +1
+  [0x0015] call_method              nargs=1    ; stack -2 +1
+  [0x0018] drop                        ; stack -1 +0
+  [0x0019] get_arg0                    ; stack -0 +1
+  [0x001A] if_false                 -> 0x049F    ; stack -1 +0
+  [0x001F] get_arg1                    ; stack -0 +1
+  [0x0020] if_false                 -> 0x049F    ; stack -1 +0
+  [0x0025] set_loc_uninitialized    5    ; stack -0 +0
+  [0x0028] set_loc_uninitialized    4    ; stack -0 +0
+  [0x002B] set_loc_uninitialized    3    ; stack -0 +0
+  [0x002E] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0031] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0034] get_arg0                    ; stack -0 +1
+  [0x0035] get_field2               GetWidget    ; stack -1 +2
+  [0x003A] get_var_ref1                ; stack -0 +1
+  [0x003B] get_field                EN_itemCell    ; stack -1 +1
+  [0x0040] call_method              nargs=1    ; stack -2 +1
+  [0x0043] put_loc0                    ; stack -1 +0
+  [0x0044] get_arg1                    ; stack -0 +1
+  [0x0045] get_field                icon    ; stack -1 +1
+  [0x004A] if_false8                -> 0x00BB    ; stack -1 +0
+  [0x004C] get_arg1                    ; stack -0 +1
+  [0x004D] get_field                icon    ; stack -1 +1
+  [0x0052] get_length                  ; stack -1 +1
+  [0x0053] push_0                      ; stack -0 +1
+  [0x0054] gt                          ; stack -2 +1
+  [0x0055] if_false8                -> 0x00BB    ; stack -1 +0
+  [0x0057] set_loc_uninitialized    1    ; stack -0 +0
+  [0x005A] get_var                  N    ; stack -0 +1
+  [0x005F] get_field                Utility    ; stack -1 +1
+  [0x0064] get_field2               FindChild    ; stack -1 +2
+  [0x0069] get_loc_check            0    ; stack -0 +1
+  [0x006C] push_atom_value          imgIcon    ; stack -0 +1
+  [0x0071] call_method              nargs=2    ; stack -2 +1
+  [0x0074] put_loc1                    ; stack -1 +0
+  [0x0075] get_loc_check            1    ; stack -0 +1
+  [0x0078] if_false8                -> 0x00D1    ; stack -1 +0
+  [0x007A] get_var                  N    ; stack -0 +1
+  [0x007F] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0084] get_field2               SetObjImage    ; stack -1 +2
+  [0x0089] get_loc_check            1    ; stack -0 +1
+  [0x008C] get_arg1                    ; stack -0 +1
+  [0x008D] get_field                icon    ; stack -1 +1
+  [0x0092] get_loc8                 6    ; stack -0 +1
+  [0x0094] get_field                m_puertProxyView    ; stack -1 +1
+  [0x0099] get_field                m_belongedFormScript    ; stack -1 +1
+  [0x009E] call_method              nargs=3    ; stack -2 +1
+  [0x00A1] drop                        ; stack -1 +0
+  [0x00A2] get_var                  N    ; stack -0 +1
+  [0x00A7] get_field                CUICommonSystem    ; stack -1 +1
+  [0x00AC] get_field2               SetObjActive    ; stack -1 +2
+  [0x00B1] get_loc_check            1    ; stack -0 +1
+  [0x00B4] push_true                   ; stack -0 +1
+  [0x00B5] call_method              nargs=2    ; stack -2 +1
+  [0x00B8] drop                        ; stack -1 +0
+  [0x00B9] goto8                    -> 0x00D1    ; stack -0 +0
+  [0x00BB] get_var_ref_check        0    ; stack -0 +1
+  [0x00BE] get_field                SGameLog    ; stack -1 +1
+  [0x00C3] get_field2               info    ; stack -1 +2
+  [0x00C8] push_atom_value          CHonorRoadPartView RefreshRewardListElement no icon    ; stack -0 +1
+  [0x00CD] call_method              nargs=1    ; stack -2 +1
+  [0x00D0] drop                        ; stack -1 +0
+  [0x00D1] get_var                  N    ; stack -0 +1
+  [0x00D6] get_field                CUICommonSystem    ; stack -1 +1
+  [0x00DB] get_field2               SetObjActive    ; stack -1 +2
+  [0x00E0] get_var                  N    ; stack -0 +1
+  [0x00E5] get_field                Utility    ; stack -1 +1
+  [0x00EA] get_field2               FindChild    ; stack -1 +2
+  [0x00EF] get_loc_check            0    ; stack -0 +1
+  [0x00F2] push_atom_value          lblIconCount    ; stack -0 +1
+  [0x00F7] call_method              nargs=2    ; stack -2 +1
+  [0x00FA] push_false                  ; stack -0 +1
+  [0x00FB] call_method              nargs=2    ; stack -2 +1
+  [0x00FE] drop                        ; stack -1 +0
+  [0x00FF] get_var                  N    ; stack -0 +1
+  [0x0104] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0109] get_field2               SetObjActive    ; stack -1 +2
+  [0x010E] get_var                  N    ; stack -0 +1
+  [0x0113] get_field                Utility    ; stack -1 +1
+  [0x0118] get_field2               FindChild    ; stack -1 +2
+  [0x011D] get_loc_check            0    ; stack -0 +1
+  [0x0120] push_atom_value          imgExperienceMark    ; stack -0 +1
+  [0x0125] call_method              nargs=2    ; stack -2 +1
+  [0x0128] push_false                  ; stack -0 +1
+  [0x0129] call_method              nargs=2    ; stack -2 +1
+  [0x012C] drop                        ; stack -1 +0
+  [0x012D] get_arg1                    ; stack -0 +1
+  [0x012E] get_field                level    ; stack -1 +1
+  [0x0133] push_4                      ; stack -0 +1
+  [0x0134] strict_eq                   ; stack -2 +1
+  [0x0135] dup                         ; stack -1 +2
+  [0x0136] if_true8                 -> 0x0141    ; stack -1 +0
+  [0x0138] drop                        ; stack -1 +0
+  [0x0139] get_arg1                    ; stack -0 +1
+  [0x013A] get_field                level    ; stack -1 +1
+  [0x013F] push_5                      ; stack -0 +1
+  [0x0140] strict_eq                   ; stack -2 +1
+  [0x0141] put_loc2                    ; stack -1 +0
+  [0x0142] get_var                  N    ; stack -0 +1
+  [0x0147] get_field                CUICommonSystem    ; stack -1 +1
+  [0x014C] get_field2               SetObjActive    ; stack -1 +2
+  [0x0151] get_arg0                    ; stack -0 +1
+  [0x0152] get_field2               GetWidget    ; stack -1 +2
+  [0x0157] get_var_ref1                ; stack -0 +1
+  [0x0158] get_field                EN_Img_Bg_Yellow    ; stack -1 +1
+  [0x015D] call_method              nargs=1    ; stack -2 +1
+  [0x0160] get_loc_check            2    ; stack -0 +1
+  [0x0163] call_method              nargs=2    ; stack -2 +1
+  [0x0166] drop                        ; stack -1 +0
+  [0x0167] get_var                  N    ; stack -0 +1
+  [0x016C] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0171] get_field2               SetObjActive    ; stack -1 +2
+  [0x0176] get_arg0                    ; stack -0 +1
+  [0x0177] get_field2               GetWidget    ; stack -1 +2
+  [0x017C] get_var_ref1                ; stack -0 +1
+  [0x017D] get_field                EN_Img_ItemBg    ; stack -1 +1
+  [0x0182] call_method              nargs=1    ; stack -2 +1
+  [0x0185] get_loc_check            2    ; stack -0 +1
+  [0x0188] lnot                        ; stack -1 +1
+  [0x0189] call_method              nargs=2    ; stack -2 +1
+  [0x018C] drop                        ; stack -1 +0
+  [0x018D] get_var                  N    ; stack -0 +1
+  [0x0192] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0197] get_field2               SetObjActive    ; stack -1 +2
+  [0x019C] get_arg0                    ; stack -0 +1
+  [0x019D] get_field2               GetWidget    ; stack -1 +2
+  [0x01A2] get_var_ref1                ; stack -0 +1
+  [0x01A3] get_field                EN_Selected    ; stack -1 +1
+  [0x01A8] call_method              nargs=1    ; stack -2 +1
+  [0x01AB] push_false                  ; stack -0 +1
+  [0x01AC] call_method              nargs=2    ; stack -2 +1
+  [0x01AF] drop                        ; stack -1 +0
+  [0x01B0] get_var                  N    ; stack -0 +1
+  [0x01B5] get_field                CUICommonSystem    ; stack -1 +1
+  [0x01BA] get_field2               SetObjActive    ; stack -1 +2
+  [0x01BF] get_arg0                    ; stack -0 +1
+  [0x01C0] get_field2               GetWidget    ; stack -1 +2
+  [0x01C5] get_var_ref1                ; stack -0 +1
+  [0x01C6] get_field                EN_Selected_Yellow    ; stack -1 +1
+  [0x01CB] call_method              nargs=1    ; stack -2 +1
+  [0x01CE] push_false                  ; stack -0 +1
+  [0x01CF] call_method              nargs=2    ; stack -2 +1
+  [0x01D2] drop                        ; stack -1 +0
+  [0x01D3] get_arg0                    ; stack -0 +1
+  [0x01D4] get_loc_check            2    ; stack -0 +1
+  [0x01D7] if_false8                -> 0x01EA    ; stack -1 +0
+  [0x01D9] get_arg0                    ; stack -0 +1
+  [0x01DA] get_field2               GetWidget    ; stack -1 +2
+  [0x01DF] get_var_ref1                ; stack -0 +1
+  [0x01E0] get_field                EN_Selected_Yellow    ; stack -1 +1
+  [0x01E5] call_method              nargs=1    ; stack -2 +1
+  [0x01E8] goto8                    -> 0x01F9    ; stack -0 +0
+  [0x01EA] get_arg0                    ; stack -0 +1
+  [0x01EB] get_field2               GetWidget    ; stack -1 +2
+  [0x01F0] get_var_ref1                ; stack -0 +1
+  [0x01F1] get_field                EN_Selected    ; stack -1 +1
+  [0x01F6] call_method              nargs=1    ; stack -2 +1
+  [0x01F9] put_field                m_selectFrontObj    ; stack -2 +0
+  [0x01FE] get_arg0                    ; stack -0 +1
+  [0x01FF] get_field2               SetFrontObjActive    ; stack -1 +2
+  [0x0204] get_arg0                    ; stack -0 +1
+  [0x0205] get_field2               GetIndexInBelongedList    ; stack -1 +2
+  [0x020A] call_method              nargs=0    ; stack -2 +1
+  [0x020D] get_arg0                    ; stack -0 +1
+  [0x020E] get_field2               GetBelongedList    ; stack -1 +2
+  [0x0213] call_method              nargs=0    ; stack -2 +1
+  [0x0216] get_field2               GetSelectedIndex    ; stack -1 +2
+  [0x021B] call_method              nargs=0    ; stack -2 +1
+  [0x021E] strict_eq                   ; stack -2 +1
+  [0x021F] call_method              nargs=1    ; stack -2 +1
+  [0x0222] drop                        ; stack -1 +0
+  [0x0223] get_var                  N    ; stack -0 +1
+  [0x0228] get_field                CUICommonSystem    ; stack -1 +1
+  [0x022D] get_field2               SetObjActive    ; stack -1 +2
+  [0x0232] get_arg0                    ; stack -0 +1
+  [0x0233] get_field2               GetWidget    ; stack -1 +2
+  [0x0238] get_var_ref1                ; stack -0 +1
+  [0x0239] get_field                EN_Img_Mask    ; stack -1 +1
+  [0x023E] call_method              nargs=1    ; stack -2 +1
+  [0x0241] get_loc_check            2    ; stack -0 +1
+  [0x0244] lnot                        ; stack -1 +1
+  [0x0245] call_method              nargs=2    ; stack -2 +1
+  [0x0248] drop                        ; stack -1 +0
+  [0x0249] get_var                  N    ; stack -0 +1
+  [0x024E] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0253] get_field2               SetObjActive    ; stack -1 +2
+  [0x0258] get_arg0                    ; stack -0 +1
+  [0x0259] get_field2               GetWidget    ; stack -1 +2
+  [0x025E] get_var_ref1                ; stack -0 +1
+  [0x025F] get_field                EN_Img_Mask_Yellow    ; stack -1 +1
+  [0x0264] call_method              nargs=1    ; stack -2 +1
+  [0x0267] get_loc_check            2    ; stack -0 +1
+  [0x026A] call_method              nargs=2    ; stack -2 +1
+  [0x026D] drop                        ; stack -1 +0
+  [0x026E] get_var                  N    ; stack -0 +1
+  [0x0273] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0278] get_field2               SetObjActive    ; stack -1 +2
+  [0x027D] get_arg0                    ; stack -0 +1
+  [0x027E] get_field2               GetWidget    ; stack -1 +2
+  [0x0283] get_var_ref1                ; stack -0 +1
+  [0x0284] get_field                EN_Img_Star    ; stack -1 +1
+  [0x0289] call_method              nargs=1    ; stack -2 +1
+  [0x028C] push_true                   ; stack -0 +1
+  [0x028D] call_method              nargs=2    ; stack -2 +1
+  [0x0290] drop                        ; stack -1 +0
+  [0x0291] get_var                  N    ; stack -0 +1
+  [0x0296] get_field                CUICommonSystem    ; stack -1 +1
+  [0x029B] get_field2               SetTextContent    ; stack -1 +2
+  [0x02A0] get_arg0                    ; stack -0 +1
+  [0x02A1] get_field2               GetWidget    ; stack -1 +2
+  [0x02A6] get_var_ref1                ; stack -0 +1
+  [0x02A7] get_field                EN_Txt_Number    ; stack -1 +1
+  [0x02AC] call_method              nargs=1    ; stack -2 +1
+  [0x02AF] get_arg1                    ; stack -0 +1
+  [0x02B0] get_field                rank5v5star    ; stack -1 +1
+  [0x02B5] get_field2               toString    ; stack -1 +2
+  [0x02BA] call_method              nargs=0    ; stack -2 +1
+  [0x02BD] call_method              nargs=2    ; stack -2 +1
+  [0x02C0] drop                        ; stack -1 +0
+  [0x02C1] get_var                  N    ; stack -0 +1
+  [0x02C6] get_field                CUICommonSystem    ; stack -1 +1
+  [0x02CB] get_field2               SetObjActive    ; stack -1 +2
+  [0x02D0] get_arg0                    ; stack -0 +1
+  [0x02D1] get_field2               GetWidget    ; stack -1 +2
+  [0x02D6] get_var_ref1                ; stack -0 +1
+  [0x02D7] get_field                EN_Awarded    ; stack -1 +1
+  [0x02DC] call_method              nargs=1    ; stack -2 +1
+  [0x02DF] get_arg1                    ; stack -0 +1
+  [0x02E0] get_field                state    ; stack -1 +1
+  [0x02E5] push_3                      ; stack -0 +1
+  [0x02E6] strict_eq                   ; stack -2 +1
+  [0x02E7] call_method              nargs=2    ; stack -2 +1
+  [0x02EA] drop                        ; stack -1 +0
+  [0x02EB] get_var                  N    ; stack -0 +1
+  [0x02F0] get_field                CUICommonSystem    ; stack -1 +1
+  [0x02F5] get_field2               SetObjActive    ; stack -1 +2
+  [0x02FA] get_arg0                    ; stack -0 +1
+  [0x02FB] get_field2               GetWidget    ; stack -1 +2
+  [0x0300] get_var_ref1                ; stack -0 +1
+  [0x0301] get_field                EN_Eft_CanGet    ; stack -1 +1
+  [0x0306] call_method              nargs=1    ; stack -2 +1
+  [0x0309] get_loc_check            2    ; stack -0 +1
+  [0x030C] lnot                        ; stack -1 +1
+  [0x030D] dup                         ; stack -1 +2
+  [0x030E] if_false8                -> 0x0319    ; stack -1 +0
+  [0x0310] drop                        ; stack -1 +0
+  [0x0311] get_arg1                    ; stack -0 +1
+  [0x0312] get_field                state    ; stack -1 +1
+  [0x0317] push_2                      ; stack -0 +1
+  [0x0318] strict_eq                   ; stack -2 +1
+  [0x0319] call_method              nargs=2    ; stack -2 +1
+  [0x031C] drop                        ; stack -1 +0
+  [0x031D] get_var                  N    ; stack -0 +1
+  [0x0322] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0327] get_field2               SetObjActive    ; stack -1 +2
+  [0x032C] get_arg0                    ; stack -0 +1
+  [0x032D] get_field2               GetWidget    ; stack -1 +2
+  [0x0332] get_var_ref1                ; stack -0 +1
+  [0x0333] get_field                EN_Eft_CanGet_Big    ; stack -1 +1
+  [0x0338] call_method              nargs=1    ; stack -2 +1
+  [0x033B] get_loc_check            2    ; stack -0 +1
+  [0x033E] dup                         ; stack -1 +2
+  [0x033F] if_false8                -> 0x034A    ; stack -1 +0
+  [0x0341] drop                        ; stack -1 +0
+  [0x0342] get_arg1                    ; stack -0 +1
+  [0x0343] get_field                state    ; stack -1 +1
+  [0x0348] push_2                      ; stack -0 +1
+  [0x0349] strict_eq                   ; stack -2 +1
+  [0x034A] call_method              nargs=2    ; stack -2 +1
+  [0x034D] drop                        ; stack -1 +0
+  [0x034E] get_var                  N    ; stack -0 +1
+  [0x0353] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0358] get_field2               SetObjActive    ; stack -1 +2
+  [0x035D] get_arg0                    ; stack -0 +1
+  [0x035E] get_field2               GetWidget    ; stack -1 +2
+  [0x0363] get_var_ref1                ; stack -0 +1
+  [0x0364] get_field                EN_Fill_Effect    ; stack -1 +1
+  [0x0369] call_method              nargs=1    ; stack -2 +1
+  [0x036C] push_false                  ; stack -0 +1
+  [0x036D] call_method              nargs=2    ; stack -2 +1
+  [0x0370] drop                        ; stack -1 +0
+  [0x0371] get_arg0                    ; stack -0 +1
+  [0x0372] get_field2               GetWidget    ; stack -1 +2
+  [0x0377] get_var_ref1                ; stack -0 +1
+  [0x0378] get_field                EN_Slider    ; stack -1 +1
+  [0x037D] call_method              nargs=1    ; stack -2 +1
+  [0x0380] put_loc3                    ; stack -1 +0
+  [0x0381] get_loc_check            3    ; stack -0 +1
+  [0x0384] is_null                     ; stack -1 +1
+  [0x0385] dup                         ; stack -1 +2
+  [0x0386] if_true8                 -> 0x0392    ; stack -1 +0
+  [0x0388] drop                        ; stack -1 +0
+  [0x0389] get_loc_check            3    ; stack -0 +1
+  [0x038C] get_var                  undefined    ; stack -0 +1
+  [0x0391] strict_eq                   ; stack -2 +1
+  [0x0392] if_false8                -> 0x0395    ; stack -1 +0
+  [0x0394] return_undef                ; stack -0 +0
+  [0x0395] get_loc_check            3    ; stack -0 +1
+  [0x0398] get_field2               GetComponent    ; stack -1 +2
+  [0x039D] get_var                  puerts    ; stack -0 +1
+  [0x03A2] get_field2               $typeof    ; stack -1 +2
+  [0x03A7] get_var                  N    ; stack -0 +1
+  [0x03AC] get_field                CUISliderEventScript    ; stack -1 +1
+  [0x03B1] call_method              nargs=1    ; stack -2 +1
+  [0x03B4] call_method              nargs=1    ; stack -2 +1
+  [0x03B7] put_loc8                 4    ; stack -1 +0
+  [0x03B9] get_loc_check            4    ; stack -0 +1
+  [0x03BC] is_null                     ; stack -1 +1
+  [0x03BD] dup                         ; stack -1 +2
+  [0x03BE] if_true8                 -> 0x03CA    ; stack -1 +0
+  [0x03C0] drop                        ; stack -1 +0
+  [0x03C1] get_loc_check            4    ; stack -0 +1
+  [0x03C4] get_var                  undefined    ; stack -0 +1
+  [0x03C9] strict_eq                   ; stack -2 +1
+  [0x03CA] if_false8                -> 0x03CD    ; stack -1 +0
+  [0x03CC] return_undef                ; stack -0 +0
+  [0x03CD] push_0                      ; stack -0 +1
+  [0x03CE] put_loc8                 5    ; stack -1 +0
+  [0x03D0] get_loc8                 6    ; stack -0 +1
+  [0x03D2] get_field2               IsWangZheGrade    ; stack -1 +2
+  [0x03D7] call_method              nargs=0    ; stack -2 +1
+  [0x03DA] lnot                        ; stack -1 +1
+  [0x03DB] if_false8                -> 0x03E6    ; stack -1 +0
+  [0x03DD] push_0                      ; stack -0 +1
+  [0x03DE] dup                         ; stack -1 +2
+  [0x03DF] put_loc_check            5    ; stack -1 +0
+  [0x03E2] drop                        ; stack -1 +0
+  [0x03E3] goto16                   -> 0x0486    ; stack -0 +0
+  [0x03E6] get_arg1                    ; stack -0 +1
+  [0x03E7] get_field                state    ; stack -1 +1
+  [0x03EC] push_2                      ; stack -0 +1
+  [0x03ED] strict_eq                   ; stack -2 +1
+  [0x03EE] dup                         ; stack -1 +2
+  [0x03EF] if_true8                 -> 0x03FA    ; stack -1 +0
+  [0x03F1] drop                        ; stack -1 +0
+  [0x03F2] get_arg1                    ; stack -0 +1
+  [0x03F3] get_field                state    ; stack -1 +1
+  [0x03F8] push_3                      ; stack -0 +1
+  [0x03F9] strict_eq                   ; stack -2 +1
+  [0x03FA] if_false8                -> 0x0405    ; stack -1 +0
+  [0x03FC] push_1                      ; stack -0 +1
+  [0x03FD] dup                         ; stack -1 +2
+  [0x03FE] put_loc_check            5    ; stack -1 +0
+  [0x0401] drop                        ; stack -1 +0
+  [0x0402] goto16                   -> 0x0486    ; stack -0 +0
+  [0x0405] get_arg2                    ; stack -0 +1
+  [0x0406] if_false8                -> 0x043E    ; stack -1 +0
+  [0x0408] get_var                  Math    ; stack -0 +1
+  [0x040D] get_field2               max    ; stack -1 +2
+  [0x0412] get_loc8                 6    ; stack -0 +1
+  [0x0414] get_field                m_data    ; stack -1 +1
+  [0x0419] get_field                max5v5Star    ; stack -1 +1
+  [0x041E] get_arg2                    ; stack -0 +1
+  [0x041F] get_field                rank5v5star    ; stack -1 +1
+  [0x0424] sub                         ; stack -2 +1
+  [0x0425] push_0                      ; stack -0 +1
+  [0x0426] call_method              nargs=2    ; stack -2 +1
+  [0x0429] get_arg1                    ; stack -0 +1
+  [0x042A] get_field                rank5v5star    ; stack -1 +1
+  [0x042F] get_arg2                    ; stack -0 +1
+  [0x0430] get_field                rank5v5star    ; stack -1 +1
+  [0x0435] sub                         ; stack -2 +1
+  [0x0436] div                         ; stack -2 +1
+  [0x0437] dup                         ; stack -1 +2
+  [0x0438] put_loc_check            5    ; stack -1 +0
+  [0x043B] drop                        ; stack -1 +0
+  [0x043C] goto8                    -> 0x0456    ; stack -0 +0
+  [0x043E] get_loc8                 6    ; stack -0 +1
+  [0x0440] get_field                m_data    ; stack -1 +1
+  [0x0445] get_field                max5v5Star    ; stack -1 +1
+  [0x044A] get_arg1                    ; stack -0 +1
+  [0x044B] get_field                rank5v5star    ; stack -1 +1
+  [0x0450] div                         ; stack -2 +1
+  [0x0451] dup                         ; stack -1 +2
+  [0x0452] put_loc_check            5    ; stack -1 +0
+  [0x0455] drop                        ; stack -1 +0
+  [0x0456] get_var                  N    ; stack -0 +1
+  [0x045B] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0460] get_field2               SetObjActive    ; stack -1 +2
+  [0x0465] get_arg0                    ; stack -0 +1
+  [0x0466] get_field2               GetWidget    ; stack -1 +2
+  [0x046B] get_var_ref1                ; stack -0 +1
+  [0x046C] get_field                EN_Fill_Effect    ; stack -1 +1
+  [0x0471] call_method              nargs=1    ; stack -2 +1
+  [0x0474] get_loc_check            5    ; stack -0 +1
+  [0x0477] push_0                      ; stack -0 +1
+  [0x0478] gt                          ; stack -2 +1
+  [0x0479] dup                         ; stack -1 +2
+  [0x047A] if_false8                -> 0x0482    ; stack -1 +0
+  [0x047C] drop                        ; stack -1 +0
+  [0x047D] get_loc_check            5    ; stack -0 +1
+  [0x0480] push_1                      ; stack -0 +1
+  [0x0481] lt                          ; stack -2 +1
+  [0x0482] call_method              nargs=2    ; stack -2 +1
+  [0x0485] drop                        ; stack -1 +0
+  [0x0486] get_var                  N    ; stack -0 +1
+  [0x048B] get_field                CUISliderExtension    ; stack -1 +1
+  [0x0490] get_field2               CustomSetValue    ; stack -1 +2
+  [0x0495] get_loc_check            4    ; stack -0 +1
+  [0x0498] get_loc_check            5    ; stack -0 +1
+  [0x049B] call_method              nargs=2    ; stack -2 +1
+  [0x049E] drop                        ; stack -1 +0
+  [0x049F] return_undef                ; stack -0 +0
+  ; ===== End Function #16 =====
+
+
+  ; ===== Function #17: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=136  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=285  pc2line_len=9
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] showGrade            scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] gradeData            scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] bigGrade             scope=1 next=1 kind=0 const lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=2 kind=0 const
+  ; ----- Bytecode (136 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc3                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0008] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000B] get_loc3                    ; stack -0 +1
+  [0x000C] get_field                m_data    ; stack -1 +1
+  [0x0011] get_field                max5v5ShowGrade    ; stack -1 +1
+  [0x0016] put_loc0                    ; stack -1 +0
+  [0x0017] get_var                  N    ; stack -0 +1
+  [0x001C] get_field                CLadderSystem    ; stack -1 +1
+  [0x0021] get_field2               GetGradeDataByShowGrade    ; stack -1 +2
+  [0x0026] get_loc_check            0    ; stack -0 +1
+  [0x0029] call_method              nargs=1    ; stack -2 +1
+  [0x002C] put_loc1                    ; stack -1 +0
+  [0x002D] get_loc_check            1    ; stack -0 +1
+  [0x0030] lnot                        ; stack -1 +1
+  [0x0031] if_false8                -> 0x004E    ; stack -1 +0
+  [0x0033] get_var_ref_check        0    ; stack -0 +1
+  [0x0036] get_field                SGameLog    ; stack -1 +1
+  [0x003B] get_field2               info    ; stack -1 +2
+  [0x0040] push_atom_value          CHonorRoadPartView IsWangZheGrade gradeData is null, showGrade {0}    ; stack -0 +1
+  [0x0045] get_loc_check            0    ; stack -0 +1
+  [0x0048] call_method              nargs=2    ; stack -2 +1
+  [0x004B] drop                        ; stack -1 +0
+  [0x004C] push_false                  ; stack -0 +1
+  [0x004D] return                      ; stack -1 +0
+  [0x004E] get_loc_check            1    ; stack -0 +1
+  [0x0051] get_field                bBelongBigGrade    ; stack -1 +1
+  [0x0056] put_loc2                    ; stack -1 +0
+  [0x0057] get_var_ref_check        0    ; stack -0 +1
+  [0x005A] get_field                SGameLog    ; stack -1 +1
+  [0x005F] get_field2               info    ; stack -1 +2
+  [0x0064] push_atom_value          CHonorRoadPartView IsWangZheGrade showGrade {0} bigGrade {1}    ; stack -0 +1
+  [0x0069] get_loc_check            0    ; stack -0 +1
+  [0x006C] get_loc_check            2    ; stack -0 +1
+  [0x006F] call_method              nargs=3    ; stack -2 +1
+  [0x0072] drop                        ; stack -1 +0
+  [0x0073] get_var                  N    ; stack -0 +1
+  [0x0078] get_field                CLadderSystem    ; stack -1 +1
+  [0x007D] get_field2               IsKingGradeByBigGrade    ; stack -1 +2
+  [0x0082] get_loc_check            2    ; stack -0 +1
+  [0x0085] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #17 =====
+
+
+  ; ===== Function #18: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=143  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=297  pc2line_len=7
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] lastGradeType        scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (143 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                m_data    ; stack -1 +1
+  [0x000B] dup                         ; stack -1 +2
+  [0x000C] is_undefined_or_null        ; stack -1 +1
+  [0x000D] if_false8                -> 0x0013    ; stack -1 +0
+  [0x000F] drop                        ; stack -1 +0
+  [0x0010] undefined                   ; stack -0 +1
+  [0x0011] goto8                    -> 0x0018    ; stack -0 +0
+  [0x0013] get_field                isSysOpened    ; stack -1 +1
+  [0x0018] lnot                        ; stack -1 +1
+  [0x0019] if_false8                -> 0x001C    ; stack -1 +0
+  [0x001B] return_undef                ; stack -0 +0
+  [0x001C] get_var                  N    ; stack -0 +1
+  [0x0021] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x0026] get_field2               GetLastHighestGrade    ; stack -1 +2
+  [0x002B] call_method              nargs=0    ; stack -2 +1
+  [0x002E] put_loc0                    ; stack -1 +0
+  [0x002F] get_loc_check            0    ; stack -0 +1
+  [0x0032] get_var                  N    ; stack -0 +1
+  [0x0037] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x003C] get_field                enHonorRoadShowGradeType    ; stack -1 +1
+  [0x0041] get_field                EN_MAX    ; stack -1 +1
+  [0x0046] strict_neq                  ; stack -2 +1
+  [0x0047] if_false8                -> 0x008E    ; stack -1 +0
+  [0x0049] get_loc1                    ; stack -0 +1
+  [0x004A] get_field                m_data    ; stack -1 +1
+  [0x004F] get_field                curShowGradeType    ; stack -1 +1
+  [0x0054] get_loc_check            0    ; stack -0 +1
+  [0x0057] strict_neq                  ; stack -2 +1
+  [0x0058] if_false8                -> 0x008E    ; stack -1 +0
+  [0x005A] get_var                  N    ; stack -0 +1
+  [0x005F] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0064] get_field2               SetObjActive    ; stack -1 +2
+  [0x0069] get_loc1                    ; stack -0 +1
+  [0x006A] get_field                effectLight    ; stack -1 +1
+  [0x006F] push_false                  ; stack -0 +1
+  [0x0070] call_method              nargs=2    ; stack -2 +1
+  [0x0073] drop                        ; stack -1 +0
+  [0x0074] get_var                  N    ; stack -0 +1
+  [0x0079] get_field                CUICommonSystem    ; stack -1 +1
+  [0x007E] get_field2               SetObjActive    ; stack -1 +2
+  [0x0083] get_loc1                    ; stack -0 +1
+  [0x0084] get_field                effectLight    ; stack -1 +1
+  [0x0089] push_true                   ; stack -0 +1
+  [0x008A] call_method              nargs=2    ; stack -2 +1
+  [0x008D] drop                        ; stack -1 +0
+  [0x008E] return_undef                ; stack -0 +0
+  ; ===== End Function #18 =====
+
+
+  ; ===== Function #19: function _builtin_0 =====
+  ;   args=3  vars=0  defined_args=3  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=307  pc2line_len=3
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] instanceId           scope=0 next=0 kind=0 
+  ;   [ 1] width                scope=0 next=0 kind=0 
+  ;   [ 2] height               scope=0 next=0 kind=0 
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #19 =====
+
+
+  ; ===== Function #20: function _builtin_0 =====
+  ;   args=2  vars=0  defined_args=2  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=314  pc2line_len=1
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] itemType             scope=0 next=0 kind=0 
+  ;   [ 1] itemId               scope=0 next=0 kind=0 
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #20 =====
+
+
+  ; ===== Function #21: function _builtin_0 =====
+  ;   args=3  vars=0  defined_args=3  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=315  pc2line_len=3
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] pkgGroupName         scope=0 next=0 kind=0 
+  ;   [ 1] isSuccess            scope=0 next=0 kind=0 
+  ;   [ 2] errCode              scope=0 next=0 kind=0 
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #21 =====
+
+
+  ; ===== Function #22: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=318  pc2line_len=3
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] uiEvent              scope=0 next=0 kind=0 
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #22 =====
+
+
+  ; ===== Function #23: function <eval> =====
+  ;   args=0  vars=4  defined_args=0  stack_size=3
+  ;   closure_vars=7  cpool=22  bytecode_len=224  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=58
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] CHonorRoadPartViewData scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ;   [ 2] CHonorRoadPartView   scope=4 next=-1 kind=0 const lexical 
+  ;   [ 3] <class_fields_init>  scope=5 next=2 kind=0 const lexical captured
+  ; ----- Closure Vars (7) -----
+  ;   [ 0] CBusinessViewController var_idx=0 kind=0 const
+  ;   [ 1] CHonorRoadPreviewPartViewData var_idx=1 kind=0 const
+  ;   [ 2] bqlog                var_idx=2 kind=0 const
+  ;   [ 3] appInstance          var_idx=3 kind=0 const
+  ;   [ 4] HonorRoadRewardListElementWidgets var_idx=0 kind=0 local 
+  ;   [ 5] CHonorRoadPartViewData var_idx=1 kind=0 local 
+  ;   [ 6] CHonorRoadPartView   var_idx=2 kind=0 local 
+  ; ----- Constant Pool (22 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ;   c[6] _function_7
+  ;   c[7] _function_8
+  ;   c[8] _function_9
+  ;   c[9] _function_10
+  ;   c[10] _function_11
+  ;   c[11] _function_12
+  ;   c[12] _function_13
+  ;   c[13] _function_14
+  ;   c[14] _function_15
+  ;   c[15] _function_16
+  ;   c[16] _function_17
+  ;   c[17] _function_18
+  ;   c[18] _function_19
+  ;   c[19] _function_20
+  ;   c[20] _function_21
+  ;   c[21] _function_22
+  ; ----- Bytecode (224 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] fclosure8                c[0]    ; stack -0 +1
+  [0x0006] get_var_ref              4    ; stack -0 +1
+  [0x0009] dup                         ; stack -1 +2
+  [0x000A] if_true8                 -> 0x0011    ; stack -1 +0
+  [0x000C] drop                        ; stack -1 +0
+  [0x000D] object                      ; stack -0 +1
+  [0x000E] set_var_ref              4    ; stack -1 +1
+  [0x0011] call1                       ; stack -1 +1
+  [0x0012] drop                        ; stack -1 +0
+  [0x0013] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0016] undefined                   ; stack -0 +1
+  [0x0017] set_loc_uninitialized    1    ; stack -0 +0
+  [0x001A] push_const8              c[1]    ; stack -0 +1
+  [0x001C] define_class             CHonorRoadPartViewData 0    ; stack -2 +2
+  [0x0022] undefined                   ; stack -0 +1
+  [0x0023] put_loc1                    ; stack -1 +0
+  [0x0024] drop                        ; stack -1 +0
+  [0x0025] set_loc0                    ; stack -1 +1
+  [0x0026] close_loc                1    ; stack -0 +0
+  [0x0029] put_var_ref              5    ; stack -1 +0
+  [0x002C] set_loc_uninitialized    2    ; stack -0 +0
+  [0x002F] get_var_ref_check        0    ; stack -0 +1
+  [0x0032] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0035] push_const8              c[2]    ; stack -0 +1
+  [0x0037] define_class             CHonorRoadPartView 1    ; stack -2 +2
+  [0x003D] fclosure8                c[3]    ; stack -0 +1
+  [0x003F] define_method            DoBusinessOpen 0    ; stack -2 +1
+  [0x0045] fclosure8                c[4]    ; stack -0 +1
+  [0x0047] define_method            DoBusinessClose 0    ; stack -2 +1
+  [0x004D] fclosure8                c[5]    ; stack -0 +1
+  [0x004F] define_method            RefreshUI 0    ; stack -2 +1
+  [0x0055] fclosure8                c[6]    ; stack -0 +1
+  [0x0057] define_method            GetFirstEnterFadeInPlayedKey 0    ; stack -2 +1
+  [0x005D] fclosure8                c[7]    ; stack -0 +1
+  [0x005F] define_method            TryPlayFirstEnterFadeInAnim 0    ; stack -2 +1
+  [0x0065] fclosure8                c[8]    ; stack -0 +1
+  [0x0067] define_method            RefreshGradeInfo 0    ; stack -2 +1
+  [0x006D] fclosure8                c[9]    ; stack -0 +1
+  [0x006F] define_method            GetFirstReachKingAnimPlayedKey 0    ; stack -2 +1
+  [0x0075] fclosure8                c[10]    ; stack -0 +1
+  [0x0077] define_method            TryPlayFirstReachKingAnim 0    ; stack -2 +1
+  [0x007D] fclosure8                c[11]    ; stack -0 +1
+  [0x007F] define_method            RefreshPreview 0    ; stack -2 +1
+  [0x0085] fclosure8                c[12]    ; stack -0 +1
+  [0x0087] define_method            RefreshRewardList 0    ; stack -2 +1
+  [0x008D] fclosure8                c[13]    ; stack -0 +1
+  [0x008F] define_method            MoveFirstUndoneRewardInScrollArea 0    ; stack -2 +1
+  [0x0095] fclosure8                c[14]    ; stack -0 +1
+  [0x0097] define_method            RefreshExtraReward 0    ; stack -2 +1
+  [0x009D] fclosure8                c[15]    ; stack -0 +1
+  [0x009F] define_method            RefreshRewardListElement 0    ; stack -2 +1
+  [0x00A5] fclosure8                c[16]    ; stack -0 +1
+  [0x00A7] define_method            IsWangZheGrade 0    ; stack -2 +1
+  [0x00AD] fclosure8                c[17]    ; stack -0 +1
+  [0x00AF] define_method            TryShowBubbleTips 0    ; stack -2 +1
+  [0x00B5] fclosure8                c[18]    ; stack -0 +1
+  [0x00B7] define_method            OnVideoResolutionChanged 0    ; stack -2 +1
+  [0x00BD] fclosure8                c[19]    ; stack -0 +1
+  [0x00BF] define_method            OnWearItemResourceRsp 0    ; stack -2 +1
+  [0x00C5] fclosure8                c[20]    ; stack -0 +1
+  [0x00C7] define_method            OnDLCDownloadCompleted 0    ; stack -2 +1
+  [0x00CD] fclosure8                c[21]    ; stack -0 +1
+  [0x00CF] define_method            OnRemainTimeOver 0    ; stack -2 +1
+  [0x00D5] undefined                   ; stack -0 +1
+  [0x00D6] put_loc3                    ; stack -1 +0
+  [0x00D7] drop                        ; stack -1 +0
+  [0x00D8] set_loc2                    ; stack -1 +1
+  [0x00D9] close_loc                3    ; stack -0 +0
+  [0x00DC] put_var_ref              6    ; stack -1 +0
+  [0x00DF] return_undef                ; stack -0 +0
+  ; ===== End Function #23 =====
+

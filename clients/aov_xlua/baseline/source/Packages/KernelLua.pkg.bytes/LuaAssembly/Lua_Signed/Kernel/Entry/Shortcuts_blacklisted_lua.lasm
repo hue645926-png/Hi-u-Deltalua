@@ -1,0 +1,1545 @@
+.version	5.3
+
+.format	0
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.integer_format	8
+.float_format	8
+.endianness	LITTLE
+
+.op	0	loadnil
+.op	1	loadbool
+.op	2	tforcall
+.op	3	gettabup
+.op	4	call
+.op	5	getupval
+.op	6	setupval
+.op	7	settable
+.op	8	tforloop
+.op	9	setlist
+.op	10	newtable
+.op	11	return
+.op	12	closure
+.op	13	loadkx
+.op	14	loadk
+.op	15	eq
+.op	16	lt
+.op	17	le
+.op	18	move
+.op	19	gettable
+.op	20	jmp
+.op	21	concat
+.op	22	vararg
+.op	23	add
+.op	24	sub
+.op	25	mul
+.op	26	mod
+.op	27	pow
+.op	28	div
+.op	29	idiv
+.op	30	band
+.op	31	bor
+.op	32	bxor
+.op	33	shl
+.op	34	shr
+.op	35	unm
+.op	36	bnot
+.op	37	not
+.op	38	len
+.op	39	settabup
+.op	40	forloop
+.op	41	tailcall
+.op	42	testset
+.op	43	forprep
+.op	44	self
+.op	45	test
+.op	46	extraarg
+
+.function	main
+
+.source	"@Assets/Prefabs/Lua/Kernel/Entry/Shortcuts_blacklisted.lua"
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	6
+
+.local	"blacklisted_fun"	67	1203
+.local	"CUIUtility"	132	1203
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"rawset"
+.constant	k1	"CS"
+.constant	k2	"CSProtocol"
+.constant	k3	"CSProtocolMacros"
+.constant	k4	0
+.constant	k5	"ResData"
+.constant	k6	"ResDataMacros"
+.constant	k7	"CS_PANEL_ID"
+.constant	k8	"RES_SRV2CLT_GLOBAL_CONF_TYPE"
+.constant	k9	"RES_GLOBAL_CONF_TYPE"
+.constant	k10	"UnityEngine"
+.constant	k11	"Debug"
+.constant	k12	"RES_WEAL_ENTRANCE_TYPE"
+.constant	k13	"COM_WEAL_TYPE"
+.constant	k14	"COM_REWARDS_FROMTYPE"
+.constant	k15	"RES_MALL_TAB_TYPE"
+.constant	k16	"RES_WEAL_TYPE"
+.constant	k17	"DebugHelper"
+.constant	k18	"Assert"
+.constant	k19	"Log"
+.constant	k20	"LogError"
+.constant	k21	"LogWarning"
+.constant	k22	"RES_ENUM_NOTIFY_TYPE"
+.constant	k23	"__CastFrom"
+.constant	k24	"NewbieGuideSkipConditionType"
+.constant	k25	"NewbieGuideTriggerConditionType"
+.constant	k26	"NewbieGuideTriggerTimeType"
+.constant	k27	"Assets"
+.constant	k28	"Scripts"
+.constant	k29	"GameLogic"
+.constant	k30	"TLogReport"
+.constant	k31	"TLogReportMgr"
+.constant	k32	"TLOG_CLIENT_CUSTOM_EVENT_ID"
+.constant	k33	"UI"
+.constant	k34	"CUIUtility"
+.constant	k35	"camp0BorderColor"
+.constant	k36	"camp1BorderColor"
+.constant	k37	"camp2BorderColor"
+.constant	k38	"camp3BorderColor"
+.constant	k39	"camp4BorderColor"
+.constant	k40	"camp5BorderColor"
+.constant	k41	"otherCampLevelColor"
+.constant	k42	"otherCampScoreColor"
+.constant	k43	"otherCampTextColor"
+.constant	k44	"otherNameColor"
+.constant	k45	"s_Color_Battery_High"
+.constant	k46	"s_Color_Battery_Low"
+.constant	k47	"s_Color_Battery_Mid"
+.constant	k48	"s_Color_BlackGold"
+.constant	k49	"s_Color_BtnDown"
+.constant	k50	"s_Color_Button_Disable"
+.constant	k51	"s_Color_DisableGray"
+.constant	k52	"s_Color_EnemyHero_Button_CantAtk"
+.constant	k53	"s_Color_EnemyHero_Button_PINK"
+.constant	k54	"s_Color_Full"
+.constant	k55	"s_Color_Gold"
+.constant	k56	"s_Color_GrayShader"
+.constant	k57	"s_Color_Grey"
+.constant	k58	"s_Color_Guild_Got"
+.constant	k59	"s_Color_Guild_NotGet"
+.constant	k60	"s_Color_Guild_Sort_Disable"
+.constant	k61	"s_Color_Guild_Sort_Highlight"
+.constant	k62	"s_Color_Hero_Name_Gray"
+.constant	k63	"s_Color_InviteOffLine_Grey"
+.constant	k64	"s_Color_White"
+.constant	k65	"s_Color_White_FullAlpha"
+.constant	k66	"s_Color_White_HalfAlpha"
+.constant	k67	"s_Color_Yellow_UI"
+.constant	k68	"s_Common_List_DefautFontColor"
+.constant	k69	"s_Common_List_SelectFontColor"
+.constant	k70	"s_Common_Title_GradBottomColor"
+.constant	k71	"s_Common_Title_GradTopColor"
+.constant	k72	"s_Common_Title_OutLineColor"
+.constant	k73	"s_InBatInputChat_AliceColor"
+.constant	k74	"s_InBatInputChat_AllCampColor"
+.constant	k75	"s_InBatInputChat_SysColor"
+.constant	k76	"s_NB_Rank_Text_Color_Normal"
+.constant	k77	"s_NB_Rank_Text_Color_Self"
+.constant	k78	"s_PopUp_Title_GradBottomColor"
+.constant	k79	"s_PopUp_Title_GradTopColor"
+.constant	k80	"s_SevenDayCheckIn_DayText_CanGetBottom"
+.constant	k81	"s_SevenDayCheckIn_DayText_CanGetTop"
+.constant	k82	"s_SevenDayCheckIn_Gray_Disable"
+.constant	k83	"s_Soccer_Text_Color_Camp1"
+.constant	k84	"s_Soccer_Text_Color_Camp2"
+.constant	k85	"s_Soccer_Text_Color_Self"
+.constant	k86	"s_Text_Color_BlueName"
+.constant	k87	"s_Text_Color_Camp_1"
+.constant	k88	"s_Text_Color_Camp_1_Bule"
+.constant	k89	"s_Text_Color_Camp_2"
+.constant	k90	"s_Text_Color_Camp_Allies"
+.constant	k91	"s_Text_Color_Camp_Enemy"
+.constant	k92	"s_Text_Color_Can_Afford"
+.constant	k93	"s_Text_Color_Can_Not_Afford"
+.constant	k94	"s_Text_Color_CommonGray"
+.constant	k95	"s_Text_Color_Disable"
+.constant	k96	"s_Text_Color_Hero_Name_Active"
+.constant	k97	"s_Text_Color_Hero_Name_DeActive"
+.constant	k98	"s_Text_Color_ListElement_Normal"
+.constant	k99	"s_Text_Color_ListElement_Select"
+.constant	k100	"s_Text_Color_Not_Rank_One"
+.constant	k101	"s_Text_Color_Plenty_Disable"
+.constant	k102	"s_Text_Color_Rank_One"
+.constant	k103	"s_Text_Color_Self"
+.constant	k104	"s_Text_Color_Vip_Chat_Other"
+.constant	k105	"s_Text_Color_Vip_Chat_Self"
+.constant	k106	"s_Text_Color_White"
+.constant	k107	"s_Text_Legend_Down_Color"
+.constant	k108	"s_Text_Legend_Up_Color"
+.constant	k109	"s_Text_Max_Total_Damage_Text_Color"
+.constant	k110	"selfCampLevelColor"
+.constant	k111	"selfCampScoreColor"
+.constant	k112	"selfCampTextColor"
+.constant	k113	"selfNameColor"
+.constant	k114	"c_formBaseHeight"
+.constant	k115	"c_formBaseWidth"
+.constant	k116	"c_UIBottomBg"
+.constant	k117	"c_defaultLayer"
+.constant	k118	"c_uiLayer"
+.constant	k119	"c_hideLayer"
+.constant	k120	"s_vector3_One"
+.constant	k121	"s_vector3_EightFive"
+.constant	k122	"s_Animation3D_Dir"
+.constant	k123	"s_AutoAtlasMaskSprite3D_Template"
+.constant	k124	"s_AutoAtlasSprite3D_EquipIconTag"
+.constant	k125	"s_AutoAtlasSprite3D_NormalIconTag"
+.constant	k126	"s_AutoAtlasSprite3D_SmallIconTag"
+.constant	k127	"s_AutoAtlasSprite3D_Template"
+.constant	k128	L"s_AutoAtlasSpriteUGUI_AutochessChessIconTag"
+.constant	k129	"s_AutoAtlasSpriteUGUI_SkillIconAlphaTag"
+.constant	k130	"s_AutoAtlasSpriteUGUI_SkillIconTag"
+.constant	k131	"s_Dance_Dir"
+.constant	k132	"s_Emoji_Dir"
+.constant	k133	"s_Form_Activity_Dir"
+.constant	k134	"s_Form_Battle_Dir"
+.constant	k135	"s_Form_Battle_Guide_Dir"
+.constant	k136	"s_Form_Common_Dir"
+.constant	k137	"s_Form_System_Dir"
+.constant	k138	"s_IDIP_Form_Dir"
+.constant	k139	"s_Particle_Dir"
+.constant	k140	"s_Player_Head_FX_Frame_Dir"
+.constant	k141	"s_Player_Head_Frame_Dir"
+.constant	k142	"s_Player_Head_Icon_Dir"
+.constant	k143	"s_Player_Head_Icon_FX_Dir"
+.constant	k144	"s_Player_Head_Pendant_Dir"
+.constant	k145	"s_Skin_Bg_Dir"
+.constant	k146	"s_Skin_Table_Dir"
+.constant	k147	"s_SoccerSettle_Bg_Path"
+.constant	k148	"s_SoccerSettle_Form_Dir"
+.constant	k149	"s_Sprite_Activity_Dir"
+.constant	k150	"s_Sprite_AutoChessSys_FetterList_Dir"
+.constant	k151	"s_Sprite_AutoChessSys_Fetter_Dir"
+.constant	k152	"s_Sprite_AutoChess_Dir"
+.constant	k153	"s_Sprite_AutoChess_FetterList_Dir"
+.constant	k154	"s_Sprite_AutoChess_Fetter_Dir"
+.constant	k155	"s_Sprite_AutoChess_Skin_Dir"
+.constant	k156	"s_Sprite_Battle_5v5_Dir"
+.constant	k157	"s_Sprite_Battle_Dir"
+.constant	k158	"s_Sprite_Battle_Hook_Dir"
+.constant	k159	"s_Sprite_Battle_Plenty_Dir"
+.constant	k160	"s_Sprite_Battle_Share_Dir"
+.constant	k161	"s_Sprite_Battle_Wifi_Dir"
+.constant	k162	"s_Sprite_Common_Dir"
+.constant	k163	"s_Sprite_Dynamic_AddedSkill_Dir"
+.constant	k164	"s_Sprite_Dynamic_Adventure_Dir"
+.constant	k165	"s_Sprite_Dynamic_BustCircleSmall_Dir"
+.constant	k166	"s_Sprite_Dynamic_BustCircle_Dir"
+.constant	k167	"s_Sprite_Dynamic_BustHero_Dir"
+.constant	k168	"s_Sprite_Dynamic_BustPlayer_Dir"
+.constant	k169	"s_Sprite_Dynamic_Bust_Dir"
+.constant	k170	"s_Sprite_Dynamic_Communication_Dir"
+.constant	k171	"s_Sprite_Dynamic_Component_Dir"
+.constant	k172	"s_Sprite_Dynamic_Component_Type_Dir"
+.constant	k173	"s_Sprite_Dynamic_Dialog_Dir"
+.constant	k174	"s_Sprite_Dynamic_Dialog_Dir_Head"
+.constant	k175	"s_Sprite_Dynamic_Dialog_Dir_Portrait"
+.constant	k176	"s_Sprite_Dynamic_Dir"
+.constant	k177	"s_Sprite_Dynamic_FucUnlock_Dir"
+.constant	k178	"s_Sprite_Dynamic_GuildHead_Dir"
+.constant	k179	"s_Sprite_Dynamic_Guild_Dir"
+.constant	k180	"s_Sprite_Dynamic_HeroCultivate_Dir"
+.constant	k181	"s_Sprite_Dynamic_Holiday_Dir"
+.constant	k182	"s_Sprite_Dynamic_Icon_Dir"
+.constant	k183	"s_Sprite_Dynamic_Ladder_Dir"
+.constant	k184	"s_Sprite_Dynamic_Map_Dir"
+.constant	k185	"s_Sprite_Dynamic_MoWen_Dir"
+.constant	k186	"s_Sprite_Dynamic_Motion_Dir"
+.constant	k187	"s_Sprite_Dynamic_PvPTitle_Dir"
+.constant	k188	"s_Sprite_Dynamic_PvpAchievementShare_Dir"
+.constant	k189	"s_Sprite_Dynamic_PvpEntry_Dir"
+.constant	k190	"s_Sprite_Dynamic_Quality_Dir"
+.constant	k191	L"s_Sprite_Dynamic_SettlementSuggestion_Dir"
+.constant	k192	"s_Sprite_Dynamic_Skill_Dir"
+.constant	k193	"s_Sprite_Dynamic_SkinFeature_Dir"
+.constant	k194	"s_Sprite_Dynamic_SkinQuality_Dir"
+.constant	k195	"s_Sprite_Dynamic_SkinWake_Dir"
+.constant	k196	"s_Sprite_Dynamic_Skin_Default_BustHero"
+.constant	k197	"s_Sprite_Dynamic_Skin_Default_Icon"
+.constant	k198	"s_Sprite_Dynamic_Skin_Default_Loading"
+.constant	k199	"s_Sprite_Dynamic_Skin_Default_Select"
+.constant	k200	"s_Sprite_Dynamic_Skin_Default_Skin"
+.constant	k201	"s_Sprite_Dynamic_Skin_Default_prefix"
+.constant	k202	L"s_Sprite_Dynamic_SoccerAchievementShare_Dir"
+.constant	k203	"s_Sprite_Dynamic_Talent_Dir"
+.constant	k204	"s_Sprite_Dynamic_Task_Dir"
+.constant	k205	"s_Sprite_Dynamic_UnionBattleBaner_Dir"
+.constant	k206	"s_Sprite_Dynamic_VPHonorIconSmall_Dir"
+.constant	k207	"s_Sprite_Dynamic_WaitDLC_Dir"
+.constant	k208	"s_Sprite_Legend_ArrowDown_Dir"
+.constant	k209	"s_Sprite_Legend_ArrowUp_Dir"
+.constant	k210	"s_Sprite_System_BattleEquip_Dir"
+.constant	k211	"s_Sprite_System_Burn_Dir"
+.constant	k212	"s_Sprite_System_Dir"
+.constant	k213	"s_Sprite_System_Equip_Dir"
+.constant	k214	"s_Sprite_System_ExperienceCard_Dir"
+.constant	k215	"s_Sprite_System_FiveCampFight_Dir"
+.constant	k216	"s_Sprite_System_GuideTips_Dir"
+.constant	k217	"s_Sprite_System_GuildTeam_Title_Dir"
+.constant	k218	"s_Sprite_System_HeroSelect_Dir"
+.constant	k219	"s_Sprite_System_Honor_Dir"
+.constant	k220	"s_Sprite_System_Ladder_Dir"
+.constant	k221	"s_Sprite_System_Legend_Dir"
+.constant	k222	"s_Sprite_System_Lobby_Dir"
+.constant	k223	"s_Sprite_System_Mall_Dir"
+.constant	k224	"s_Sprite_System_Newbie_Dir"
+.constant	k225	"s_Sprite_System_Profession_Dir"
+.constant	k226	"s_Sprite_System_Proficiency_Dir"
+.constant	k227	"s_Sprite_System_Purchase_Dir"
+.constant	k228	"s_Sprite_System_Pvp_PvpEntry_Dir"
+.constant	k229	"s_Sprite_System_Pvp_Settle_Dir"
+.constant	k230	"s_Sprite_System_Pvp_Settle_Large_Dir"
+.constant	k231	"s_Sprite_System_Qualifying_Dir"
+.constant	k232	"s_Sprite_System_ShareUI_Dir"
+.constant	k233	"s_Sprite_System_Soccer_Settle_Dir"
+.constant	k234	"s_Sprite_System_Team_Dir"
+.constant	k235	"s_Sprite_System_Wifi_Dir"
+.constant	k236	"s_Sprite_System_WorldChat_Dir"
+.constant	k237	"s_UI_Effect_Dir"
+.constant	k238	"s_UI_IPSDiff_Dir"
+.constant	k239	"s_battleResultBgPath"
+.constant	k240	"s_battleSignalPrefabDir"
+.constant	k241	"s_battleTextureLoadPath"
+.constant	k242	"s_equipTextureLoadPath"
+.constant	k243	"s_heroDefaultSceneBgPath"
+.constant	k244	"s_logoPath"
+.constant	k245	"s_lotterySceneBgPath"
+.constant	k246	"s_recommendHeroInfoBgPath"
+.constant	k247	"s_summonerSkillTextureLoadPath"
+.constant	k248	"s_templateRedPointDir"
+
+.line	2	gettabup      r0    u0    k0 ; k0 = "rawset"
+.line	2	gettabup      r1    u0    k1 ; k1 = "CS"
+.line	2	gettable      r1    r1    k2 ; k2 = "CSProtocol"
+.line	2	loadk         r2    k3 ; k3 = "CSProtocolMacros"
+.line	2	loadk         r3    k4 ; k4 = 0
+.line	2	call          r0     4     1
+.line	3	gettabup      r0    u0    k0 ; k0 = "rawset"
+.line	3	gettabup      r1    u0    k1 ; k1 = "CS"
+.line	3	gettable      r1    r1    k5 ; k5 = "ResData"
+.line	3	loadk         r2    k6 ; k6 = "ResDataMacros"
+.line	3	loadk         r3    k4 ; k4 = 0
+.line	3	call          r0     4     1
+.line	4	gettabup      r0    u0    k0 ; k0 = "rawset"
+.line	4	gettabup      r1    u0    k1 ; k1 = "CS"
+.line	4	gettable      r1    r1    k2 ; k2 = "CSProtocol"
+.line	4	loadk         r2    k7 ; k7 = "CS_PANEL_ID"
+.line	4	loadk         r3    k4 ; k4 = 0
+.line	4	call          r0     4     1
+.line	5	gettabup      r0    u0    k0 ; k0 = "rawset"
+.line	5	gettabup      r1    u0    k1 ; k1 = "CS"
+.line	5	gettable      r1    r1    k5 ; k5 = "ResData"
+.line	5	loadk         r2    k8 ; k8 = "RES_SRV2CLT_GLOBAL_C" (truncated)
+.line	5	loadk         r3    k4 ; k4 = 0
+.line	5	call          r0     4     1
+.line	6	gettabup      r0    u0    k0 ; k0 = "rawset"
+.line	6	gettabup      r1    u0    k1 ; k1 = "CS"
+.line	6	gettable      r1    r1    k5 ; k5 = "ResData"
+.line	6	loadk         r2    k9 ; k9 = "RES_GLOBAL_CONF_TYPE"
+.line	6	loadk         r3    k4 ; k4 = 0
+.line	6	call          r0     4     1
+.line	7	gettabup      r0    u0    k0 ; k0 = "rawset"
+.line	7	gettabup      r1    u0    k1 ; k1 = "CS"
+.line	7	gettable      r1    r1   k10 ; k10 = "UnityEngine"
+.line	7	loadk         r2   k11 ; k11 = "Debug"
+.line	7	loadk         r3    k4 ; k4 = 0
+.line	7	call          r0     4     1
+.line	8	gettabup      r0    u0    k0 ; k0 = "rawset"
+.line	8	gettabup      r1    u0    k1 ; k1 = "CS"
+.line	8	gettable      r1    r1    k5 ; k5 = "ResData"
+.line	8	loadk         r2   k12 ; k12 = "RES_WEAL_ENTRANCE_TY" (truncated)
+.line	8	loadk         r3    k4 ; k4 = 0
+.line	8	call          r0     4     1
+.line	9	gettabup      r0    u0    k0 ; k0 = "rawset"
+.line	9	gettabup      r1    u0    k1 ; k1 = "CS"
+.line	9	gettable      r1    r1    k2 ; k2 = "CSProtocol"
+.line	9	loadk         r2   k13 ; k13 = "COM_WEAL_TYPE"
+.line	9	loadk         r3    k4 ; k4 = 0
+.line	9	call          r0     4     1
+.line	10	gettabup      r0    u0    k0 ; k0 = "rawset"
+.line	10	gettabup      r1    u0    k1 ; k1 = "CS"
+.line	10	gettable      r1    r1    k2 ; k2 = "CSProtocol"
+.line	10	loadk         r2   k14 ; k14 = "COM_REWARDS_FROMTYPE"
+.line	10	loadk         r3    k4 ; k4 = 0
+.line	10	call          r0     4     1
+.line	11	gettabup      r0    u0    k0 ; k0 = "rawset"
+.line	11	gettabup      r1    u0    k1 ; k1 = "CS"
+.line	11	gettable      r1    r1    k5 ; k5 = "ResData"
+.line	11	loadk         r2   k15 ; k15 = "RES_MALL_TAB_TYPE"
+.line	11	loadk         r3    k4 ; k4 = 0
+.line	11	call          r0     4     1
+.line	12	gettabup      r0    u0    k0 ; k0 = "rawset"
+.line	12	gettabup      r1    u0    k1 ; k1 = "CS"
+.line	12	gettable      r1    r1    k5 ; k5 = "ResData"
+.line	12	loadk         r2   k16 ; k16 = "RES_WEAL_TYPE"
+.line	12	loadk         r3    k4 ; k4 = 0
+.line	12	call          r0     4     1
+.line	15	closure       r0    f0
+.line	16	gettabup      r1    u0    k0 ; k0 = "rawset"
+.line	16	gettabup      r2    u0    k1 ; k1 = "CS"
+.line	16	gettable      r2    r2   k17 ; k17 = "DebugHelper"
+.line	16	loadk         r3   k18 ; k18 = "Assert"
+.line	16	move          r4    r0
+.line	16	call          r1     4     1
+.line	17	gettabup      r1    u0    k0 ; k0 = "rawset"
+.line	17	gettabup      r2    u0    k1 ; k1 = "CS"
+.line	17	gettable      r2    r2   k17 ; k17 = "DebugHelper"
+.line	17	loadk         r3   k19 ; k19 = "Log"
+.line	17	move          r4    r0
+.line	17	call          r1     4     1
+.line	18	gettabup      r1    u0    k0 ; k0 = "rawset"
+.line	18	gettabup      r2    u0    k1 ; k1 = "CS"
+.line	18	gettable      r2    r2   k17 ; k17 = "DebugHelper"
+.line	18	loadk         r3   k20 ; k20 = "LogError"
+.line	18	move          r4    r0
+.line	18	call          r1     4     1
+.line	19	gettabup      r1    u0    k0 ; k0 = "rawset"
+.line	19	gettabup      r2    u0    k1 ; k1 = "CS"
+.line	19	gettable      r2    r2   k17 ; k17 = "DebugHelper"
+.line	19	loadk         r3   k21 ; k21 = "LogWarning"
+.line	19	move          r4    r0
+.line	19	call          r1     4     1
+.line	20	gettabup      r1    u0    k0 ; k0 = "rawset"
+.line	20	gettabup      r2    u0    k1 ; k1 = "CS"
+.line	20	gettable      r2    r2    k5 ; k5 = "ResData"
+.line	20	gettable      r2    r2   k22 ; k22 = "RES_ENUM_NOTIFY_TYPE"
+.line	20	loadk         r3   k23 ; k23 = "__CastFrom"
+.line	20	move          r4    r0
+.line	20	call          r1     4     1
+.line	21	gettabup      r1    u0    k0 ; k0 = "rawset"
+.line	21	gettabup      r2    u0    k1 ; k1 = "CS"
+.line	21	gettable      r2    r2   k24 ; k24 = "NewbieGuideSkipCondi" (truncated)
+.line	21	loadk         r3   k23 ; k23 = "__CastFrom"
+.line	21	move          r4    r0
+.line	21	call          r1     4     1
+.line	22	gettabup      r1    u0    k0 ; k0 = "rawset"
+.line	22	gettabup      r2    u0    k1 ; k1 = "CS"
+.line	22	gettable      r2    r2   k25 ; k25 = "NewbieGuideTriggerCo" (truncated)
+.line	22	loadk         r3   k23 ; k23 = "__CastFrom"
+.line	22	move          r4    r0
+.line	22	call          r1     4     1
+.line	23	gettabup      r1    u0    k0 ; k0 = "rawset"
+.line	23	gettabup      r2    u0    k1 ; k1 = "CS"
+.line	23	gettable      r2    r2   k26 ; k26 = "NewbieGuideTriggerTi" (truncated)
+.line	23	loadk         r3   k23 ; k23 = "__CastFrom"
+.line	23	move          r4    r0
+.line	23	call          r1     4     1
+.line	24	gettabup      r1    u0    k0 ; k0 = "rawset"
+.line	24	gettabup      r2    u0    k1 ; k1 = "CS"
+.line	24	gettable      r2    r2   k27 ; k27 = "Assets"
+.line	24	gettable      r2    r2   k28 ; k28 = "Scripts"
+.line	24	gettable      r2    r2   k29 ; k29 = "GameLogic"
+.line	24	gettable      r2    r2   k30 ; k30 = "TLogReport"
+.line	24	gettable      r2    r2   k31 ; k31 = "TLogReportMgr"
+.line	24	gettable      r2    r2   k32 ; k32 = "TLOG_CLIENT_CUSTOM_E" (truncated)
+.line	24	loadk         r3   k23 ; k23 = "__CastFrom"
+.line	24	move          r4    r0
+.line	24	call          r1     4     1
+.line	27	gettabup      r1    u0    k1 ; k1 = "CS"
+.line	27	gettable      r1    r1   k27 ; k27 = "Assets"
+.line	27	gettable      r1    r1   k28 ; k28 = "Scripts"
+.line	27	gettable      r1    r1   k33 ; k33 = "UI"
+.line	27	gettable      r1    r1   k34 ; k34 = "CUIUtility"
+.line	28	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	28	move          r3    r1
+.line	28	loadk         r4   k35 ; k35 = "camp0BorderColor"
+.line	28	loadbool      r5     0     0
+.line	28	call          r2     4     1
+.line	29	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	29	move          r3    r1
+.line	29	loadk         r4   k36 ; k36 = "camp1BorderColor"
+.line	29	loadbool      r5     0     0
+.line	29	call          r2     4     1
+.line	30	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	30	move          r3    r1
+.line	30	loadk         r4   k37 ; k37 = "camp2BorderColor"
+.line	30	loadbool      r5     0     0
+.line	30	call          r2     4     1
+.line	31	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	31	move          r3    r1
+.line	31	loadk         r4   k38 ; k38 = "camp3BorderColor"
+.line	31	loadbool      r5     0     0
+.line	31	call          r2     4     1
+.line	32	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	32	move          r3    r1
+.line	32	loadk         r4   k39 ; k39 = "camp4BorderColor"
+.line	32	loadbool      r5     0     0
+.line	32	call          r2     4     1
+.line	33	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	33	move          r3    r1
+.line	33	loadk         r4   k40 ; k40 = "camp5BorderColor"
+.line	33	loadbool      r5     0     0
+.line	33	call          r2     4     1
+.line	34	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	34	move          r3    r1
+.line	34	loadk         r4   k41 ; k41 = "otherCampLevelColor"
+.line	34	loadbool      r5     0     0
+.line	34	call          r2     4     1
+.line	35	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	35	move          r3    r1
+.line	35	loadk         r4   k42 ; k42 = "otherCampScoreColor"
+.line	35	loadbool      r5     0     0
+.line	35	call          r2     4     1
+.line	36	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	36	move          r3    r1
+.line	36	loadk         r4   k43 ; k43 = "otherCampTextColor"
+.line	36	loadbool      r5     0     0
+.line	36	call          r2     4     1
+.line	37	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	37	move          r3    r1
+.line	37	loadk         r4   k44 ; k44 = "otherNameColor"
+.line	37	loadbool      r5     0     0
+.line	37	call          r2     4     1
+.line	38	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	38	move          r3    r1
+.line	38	loadk         r4   k45 ; k45 = "s_Color_Battery_High"
+.line	38	loadbool      r5     0     0
+.line	38	call          r2     4     1
+.line	39	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	39	move          r3    r1
+.line	39	loadk         r4   k46 ; k46 = "s_Color_Battery_Low"
+.line	39	loadbool      r5     0     0
+.line	39	call          r2     4     1
+.line	40	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	40	move          r3    r1
+.line	40	loadk         r4   k47 ; k47 = "s_Color_Battery_Mid"
+.line	40	loadbool      r5     0     0
+.line	40	call          r2     4     1
+.line	41	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	41	move          r3    r1
+.line	41	loadk         r4   k48 ; k48 = "s_Color_BlackGold"
+.line	41	loadbool      r5     0     0
+.line	41	call          r2     4     1
+.line	42	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	42	move          r3    r1
+.line	42	loadk         r4   k49 ; k49 = "s_Color_BtnDown"
+.line	42	loadbool      r5     0     0
+.line	42	call          r2     4     1
+.line	43	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	43	move          r3    r1
+.line	43	loadk         r4   k50 ; k50 = "s_Color_Button_Disab" (truncated)
+.line	43	loadbool      r5     0     0
+.line	43	call          r2     4     1
+.line	44	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	44	move          r3    r1
+.line	44	loadk         r4   k51 ; k51 = "s_Color_DisableGray"
+.line	44	loadbool      r5     0     0
+.line	44	call          r2     4     1
+.line	45	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	45	move          r3    r1
+.line	45	loadk         r4   k52 ; k52 = "s_Color_EnemyHero_Bu" (truncated)
+.line	45	loadbool      r5     0     0
+.line	45	call          r2     4     1
+.line	46	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	46	move          r3    r1
+.line	46	loadk         r4   k53 ; k53 = "s_Color_EnemyHero_Bu" (truncated)
+.line	46	loadbool      r5     0     0
+.line	46	call          r2     4     1
+.line	47	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	47	move          r3    r1
+.line	47	loadk         r4   k54 ; k54 = "s_Color_Full"
+.line	47	loadbool      r5     0     0
+.line	47	call          r2     4     1
+.line	48	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	48	move          r3    r1
+.line	48	loadk         r4   k55 ; k55 = "s_Color_Gold"
+.line	48	loadbool      r5     0     0
+.line	48	call          r2     4     1
+.line	49	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	49	move          r3    r1
+.line	49	loadk         r4   k56 ; k56 = "s_Color_GrayShader"
+.line	49	loadbool      r5     0     0
+.line	49	call          r2     4     1
+.line	50	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	50	move          r3    r1
+.line	50	loadk         r4   k57 ; k57 = "s_Color_Grey"
+.line	50	loadbool      r5     0     0
+.line	50	call          r2     4     1
+.line	51	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	51	move          r3    r1
+.line	51	loadk         r4   k58 ; k58 = "s_Color_Guild_Got"
+.line	51	loadbool      r5     0     0
+.line	51	call          r2     4     1
+.line	52	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	52	move          r3    r1
+.line	52	loadk         r4   k59 ; k59 = "s_Color_Guild_NotGet"
+.line	52	loadbool      r5     0     0
+.line	52	call          r2     4     1
+.line	53	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	53	move          r3    r1
+.line	53	loadk         r4   k60 ; k60 = "s_Color_Guild_Sort_D" (truncated)
+.line	53	loadbool      r5     0     0
+.line	53	call          r2     4     1
+.line	54	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	54	move          r3    r1
+.line	54	loadk         r4   k61 ; k61 = "s_Color_Guild_Sort_H" (truncated)
+.line	54	loadbool      r5     0     0
+.line	54	call          r2     4     1
+.line	55	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	55	move          r3    r1
+.line	55	loadk         r4   k62 ; k62 = "s_Color_Hero_Name_Gr" (truncated)
+.line	55	loadbool      r5     0     0
+.line	55	call          r2     4     1
+.line	56	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	56	move          r3    r1
+.line	56	loadk         r4   k63 ; k63 = "s_Color_InviteOffLin" (truncated)
+.line	56	loadbool      r5     0     0
+.line	56	call          r2     4     1
+.line	57	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	57	move          r3    r1
+.line	57	loadk         r4   k64 ; k64 = "s_Color_White"
+.line	57	loadbool      r5     0     0
+.line	57	call          r2     4     1
+.line	58	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	58	move          r3    r1
+.line	58	loadk         r4   k65 ; k65 = "s_Color_White_FullAl" (truncated)
+.line	58	loadbool      r5     0     0
+.line	58	call          r2     4     1
+.line	59	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	59	move          r3    r1
+.line	59	loadk         r4   k66 ; k66 = "s_Color_White_HalfAl" (truncated)
+.line	59	loadbool      r5     0     0
+.line	59	call          r2     4     1
+.line	60	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	60	move          r3    r1
+.line	60	loadk         r4   k67 ; k67 = "s_Color_Yellow_UI"
+.line	60	loadbool      r5     0     0
+.line	60	call          r2     4     1
+.line	61	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	61	move          r3    r1
+.line	61	loadk         r4   k68 ; k68 = "s_Common_List_Defaut" (truncated)
+.line	61	loadbool      r5     0     0
+.line	61	call          r2     4     1
+.line	62	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	62	move          r3    r1
+.line	62	loadk         r4   k69 ; k69 = "s_Common_List_Select" (truncated)
+.line	62	loadbool      r5     0     0
+.line	62	call          r2     4     1
+.line	63	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	63	move          r3    r1
+.line	63	loadk         r4   k70 ; k70 = "s_Common_Title_GradB" (truncated)
+.line	63	loadbool      r5     0     0
+.line	63	call          r2     4     1
+.line	64	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	64	move          r3    r1
+.line	64	loadk         r4   k71 ; k71 = "s_Common_Title_GradT" (truncated)
+.line	64	loadbool      r5     0     0
+.line	64	call          r2     4     1
+.line	65	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	65	move          r3    r1
+.line	65	loadk         r4   k72 ; k72 = "s_Common_Title_OutLi" (truncated)
+.line	65	loadbool      r5     0     0
+.line	65	call          r2     4     1
+.line	66	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	66	move          r3    r1
+.line	66	loadk         r4   k73 ; k73 = "s_InBatInputChat_Ali" (truncated)
+.line	66	loadbool      r5     0     0
+.line	66	call          r2     4     1
+.line	67	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	67	move          r3    r1
+.line	67	loadk         r4   k74 ; k74 = "s_InBatInputChat_All" (truncated)
+.line	67	loadbool      r5     0     0
+.line	67	call          r2     4     1
+.line	68	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	68	move          r3    r1
+.line	68	loadk         r4   k75 ; k75 = "s_InBatInputChat_Sys" (truncated)
+.line	68	loadbool      r5     0     0
+.line	68	call          r2     4     1
+.line	69	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	69	move          r3    r1
+.line	69	loadk         r4   k76 ; k76 = "s_NB_Rank_Text_Color" (truncated)
+.line	69	loadbool      r5     0     0
+.line	69	call          r2     4     1
+.line	70	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	70	move          r3    r1
+.line	70	loadk         r4   k77 ; k77 = "s_NB_Rank_Text_Color" (truncated)
+.line	70	loadbool      r5     0     0
+.line	70	call          r2     4     1
+.line	71	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	71	move          r3    r1
+.line	71	loadk         r4   k78 ; k78 = "s_PopUp_Title_GradBo" (truncated)
+.line	71	loadbool      r5     0     0
+.line	71	call          r2     4     1
+.line	72	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	72	move          r3    r1
+.line	72	loadk         r4   k79 ; k79 = "s_PopUp_Title_GradTo" (truncated)
+.line	72	loadbool      r5     0     0
+.line	72	call          r2     4     1
+.line	73	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	73	move          r3    r1
+.line	73	loadk         r4   k80 ; k80 = "s_SevenDayCheckIn_Da" (truncated)
+.line	73	loadbool      r5     0     0
+.line	73	call          r2     4     1
+.line	74	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	74	move          r3    r1
+.line	74	loadk         r4   k81 ; k81 = "s_SevenDayCheckIn_Da" (truncated)
+.line	74	loadbool      r5     0     0
+.line	74	call          r2     4     1
+.line	75	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	75	move          r3    r1
+.line	75	loadk         r4   k82 ; k82 = "s_SevenDayCheckIn_Gr" (truncated)
+.line	75	loadbool      r5     0     0
+.line	75	call          r2     4     1
+.line	76	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	76	move          r3    r1
+.line	76	loadk         r4   k83 ; k83 = "s_Soccer_Text_Color_" (truncated)
+.line	76	loadbool      r5     0     0
+.line	76	call          r2     4     1
+.line	77	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	77	move          r3    r1
+.line	77	loadk         r4   k84 ; k84 = "s_Soccer_Text_Color_" (truncated)
+.line	77	loadbool      r5     0     0
+.line	77	call          r2     4     1
+.line	78	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	78	move          r3    r1
+.line	78	loadk         r4   k85 ; k85 = "s_Soccer_Text_Color_" (truncated)
+.line	78	loadbool      r5     0     0
+.line	78	call          r2     4     1
+.line	79	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	79	move          r3    r1
+.line	79	loadk         r4   k86 ; k86 = "s_Text_Color_BlueNam" (truncated)
+.line	79	loadbool      r5     0     0
+.line	79	call          r2     4     1
+.line	80	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	80	move          r3    r1
+.line	80	loadk         r4   k87 ; k87 = "s_Text_Color_Camp_1"
+.line	80	loadbool      r5     0     0
+.line	80	call          r2     4     1
+.line	81	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	81	move          r3    r1
+.line	81	loadk         r4   k88 ; k88 = "s_Text_Color_Camp_1_" (truncated)
+.line	81	loadbool      r5     0     0
+.line	81	call          r2     4     1
+.line	82	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	82	move          r3    r1
+.line	82	loadk         r4   k89 ; k89 = "s_Text_Color_Camp_2"
+.line	82	loadbool      r5     0     0
+.line	82	call          r2     4     1
+.line	83	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	83	move          r3    r1
+.line	83	loadk         r4   k90 ; k90 = "s_Text_Color_Camp_Al" (truncated)
+.line	83	loadbool      r5     0     0
+.line	83	call          r2     4     1
+.line	84	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	84	move          r3    r1
+.line	84	loadk         r4   k91 ; k91 = "s_Text_Color_Camp_En" (truncated)
+.line	84	loadbool      r5     0     0
+.line	84	call          r2     4     1
+.line	85	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	85	move          r3    r1
+.line	85	loadk         r4   k92 ; k92 = "s_Text_Color_Can_Aff" (truncated)
+.line	85	loadbool      r5     0     0
+.line	85	call          r2     4     1
+.line	86	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	86	move          r3    r1
+.line	86	loadk         r4   k93 ; k93 = "s_Text_Color_Can_Not" (truncated)
+.line	86	loadbool      r5     0     0
+.line	86	call          r2     4     1
+.line	87	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	87	move          r3    r1
+.line	87	loadk         r4   k94 ; k94 = "s_Text_Color_CommonG" (truncated)
+.line	87	loadbool      r5     0     0
+.line	87	call          r2     4     1
+.line	88	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	88	move          r3    r1
+.line	88	loadk         r4   k95 ; k95 = "s_Text_Color_Disable"
+.line	88	loadbool      r5     0     0
+.line	88	call          r2     4     1
+.line	89	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	89	move          r3    r1
+.line	89	loadk         r4   k96 ; k96 = "s_Text_Color_Hero_Na" (truncated)
+.line	89	loadbool      r5     0     0
+.line	89	call          r2     4     1
+.line	90	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	90	move          r3    r1
+.line	90	loadk         r4   k97 ; k97 = "s_Text_Color_Hero_Na" (truncated)
+.line	90	loadbool      r5     0     0
+.line	90	call          r2     4     1
+.line	91	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	91	move          r3    r1
+.line	91	loadk         r4   k98 ; k98 = "s_Text_Color_ListEle" (truncated)
+.line	91	loadbool      r5     0     0
+.line	91	call          r2     4     1
+.line	92	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	92	move          r3    r1
+.line	92	loadk         r4   k99 ; k99 = "s_Text_Color_ListEle" (truncated)
+.line	92	loadbool      r5     0     0
+.line	92	call          r2     4     1
+.line	93	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	93	move          r3    r1
+.line	93	loadk         r4  k100 ; k100 = "s_Text_Color_Not_Ran" (truncated)
+.line	93	loadbool      r5     0     0
+.line	93	call          r2     4     1
+.line	94	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	94	move          r3    r1
+.line	94	loadk         r4  k101 ; k101 = "s_Text_Color_Plenty_" (truncated)
+.line	94	loadbool      r5     0     0
+.line	94	call          r2     4     1
+.line	95	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	95	move          r3    r1
+.line	95	loadk         r4  k102 ; k102 = "s_Text_Color_Rank_On" (truncated)
+.line	95	loadbool      r5     0     0
+.line	95	call          r2     4     1
+.line	96	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	96	move          r3    r1
+.line	96	loadk         r4  k103 ; k103 = "s_Text_Color_Self"
+.line	96	loadbool      r5     0     0
+.line	96	call          r2     4     1
+.line	97	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	97	move          r3    r1
+.line	97	loadk         r4  k104 ; k104 = "s_Text_Color_Vip_Cha" (truncated)
+.line	97	loadbool      r5     0     0
+.line	97	call          r2     4     1
+.line	98	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	98	move          r3    r1
+.line	98	loadk         r4  k105 ; k105 = "s_Text_Color_Vip_Cha" (truncated)
+.line	98	loadbool      r5     0     0
+.line	98	call          r2     4     1
+.line	99	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	99	move          r3    r1
+.line	99	loadk         r4  k106 ; k106 = "s_Text_Color_White"
+.line	99	loadbool      r5     0     0
+.line	99	call          r2     4     1
+.line	100	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	100	move          r3    r1
+.line	100	loadk         r4  k107 ; k107 = "s_Text_Legend_Down_C" (truncated)
+.line	100	loadbool      r5     0     0
+.line	100	call          r2     4     1
+.line	101	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	101	move          r3    r1
+.line	101	loadk         r4  k108 ; k108 = "s_Text_Legend_Up_Col" (truncated)
+.line	101	loadbool      r5     0     0
+.line	101	call          r2     4     1
+.line	102	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	102	move          r3    r1
+.line	102	loadk         r4  k109 ; k109 = "s_Text_Max_Total_Dam" (truncated)
+.line	102	loadbool      r5     0     0
+.line	102	call          r2     4     1
+.line	103	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	103	move          r3    r1
+.line	103	loadk         r4  k110 ; k110 = "selfCampLevelColor"
+.line	103	loadbool      r5     0     0
+.line	103	call          r2     4     1
+.line	104	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	104	move          r3    r1
+.line	104	loadk         r4  k111 ; k111 = "selfCampScoreColor"
+.line	104	loadbool      r5     0     0
+.line	104	call          r2     4     1
+.line	105	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	105	move          r3    r1
+.line	105	loadk         r4  k112 ; k112 = "selfCampTextColor"
+.line	105	loadbool      r5     0     0
+.line	105	call          r2     4     1
+.line	106	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	106	move          r3    r1
+.line	106	loadk         r4  k113 ; k113 = "selfNameColor"
+.line	106	loadbool      r5     0     0
+.line	106	call          r2     4     1
+.line	107	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	107	move          r3    r1
+.line	107	loadk         r4  k114 ; k114 = "c_formBaseHeight"
+.line	107	loadbool      r5     0     0
+.line	107	call          r2     4     1
+.line	108	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	108	move          r3    r1
+.line	108	loadk         r4  k115 ; k115 = "c_formBaseWidth"
+.line	108	loadbool      r5     0     0
+.line	108	call          r2     4     1
+.line	109	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	109	move          r3    r1
+.line	109	loadk         r4  k116 ; k116 = "c_UIBottomBg"
+.line	109	loadbool      r5     0     0
+.line	109	call          r2     4     1
+.line	110	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	110	move          r3    r1
+.line	110	loadk         r4  k117 ; k117 = "c_defaultLayer"
+.line	110	loadbool      r5     0     0
+.line	110	call          r2     4     1
+.line	111	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	111	move          r3    r1
+.line	111	loadk         r4  k118 ; k118 = "c_uiLayer"
+.line	111	loadbool      r5     0     0
+.line	111	call          r2     4     1
+.line	112	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	112	move          r3    r1
+.line	112	loadk         r4  k119 ; k119 = "c_hideLayer"
+.line	112	loadbool      r5     0     0
+.line	112	call          r2     4     1
+.line	113	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	113	move          r3    r1
+.line	113	loadk         r4  k120 ; k120 = "s_vector3_One"
+.line	113	loadbool      r5     0     0
+.line	113	call          r2     4     1
+.line	114	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	114	move          r3    r1
+.line	114	loadk         r4  k121 ; k121 = "s_vector3_EightFive"
+.line	114	loadbool      r5     0     0
+.line	114	call          r2     4     1
+.line	115	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	115	move          r3    r1
+.line	115	loadk         r4  k122 ; k122 = "s_Animation3D_Dir"
+.line	115	loadbool      r5     0     0
+.line	115	call          r2     4     1
+.line	116	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	116	move          r3    r1
+.line	116	loadk         r4  k123 ; k123 = "s_AutoAtlasMaskSprit" (truncated)
+.line	116	loadbool      r5     0     0
+.line	116	call          r2     4     1
+.line	117	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	117	move          r3    r1
+.line	117	loadk         r4  k124 ; k124 = "s_AutoAtlasSprite3D_" (truncated)
+.line	117	loadbool      r5     0     0
+.line	117	call          r2     4     1
+.line	118	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	118	move          r3    r1
+.line	118	loadk         r4  k125 ; k125 = "s_AutoAtlasSprite3D_" (truncated)
+.line	118	loadbool      r5     0     0
+.line	118	call          r2     4     1
+.line	119	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	119	move          r3    r1
+.line	119	loadk         r4  k126 ; k126 = "s_AutoAtlasSprite3D_" (truncated)
+.line	119	loadbool      r5     0     0
+.line	119	call          r2     4     1
+.line	120	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	120	move          r3    r1
+.line	120	loadk         r4  k127 ; k127 = "s_AutoAtlasSprite3D_" (truncated)
+.line	120	loadbool      r5     0     0
+.line	120	call          r2     4     1
+.line	121	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	121	move          r3    r1
+.line	121	loadk         r4  k128 ; k128 = L"s_AutoAtlasSpriteUGU" (truncated)
+.line	121	loadbool      r5     0     0
+.line	121	call          r2     4     1
+.line	122	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	122	move          r3    r1
+.line	122	loadk         r4  k129 ; k129 = "s_AutoAtlasSpriteUGU" (truncated)
+.line	122	loadbool      r5     0     0
+.line	122	call          r2     4     1
+.line	123	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	123	move          r3    r1
+.line	123	loadk         r4  k130 ; k130 = "s_AutoAtlasSpriteUGU" (truncated)
+.line	123	loadbool      r5     0     0
+.line	123	call          r2     4     1
+.line	124	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	124	move          r3    r1
+.line	124	loadk         r4  k131 ; k131 = "s_Dance_Dir"
+.line	124	loadbool      r5     0     0
+.line	124	call          r2     4     1
+.line	125	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	125	move          r3    r1
+.line	125	loadk         r4  k132 ; k132 = "s_Emoji_Dir"
+.line	125	loadbool      r5     0     0
+.line	125	call          r2     4     1
+.line	126	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	126	move          r3    r1
+.line	126	loadk         r4  k133 ; k133 = "s_Form_Activity_Dir"
+.line	126	loadbool      r5     0     0
+.line	126	call          r2     4     1
+.line	127	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	127	move          r3    r1
+.line	127	loadk         r4  k134 ; k134 = "s_Form_Battle_Dir"
+.line	127	loadbool      r5     0     0
+.line	127	call          r2     4     1
+.line	128	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	128	move          r3    r1
+.line	128	loadk         r4  k135 ; k135 = "s_Form_Battle_Guide_" (truncated)
+.line	128	loadbool      r5     0     0
+.line	128	call          r2     4     1
+.line	129	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	129	move          r3    r1
+.line	129	loadk         r4  k136 ; k136 = "s_Form_Common_Dir"
+.line	129	loadbool      r5     0     0
+.line	129	call          r2     4     1
+.line	130	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	130	move          r3    r1
+.line	130	loadk         r4  k137 ; k137 = "s_Form_System_Dir"
+.line	130	loadbool      r5     0     0
+.line	130	call          r2     4     1
+.line	131	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	131	move          r3    r1
+.line	131	loadk         r4  k138 ; k138 = "s_IDIP_Form_Dir"
+.line	131	loadbool      r5     0     0
+.line	131	call          r2     4     1
+.line	132	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	132	move          r3    r1
+.line	132	loadk         r4  k139 ; k139 = "s_Particle_Dir"
+.line	132	loadbool      r5     0     0
+.line	132	call          r2     4     1
+.line	133	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	133	move          r3    r1
+.line	133	loadk         r4  k140 ; k140 = "s_Player_Head_FX_Fra" (truncated)
+.line	133	loadbool      r5     0     0
+.line	133	call          r2     4     1
+.line	134	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	134	move          r3    r1
+.line	134	loadk         r4  k141 ; k141 = "s_Player_Head_Frame_" (truncated)
+.line	134	loadbool      r5     0     0
+.line	134	call          r2     4     1
+.line	135	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	135	move          r3    r1
+.line	135	loadk         r4  k142 ; k142 = "s_Player_Head_Icon_D" (truncated)
+.line	135	loadbool      r5     0     0
+.line	135	call          r2     4     1
+.line	136	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	136	move          r3    r1
+.line	136	loadk         r4  k143 ; k143 = "s_Player_Head_Icon_F" (truncated)
+.line	136	loadbool      r5     0     0
+.line	136	call          r2     4     1
+.line	137	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	137	move          r3    r1
+.line	137	loadk         r4  k144 ; k144 = "s_Player_Head_Pendan" (truncated)
+.line	137	loadbool      r5     0     0
+.line	137	call          r2     4     1
+.line	138	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	138	move          r3    r1
+.line	138	loadk         r4  k145 ; k145 = "s_Skin_Bg_Dir"
+.line	138	loadbool      r5     0     0
+.line	138	call          r2     4     1
+.line	139	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	139	move          r3    r1
+.line	139	loadk         r4  k146 ; k146 = "s_Skin_Table_Dir"
+.line	139	loadbool      r5     0     0
+.line	139	call          r2     4     1
+.line	140	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	140	move          r3    r1
+.line	140	loadk         r4  k147 ; k147 = "s_SoccerSettle_Bg_Pa" (truncated)
+.line	140	loadbool      r5     0     0
+.line	140	call          r2     4     1
+.line	141	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	141	move          r3    r1
+.line	141	loadk         r4  k148 ; k148 = "s_SoccerSettle_Form_" (truncated)
+.line	141	loadbool      r5     0     0
+.line	141	call          r2     4     1
+.line	142	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	142	move          r3    r1
+.line	142	loadk         r4  k149 ; k149 = "s_Sprite_Activity_Di" (truncated)
+.line	142	loadbool      r5     0     0
+.line	142	call          r2     4     1
+.line	143	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	143	move          r3    r1
+.line	143	loadk         r4  k150 ; k150 = "s_Sprite_AutoChessSy" (truncated)
+.line	143	loadbool      r5     0     0
+.line	143	call          r2     4     1
+.line	144	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	144	move          r3    r1
+.line	144	loadk         r4  k151 ; k151 = "s_Sprite_AutoChessSy" (truncated)
+.line	144	loadbool      r5     0     0
+.line	144	call          r2     4     1
+.line	145	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	145	move          r3    r1
+.line	145	loadk         r4  k152 ; k152 = "s_Sprite_AutoChess_D" (truncated)
+.line	145	loadbool      r5     0     0
+.line	145	call          r2     4     1
+.line	146	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	146	move          r3    r1
+.line	146	loadk         r4  k153 ; k153 = "s_Sprite_AutoChess_F" (truncated)
+.line	146	loadbool      r5     0     0
+.line	146	call          r2     4     1
+.line	147	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	147	move          r3    r1
+.line	147	loadk         r4  k154 ; k154 = "s_Sprite_AutoChess_F" (truncated)
+.line	147	loadbool      r5     0     0
+.line	147	call          r2     4     1
+.line	148	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	148	move          r3    r1
+.line	148	loadk         r4  k155 ; k155 = "s_Sprite_AutoChess_S" (truncated)
+.line	148	loadbool      r5     0     0
+.line	148	call          r2     4     1
+.line	149	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	149	move          r3    r1
+.line	149	loadk         r4  k156 ; k156 = "s_Sprite_Battle_5v5_" (truncated)
+.line	149	loadbool      r5     0     0
+.line	149	call          r2     4     1
+.line	150	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	150	move          r3    r1
+.line	150	loadk         r4  k157 ; k157 = "s_Sprite_Battle_Dir"
+.line	150	loadbool      r5     0     0
+.line	150	call          r2     4     1
+.line	151	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	151	move          r3    r1
+.line	151	loadk         r4  k158 ; k158 = "s_Sprite_Battle_Hook" (truncated)
+.line	151	loadbool      r5     0     0
+.line	151	call          r2     4     1
+.line	152	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	152	move          r3    r1
+.line	152	loadk         r4  k159 ; k159 = "s_Sprite_Battle_Plen" (truncated)
+.line	152	loadbool      r5     0     0
+.line	152	call          r2     4     1
+.line	153	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	153	move          r3    r1
+.line	153	loadk         r4  k160 ; k160 = "s_Sprite_Battle_Shar" (truncated)
+.line	153	loadbool      r5     0     0
+.line	153	call          r2     4     1
+.line	154	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	154	move          r3    r1
+.line	154	loadk         r4  k161 ; k161 = "s_Sprite_Battle_Wifi" (truncated)
+.line	154	loadbool      r5     0     0
+.line	154	call          r2     4     1
+.line	155	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	155	move          r3    r1
+.line	155	loadk         r4  k162 ; k162 = "s_Sprite_Common_Dir"
+.line	155	loadbool      r5     0     0
+.line	155	call          r2     4     1
+.line	156	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	156	move          r3    r1
+.line	156	loadk         r4  k163 ; k163 = "s_Sprite_Dynamic_Add" (truncated)
+.line	156	loadbool      r5     0     0
+.line	156	call          r2     4     1
+.line	157	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	157	move          r3    r1
+.line	157	loadk         r4  k164 ; k164 = "s_Sprite_Dynamic_Adv" (truncated)
+.line	157	loadbool      r5     0     0
+.line	157	call          r2     4     1
+.line	158	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	158	move          r3    r1
+.line	158	loadk         r4  k165 ; k165 = "s_Sprite_Dynamic_Bus" (truncated)
+.line	158	loadbool      r5     0     0
+.line	158	call          r2     4     1
+.line	159	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	159	move          r3    r1
+.line	159	loadk         r4  k166 ; k166 = "s_Sprite_Dynamic_Bus" (truncated)
+.line	159	loadbool      r5     0     0
+.line	159	call          r2     4     1
+.line	160	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	160	move          r3    r1
+.line	160	loadk         r4  k167 ; k167 = "s_Sprite_Dynamic_Bus" (truncated)
+.line	160	loadbool      r5     0     0
+.line	160	call          r2     4     1
+.line	161	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	161	move          r3    r1
+.line	161	loadk         r4  k168 ; k168 = "s_Sprite_Dynamic_Bus" (truncated)
+.line	161	loadbool      r5     0     0
+.line	161	call          r2     4     1
+.line	162	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	162	move          r3    r1
+.line	162	loadk         r4  k169 ; k169 = "s_Sprite_Dynamic_Bus" (truncated)
+.line	162	loadbool      r5     0     0
+.line	162	call          r2     4     1
+.line	163	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	163	move          r3    r1
+.line	163	loadk         r4  k170 ; k170 = "s_Sprite_Dynamic_Com" (truncated)
+.line	163	loadbool      r5     0     0
+.line	163	call          r2     4     1
+.line	164	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	164	move          r3    r1
+.line	164	loadk         r4  k171 ; k171 = "s_Sprite_Dynamic_Com" (truncated)
+.line	164	loadbool      r5     0     0
+.line	164	call          r2     4     1
+.line	165	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	165	move          r3    r1
+.line	165	loadk         r4  k172 ; k172 = "s_Sprite_Dynamic_Com" (truncated)
+.line	165	loadbool      r5     0     0
+.line	165	call          r2     4     1
+.line	166	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	166	move          r3    r1
+.line	166	loadk         r4  k173 ; k173 = "s_Sprite_Dynamic_Dia" (truncated)
+.line	166	loadbool      r5     0     0
+.line	166	call          r2     4     1
+.line	167	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	167	move          r3    r1
+.line	167	loadk         r4  k174 ; k174 = "s_Sprite_Dynamic_Dia" (truncated)
+.line	167	loadbool      r5     0     0
+.line	167	call          r2     4     1
+.line	168	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	168	move          r3    r1
+.line	168	loadk         r4  k175 ; k175 = "s_Sprite_Dynamic_Dia" (truncated)
+.line	168	loadbool      r5     0     0
+.line	168	call          r2     4     1
+.line	169	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	169	move          r3    r1
+.line	169	loadk         r4  k176 ; k176 = "s_Sprite_Dynamic_Dir"
+.line	169	loadbool      r5     0     0
+.line	169	call          r2     4     1
+.line	170	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	170	move          r3    r1
+.line	170	loadk         r4  k177 ; k177 = "s_Sprite_Dynamic_Fuc" (truncated)
+.line	170	loadbool      r5     0     0
+.line	170	call          r2     4     1
+.line	171	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	171	move          r3    r1
+.line	171	loadk         r4  k178 ; k178 = "s_Sprite_Dynamic_Gui" (truncated)
+.line	171	loadbool      r5     0     0
+.line	171	call          r2     4     1
+.line	172	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	172	move          r3    r1
+.line	172	loadk         r4  k179 ; k179 = "s_Sprite_Dynamic_Gui" (truncated)
+.line	172	loadbool      r5     0     0
+.line	172	call          r2     4     1
+.line	173	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	173	move          r3    r1
+.line	173	loadk         r4  k180 ; k180 = "s_Sprite_Dynamic_Her" (truncated)
+.line	173	loadbool      r5     0     0
+.line	173	call          r2     4     1
+.line	174	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	174	move          r3    r1
+.line	174	loadk         r4  k181 ; k181 = "s_Sprite_Dynamic_Hol" (truncated)
+.line	174	loadbool      r5     0     0
+.line	174	call          r2     4     1
+.line	175	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	175	move          r3    r1
+.line	175	loadk         r4  k182 ; k182 = "s_Sprite_Dynamic_Ico" (truncated)
+.line	175	loadbool      r5     0     0
+.line	175	call          r2     4     1
+.line	176	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	176	move          r3    r1
+.line	176	loadk         r4  k183 ; k183 = "s_Sprite_Dynamic_Lad" (truncated)
+.line	176	loadbool      r5     0     0
+.line	176	call          r2     4     1
+.line	177	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	177	move          r3    r1
+.line	177	loadk         r4  k184 ; k184 = "s_Sprite_Dynamic_Map" (truncated)
+.line	177	loadbool      r5     0     0
+.line	177	call          r2     4     1
+.line	178	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	178	move          r3    r1
+.line	178	loadk         r4  k185 ; k185 = "s_Sprite_Dynamic_MoW" (truncated)
+.line	178	loadbool      r5     0     0
+.line	178	call          r2     4     1
+.line	179	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	179	move          r3    r1
+.line	179	loadk         r4  k186 ; k186 = "s_Sprite_Dynamic_Mot" (truncated)
+.line	179	loadbool      r5     0     0
+.line	179	call          r2     4     1
+.line	180	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	180	move          r3    r1
+.line	180	loadk         r4  k187 ; k187 = "s_Sprite_Dynamic_PvP" (truncated)
+.line	180	loadbool      r5     0     0
+.line	180	call          r2     4     1
+.line	181	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	181	move          r3    r1
+.line	181	loadk         r4  k188 ; k188 = "s_Sprite_Dynamic_Pvp" (truncated)
+.line	181	loadbool      r5     0     0
+.line	181	call          r2     4     1
+.line	182	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	182	move          r3    r1
+.line	182	loadk         r4  k189 ; k189 = "s_Sprite_Dynamic_Pvp" (truncated)
+.line	182	loadbool      r5     0     0
+.line	182	call          r2     4     1
+.line	183	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	183	move          r3    r1
+.line	183	loadk         r4  k190 ; k190 = "s_Sprite_Dynamic_Qua" (truncated)
+.line	183	loadbool      r5     0     0
+.line	183	call          r2     4     1
+.line	184	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	184	move          r3    r1
+.line	184	loadk         r4  k191 ; k191 = L"s_Sprite_Dynamic_Set" (truncated)
+.line	184	loadbool      r5     0     0
+.line	184	call          r2     4     1
+.line	185	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	185	move          r3    r1
+.line	185	loadk         r4  k192 ; k192 = "s_Sprite_Dynamic_Ski" (truncated)
+.line	185	loadbool      r5     0     0
+.line	185	call          r2     4     1
+.line	186	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	186	move          r3    r1
+.line	186	loadk         r4  k193 ; k193 = "s_Sprite_Dynamic_Ski" (truncated)
+.line	186	loadbool      r5     0     0
+.line	186	call          r2     4     1
+.line	187	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	187	move          r3    r1
+.line	187	loadk         r4  k194 ; k194 = "s_Sprite_Dynamic_Ski" (truncated)
+.line	187	loadbool      r5     0     0
+.line	187	call          r2     4     1
+.line	188	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	188	move          r3    r1
+.line	188	loadk         r4  k195 ; k195 = "s_Sprite_Dynamic_Ski" (truncated)
+.line	188	loadbool      r5     0     0
+.line	188	call          r2     4     1
+.line	189	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	189	move          r3    r1
+.line	189	loadk         r4  k196 ; k196 = "s_Sprite_Dynamic_Ski" (truncated)
+.line	189	loadbool      r5     0     0
+.line	189	call          r2     4     1
+.line	190	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	190	move          r3    r1
+.line	190	loadk         r4  k197 ; k197 = "s_Sprite_Dynamic_Ski" (truncated)
+.line	190	loadbool      r5     0     0
+.line	190	call          r2     4     1
+.line	191	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	191	move          r3    r1
+.line	191	loadk         r4  k198 ; k198 = "s_Sprite_Dynamic_Ski" (truncated)
+.line	191	loadbool      r5     0     0
+.line	191	call          r2     4     1
+.line	192	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	192	move          r3    r1
+.line	192	loadk         r4  k199 ; k199 = "s_Sprite_Dynamic_Ski" (truncated)
+.line	192	loadbool      r5     0     0
+.line	192	call          r2     4     1
+.line	193	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	193	move          r3    r1
+.line	193	loadk         r4  k200 ; k200 = "s_Sprite_Dynamic_Ski" (truncated)
+.line	193	loadbool      r5     0     0
+.line	193	call          r2     4     1
+.line	194	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	194	move          r3    r1
+.line	194	loadk         r4  k201 ; k201 = "s_Sprite_Dynamic_Ski" (truncated)
+.line	194	loadbool      r5     0     0
+.line	194	call          r2     4     1
+.line	195	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	195	move          r3    r1
+.line	195	loadk         r4  k202 ; k202 = L"s_Sprite_Dynamic_Soc" (truncated)
+.line	195	loadbool      r5     0     0
+.line	195	call          r2     4     1
+.line	196	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	196	move          r3    r1
+.line	196	loadk         r4  k203 ; k203 = "s_Sprite_Dynamic_Tal" (truncated)
+.line	196	loadbool      r5     0     0
+.line	196	call          r2     4     1
+.line	197	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	197	move          r3    r1
+.line	197	loadk         r4  k204 ; k204 = "s_Sprite_Dynamic_Tas" (truncated)
+.line	197	loadbool      r5     0     0
+.line	197	call          r2     4     1
+.line	198	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	198	move          r3    r1
+.line	198	loadk         r4  k205 ; k205 = "s_Sprite_Dynamic_Uni" (truncated)
+.line	198	loadbool      r5     0     0
+.line	198	call          r2     4     1
+.line	199	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	199	move          r3    r1
+.line	199	loadk         r4  k206 ; k206 = "s_Sprite_Dynamic_VPH" (truncated)
+.line	199	loadbool      r5     0     0
+.line	199	call          r2     4     1
+.line	200	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	200	move          r3    r1
+.line	200	loadk         r4  k207 ; k207 = "s_Sprite_Dynamic_Wai" (truncated)
+.line	200	loadbool      r5     0     0
+.line	200	call          r2     4     1
+.line	201	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	201	move          r3    r1
+.line	201	loadk         r4  k208 ; k208 = "s_Sprite_Legend_Arro" (truncated)
+.line	201	loadbool      r5     0     0
+.line	201	call          r2     4     1
+.line	202	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	202	move          r3    r1
+.line	202	loadk         r4  k209 ; k209 = "s_Sprite_Legend_Arro" (truncated)
+.line	202	loadbool      r5     0     0
+.line	202	call          r2     4     1
+.line	203	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	203	move          r3    r1
+.line	203	loadk         r4  k210 ; k210 = "s_Sprite_System_Batt" (truncated)
+.line	203	loadbool      r5     0     0
+.line	203	call          r2     4     1
+.line	204	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	204	move          r3    r1
+.line	204	loadk         r4  k211 ; k211 = "s_Sprite_System_Burn" (truncated)
+.line	204	loadbool      r5     0     0
+.line	204	call          r2     4     1
+.line	205	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	205	move          r3    r1
+.line	205	loadk         r4  k212 ; k212 = "s_Sprite_System_Dir"
+.line	205	loadbool      r5     0     0
+.line	205	call          r2     4     1
+.line	206	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	206	move          r3    r1
+.line	206	loadk         r4  k213 ; k213 = "s_Sprite_System_Equi" (truncated)
+.line	206	loadbool      r5     0     0
+.line	206	call          r2     4     1
+.line	207	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	207	move          r3    r1
+.line	207	loadk         r4  k214 ; k214 = "s_Sprite_System_Expe" (truncated)
+.line	207	loadbool      r5     0     0
+.line	207	call          r2     4     1
+.line	208	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	208	move          r3    r1
+.line	208	loadk         r4  k215 ; k215 = "s_Sprite_System_Five" (truncated)
+.line	208	loadbool      r5     0     0
+.line	208	call          r2     4     1
+.line	209	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	209	move          r3    r1
+.line	209	loadk         r4  k216 ; k216 = "s_Sprite_System_Guid" (truncated)
+.line	209	loadbool      r5     0     0
+.line	209	call          r2     4     1
+.line	210	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	210	move          r3    r1
+.line	210	loadk         r4  k217 ; k217 = "s_Sprite_System_Guil" (truncated)
+.line	210	loadbool      r5     0     0
+.line	210	call          r2     4     1
+.line	211	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	211	move          r3    r1
+.line	211	loadk         r4  k218 ; k218 = "s_Sprite_System_Hero" (truncated)
+.line	211	loadbool      r5     0     0
+.line	211	call          r2     4     1
+.line	212	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	212	move          r3    r1
+.line	212	loadk         r4  k219 ; k219 = "s_Sprite_System_Hono" (truncated)
+.line	212	loadbool      r5     0     0
+.line	212	call          r2     4     1
+.line	213	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	213	move          r3    r1
+.line	213	loadk         r4  k220 ; k220 = "s_Sprite_System_Ladd" (truncated)
+.line	213	loadbool      r5     0     0
+.line	213	call          r2     4     1
+.line	214	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	214	move          r3    r1
+.line	214	loadk         r4  k221 ; k221 = "s_Sprite_System_Lege" (truncated)
+.line	214	loadbool      r5     0     0
+.line	214	call          r2     4     1
+.line	215	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	215	move          r3    r1
+.line	215	loadk         r4  k222 ; k222 = "s_Sprite_System_Lobb" (truncated)
+.line	215	loadbool      r5     0     0
+.line	215	call          r2     4     1
+.line	216	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	216	move          r3    r1
+.line	216	loadk         r4  k223 ; k223 = "s_Sprite_System_Mall" (truncated)
+.line	216	loadbool      r5     0     0
+.line	216	call          r2     4     1
+.line	217	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	217	move          r3    r1
+.line	217	loadk         r4  k224 ; k224 = "s_Sprite_System_Newb" (truncated)
+.line	217	loadbool      r5     0     0
+.line	217	call          r2     4     1
+.line	218	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	218	move          r3    r1
+.line	218	loadk         r4  k225 ; k225 = "s_Sprite_System_Prof" (truncated)
+.line	218	loadbool      r5     0     0
+.line	218	call          r2     4     1
+.line	219	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	219	move          r3    r1
+.line	219	loadk         r4  k226 ; k226 = "s_Sprite_System_Prof" (truncated)
+.line	219	loadbool      r5     0     0
+.line	219	call          r2     4     1
+.line	220	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	220	move          r3    r1
+.line	220	loadk         r4  k227 ; k227 = "s_Sprite_System_Purc" (truncated)
+.line	220	loadbool      r5     0     0
+.line	220	call          r2     4     1
+.line	221	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	221	move          r3    r1
+.line	221	loadk         r4  k228 ; k228 = "s_Sprite_System_Pvp_" (truncated)
+.line	221	loadbool      r5     0     0
+.line	221	call          r2     4     1
+.line	222	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	222	move          r3    r1
+.line	222	loadk         r4  k229 ; k229 = "s_Sprite_System_Pvp_" (truncated)
+.line	222	loadbool      r5     0     0
+.line	222	call          r2     4     1
+.line	223	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	223	move          r3    r1
+.line	223	loadk         r4  k230 ; k230 = "s_Sprite_System_Pvp_" (truncated)
+.line	223	loadbool      r5     0     0
+.line	223	call          r2     4     1
+.line	224	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	224	move          r3    r1
+.line	224	loadk         r4  k231 ; k231 = "s_Sprite_System_Qual" (truncated)
+.line	224	loadbool      r5     0     0
+.line	224	call          r2     4     1
+.line	225	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	225	move          r3    r1
+.line	225	loadk         r4  k232 ; k232 = "s_Sprite_System_Shar" (truncated)
+.line	225	loadbool      r5     0     0
+.line	225	call          r2     4     1
+.line	226	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	226	move          r3    r1
+.line	226	loadk         r4  k233 ; k233 = "s_Sprite_System_Socc" (truncated)
+.line	226	loadbool      r5     0     0
+.line	226	call          r2     4     1
+.line	227	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	227	move          r3    r1
+.line	227	loadk         r4  k234 ; k234 = "s_Sprite_System_Team" (truncated)
+.line	227	loadbool      r5     0     0
+.line	227	call          r2     4     1
+.line	228	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	228	move          r3    r1
+.line	228	loadk         r4  k235 ; k235 = "s_Sprite_System_Wifi" (truncated)
+.line	228	loadbool      r5     0     0
+.line	228	call          r2     4     1
+.line	229	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	229	move          r3    r1
+.line	229	loadk         r4  k236 ; k236 = "s_Sprite_System_Worl" (truncated)
+.line	229	loadbool      r5     0     0
+.line	229	call          r2     4     1
+.line	230	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	230	move          r3    r1
+.line	230	loadk         r4  k237 ; k237 = "s_UI_Effect_Dir"
+.line	230	loadbool      r5     0     0
+.line	230	call          r2     4     1
+.line	231	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	231	move          r3    r1
+.line	231	loadk         r4  k238 ; k238 = "s_UI_IPSDiff_Dir"
+.line	231	loadbool      r5     0     0
+.line	231	call          r2     4     1
+.line	232	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	232	move          r3    r1
+.line	232	loadk         r4  k239 ; k239 = "s_battleResultBgPath"
+.line	232	loadbool      r5     0     0
+.line	232	call          r2     4     1
+.line	233	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	233	move          r3    r1
+.line	233	loadk         r4  k240 ; k240 = "s_battleSignalPrefab" (truncated)
+.line	233	loadbool      r5     0     0
+.line	233	call          r2     4     1
+.line	234	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	234	move          r3    r1
+.line	234	loadk         r4  k241 ; k241 = "s_battleTextureLoadP" (truncated)
+.line	234	loadbool      r5     0     0
+.line	234	call          r2     4     1
+.line	235	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	235	move          r3    r1
+.line	235	loadk         r4  k242 ; k242 = "s_equipTextureLoadPa" (truncated)
+.line	235	loadbool      r5     0     0
+.line	235	call          r2     4     1
+.line	236	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	236	move          r3    r1
+.line	236	loadk         r4  k243 ; k243 = "s_heroDefaultSceneBg" (truncated)
+.line	236	loadbool      r5     0     0
+.line	236	call          r2     4     1
+.line	237	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	237	move          r3    r1
+.line	237	loadk         r4  k244 ; k244 = "s_logoPath"
+.line	237	loadbool      r5     0     0
+.line	237	call          r2     4     1
+.line	238	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	238	move          r3    r1
+.line	238	loadk         r4  k245 ; k245 = "s_lotterySceneBgPath"
+.line	238	loadbool      r5     0     0
+.line	238	call          r2     4     1
+.line	239	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	239	move          r3    r1
+.line	239	loadk         r4  k246 ; k246 = "s_recommendHeroInfoB" (truncated)
+.line	239	loadbool      r5     0     0
+.line	239	call          r2     4     1
+.line	240	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	240	move          r3    r1
+.line	240	loadk         r4  k247 ; k247 = "s_summonerSkillTextu" (truncated)
+.line	240	loadbool      r5     0     0
+.line	240	call          r2     4     1
+.line	241	gettabup      r2    u0    k0 ; k0 = "rawset"
+.line	241	move          r3    r1
+.line	241	loadk         r4  k248 ; k248 = "s_templateRedPointDi" (truncated)
+.line	241	loadbool      r5     0     0
+.line	241	call          r2     4     1
+.line	241	return        r0     1
+
+.function	main/f0
+
+.source	null
+.linedefined	15
+.lastlinedefined	15
+.numparams	0
+.is_vararg	0
+.maxstacksize	2
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"print_err"
+.constant	k1	"blacklisted"
+
+.line	15	gettabup      r0    u0    k0 ; k0 = "print_err"
+.line	15	loadk         r1    k1 ; k1 = "blacklisted"
+.line	15	call          r0     2     1
+.line	15	return        r0     1
+

@@ -1,0 +1,243 @@
+# HeroSkin_4 · VM 17 · tên vai trò tổng hợp: PercentEncodeNonAsciiUrl
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00017
+
+L00000:
+    StackSpace     locals=7 stack=4
+L00001:
+    Ldarg          0
+L00002:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00003:
+    Ldc_I4         0
+L00004:
+    Ceq            0
+L00005:
+    Stloc          6
+L00006:
+    Ldloc          6
+L00007:
+    Brtrue         L00011
+L00008:
+    Ldarg          0
+L00009:
+    Stloc          5
+L00010:
+    Br             L00116
+L00011:
+    Ldc_I4         0
+L00012:
+    Stloc          0
+L00013:
+    Ldc_I4         0
+L00014:
+    Stloc          1
+L00015:
+    Br             L00033
+L00016:
+    Ldarg          0
+L00017:
+    Ldloc          1
+L00018:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00019:
+    Ldc_I4         127
+L00020:
+    Cgt            0
+L00021:
+    Ldc_I4         0
+L00022:
+    Ceq            0
+L00023:
+    Stloc          6
+L00024:
+    Ldloc          6
+L00025:
+    Brtrue         L00029
+L00026:
+    Ldc_I4         1
+L00027:
+    Stloc          0
+L00028:
+    Br             L00040
+L00029:
+    Ldloc          1
+L00030:
+    Ldc_I4         1
+L00031:
+    Add            0
+L00032:
+    Stloc          1
+L00033:
+    Ldloc          1
+L00034:
+    Ldarg          0
+L00035:
+    CallExtern     E0010 argc=1  # System.Int32 System.String::get_Length()
+L00036:
+    Clt            0
+L00037:
+    Stloc          6
+L00038:
+    Ldloc          6
+L00039:
+    Brtrue         L00016
+L00040:
+    Ldloc          0
+L00041:
+    Stloc          6
+L00042:
+    Ldloc          6
+L00043:
+    Brtrue         L00047
+L00044:
+    Ldarg          0
+L00045:
+    Stloc          5
+L00046:
+    Br             L00116
+L00047:
+    CallExtern     E0012 argc=0  # System.Text.Encoding System.Text.Encoding::get_UTF8()
+L00048:
+    Ldarg          0
+L00049:
+    CallExtern     E0024 argc=2  # System.Byte[] System.Text.Encoding::GetBytes(System.String)
+L00050:
+    Stloc          2
+L00051:
+    Ldloc          2
+L00052:
+    Ldlen          0
+L00053:
+    Conv_I4        0
+L00054:
+    Ldc_I4         2
+L00055:
+    Mul            0
+L00056:
+    Newobj         E0049 argc=1  # System.Void System.Text.StringBuilder::.ctor(System.Int32)
+L00057:
+    Stloc          3
+L00058:
+    Ldc_I4         0
+L00059:
+    Stloc          1
+L00060:
+    Br             L00104
+L00061:
+    Ldloc          2
+L00062:
+    Ldloc          1
+L00063:
+    Ldelem_U1      0
+L00064:
+    Stloc          4
+L00065:
+    Ldloc          4
+L00066:
+    Ldc_I4         128
+L00067:
+    Clt            0
+L00068:
+    Ldc_I4         0
+L00069:
+    Ceq            0
+L00070:
+    Stloc          6
+L00071:
+    Ldloc          6
+L00072:
+    Brtrue         L00078
+L00073:
+    Ldloc          3
+L00074:
+    Ldloc          4
+L00075:
+    CallExtern     E0050 argc=2  # System.Text.StringBuilder System.Text.StringBuilder::Append(System.Char)
+L00076:
+    Pop            0
+L00077:
+    Br             L00100
+L00078:
+    Ldloc          3
+L00079:
+    Ldc_I4         37
+L00080:
+    CallExtern     E0050 argc=2  # System.Text.StringBuilder System.Text.StringBuilder::Append(System.Char)
+L00081:
+    Pop            0
+L00082:
+    Ldloc          3
+L00083:
+    Ldstr          S00033  # "0123456789ABCDEF"
+L00084:
+    Ldloc          4
+L00085:
+    Ldc_I4         4
+L00086:
+    Shr            0
+L00087:
+    Ldc_I4         15
+L00088:
+    And            0
+L00089:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00090:
+    CallExtern     E0050 argc=2  # System.Text.StringBuilder System.Text.StringBuilder::Append(System.Char)
+L00091:
+    Pop            0
+L00092:
+    Ldloc          3
+L00093:
+    Ldstr          S00033  # "0123456789ABCDEF"
+L00094:
+    Ldloc          4
+L00095:
+    Ldc_I4         15
+L00096:
+    And            0
+L00097:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00098:
+    CallExtern     E0050 argc=2  # System.Text.StringBuilder System.Text.StringBuilder::Append(System.Char)
+L00099:
+    Pop            0
+L00100:
+    Ldloc          1
+L00101:
+    Ldc_I4         1
+L00102:
+    Add            0
+L00103:
+    Stloc          1
+L00104:
+    Ldloc          1
+L00105:
+    Ldloc          2
+L00106:
+    Ldlen          0
+L00107:
+    Conv_I4        0
+L00108:
+    Clt            0
+L00109:
+    Stloc          6
+L00110:
+    Ldloc          6
+L00111:
+    Brtrue         L00061
+L00112:
+    Ldloc          3
+L00113:
+    CallExtern     E0051 argc=1  # System.String System.Object::ToString()
+L00114:
+    Stloc          5
+L00115:
+    Br             L00116
+L00116:
+    Ldloc          5
+L00117:
+    Ret            1
+L00118:
+.end

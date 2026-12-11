@@ -1,0 +1,96 @@
+# HeroSkin_1 · VM 32 · tên vai trò tổng hợp: OnEnter
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.CLogicWaitEmailLogic::OnEnter()
+.function M00032
+
+L00000:
+    StackSpace     locals=2 stack=4
+L00001:
+    Ldc_I4         24851
+L00002:
+    CallExtern     E0004 argc=1  # System.Boolean bq.TsHotfixCommonHelper::CheckNeedHot(System.Int32)
+L00003:
+    Brfalse        L00013
+L00004:
+    Ldc_I4         24851
+L00005:
+    Ldloca         0
+L00006:
+    Ldloca         1
+L00007:
+    Ldarg          0
+L00008:
+    CallExtern     E0048 argc=4  # System.Boolean bq.TsHotfixCommonHelper::TryExecuteHotUpdateUnsafe(System.Int32, System.Boolean&, System.Object&, System.Object)
+L00009:
+    Brfalse        L00013
+L00010:
+    Ldloc          0
+L00011:
+    Brfalse        L00013
+L00012:
+    Ret            0
+L00013:
+    Ldarg          0
+L00014:
+    Ldarg          0
+L00015:
+    Ldfld          F0163  # System.Object Assets.Scripts.GameSystem.CBusinessLogicBaseInternal::m_startParam
+L00016:
+    Isinst         T0004  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00017:
+    Brtrue         L00020
+L00018:
+    Ldsfld         F0143  # System.String System.String::Empty
+L00019:
+    Br             L00023
+L00020:
+    Ldarg          0
+L00021:
+    Ldfld          F0163  # System.Object Assets.Scripts.GameSystem.CBusinessLogicBaseInternal::m_startParam
+L00022:
+    Castclass      T0004  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00023:
+    Stfld          F0164  # System.String Assets.Scripts.GameSystem.CLogicWaitEmailLogic::m_email
+L00024:
+    Ldarg          0
+L00025:
+    CallExtern     E0563 argc=1  # System.Void Assets.Scripts.GameSystem.CLogicWaitEmailLogic::InitViewData()
+L00026:
+    Ldsfld         F0165  # FEvent EventID::PLAYER_JOIN_TEAM
+L00027:
+    Ldarg          0
+L00028:
+    Ldftn          564
+L00029:
+    Newobj         E0198 argc=2  # System.Void System.Action::.ctor(System.Object, System.IntPtr)
+L00030:
+    CallExtern     E0565 argc=2  # System.Void FEventRegister::AddEventHandler(System.Action)
+L00031:
+    CallExtern     E0566 argc=0  # Assets.Scripts.UI.CUIEventManager Singleton`1<Assets.Scripts.UI.CUIEventManager>::GetInstance()
+L00032:
+    Ldc_I4         92661
+L00033:
+    Ldarg          0
+L00034:
+    Ldftn          567
+L00035:
+    Newobj         E0568 argc=2  # System.Void System.Action`1<Assets.Scripts.UI.CUIEvent>::.ctor(System.Object, System.IntPtr)
+L00036:
+    CallExtern     E0569 argc=3  # System.Void Assets.Scripts.UI.CUIEventManager::AddUIEventListener(Assets.Scripts.UI.enUIEventID, System.Action`1<Assets.Scripts.UI.CUIEvent>)
+L00037:
+    CallExtern     E0570 argc=0  # Assets.Scripts.UI.CUIEventManager Singleton`1<Assets.Scripts.UI.CUIEventManager>::GetInstance()
+L00038:
+    Ldc_I4         92662
+L00039:
+    Ldarg          0
+L00040:
+    Ldftn          571
+L00041:
+    Newobj         E0568 argc=2  # System.Void System.Action`1<Assets.Scripts.UI.CUIEvent>::.ctor(System.Object, System.IntPtr)
+L00042:
+    CallExtern     E0569 argc=3  # System.Void Assets.Scripts.UI.CUIEventManager::AddUIEventListener(Assets.Scripts.UI.enUIEventID, System.Action`1<Assets.Scripts.UI.CUIEvent>)
+L00043:
+    Ret            0
+L00044:
+.end

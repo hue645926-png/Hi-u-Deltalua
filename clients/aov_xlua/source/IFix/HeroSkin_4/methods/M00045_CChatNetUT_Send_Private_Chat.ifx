@@ -1,0 +1,36 @@
+# HeroSkin_4 · VM 45 · tên vai trò tổng hợp: CChatNetUT_Send_Private_Chat
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.CChatController::CChatNetUT_Send_Private_Chat(System.UInt64, System.UInt32, System.String)
+.function M00045
+
+L00000:
+    StackSpace     locals=1 stack=3
+L00001:
+    Ldarg          3
+L00002:
+    Call           M00038 argc=1  # HandleKeyCommand
+L00003:
+    Ldc_I4         0
+L00004:
+    Ceq            0
+L00005:
+    Stloc          0
+L00006:
+    Ldloc          0
+L00007:
+    Brtrue         L00009
+L00008:
+    Br             L00013
+L00009:
+    Ldarg          1
+L00010:
+    Ldarg          2
+L00011:
+    Ldarg          3
+L00012:
+    CallExtern     E0120 argc=3  # System.Void Assets.Scripts.GameSystem.CChatNetUT::Send_Private_Chat(System.UInt64, System.UInt32, System.String)
+L00013:
+    Ret            0
+L00014:
+.end

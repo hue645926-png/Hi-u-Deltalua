@@ -1,0 +1,6 @@
+03a21200 ldr      x8, [sp, #0x98]
+03a21204 ldr      w9, [sp, #0xac]
+03a21208 add      x19, x8, w9, sxtw #3
+03a2120c str      wzr, [sp, #0xac]
+03a21210 cbnz     x19, #0x3a20ba0
+03a21214 b        #0x3a2148c

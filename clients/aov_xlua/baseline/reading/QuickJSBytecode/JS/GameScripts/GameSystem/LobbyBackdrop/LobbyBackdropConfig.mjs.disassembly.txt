@@ -1,0 +1,232 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/LobbyBackdrop/LobbyBackdropConfig.mjs.qjbc
+; Size: 1131 bytes (1131 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Exports:
+;   export getLobbyBackdropConfig;
+
+
+  ; ===== Function #1: function getBackdropSystem =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=47  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=6
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] system               scope=1 next=-1 kind=0 const lexical 
+  ; ----- Bytecode (47 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var                  N    ; stack -0 +1
+  [0x0008] get_field                CLobbyBackdropSystem    ; stack -1 +1
+  [0x000D] get_field2               GetInstance    ; stack -1 +2
+  [0x0012] call_method              nargs=0    ; stack -2 +1
+  [0x0015] put_loc0                    ; stack -1 +0
+  [0x0016] get_loc_check            0    ; stack -0 +1
+  [0x0019] lnot                        ; stack -1 +1
+  [0x001A] if_false8                -> 0x002B    ; stack -1 +0
+  [0x001C] get_var                  Error    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] push_atom_value          [LobbyBackdrop] CLobbyBackdropSystem is not available    ; stack -0 +1
+  [0x0027] call_constructor         nargs=1    ; stack -2 +1
+  [0x002A] throw                       ; stack -1 +0
+  [0x002B] get_loc_check            0    ; stack -0 +1
+  [0x002E] return                      ; stack -1 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function copyVariant =====
+  ;   args=1  vars=0  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=179  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=8  pc2line_len=15
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] variant              scope=0 next=0 kind=0 
+  ; ----- Bytecode (179 bytes) -----
+  [0x0000] get_arg0                    ; stack -0 +1
+  [0x0001] lnot                        ; stack -1 +1
+  [0x0002] if_false8                -> 0x0013    ; stack -1 +0
+  [0x0004] get_var                  Error    ; stack -0 +1
+  [0x0009] dup                         ; stack -1 +2
+  [0x000A] push_atom_value          [LobbyBackdrop] Profile contains an empty variant    ; stack -0 +1
+  [0x000F] call_constructor         nargs=1    ; stack -2 +1
+  [0x0012] throw                       ; stack -1 +0
+  [0x0013] object                      ; stack -0 +1
+  [0x0014] get_arg0                    ; stack -0 +1
+  [0x0015] get_field                variantId    ; stack -1 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] is_undefined_or_null        ; stack -1 +1
+  [0x001C] if_false8                -> 0x0020    ; stack -1 +0
+  [0x001E] drop                        ; stack -1 +0
+  [0x001F] push_empty_string           ; stack -0 +1
+  [0x0020] define_field             variantId    ; stack -2 +1
+  [0x0025] get_arg0                    ; stack -0 +1
+  [0x0026] get_field                contentType    ; stack -1 +1
+  [0x002B] define_field             contentType    ; stack -2 +1
+  [0x0030] get_arg0                    ; stack -0 +1
+  [0x0031] get_field                lobbyPath    ; stack -1 +1
+  [0x0036] dup                         ; stack -1 +2
+  [0x0037] is_undefined_or_null        ; stack -1 +1
+  [0x0038] if_false8                -> 0x003C    ; stack -1 +0
+  [0x003A] drop                        ; stack -1 +0
+  [0x003B] push_empty_string           ; stack -0 +1
+  [0x003C] define_field             lobbyPath    ; stack -2 +1
+  [0x0041] get_arg0                    ; stack -0 +1
+  [0x0042] get_field                rankPath    ; stack -1 +1
+  [0x0047] dup                         ; stack -1 +2
+  [0x0048] is_undefined_or_null        ; stack -1 +1
+  [0x0049] if_false8                -> 0x004D    ; stack -1 +0
+  [0x004B] drop                        ; stack -1 +0
+  [0x004C] push_empty_string           ; stack -0 +1
+  [0x004D] define_field             rankPath    ; stack -2 +1
+  [0x0052] get_arg0                    ; stack -0 +1
+  [0x0053] get_field                supportsTransition    ; stack -1 +1
+  [0x0058] define_field             supportsTransition    ; stack -2 +1
+  [0x005D] get_arg0                    ; stack -0 +1
+  [0x005E] get_field                transitionId    ; stack -1 +1
+  [0x0063] dup                         ; stack -1 +2
+  [0x0064] is_undefined_or_null        ; stack -1 +1
+  [0x0065] if_false8                -> 0x0069    ; stack -1 +0
+  [0x0067] drop                        ; stack -1 +0
+  [0x0068] push_empty_string           ; stack -0 +1
+  [0x0069] define_field             transitionId    ; stack -2 +1
+  [0x006E] get_arg0                    ; stack -0 +1
+  [0x006F] get_field                timelineChannelId    ; stack -1 +1
+  [0x0074] dup                         ; stack -1 +2
+  [0x0075] is_undefined_or_null        ; stack -1 +1
+  [0x0076] if_false8                -> 0x007A    ; stack -1 +0
+  [0x0078] drop                        ; stack -1 +0
+  [0x0079] push_empty_string           ; stack -0 +1
+  [0x007A] define_field             timelineChannelId    ; stack -2 +1
+  [0x007F] get_arg0                    ; stack -0 +1
+  [0x0080] get_field                lobbySegmentId    ; stack -1 +1
+  [0x0085] dup                         ; stack -1 +2
+  [0x0086] is_undefined_or_null        ; stack -1 +1
+  [0x0087] if_false8                -> 0x008B    ; stack -1 +0
+  [0x0089] drop                        ; stack -1 +0
+  [0x008A] push_empty_string           ; stack -0 +1
+  [0x008B] define_field             lobbySegmentId    ; stack -2 +1
+  [0x0090] get_arg0                    ; stack -0 +1
+  [0x0091] get_field                rankSegmentId    ; stack -1 +1
+  [0x0096] dup                         ; stack -1 +2
+  [0x0097] is_undefined_or_null        ; stack -1 +1
+  [0x0098] if_false8                -> 0x009C    ; stack -1 +0
+  [0x009A] drop                        ; stack -1 +0
+  [0x009B] push_empty_string           ; stack -0 +1
+  [0x009C] define_field             rankSegmentId    ; stack -2 +1
+  [0x00A1] get_arg0                    ; stack -0 +1
+  [0x00A2] get_field                fallbackVariantId    ; stack -1 +1
+  [0x00A7] dup                         ; stack -1 +2
+  [0x00A8] is_undefined_or_null        ; stack -1 +1
+  [0x00A9] if_false8                -> 0x00AD    ; stack -1 +0
+  [0x00AB] drop                        ; stack -1 +0
+  [0x00AC] push_empty_string           ; stack -0 +1
+  [0x00AD] define_field             fallbackVariantId    ; stack -2 +1
+  [0x00B2] return                      ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function getLobbyBackdropConfig =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=2  cpool=0  bytecode_len=142  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=25  pc2line_len=13
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] profile              scope=0 next=0 kind=0 
+  ;   [ 1] system               scope=1 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] getBackdropSystem    var_idx=0 kind=0 
+  ;   [ 1] copyVariant          var_idx=1 kind=0 
+  ; ----- Bytecode (142 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_arg0                    ; stack -0 +1
+  [0x0004] lnot                        ; stack -1 +1
+  [0x0005] if_false8                -> 0x0016    ; stack -1 +0
+  [0x0007] get_var                  Error    ; stack -0 +1
+  [0x000C] dup                         ; stack -1 +2
+  [0x000D] push_atom_value          [LobbyBackdrop] CLobbyBackdropProfile binding is missing    ; stack -0 +1
+  [0x0012] call_constructor         nargs=1    ; stack -2 +1
+  [0x0015] throw                       ; stack -1 +0
+  [0x0016] get_var_ref0                ; stack -0 +1
+  [0x0017] call0                       ; stack -1 +1
+  [0x0018] put_loc0                    ; stack -1 +0
+  [0x0019] object                      ; stack -0 +1
+  [0x001A] get_arg0                    ; stack -0 +1
+  [0x001B] get_field                formPath    ; stack -1 +1
+  [0x0020] dup                         ; stack -1 +2
+  [0x0021] is_undefined_or_null        ; stack -1 +1
+  [0x0022] if_false8                -> 0x0026    ; stack -1 +0
+  [0x0024] drop                        ; stack -1 +0
+  [0x0025] push_empty_string           ; stack -0 +1
+  [0x0026] define_field             formPath    ; stack -2 +1
+  [0x002B] get_arg0                    ; stack -0 +1
+  [0x002C] get_field                profileId    ; stack -1 +1
+  [0x0031] dup                         ; stack -1 +2
+  [0x0032] is_undefined_or_null        ; stack -1 +1
+  [0x0033] if_false8                -> 0x0037    ; stack -1 +0
+  [0x0035] drop                        ; stack -1 +0
+  [0x0036] push_empty_string           ; stack -0 +1
+  [0x0037] define_field             profileId    ; stack -2 +1
+  [0x003C] get_arg0                    ; stack -0 +1
+  [0x003D] get_field                enableTransition    ; stack -1 +1
+  [0x0042] dup                         ; stack -1 +2
+  [0x0043] if_false8                -> 0x0051    ; stack -1 +0
+  [0x0045] drop                        ; stack -1 +0
+  [0x0046] get_loc_check            0    ; stack -0 +1
+  [0x0049] get_field2               GetEnableTransition    ; stack -1 +2
+  [0x004E] call_method              nargs=0    ; stack -2 +1
+  [0x0051] define_field             enableTransition    ; stack -2 +1
+  [0x0056] get_loc_check            0    ; stack -0 +1
+  [0x0059] get_field2               GetUseNewBackdrop    ; stack -1 +2
+  [0x005E] call_method              nargs=0    ; stack -2 +1
+  [0x0061] define_field             useNewBackdrop    ; stack -2 +1
+  [0x0066] get_var_ref1                ; stack -0 +1
+  [0x0067] get_arg0                    ; stack -0 +1
+  [0x0068] get_field                show1    ; stack -1 +1
+  [0x006D] call1                       ; stack -1 +1
+  [0x006E] define_field             show1    ; stack -2 +1
+  [0x0073] get_var_ref1                ; stack -0 +1
+  [0x0074] get_arg0                    ; stack -0 +1
+  [0x0075] get_field                show2    ; stack -1 +1
+  [0x007A] call1                       ; stack -1 +1
+  [0x007B] define_field             show2    ; stack -2 +1
+  [0x0080] get_var_ref1                ; stack -0 +1
+  [0x0081] get_arg0                    ; stack -0 +1
+  [0x0082] get_field                show3    ; stack -1 +1
+  [0x0087] call1                       ; stack -1 +1
+  [0x0088] define_field             show3    ; stack -2 +1
+  [0x008D] return                      ; stack -1 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function <eval> =====
+  ;   args=0  vars=0  defined_args=0  stack_size=1
+  ;   closure_vars=3  cpool=3  bytecode_len=14  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=4
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] getBackdropSystem    var_idx=0 kind=0 local 
+  ;   [ 1] copyVariant          var_idx=1 kind=0 local 
+  ;   [ 2] getLobbyBackdropConfig var_idx=2 kind=0 local 
+  ; ----- Constant Pool (3 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ; ----- Bytecode (14 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x000D    ; stack -1 +0
+  [0x0003] fclosure8                c[0]    ; stack -0 +1
+  [0x0005] put_var_ref0                ; stack -1 +0
+  [0x0006] fclosure8                c[1]    ; stack -0 +1
+  [0x0008] put_var_ref1                ; stack -1 +0
+  [0x0009] fclosure8                c[2]    ; stack -0 +1
+  [0x000B] put_var_ref2                ; stack -1 +0
+  [0x000C] return_undef                ; stack -0 +0
+  [0x000D] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+

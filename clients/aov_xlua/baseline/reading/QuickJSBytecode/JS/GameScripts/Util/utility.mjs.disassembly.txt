@@ -1,0 +1,883 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/Util/utility.mjs.qjbc
+; Size: 3483 bytes (3483 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Exports:
+;   export OpenTips;
+;   export OpenTipsWithDuration;
+;   export ShowNetLoading;
+;   export IsInBattle;
+;   export IsEmptyString;
+;   export GetHeroSkin;
+;   export ShowTips;
+;   export ShowTipsWithDuration;
+;   export ShowCommonLoading;
+;   export GetPanelParent;
+;   export IsGameObjectValid;
+;   export CatchErrors;
+;   export IsNullOrUndefind;
+;   export getComponent;
+;   export addComponent;
+;   export ForceHaveCUIComponent;
+;   export DictToQuery;
+;   export LazyLoadMjs;
+;   export Format;
+;   export SafeStringToNumber;
+;   export IList;
+;   export UIList;
+;   export SKeyValuePair;
+;   export KList;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=37  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=4  pc2line_len=5
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] tips                 scope=0 next=0 kind=0 
+  ;   [ 1] protocalObj          scope=1 next=-1 kind=0 const lexical 
+  ; ----- Bytecode (37 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] object                      ; stack -0 +1
+  [0x0004] push_atom_value          openTips    ; stack -0 +1
+  [0x0009] define_field             type    ; stack -2 +1
+  [0x000E] get_arg0                    ; stack -0 +1
+  [0x000F] define_field             content    ; stack -2 +1
+  [0x0014] put_loc0                    ; stack -1 +0
+  [0x0015] get_var                  JSON    ; stack -0 +1
+  [0x001A] get_field2               stringify    ; stack -1 +2
+  [0x001F] get_loc_check            0    ; stack -0 +1
+  [0x0022] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=2  vars=1  defined_args=2  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=43  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=12  pc2line_len=6
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] tips                 scope=0 next=0 kind=0 
+  ;   [ 1] duration             scope=0 next=0 kind=0 
+  ;   [ 2] protocalObj          scope=1 next=-1 kind=0 const lexical 
+  ; ----- Bytecode (43 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] object                      ; stack -0 +1
+  [0x0004] push_atom_value          openTips    ; stack -0 +1
+  [0x0009] define_field             type    ; stack -2 +1
+  [0x000E] get_arg0                    ; stack -0 +1
+  [0x000F] define_field             content    ; stack -2 +1
+  [0x0014] get_arg1                    ; stack -0 +1
+  [0x0015] define_field             duration    ; stack -2 +1
+  [0x001A] put_loc0                    ; stack -1 +0
+  [0x001B] get_var                  JSON    ; stack -0 +1
+  [0x0020] get_field2               stringify    ; stack -1 +2
+  [0x0025] get_loc_check            0    ; stack -0 +1
+  [0x0028] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=45  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=21  pc2line_len=5
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] num                  scope=0 next=0 kind=0 
+  ;   [ 1] protocalObj          scope=1 next=-1 kind=0 const lexical 
+  ; ----- Bytecode (45 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] object                      ; stack -0 +1
+  [0x0004] push_atom_value          showLoading    ; stack -0 +1
+  [0x0009] define_field             type    ; stack -2 +1
+  [0x000E] get_arg0                    ; stack -0 +1
+  [0x000F] get_field2               toString    ; stack -1 +2
+  [0x0014] call_method              nargs=0    ; stack -2 +1
+  [0x0017] define_field             content    ; stack -2 +1
+  [0x001C] put_loc0                    ; stack -1 +0
+  [0x001D] get_var                  JSON    ; stack -0 +1
+  [0x0022] get_field2               stringify    ; stack -1 +2
+  [0x0027] get_loc_check            0    ; stack -0 +1
+  [0x002A] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=1
+  ;   closure_vars=0  cpool=0  bytecode_len=2  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=28  pc2line_len=2
+  ; ----- Bytecode (2 bytes) -----
+  [0x0000] push_false                  ; stack -0 +1
+  [0x0001] return                      ; stack -1 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=21  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=38  pc2line_len=1
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] str                  scope=0 next=0 kind=0 
+  ; ----- Bytecode (21 bytes) -----
+  [0x0000] get_arg0                    ; stack -0 +1
+  [0x0001] get_var                  undefined    ; stack -0 +1
+  [0x0006] strict_eq                   ; stack -2 +1
+  [0x0007] dup                         ; stack -1 +2
+  [0x0008] if_true8                 -> 0x0014    ; stack -1 +0
+  [0x000A] drop                        ; stack -1 +0
+  [0x000B] get_arg0                    ; stack -0 +1
+  [0x000C] is_null                     ; stack -1 +1
+  [0x000D] dup                         ; stack -1 +2
+  [0x000E] if_true8                 -> 0x0014    ; stack -1 +0
+  [0x0010] drop                        ; stack -1 +0
+  [0x0011] get_arg0                    ; stack -0 +1
+  [0x0012] push_empty_string           ; stack -0 +1
+  [0x0013] strict_eq                   ; stack -2 +1
+  [0x0014] return                      ; stack -1 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function GetHeroSkin =====
+  ;   args=1  vars=1  defined_args=1  stack_size=7
+  ;   closure_vars=0  cpool=0  bytecode_len=120  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=40  pc2line_len=7
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] skinCfgID            scope=0 next=0 kind=0 
+  ;   [ 1] resHeroSkin          scope=1 next=-1 kind=0 const lexical 
+  ; ----- Bytecode (120 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var                  N    ; stack -0 +1
+  [0x0008] get_field                TdrData    ; stack -1 +1
+  [0x000D] get_field                heroSkinDatabin    ; stack -1 +1
+  [0x0012] get_field2               get    ; stack -1 +2
+  [0x0017] get_arg0                    ; stack -0 +1
+  [0x0018] call_method              nargs=1    ; stack -2 +1
+  [0x001B] put_loc0                    ; stack -1 +0
+  [0x001C] get_loc_check            0    ; stack -0 +1
+  [0x001F] if_false8                -> 0x0053    ; stack -1 +0
+  [0x0021] get_var                  console    ; stack -0 +1
+  [0x0026] get_field2               log    ; stack -1 +2
+  [0x002B] push_atom_value          ---ÁöÆËÇ§szSkinName:    ; stack -0 +1
+  [0x0030] get_field2               concat    ; stack -1 +2
+  [0x0035] get_loc_check            0    ; stack -0 +1
+  [0x0038] get_field                szSkinName    ; stack -1 +1
+  [0x003D] push_atom_value           ---- ÁöÆËÇ§ID:    ; stack -0 +1
+  [0x0042] get_loc_check            0    ; stack -0 +1
+  [0x0045] get_field                dwSkinID    ; stack -1 +1
+  [0x004A] call_method              nargs=3    ; stack -2 +1
+  [0x004D] call_method              nargs=1    ; stack -2 +1
+  [0x0050] drop                        ; stack -1 +0
+  [0x0051] goto8                    -> 0x0074    ; stack -0 +0
+  [0x0053] get_var                  console    ; stack -0 +1
+  [0x0058] get_field2               log    ; stack -1 +2
+  [0x005D] push_atom_value          ---ÁöÆËÇ§ID:    ; stack -0 +1
+  [0x0062] get_field2               concat    ; stack -1 +2
+  [0x0067] get_arg0                    ; stack -0 +1
+  [0x0068] push_atom_value           ---- Êú™ÊâæÂà∞ÔºÅ    ; stack -0 +1
+  [0x006D] call_method              nargs=2    ; stack -2 +1
+  [0x0070] call_method              nargs=1    ; stack -2 +1
+  [0x0073] drop                        ; stack -1 +0
+  [0x0074] get_loc_check            0    ; stack -0 +1
+  [0x0077] return                      ; stack -1 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=55  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=51  pc2line_len=4
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] content              scope=0 next=0 kind=0 
+  ;   [ 1] cmdObj               scope=3 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] OpenTips             var_idx=0 kind=0 const
+  ; ----- Bytecode (55 bytes) -----
+  [0x0000] get_arg0                    ; stack -0 +1
+  [0x0001] if_false8                -> 0x0036    ; stack -1 +0
+  [0x0003] get_arg0                    ; stack -0 +1
+  [0x0004] push_empty_string           ; stack -0 +1
+  [0x0005] strict_neq                  ; stack -2 +1
+  [0x0006] if_false8                -> 0x0036    ; stack -1 +0
+  [0x0008] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000B] get_var_ref_check        0    ; stack -0 +1
+  [0x000E] get_arg0                    ; stack -0 +1
+  [0x000F] call1                       ; stack -1 +1
+  [0x0010] put_loc0                    ; stack -1 +0
+  [0x0011] get_var                  CSharp    ; stack -0 +1
+  [0x0016] get_field                com    ; stack -1 +1
+  [0x001B] get_field                tencent    ; stack -1 +1
+  [0x0020] get_field                pandora    ; stack -1 +1
+  [0x0025] get_field                CSharpInterface    ; stack -1 +1
+  [0x002A] get_field2               CallGame    ; stack -1 +2
+  [0x002F] get_loc_check            0    ; stack -0 +1
+  [0x0032] call_method              nargs=1    ; stack -2 +1
+  [0x0035] drop                        ; stack -1 +0
+  [0x0036] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=2  vars=1  defined_args=2  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=56  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=58  pc2line_len=4
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] content              scope=0 next=0 kind=0 
+  ;   [ 1] duration             scope=0 next=0 kind=0 
+  ;   [ 2] cmdObj               scope=3 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] OpenTipsWithDuration var_idx=1 kind=0 const
+  ; ----- Bytecode (56 bytes) -----
+  [0x0000] get_arg0                    ; stack -0 +1
+  [0x0001] if_false8                -> 0x0037    ; stack -1 +0
+  [0x0003] get_arg0                    ; stack -0 +1
+  [0x0004] push_empty_string           ; stack -0 +1
+  [0x0005] strict_neq                  ; stack -2 +1
+  [0x0006] if_false8                -> 0x0037    ; stack -1 +0
+  [0x0008] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000B] get_var_ref_check        0    ; stack -0 +1
+  [0x000E] get_arg0                    ; stack -0 +1
+  [0x000F] get_arg1                    ; stack -0 +1
+  [0x0010] call2                       ; stack -1 +1
+  [0x0011] put_loc0                    ; stack -1 +0
+  [0x0012] get_var                  CSharp    ; stack -0 +1
+  [0x0017] get_field                com    ; stack -1 +1
+  [0x001C] get_field                tencent    ; stack -1 +1
+  [0x0021] get_field                pandora    ; stack -1 +1
+  [0x0026] get_field                CSharpInterface    ; stack -1 +1
+  [0x002B] get_field2               CallGame    ; stack -1 +2
+  [0x0030] get_loc_check            0    ; stack -0 +1
+  [0x0033] call_method              nargs=1    ; stack -2 +1
+  [0x0036] drop                        ; stack -1 +0
+  [0x0037] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=54  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=64  pc2line_len=3
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] show                 scope=0 next=0 kind=0 
+  ;   [ 1] cmdObj               scope=1 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] ShowNetLoading       var_idx=2 kind=0 const
+  ; ----- Bytecode (54 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] get_arg0                    ; stack -0 +1
+  [0x0007] push_true                   ; stack -0 +1
+  [0x0008] strict_eq                   ; stack -2 +1
+  [0x0009] if_false8                -> 0x000E    ; stack -1 +0
+  [0x000B] push_1                      ; stack -0 +1
+  [0x000C] goto8                    -> 0x000F    ; stack -0 +0
+  [0x000E] push_0                      ; stack -0 +1
+  [0x000F] call1                       ; stack -1 +1
+  [0x0010] put_loc0                    ; stack -1 +0
+  [0x0011] get_var                  CSharp    ; stack -0 +1
+  [0x0016] get_field                com    ; stack -1 +1
+  [0x001B] get_field                tencent    ; stack -1 +1
+  [0x0020] get_field                pandora    ; stack -1 +1
+  [0x0025] get_field                CSharpInterface    ; stack -1 +1
+  [0x002A] get_field2               CallGame    ; stack -1 +2
+  [0x002F] get_loc_check            0    ; stack -0 +1
+  [0x0032] call_method              nargs=1    ; stack -2 +1
+  [0x0035] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=34  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=68  pc2line_len=0
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] panalName            scope=0 next=0 kind=0 
+  ; ----- Bytecode (34 bytes) -----
+  [0x0000] get_var                  CSharp    ; stack -0 +1
+  [0x0005] get_field                com    ; stack -1 +1
+  [0x000A] get_field                tencent    ; stack -1 +1
+  [0x000F] get_field                pandora    ; stack -1 +1
+  [0x0014] get_field                CSharpInterface    ; stack -1 +1
+  [0x0019] get_field2               GetPanelParent    ; stack -1 +2
+  [0x001E] get_arg0                    ; stack -0 +1
+  [0x001F] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=18  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=72  pc2line_len=1
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] gameObject           scope=0 next=0 kind=0 
+  ; ----- Bytecode (18 bytes) -----
+  [0x0000] get_arg0                    ; stack -0 +1
+  [0x0001] dup                         ; stack -1 +2
+  [0x0002] if_false8                -> 0x000F    ; stack -1 +0
+  [0x0004] drop                        ; stack -1 +0
+  [0x0005] get_arg0                    ; stack -0 +1
+  [0x0006] get_field2               IsNull    ; stack -1 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] lnot                        ; stack -1 +1
+  [0x000F] push_true                   ; stack -0 +1
+  [0x0010] strict_eq                   ; stack -2 +1
+  [0x0011] return                      ; stack -1 +0
+  ; ===== End Function #11 =====
+
+
+  ; ===== Function #12: function _builtin_0 =====
+  ;   args=1  vars=3  defined_args=0  stack_size=8
+  ;   closure_vars=2  cpool=0  bytecode_len=94  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=76  pc2line_len=9
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] args                 scope=0 next=0 kind=0 
+  ;   [ 1] result               scope=2 next=-1 kind=0 const lexical 
+  ;   [ 2] error                scope=3 next=-1 kind=3 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] originalMethod       var_idx=0 kind=0 local const
+  ;   [ 1] propertyKey          var_idx=1 kind=0 local arg 
+  ; ----- Bytecode (94 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] rest                     0    ; stack -0 +1
+  [0x0005] put_arg0                    ; stack -1 +0
+  [0x0006] catch                    -> 0x0021    ; stack -0 +1
+  [0x000B] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000E] get_var_ref_check        0    ; stack -0 +1
+  [0x0011] get_field2               apply    ; stack -1 +2
+  [0x0016] get_loc2                    ; stack -0 +1
+  [0x0017] get_arg0                    ; stack -0 +1
+  [0x0018] call_method              nargs=2    ; stack -2 +1
+  [0x001B] put_loc0                    ; stack -1 +0
+  [0x001C] get_loc_check            0    ; stack -0 +1
+  [0x001F] nip                         ; stack -2 +1
+  [0x0020] return                      ; stack -1 +0
+  [0x0021] put_loc1                    ; stack -1 +0
+  [0x0022] catch                    -> 0x005D    ; stack -0 +1
+  [0x0027] get_loc1                    ; stack -0 +1
+  [0x0028] get_var                  Error    ; stack -0 +1
+  [0x002D] instanceof                  ; stack -2 +1
+  [0x002E] if_false8                -> 0x0056    ; stack -1 +0
+  [0x0030] get_var                  console    ; stack -0 +1
+  [0x0035] get_field2               error    ; stack -1 +2
+  [0x003A] push_atom_value          Error occurred in method {0}, error:{1},msg:{2},stack:{3}    ; stack -0 +1
+  [0x003F] get_var_ref1                ; stack -0 +1
+  [0x0040] get_loc1                    ; stack -0 +1
+  [0x0041] get_field                name    ; stack -1 +1
+  [0x0046] get_loc1                    ; stack -0 +1
+  [0x0047] get_field                message    ; stack -1 +1
+  [0x004C] get_loc1                    ; stack -0 +1
+  [0x004D] get_field                stack    ; stack -1 +1
+  [0x0052] call_method              nargs=5    ; stack -2 +1
+  [0x0055] drop                        ; stack -1 +0
+  [0x0056] get_var                  undefined    ; stack -0 +1
+  [0x005B] nip                         ; stack -2 +1
+  [0x005C] return                      ; stack -1 +0
+  [0x005D] throw                       ; stack -1 +0
+  ; ===== End Function #12 =====
+
+
+  ; ===== Function #13: function CatchErrors =====
+  ;   args=3  vars=1  defined_args=3  stack_size=2
+  ;   closure_vars=0  cpool=1  bytecode_len=20  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=74  pc2line_len=7
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] target               scope=0 next=0 kind=0 
+  ;   [ 1] propertyKey          scope=0 next=0 kind=0 captured
+  ;   [ 2] descriptor           scope=0 next=0 kind=0 
+  ;   [ 3] originalMethod       scope=1 next=-1 kind=0 const lexical captured
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[20] _function_12
+  ; ----- Bytecode (20 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_arg2                    ; stack -0 +1
+  [0x0004] get_field                value    ; stack -1 +1
+  [0x0009] put_loc0                    ; stack -1 +0
+  [0x000A] get_arg2                    ; stack -0 +1
+  [0x000B] fclosure8                c[20]    ; stack -0 +1
+  [0x000D] put_field                value    ; stack -2 +0
+  [0x0012] get_arg2                    ; stack -0 +1
+  [0x0013] return                      ; stack -1 +0
+  ; ===== End Function #13 =====
+
+
+  ; ===== Function #14: function IsNullOrUndefind =====
+  ;   args=1  vars=0  defined_args=1  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=14  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=91  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] go                   scope=0 next=0 kind=0 
+  ; ----- Bytecode (14 bytes) -----
+  [0x0000] get_arg0                    ; stack -0 +1
+  [0x0001] is_null                     ; stack -1 +1
+  [0x0002] dup                         ; stack -1 +2
+  [0x0003] if_true8                 -> 0x000D    ; stack -1 +0
+  [0x0005] drop                        ; stack -1 +0
+  [0x0006] get_arg0                    ; stack -0 +1
+  [0x0007] get_var                  undefined    ; stack -0 +1
+  [0x000C] strict_eq                   ; stack -2 +1
+  [0x000D] return                      ; stack -1 +0
+  ; ===== End Function #14 =====
+
+
+  ; ===== Function #15: function getComponent =====
+  ;   args=2  vars=0  defined_args=2  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=34  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=94  pc2line_len=2
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] classType            scope=0 next=0 kind=0 
+  ;   [ 1] root                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (34 bytes) -----
+  [0x0000] get_arg1                    ; stack -0 +1
+  [0x0001] if_false8                -> 0x0020    ; stack -1 +0
+  [0x0003] get_arg1                    ; stack -0 +1
+  [0x0004] null                        ; stack -0 +1
+  [0x0005] strict_neq                  ; stack -2 +1
+  [0x0006] if_false8                -> 0x0020    ; stack -1 +0
+  [0x0008] get_arg1                    ; stack -0 +1
+  [0x0009] get_field2               GetComponent    ; stack -1 +2
+  [0x000E] get_var                  puerts    ; stack -0 +1
+  [0x0013] get_field2               $typeof    ; stack -1 +2
+  [0x0018] get_arg0                    ; stack -0 +1
+  [0x0019] call_method              nargs=1    ; stack -2 +1
+  [0x001C] call_method              nargs=1    ; stack -2 +1
+  [0x001F] return                      ; stack -1 +0
+  [0x0020] null                        ; stack -0 +1
+  [0x0021] return                      ; stack -1 +0
+  ; ===== End Function #15 =====
+
+
+  ; ===== Function #16: function addComponent =====
+  ;   args=2  vars=0  defined_args=2  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=23  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=97  pc2line_len=1
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] classType            scope=0 next=0 kind=0 
+  ;   [ 1] root                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (23 bytes) -----
+  [0x0000] get_arg1                    ; stack -0 +1
+  [0x0001] get_field2               AddComponent    ; stack -1 +2
+  [0x0006] get_var                  puerts    ; stack -0 +1
+  [0x000B] get_field2               $typeof    ; stack -1 +2
+  [0x0010] get_arg0                    ; stack -0 +1
+  [0x0011] call_method              nargs=1    ; stack -2 +1
+  [0x0014] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #16 =====
+
+
+  ; ===== Function #17: function ForceHaveCUIComponent =====
+  ;   args=3  vars=1  defined_args=3  stack_size=3
+  ;   closure_vars=3  cpool=0  bytecode_len=52  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=100  pc2line_len=8
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] classType            scope=0 next=0 kind=0 
+  ;   [ 1] form                 scope=0 next=0 kind=0 
+  ;   [ 2] go                   scope=0 next=0 kind=0 
+  ;   [ 3] comp                 scope=1 next=-1 kind=0 lexical 
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] IsNullOrUndefind     var_idx=12 kind=0 
+  ;   [ 1] getComponent         var_idx=13 kind=0 
+  ;   [ 2] addComponent         var_idx=14 kind=0 
+  ; ----- Bytecode (52 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] null                        ; stack -0 +1
+  [0x0004] put_loc0                    ; stack -1 +0
+  [0x0005] get_var_ref0                ; stack -0 +1
+  [0x0006] get_arg2                    ; stack -0 +1
+  [0x0007] call1                       ; stack -1 +1
+  [0x0008] lnot                        ; stack -1 +1
+  [0x0009] if_false8                -> 0x0030    ; stack -1 +0
+  [0x000B] get_var_ref1                ; stack -0 +1
+  [0x000C] get_arg0                    ; stack -0 +1
+  [0x000D] get_arg2                    ; stack -0 +1
+  [0x000E] call2                       ; stack -1 +1
+  [0x000F] dup                         ; stack -1 +2
+  [0x0010] put_loc_check            0    ; stack -1 +0
+  [0x0013] drop                        ; stack -1 +0
+  [0x0014] get_loc_check            0    ; stack -0 +1
+  [0x0017] is_null                     ; stack -1 +1
+  [0x0018] if_false8                -> 0x0030    ; stack -1 +0
+  [0x001A] get_var_ref2                ; stack -0 +1
+  [0x001B] get_arg0                    ; stack -0 +1
+  [0x001C] get_arg2                    ; stack -0 +1
+  [0x001D] call2                       ; stack -1 +1
+  [0x001E] dup                         ; stack -1 +2
+  [0x001F] put_loc_check            0    ; stack -1 +0
+  [0x0022] drop                        ; stack -1 +0
+  [0x0023] get_arg1                    ; stack -0 +1
+  [0x0024] get_field2               AppendUIComponent    ; stack -1 +2
+  [0x0029] get_loc_check            0    ; stack -0 +1
+  [0x002C] call_method              nargs=1    ; stack -2 +1
+  [0x002F] drop                        ; stack -1 +0
+  [0x0030] get_loc_check            0    ; stack -0 +1
+  [0x0033] return                      ; stack -1 +0
+  ; ===== End Function #17 =====
+
+
+  ; ===== Function #18: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=6
+  ;   closure_vars=0  cpool=0  bytecode_len=39  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=113  pc2line_len=0
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] _builtin_0           scope=0 next=0 kind=0 
+  ;   [ 1] key                  scope=0 next=-1 kind=0 
+  ;   [ 2] value                scope=0 next=0 kind=0 
+  ; ----- Bytecode (39 bytes) -----
+  [0x0000] get_arg0                    ; stack -0 +1
+  [0x0001] for_of_start                ; stack -1 +3
+  [0x0002] for_of_next              0    ; stack -3 +5
+  [0x0004] drop                        ; stack -1 +0
+  [0x0005] put_loc0                    ; stack -1 +0
+  [0x0006] for_of_next              0    ; stack -3 +5
+  [0x0008] drop                        ; stack -1 +0
+  [0x0009] put_loc1                    ; stack -1 +0
+  [0x000A] iterator_close              ; stack -3 +0
+  [0x000B] push_empty_string           ; stack -0 +1
+  [0x000C] get_field2               concat    ; stack -1 +2
+  [0x0011] get_var                  encodeURIComponent    ; stack -0 +1
+  [0x0016] get_loc0                    ; stack -0 +1
+  [0x0017] call1                       ; stack -1 +1
+  [0x0018] push_atom_value          =    ; stack -0 +1
+  [0x001D] get_var                  encodeURIComponent    ; stack -0 +1
+  [0x0022] get_loc1                    ; stack -0 +1
+  [0x0023] call1                       ; stack -1 +1
+  [0x0024] tail_call_method         nargs=3    ; stack -2 +0
+  ; ===== End Function #18 =====
+
+
+  ; ===== Function #19: function DictToQuery =====
+  ;   args=1  vars=0  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=1  bytecode_len=37  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=111  pc2line_len=3
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] data                 scope=0 next=0 kind=0 
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[21] _function_18
+  ; ----- Bytecode (37 bytes) -----
+  [0x0000] get_var                  Object    ; stack -0 +1
+  [0x0005] get_field2               entries    ; stack -1 +2
+  [0x000A] get_arg0                    ; stack -0 +1
+  [0x000B] call_method              nargs=1    ; stack -2 +1
+  [0x000E] get_field2               map    ; stack -1 +2
+  [0x0013] fclosure8                c[21]    ; stack -0 +1
+  [0x0015] call_method              nargs=1    ; stack -2 +1
+  [0x0018] get_field2               join    ; stack -1 +2
+  [0x001D] push_atom_value          &    ; stack -0 +1
+  [0x0022] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #19 =====
+
+
+  ; ===== Function #20: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=4  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=117  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] m                    scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] callback             var_idx=1 kind=0 local arg 
+  ; ----- Bytecode (4 bytes) -----
+  [0x0000] get_var_ref0                ; stack -0 +1
+  [0x0001] get_arg0                    ; stack -0 +1
+  [0x0002] call1                       ; stack -1 +1
+  [0x0003] return_undef                ; stack -0 +0
+  ; ===== End Function #20 =====
+
+
+  ; ===== Function #21: function LazyLoadMjs =====
+  ;   args=2  vars=0  defined_args=2  stack_size=3
+  ;   closure_vars=0  cpool=1  bytecode_len=18  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=116  pc2line_len=3
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] mtsPath              scope=0 next=0 kind=0 
+  ;   [ 1] callback             scope=0 next=0 kind=0 captured
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[22] _function_20
+  ; ----- Bytecode (18 bytes) -----
+  [0x0000] get_var                  import    ; stack -0 +1
+  [0x0005] get_arg0                    ; stack -0 +1
+  [0x0006] call1                       ; stack -1 +1
+  [0x0007] get_field2               then    ; stack -1 +2
+  [0x000C] fclosure8                c[22]    ; stack -0 +1
+  [0x000E] call_method              nargs=1    ; stack -2 +1
+  [0x0011] return_undef                ; stack -0 +0
+  ; ===== End Function #21 =====
+
+
+  ; ===== Function #22: function _builtin_0 =====
+  ;   args=2  vars=0  defined_args=2  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=4  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=128  pc2line_len=1
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] _                    scope=0 next=0 kind=0 
+  ;   [ 1] index                scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] substitutions        var_idx=1 kind=0 local arg 
+  ; ----- Bytecode (4 bytes) -----
+  [0x0000] get_var_ref0                ; stack -0 +1
+  [0x0001] get_arg1                    ; stack -0 +1
+  [0x0002] get_array_el                ; stack -2 +1
+  [0x0003] return                      ; stack -1 +0
+  ; ===== End Function #22 =====
+
+
+  ; ===== Function #23: function Format =====
+  ;   args=2  vars=0  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=3  bytecode_len=20  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=127  pc2line_len=1
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] template             scope=0 next=0 kind=0 
+  ;   [ 1] substitutions        scope=0 next=0 kind=0 captured
+  ; ----- Constant Pool (3 entries) -----
+  ;   c[23] "{(\\d+)}"
+  ;   c[24] "\x01\x02\x003\x00\x00\x00\b\x06\x00\x00\x00\x04\x07ıˇˇˇ\x0b\x00\x01{\x00\x0b\x01\x1c\b\x00\x00\x00\x01\x00\x00\x00ˇˇˇ\x01\x00\x00\x00\x15\x01\x000\x009\x00\n\f\x01\x01}\x00\f\x00\n"
+  ;   c[25] _function_22
+  ; ----- Bytecode (20 bytes) -----
+  [0x0000] rest                     1    ; stack -0 +1
+  [0x0003] put_arg1                    ; stack -1 +0
+  [0x0004] get_arg0                    ; stack -0 +1
+  [0x0005] get_field2               replace    ; stack -1 +2
+  [0x000A] push_const8              c[23]    ; stack -0 +1
+  [0x000C] push_const8              c[24]    ; stack -0 +1
+  [0x000E] regexp                      ; stack -2 +1
+  [0x000F] fclosure8                c[25]    ; stack -0 +1
+  [0x0011] tail_call_method         nargs=2    ; stack -2 +0
+  ; ===== End Function #23 =====
+
+
+  ; ===== Function #24: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=34  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=131  pc2line_len=3
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] value                scope=0 next=0 kind=0 
+  ;   [ 1] res                  scope=1 next=-1 kind=0 const lexical 
+  ; ----- Bytecode (34 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var                  Number    ; stack -0 +1
+  [0x0008] get_arg0                    ; stack -0 +1
+  [0x0009] call1                       ; stack -1 +1
+  [0x000A] dup                         ; stack -1 +2
+  [0x000B] is_undefined_or_null        ; stack -1 +1
+  [0x000C] if_false8                -> 0x0010    ; stack -1 +0
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] push_0                      ; stack -0 +1
+  [0x0010] put_loc0                    ; stack -1 +0
+  [0x0011] get_var                  isNaN    ; stack -0 +1
+  [0x0016] get_loc_check            0    ; stack -0 +1
+  [0x0019] call1                       ; stack -1 +1
+  [0x001A] if_false8                -> 0x001E    ; stack -1 +0
+  [0x001C] push_0                      ; stack -0 +1
+  [0x001D] return                      ; stack -1 +0
+  [0x001E] get_loc_check            0    ; stack -0 +1
+  [0x0021] return                      ; stack -1 +0
+  ; ===== End Function #24 =====
+
+
+  ; ===== Function #25: function <eval> =====
+  ;   args=0  vars=0  defined_args=0  stack_size=5
+  ;   closure_vars=24  cpool=20  bytecode_len=379  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=43
+  ; ----- Closure Vars (24) -----
+  ;   [ 0] OpenTips             var_idx=0 kind=0 local const
+  ;   [ 1] OpenTipsWithDuration var_idx=1 kind=0 local const
+  ;   [ 2] ShowNetLoading       var_idx=2 kind=0 local const
+  ;   [ 3] IsInBattle           var_idx=3 kind=0 local const
+  ;   [ 4] IsEmptyString        var_idx=4 kind=0 local const
+  ;   [ 5] GetHeroSkin          var_idx=5 kind=0 local 
+  ;   [ 6] ShowTips             var_idx=6 kind=0 local const
+  ;   [ 7] ShowTipsWithDuration var_idx=7 kind=0 local const
+  ;   [ 8] ShowCommonLoading    var_idx=8 kind=0 local const
+  ;   [ 9] GetPanelParent       var_idx=9 kind=0 local const
+  ;   [10] IsGameObjectValid    var_idx=10 kind=0 local const
+  ;   [11] CatchErrors          var_idx=11 kind=0 local 
+  ;   [12] IsNullOrUndefind     var_idx=12 kind=0 local 
+  ;   [13] getComponent         var_idx=13 kind=0 local 
+  ;   [14] addComponent         var_idx=14 kind=0 local 
+  ;   [15] ForceHaveCUIComponent var_idx=15 kind=0 local 
+  ;   [16] DictToQuery          var_idx=16 kind=0 local 
+  ;   [17] LazyLoadMjs          var_idx=17 kind=0 local 
+  ;   [18] Format               var_idx=18 kind=0 local 
+  ;   [19] SafeStringToNumber   var_idx=19 kind=0 local const
+  ;   [20] IList                var_idx=20 kind=0 local const
+  ;   [21] UIList               var_idx=21 kind=0 local const
+  ;   [22] SKeyValuePair        var_idx=22 kind=0 local const
+  ;   [23] KList                var_idx=23 kind=0 local const
+  ; ----- Constant Pool (20 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ;   c[6] _function_7
+  ;   c[7] _function_8
+  ;   c[8] _function_9
+  ;   c[9] _function_10
+  ;   c[10] _function_11
+  ;   c[11] _function_13
+  ;   c[12] _function_14
+  ;   c[13] _function_15
+  ;   c[14] _function_16
+  ;   c[15] _function_17
+  ;   c[16] _function_19
+  ;   c[17] _function_21
+  ;   c[18] _function_23
+  ;   c[19] _function_24
+  ; ----- Bytecode (379 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0031    ; stack -1 +0
+  [0x0003] fclosure8                c[5]    ; stack -0 +1
+  [0x0005] put_var_ref              5    ; stack -1 +0
+  [0x0008] fclosure8                c[11]    ; stack -0 +1
+  [0x000A] put_var_ref              11    ; stack -1 +0
+  [0x000D] fclosure8                c[12]    ; stack -0 +1
+  [0x000F] put_var_ref              12    ; stack -1 +0
+  [0x0012] fclosure8                c[13]    ; stack -0 +1
+  [0x0014] put_var_ref              13    ; stack -1 +0
+  [0x0017] fclosure8                c[14]    ; stack -0 +1
+  [0x0019] put_var_ref              14    ; stack -1 +0
+  [0x001C] fclosure8                c[15]    ; stack -0 +1
+  [0x001E] put_var_ref              15    ; stack -1 +0
+  [0x0021] fclosure8                c[16]    ; stack -0 +1
+  [0x0023] put_var_ref              16    ; stack -1 +0
+  [0x0026] fclosure8                c[17]    ; stack -0 +1
+  [0x0028] put_var_ref              17    ; stack -1 +0
+  [0x002B] fclosure8                c[18]    ; stack -0 +1
+  [0x002D] put_var_ref              18    ; stack -1 +0
+  [0x0030] return_undef                ; stack -0 +0
+  [0x0031] fclosure8                c[0]    ; stack -0 +1
+  [0x0033] set_name                 OpenTips    ; stack -1 +1
+  [0x0038] put_var_ref0                ; stack -1 +0
+  [0x0039] fclosure8                c[1]    ; stack -0 +1
+  [0x003B] set_name                 OpenTipsWithDuration    ; stack -1 +1
+  [0x0040] put_var_ref1                ; stack -1 +0
+  [0x0041] fclosure8                c[2]    ; stack -0 +1
+  [0x0043] set_name                 ShowNetLoading    ; stack -1 +1
+  [0x0048] put_var_ref2                ; stack -1 +0
+  [0x0049] fclosure8                c[3]    ; stack -0 +1
+  [0x004B] set_name                 IsInBattle    ; stack -1 +1
+  [0x0050] put_var_ref3                ; stack -1 +0
+  [0x0051] fclosure8                c[4]    ; stack -0 +1
+  [0x0053] set_name                 IsEmptyString    ; stack -1 +1
+  [0x0058] put_var_ref              4    ; stack -1 +0
+  [0x005B] fclosure8                c[6]    ; stack -0 +1
+  [0x005D] set_name                 ShowTips    ; stack -1 +1
+  [0x0062] put_var_ref              6    ; stack -1 +0
+  [0x0065] fclosure8                c[7]    ; stack -0 +1
+  [0x0067] set_name                 ShowTipsWithDuration    ; stack -1 +1
+  [0x006C] put_var_ref              7    ; stack -1 +0
+  [0x006F] fclosure8                c[8]    ; stack -0 +1
+  [0x0071] set_name                 ShowCommonLoading    ; stack -1 +1
+  [0x0076] put_var_ref              8    ; stack -1 +0
+  [0x0079] fclosure8                c[9]    ; stack -0 +1
+  [0x007B] set_name                 GetPanelParent    ; stack -1 +1
+  [0x0080] put_var_ref              9    ; stack -1 +0
+  [0x0083] fclosure8                c[10]    ; stack -0 +1
+  [0x0085] set_name                 IsGameObjectValid    ; stack -1 +1
+  [0x008A] put_var_ref              10    ; stack -1 +0
+  [0x008D] fclosure8                c[19]    ; stack -0 +1
+  [0x008F] set_name                 SafeStringToNumber    ; stack -1 +1
+  [0x0094] put_var_ref              19    ; stack -1 +0
+  [0x0097] get_var                  puerts    ; stack -0 +1
+  [0x009C] get_field2               $generic    ; stack -1 +2
+  [0x00A1] get_var                  CSharp    ; stack -0 +1
+  [0x00A6] get_field                System    ; stack -1 +1
+  [0x00AB] get_field                Collections    ; stack -1 +1
+  [0x00B0] get_field                Generic    ; stack -1 +1
+  [0x00B5] get_field                List$1    ; stack -1 +1
+  [0x00BA] get_var                  CSharp    ; stack -0 +1
+  [0x00BF] get_field                System    ; stack -1 +1
+  [0x00C4] get_field                Int32    ; stack -1 +1
+  [0x00C9] call_method              nargs=2    ; stack -2 +1
+  [0x00CC] put_var_ref              20    ; stack -1 +0
+  [0x00CF] get_var                  puerts    ; stack -0 +1
+  [0x00D4] get_field2               $generic    ; stack -1 +2
+  [0x00D9] get_var                  CSharp    ; stack -0 +1
+  [0x00DE] get_field                System    ; stack -1 +1
+  [0x00E3] get_field                Collections    ; stack -1 +1
+  [0x00E8] get_field                Generic    ; stack -1 +1
+  [0x00ED] get_field                List$1    ; stack -1 +1
+  [0x00F2] get_var                  CSharp    ; stack -0 +1
+  [0x00F7] get_field                System    ; stack -1 +1
+  [0x00FC] get_field                UInt32    ; stack -1 +1
+  [0x0101] call_method              nargs=2    ; stack -2 +1
+  [0x0104] put_var_ref              21    ; stack -1 +0
+  [0x0107] get_var                  puerts    ; stack -0 +1
+  [0x010C] get_field2               $generic    ; stack -1 +2
+  [0x0111] get_var                  CSharp    ; stack -0 +1
+  [0x0116] get_field                System    ; stack -1 +1
+  [0x011B] get_field                Collections    ; stack -1 +1
+  [0x0120] get_field                Generic    ; stack -1 +1
+  [0x0125] get_field                KeyValuePair$2    ; stack -1 +1
+  [0x012A] get_var                  CSharp    ; stack -0 +1
+  [0x012F] get_field                System    ; stack -1 +1
+  [0x0134] get_field                String    ; stack -1 +1
+  [0x0139] get_var                  CSharp    ; stack -0 +1
+  [0x013E] get_field                System    ; stack -1 +1
+  [0x0143] get_field                String    ; stack -1 +1
+  [0x0148] call_method              nargs=3    ; stack -2 +1
+  [0x014B] put_var_ref              22    ; stack -1 +0
+  [0x014E] get_var                  puerts    ; stack -0 +1
+  [0x0153] get_field2               $generic    ; stack -1 +2
+  [0x0158] get_var                  CSharp    ; stack -0 +1
+  [0x015D] get_field                System    ; stack -1 +1
+  [0x0162] get_field                Collections    ; stack -1 +1
+  [0x0167] get_field                Generic    ; stack -1 +1
+  [0x016C] get_field                List$1    ; stack -1 +1
+  [0x0171] get_var_ref_check        22    ; stack -0 +1
+  [0x0174] call_method              nargs=2    ; stack -2 +1
+  [0x0177] put_var_ref              23    ; stack -1 +0
+  [0x017A] return_undef                ; stack -0 +0
+  ; ===== End Function #25 =====
+

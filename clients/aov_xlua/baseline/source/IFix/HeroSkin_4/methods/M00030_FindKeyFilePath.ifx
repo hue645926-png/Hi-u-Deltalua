@@ -1,0 +1,181 @@
+# HeroSkin_4 · VM 30 · tên vai trò tổng hợp: FindKeyFilePath
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00030
+
+L00000:
+    StackSpace     locals=7 stack=5
+L00001:
+    Ldarg          0
+L00002:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00003:
+    Ldc_I4         0
+L00004:
+    Ceq            0
+L00005:
+    Stloc          6
+L00006:
+    Ldloc          6
+L00007:
+    Brtrue         L00011
+L00008:
+    Ldnull         0
+L00009:
+    Stloc          5
+L00010:
+    Br             L00085
+L00011:
+    Ldstr          S00077  # "52d2cd7ebfe7de" · XOR giải ra: "key.txt"
+L00012:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00013:
+    Stloc          0
+L00014:
+    Ldarg          0
+L00015:
+    Ldstr          S00078  # "6bd2c73fbeedc96cf4ce" · XOR giải ra: "Resources/"
+L00016:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00017:
+    Ldstr          S00027  # "1.64.1"
+L00018:
+    Ldstr          S00079  # "16e3dc31a5f0d926" · XOR giải ra: "/Thanos/"
+L00019:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00020:
+    Ldloc          0
+L00021:
+    CallExtern     E0100 argc=4  # System.String System.String::Concat(System.String, System.String, System.String, System.String)
+L00022:
+    CallExtern     E0106 argc=2  # System.String System.IO.Path::Combine(System.String, System.String)
+L00023:
+    Stloc          1
+L00024:
+    Ldloc          1
+L00025:
+    CallExtern     E0107 argc=1  # System.Boolean System.IO.File::Exists(System.String)
+L00026:
+    Ldc_I4         0
+L00027:
+    Ceq            0
+L00028:
+    Stloc          6
+L00029:
+    Ldloc          6
+L00030:
+    Brtrue         L00034
+L00031:
+    Ldloc          1
+L00032:
+    Stloc          5
+L00033:
+    Br             L00085
+L00034:
+    Ldarg          0
+L00035:
+    Ldstr          S00080  # "6bd2c73fbeedc96cf4ce496db531654ce3" · XOR giải ra: "Resources/Thanos/"
+L00036:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00037:
+    Ldloc          0
+L00038:
+    CallExtern     E0023 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00039:
+    CallExtern     E0106 argc=2  # System.String System.IO.Path::Combine(System.String, System.String)
+L00040:
+    Stloc          2
+L00041:
+    Ldloc          2
+L00042:
+    CallExtern     E0107 argc=1  # System.Boolean System.IO.File::Exists(System.String)
+L00043:
+    Ldc_I4         0
+L00044:
+    Ceq            0
+L00045:
+    Stloc          6
+L00046:
+    Ldloc          6
+L00047:
+    Brtrue         L00051
+L00048:
+    Ldloc          2
+L00049:
+    Stloc          5
+L00050:
+    Br             L00085
+L00051:
+    Ldarg          0
+L00052:
+    Ldstr          S00081  # "6ddfd53ea4ec85" · XOR giải ra: "Thanos/"
+L00053:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00054:
+    Ldloc          0
+L00055:
+    CallExtern     E0023 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00056:
+    CallExtern     E0106 argc=2  # System.String System.IO.Path::Combine(System.String, System.String)
+L00057:
+    Stloc          3
+L00058:
+    Ldloc          3
+L00059:
+    CallExtern     E0107 argc=1  # System.Boolean System.IO.File::Exists(System.String)
+L00060:
+    Ldc_I4         0
+L00061:
+    Ceq            0
+L00062:
+    Stloc          6
+L00063:
+    Ldloc          6
+L00064:
+    Brtrue         L00068
+L00065:
+    Ldloc          3
+L00066:
+    Stloc          5
+L00067:
+    Br             L00085
+L00068:
+    Ldarg          0
+L00069:
+    Ldloc          0
+L00070:
+    CallExtern     E0106 argc=2  # System.String System.IO.Path::Combine(System.String, System.String)
+L00071:
+    Stloc          4
+L00072:
+    Ldloc          4
+L00073:
+    CallExtern     E0107 argc=1  # System.Boolean System.IO.File::Exists(System.String)
+L00074:
+    Ldc_I4         0
+L00075:
+    Ceq            0
+L00076:
+    Stloc          6
+L00077:
+    Ldloc          6
+L00078:
+    Brtrue         L00082
+L00079:
+    Ldloc          4
+L00080:
+    Stloc          5
+L00081:
+    Br             L00085
+L00082:
+    Ldnull         0
+L00083:
+    Stloc          5
+L00084:
+    Br             L00085
+L00085:
+    Ldloc          5
+L00086:
+    Ret            1
+L00087:
+.end

@@ -1,0 +1,68 @@
+# HeroSkin_4 · VM 6 · tên vai trò tổng hợp: HashUtf8EmptySafe
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00006
+
+.handler kind=2 type=none try=L00003:L00019 body=L00019:L00028
+L00000:
+    StackSpace     locals=3 stack=4
+L00001:
+    Newobj         E0021 argc=0  # System.Void System.Security.Cryptography.SHA256Managed::.ctor()
+L00002:
+    Stloc          0
+L00003:
+    Ldloc          0
+L00004:
+    CallExtern     E0012 argc=0  # System.Text.Encoding System.Text.Encoding::get_UTF8()
+L00005:
+    Ldarg          0
+L00006:
+    Dup            0
+L00007:
+    Brtrue         L00010
+L00008:
+    Pop            0
+L00009:
+    Ldstr          S00004  # ""
+L00010:
+    CallExtern     E0022 argc=1  # System.String System.String::Trim()
+L00011:
+    Ldstr          S00007  # "45fce60f87adf55dc8aa4237e46d3c" · XOR giải ra: "|KR_L2_TOK_2026"
+L00012:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00013:
+    CallExtern     E0023 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00014:
+    CallExtern     E0024 argc=2  # System.Byte[] System.Text.Encoding::GetBytes(System.String)
+L00015:
+    CallExtern     E0025 argc=2  # System.Byte[] System.Security.Cryptography.HashAlgorithm::ComputeHash(System.Byte[])
+L00016:
+    Stloc          1
+L00017:
+    Leave          L00028  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00018:
+    Br             L00019
+L00019:
+    Ldloc          0
+L00020:
+    Ldnull         0
+L00021:
+    Ceq            0
+L00022:
+    Stloc          2
+L00023:
+    Ldloc          2
+L00024:
+    Brtrue         L00027
+L00025:
+    Ldloc          0
+L00026:
+    CallExtern     E0026 argc=1  # System.Void System.IDisposable::Dispose()
+L00027:
+    Endfinally     -1
+L00028:
+    Ldloc          1
+L00029:
+    Ret            1
+L00030:
+.end

@@ -1,0 +1,672 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/SuperSaturday/View/CSuperSaturdayHomePageElementView.mjs.qjbc
+; Size: 3661 bytes (3661 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "./CSuperSaturdayHomePagePartView.mjs"
+;   from "../../../../MainApp.mjs"
+;   from "./CSuperSaturdayHomePagePreviewBounsElementView.mjs"
+;   from "../../../../Plugins/BqLog.mjs"
+; Exports:
+;   export CSuperSaturdayHomePageElementViewData;
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=2  cpool=0  bytecode_len=46  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=8  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ;   [ 1] enEntryType          var_idx=1 kind=0 const
+  ; ----- Bytecode (46 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] get_var_ref_check        1    ; stack -0 +1
+  [0x0013] get_field                jumpActivity    ; stack -1 +1
+  [0x0018] put_field                m_entryType    ; stack -2 +0
+  [0x001D] get_loc0                    ; stack -0 +1
+  [0x001E] array_from               nargs=0    ; stack -0 +1
+  [0x0021] put_field                m_activityEntranceImageUrls    ; stack -2 +0
+  [0x0026] get_loc0                    ; stack -0 +1
+  [0x0027] push_false                  ; stack -0 +1
+  [0x0028] put_field                m_isCustomCompetitionOpen    ; stack -2 +0
+  [0x002D] return_undef                ; stack -0 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=211  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=15  pc2line_len=12
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 1] new.target           scope=0 next=0 kind=0 
+  ;   [ 2] arguments            scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=3 kind=0 local const
+  ; ----- Bytecode (211 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc2                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc2                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       3    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            3    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            3    ; stack -0 +1
+  [0x0030] get_var                  N    ; stack -0 +1
+  [0x0035] get_field                UI_BINDING    ; stack -1 +1
+  [0x003A] put_field                jumpActivityElement    ; stack -2 +0
+  [0x003F] get_loc_check            3    ; stack -0 +1
+  [0x0042] get_var                  N    ; stack -0 +1
+  [0x0047] get_field                UI_BINDING    ; stack -1 +1
+  [0x004C] put_field                freeResElement    ; stack -2 +0
+  [0x0051] get_loc_check            3    ; stack -0 +1
+  [0x0054] get_var                  N    ; stack -0 +1
+  [0x0059] get_field                UI_BINDING    ; stack -1 +1
+  [0x005E] put_field                previewBonusElement    ; stack -2 +0
+  [0x0063] get_loc_check            3    ; stack -0 +1
+  [0x0066] get_var                  N    ; stack -0 +1
+  [0x006B] get_field                UI_BINDING    ; stack -1 +1
+  [0x0070] put_field                customCompetitionElement    ; stack -2 +0
+  [0x0075] get_loc_check            3    ; stack -0 +1
+  [0x0078] get_var                  N    ; stack -0 +1
+  [0x007D] get_field                UI_BINDING    ; stack -1 +1
+  [0x0082] put_field                jumpActivityScrollImageList    ; stack -2 +0
+  [0x0087] get_loc_check            3    ; stack -0 +1
+  [0x008A] get_var                  N    ; stack -0 +1
+  [0x008F] get_field                UI_BINDING    ; stack -1 +1
+  [0x0094] put_field                jumpActivityPreviewImage    ; stack -2 +0
+  [0x0099] get_loc_check            3    ; stack -0 +1
+  [0x009C] get_var                  N    ; stack -0 +1
+  [0x00A1] get_field                UI_BINDING    ; stack -1 +1
+  [0x00A6] put_field                customCompetitionJumpText    ; stack -2 +0
+  [0x00AB] get_loc_check            3    ; stack -0 +1
+  [0x00AE] get_var                  N    ; stack -0 +1
+  [0x00B3] get_field                UI_BINDING    ; stack -1 +1
+  [0x00B8] put_field                customPreviewImage    ; stack -2 +0
+  [0x00BD] get_loc_check            3    ; stack -0 +1
+  [0x00C0] get_var                  N    ; stack -0 +1
+  [0x00C5] get_field                UI_BINDING    ; stack -1 +1
+  [0x00CA] put_field                customeFirstTitle    ; stack -2 +0
+  [0x00CF] get_loc_check            3    ; stack -0 +1
+  [0x00D2] return                      ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=14  defined_args=0  stack_size=9
+  ;   closure_vars=4  cpool=0  bytecode_len=1432  locals=14
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=29  pc2line_len=79
+  ; ----- Locals / Args (14) -----
+  ;   [ 0] imagesCount          scope=3 next=6 kind=0 const lexical 
+  ;   [ 1] i                    scope=8 next=0 kind=0 lexical 
+  ;   [ 2] scrollImageElement   scope=9 next=1 kind=0 const lexical 
+  ;   [ 3] listScr              scope=2 next=-1 kind=0 const lexical 
+  ;   [ 4] aloneIcon            scope=2 next=3 kind=0 const lexical 
+  ;   [ 5] system               scope=2 next=4 kind=0 const lexical 
+  ;   [ 6] dataList             scope=2 next=5 kind=0 const lexical 
+  ;   [ 7] tips                 scope=13 next=6 kind=0 const lexical 
+  ;   [ 8] elementAmount        scope=15 next=6 kind=0 const lexical 
+  ;   [ 9] i                    scope=16 next=8 kind=0 lexical 
+  ;   [10] elementView          scope=17 next=9 kind=0 const lexical 
+  ;   [11] elementViewData      scope=17 next=10 kind=0 const lexical 
+  ;   [12] j                    scope=21 next=11 kind=0 lexical 
+  ;   [13] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (4) -----
+  ;   [ 0] enEntryType          var_idx=1 kind=0 const
+  ;   [ 1] bqlog                var_idx=4 kind=0 const
+  ;   [ 2] appInstance          var_idx=2 kind=0 const
+  ;   [ 3] CSuperSaturdayHomePagePreviewBounsElementViewData var_idx=3 kind=0 const
+  ; ----- Bytecode (1432 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 13    ; stack -1 +0
+  [0x0003] get_loc8                 13    ; stack -0 +1
+  [0x0005] get_field                jumpActivityElement    ; stack -1 +1
+  [0x000A] get_field                gameObject    ; stack -1 +1
+  [0x000F] get_field2               CustomSetActive    ; stack -1 +2
+  [0x0014] push_false                  ; stack -0 +1
+  [0x0015] call_method              nargs=1    ; stack -2 +1
+  [0x0018] drop                        ; stack -1 +0
+  [0x0019] get_loc8                 13    ; stack -0 +1
+  [0x001B] get_field                freeResElement    ; stack -1 +1
+  [0x0020] get_field                gameObject    ; stack -1 +1
+  [0x0025] get_field2               CustomSetActive    ; stack -1 +2
+  [0x002A] push_false                  ; stack -0 +1
+  [0x002B] call_method              nargs=1    ; stack -2 +1
+  [0x002E] drop                        ; stack -1 +0
+  [0x002F] get_loc8                 13    ; stack -0 +1
+  [0x0031] get_field                previewBonusElement    ; stack -1 +1
+  [0x0036] get_field                gameObject    ; stack -1 +1
+  [0x003B] get_field2               CustomSetActive    ; stack -1 +2
+  [0x0040] push_false                  ; stack -0 +1
+  [0x0041] call_method              nargs=1    ; stack -2 +1
+  [0x0044] drop                        ; stack -1 +0
+  [0x0045] get_loc8                 13    ; stack -0 +1
+  [0x0047] get_field                customCompetitionElement    ; stack -1 +1
+  [0x004C] get_field                gameObject    ; stack -1 +1
+  [0x0051] get_field2               CustomSetActive    ; stack -1 +2
+  [0x0056] push_false                  ; stack -0 +1
+  [0x0057] call_method              nargs=1    ; stack -2 +1
+  [0x005A] drop                        ; stack -1 +0
+  [0x005B] get_loc8                 13    ; stack -0 +1
+  [0x005D] get_field                m_data    ; stack -1 +1
+  [0x0062] get_field                m_entryType    ; stack -1 +1
+  [0x0067] set_loc_uninitialized    6    ; stack -0 +0
+  [0x006A] set_loc_uninitialized    5    ; stack -0 +0
+  [0x006D] set_loc_uninitialized    4    ; stack -0 +0
+  [0x0070] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0073] dup                         ; stack -1 +2
+  [0x0074] get_var_ref_check        0    ; stack -0 +1
+  [0x0077] get_field                jumpActivity    ; stack -1 +1
+  [0x007C] strict_eq                   ; stack -2 +1
+  [0x007D] if_false                 -> 0x01CA    ; stack -1 +0
+  [0x0082] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0085] get_loc8                 13    ; stack -0 +1
+  [0x0087] get_field                jumpActivityElement    ; stack -1 +1
+  [0x008C] get_field                gameObject    ; stack -1 +1
+  [0x0091] get_field2               CustomSetActive    ; stack -1 +2
+  [0x0096] push_true                   ; stack -0 +1
+  [0x0097] call_method              nargs=1    ; stack -2 +1
+  [0x009A] drop                        ; stack -1 +0
+  [0x009B] get_loc8                 13    ; stack -0 +1
+  [0x009D] get_field                m_data    ; stack -1 +1
+  [0x00A2] get_field                m_activityEntranceImageUrls    ; stack -1 +1
+  [0x00A7] get_length                  ; stack -1 +1
+  [0x00A8] put_loc0                    ; stack -1 +0
+  [0x00A9] get_loc_check            0    ; stack -0 +1
+  [0x00AC] push_1                      ; stack -0 +1
+  [0x00AD] strict_eq                   ; stack -2 +1
+  [0x00AE] if_false8                -> 0x00FD    ; stack -1 +0
+  [0x00B0] get_loc8                 13    ; stack -0 +1
+  [0x00B2] get_field                jumpActivityPreviewImage    ; stack -1 +1
+  [0x00B7] get_field                gameObject    ; stack -1 +1
+  [0x00BC] get_field2               CustomSetActive    ; stack -1 +2
+  [0x00C1] push_true                   ; stack -0 +1
+  [0x00C2] call_method              nargs=1    ; stack -2 +1
+  [0x00C5] drop                        ; stack -1 +0
+  [0x00C6] get_loc8                 13    ; stack -0 +1
+  [0x00C8] get_field                jumpActivityScrollImageList    ; stack -1 +1
+  [0x00CD] get_field                gameObject    ; stack -1 +1
+  [0x00D2] get_field2               CustomSetActive    ; stack -1 +2
+  [0x00D7] push_false                  ; stack -0 +1
+  [0x00D8] call_method              nargs=1    ; stack -2 +1
+  [0x00DB] drop                        ; stack -1 +0
+  [0x00DC] get_loc8                 13    ; stack -0 +1
+  [0x00DE] get_field                jumpActivityPreviewImage    ; stack -1 +1
+  [0x00E3] get_field2               SetImageUrl    ; stack -1 +2
+  [0x00E8] get_loc8                 13    ; stack -0 +1
+  [0x00EA] get_field                m_data    ; stack -1 +1
+  [0x00EF] get_field                m_activityEntranceImageUrls    ; stack -1 +1
+  [0x00F4] push_0                      ; stack -0 +1
+  [0x00F5] get_array_el                ; stack -2 +1
+  [0x00F6] call_method              nargs=1    ; stack -2 +1
+  [0x00F9] drop                        ; stack -1 +0
+  [0x00FA] goto16                   -> 0x0597    ; stack -0 +0
+  [0x00FD] get_loc_check            0    ; stack -0 +1
+  [0x0100] push_1                      ; stack -0 +1
+  [0x0101] gt                          ; stack -2 +1
+  [0x0102] if_false                 -> 0x0597    ; stack -1 +0
+  [0x0107] get_loc8                 13    ; stack -0 +1
+  [0x0109] get_field                jumpActivityPreviewImage    ; stack -1 +1
+  [0x010E] get_field                gameObject    ; stack -1 +1
+  [0x0113] get_field2               CustomSetActive    ; stack -1 +2
+  [0x0118] push_false                  ; stack -0 +1
+  [0x0119] call_method              nargs=1    ; stack -2 +1
+  [0x011C] drop                        ; stack -1 +0
+  [0x011D] get_loc8                 13    ; stack -0 +1
+  [0x011F] get_field                jumpActivityScrollImageList    ; stack -1 +1
+  [0x0124] get_field                gameObject    ; stack -1 +1
+  [0x0129] get_field2               CustomSetActive    ; stack -1 +2
+  [0x012E] push_true                   ; stack -0 +1
+  [0x012F] call_method              nargs=1    ; stack -2 +1
+  [0x0132] drop                        ; stack -1 +0
+  [0x0133] get_loc8                 13    ; stack -0 +1
+  [0x0135] get_field                jumpActivityScrollImageList    ; stack -1 +1
+  [0x013A] get_field2               SetElementAmount    ; stack -1 +2
+  [0x013F] get_loc_check            0    ; stack -0 +1
+  [0x0142] call_method              nargs=1    ; stack -2 +1
+  [0x0145] drop                        ; stack -1 +0
+  [0x0146] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0149] push_0                      ; stack -0 +1
+  [0x014A] put_loc1                    ; stack -1 +0
+  [0x014B] get_loc_check            1    ; stack -0 +1
+  [0x014E] get_loc_check            0    ; stack -0 +1
+  [0x0151] lt                          ; stack -2 +1
+  [0x0152] if_false                 -> 0x0597    ; stack -1 +0
+  [0x0157] set_loc_uninitialized    2    ; stack -0 +0
+  [0x015A] get_loc8                 13    ; stack -0 +1
+  [0x015C] get_field                jumpActivityScrollImageList    ; stack -1 +1
+  [0x0161] get_field2               GetElemenet    ; stack -1 +2
+  [0x0166] get_loc_check            1    ; stack -0 +1
+  [0x0169] call_method              nargs=1    ; stack -2 +1
+  [0x016C] put_loc2                    ; stack -1 +0
+  [0x016D] get_loc_check            2    ; stack -0 +1
+  [0x0170] lnot                        ; stack -1 +1
+  [0x0171] if_true8                 -> 0x01C0    ; stack -1 +0
+  [0x0173] get_loc_check            2    ; stack -0 +1
+  [0x0176] get_field                transform    ; stack -1 +1
+  [0x017B] get_field2               Find    ; stack -1 +2
+  [0x0180] push_atom_value          Image    ; stack -0 +1
+  [0x0185] call_method              nargs=1    ; stack -2 +1
+  [0x0188] get_field2               GetComponent    ; stack -1 +2
+  [0x018D] get_var                  puerts    ; stack -0 +1
+  [0x0192] get_field2               $typeof    ; stack -1 +2
+  [0x0197] get_var                  N    ; stack -0 +1
+  [0x019C] get_field                CUIHttpImageScript    ; stack -1 +1
+  [0x01A1] call_method              nargs=1    ; stack -2 +1
+  [0x01A4] call_method              nargs=1    ; stack -2 +1
+  [0x01A7] get_field2               SetImageUrl    ; stack -1 +2
+  [0x01AC] get_loc8                 13    ; stack -0 +1
+  [0x01AE] get_field                m_data    ; stack -1 +1
+  [0x01B3] get_field                m_activityEntranceImageUrls    ; stack -1 +1
+  [0x01B8] get_loc_check            1    ; stack -0 +1
+  [0x01BB] get_array_el                ; stack -2 +1
+  [0x01BC] call_method              nargs=1    ; stack -2 +1
+  [0x01BF] drop                        ; stack -1 +0
+  [0x01C0] get_loc_check            1    ; stack -0 +1
+  [0x01C3] post_inc                    ; stack -1 +2
+  [0x01C4] put_loc_check            1    ; stack -1 +0
+  [0x01C7] drop                        ; stack -1 +0
+  [0x01C8] goto8                    -> 0x014B    ; stack -0 +0
+  [0x01CA] dup                         ; stack -1 +2
+  [0x01CB] get_var_ref_check        0    ; stack -0 +1
+  [0x01CE] get_field                FreeRes    ; stack -1 +1
+  [0x01D3] strict_eq                   ; stack -2 +1
+  [0x01D4] if_false8                -> 0x01EF    ; stack -1 +0
+  [0x01D6] get_loc8                 13    ; stack -0 +1
+  [0x01D8] get_field                freeResElement    ; stack -1 +1
+  [0x01DD] get_field                gameObject    ; stack -1 +1
+  [0x01E2] get_field2               CustomSetActive    ; stack -1 +2
+  [0x01E7] push_true                   ; stack -0 +1
+  [0x01E8] call_method              nargs=1    ; stack -2 +1
+  [0x01EB] drop                        ; stack -1 +0
+  [0x01EC] goto16                   -> 0x0597    ; stack -0 +0
+  [0x01EF] dup                         ; stack -1 +2
+  [0x01F0] get_var_ref_check        0    ; stack -0 +1
+  [0x01F3] get_field                PreviewBonus    ; stack -1 +1
+  [0x01F8] strict_eq                   ; stack -2 +1
+  [0x01F9] if_false                 -> 0x0575    ; stack -1 +0
+  [0x01FE] get_loc8                 13    ; stack -0 +1
+  [0x0200] get_field                previewBonusElement    ; stack -1 +1
+  [0x0205] get_field                gameObject    ; stack -1 +1
+  [0x020A] get_field2               CustomSetActive    ; stack -1 +2
+  [0x020F] push_true                   ; stack -0 +1
+  [0x0210] call_method              nargs=1    ; stack -2 +1
+  [0x0213] drop                        ; stack -1 +0
+  [0x0214] get_var                  N    ; stack -0 +1
+  [0x0219] get_field                Utility    ; stack -1 +1
+  [0x021E] get_field2               FindChild    ; stack -1 +2
+  [0x0223] get_loc8                 13    ; stack -0 +1
+  [0x0225] get_field                previewBonusElement    ; stack -1 +1
+  [0x022A] get_field                gameObject    ; stack -1 +1
+  [0x022F] push_atom_value          bg/List    ; stack -0 +1
+  [0x0234] call_method              nargs=2    ; stack -2 +1
+  [0x0237] dup                         ; stack -1 +2
+  [0x0238] is_undefined_or_null        ; stack -1 +1
+  [0x0239] if_false8                -> 0x023F    ; stack -1 +0
+  [0x023B] drop                        ; stack -1 +0
+  [0x023C] undefined                   ; stack -0 +1
+  [0x023D] goto8                    -> 0x025E    ; stack -0 +0
+  [0x023F] get_field2               GetComponent    ; stack -1 +2
+  [0x0244] get_var                  puerts    ; stack -0 +1
+  [0x0249] get_field2               $typeof    ; stack -1 +2
+  [0x024E] get_var                  N    ; stack -0 +1
+  [0x0253] get_field                CUIListScript    ; stack -1 +1
+  [0x0258] call_method              nargs=1    ; stack -2 +1
+  [0x025B] call_method              nargs=1    ; stack -2 +1
+  [0x025E] put_loc3                    ; stack -1 +0
+  [0x025F] get_var                  N    ; stack -0 +1
+  [0x0264] get_field                Utility    ; stack -1 +1
+  [0x0269] get_field2               FindChild    ; stack -1 +2
+  [0x026E] get_loc8                 13    ; stack -0 +1
+  [0x0270] get_field                previewBonusElement    ; stack -1 +1
+  [0x0275] get_field                gameObject    ; stack -1 +1
+  [0x027A] push_atom_value          bg/PreviewImage/Icon    ; stack -0 +1
+  [0x027F] call_method              nargs=2    ; stack -2 +1
+  [0x0282] put_loc8                 4    ; stack -1 +0
+  [0x0284] get_var                  N    ; stack -0 +1
+  [0x0289] get_field                CSuperSaturdaySystem    ; stack -1 +1
+  [0x028E] get_field                instance    ; stack -1 +1
+  [0x0293] put_loc8                 5    ; stack -1 +0
+  [0x0295] get_loc_check            5    ; stack -0 +1
+  [0x0298] dup                         ; stack -1 +2
+  [0x0299] is_undefined_or_null        ; stack -1 +1
+  [0x029A] if_false8                -> 0x02A0    ; stack -1 +0
+  [0x029C] drop                        ; stack -1 +0
+  [0x029D] undefined                   ; stack -0 +1
+  [0x029E] goto8                    -> 0x02A8    ; stack -0 +0
+  [0x02A0] get_field2               GetBonusConfig    ; stack -1 +2
+  [0x02A5] call_method              nargs=0    ; stack -2 +1
+  [0x02A8] put_loc8                 6    ; stack -1 +0
+  [0x02AA] get_var_ref_check        1    ; stack -0 +1
+  [0x02AD] get_field                SGameLog    ; stack -1 +1
+  [0x02B2] get_field2               info    ; stack -1 +2
+  [0x02B7] push_atom_value          [SuperSaturday][CSuperSaturdayHomePageElementView] 奖励加成数量：    ; stack -0 +1
+  [0x02BC] get_field2               concat    ; stack -1 +2
+  [0x02C1] get_loc_check            6    ; stack -0 +1
+  [0x02C4] dup                         ; stack -1 +2
+  [0x02C5] is_undefined_or_null        ; stack -1 +1
+  [0x02C6] if_false8                -> 0x02CC    ; stack -1 +0
+  [0x02C8] drop                        ; stack -1 +0
+  [0x02C9] undefined                   ; stack -0 +1
+  [0x02CA] goto8                    -> 0x02D1    ; stack -0 +0
+  [0x02CC] get_field                Count    ; stack -1 +1
+  [0x02D1] call_method              nargs=1    ; stack -2 +1
+  [0x02D4] call_method              nargs=1    ; stack -2 +1
+  [0x02D7] drop                        ; stack -1 +0
+  [0x02D8] get_loc_check            6    ; stack -0 +1
+  [0x02DB] if_false                 -> 0x03B9    ; stack -1 +0
+  [0x02E0] get_loc_check            6    ; stack -0 +1
+  [0x02E3] get_field                Count    ; stack -1 +1
+  [0x02E8] push_1                      ; stack -0 +1
+  [0x02E9] eq                          ; stack -2 +1
+  [0x02EA] if_false                 -> 0x03B9    ; stack -1 +0
+  [0x02EF] set_loc_uninitialized    7    ; stack -0 +0
+  [0x02F2] get_var                  N    ; stack -0 +1
+  [0x02F7] get_field                CUICommonSystem    ; stack -1 +1
+  [0x02FC] get_field2               SetObjActive    ; stack -1 +2
+  [0x0301] get_loc_check            3    ; stack -0 +1
+  [0x0304] get_field                gameObject    ; stack -1 +1
+  [0x0309] push_false                  ; stack -0 +1
+  [0x030A] call_method              nargs=2    ; stack -2 +1
+  [0x030D] drop                        ; stack -1 +0
+  [0x030E] get_var                  N    ; stack -0 +1
+  [0x0313] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0318] get_field2               SetObjActive    ; stack -1 +2
+  [0x031D] get_loc_check            4    ; stack -0 +1
+  [0x0320] get_field                gameObject    ; stack -1 +1
+  [0x0325] push_true                   ; stack -0 +1
+  [0x0326] call_method              nargs=2    ; stack -2 +1
+  [0x0329] drop                        ; stack -1 +0
+  [0x032A] get_var                  N    ; stack -0 +1
+  [0x032F] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0334] get_field2               SetObjImage    ; stack -1 +2
+  [0x0339] get_loc_check            4    ; stack -0 +1
+  [0x033C] push_atom_value          UGUI/Form/HOK/178_SuperSaturday/Sprite/EntranceBouns/    ; stack -0 +1
+  [0x0341] get_field2               concat    ; stack -1 +2
+  [0x0346] get_loc_check            6    ; stack -0 +1
+  [0x0349] get_field2               get_Item    ; stack -1 +2
+  [0x034E] push_0                      ; stack -0 +1
+  [0x034F] call_method              nargs=1    ; stack -2 +1
+  [0x0352] get_field                szIconID    ; stack -1 +1
+  [0x0357] call_method              nargs=1    ; stack -2 +1
+  [0x035A] get_loc8                 13    ; stack -0 +1
+  [0x035C] get_field                m_puertProxyView    ; stack -1 +1
+  [0x0361] get_field                m_belongedFormScript    ; stack -1 +1
+  [0x0366] call_method              nargs=3    ; stack -2 +1
+  [0x0369] drop                        ; stack -1 +0
+  [0x036A] get_var                  N    ; stack -0 +1
+  [0x036F] get_field                Utility    ; stack -1 +1
+  [0x0374] get_field2               FindChild    ; stack -1 +2
+  [0x0379] get_loc8                 13    ; stack -0 +1
+  [0x037B] get_field                previewBonusElement    ; stack -1 +1
+  [0x0380] get_field                gameObject    ; stack -1 +1
+  [0x0385] push_atom_value          bg/PreviewImage/Icon/Bg/tips    ; stack -0 +1
+  [0x038A] call_method              nargs=2    ; stack -2 +1
+  [0x038D] put_loc8                 7    ; stack -1 +0
+  [0x038F] get_var                  N    ; stack -0 +1
+  [0x0394] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0399] get_field2               SetObjText    ; stack -1 +2
+  [0x039E] get_loc_check            7    ; stack -0 +1
+  [0x03A1] get_loc_check            6    ; stack -0 +1
+  [0x03A4] get_field2               get_Item    ; stack -1 +2
+  [0x03A9] push_0                      ; stack -0 +1
+  [0x03AA] call_method              nargs=1    ; stack -2 +1
+  [0x03AD] get_field                szTitleText    ; stack -1 +1
+  [0x03B2] call_method              nargs=2    ; stack -2 +1
+  [0x03B5] drop                        ; stack -1 +0
+  [0x03B6] goto16                   -> 0x0597    ; stack -0 +0
+  [0x03B9] get_loc_check            6    ; stack -0 +1
+  [0x03BC] if_false                 -> 0x0597    ; stack -1 +0
+  [0x03C1] get_loc_check            6    ; stack -0 +1
+  [0x03C4] get_field                Count    ; stack -1 +1
+  [0x03C9] push_2                      ; stack -0 +1
+  [0x03CA] gte                         ; stack -2 +1
+  [0x03CB] if_false                 -> 0x0597    ; stack -1 +0
+  [0x03D0] set_loc_uninitialized    8    ; stack -0 +0
+  [0x03D3] get_var                  N    ; stack -0 +1
+  [0x03D8] get_field                CUICommonSystem    ; stack -1 +1
+  [0x03DD] get_field2               SetObjActive    ; stack -1 +2
+  [0x03E2] get_loc_check            3    ; stack -0 +1
+  [0x03E5] get_field                gameObject    ; stack -1 +1
+  [0x03EA] push_true                   ; stack -0 +1
+  [0x03EB] call_method              nargs=2    ; stack -2 +1
+  [0x03EE] drop                        ; stack -1 +0
+  [0x03EF] get_var                  N    ; stack -0 +1
+  [0x03F4] get_field                CUICommonSystem    ; stack -1 +1
+  [0x03F9] get_field2               SetObjActive    ; stack -1 +2
+  [0x03FE] get_loc_check            4    ; stack -0 +1
+  [0x0401] get_field                gameObject    ; stack -1 +1
+  [0x0406] push_false                  ; stack -0 +1
+  [0x0407] call_method              nargs=2    ; stack -2 +1
+  [0x040A] drop                        ; stack -1 +0
+  [0x040B] push_2                      ; stack -0 +1
+  [0x040C] put_loc8                 8    ; stack -1 +0
+  [0x040E] get_loc_check            3    ; stack -0 +1
+  [0x0411] get_field2               SetElementAmount    ; stack -1 +2
+  [0x0416] get_loc_check            8    ; stack -0 +1
+  [0x0419] call_method              nargs=1    ; stack -2 +1
+  [0x041C] drop                        ; stack -1 +0
+  [0x041D] set_loc_uninitialized    9    ; stack -0 +0
+  [0x0420] push_0                      ; stack -0 +1
+  [0x0421] put_loc8                 9    ; stack -1 +0
+  [0x0423] get_loc_check            9    ; stack -0 +1
+  [0x0426] get_loc_check            8    ; stack -0 +1
+  [0x0429] lt                          ; stack -2 +1
+  [0x042A] if_false                 -> 0x0597    ; stack -1 +0
+  [0x042F] set_loc_uninitialized    11    ; stack -0 +0
+  [0x0432] set_loc_uninitialized    10    ; stack -0 +0
+  [0x0435] get_var_ref_check        2    ; stack -0 +1
+  [0x0438] get_field2               GetTsView    ; stack -1 +2
+  [0x043D] get_loc_check            3    ; stack -0 +1
+  [0x0440] get_field2               GetElemenet    ; stack -1 +2
+  [0x0445] get_loc_check            9    ; stack -0 +1
+  [0x0448] call_method              nargs=1    ; stack -2 +1
+  [0x044B] get_field                transform    ; stack -1 +1
+  [0x0450] get_field2               GetComponent    ; stack -1 +2
+  [0x0455] get_var                  puerts    ; stack -0 +1
+  [0x045A] get_field2               $typeof    ; stack -1 +2
+  [0x045F] get_var                  N    ; stack -0 +1
+  [0x0464] get_field                CUITsComponent    ; stack -1 +1
+  [0x0469] call_method              nargs=1    ; stack -2 +1
+  [0x046C] call_method              nargs=1    ; stack -2 +1
+  [0x046F] call_method              nargs=1    ; stack -2 +1
+  [0x0472] put_loc8                 10    ; stack -1 +0
+  [0x0474] get_var_ref_check        3    ; stack -0 +1
+  [0x0477] dup                         ; stack -1 +2
+  [0x0478] call_constructor         nargs=0    ; stack -2 +1
+  [0x047B] put_loc8                 11    ; stack -1 +0
+  [0x047D] get_loc_check            9    ; stack -0 +1
+  [0x0480] push_0                      ; stack -0 +1
+  [0x0481] strict_eq                   ; stack -2 +1
+  [0x0482] if_false8                -> 0x04DA    ; stack -1 +0
+  [0x0484] get_loc_check            11    ; stack -0 +1
+  [0x0487] get_loc_check            6    ; stack -0 +1
+  [0x048A] get_field                Count    ; stack -1 +1
+  [0x048F] put_field                totalBuffCount    ; stack -2 +0
+  [0x0494] get_loc_check            11    ; stack -0 +1
+  [0x0497] push_1                      ; stack -0 +1
+  [0x0498] put_field                buffCount    ; stack -2 +0
+  [0x049D] get_loc_check            11    ; stack -0 +1
+  [0x04A0] get_field                resInfo    ; stack -1 +1
+  [0x04A5] get_field2               push    ; stack -1 +2
+  [0x04AA] get_loc_check            6    ; stack -0 +1
+  [0x04AD] get_field2               get_Item    ; stack -1 +2
+  [0x04B2] get_loc_check            9    ; stack -0 +1
+  [0x04B5] call_method              nargs=1    ; stack -2 +1
+  [0x04B8] get_field                szIconID    ; stack -1 +1
+  [0x04BD] get_loc_check            6    ; stack -0 +1
+  [0x04C0] get_field2               get_Item    ; stack -1 +2
+  [0x04C5] get_loc_check            9    ; stack -0 +1
+  [0x04C8] call_method              nargs=1    ; stack -2 +1
+  [0x04CB] get_field                szTitleText    ; stack -1 +1
+  [0x04D0] array_from               nargs=2    ; stack -0 +1
+  [0x04D3] call_method              nargs=1    ; stack -2 +1
+  [0x04D6] drop                        ; stack -1 +0
+  [0x04D7] goto16                   -> 0x055B    ; stack -0 +0
+  [0x04DA] get_loc_check            11    ; stack -0 +1
+  [0x04DD] get_loc_check            6    ; stack -0 +1
+  [0x04E0] get_field                Count    ; stack -1 +1
+  [0x04E5] put_field                totalBuffCount    ; stack -2 +0
+  [0x04EA] get_loc_check            11    ; stack -0 +1
+  [0x04ED] get_loc_check            6    ; stack -0 +1
+  [0x04F0] get_field                Count    ; stack -1 +1
+  [0x04F5] push_1                      ; stack -0 +1
+  [0x04F6] sub                         ; stack -2 +1
+  [0x04F7] put_field                buffCount    ; stack -2 +0
+  [0x04FC] set_loc_uninitialized    12    ; stack -0 +0
+  [0x04FF] push_1                      ; stack -0 +1
+  [0x0500] put_loc8                 12    ; stack -1 +0
+  [0x0502] get_loc_check            12    ; stack -0 +1
+  [0x0505] get_loc_check            6    ; stack -0 +1
+  [0x0508] get_field                Count    ; stack -1 +1
+  [0x050D] lt                          ; stack -2 +1
+  [0x050E] if_false8                -> 0x055B    ; stack -1 +0
+  [0x0510] get_loc_check            12    ; stack -0 +1
+  [0x0513] push_3                      ; stack -0 +1
+  [0x0514] lt                          ; stack -2 +1
+  [0x0515] if_false8                -> 0x055B    ; stack -1 +0
+  [0x0517] get_loc_check            11    ; stack -0 +1
+  [0x051A] get_field                resInfo    ; stack -1 +1
+  [0x051F] get_field2               push    ; stack -1 +2
+  [0x0524] get_loc_check            6    ; stack -0 +1
+  [0x0527] get_field2               get_Item    ; stack -1 +2
+  [0x052C] get_loc_check            12    ; stack -0 +1
+  [0x052F] call_method              nargs=1    ; stack -2 +1
+  [0x0532] get_field                szIconID    ; stack -1 +1
+  [0x0537] get_loc_check            6    ; stack -0 +1
+  [0x053A] get_field2               get_Item    ; stack -1 +2
+  [0x053F] get_loc_check            12    ; stack -0 +1
+  [0x0542] call_method              nargs=1    ; stack -2 +1
+  [0x0545] get_field                szTitleText    ; stack -1 +1
+  [0x054A] array_from               nargs=2    ; stack -0 +1
+  [0x054D] call_method              nargs=1    ; stack -2 +1
+  [0x0550] drop                        ; stack -1 +0
+  [0x0551] get_loc_check            12    ; stack -0 +1
+  [0x0554] post_inc                    ; stack -1 +2
+  [0x0555] put_loc_check            12    ; stack -1 +0
+  [0x0558] drop                        ; stack -1 +0
+  [0x0559] goto8                    -> 0x0502    ; stack -0 +0
+  [0x055B] get_loc_check            10    ; stack -0 +1
+  [0x055E] get_field2               SetData    ; stack -1 +2
+  [0x0563] get_loc_check            11    ; stack -0 +1
+  [0x0566] call_method              nargs=1    ; stack -2 +1
+  [0x0569] drop                        ; stack -1 +0
+  [0x056A] get_loc_check            9    ; stack -0 +1
+  [0x056D] post_inc                    ; stack -1 +2
+  [0x056E] put_loc_check            9    ; stack -1 +0
+  [0x0571] drop                        ; stack -1 +0
+  [0x0572] goto16                   -> 0x0423    ; stack -0 +0
+  [0x0575] dup                         ; stack -1 +2
+  [0x0576] get_var_ref_check        0    ; stack -0 +1
+  [0x0579] get_field                CustomCompetition    ; stack -1 +1
+  [0x057E] strict_eq                   ; stack -2 +1
+  [0x057F] if_false8                -> 0x0597    ; stack -1 +0
+  [0x0581] get_loc8                 13    ; stack -0 +1
+  [0x0583] get_field                customCompetitionElement    ; stack -1 +1
+  [0x0588] get_field                gameObject    ; stack -1 +1
+  [0x058D] get_field2               CustomSetActive    ; stack -1 +2
+  [0x0592] push_true                   ; stack -0 +1
+  [0x0593] call_method              nargs=1    ; stack -2 +1
+  [0x0596] drop                        ; stack -1 +0
+  [0x0597] return_undef                ; stack -0 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function <eval> =====
+  ;   args=0  vars=4  defined_args=0  stack_size=3
+  ;   closure_vars=7  cpool=3  bytecode_len=65  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=14
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] CSuperSaturdayHomePageElementViewData scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ;   [ 2] CSuperSaturdayHomePageElementView scope=4 next=-1 kind=0 const lexical 
+  ;   [ 3] <class_fields_init>  scope=5 next=2 kind=0 const lexical captured
+  ; ----- Closure Vars (7) -----
+  ;   [ 0] CBusinessViewController var_idx=0 kind=0 const
+  ;   [ 1] enEntryType          var_idx=1 kind=0 const
+  ;   [ 2] appInstance          var_idx=2 kind=0 const
+  ;   [ 3] CSuperSaturdayHomePagePreviewBounsElementViewData var_idx=3 kind=0 const
+  ;   [ 4] bqlog                var_idx=4 kind=0 const
+  ;   [ 5] CSuperSaturdayHomePageElementViewData var_idx=0 kind=0 local 
+  ;   [ 6] CSuperSaturdayHomePageElementView var_idx=1 kind=0 local 
+  ; ----- Constant Pool (3 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ; ----- Bytecode (65 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] undefined                   ; stack -0 +1
+  [0x0008] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000B] push_const8              c[0]    ; stack -0 +1
+  [0x000D] define_class             CSuperSaturdayHomePageElementViewData 0    ; stack -2 +2
+  [0x0013] undefined                   ; stack -0 +1
+  [0x0014] put_loc1                    ; stack -1 +0
+  [0x0015] drop                        ; stack -1 +0
+  [0x0016] set_loc0                    ; stack -1 +1
+  [0x0017] close_loc                1    ; stack -0 +0
+  [0x001A] put_var_ref              5    ; stack -1 +0
+  [0x001D] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0020] get_var_ref_check        0    ; stack -0 +1
+  [0x0023] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0026] push_const8              c[1]    ; stack -0 +1
+  [0x0028] define_class             CSuperSaturdayHomePageElementView 1    ; stack -2 +2
+  [0x002E] fclosure8                c[2]    ; stack -0 +1
+  [0x0030] define_method            RefreshUI 0    ; stack -2 +1
+  [0x0036] undefined                   ; stack -0 +1
+  [0x0037] put_loc3                    ; stack -1 +0
+  [0x0038] drop                        ; stack -1 +0
+  [0x0039] set_loc2                    ; stack -1 +1
+  [0x003A] close_loc                3    ; stack -0 +0
+  [0x003D] put_var_ref              6    ; stack -1 +0
+  [0x0040] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+

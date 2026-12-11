@@ -1,12 +1,14 @@
 import{MenuCompiler,compileAndStore,publicVersion,versionMeta,getArtifact,artifactWire,storedWire,MAX_SOURCE,ABI}from'./menu_versions.mjs';
 export{MenuCompiler};
 import{deviceProfile,identityMatches,publicDevice}from'./devices.mjs';
+import{aovRoutes,aovClaims}from'./aov_xlua.mjs';
 import {b64u,bytes,unb64,random,sha,hmac,equal,passwordHash,wrapKeys,unwrapKeys,signToken,verifyToken,newLicenseKey}from './crypto.mjs';
 import {runtimeMeta,runtimeWire}from './runtime_payloads.mjs';
 import {entranceBase64}from './compiler/entrance-base-data.mjs';
 import {SELLER_MESSAGES,ensureSellerTables,adminSellerRoutes,sellerPortalRoutes,storeKeyVault,revealKeyVault,attachFullKeys,getLicenseBrandAssets}from './sellers.mjs';
 const messages={...SELLER_MESSAGES,INVALID_REQUEST:'Dữ liệu không hợp lệ.',UNAUTHORIZED:'Vui lòng đăng nhập quản trị.',FORBIDDEN:'Yêu cầu không được phép.',RATE_LIMITED:'Bạn thử quá nhanh. Vui lòng chờ một phút.',KEY_INVALID:'Key không tồn tại.',KEY_BLOCKED:'Key đã bị khóa.',KEY_EXPIRED:'Key đã hết hạn.',DEVICE_LIMIT:'Key đã đủ số thiết bị được phép.',DEVICE_MISMATCH:'ID máy không khớp với thiết bị đã liên kết. Dùng bản mới trên máy đã đăng ký hoặc đặt lại thiết bị.',CHALLENGE_INVALID:'Phiên đăng nhập đã hết hạn. Vui lòng thử lại.',RELEASE_DISABLED:'Bản phát hành chưa được mở hoặc đã bị khóa.',SESSION_REVOKED:'Phiên đã bị thu hồi. Vui lòng đăng nhập lại.',PASSWORD_INVALID:'Mật khẩu quản trị không đúng.',NOT_FOUND:'Không tìm thấy dữ liệu.'};
 class ApiError extends Error{constructor(code,status=400){super(code);this.code=code;this.status=status;}}
+Object.assign(messages,{AOV_RELEASE_REQUIRED:'Bản phát hành này không dành cho Liên Quân.',AOV_PROTOCOL_MISMATCH:'Client Liên Quân không đúng giao thức XLua.',AOV_HEADER_INVALID:'Yêu cầu XLua không hợp lệ.'});
 const fail=(code,status)=>{throw new ApiError(code,status);};
 const now=env=>env.__clock?env.__clock():Math.floor(Date.now()/1000);
 const json=(body,status=200,headers={})=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...headers}});
@@ -32,6 +34,7 @@ function assertLicense(license,time){if(!license)fail('KEY_INVALID',401);if(lice
 function profile(value,releaseId){try{return deviceProfile(value,releaseId);}catch{fail('INVALID_REQUEST',400);}}
 function bindDevice(row,p){if(!identityMatches(row,p))fail('DEVICE_MISMATCH',403);}
 async function grant(env,license,session,release,deviceHash,nonce,refreshToken){const time=now(env);const exp=Math.min(time+Number(env.TOKEN_TTL_SECONDS||900),license.expires_at);const challenge=await env.DB.prepare('SELECT client_nonce FROM challenges WHERE id=?').bind(session.challenge_id).first();const claims={cnonce:challenge.client_nonce,iss:env.ISSUER||'nvhmod-license',aud:env.AUDIENCE||'NVHMOD',sub:license.id,sid:session.id,did:deviceHash,rid:release.id,kid:env.SIGNING_KID,nonce,iat:time,nbf:time-10,exp,lexp:license.expires_at,features:['core'],psha:release.payload_sha256};
+ Object.assign(claims,aovClaims(release));
  if(['ram_v1','channel_v1'].includes(release.wrapped_keys)){const meta=release.wrapped_keys==='ram_v1'?runtimeMeta(release.id):await versionMeta(env,release.id);if(!meta||meta.sha256!==release.payload_sha256)fail('RELEASE_DISABLED',403);claims.delivery='ram_v1';claims.pbytes=meta.bytes;}
  else{const keys=await unwrapKeys(env.RELEASE_MASTER_KEY,release.id,release.wrapped_keys);claims.pk_enc=keys.enc;claims.pk_mac=keys.mac;}
  if(session.channel_id){claims.channel=session.channel_id;claims.abi=ABI;claims.version=release.version;}
@@ -376,7 +379,7 @@ const sellerHelpers={now,json,body,string,integer,normalizeKey,id,fail,audit,lim
 async function fetchHandler(request,env){
  const url=new URL(request.url);const path=url.pathname;
  if(path==='/api/health')return json({ok:true,service:'nvhmod-license',version:1});
- if(path.startsWith('/api/')){secretReady(env);const runtime=await runtimeDownload(request,env,path);if(runtime)return runtime;const auth=await publicAuth(request,env,path);if(auth)return auth;const seller=await sellerPortalRoutes(request,env,path,sellerHelpers);if(seller)return seller;const administration=await adminRoutes(request,env,path);if(administration)return administration;fail('NOT_FOUND',404);}
+ if(path.startsWith('/api/')){secretReady(env);const aov=await aovRoutes(request,env,path,{json,body,string,fail,publicAuth});if(aov)return aov;const runtime=await runtimeDownload(request,env,path);if(runtime)return runtime;const auth=await publicAuth(request,env,path);if(auth)return auth;const seller=await sellerPortalRoutes(request,env,path,sellerHelpers);if(seller)return seller;const administration=await adminRoutes(request,env,path);if(administration)return administration;fail('NOT_FOUND',404);}
  return env.ASSETS.fetch(request);
 }
 export default {

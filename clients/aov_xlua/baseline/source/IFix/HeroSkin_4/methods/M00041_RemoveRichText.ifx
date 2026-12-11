@@ -1,0 +1,210 @@
+# HeroSkin_4 · VM 41 · tên vai trò tổng hợp: RemoveRichText
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.CChatController::RemoveRichText(System.String&)
+.function M00041
+
+L00000:
+    StackSpace     locals=5 stack=2
+L00001:
+    Ldarg          1
+L00002:
+    Ldind_Ref      0
+L00003:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00004:
+    Ldc_I4         0
+L00005:
+    Ceq            0
+L00006:
+    Stloc          4
+L00007:
+    Ldloc          4
+L00008:
+    Brtrue         L00010
+L00009:
+    Br             L00100
+L00010:
+    Ldarg          1
+L00011:
+    Ldind_Ref      0
+L00012:
+    Call           M00038 argc=1  # HandleKeyCommand
+L00013:
+    Ldc_I4         0
+L00014:
+    Ceq            0
+L00015:
+    Stloc          4
+L00016:
+    Ldloc          4
+L00017:
+    Brtrue         L00022
+L00018:
+    Ldarg          1
+L00019:
+    Ldstr          S00004  # ""
+L00020:
+    Stind_Ref      0
+L00021:
+    Br             L00100
+L00022:
+    Ldarg          1
+L00023:
+    Ldind_Ref      0
+L00024:
+    Ldc_I4         60
+L00025:
+    CallExtern     E0090 argc=2  # System.Int32 System.String::IndexOf(System.Char)
+L00026:
+    Ldc_I4         0
+L00027:
+    Blt            L00035
+L00028:
+    Ldarg          1
+L00029:
+    Ldind_Ref      0
+L00030:
+    Ldc_I4         62
+L00031:
+    CallExtern     E0090 argc=2  # System.Int32 System.String::IndexOf(System.Char)
+L00032:
+    Ldc_I4         0
+L00033:
+    Clt            0
+L00034:
+    Br             L00036
+L00035:
+    Ldc_I4         1
+L00036:
+    Stloc          4
+L00037:
+    Ldloc          4
+L00038:
+    Brtrue         L00100
+L00039:
+    Ldarg          1
+L00040:
+    Ldind_Ref      0
+L00041:
+    CallExtern     E0010 argc=1  # System.Int32 System.String::get_Length()
+L00042:
+    Newobj         E0049 argc=1  # System.Void System.Text.StringBuilder::.ctor(System.Int32)
+L00043:
+    Stloc          0
+L00044:
+    Ldc_I4         0
+L00045:
+    Stloc          1
+L00046:
+    Ldc_I4         0
+L00047:
+    Stloc          2
+L00048:
+    Br             L00088
+L00049:
+    Ldarg          1
+L00050:
+    Ldind_Ref      0
+L00051:
+    Ldloc          2
+L00052:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00053:
+    Stloc          3
+L00054:
+    Ldloc          3
+L00055:
+    Ldc_I4         60
+L00056:
+    Ceq            0
+L00057:
+    Ldc_I4         0
+L00058:
+    Ceq            0
+L00059:
+    Stloc          4
+L00060:
+    Ldloc          4
+L00061:
+    Brtrue         L00065
+L00062:
+    Ldc_I4         1
+L00063:
+    Stloc          1
+L00064:
+    Br             L00084
+L00065:
+    Ldloc          3
+L00066:
+    Ldc_I4         62
+L00067:
+    Ceq            0
+L00068:
+    Ldc_I4         0
+L00069:
+    Ceq            0
+L00070:
+    Stloc          4
+L00071:
+    Ldloc          4
+L00072:
+    Brtrue         L00076
+L00073:
+    Ldc_I4         0
+L00074:
+    Stloc          1
+L00075:
+    Br             L00084
+L00076:
+    Ldloc          1
+L00077:
+    Stloc          4
+L00078:
+    Ldloc          4
+L00079:
+    Brtrue         L00084
+L00080:
+    Ldloc          0
+L00081:
+    Ldloc          3
+L00082:
+    CallExtern     E0050 argc=2  # System.Text.StringBuilder System.Text.StringBuilder::Append(System.Char)
+L00083:
+    Pop            0
+L00084:
+    Ldloc          2
+L00085:
+    Ldc_I4         1
+L00086:
+    Add            0
+L00087:
+    Stloc          2
+L00088:
+    Ldloc          2
+L00089:
+    Ldarg          1
+L00090:
+    Ldind_Ref      0
+L00091:
+    CallExtern     E0010 argc=1  # System.Int32 System.String::get_Length()
+L00092:
+    Clt            0
+L00093:
+    Stloc          4
+L00094:
+    Ldloc          4
+L00095:
+    Brtrue         L00049
+L00096:
+    Ldarg          1
+L00097:
+    Ldloc          0
+L00098:
+    CallExtern     E0051 argc=1  # System.String System.Object::ToString()
+L00099:
+    Stind_Ref      0
+L00100:
+    Ret            0
+L00101:
+.end

@@ -1,0 +1,661 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/Dimension/SwitchGender/DimensionSwitchGenderConfirmFormLogic.mjs.qjbc
+; Size: 3816 bytes (3816 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "./DimensionSwitchGenderConfirmFormView.mjs"
+;   from "../../../../MainApp.mjs"
+;   from "../DimensionLogic.mjs"
+;   from "../DimensionModel.mjs"
+;   from "../DimensionSystem.mjs"
+; Exports:
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=2  cpool=0  bytecode_len=77  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=9  pc2line_len=5
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 1] new.target           scope=0 next=0 kind=0 
+  ;   [ 2] arguments            scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ;   [ 1] DimensionSwitchGenderConfirmFormViewData var_idx=2 kind=0 const
+  ; ----- Bytecode (77 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc2                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc2                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       3    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            3    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            3    ; stack -0 +1
+  [0x0030] get_var_ref_check        1    ; stack -0 +1
+  [0x0033] dup                         ; stack -1 +2
+  [0x0034] call_constructor         nargs=0    ; stack -2 +1
+  [0x0037] put_field                viewData    ; stack -2 +0
+  [0x003C] get_loc_check            3    ; stack -0 +1
+  [0x003F] get_var                  undefined    ; stack -0 +1
+  [0x0044] put_field                changeData    ; stack -2 +0
+  [0x0049] get_loc_check            3    ; stack -0 +1
+  [0x004C] return                      ; stack -1 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=1
+  ;   closure_vars=1  cpool=0  bytecode_len=4  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=14  pc2line_len=2
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=3 kind=0 const
+  ; ----- Bytecode (4 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] return                      ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=1
+  ;   closure_vars=1  cpool=0  bytecode_len=14  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=17  pc2line_len=2
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] DimensionLogic       var_idx=4 kind=0 const
+  ; ----- Bytecode (14 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] get_field                DimensionFormPaths    ; stack -1 +1
+  [0x0008] get_field                SwitchGenderConfirmFormPath    ; stack -1 +1
+  [0x000D] return                      ; stack -1 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=9  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=20  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] cmp                  scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] DimensionSwitchGenderConfirmFormView var_idx=1 kind=0 const
+  ; ----- Bytecode (9 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] dup                         ; stack -1 +2
+  [0x0004] get_arg0                    ; stack -0 +1
+  [0x0005] call_constructor         nargs=1    ; stack -2 +1
+  [0x0008] return                      ; stack -1 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=34  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=23  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (34 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_loc0                    ; stack -0 +1
+  [0x0004] get_field                m_startParam    ; stack -1 +1
+  [0x0009] put_field                changeData    ; stack -2 +0
+  [0x000E] get_loc0                    ; stack -0 +1
+  [0x000F] get_field2               OnRegisterEvent    ; stack -1 +2
+  [0x0014] call_method              nargs=0    ; stack -2 +1
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] get_loc0                    ; stack -0 +1
+  [0x0019] get_field2               OnBegin    ; stack -1 +2
+  [0x001E] call_method              nargs=0    ; stack -2 +1
+  [0x0021] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=22  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=28  pc2line_len=3
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (22 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               OnUnregisterEvent    ; stack -1 +2
+  [0x0008] call_method              nargs=0    ; stack -2 +1
+  [0x000B] drop                        ; stack -1 +0
+  [0x000C] get_loc0                    ; stack -0 +1
+  [0x000D] get_field2               OnEnd    ; stack -1 +2
+  [0x0012] call_method              nargs=0    ; stack -2 +1
+  [0x0015] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=32  pc2line_len=1
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=33  pc2line_len=1
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=4
+  ;   closure_vars=3  cpool=0  bytecode_len=177  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=37  pc2line_len=10
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] dimensionSystem      scope=7 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] this                 var_idx=0 kind=0 local 
+  ;   [ 1] appInstance          var_idx=0 kind=0 const
+  ;   [ 2] DimensionSystem      var_idx=1 kind=0 const
+  ; ----- Bytecode (177 bytes) -----
+  [0x0000] get_var                  N    ; stack -0 +1
+  [0x0005] get_field                CMatchingSystem    ; stack -1 +1
+  [0x000A] get_field2               GetInstance    ; stack -1 +2
+  [0x000F] call_method              nargs=0    ; stack -2 +1
+  [0x0012] get_field                IsInMatching    ; stack -1 +1
+  [0x0017] if_false8                -> 0x0037    ; stack -1 +0
+  [0x0019] get_var                  N    ; stack -0 +1
+  [0x001E] get_field                CMessageBoxHelper    ; stack -1 +1
+  [0x0023] get_field                instance    ; stack -1 +1
+  [0x0028] get_field2               OpenTips    ; stack -1 +2
+  [0x002D] push_atom_value          Dimension_SwitchGender_IsMatchingTips    ; stack -0 +1
+  [0x0032] push_true                   ; stack -0 +1
+  [0x0033] call_method              nargs=2    ; stack -2 +1
+  [0x0036] return_undef                ; stack -0 +0
+  [0x0037] get_var                  N    ; stack -0 +1
+  [0x003C] get_field                CMatchingSystem    ; stack -1 +1
+  [0x0041] get_field2               GetInstance    ; stack -1 +2
+  [0x0046] call_method              nargs=0    ; stack -2 +1
+  [0x0049] get_field                IsInMatchingTeam    ; stack -1 +1
+  [0x004E] if_false8                -> 0x006E    ; stack -1 +0
+  [0x0050] get_var                  N    ; stack -0 +1
+  [0x0055] get_field                CMessageBoxHelper    ; stack -1 +1
+  [0x005A] get_field                instance    ; stack -1 +1
+  [0x005F] get_field2               OpenTips    ; stack -1 +2
+  [0x0064] push_atom_value          Dimension_SwitchGender_IsInTeamTips    ; stack -0 +1
+  [0x0069] push_true                   ; stack -0 +1
+  [0x006A] call_method              nargs=2    ; stack -2 +1
+  [0x006D] return_undef                ; stack -0 +0
+  [0x006E] get_var                  N    ; stack -0 +1
+  [0x0073] get_field                CDimensionSystem    ; stack -1 +1
+  [0x0078] get_field                IsSwitchGenderFree    ; stack -1 +1
+  [0x007D] dup                         ; stack -1 +2
+  [0x007E] if_true8                 -> 0x008A    ; stack -1 +0
+  [0x0080] drop                        ; stack -1 +0
+  [0x0081] get_var_ref0                ; stack -0 +1
+  [0x0082] get_field2               IsSwitchGenderCardEnough    ; stack -1 +2
+  [0x0087] call_method              nargs=0    ; stack -2 +1
+  [0x008A] if_false8                -> 0x00B0    ; stack -1 +0
+  [0x008C] set_loc_uninitialized    0    ; stack -0 +0
+  [0x008F] get_var_ref_check        1    ; stack -0 +1
+  [0x0092] get_field2               GetSystem    ; stack -1 +2
+  [0x0097] get_var_ref_check        2    ; stack -0 +1
+  [0x009A] call_method              nargs=1    ; stack -2 +1
+  [0x009D] put_loc0                    ; stack -1 +0
+  [0x009E] get_loc_check            0    ; stack -0 +1
+  [0x00A1] get_field2               ReqChangeGender    ; stack -1 +2
+  [0x00A6] get_var_ref0                ; stack -0 +1
+  [0x00A7] get_field                changeData    ; stack -1 +1
+  [0x00AC] call_method              nargs=1    ; stack -2 +1
+  [0x00AF] drop                        ; stack -1 +0
+  [0x00B0] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=2  cpool=1  bytecode_len=50  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=35  pc2line_len=7
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 captured
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] appInstance          var_idx=3 kind=0 const
+  ;   [ 1] DimensionSystem      var_idx=6 kind=0 const
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[12] _function_9
+  ; ----- Bytecode (50 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               BuildFormViewData    ; stack -1 +2
+  [0x0008] call_method              nargs=0    ; stack -2 +1
+  [0x000B] drop                        ; stack -1 +0
+  [0x000C] get_loc0                    ; stack -0 +1
+  [0x000D] get_field                m_view    ; stack -1 +1
+  [0x0012] get_field2               SetConfirmBtnClick    ; stack -1 +2
+  [0x0017] fclosure8                c[12]    ; stack -0 +1
+  [0x0019] call_method              nargs=1    ; stack -2 +1
+  [0x001C] drop                        ; stack -1 +0
+  [0x001D] get_loc0                    ; stack -0 +1
+  [0x001E] get_field                m_view    ; stack -1 +1
+  [0x0023] get_field2               SetData    ; stack -1 +2
+  [0x0028] get_loc0                    ; stack -0 +1
+  [0x0029] get_field                viewData    ; stack -1 +1
+  [0x002E] call_method              nargs=1    ; stack -2 +1
+  [0x0031] return_undef                ; stack -0 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=55  pc2line_len=1
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #11 =====
+
+
+  ; ===== Function #12: function _builtin_0 =====
+  ;   args=0  vars=3  defined_args=0  stack_size=6
+  ;   closure_vars=1  cpool=0  bytecode_len=234  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=56  pc2line_len=10
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] switchGenderCardCost scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] gender               scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] DimensionModel       var_idx=5 kind=0 const
+  ; ----- Bytecode (234 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0008] get_var                  N    ; stack -0 +1
+  [0x000D] get_field                CDimensionSystem    ; stack -1 +1
+  [0x0012] get_field2               GetSwitchGenderCardCost    ; stack -1 +2
+  [0x0017] call_method              nargs=0    ; stack -2 +1
+  [0x001A] put_loc0                    ; stack -1 +0
+  [0x001B] get_var                  N    ; stack -0 +1
+  [0x0020] get_field                CDimensionSystem    ; stack -1 +1
+  [0x0025] get_field2               GetDimensionHeroGender    ; stack -1 +2
+  [0x002A] call_method              nargs=0    ; stack -2 +1
+  [0x002D] put_loc1                    ; stack -1 +0
+  [0x002E] get_loc_check            1    ; stack -0 +1
+  [0x0031] get_loc2                    ; stack -0 +1
+  [0x0032] get_field                changeData    ; stack -1 +1
+  [0x0037] get_field                gender    ; stack -1 +1
+  [0x003C] strict_neq                  ; stack -2 +1
+  [0x003D] if_false8                -> 0x005C    ; stack -1 +0
+  [0x003F] get_loc2                    ; stack -0 +1
+  [0x0040] get_field                viewData    ; stack -1 +1
+  [0x0045] get_var_ref_check        0    ; stack -0 +1
+  [0x0048] get_field2               GetLocalRules    ; stack -1 +2
+  [0x004D] push_atom_value          Dimension_SwitchGender_HasGender_PopupHint    ; stack -0 +1
+  [0x0052] call_method              nargs=1    ; stack -2 +1
+  [0x0055] put_field                ruleTexts    ; stack -2 +0
+  [0x005A] goto8                    -> 0x0077    ; stack -0 +0
+  [0x005C] get_loc2                    ; stack -0 +1
+  [0x005D] get_field                viewData    ; stack -1 +1
+  [0x0062] get_var_ref_check        0    ; stack -0 +1
+  [0x0065] get_field2               GetLocalRules    ; stack -1 +2
+  [0x006A] push_atom_value          Dimension_SwitchGender_NoGender_PopupHint    ; stack -0 +1
+  [0x006F] call_method              nargs=1    ; stack -2 +1
+  [0x0072] put_field                ruleTexts    ; stack -2 +0
+  [0x0077] get_loc2                    ; stack -0 +1
+  [0x0078] get_field                viewData    ; stack -1 +1
+  [0x007D] get_var                  N    ; stack -0 +1
+  [0x0082] get_field                CDimensionSystem    ; stack -1 +1
+  [0x0087] get_field                IsSwitchGenderFree    ; stack -1 +1
+  [0x008C] if_false8                -> 0x00BA    ; stack -1 +0
+  [0x008E] get_var                  N    ; stack -0 +1
+  [0x0093] get_field                CTextManager    ; stack -1 +1
+  [0x0098] get_field2               GetInstance    ; stack -1 +2
+  [0x009D] call_method              nargs=0    ; stack -2 +1
+  [0x00A0] get_field2               GetText    ; stack -1 +2
+  [0x00A5] push_atom_value          Dimension_SwitchGender_FirstSwitchFreeHint    ; stack -0 +1
+  [0x00AA] get_loc_check            0    ; stack -0 +1
+  [0x00AD] get_field2               toString    ; stack -1 +2
+  [0x00B2] call_method              nargs=0    ; stack -2 +1
+  [0x00B5] call_method              nargs=2    ; stack -2 +1
+  [0x00B8] goto8                    -> 0x00E4    ; stack -0 +0
+  [0x00BA] get_var                  N    ; stack -0 +1
+  [0x00BF] get_field                CTextManager    ; stack -1 +1
+  [0x00C4] get_field2               GetInstance    ; stack -1 +2
+  [0x00C9] call_method              nargs=0    ; stack -2 +1
+  [0x00CC] get_field2               GetText    ; stack -1 +2
+  [0x00D1] push_atom_value          Dimension_SwitchGender_CardCostHint    ; stack -0 +1
+  [0x00D6] get_loc_check            0    ; stack -0 +1
+  [0x00D9] get_field2               toString    ; stack -1 +2
+  [0x00DE] call_method              nargs=0    ; stack -2 +1
+  [0x00E1] call_method              nargs=2    ; stack -2 +1
+  [0x00E4] put_field                contentText    ; stack -2 +0
+  [0x00E9] return_undef                ; stack -0 +0
+  ; ===== End Function #12 =====
+
+
+  ; ===== Function #13: function _builtin_0 =====
+  ;   args=1  vars=12  defined_args=0  stack_size=7
+  ;   closure_vars=0  cpool=0  bytecode_len=585  locals=13
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=69  pc2line_len=37
+  ; ----- Locals / Args (13) -----
+  ;   [ 0] showTip              scope=0 next=0 kind=0 
+  ;   [ 1] showTip              scope=1 next=-2 kind=0 lexical 
+  ;   [ 2] switchGenderCardCount scope=2 next=-1 kind=0 const lexical 
+  ;   [ 3] switchGenderCardCost scope=2 next=1 kind=0 const lexical 
+  ;   [ 4] notEnoughTip         scope=8 next=11 kind=0 const lexical 
+  ;   [ 5] switchGenderCardProductId scope=2 next=2 kind=0 const lexical 
+  ;   [ 6] shopProduct          scope=2 next=4 kind=0 const lexical 
+  ;   [ 7] itemConfig           scope=2 next=5 kind=0 const lexical 
+  ;   [ 8] needCount            scope=2 next=6 kind=0 const lexical 
+  ;   [ 9] usable               scope=2 next=7 kind=0 const lexical 
+  ;   [10] price                scope=2 next=8 kind=0 const lexical 
+  ;   [11] notEnoughHint        scope=2 next=9 kind=0 const lexical 
+  ;   [12] eventParam           scope=2 next=10 kind=0 const lexical 
+  ; ----- Bytecode (585 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_arg0                    ; stack -0 +1
+  [0x0004] dup                         ; stack -1 +2
+  [0x0005] is_undefined                ; stack -1 +1
+  [0x0006] if_false8                -> 0x000B    ; stack -1 +0
+  [0x0008] drop                        ; stack -1 +0
+  [0x0009] push_true                   ; stack -0 +1
+  [0x000A] set_arg0                    ; stack -1 +1
+  [0x000B] put_loc0                    ; stack -1 +0
+  [0x000C] set_loc_uninitialized    11    ; stack -0 +0
+  [0x000F] set_loc_uninitialized    10    ; stack -0 +0
+  [0x0012] set_loc_uninitialized    9    ; stack -0 +0
+  [0x0015] set_loc_uninitialized    8    ; stack -0 +0
+  [0x0018] set_loc_uninitialized    7    ; stack -0 +0
+  [0x001B] set_loc_uninitialized    6    ; stack -0 +0
+  [0x001E] set_loc_uninitialized    5    ; stack -0 +0
+  [0x0021] set_loc_uninitialized    4    ; stack -0 +0
+  [0x0024] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0027] set_loc_uninitialized    1    ; stack -0 +0
+  [0x002A] get_var                  N    ; stack -0 +1
+  [0x002F] get_field                CDimensionSystem    ; stack -1 +1
+  [0x0034] get_field2               GetSwitchGenderCardCount    ; stack -1 +2
+  [0x0039] call_method              nargs=0    ; stack -2 +1
+  [0x003C] put_loc1                    ; stack -1 +0
+  [0x003D] get_var                  N    ; stack -0 +1
+  [0x0042] get_field                CDimensionSystem    ; stack -1 +1
+  [0x0047] get_field2               GetSwitchGenderCardCost    ; stack -1 +2
+  [0x004C] call_method              nargs=0    ; stack -2 +1
+  [0x004F] put_loc2                    ; stack -1 +0
+  [0x0050] get_loc_check            1    ; stack -0 +1
+  [0x0053] get_loc_check            2    ; stack -0 +1
+  [0x0056] gte                         ; stack -2 +1
+  [0x0057] if_false8                -> 0x005B    ; stack -1 +0
+  [0x0059] push_true                   ; stack -0 +1
+  [0x005A] return                      ; stack -1 +0
+  [0x005B] get_var                  N    ; stack -0 +1
+  [0x0060] get_field                CSysDynamicBlock    ; stack -1 +1
+  [0x0065] get_field                bLobbyEntryBlocked    ; stack -1 +1
+  [0x006A] if_false8                -> 0x00AF    ; stack -1 +0
+  [0x006C] get_arg0                    ; stack -0 +1
+  [0x006D] if_false8                -> 0x00AD    ; stack -1 +0
+  [0x006F] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0072] get_var                  N    ; stack -0 +1
+  [0x0077] get_field                CTextManager    ; stack -1 +1
+  [0x007C] get_field2               GetInstance    ; stack -1 +2
+  [0x0081] call_method              nargs=0    ; stack -2 +1
+  [0x0084] get_field2               GetText    ; stack -1 +2
+  [0x0089] push_atom_value          Dimension_SwitchGender_ErrorItemNotEnough    ; stack -0 +1
+  [0x008E] call_method              nargs=1    ; stack -2 +1
+  [0x0091] put_loc3                    ; stack -1 +0
+  [0x0092] get_var                  N    ; stack -0 +1
+  [0x0097] get_field                OLDSYS_CUIManager    ; stack -1 +1
+  [0x009C] get_field                instance    ; stack -1 +1
+  [0x00A1] get_field2               OpenMessageBox    ; stack -1 +2
+  [0x00A6] get_loc_check            3    ; stack -0 +1
+  [0x00A9] call_method              nargs=1    ; stack -2 +1
+  [0x00AC] drop                        ; stack -1 +0
+  [0x00AD] push_false                  ; stack -0 +1
+  [0x00AE] return                      ; stack -1 +0
+  [0x00AF] get_arg0                    ; stack -0 +1
+  [0x00B0] lnot                        ; stack -1 +1
+  [0x00B1] if_false8                -> 0x00B5    ; stack -1 +0
+  [0x00B3] push_false                  ; stack -0 +1
+  [0x00B4] return                      ; stack -1 +0
+  [0x00B5] get_var                  N    ; stack -0 +1
+  [0x00BA] get_field                CDimensionSystem    ; stack -1 +1
+  [0x00BF] get_field2               GetSwitchGenderCardProductId    ; stack -1 +2
+  [0x00C4] call_method              nargs=0    ; stack -2 +1
+  [0x00C7] put_loc8                 4    ; stack -1 +0
+  [0x00C9] get_var                  N    ; stack -0 +1
+  [0x00CE] get_field                CMallSystem    ; stack -1 +1
+  [0x00D3] get_field2               GetInstance    ; stack -1 +2
+  [0x00D8] call_method              nargs=0    ; stack -2 +1
+  [0x00DB] get_field                SpecSaleController    ; stack -1 +1
+  [0x00E0] get_field2               GetProduct    ; stack -1 +2
+  [0x00E5] get_loc_check            4    ; stack -0 +1
+  [0x00E8] call_method              nargs=1    ; stack -2 +1
+  [0x00EB] put_loc8                 5    ; stack -1 +0
+  [0x00ED] get_loc_check            5    ; stack -0 +1
+  [0x00F0] lnot                        ; stack -1 +1
+  [0x00F1] if_false8                -> 0x0118    ; stack -1 +0
+  [0x00F3] get_var                  N    ; stack -0 +1
+  [0x00F8] get_field                console    ; stack -1 +1
+  [0x00FD] get_field2               error    ; stack -1 +2
+  [0x0102] push_atom_value          DimensionSwitchGenderFormLogic:IsSwitchGenderCardEnough. Error switchGenderCardProductId:     ; stack -0 +1
+  [0x0107] get_field2               concat    ; stack -1 +2
+  [0x010C] get_loc_check            4    ; stack -0 +1
+  [0x010F] call_method              nargs=1    ; stack -2 +1
+  [0x0112] call_method              nargs=1    ; stack -2 +1
+  [0x0115] drop                        ; stack -1 +0
+  [0x0116] push_false                  ; stack -0 +1
+  [0x0117] return                      ; stack -1 +0
+  [0x0118] get_var                  N    ; stack -0 +1
+  [0x011D] get_field                GameDataMgr    ; stack -1 +1
+  [0x0122] get_field                itemDatabin    ; stack -1 +1
+  [0x0127] get_field2               get_Item    ; stack -1 +2
+  [0x012C] get_loc_check            5    ; stack -0 +1
+  [0x012F] get_field                ID    ; stack -1 +1
+  [0x0134] call_method              nargs=1    ; stack -2 +1
+  [0x0137] put_loc8                 6    ; stack -1 +0
+  [0x0139] get_loc_check            6    ; stack -0 +1
+  [0x013C] lnot                        ; stack -1 +1
+  [0x013D] if_false8                -> 0x0171    ; stack -1 +0
+  [0x013F] get_var                  N    ; stack -0 +1
+  [0x0144] get_field                console    ; stack -1 +1
+  [0x0149] get_field2               error    ; stack -1 +2
+  [0x014E] push_atom_value          DimensionSwitchGenderFormLogic:IsSwitchGenderCardEnough. Error switchGenderCardProductId:     ; stack -0 +1
+  [0x0153] get_field2               concat    ; stack -1 +2
+  [0x0158] get_loc_check            4    ; stack -0 +1
+  [0x015B] push_atom_value          , shopProduct.ID:     ; stack -0 +1
+  [0x0160] get_loc_check            5    ; stack -0 +1
+  [0x0163] get_field                ID    ; stack -1 +1
+  [0x0168] call_method              nargs=3    ; stack -2 +1
+  [0x016B] call_method              nargs=1    ; stack -2 +1
+  [0x016E] drop                        ; stack -1 +0
+  [0x016F] push_false                  ; stack -0 +1
+  [0x0170] return                      ; stack -1 +0
+  [0x0171] get_loc_check            2    ; stack -0 +1
+  [0x0174] get_loc_check            1    ; stack -0 +1
+  [0x0177] sub                         ; stack -2 +1
+  [0x0178] put_loc8                 7    ; stack -1 +0
+  [0x017A] get_var                  N    ; stack -0 +1
+  [0x017F] get_field                CUseableManager    ; stack -1 +1
+  [0x0184] get_field2               CreateUseable    ; stack -1 +2
+  [0x0189] get_loc_check            5    ; stack -0 +1
+  [0x018C] get_field                Type    ; stack -1 +1
+  [0x0191] get_var                  BigInt    ; stack -0 +1
+  [0x0196] push_0                      ; stack -0 +1
+  [0x0197] call1                       ; stack -1 +1
+  [0x0198] get_loc_check            5    ; stack -0 +1
+  [0x019B] get_field                ID    ; stack -1 +1
+  [0x01A0] get_loc_check            5    ; stack -0 +1
+  [0x01A3] get_field                LimitCount    ; stack -1 +1
+  [0x01A8] call_method              nargs=4    ; stack -2 +1
+  [0x01AB] put_loc8                 8    ; stack -1 +0
+  [0x01AD] get_loc_check            5    ; stack -0 +1
+  [0x01B0] get_field2               GetPrice    ; stack -1 +2
+  [0x01B5] get_loc_check            8    ; stack -0 +1
+  [0x01B8] get_field2               GetBuyPrice    ; stack -1 +2
+  [0x01BD] get_loc_check            5    ; stack -0 +1
+  [0x01C0] get_field                CoinType    ; stack -1 +1
+  [0x01C5] call_method              nargs=1    ; stack -2 +1
+  [0x01C8] call_method              nargs=1    ; stack -2 +1
+  [0x01CB] put_loc8                 9    ; stack -1 +0
+  [0x01CD] get_var                  N    ; stack -0 +1
+  [0x01D2] get_field                CTextManager    ; stack -1 +1
+  [0x01D7] get_field2               GetInstance    ; stack -1 +2
+  [0x01DC] call_method              nargs=0    ; stack -2 +1
+  [0x01DF] get_field2               GetText    ; stack -1 +2
+  [0x01E4] push_atom_value          Dimension_SwitchGender_BuyHintText    ; stack -0 +1
+  [0x01E9] get_loc_check            7    ; stack -0 +1
+  [0x01EC] get_loc_check            9    ; stack -0 +1
+  [0x01EF] mul                         ; stack -2 +1
+  [0x01F0] get_field2               toString    ; stack -1 +2
+  [0x01F5] call_method              nargs=0    ; stack -2 +1
+  [0x01F8] call_method              nargs=2    ; stack -2 +1
+  [0x01FB] put_loc8                 10    ; stack -1 +0
+  [0x01FD] get_var                  N    ; stack -0 +1
+  [0x0202] get_field                stUIEventParams    ; stack -1 +1
+  [0x0207] dup                         ; stack -1 +2
+  [0x0208] call_constructor         nargs=0    ; stack -2 +1
+  [0x020B] put_loc8                 11    ; stack -1 +0
+  [0x020D] get_loc_check            11    ; stack -0 +1
+  [0x0210] get_loc_check            5    ; stack -0 +1
+  [0x0213] put_field                ObjParam    ; stack -2 +0
+  [0x0218] get_loc_check            11    ; stack -0 +1
+  [0x021B] get_loc_check            7    ; stack -0 +1
+  [0x021E] put_field                tag    ; stack -2 +0
+  [0x0223] get_var                  N    ; stack -0 +1
+  [0x0228] get_field                CMessageBoxHelper    ; stack -1 +1
+  [0x022D] get_field                instance    ; stack -1 +1
+  [0x0232] get_field2               OpenMessageBoxWithCancel    ; stack -1 +2
+  [0x0237] get_loc_check            10    ; stack -0 +1
+  [0x023A] push_i32                 -1888155770 (0x8F750786)    ; stack -0 +1
+  [0x023F] push_0                      ; stack -0 +1
+  [0x0240] get_loc_check            11    ; stack -0 +1
+  [0x0243] call_method              nargs=4    ; stack -2 +1
+  [0x0246] drop                        ; stack -1 +0
+  [0x0247] push_false                  ; stack -0 +1
+  [0x0248] return                      ; stack -1 +0
+  ; ===== End Function #13 =====
+
+
+  ; ===== Function #14: function <eval> =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=8  cpool=12  bytecode_len=120  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=29
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] DimensionSwitchGenderConfirmFormLogic scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ; ----- Closure Vars (8) -----
+  ;   [ 0] CFormLogic           var_idx=0 kind=0 const
+  ;   [ 1] DimensionSwitchGenderConfirmFormView var_idx=1 kind=0 const
+  ;   [ 2] DimensionSwitchGenderConfirmFormViewData var_idx=2 kind=0 const
+  ;   [ 3] appInstance          var_idx=3 kind=0 const
+  ;   [ 4] DimensionLogic       var_idx=4 kind=0 const
+  ;   [ 5] DimensionModel       var_idx=5 kind=0 const
+  ;   [ 6] DimensionSystem      var_idx=6 kind=0 const
+  ;   [ 7] DimensionSwitchGenderConfirmFormLogic var_idx=0 kind=0 local 
+  ; ----- Constant Pool (12 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ;   c[6] _function_7
+  ;   c[7] _function_8
+  ;   c[8] _function_10
+  ;   c[9] _function_11
+  ;   c[10] _function_12
+  ;   c[11] _function_13
+  ; ----- Bytecode (120 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_var_ref_check        0    ; stack -0 +1
+  [0x000A] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000D] push_const8              c[0]    ; stack -0 +1
+  [0x000F] define_class             DimensionSwitchGenderConfirmFormLogic 1    ; stack -2 +2
+  [0x0015] fclosure8                c[1]    ; stack -0 +1
+  [0x0017] define_method            GetCurentApp 0    ; stack -2 +1
+  [0x001D] fclosure8                c[2]    ; stack -0 +1
+  [0x001F] define_method            m_formPath 0    ; stack -2 +1
+  [0x0025] fclosure8                c[3]    ; stack -0 +1
+  [0x0027] define_method            SetView 0    ; stack -2 +1
+  [0x002D] fclosure8                c[4]    ; stack -0 +1
+  [0x002F] define_method            OnEnter 0    ; stack -2 +1
+  [0x0035] fclosure8                c[5]    ; stack -0 +1
+  [0x0037] define_method            OnLeave 0    ; stack -2 +1
+  [0x003D] fclosure8                c[6]    ; stack -0 +1
+  [0x003F] define_method            OnRegisterEvent 0    ; stack -2 +1
+  [0x0045] fclosure8                c[7]    ; stack -0 +1
+  [0x0047] define_method            OnUnregisterEvent 0    ; stack -2 +1
+  [0x004D] fclosure8                c[8]    ; stack -0 +1
+  [0x004F] define_method            OnBegin 0    ; stack -2 +1
+  [0x0055] fclosure8                c[9]    ; stack -0 +1
+  [0x0057] define_method            OnEnd 0    ; stack -2 +1
+  [0x005D] fclosure8                c[10]    ; stack -0 +1
+  [0x005F] define_method            BuildFormViewData 0    ; stack -2 +1
+  [0x0065] fclosure8                c[11]    ; stack -0 +1
+  [0x0067] define_method            IsSwitchGenderCardEnough 0    ; stack -2 +1
+  [0x006D] undefined                   ; stack -0 +1
+  [0x006E] put_loc1                    ; stack -1 +0
+  [0x006F] drop                        ; stack -1 +0
+  [0x0070] set_loc0                    ; stack -1 +1
+  [0x0071] close_loc                1    ; stack -0 +0
+  [0x0074] put_var_ref              7    ; stack -1 +0
+  [0x0077] return_undef                ; stack -0 +0
+  ; ===== End Function #14 =====
+

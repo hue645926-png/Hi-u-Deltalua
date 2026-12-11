@@ -1,0 +1,76 @@
+# HeroSkin_4 · VM 0 · tên vai trò tổng hợp: OnViewInited
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.CUIHeroSelectChatControlWindow::OnViewInited()
+.function M00000
+
+L00000:
+    StackSpace     locals=2 stack=2
+L00001:
+    Ldarg          0
+L00002:
+    CallExtern     E0000 argc=1  # System.Void Assets.Scripts.GameSystem.CUIHeroSelectChatControlWindow::SetShowType()
+L00003:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00004:
+    Ldstr          S00000  # "--------------------Modify Auto order!"
+L00005:
+    CallExtern     E0001 argc=2  # System.Boolean bq.log::info(System.String)
+L00006:
+    Pop            0
+L00007:
+    Ldarg          0
+L00008:
+    CallExtern     E0002 argc=1  # UnityEngine.Transform UnityEngine.Component::get_transform()
+L00009:
+    Ldstr          S00001  # "BanpickHeroSelectPanelRoot/SoldierSkinSendPanel/SubContainer"
+L00010:
+    CallExtern     E0003 argc=2  # UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+L00011:
+    Stloc          0
+L00012:
+    Ldloc          0
+L00013:
+    Ldnull         0
+L00014:
+    CallExtern     E0004 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00015:
+    Brfalse        L00020
+L00016:
+    Ldloc          0
+L00017:
+    CallExtern     E0005 argc=1  # Assets.Scripts.UI.OLDSYS_CUICanvasAutoOrder UnityEngine.Component::GetComponent()
+L00018:
+    Ldc_I4         12
+L00019:
+    Stfld          F0001  # System.Int32 Assets.Scripts.UI.OLDSYS_CUICanvasAutoOrder::iOrderValue
+L00020:
+    Ldarg          0
+L00021:
+    CallExtern     E0002 argc=1  # UnityEngine.Transform UnityEngine.Component::get_transform()
+L00022:
+    Ldstr          S00002  # "BanpickHeroSelectPanelRoot/SoldierSkinSendPanel/SubContainer/bg/Image/Bg"
+L00023:
+    CallExtern     E0003 argc=2  # UnityEngine.Transform UnityEngine.Transform::Find(System.String)
+L00024:
+    Stloc          1
+L00025:
+    Ldloc          1
+L00026:
+    Ldnull         0
+L00027:
+    CallExtern     E0004 argc=2  # System.Boolean UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object)
+L00028:
+    Brfalse        L00033
+L00029:
+    Ldloc          1
+L00030:
+    CallExtern     E0006 argc=1  # Assets.Scripts.UI.OLDSYS_CUICanvasAutoOrder UnityEngine.Component::GetComponent()
+L00031:
+    Ldc_I4         13
+L00032:
+    Stfld          F0001  # System.Int32 Assets.Scripts.UI.OLDSYS_CUICanvasAutoOrder::iOrderValue
+L00033:
+    Ret            0
+L00034:
+.end

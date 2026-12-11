@@ -1,0 +1,18 @@
+03a2dcd8 cbz      x13, #0x3a2de68
+03a2dcdc mov      w8, #8
+03a2dce0 stp      w8, w22, [x13]
+03a2dce4 cbz      x19, #0x3a2de74
+03a2dce8 mov      x0, x19
+03a2dcec mov      x1, x23
+03a2dcf0 bl       #0x55f2d4
+03a2dcf4 ldr      w8, [x19, #0x10]
+03a2dcf8 cmp      w22, w8
+03a2dcfc b.hs     #0x3a2df60
+03a2dd00 ldr      x8, [sp, #0xc0]
+03a2dd04 ldr      x9, [sp, #0x48]
+03a2dd08 str      x23, [sp, #0x40]
+03a2dd0c str      x23, [x8, x9, lsl #3]
+03a2dd10 ldrsw    x8, [x20, #0x18]
+03a2dd14 add      x19, x21, x8, lsl #3
+03a2dd18 ldr      x26, [sp, #0x28]
+03a2dd1c b        #0x3a20b88

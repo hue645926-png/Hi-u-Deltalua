@@ -1,0 +1,55 @@
+# HeroSkin_4 · VM 27 · tên vai trò tổng hợp: IsPreferenceLocked
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00027
+
+L00000:
+    StackSpace     locals=1 stack=2
+L00001:
+    Ldstr          S00047  # "d53518bc51364697170ba8a938dbbbd35b816c5883c7616c83d42c0f498db53e990e58ca7b732ea96d57912b" · XOR giải ra: "사용자구성엔진.수동명령우선권."
+L00002:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00003:
+    Ldarg          0
+L00004:
+    CallExtern     E0023 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00005:
+    Ldc_I4         0
+L00006:
+    CallExtern     E0088 argc=2  # System.Int32 UnityEngine.PlayerPrefs::GetInt(System.String, System.Int32)
+L00007:
+    Brfalse        L00019
+L00008:
+    Ldarg          0
+L00009:
+    CallExtern     E0019 argc=1  # System.Boolean UnityEngine.PlayerPrefs::HasKey(System.String)
+L00010:
+    Brtrue         L00017
+L00011:
+    Ldstr          S00048  # "d53518bc51364697170ba8a938dbbbd35b816c5883c7616c83d42c0f498db53e990e5fe37f751e896d518f2b" · XOR giải ra: "사용자구성엔진.수동명령보관값."
+L00012:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00013:
+    Ldarg          0
+L00014:
+    CallExtern     E0023 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00015:
+    CallExtern     E0019 argc=1  # System.Boolean UnityEngine.PlayerPrefs::HasKey(System.String)
+L00016:
+    Br             L00018
+L00017:
+    Ldc_I4         1
+L00018:
+    Br             L00020
+L00019:
+    Ldc_I4         0
+L00020:
+    Stloc          0
+L00021:
+    Br             L00022
+L00022:
+    Ldloc          0
+L00023:
+    Ret            1
+L00024:
+.end

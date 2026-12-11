@@ -1,0 +1,50 @@
+# HeroSkin_1 · VM 36 · tên vai trò tổng hợp: JoinRoom
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Boolean Assets.Scripts.GameSystem.VoiceSys::JoinRoom(System.String)
+.function M00036
+
+L00000:
+    StackSpace     locals=1 stack=3
+L00001:
+    Ldarg          0
+L00002:
+    Ldarg          1
+L00003:
+    CallExtern     E0596 argc=2  # Assets.Scripts.GameSystem.VoiceRoom Assets.Scripts.GameSystem.VoiceSys::FindVoiceRoom(System.String)
+L00004:
+    Stloc          0
+L00005:
+    Ldloc          0
+L00006:
+    Brtrue         L00015
+L00007:
+    Ldsfld         F0000  # hoklog bqlog::SGameLog
+L00008:
+    Ldstr          S00134  # "[VoiceSys] JoinRoom failed, room:{0} is null"
+L00009:
+    Ldarg          1
+L00010:
+    CallExtern     E0207 argc=1  # bq.impl.param_wrapper bq.impl.param_wrapper::op_Implicit(System.String)
+L00011:
+    CallExtern     E0044 argc=3  # System.Boolean bq.log::info(System.String, bq.impl.param_wrapper)
+L00012:
+    Pop            0
+L00013:
+    Ldc_I4         0
+L00014:
+    Ret            1
+L00015:
+    Ldloc          0
+L00016:
+    Ldarg          1
+L00017:
+    CallExtern     E0597 argc=2  # System.Int32 Assets.Scripts.GameSystem.VoiceRoom::EnterRoomInternal(System.String)
+L00018:
+    Ldc_I4         0
+L00019:
+    Ceq            0
+L00020:
+    Ret            1
+L00021:
+.end

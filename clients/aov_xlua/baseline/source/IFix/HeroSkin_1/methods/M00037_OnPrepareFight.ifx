@@ -1,0 +1,338 @@
+# HeroSkin_1 · VM 37 · tên vai trò tổng hợp: OnPrepareFight
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Boolean Assets.Scripts.GameLogic.BattleLogic::OnPrepareFight()
+.function M00037
+
+L00000:
+    StackSpace     locals=7 stack=5
+L00001:
+    Ldloca         2
+L00002:
+    Initobj        T0253  # CSProtocol.COM_GAME_TYPE, AovTdr, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00003:
+    Ldloca         4
+L00004:
+    Initobj        T0254  # SGameRenderQuality, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00005:
+    Ldloca         5
+L00006:
+    Initobj        T0255  # Assets.Scripts.Framework.EFPSMode, Project_d, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00007:
+    CallExtern     E0598 argc=0  # Kyrios.VAGE.VAgeWrapManger Kyrios.KyriosFramework::get_VActionMgr()
+L00008:
+    Brfalse        L00011
+L00009:
+    CallExtern     E0598 argc=0  # Kyrios.VAGE.VAgeWrapManger Kyrios.KyriosFramework::get_VActionMgr()
+L00010:
+    CallExtern     E0599 argc=1  # System.Void Kyrios.VAGE.VAgeWrapManger::OnPostBeginPlay()
+L00011:
+    CallExtern     E0600 argc=0  # Assets.Scripts.GameLogic.LobbyLogic Singleton`1<Assets.Scripts.GameLogic.LobbyLogic>::get_instance()
+L00012:
+    Ldfld          F0178  # System.Boolean Assets.Scripts.GameLogic.LobbyLogic::inMultiGame
+L00013:
+    Brtrue         L00017
+L00014:
+    CallExtern     E0601 argc=0  # PhoneNotify.PhoneNotifySystem Singleton`1<PhoneNotify.PhoneNotifySystem>::GetInstance()
+L00015:
+    Ldstr          S00135  # "L3"
+L00016:
+    CallExtern     E0602 argc=2  # System.Void PhoneNotify.PhoneNotifySystem::LoadPage(System.String)
+L00017:
+    CallExtern     E0603 argc=0  # Kyrios.UnityObjMgr Kyrios.KyriosFramework::get_unityAdapter()
+L00018:
+    Brfalse        L00022
+L00019:
+    CallExtern     E0603 argc=0  # Kyrios.UnityObjMgr Kyrios.KyriosFramework::get_unityAdapter()
+L00020:
+    Ldc_I4         0
+L00021:
+    Stfld          F0179  # System.Boolean NucleusDrive.Share.PipeConnector::PauseHanleCmds
+L00022:
+    Ldarg          0
+L00023:
+    CallExtern     E0604 argc=1  # System.Void Assets.Scripts.GameLogic.BattleLogic::UpdateSettingAndOpenBattleForm_Noraml()
+L00024:
+    Ldarg          0
+L00025:
+    CallExtern     E0487 argc=1  # Assets.Scripts.GameLogic.SLevelContext Assets.Scripts.GameLogic.BattleLogic::GetCurLvelContext()
+L00026:
+    Stloc          0
+L00027:
+    Ldloc          0
+L00028:
+    Brfalse        L00040
+L00029:
+    Ldloc          0
+L00030:
+    Ldfld          F0180  # System.Boolean Assets.Scripts.GameLogic.SLevelContext::bShowTrainingHelper
+L00031:
+    Brfalse        L00040
+L00032:
+    Ldloc          0
+L00033:
+    CallExtern     E0605 argc=1  # System.Boolean NucleusDrive.Share.SimpleLevelContext::IsAutoChessMode()
+L00034:
+    Brtrue         L00040
+L00035:
+    CallExtern     E0606 argc=0  # Assets.Scripts.UI.OLDSYS_CUIEventManager Singleton`1<Assets.Scripts.UI.OLDSYS_CUIEventManager>::GetInstance()
+L00036:
+    Ldc_I4         1190
+L00037:
+    Ldc_I4         0
+L00038:
+    Ldnull         0
+L00039:
+    CallExtern     E0093 argc=4  # System.Void Assets.Scripts.UI.OLDSYS_CUIEventManager::DispatchUIEvent(Assets.Scripts.UI.OLDSYS_enUIEventID, System.Boolean, Assets.Scripts.UI.OLDSYS_CUIEventManager+ExceptionHandler)
+L00040:
+    CallExtern     E0607 argc=0  # CameraSystem MonoSingleton`1<CameraSystem>::GetInstance()
+L00041:
+    CallExtern     E0608 argc=1  # System.Void CameraSystem::PrepareFight()
+L00042:
+    Ldarg          0
+L00043:
+    Ldc_I4         0
+L00044:
+    Ldnull         0
+L00045:
+    CallExtern     E0609 argc=3  # System.Void Assets.Scripts.GameLogic.BattleLogic::SetCameraShakeState(System.Boolean, Kyrios.VAGE.CameraShakeDuration)
+L00046:
+    Ldstr          S00136  # "Design"
+L00047:
+    CallExtern     E0610 argc=1  # UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+L00048:
+    Stloc          1
+L00049:
+    Ldloc          1
+L00050:
+    CallExtern     E0067 argc=1  # System.Boolean UnityEngine.Object::op_Implicit(UnityEngine.Object)
+L00051:
+    Brfalse        L00056
+L00052:
+    Ldarg          0
+L00053:
+    Ldloc          1
+L00054:
+    CallExtern     E0611 argc=1  # Assets.Scripts.GameLogic.GlobalTrigger UnityEngine.GameObject::GetComponent()
+L00055:
+    Call           M00038 argc=2  # Helper
+L00056:
+    Ldc_I4         1
+L00057:
+    Stloc          2
+L00058:
+    Ldarg          0
+L00059:
+    Ldfld          F0182  # Assets.Scripts.GameLogic.GameContextBase Assets.Scripts.GameLogic.BattleLogic::gameContext
+L00060:
+    Brfalse        L00070
+L00061:
+    Ldarg          0
+L00062:
+    Ldfld          F0182  # Assets.Scripts.GameLogic.GameContextBase Assets.Scripts.GameLogic.BattleLogic::gameContext
+L00063:
+    CallExtern     E0612 argc=1  # Assets.Scripts.GameLogic.SLevelContext Assets.Scripts.GameLogic.GameContextBase::get_levelContext()
+L00064:
+    Brfalse        L00070
+L00065:
+    Ldarg          0
+L00066:
+    Ldfld          F0182  # Assets.Scripts.GameLogic.GameContextBase Assets.Scripts.GameLogic.BattleLogic::gameContext
+L00067:
+    CallExtern     E0612 argc=1  # Assets.Scripts.GameLogic.SLevelContext Assets.Scripts.GameLogic.GameContextBase::get_levelContext()
+L00068:
+    Ldfld          F0141  # CSProtocol.COM_GAME_TYPE NucleusDrive.Share.SimpleLevelContext::GameType
+L00069:
+    Stloc          2
+L00070:
+    Ldloca         2
+L00071:
+    Nop            0
+L00072:
+    Constrained    T0253  # CSProtocol.COM_GAME_TYPE, AovTdr, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+L00073:
+    CallExtern     E0613 argc=1  # System.String System.Object::ToString()
+L00074:
+    Ldstr          S00137  # "-"
+L00075:
+    CallExtern     E0046 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00076:
+    Stloc          3
+L00077:
+    Ldloc          3
+L00078:
+    CallExtern     E0614 argc=0  # SGameRenderQuality Assets.Scripts.Framework.GameSettings::get_RenderQualityForUser()
+L00079:
+    Stloc          4
+L00080:
+    Ldloca         4
+L00081:
+    Nop            0
+L00082:
+    Constrained    T0254  # SGameRenderQuality, Project.Plugins_d, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+L00083:
+    CallExtern     E0613 argc=1  # System.String System.Object::ToString()
+L00084:
+    CallExtern     E0046 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00085:
+    Stloc          3
+L00086:
+    Ldloc          3
+L00087:
+    Ldstr          S00137  # "-"
+L00088:
+    CallExtern     E0046 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00089:
+    Stloc          3
+L00090:
+    Ldloc          3
+L00091:
+    CallExtern     E0615 argc=0  # Assets.Scripts.GameLogic.BattleLogic Singleton`1<Assets.Scripts.GameLogic.BattleLogic>::GetInstance()
+L00092:
+    CallExtern     E0616 argc=1  # System.String Assets.Scripts.GameLogic.BattleLogic::GetLevelTypeDescription()
+L00093:
+    CallExtern     E0046 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00094:
+    Stloc          3
+L00095:
+    Ldloc          3
+L00096:
+    Ldstr          S00137  # "-"
+L00097:
+    CallExtern     E0046 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00098:
+    Stloc          3
+L00099:
+    Ldsfld         F0183  # Assets.Scripts.Framework.ConfigEnum`1<Assets.Scripts.Framework.EFPSMode> Assets.Scripts.Framework.GameSettings::FPSMode
+L00100:
+    CallExtern     E0617 argc=1  # Assets.Scripts.Framework.EFPSMode Assets.Scripts.Framework.ConfigEnum`1<Assets.Scripts.Framework.EFPSMode>::op_Implicit(Assets.Scripts.Framework.ConfigEnum`1<Assets.Scripts.Framework.EFPSMode>)
+L00101:
+    Stloc          5
+L00102:
+    Ldloc          5
+L00103:
+    Ldc_I4         1
+L00104:
+    Sub            0
+L00105:
+    Switch         [L00142,L00134,L00126,L00118,L00110] pad=0
+L00109:
+    Br             L00150
+L00110:
+    Ldloc          3
+L00111:
+    Ldc_I4         144
+L00112:
+    Stloc          6
+L00113:
+    Ldloca         6
+L00114:
+    CallExtern     E0003 argc=1  # System.String System.Int32::ToString()
+L00115:
+    CallExtern     E0046 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00116:
+    Stloc          3
+L00117:
+    Br             L00157
+L00118:
+    Ldloc          3
+L00119:
+    Ldc_I4         120
+L00120:
+    Stloc          6
+L00121:
+    Ldloca         6
+L00122:
+    CallExtern     E0003 argc=1  # System.String System.Int32::ToString()
+L00123:
+    CallExtern     E0046 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00124:
+    Stloc          3
+L00125:
+    Br             L00157
+L00126:
+    Ldloc          3
+L00127:
+    Ldc_I4         90
+L00128:
+    Stloc          6
+L00129:
+    Ldloca         6
+L00130:
+    CallExtern     E0003 argc=1  # System.String System.Int32::ToString()
+L00131:
+    CallExtern     E0046 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00132:
+    Stloc          3
+L00133:
+    Br             L00157
+L00134:
+    Ldloc          3
+L00135:
+    Ldc_I4         60
+L00136:
+    Stloc          6
+L00137:
+    Ldloca         6
+L00138:
+    CallExtern     E0003 argc=1  # System.String System.Int32::ToString()
+L00139:
+    CallExtern     E0046 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00140:
+    Stloc          3
+L00141:
+    Br             L00157
+L00142:
+    Ldloc          3
+L00143:
+    Ldc_I4         45
+L00144:
+    Stloc          6
+L00145:
+    Ldloca         6
+L00146:
+    CallExtern     E0003 argc=1  # System.String System.Int32::ToString()
+L00147:
+    CallExtern     E0046 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00148:
+    Stloc          3
+L00149:
+    Br             L00157
+L00150:
+    Ldloc          3
+L00151:
+    Ldc_I4         30
+L00152:
+    Stloc          6
+L00153:
+    Ldloca         6
+L00154:
+    CallExtern     E0003 argc=1  # System.String System.Int32::ToString()
+L00155:
+    CallExtern     E0046 argc=2  # System.String System.String::Concat(System.String, System.String)
+L00156:
+    Stloc          3
+L00157:
+    CallExtern     E0618 argc=0  # GarenaHelper ApolloHelper::GetInstance()
+L00158:
+    Ldloc          3
+L00159:
+    CallExtern     E0619 argc=2  # System.Void IApolloHelper::PrepareGsdk(System.String)
+L00160:
+    CallExtern     E0618 argc=0  # GarenaHelper ApolloHelper::GetInstance()
+L00161:
+    Ldstr          S00138  # "PrepareFight"
+L00162:
+    Ldnull         0
+L00163:
+    Ldc_I4         1
+L00164:
+    Ldc_I4         1
+L00165:
+    CallExtern     E0620 argc=5  # System.Void IApolloHelper::ApolloRepoertEvent(System.String, System.Collections.Generic.List`1<System.Collections.Generic.KeyValuePair`2<System.String,System.String>>, System.Boolean, System.Boolean)
+L00166:
+    Ldc_I4         1
+L00167:
+    Ret            1
+L00168:
+.end

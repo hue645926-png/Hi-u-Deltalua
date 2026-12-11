@@ -1,0 +1,265 @@
+# HeroSkin_4 · VM 35 · tên vai trò tổng hợp: ExplainAuthError
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00035
+
+L00000:
+    StackSpace     locals=2 stack=3
+L00001:
+    Ldarg          0
+L00002:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00003:
+    Ldc_I4         0
+L00004:
+    Ceq            0
+L00005:
+    Stloc          1
+L00006:
+    Ldloc          1
+L00007:
+    Brtrue         L00011
+L00008:
+    Ldstr          S00101  # "Không thể kết nối máy chủ. Vui lòng kiểm tra mạng và thử lại."
+L00009:
+    Stloc          0
+L00010:
+    Br             L00127
+L00011:
+    Ldarg          0
+L00012:
+    Ldstr          S00102  # "INVALID_KEY"
+L00013:
+    Ldc_I4         5
+L00014:
+    CallExtern     E0080 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00015:
+    Ldc_I4         0
+L00016:
+    Clt            0
+L00017:
+    Stloc          1
+L00018:
+    Ldloc          1
+L00019:
+    Brtrue         L00023
+L00020:
+    Ldstr          S00103  # "Mã bản quyền không hợp lệ hoặc không tồn tại. Vui lòng kiểm tra lại."
+L00021:
+    Stloc          0
+L00022:
+    Br             L00127
+L00023:
+    Ldarg          0
+L00024:
+    Ldstr          S00104  # "KEY_EXPIRED"
+L00025:
+    Ldc_I4         5
+L00026:
+    CallExtern     E0080 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00027:
+    Ldc_I4         0
+L00028:
+    Clt            0
+L00029:
+    Stloc          1
+L00030:
+    Ldloc          1
+L00031:
+    Brtrue         L00035
+L00032:
+    Ldstr          S00105  # "Mã bản quyền đã hết hạn sử dụng. Vui lòng liên hệ Admin để gia hạn."
+L00033:
+    Stloc          0
+L00034:
+    Br             L00127
+L00035:
+    Ldarg          0
+L00036:
+    Ldstr          S00106  # "KEY_DISABLED"
+L00037:
+    Ldc_I4         5
+L00038:
+    CallExtern     E0080 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00039:
+    Ldc_I4         0
+L00040:
+    Clt            0
+L00041:
+    Stloc          1
+L00042:
+    Ldloc          1
+L00043:
+    Brtrue         L00047
+L00044:
+    Ldstr          S00107  # "Mã bản quyền đang bị tạm khóa. Vui lòng liên hệ Admin để hỗ trợ."
+L00045:
+    Stloc          0
+L00046:
+    Br             L00127
+L00047:
+    Ldarg          0
+L00048:
+    Ldstr          S00108  # "DEVICE_LIMIT"
+L00049:
+    Ldc_I4         5
+L00050:
+    CallExtern     E0080 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00051:
+    Ldc_I4         0
+L00052:
+    Bge            L00066
+L00053:
+    Ldarg          0
+L00054:
+    Ldstr          S00109  # "ACTIVATION_ALREADY_USED"
+L00055:
+    Ldc_I4         5
+L00056:
+    CallExtern     E0080 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00057:
+    Ldc_I4         0
+L00058:
+    Bge            L00066
+L00059:
+    Ldarg          0
+L00060:
+    Ldstr          S00110  # "DEVICE_MISMATCH"
+L00061:
+    Ldc_I4         5
+L00062:
+    CallExtern     E0080 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00063:
+    Ldc_I4         0
+L00064:
+    Clt            0
+L00065:
+    Br             L00067
+L00066:
+    Ldc_I4         0
+L00067:
+    Stloc          1
+L00068:
+    Ldloc          1
+L00069:
+    Brtrue         L00073
+L00070:
+    Ldstr          S00111  # "Mã này đã gắn với thiết bị khác. Vui lòng báo Admin đặt lại thiết bị."
+L00071:
+    Stloc          0
+L00072:
+    Br             L00127
+L00073:
+    Ldarg          0
+L00074:
+    Ldstr          S00112  # "TOKEN_REUSE"
+L00075:
+    Ldc_I4         5
+L00076:
+    CallExtern     E0080 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00077:
+    Ldc_I4         0
+L00078:
+    Clt            0
+L00079:
+    Stloc          1
+L00080:
+    Ldloc          1
+L00081:
+    Brtrue         L00085
+L00082:
+    Ldstr          S00113  # "Phát hiện đăng nhập bất thường — mã đã bị tạm khóa. Liên hệ Admin để mở lại."
+L00083:
+    Stloc          0
+L00084:
+    Br             L00127
+L00085:
+    Ldarg          0
+L00086:
+    Ldstr          S00114  # "TOKEN_REVOKED"
+L00087:
+    Ldc_I4         5
+L00088:
+    CallExtern     E0080 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00089:
+    Ldc_I4         0
+L00090:
+    Clt            0
+L00091:
+    Stloc          1
+L00092:
+    Ldloc          1
+L00093:
+    Brtrue         L00097
+L00094:
+    Ldstr          S00115  # "Phiên thiết bị đã được đặt lại. Vui lòng dán mã bản quyền để kích hoạt lại."
+L00095:
+    Stloc          0
+L00096:
+    Br             L00127
+L00097:
+    Ldarg          0
+L00098:
+    Ldstr          S00116  # "PLATFORM_MISMATCH"
+L00099:
+    Ldc_I4         5
+L00100:
+    CallExtern     E0080 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00101:
+    Ldc_I4         0
+L00102:
+    Clt            0
+L00103:
+    Stloc          1
+L00104:
+    Ldloc          1
+L00105:
+    Brtrue         L00109
+L00106:
+    Ldstr          S00117  # "Mã này chỉ dùng cho hệ điều hành khác (iOS / Android)."
+L00107:
+    Stloc          0
+L00108:
+    Br             L00127
+L00109:
+    Ldarg          0
+L00110:
+    Ldstr          S00118  # "RATE_LIMIT"
+L00111:
+    Ldc_I4         5
+L00112:
+    CallExtern     E0080 argc=3  # System.Int32 System.String::IndexOf(System.String, System.StringComparison)
+L00113:
+    Ldc_I4         0
+L00114:
+    Clt            0
+L00115:
+    Stloc          1
+L00116:
+    Ldloc          1
+L00117:
+    Brtrue         L00121
+L00118:
+    Ldstr          S00119  # "Thao tác quá nhanh. Vui lòng chờ 1 phút rồi thử lại."
+L00119:
+    Stloc          0
+L00120:
+    Br             L00127
+L00121:
+    Ldstr          S00120  # "Xác thực không thành công ("
+L00122:
+    Ldarg          0
+L00123:
+    Ldstr          S00121  # "). Vui lòng thử lại hoặc báo Admin."
+L00124:
+    CallExtern     E0045 argc=3  # System.String System.String::Concat(System.String, System.String, System.String)
+L00125:
+    Stloc          0
+L00126:
+    Br             L00127
+L00127:
+    Ldloc          0
+L00128:
+    Ret            1
+L00129:
+.end

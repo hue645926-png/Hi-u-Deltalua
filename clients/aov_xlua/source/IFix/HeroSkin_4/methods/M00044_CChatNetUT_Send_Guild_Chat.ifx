@@ -1,0 +1,32 @@
+# HeroSkin_4 · VM 44 · tên vai trò tổng hợp: CChatNetUT_Send_Guild_Chat
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+# HOOK: System.Void Assets.Scripts.GameSystem.CChatController::CChatNetUT_Send_Guild_Chat(System.String)
+.function M00044
+
+L00000:
+    StackSpace     locals=1 stack=2
+L00001:
+    Ldarg          1
+L00002:
+    Call           M00038 argc=1  # HandleKeyCommand
+L00003:
+    Ldc_I4         0
+L00004:
+    Ceq            0
+L00005:
+    Stloc          0
+L00006:
+    Ldloc          0
+L00007:
+    Brtrue         L00009
+L00008:
+    Br             L00011
+L00009:
+    Ldarg          1
+L00010:
+    CallExtern     E0119 argc=1  # System.Void Assets.Scripts.GameSystem.CChatNetUT::Send_Guild_Chat(System.String)
+L00011:
+    Ret            0
+L00012:
+.end

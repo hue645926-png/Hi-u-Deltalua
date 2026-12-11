@@ -1,0 +1,139 @@
+# HeroSkin_4 · VM 29 · tên vai trò tổng hợp: FindKeyFile
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00029
+
+L00000:
+    StackSpace     locals=4 stack=2
+L00001:
+    Ldarg          0
+L00002:
+    Ldnull         0
+L00003:
+    Stind_Ref      0
+L00004:
+    CallExtern     E0105 argc=0  # System.String UnityEngine.Application::get_temporaryCachePath()
+L00005:
+    Call           M00030 argc=1  # FindKeyFilePath
+L00006:
+    Stloc          0
+L00007:
+    Ldloc          0
+L00008:
+    Ldnull         0
+L00009:
+    Ceq            0
+L00010:
+    Ldc_I4         0
+L00011:
+    Ceq            0
+L00012:
+    Stloc          3
+L00013:
+    Ldloc          3
+L00014:
+    Brtrue         L00018
+L00015:
+    CallExtern     E0108 argc=0  # System.String UnityEngine.Application::get_persistentDataPath()
+L00016:
+    Call           M00030 argc=1  # FindKeyFilePath
+L00017:
+    Stloc          0
+L00018:
+    Ldloc          0
+L00019:
+    Ldnull         0
+L00020:
+    Ceq            0
+L00021:
+    Ldc_I4         0
+L00022:
+    Ceq            0
+L00023:
+    Stloc          3
+L00024:
+    Ldloc          3
+L00025:
+    Brtrue         L00029
+L00026:
+    Ldnull         0
+L00027:
+    Stloc          2
+L00028:
+    Br             L00064
+L00029:
+    Ldloc          0
+L00030:
+    CallExtern     E0109 argc=1  # System.String System.IO.File::ReadAllText(System.String)
+L00031:
+    Stloc          1
+L00032:
+    Ldloc          1
+L00033:
+    Ldnull         0
+L00034:
+    Ceq            0
+L00035:
+    Ldc_I4         0
+L00036:
+    Ceq            0
+L00037:
+    Stloc          3
+L00038:
+    Ldloc          3
+L00039:
+    Brtrue         L00043
+L00040:
+    Ldnull         0
+L00041:
+    Stloc          2
+L00042:
+    Br             L00064
+L00043:
+    Ldloc          1
+L00044:
+    CallExtern     E0022 argc=1  # System.String System.String::Trim()
+L00045:
+    Stloc          1
+L00046:
+    Ldloc          1
+L00047:
+    CallExtern     E0010 argc=1  # System.Int32 System.String::get_Length()
+L00048:
+    Ldc_I4         0
+L00049:
+    Cgt            0
+L00050:
+    Ldc_I4         0
+L00051:
+    Ceq            0
+L00052:
+    Stloc          3
+L00053:
+    Ldloc          3
+L00054:
+    Brtrue         L00061
+L00055:
+    Ldarg          0
+L00056:
+    Ldloc          0
+L00057:
+    Stind_Ref      0
+L00058:
+    Ldloc          1
+L00059:
+    Stloc          2
+L00060:
+    Br             L00064
+L00061:
+    Ldnull         0
+L00062:
+    Stloc          2
+L00063:
+    Br             L00064
+L00064:
+    Ldloc          2
+L00065:
+    Ret            1
+L00066:
+.end

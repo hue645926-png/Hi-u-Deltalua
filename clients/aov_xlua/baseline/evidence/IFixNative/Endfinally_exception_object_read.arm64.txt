@@ -1,0 +1,17 @@
+03a28a44 ldrsw    x8, [x21, #4]
+03a28a48 ldr      x9, [sp, #0xc8]
+03a28a4c ldur     w9, [x9, #0x10]
+03a28a50 cmp      w8, w9
+03a28a54 b.hs     #0x3a28e1c
+03a28a58 ldr      x9, [sp, #0xc0]
+03a28a5c ldr      x20, [x9, x8, lsl #3]
+03a28a60 adrp     x0, #0xd0bb000
+03a28a64 add      x0, x0, #0xfd8
+03a28a68 bl       #0xafa457c
+03a28a6c cbz      x20, #0x3a2aed8
+03a28a70 ldr      x8, [x20]
+03a28a74 ldrb     w10, [x8, #0x130]
+03a28a78 ldrb     w9, [x0, #0x130]
+03a28a7c cmp      w10, w9
+03a28a80 b.hs     #0x3a2aec4
+03a28a84 mov      x20, #0

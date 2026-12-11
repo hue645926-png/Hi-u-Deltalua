@@ -1,0 +1,379 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/LingBao/Part/PartView/CLingBaoNewbieEntrancePartView.mjs.qjbc
+; Size: 1909 bytes (1909 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "../../System/CLingBaoSystem.mjs"
+;   from "../../../../../MainApp.mjs"
+;   from "../../../../../Plugins/BqLog.mjs"
+; Exports:
+;   export CLingBaoNewbieEntrancePartViewData;
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=23  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=7  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (23 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] push_0                      ; stack -0 +1
+  [0x0011] put_field                defaultSuitID    ; stack -2 +0
+  [0x0016] return_undef                ; stack -0 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=111  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=12  pc2line_len=7
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 1] new.target           scope=0 next=0 kind=0 
+  ;   [ 2] arguments            scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=3 kind=0 local const
+  ; ----- Bytecode (111 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc2                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc2                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       3    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            3    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            3    ; stack -0 +1
+  [0x0030] get_var                  N    ; stack -0 +1
+  [0x0035] get_field                UI_BINDING    ; stack -1 +1
+  [0x003A] put_field                effect    ; stack -2 +0
+  [0x003F] get_loc_check            3    ; stack -0 +1
+  [0x0042] get_var                  N    ; stack -0 +1
+  [0x0047] get_field                UI_BINDING    ; stack -1 +1
+  [0x004C] put_field                model    ; stack -2 +0
+  [0x0051] get_loc_check            3    ; stack -0 +1
+  [0x0054] get_var                  undefined    ; stack -0 +1
+  [0x0059] put_field                m_SacredAnimalSystem    ; stack -2 +0
+  [0x005E] get_loc_check            3    ; stack -0 +1
+  [0x0061] get_var                  undefined    ; stack -0 +1
+  [0x0066] put_field                m_lingbaoSys    ; stack -2 +0
+  [0x006B] get_loc_check            3    ; stack -0 +1
+  [0x006E] return                      ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=4
+  ;   closure_vars=2  cpool=0  bytecode_len=47  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=21  pc2line_len=3
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] appInstance          var_idx=2 kind=0 const
+  ;   [ 1] CLingBaoSystem       var_idx=1 kind=0 const
+  ; ----- Bytecode (47 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_var                  N    ; stack -0 +1
+  [0x0008] get_field                CSacredAnimalSystem    ; stack -1 +1
+  [0x000D] get_field2               GetInstance    ; stack -1 +2
+  [0x0012] call_method              nargs=0    ; stack -2 +1
+  [0x0015] put_field                m_SacredAnimalSystem    ; stack -2 +0
+  [0x001A] get_loc0                    ; stack -0 +1
+  [0x001B] get_var_ref_check        0    ; stack -0 +1
+  [0x001E] get_field2               GetSystem    ; stack -1 +2
+  [0x0023] get_var_ref_check        1    ; stack -0 +1
+  [0x0026] call_method              nargs=1    ; stack -2 +1
+  [0x0029] put_field                m_lingbaoSys    ; stack -2 +0
+  [0x002E] return_undef                ; stack -0 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=30  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=25  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (30 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                m_data    ; stack -1 +1
+  [0x0008] get_field                ModelViewPartLogic    ; stack -1 +1
+  [0x000D] dup                         ; stack -1 +2
+  [0x000E] is_undefined_or_null        ; stack -1 +1
+  [0x000F] if_false8                -> 0x0015    ; stack -1 +0
+  [0x0011] drop                        ; stack -1 +0
+  [0x0012] undefined                   ; stack -0 +1
+  [0x0013] goto8                    -> 0x001D    ; stack -0 +0
+  [0x0015] get_field2               Stop    ; stack -1 +2
+  [0x001A] call_method              nargs=0    ; stack -2 +1
+  [0x001D] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=12  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=28  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (12 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               RefreshModel    ; stack -1 +2
+  [0x0008] call_method              nargs=0    ; stack -2 +1
+  [0x000B] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=5
+  ;   closure_vars=3  cpool=0  bytecode_len=387  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=31  pc2line_len=19
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] animatorParam        scope=7 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] appInstance          var_idx=2 kind=0 const
+  ;   [ 1] CLingBaoSystem       var_idx=1 kind=0 const
+  ;   [ 2] bqlog                var_idx=3 kind=0 const
+  ; ----- Bytecode (387 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] get_loc1                    ; stack -0 +1
+  [0x0003] get_field                m_SacredAnimalSystem    ; stack -1 +1
+  [0x0008] lnot                        ; stack -1 +1
+  [0x0009] if_false8                -> 0x0023    ; stack -1 +0
+  [0x000B] get_loc1                    ; stack -0 +1
+  [0x000C] get_var                  N    ; stack -0 +1
+  [0x0011] get_field                CSacredAnimalSystem    ; stack -1 +1
+  [0x0016] get_field2               GetInstance    ; stack -1 +2
+  [0x001B] call_method              nargs=0    ; stack -2 +1
+  [0x001E] put_field                m_SacredAnimalSystem    ; stack -2 +0
+  [0x0023] get_loc1                    ; stack -0 +1
+  [0x0024] get_field                m_lingbaoSys    ; stack -1 +1
+  [0x0029] lnot                        ; stack -1 +1
+  [0x002A] if_false8                -> 0x0040    ; stack -1 +0
+  [0x002C] get_loc1                    ; stack -0 +1
+  [0x002D] get_var_ref_check        0    ; stack -0 +1
+  [0x0030] get_field2               GetSystem    ; stack -1 +2
+  [0x0035] get_var_ref_check        1    ; stack -0 +1
+  [0x0038] call_method              nargs=1    ; stack -2 +1
+  [0x003B] put_field                m_lingbaoSys    ; stack -2 +0
+  [0x0040] get_loc1                    ; stack -0 +1
+  [0x0041] get_field                m_data    ; stack -1 +1
+  [0x0046] get_field                ModelViewPartLogic    ; stack -1 +1
+  [0x004B] lnot                        ; stack -1 +1
+  [0x004C] if_false                 -> 0x016D    ; stack -1 +0
+  [0x0051] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0054] get_loc1                    ; stack -0 +1
+  [0x0055] get_field                m_data    ; stack -1 +1
+  [0x005A] get_var                  N    ; stack -0 +1
+  [0x005F] get_field                CLingBaoOutfitSetData    ; stack -1 +1
+  [0x0064] dup                         ; stack -1 +2
+  [0x0065] push_1                      ; stack -0 +1
+  [0x0066] call_constructor         nargs=1    ; stack -2 +1
+  [0x0069] put_field                ModelShowData    ; stack -2 +0
+  [0x006E] get_loc1                    ; stack -0 +1
+  [0x006F] get_field                m_data    ; stack -1 +1
+  [0x0074] get_field                ModelShowData    ; stack -1 +1
+  [0x0079] get_field2               TakeOnLingBaoSuit    ; stack -1 +2
+  [0x007E] get_loc1                    ; stack -0 +1
+  [0x007F] get_field                m_data    ; stack -1 +1
+  [0x0084] get_field                defaultSuitID    ; stack -1 +1
+  [0x0089] call_method              nargs=1    ; stack -2 +1
+  [0x008C] drop                        ; stack -1 +0
+  [0x008D] get_loc1                    ; stack -0 +1
+  [0x008E] get_field                m_data    ; stack -1 +1
+  [0x0093] get_var                  N    ; stack -0 +1
+  [0x0098] get_field                CSacredAnimalInteractPartLogic    ; stack -1 +1
+  [0x009D] dup                         ; stack -1 +2
+  [0x009E] push_0                      ; stack -0 +1
+  [0x009F] get_loc1                    ; stack -0 +1
+  [0x00A0] get_field                m_data    ; stack -1 +1
+  [0x00A5] get_field                ModelShowData    ; stack -1 +1
+  [0x00AA] call_constructor         nargs=2    ; stack -2 +1
+  [0x00AD] put_field                ModelViewPartLogic    ; stack -2 +0
+  [0x00B2] get_loc1                    ; stack -0 +1
+  [0x00B3] get_field                m_data    ; stack -1 +1
+  [0x00B8] get_field                ModelViewPartLogic    ; stack -1 +1
+  [0x00BD] get_field2               SetRootTrans    ; stack -1 +2
+  [0x00C2] get_loc1                    ; stack -0 +1
+  [0x00C3] get_field                model    ; stack -1 +1
+  [0x00C8] get_field                WidgetTrans    ; stack -1 +1
+  [0x00CD] call_method              nargs=1    ; stack -2 +1
+  [0x00D0] drop                        ; stack -1 +0
+  [0x00D1] get_loc1                    ; stack -0 +1
+  [0x00D2] get_field                m_data    ; stack -1 +1
+  [0x00D7] get_field                ModelViewPartLogic    ; stack -1 +1
+  [0x00DC] get_field2               Start    ; stack -1 +2
+  [0x00E1] call_method              nargs=0    ; stack -2 +1
+  [0x00E4] drop                        ; stack -1 +0
+  [0x00E5] get_loc1                    ; stack -0 +1
+  [0x00E6] get_field                m_data    ; stack -1 +1
+  [0x00EB] get_field                ModelViewPartLogic    ; stack -1 +1
+  [0x00F0] get_field2               SetCanDragRotate    ; stack -1 +2
+  [0x00F5] push_false                  ; stack -0 +1
+  [0x00F6] call_method              nargs=1    ; stack -2 +1
+  [0x00F9] drop                        ; stack -1 +0
+  [0x00FA] get_loc1                    ; stack -0 +1
+  [0x00FB] get_field                m_data    ; stack -1 +1
+  [0x0100] get_field                ModelViewPartLogic    ; stack -1 +1
+  [0x0105] get_field2               SetCameraSizeByConfig    ; stack -1 +2
+  [0x010A] push_3                      ; stack -0 +1
+  [0x010B] call_method              nargs=1    ; stack -2 +1
+  [0x010E] drop                        ; stack -1 +0
+  [0x010F] get_var                  N    ; stack -0 +1
+  [0x0114] get_field                CLingBaoAnimatorInitialPram    ; stack -1 +1
+  [0x0119] dup                         ; stack -1 +2
+  [0x011A] call_constructor         nargs=0    ; stack -2 +1
+  [0x011D] put_loc0                    ; stack -1 +0
+  [0x011E] get_loc_check            0    ; stack -0 +1
+  [0x0121] push_true                   ; stack -0 +1
+  [0x0122] put_field                m_BanTriggerAction    ; stack -2 +0
+  [0x0127] get_loc1                    ; stack -0 +1
+  [0x0128] get_field                m_data    ; stack -1 +1
+  [0x012D] get_field                ModelViewPartLogic    ; stack -1 +1
+  [0x0132] get_field                m_sacredAnimalDisplayLogic    ; stack -1 +1
+  [0x0137] get_field2               SetLingBaoAnimatorInitialParam    ; stack -1 +2
+  [0x013C] get_loc_check            0    ; stack -0 +1
+  [0x013F] call_method              nargs=1    ; stack -2 +1
+  [0x0142] drop                        ; stack -1 +0
+  [0x0143] get_loc1                    ; stack -0 +1
+  [0x0144] get_field                m_data    ; stack -1 +1
+  [0x0149] get_field                ModelViewPartLogic    ; stack -1 +1
+  [0x014E] get_field2               TriggerWardrobeNoteNode    ; stack -1 +2
+  [0x0153] push_false                  ; stack -0 +1
+  [0x0154] call_method              nargs=1    ; stack -2 +1
+  [0x0157] drop                        ; stack -1 +0
+  [0x0158] get_loc1                    ; stack -0 +1
+  [0x0159] get_field                m_data    ; stack -1 +1
+  [0x015E] get_field                ModelViewPartLogic    ; stack -1 +1
+  [0x0163] get_field2               TriggerMiniGameNoteNode    ; stack -1 +2
+  [0x0168] push_false                  ; stack -0 +1
+  [0x0169] call_method              nargs=1    ; stack -2 +1
+  [0x016C] drop                        ; stack -1 +0
+  [0x016D] get_var_ref_check        2    ; stack -0 +1
+  [0x0170] get_field                SGameLog    ; stack -1 +1
+  [0x0175] get_field2               info    ; stack -1 +2
+  [0x017A] push_atom_value          CLingBaoNewbieEntrancePartView RefreshModel end    ; stack -0 +1
+  [0x017F] call_method              nargs=1    ; stack -2 +1
+  [0x0182] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function <eval> =====
+  ;   args=0  vars=4  defined_args=0  stack_size=3
+  ;   closure_vars=6  cpool=6  bytecode_len=89  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=18
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] CLingBaoNewbieEntrancePartViewData scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ;   [ 2] CLingBaoNewbieEntrancePartView scope=4 next=-1 kind=0 const lexical 
+  ;   [ 3] <class_fields_init>  scope=5 next=2 kind=0 const lexical captured
+  ; ----- Closure Vars (6) -----
+  ;   [ 0] CBusinessViewController var_idx=0 kind=0 const
+  ;   [ 1] CLingBaoSystem       var_idx=1 kind=0 const
+  ;   [ 2] appInstance          var_idx=2 kind=0 const
+  ;   [ 3] bqlog                var_idx=3 kind=0 const
+  ;   [ 4] CLingBaoNewbieEntrancePartViewData var_idx=0 kind=0 local 
+  ;   [ 5] CLingBaoNewbieEntrancePartView var_idx=1 kind=0 local 
+  ; ----- Constant Pool (6 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ; ----- Bytecode (89 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] undefined                   ; stack -0 +1
+  [0x0008] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000B] push_const8              c[0]    ; stack -0 +1
+  [0x000D] define_class             CLingBaoNewbieEntrancePartViewData 0    ; stack -2 +2
+  [0x0013] undefined                   ; stack -0 +1
+  [0x0014] put_loc1                    ; stack -1 +0
+  [0x0015] drop                        ; stack -1 +0
+  [0x0016] set_loc0                    ; stack -1 +1
+  [0x0017] close_loc                1    ; stack -0 +0
+  [0x001A] put_var_ref              4    ; stack -1 +0
+  [0x001D] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0020] get_var_ref_check        0    ; stack -0 +1
+  [0x0023] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0026] push_const8              c[1]    ; stack -0 +1
+  [0x0028] define_class             CLingBaoNewbieEntrancePartView 1    ; stack -2 +2
+  [0x002E] fclosure8                c[2]    ; stack -0 +1
+  [0x0030] define_method            DoBusinessOpen 0    ; stack -2 +1
+  [0x0036] fclosure8                c[3]    ; stack -0 +1
+  [0x0038] define_method            DoBusinessClose 0    ; stack -2 +1
+  [0x003E] fclosure8                c[4]    ; stack -0 +1
+  [0x0040] define_method            RefreshUI 0    ; stack -2 +1
+  [0x0046] fclosure8                c[5]    ; stack -0 +1
+  [0x0048] define_method            RefreshModel 0    ; stack -2 +1
+  [0x004E] undefined                   ; stack -0 +1
+  [0x004F] put_loc3                    ; stack -1 +0
+  [0x0050] drop                        ; stack -1 +0
+  [0x0051] set_loc2                    ; stack -1 +1
+  [0x0052] close_loc                3    ; stack -0 +0
+  [0x0055] put_var_ref              5    ; stack -1 +0
+  [0x0058] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+

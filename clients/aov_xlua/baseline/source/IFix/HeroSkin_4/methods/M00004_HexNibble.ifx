@@ -1,0 +1,95 @@
+# HeroSkin_4 · VM 4 · tên vai trò tổng hợp: HexNibble
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00004
+
+L00000:
+    StackSpace     locals=2 stack=2
+L00001:
+    Ldarg          0
+L00002:
+    Ldc_I4         48
+L00003:
+    Blt            L00008
+L00004:
+    Ldarg          0
+L00005:
+    Ldc_I4         57
+L00006:
+    Cgt            0
+L00007:
+    Br             L00009
+L00008:
+    Ldc_I4         1
+L00009:
+    Stloc          1
+L00010:
+    Ldloc          1
+L00011:
+    Brtrue         L00017
+L00012:
+    Ldarg          0
+L00013:
+    Ldc_I4         48
+L00014:
+    Sub            0
+L00015:
+    Stloc          0
+L00016:
+    Br             L00042
+L00017:
+    Ldarg          0
+L00018:
+    Ldc_I4         97
+L00019:
+    Blt            L00024
+L00020:
+    Ldarg          0
+L00021:
+    Ldc_I4         102
+L00022:
+    Cgt            0
+L00023:
+    Br             L00025
+L00024:
+    Ldc_I4         1
+L00025:
+    Stloc          1
+L00026:
+    Ldloc          1
+L00027:
+    Brtrue         L00035
+L00028:
+    Ldarg          0
+L00029:
+    Ldc_I4         97
+L00030:
+    Sub            0
+L00031:
+    Ldc_I4         10
+L00032:
+    Add            0
+L00033:
+    Stloc          0
+L00034:
+    Br             L00042
+L00035:
+    Ldarg          0
+L00036:
+    Ldc_I4         65
+L00037:
+    Sub            0
+L00038:
+    Ldc_I4         10
+L00039:
+    Add            0
+L00040:
+    Stloc          0
+L00041:
+    Br             L00042
+L00042:
+    Ldloc          0
+L00043:
+    Ret            1
+L00044:
+.end

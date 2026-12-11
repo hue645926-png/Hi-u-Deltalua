@@ -1,0 +1,509 @@
+# HeroSkin_4 · VM 8 · tên vai trò tổng hợp: BuildRequestForm
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00008
+
+L00000:
+    StackSpace     locals=14 stack=8
+L00001:
+    Ldloca         10
+L00002:
+    Initobj        T0029  # System.TimeSpan, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00003:
+    Ldc_I4         32
+L00004:
+    Newarr         T0015  # System.Byte, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00005:
+    Stloc          0
+L00006:
+    Ldarg          4
+L00007:
+    Ldloc          0
+L00008:
+    CallExtern     E0030 argc=2  # System.Void System.Security.Cryptography.RandomNumberGenerator::GetBytes(System.Byte[])
+L00009:
+    Ldarg          5
+L00010:
+    Ldloc          0
+L00011:
+    Call           M00009 argc=1  # BytesToLowerHex
+L00012:
+    Stind_Ref      0
+L00013:
+    Ldloc          0
+L00014:
+    Ldarg          4
+L00015:
+    Call           M00010 argc=2  # WrapExchangeKeyRSA
+L00016:
+    Stloc          1
+L00017:
+    Ldloc          0
+L00018:
+    Ldc_I4         0
+L00019:
+    Ldloc          0
+L00020:
+    Ldlen          0
+L00021:
+    Conv_I4        0
+L00022:
+    CallExtern     E0014 argc=3  # System.Void System.Array::Clear(System.Array, System.Int32, System.Int32)
+L00023:
+    CallExtern     E0035 argc=0  # System.DateTime System.DateTime::get_UtcNow()
+L00024:
+    Ldc_I4         1970
+L00025:
+    Ldc_I4         1
+L00026:
+    Ldc_I4         1
+L00027:
+    Ldc_I4         0
+L00028:
+    Ldc_I4         0
+L00029:
+    Ldc_I4         0
+L00030:
+    Ldc_I4         1
+L00031:
+    Newobj         E0036 argc=7  # System.Void System.DateTime::.ctor(System.Int32, System.Int32, System.Int32, System.Int32, System.Int32, System.Int32, System.DateTimeKind)
+L00032:
+    CallExtern     E0037 argc=2  # System.TimeSpan System.DateTime::op_Subtraction(System.DateTime, System.DateTime)
+L00033:
+    Stloc          10
+L00034:
+    Ldloca         10
+L00035:
+    CallExtern     E0038 argc=1  # System.Double System.TimeSpan::get_TotalSeconds()
+L00036:
+    Conv_I8        0
+L00037:
+    Stloc          2
+L00038:
+    Ldloca         2
+L00039:
+    CallExtern     E0039 argc=1  # System.String System.Int64::ToString()
+L00040:
+    Stloc          3
+L00041:
+    CallExtern     E0040 argc=0  # System.String UnityEngine.SystemInfo::get_graphicsDeviceName()
+L00042:
+    Stloc          4
+L00043:
+    Ldloc          4
+L00044:
+    Ldnull         0
+L00045:
+    Ceq            0
+L00046:
+    Ldc_I4         0
+L00047:
+    Ceq            0
+L00048:
+    Stloc          11
+L00049:
+    Ldloc          11
+L00050:
+    Brtrue         L00053
+L00051:
+    Ldstr          S00004  # ""
+L00052:
+    Stloc          4
+L00053:
+    CallExtern     E0041 argc=0  # System.String UnityEngine.SystemInfo::get_operatingSystem()
+L00054:
+    Stloc          5
+L00055:
+    Ldloc          5
+L00056:
+    Ldnull         0
+L00057:
+    Ceq            0
+L00058:
+    Ldc_I4         0
+L00059:
+    Ceq            0
+L00060:
+    Stloc          11
+L00061:
+    Ldloc          11
+L00062:
+    Brtrue         L00065
+L00063:
+    Ldstr          S00004  # ""
+L00064:
+    Stloc          5
+L00065:
+    CallExtern     E0042 argc=0  # System.Int32 UnityEngine.Screen::get_width()
+L00066:
+    Stloc          12
+L00067:
+    Ldloca         12
+L00068:
+    CallExtern     E0043 argc=1  # System.String System.Int32::ToString()
+L00069:
+    Ldstr          S00013  # "x"
+L00070:
+    CallExtern     E0044 argc=0  # System.Int32 UnityEngine.Screen::get_height()
+L00071:
+    Stloc          12
+L00072:
+    Ldloca         12
+L00073:
+    CallExtern     E0043 argc=1  # System.String System.Int32::ToString()
+L00074:
+    CallExtern     E0045 argc=3  # System.String System.String::Concat(System.String, System.String, System.String)
+L00075:
+    Stloc          6
+L00076:
+    Ldc_I4         7
+L00077:
+    Newarr         T0006  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00078:
+    Stloc          13
+L00079:
+    Ldloc          13
+L00080:
+    Ldc_I4         0
+L00081:
+    Ldarg          0
+L00082:
+    Stelem_Ref     0
+L00083:
+    Ldloc          13
+L00084:
+    Ldc_I4         1
+L00085:
+    Ldstr          S00014  # "|"
+L00086:
+    Stelem_Ref     0
+L00087:
+    Ldloc          13
+L00088:
+    Ldc_I4         2
+L00089:
+    Ldarg          1
+L00090:
+    Stelem_Ref     0
+L00091:
+    Ldloc          13
+L00092:
+    Ldc_I4         3
+L00093:
+    Ldstr          S00015  # "|ios|1.64.1|"
+L00094:
+    Stelem_Ref     0
+L00095:
+    Ldloc          13
+L00096:
+    Ldc_I4         4
+L00097:
+    Ldarg          3
+L00098:
+    Stelem_Ref     0
+L00099:
+    Ldloc          13
+L00100:
+    Ldc_I4         5
+L00101:
+    Ldstr          S00014  # "|"
+L00102:
+    Stelem_Ref     0
+L00103:
+    Ldloc          13
+L00104:
+    Ldc_I4         6
+L00105:
+    Ldloc          3
+L00106:
+    Stelem_Ref     0
+L00107:
+    Ldloc          13
+L00108:
+    CallExtern     E0046 argc=1  # System.String System.String::Concat(System.String[])
+L00109:
+    Stloc          7
+L00110:
+    Ldarg          5
+L00111:
+    Ldind_Ref      0
+L00112:
+    Ldloc          7
+L00113:
+    Call           M00015 argc=2  # ComputeHMAC
+L00114:
+    Stloc          8
+L00115:
+    Ldc_I4         26
+L00116:
+    Newarr         T0006  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00117:
+    Stloc          13
+L00118:
+    Ldloc          13
+L00119:
+    Ldc_I4         0
+L00120:
+    Ldstr          S00016  # "49c5db24a4fcc565d8977877a7366551f126a68d7287f98d765afce5c15559a54de8d23caaf897" · XOR giải ra: "protocol_version=3&runtime_script_flag="
+L00121:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00122:
+    Stelem_Ref     0
+L00123:
+    Ldloc          13
+L00124:
+    Ldc_I4         1
+L00125:
+    Ldstr          S00017  # "1"
+L00126:
+    Stelem_Ref     0
+L00127:
+    Ldloc          13
+L00128:
+    Ldc_I4         2
+L00129:
+    Ldstr          S00018  # "1fd6c124a3f0d860fd80696cbb31555cbe70e49a699de4857702" · XOR giải ra: "&authorization_credential="
+L00130:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00131:
+    Stelem_Ref     0
+L00132:
+    Ldloc          13
+L00133:
+    Ldc_I4         3
+L00134:
+    Ldarg          0
+L00135:
+    CallExtern     E0048 argc=1  # System.String System.Uri::EscapeDataString(System.String)
+L00136:
+    Stelem_Ref     0
+L00137:
+    Ldloc          13
+L00138:
+    Ldc_I4         4
+L00139:
+    Ldstr          S00019  # "1fdfd522afe8cb7be2be7461b1317e56aa7ce58d3a" · XOR giải ra: "&hardware_identifier="
+L00140:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00141:
+    Stelem_Ref     0
+L00142:
+    Ldloc          13
+L00143:
+    Ldc_I4         5
+L00144:
+    Ldarg          1
+L00145:
+    CallExtern     E0048 argc=1  # System.String System.Uri::EscapeDataString(System.String)
+L00146:
+    Stelem_Ref     0
+L00147:
+    Ldloc          13
+L00148:
+    Ldc_I4         6
+L00149:
+    Ldstr          S00020  # "1fd3d126a2fccf56e6937e6dbd2b6f5cb860f29a3a" · XOR giải ra: "&device_architecture="
+L00150:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00151:
+    Stelem_Ref     0
+L00152:
+    Ldloc          13
+L00153:
+    Ldc_I4         7
+L00154:
+    Ldarg          2
+L00155:
+    CallExtern     E0048 argc=1  # System.String System.Uri::EscapeDataString(System.String)
+L00156:
+    Stelem_Ref     0
+L00157:
+    Ldloc          13
+L00158:
+    Ldc_I4         8
+L00159:
+    Ldstr          S00021  # "1fd0c631bbf7c36af4be7c61b52f7e5abe28" · XOR giải ra: "&graphics_adapter="
+L00160:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00161:
+    Stelem_Ref     0
+L00162:
+    Ldloc          13
+L00163:
+    Ldc_I4         9
+L00164:
+    Ldloc          4
+L00165:
+    CallExtern     E0048 argc=1  # System.String System.Uri::EscapeDataString(System.String)
+L00166:
+    Stelem_Ref     0
+L00167:
+    Ldloc          13
+L00168:
+    Ldc_I4         10
+L00169:
+    Ldstr          S00022  # "1fd8c435b9fede60e9864275b83e7e59a367edc2" · XOR giải ra: "&operating_platform="
+L00170:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00171:
+    Stelem_Ref     0
+L00172:
+    Ldloc          13
+L00173:
+    Ldc_I4         11
+L00174:
+    Ldloc          5
+L00175:
+    CallExtern     E0048 argc=1  # System.String System.Uri::EscapeDataString(System.String)
+L00176:
+    Stelem_Ref     0
+L00177:
+    Ldloc          13
+L00178:
+    Ldc_I4         12
+L00179:
+    Ldstr          S00023  # "1fc1dd35bcefc57bf3be6f60a730664ab87cef913a" · XOR giải ra: "&viewport_resolution="
+L00180:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00181:
+    Stelem_Ref     0
+L00182:
+    Ldloc          13
+L00183:
+    Ldc_I4         13
+L00184:
+    Ldloc          6
+L00185:
+    CallExtern     E0048 argc=1  # System.String System.Uri::EscapeDataString(System.String)
+L00186:
+    Stelem_Ref     0
+L00187:
+    Ldloc          13
+L00188:
+    Ldc_I4         14
+L00189:
+    Ldstr          S00024  # "1fc3d522acfade56e28f6b6ca6306452a97bf4c2" · XOR giải ra: "&target_environment="
+L00190:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00191:
+    Stelem_Ref     0
+L00192:
+    Ldloc          13
+L00193:
+    Ldc_I4         15
+L00194:
+    Ldstr          S00025  # "ios"
+L00195:
+    CallExtern     E0048 argc=1  # System.String System.Uri::EscapeDataString(System.String)
+L00196:
+    Stelem_Ref     0
+L00197:
+    Ldloc          13
+L00198:
+    Ldc_I4         16
+L00199:
+    Ldstr          S00026  # "1fd4d839aef1de56f5846b6ca7366551f1" · XOR giải ra: "&client_revision="
+L00200:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00201:
+    Stelem_Ref     0
+L00202:
+    Ldloc          13
+L00203:
+    Ldc_I4         17
+L00204:
+    Ldstr          S00027  # "1.64.1"
+L00205:
+    CallExtern     E0048 argc=1  # System.String System.Uri::EscapeDataString(System.String)
+L00206:
+    Stelem_Ref     0
+L00207:
+    Ldloc          13
+L00208:
+    Ldc_I4         18
+L00209:
+    Ldstr          S00028  # "1fd4c629bbebc56ef5806d6dbd3c5551a37be39a3a" · XOR giải ra: "&cryptographic_nonce="
+L00210:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00211:
+    Stelem_Ref     0
+L00212:
+    Ldloc          13
+L00213:
+    Ldc_I4         19
+L00214:
+    Ldarg          3
+L00215:
+    CallExtern     E0048 argc=1  # System.String System.Uri::EscapeDataString(System.String)
+L00216:
+    Stelem_Ref     0
+L00217:
+    Ldloc          13
+L00218:
+    Ldc_I4         20
+L00219:
+    Ldstr          S00029  # "1fd2c43fa8f7f57dee8c7876a03e674ff1" · XOR giải ra: "&epoch_timestamp="
+L00220:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00221:
+    Stelem_Ref     0
+L00222:
+    Ldloc          13
+L00223:
+    Ldc_I4         21
+L00224:
+    Ldloc          3
+L00225:
+    CallExtern     E0048 argc=1  # System.String System.Uri::EscapeDataString(System.String)
+L00226:
+    Stelem_Ref     0
+L00227:
+    Ldloc          13
+L00228:
+    Ldc_I4         22
+L00229:
+    Ldstr          S00030  # "1fd2c438aef2cf7be68d4260ac3c625ea272e5a06c8cf4d9" · XOR giải ra: "&ephemeral_exchange_key="
+L00230:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00231:
+    Stelem_Ref     0
+L00232:
+    Ldloc          13
+L00233:
+    Ldc_I4         23
+L00234:
+    Ldloc          1
+L00235:
+    Stelem_Ref     0
+L00236:
+    Ldloc          13
+L00237:
+    Ldc_I4         24
+L00238:
+    Ldstr          S00031  # "1fdeda24aef8d860f3984276bd38645eb860f29a3a" · XOR giải ra: "&integrity_signature="
+L00239:
+    Call           M00003 argc=1  # DecodeHexXorUtf8
+L00240:
+    Stelem_Ref     0
+L00241:
+    Ldloc          13
+L00242:
+    Ldc_I4         25
+L00243:
+    Ldloc          8
+L00244:
+    Stelem_Ref     0
+L00245:
+    Ldloc          13
+L00246:
+    CallExtern     E0046 argc=1  # System.String System.String::Concat(System.String[])
+L00247:
+    Stloc          9
+L00248:
+    Br             L00249
+L00249:
+    Ldloc          9
+L00250:
+    Ret            1
+L00251:
+.end

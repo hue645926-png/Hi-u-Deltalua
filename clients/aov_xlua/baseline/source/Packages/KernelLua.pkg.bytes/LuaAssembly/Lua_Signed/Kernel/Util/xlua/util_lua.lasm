@@ -1,0 +1,1150 @@
+.version	5.3
+
+.format	0
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.integer_format	8
+.float_format	8
+.endianness	LITTLE
+
+.op	0	loadnil
+.op	1	loadbool
+.op	2	tforcall
+.op	3	gettabup
+.op	4	call
+.op	5	getupval
+.op	6	setupval
+.op	7	settable
+.op	8	tforloop
+.op	9	setlist
+.op	10	newtable
+.op	11	return
+.op	12	closure
+.op	13	loadkx
+.op	14	loadk
+.op	15	eq
+.op	16	lt
+.op	17	le
+.op	18	move
+.op	19	gettable
+.op	20	jmp
+.op	21	concat
+.op	22	vararg
+.op	23	add
+.op	24	sub
+.op	25	mul
+.op	26	mod
+.op	27	pow
+.op	28	div
+.op	29	idiv
+.op	30	band
+.op	31	bor
+.op	32	bxor
+.op	33	shl
+.op	34	shr
+.op	35	unm
+.op	36	bnot
+.op	37	not
+.op	38	len
+.op	39	settabup
+.op	40	forloop
+.op	41	tailcall
+.op	42	testset
+.op	43	forprep
+.op	44	self
+.op	45	test
+.op	46	extraarg
+
+.function	main
+
+.source	"@Assets/Prefabs/Lua/Kernel/Util/xlua/util.lua"
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	16
+
+.local	"unpack"	5	46
+.local	"async_to_sync"	6	46
+.local	"coroutine_call"	7	46
+.local	"move_end"	8	46
+.local	"generator_mt"	15	46
+.local	"cs_generator"	16	46
+.local	"loadpackage"	17	46
+.local	"auto_id_map"	18	46
+.local	"hotfix_ex"	19	46
+.local	"bind"	20	46
+.local	"enum_or_op"	29	46
+.local	"enum_or_op_ex"	30	46
+.local	"createdelegate"	31	46
+.local	"state"	32	46
+.local	"print_func_ref_by_csharp"	33	46
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"unpack"
+.constant	k1	"table"
+.constant	k2	"__index"
+.constant	k3	"MoveNext"
+.constant	k4	"Reset"
+.constant	k5	"debug"
+.constant	k6	"getmetatable"
+.constant	k7	"CS"
+.constant	k8	"System"
+.constant	k9	"Reflection"
+.constant	k10	"BindingFlags"
+.constant	k11	"Public"
+.constant	k12	"__bor"
+.constant	k13	"async_to_sync"
+.constant	k14	"coroutine_call"
+.constant	k15	"cs_generator"
+.constant	k16	"loadpackage"
+.constant	k17	"auto_id_map"
+.constant	k18	"hotfix_ex"
+.constant	k19	"bind"
+.constant	k20	"createdelegate"
+.constant	k21	"state"
+.constant	k22	"print_func_ref_by_csharp"
+
+.line	7	gettabup      r0    u0    k0 ; k0 = "unpack"
+.line	7	test          r0     1
+.line	7	jmp            0    l6
+.line	7	gettabup      r0    u0    k1 ; k1 = "table"
+.line	7	gettable      r0    r0    k0 ; k0 = "unpack"
+.label	l6
+.line	31	closure       r1    f0
+.line	38	closure       r2    f1
+.line	40	newtable      r3     0     0
+.line	42	newtable      r4     0     1
+.line	43	newtable      r5     0     2
+.line	52	closure       r6    f2
+.line	52	settable      r5    k3    r6 ; k3 = "MoveNext"
+.line	55	closure       r6    f3
+.line	55	settable      r5    k4    r6 ; k4 = "Reset"
+.line	56	settable      r4    k2    r5 ; k2 = "__index"
+.line	72	closure       r5    f4
+.line	81	closure       r6    f5
+.line	104	closure       r7    f6
+.line	116	closure       r8    f7
+.line	122	closure       r9    f8
+.line	125	gettabup     r10    u0    k5 ; k5 = "debug"
+.line	125	gettable     r10   r10    k6 ; k6 = "getmetatable"
+.line	125	gettabup     r11    u0    k7 ; k7 = "CS"
+.line	125	gettable     r11   r11    k8 ; k8 = "System"
+.line	125	gettable     r11   r11    k9 ; k9 = "Reflection"
+.line	125	gettable     r11   r11   k10 ; k10 = "BindingFlags"
+.line	125	gettable     r11   r11   k11 ; k11 = "Public"
+.line	125	call         r10     2     2
+.line	125	gettable     r10   r10   k12 ; k12 = "__bor"
+.line	131	closure      r11    f9
+.line	140	closure      r12   f10
+.line	158	closure      r13   f11
+.line	169	closure      r14   f12
+.line	171	newtable     r15     0    10
+.line	172	settable     r15   k13    r1 ; k13 = "async_to_sync"
+.line	173	settable     r15   k14    r2 ; k14 = "coroutine_call"
+.line	174	settable     r15   k15    r5 ; k15 = "cs_generator"
+.line	175	settable     r15   k16    r6 ; k16 = "loadpackage"
+.line	176	settable     r15   k17    r7 ; k17 = "auto_id_map"
+.line	177	settable     r15   k18    r8 ; k18 = "hotfix_ex"
+.line	178	settable     r15   k19    r9 ; k19 = "bind"
+.line	179	settable     r15   k20   r12 ; k20 = "createdelegate"
+.line	180	settable     r15   k21   r13 ; k21 = "state"
+.line	181	settable     r15   k22   r14 ; k22 = "print_func_ref_by_cs" (truncated)
+.line	182	return       r15     2
+.line	182	return        r0     1
+
+.function	main/f0
+
+.source	null
+.linedefined	9
+.lastlinedefined	31
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+
+.local	"async_func"	0	3
+.local	"callback_pos"	0	3
+
+.upvalue	"_ENV"	0	false
+.upvalue	"unpack"	0	true
+
+.line	30	closure       r2    f0
+.line	30	return        r2     2
+.line	31	return        r0     1
+
+.function	main/f0/f0
+
+.source	null
+.linedefined	10
+.lastlinedefined	30
+.numparams	0
+.is_vararg	1
+.maxstacksize	9
+
+.local	"_co"	8	43
+.local	"rets"	9	43
+.local	"waiting"	10	43
+.local	"cb_func"	11	43
+.local	"params"	14	43
+
+.upvalue	"_ENV"	0	false
+.upvalue	"callback_pos"	1	true
+.upvalue	"async_func"	0	true
+.upvalue	"unpack"	1	false
+
+.constant	k0	"coroutine"
+.constant	k1	"running"
+.constant	k2	"error"
+.constant	k3	"this function must be run in coroutine"
+.constant	k4	"table"
+.constant	k5	"insert"
+.constant	k6	1
+.constant	k7	nil
+.constant	k8	"coroutine"
+.constant	k9	"yield"
+
+.line	11	gettabup      r0    u0    k0 ; k0 = "coroutine"
+.line	11	gettable      r0    r0    k1 ; k1 = "running"
+.line	11	call          r0     1     2
+.line	11	test          r0     1
+.line	11	jmp            0    l9
+.line	11	gettabup      r0    u0    k2 ; k2 = "error"
+.line	11	loadk         r1    k3 ; k3 = "this function must b" (truncated)
+.line	11	call          r0     2     2
+.label	l9
+.line	12	loadnil       r1     0
+.line	13	loadbool      r2     0     0
+.line	20	closure       r3    f0
+.line	21	newtable      r4     0     0
+.line	21	vararg        r5     0
+.line	21	setlist       r4     0     1
+.line	22	gettabup      r5    u0    k4 ; k4 = "table"
+.line	22	gettable      r5    r5    k5 ; k5 = "insert"
+.line	22	move          r6    r4
+.line	22	getupval      r7    u1
+.line	22	test          r7     1
+.line	22	jmp            0   l23
+.line	22	len           r7    r4
+.line	22	add           r7    r7    k6 ; k6 = 1
+.label	l23
+.line	22	move          r8    r3
+.line	22	call          r5     4     1
+.line	23	getupval      r5    u2
+.line	23	getupval      r6    u3
+.line	23	move          r7    r4
+.line	23	call          r6     2     0
+.line	23	call          r5     0     1
+.line	24	eq             0    r1    k7 ; k7 = nil
+.line	24	jmp            0   l39
+.line	25	loadbool      r2     1     0
+.line	26	newtable      r5     0     0
+.line	26	gettabup      r6    u0    k8 ; k8 = "coroutine"
+.line	26	gettable      r6    r6    k9 ; k9 = "yield"
+.line	26	call          r6     1     0
+.line	26	setlist       r5     0     1
+.line	26	move          r1    r5
+.label	l39
+.line	29	getupval      r5    u3
+.line	29	move          r6    r1
+.line	29	tailcall      r5     2
+.line	29	return        r5     0
+.line	30	return        r0     1
+
+.function	main/f0/f0/f0
+
+.source	null
+.linedefined	14
+.lastlinedefined	20
+.numparams	0
+.is_vararg	1
+.maxstacksize	4
+
+.upvalue	"waiting"	2	true
+.upvalue	"_ENV"	0	false
+.upvalue	"_co"	0	true
+.upvalue	"rets"	1	true
+
+.constant	k0	"assert"
+.constant	k1	"coroutine"
+.constant	k2	"resume"
+
+.line	15	getupval      r0    u0
+.line	15	test          r0     0
+.line	15	jmp            0   l12
+.line	16	gettabup      r0    u1    k0 ; k0 = "assert"
+.line	16	gettabup      r1    u1    k1 ; k1 = "coroutine"
+.line	16	gettable      r1    r1    k2 ; k2 = "resume"
+.line	16	getupval      r2    u2
+.line	16	vararg        r3     0
+.line	16	call          r1     0     0
+.line	16	call          r0     0     1
+.line	16	jmp            0   l16
+.label	l12
+.line	18	newtable      r0     0     0
+.line	18	vararg        r1     0
+.line	18	setlist       r0     0     1
+.line	18	setupval      r0    u3
+.label	l16
+.line	20	return        r0     1
+
+.function	main/f1
+
+.source	null
+.linedefined	33
+.lastlinedefined	38
+.numparams	1
+.is_vararg	0
+.maxstacksize	2
+
+.local	"func"	0	3
+
+.upvalue	"_ENV"	0	false
+
+.line	37	closure       r1    f0
+.line	37	return        r1     2
+.line	38	return        r0     1
+
+.function	main/f1/f0
+
+.source	null
+.linedefined	34
+.lastlinedefined	37
+.numparams	0
+.is_vararg	1
+.maxstacksize	5
+
+.local	"co"	4	12
+
+.upvalue	"_ENV"	0	false
+.upvalue	"func"	0	true
+
+.constant	k0	"coroutine"
+.constant	k1	"create"
+.constant	k2	"assert"
+.constant	k3	"resume"
+
+.line	35	gettabup      r0    u0    k0 ; k0 = "coroutine"
+.line	35	gettable      r0    r0    k1 ; k1 = "create"
+.line	35	getupval      r1    u1
+.line	35	call          r0     2     2
+.line	36	gettabup      r1    u0    k2 ; k2 = "assert"
+.line	36	gettabup      r2    u0    k0 ; k0 = "coroutine"
+.line	36	gettable      r2    r2    k3 ; k3 = "resume"
+.line	36	move          r3    r0
+.line	36	vararg        r4     0
+.line	36	call          r2     0     0
+.line	36	call          r1     0     1
+.line	37	return        r0     1
+
+.function	main/f2
+
+.source	null
+.linedefined	44
+.lastlinedefined	52
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+
+.local	"self"	0	14
+
+.upvalue	"move_end"	3	true
+
+.constant	k0	"Current"
+.constant	k1	"co"
+.constant	k2	nil
+
+.line	45	gettable      r1    r0    k1 ; k1 = "co"
+.line	45	call          r1     1     2
+.line	45	settable      r0    k0    r1 ; k0 = "Current"
+.line	46	gettable      r1    r0    k0 ; k0 = "Current"
+.line	46	getupval      r2    u0
+.line	46	eq             0    r1    r2
+.line	46	jmp            0   l12
+.line	47	settable      r0    k0    k2 ; k2 = nil
+.line	48	loadbool      r1     0     0
+.line	48	return        r1     2
+.line	48	jmp            0   l14
+.label	l12
+.line	50	loadbool      r1     1     0
+.line	50	return        r1     2
+.label	l14
+.line	52	return        r0     1
+
+.function	main/f3
+
+.source	null
+.linedefined	53
+.lastlinedefined	55
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+
+.local	"self"	0	6
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"co"
+.constant	k1	"coroutine"
+.constant	k2	"wrap"
+.constant	k3	"w_func"
+
+.line	54	gettabup      r1    u0    k1 ; k1 = "coroutine"
+.line	54	gettable      r1    r1    k2 ; k2 = "wrap"
+.line	54	gettable      r2    r0    k3 ; k3 = "w_func"
+.line	54	call          r1     2     2
+.line	54	settable      r0    k0    r1 ; k0 = "co"
+.line	55	return        r0     1
+
+.function	main/f4
+
+.source	null
+.linedefined	59
+.lastlinedefined	72
+.numparams	1
+.is_vararg	1
+.maxstacksize	6
+
+.local	"func"	0	14
+.local	"params"	3	14
+.local	"doJob"	4	14
+.local	"generator"	10	14
+
+.upvalue	"unpack"	0	true
+.upvalue	"_ENV"	0	false
+.upvalue	"move_end"	3	true
+.upvalue	"generator_mt"	4	true
+
+.constant	k0	"setmetatable"
+.constant	k1	"w_func"
+.constant	k2	"Reset"
+
+.line	60	newtable      r1     0     0
+.line	60	vararg        r2     0
+.line	60	setlist       r1     0     1
+.line	63	closure       r2    f0
+.line	64	gettabup      r3    u1    k0 ; k0 = "setmetatable"
+.line	64	newtable      r4     0     1
+.line	68	closure       r5    f1
+.line	68	settable      r4    k1    r5 ; k1 = "w_func"
+.line	69	getupval      r5    u3
+.line	64	call          r3     3     2
+.line	70	self          r4    r3    k2 ; k2 = "Reset"
+.line	70	call          r4     2     1
+.line	71	return        r3     2
+.line	72	return        r0     1
+
+.function	main/f4/f0
+
+.source	null
+.linedefined	61
+.lastlinedefined	63
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+
+.upvalue	"func"	0	true
+.upvalue	"unpack"	0	false
+.upvalue	"params"	1	true
+
+.line	62	getupval      r0    u0
+.line	62	getupval      r1    u1
+.line	62	getupval      r2    u2
+.line	62	call          r1     2     0
+.line	62	call          r0     0     1
+.line	63	return        r0     1
+
+.function	main/f4/f1
+
+.source	null
+.linedefined	65
+.lastlinedefined	68
+.numparams	0
+.is_vararg	0
+.maxstacksize	3
+
+.upvalue	"_ENV"	1	false
+.upvalue	"doJob"	2	true
+.upvalue	"move_end"	2	false
+
+.constant	k0	"xpcall"
+.constant	k1	"print_err"
+
+.line	66	gettabup      r0    u0    k0 ; k0 = "xpcall"
+.line	66	getupval      r1    u1
+.line	66	gettabup      r2    u0    k1 ; k1 = "print_err"
+.line	66	call          r0     3     1
+.line	67	getupval      r0    u2
+.line	67	return        r0     2
+.line	68	return        r0     1
+
+.function	main/f5
+
+.source	null
+.linedefined	74
+.lastlinedefined	81
+.numparams	0
+.is_vararg	1
+.maxstacksize	8
+
+.local	"(for generator)"	4	16
+.local	"(for state)"	4	16
+.local	"(for control)"	4	16
+.local	"_"	5	14
+.local	"loader"	5	14
+.local	"func"	8	14
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"ipairs"
+.constant	k1	"package"
+.constant	k2	"searchers"
+.constant	k3	"type"
+.constant	k4	"function"
+
+.line	75	gettabup      r0    u0    k0 ; k0 = "ipairs"
+.line	75	gettabup      r1    u0    k1 ; k1 = "package"
+.line	75	gettable      r1    r1    k2 ; k2 = "searchers"
+.line	75	call          r0     2     4
+.line	75	jmp            0   l15
+.label	l6
+.line	76	move          r5    r4
+.line	76	vararg        r6     0
+.line	76	call          r5     0     2
+.line	77	gettabup      r6    u0    k3 ; k3 = "type"
+.line	77	move          r7    r5
+.line	77	call          r6     2     2
+.line	77	eq             0    r6    k4 ; k4 = "function"
+.line	77	jmp            0   l15
+.line	78	return        r5     2
+.label	l15
+.line	75	tforcall      r0     2
+.line	75	tforloop      r2    l6
+.line	81	return        r0     1
+
+.function	main/f6
+
+.source	null
+.linedefined	83
+.lastlinedefined	104
+.numparams	0
+.is_vararg	0
+.maxstacksize	4
+
+.local	"hotfix_id_map"	3	9
+.local	"org_hotfix"	5	9
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"require"
+.constant	k1	"hotfix_id_map"
+.constant	k2	"xlua"
+.constant	k3	"hotfix"
+
+.line	84	gettabup      r0    u0    k0 ; k0 = "require"
+.line	84	loadk         r1    k1 ; k1 = "hotfix_id_map"
+.line	84	call          r0     2     2
+.line	85	gettabup      r1    u0    k2 ; k2 = "xlua"
+.line	85	gettable      r1    r1    k3 ; k3 = "hotfix"
+.line	86	gettabup      r2    u0    k2 ; k2 = "xlua"
+.line	103	closure       r3    f0
+.line	103	settable      r2    k3    r3 ; k3 = "hotfix"
+.line	104	return        r0     1
+
+.function	main/f6/f0
+
+.source	null
+.linedefined	86
+.lastlinedefined	103
+.numparams	3
+.is_vararg	0
+.maxstacksize	20
+
+.local	"cs"	0	62
+.local	"field"	0	62
+.local	"func"	0	62
+.local	"map_info_of_type"	6	62
+.local	"tbl"	20	54
+.local	"(for generator)"	23	50
+.local	"(for state)"	23	50
+.local	"(for control)"	23	50
+.local	"k"	24	48
+.local	"v"	24	48
+.local	"map_info_of_methods"	25	48
+.local	"f"	33	48
+.local	"(for generator)"	38	48
+.local	"(for state)"	38	48
+.local	"(for control)"	38	48
+.local	"_"	39	46
+.local	"id"	39	46
+
+.upvalue	"hotfix_id_map"	0	true
+.upvalue	"_ENV"	0	false
+.upvalue	"org_hotfix"	1	true
+
+.constant	k0	"typeof"
+.constant	k1	"ToString"
+.constant	k2	nil
+.constant	k3	"type"
+.constant	k4	"table"
+.constant	k5	"pairs"
+.constant	k6	"function"
+.constant	k7	"ipairs"
+.constant	k8	"CS"
+.constant	k9	"XLua"
+.constant	k10	"HotfixDelegateBridge"
+.constant	k11	"Set"
+.constant	k12	"xlua"
+.constant	k13	"private_accessible"
+
+.line	87	gettabup      r3    u1    k0 ; k0 = "typeof"
+.line	87	move          r4    r0
+.line	87	call          r3     2     2
+.line	87	self          r3    r3    k1 ; k1 = "ToString"
+.line	87	call          r3     2     2
+.line	87	gettabup      r3    u0    r3
+.line	88	test          r3     0
+.line	88	jmp            0   l56
+.line	89	eq             0    r2    k2 ; k2 = nil
+.line	89	jmp            0   l12
+.line	89	loadbool      r2     0     0
+.label	l12
+.line	90	gettabup      r4    u1    k3 ; k3 = "type"
+.line	90	move          r5    r1
+.line	90	call          r4     2     2
+.line	90	eq             0    r4    k4 ; k4 = "table"
+.line	90	jmp            0   l19
+.line	90	testset       r4    r1     1
+.line	90	jmp            0   l21
+.label	l19
+.line	90	newtable      r4     0     1
+.line	90	settable      r4    r1    r2
+.label	l21
+.line	91	gettabup      r5    u1    k5 ; k5 = "pairs"
+.line	91	move          r6    r4
+.line	91	call          r5     2     4
+.line	91	jmp            0   l49
+.label	l25
+.line	92	gettable     r10    r3    r8
+.line	93	gettabup     r11    u1    k3 ; k3 = "type"
+.line	93	move         r12    r9
+.line	93	call         r11     2     2
+.line	93	eq             0   r11    k6 ; k6 = "function"
+.line	93	jmp            0   l33
+.line	93	testset      r11    r9     1
+.line	93	jmp            0   l34
+.label	l33
+.line	93	loadnil      r11     0
+.label	l34
+.line	94	gettabup     r12    u1    k7 ; k7 = "ipairs"
+.line	94	testset      r13   r10     1
+.line	94	jmp            0   l38
+.line	94	newtable     r13     0     0
+.label	l38
+.line	94	call         r12     2     4
+.line	94	jmp            0   l47
+.label	l40
+.line	95	gettabup     r17    u1    k8 ; k8 = "CS"
+.line	95	gettable     r17   r17    k9 ; k9 = "XLua"
+.line	95	gettable     r17   r17   k10 ; k10 = "HotfixDelegateBridge"
+.line	95	gettable     r17   r17   k11 ; k11 = "Set"
+.line	95	move         r18   r16
+.line	95	move         r19   r11
+.line	95	call         r17     3     1
+.label	l47
+.line	94	tforcall     r12     2
+.line	94	tforloop     r14   l40
+.label	l49
+.line	91	tforcall      r5     2
+.line	91	tforloop      r7   l25
+.line	99	gettabup      r5    u1   k12 ; k12 = "xlua"
+.line	99	gettable      r5    r5   k13 ; k13 = "private_accessible"
+.line	99	move          r6    r0
+.line	99	call          r5     2     1
+.line	99	jmp            0   l62
+.label	l56
+.line	101	getupval      r4    u2
+.line	101	move          r5    r0
+.line	101	move          r6    r1
+.line	101	move          r7    r2
+.line	101	tailcall      r4     4
+.line	101	return        r4     0
+.label	l62
+.line	103	return        r0     1
+
+.function	main/f7
+
+.source	null
+.linedefined	107
+.lastlinedefined	116
+.numparams	3
+.is_vararg	0
+.maxstacksize	8
+
+.local	"cs"	0	23
+.local	"field"	0	23
+.local	"func"	0	23
+.local	"func_after"	16	23
+
+.upvalue	"_ENV"	0	false
+.upvalue	"unpack"	0	true
+
+.constant	k0	"assert"
+.constant	k1	"type"
+.constant	k2	"string"
+.constant	k3	"function"
+.constant	k4	L"invalid argument: #2 string needed, #3 function needed!"
+.constant	k5	"xlua"
+.constant	k6	"hotfix"
+
+.line	108	gettabup      r3    u0    k0 ; k0 = "assert"
+.line	108	gettabup      r4    u0    k1 ; k1 = "type"
+.line	108	move          r5    r1
+.line	108	call          r4     2     2
+.line	108	eq             0    r4    k2 ; k2 = "string"
+.line	108	jmp            0   l12
+.line	108	gettabup      r4    u0    k1 ; k1 = "type"
+.line	108	move          r5    r2
+.line	108	call          r4     2     2
+.line	108	eq             1    r4    k3 ; k3 = "function"
+.line	108	jmp            0   l13
+.label	l12
+.line	108	loadbool      r4     0     1
+.label	l13
+.line	108	loadbool      r4     1     0
+.line	108	loadk         r5    k4 ; k4 = L"invalid argument: #2" (truncated)
+.line	108	call          r3     3     1
+.line	114	closure       r3    f0
+.line	115	gettabup      r4    u0    k5 ; k5 = "xlua"
+.line	115	gettable      r4    r4    k6 ; k6 = "hotfix"
+.line	115	move          r5    r0
+.line	115	move          r6    r1
+.line	115	move          r7    r3
+.line	115	call          r4     4     1
+.line	116	return        r0     1
+
+.function	main/f7/f0
+
+.source	null
+.linedefined	109
+.lastlinedefined	114
+.numparams	0
+.is_vararg	1
+.maxstacksize	5
+
+.local	"ret"	11	22
+
+.upvalue	"_ENV"	0	false
+.upvalue	"cs"	0	true
+.upvalue	"field"	1	true
+.upvalue	"func"	2	true
+.upvalue	"func_after"	3	true
+.upvalue	"unpack"	1	false
+
+.constant	k0	"xlua"
+.constant	k1	"hotfix"
+
+.line	110	gettabup      r0    u0    k0 ; k0 = "xlua"
+.line	110	gettable      r0    r0    k1 ; k1 = "hotfix"
+.line	110	getupval      r1    u1
+.line	110	getupval      r2    u2
+.line	110	loadnil       r3     0
+.line	110	call          r0     4     1
+.line	111	newtable      r0     0     0
+.line	111	getupval      r1    u3
+.line	111	vararg        r2     0
+.line	111	call          r1     0     0
+.line	111	setlist       r0     0     1
+.line	112	gettabup      r1    u0    k0 ; k0 = "xlua"
+.line	112	gettable      r1    r1    k1 ; k1 = "hotfix"
+.line	112	getupval      r2    u1
+.line	112	getupval      r3    u2
+.line	112	getupval      r4    u4
+.line	112	call          r1     4     1
+.line	113	getupval      r1    u5
+.line	113	move          r2    r0
+.line	113	tailcall      r1     2
+.line	113	return        r1     0
+.line	114	return        r0     1
+
+.function	main/f8
+
+.source	null
+.linedefined	118
+.lastlinedefined	122
+.numparams	2
+.is_vararg	0
+.maxstacksize	3
+
+.local	"func"	0	3
+.local	"obj"	0	3
+
+.line	121	closure       r2    f0
+.line	121	return        r2     2
+.line	122	return        r0     1
+
+.function	main/f8/f0
+
+.source	null
+.linedefined	119
+.lastlinedefined	121
+.numparams	0
+.is_vararg	1
+.maxstacksize	3
+
+.upvalue	"func"	0	true
+.upvalue	"obj"	1	true
+
+.line	120	getupval      r0    u0
+.line	120	getupval      r1    u1
+.line	120	vararg        r2     0
+.line	120	tailcall      r0     0
+.line	120	return        r0     0
+.line	121	return        r0     1
+
+.function	main/f9
+
+.source	null
+.linedefined	126
+.lastlinedefined	131
+.numparams	1
+.is_vararg	1
+.maxstacksize	9
+
+.local	"first"	0	15
+.local	"(for generator)"	5	13
+.local	"(for state)"	5	13
+.local	"(for control)"	5	13
+.local	"_"	6	11
+.local	"e"	6	11
+
+.upvalue	"_ENV"	0	false
+.upvalue	"enum_or_op"	10	true
+
+.constant	k0	"ipairs"
+
+.line	127	gettabup      r1    u0    k0 ; k0 = "ipairs"
+.line	127	newtable      r2     0     0
+.line	127	vararg        r3     0
+.line	127	setlist       r2     0     1
+.line	127	call          r1     2     4
+.line	127	jmp            0   l12
+.label	l7
+.line	128	getupval      r6    u1
+.line	128	move          r7    r0
+.line	128	move          r8    r5
+.line	128	call          r6     3     2
+.line	128	move          r0    r6
+.label	l12
+.line	127	tforcall      r1     2
+.line	127	tforloop      r3    l7
+.line	130	return        r0     2
+.line	131	return        r0     1
+
+.function	main/f10
+
+.source	null
+.linedefined	134
+.lastlinedefined	140
+.numparams	5
+.is_vararg	0
+.maxstacksize	13
+
+.local	"delegate_cls"	0	55
+.local	"obj"	0	55
+.local	"impl_cls"	0	55
+.local	"method_name"	0	55
+.local	"parameter_type_list"	0	55
+.local	"flag"	22	55
+.local	"m"	43	55
+
+.upvalue	"enum_or_op_ex"	11	true
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"CS"
+.constant	k1	"System"
+.constant	k2	"Reflection"
+.constant	k3	"BindingFlags"
+.constant	k4	"Public"
+.constant	k5	"NonPublic"
+.constant	k6	"Instance"
+.constant	k7	"Static"
+.constant	k8	"typeof"
+.constant	k9	"GetMethod"
+.constant	k10	"Delegate"
+.constant	k11	"CreateDelegate"
+
+.line	135	getupval      r5    u0
+.line	135	gettabup      r6    u1    k0 ; k0 = "CS"
+.line	135	gettable      r6    r6    k1 ; k1 = "System"
+.line	135	gettable      r6    r6    k2 ; k2 = "Reflection"
+.line	135	gettable      r6    r6    k3 ; k3 = "BindingFlags"
+.line	135	gettable      r6    r6    k4 ; k4 = "Public"
+.line	135	gettabup      r7    u1    k0 ; k0 = "CS"
+.line	135	gettable      r7    r7    k1 ; k1 = "System"
+.line	135	gettable      r7    r7    k2 ; k2 = "Reflection"
+.line	135	gettable      r7    r7    k3 ; k3 = "BindingFlags"
+.line	135	gettable      r7    r7    k5 ; k5 = "NonPublic"
+.line	136	gettabup      r8    u1    k0 ; k0 = "CS"
+.line	136	gettable      r8    r8    k1 ; k1 = "System"
+.line	136	gettable      r8    r8    k2 ; k2 = "Reflection"
+.line	136	gettable      r8    r8    k3 ; k3 = "BindingFlags"
+.line	136	gettable      r8    r8    k6 ; k6 = "Instance"
+.line	136	gettabup      r9    u1    k0 ; k0 = "CS"
+.line	136	gettable      r9    r9    k1 ; k1 = "System"
+.line	136	gettable      r9    r9    k2 ; k2 = "Reflection"
+.line	136	gettable      r9    r9    k3 ; k3 = "BindingFlags"
+.line	136	gettable      r9    r9    k7 ; k7 = "Static"
+.line	135	call          r5     5     2
+.line	137	test          r4     0
+.line	137	jmp            0   l37
+.line	137	gettabup      r6    u1    k8 ; k8 = "typeof"
+.line	137	move          r7    r2
+.line	137	call          r6     2     2
+.line	137	self          r6    r6    k9 ; k9 = "GetMethod"
+.line	137	move          r8    r3
+.line	137	move          r9    r5
+.line	137	loadnil      r10     0
+.line	137	move         r11    r4
+.line	137	loadnil      r12     0
+.line	137	call          r6     7     2
+.line	138	test          r6     1
+.line	138	jmp            0   l44
+.label	l37
+.line	138	gettabup      r6    u1    k8 ; k8 = "typeof"
+.line	138	move          r7    r2
+.line	138	call          r6     2     2
+.line	138	self          r6    r6    k9 ; k9 = "GetMethod"
+.line	138	move          r8    r3
+.line	138	move          r9    r5
+.line	138	call          r6     4     2
+.label	l44
+.line	139	gettabup      r7    u1    k0 ; k0 = "CS"
+.line	139	gettable      r7    r7    k1 ; k1 = "System"
+.line	139	gettable      r7    r7   k10 ; k10 = "Delegate"
+.line	139	gettable      r7    r7   k11 ; k11 = "CreateDelegate"
+.line	139	gettabup      r8    u1    k8 ; k8 = "typeof"
+.line	139	move          r9    r0
+.line	139	call          r8     2     2
+.line	139	move          r9    r1
+.line	139	move         r10    r6
+.line	139	tailcall      r7     4
+.line	139	return        r7     0
+.line	140	return        r0     1
+
+.function	main/f11
+
+.source	null
+.linedefined	142
+.lastlinedefined	158
+.numparams	2
+.is_vararg	0
+.maxstacksize	12
+
+.local	"csobj"	0	27
+.local	"state"	0	27
+.local	"csobj_mt"	3	27
+.local	"(for generator)"	6	14
+.local	"(for state)"	6	14
+.local	"(for control)"	6	14
+.local	"k"	7	12
+.local	"v"	7	12
+.local	"csobj_index"	16	27
+.local	"csobj_newindex"	16	27
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"getmetatable"
+.constant	k1	"pairs"
+.constant	k2	"rawset"
+.constant	k3	"__index"
+.constant	k4	"__newindex"
+.constant	k5	"debug"
+.constant	k6	"setmetatable"
+
+.line	143	gettabup      r2    u0    k0 ; k0 = "getmetatable"
+.line	143	move          r3    r0
+.line	143	call          r2     2     2
+.line	144	gettabup      r3    u0    k1 ; k1 = "pairs"
+.line	144	move          r4    r2
+.line	144	call          r3     2     4
+.line	144	jmp            0   l13
+.label	l8
+.line	144	gettabup      r8    u0    k2 ; k2 = "rawset"
+.line	144	move          r9    r1
+.line	144	move         r10    r6
+.line	144	move         r11    r7
+.line	144	call          r8     4     1
+.label	l13
+.line	144	tforcall      r3     2
+.line	144	tforloop      r5    l8
+.line	145	gettable      r3    r1    k3 ; k3 = "__index"
+.line	145	gettable      r4    r1    k4 ; k4 = "__newindex"
+.line	148	closure       r5    f0
+.line	148	settable      r1    k3    r5 ; k3 = "__index"
+.line	155	closure       r5    f1
+.line	155	settable      r1    k4    r5 ; k4 = "__newindex"
+.line	156	gettabup      r5    u0    k5 ; k5 = "debug"
+.line	156	gettable      r5    r5    k6 ; k6 = "setmetatable"
+.line	156	move          r6    r0
+.line	156	move          r7    r1
+.line	156	call          r5     3     1
+.line	157	return        r1     2
+.line	158	return        r0     1
+
+.function	main/f11/f0
+
+.source	null
+.linedefined	146
+.lastlinedefined	148
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+
+.local	"obj"	0	12
+.local	"k"	0	12
+
+.upvalue	"_ENV"	0	false
+.upvalue	"state"	1	true
+.upvalue	"csobj_index"	3	true
+
+.constant	k0	"rawget"
+
+.line	147	gettabup      r2    u0    k0 ; k0 = "rawget"
+.line	147	getupval      r3    u1
+.line	147	move          r4    r1
+.line	147	call          r2     3     2
+.line	147	test          r2     1
+.line	147	jmp            0   l11
+.line	147	getupval      r2    u2
+.line	147	move          r3    r0
+.line	147	move          r4    r1
+.line	147	call          r2     3     2
+.label	l11
+.line	147	return        r2     2
+.line	148	return        r0     1
+
+.function	main/f11/f1
+
+.source	null
+.linedefined	149
+.lastlinedefined	155
+.numparams	3
+.is_vararg	0
+.maxstacksize	7
+
+.local	"obj"	0	18
+.local	"k"	0	18
+.local	"v"	0	18
+
+.upvalue	"_ENV"	0	false
+.upvalue	"state"	1	true
+.upvalue	"csobj_newindex"	4	true
+
+.constant	k0	"rawget"
+.constant	k1	nil
+.constant	k2	"rawset"
+
+.line	150	gettabup      r3    u0    k0 ; k0 = "rawget"
+.line	150	getupval      r4    u1
+.line	150	move          r5    r1
+.line	150	call          r3     3     2
+.line	150	eq             1    r3    k1 ; k1 = nil
+.line	150	jmp            0   l13
+.line	151	gettabup      r3    u0    k2 ; k2 = "rawset"
+.line	151	getupval      r4    u1
+.line	151	move          r5    r1
+.line	151	move          r6    r2
+.line	151	call          r3     4     1
+.line	151	jmp            0   l18
+.label	l13
+.line	153	getupval      r3    u2
+.line	153	move          r4    r0
+.line	153	move          r5    r1
+.line	153	move          r6    r2
+.line	153	call          r3     4     1
+.label	l18
+.line	155	return        r0     1
+
+.function	main/f12
+
+.source	null
+.linedefined	160
+.lastlinedefined	169
+.numparams	0
+.is_vararg	0
+.maxstacksize	13
+
+.local	"Manager"	3	40
+.local	"registry"	6	40
+.local	"(for generator)"	9	39
+.local	"(for state)"	9	39
+.local	"(for control)"	9	39
+.local	"k"	10	37
+.local	"v"	10	37
+.local	"info"	27	37
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"require"
+.constant	k1	"Kernel.Common.Manager"
+.constant	k2	"debug"
+.constant	k3	"getregistry"
+.constant	k4	"pairs"
+.constant	k5	"type"
+.constant	k6	"number"
+.constant	k7	"function"
+.constant	k8	"getinfo"
+.constant	k9	"CS"
+.constant	k10	"DebugHelper"
+.constant	k11	"LogErrorAsException"
+.constant	k12	"string"
+.constant	k13	"format"
+.constant	k14	L"<color=#ff0000>Unreleased delegate %s:%d</color>"
+.constant	k15	"short_src"
+.constant	k16	"linedefined"
+
+.line	161	gettabup      r0    u0    k0 ; k0 = "require"
+.line	161	loadk         r1    k1 ; k1 = "Kernel.Common.Manage" (truncated)
+.line	161	call          r0     2     2
+.line	162	gettabup      r1    u0    k2 ; k2 = "debug"
+.line	162	gettable      r1    r1    k3 ; k3 = "getregistry"
+.line	162	call          r1     1     2
+.line	163	gettabup      r2    u0    k4 ; k4 = "pairs"
+.line	163	move          r3    r1
+.line	163	call          r2     2     4
+.line	163	jmp            0   l38
+.label	l11
+.line	164	gettabup      r7    u0    k5 ; k5 = "type"
+.line	164	move          r8    r5
+.line	164	call          r7     2     2
+.line	164	eq             0    r7    k6 ; k6 = "number"
+.line	164	jmp            0   l38
+.line	164	gettabup      r7    u0    k5 ; k5 = "type"
+.line	164	move          r8    r6
+.line	164	call          r7     2     2
+.line	164	eq             0    r7    k7 ; k7 = "function"
+.line	164	jmp            0   l38
+.line	164	gettable      r7    r1    r6
+.line	164	eq             0    r7    r5
+.line	164	jmp            0   l38
+.line	165	gettabup      r7    u0    k2 ; k2 = "debug"
+.line	165	gettable      r7    r7    k8 ; k8 = "getinfo"
+.line	165	move          r8    r6
+.line	165	call          r7     2     2
+.line	166	gettabup      r8    u0    k9 ; k9 = "CS"
+.line	166	gettable      r8    r8   k10 ; k10 = "DebugHelper"
+.line	166	gettable      r8    r8   k11 ; k11 = "LogErrorAsException"
+.line	166	gettabup      r9    u0   k12 ; k12 = "string"
+.line	166	gettable      r9    r9   k13 ; k13 = "format"
+.line	166	loadk        r10   k14 ; k14 = L"<color=#ff0000>Unrel" (truncated)
+.line	166	gettable     r11    r7   k15 ; k15 = "short_src"
+.line	166	gettable     r12    r7   k16 ; k16 = "linedefined"
+.line	166	call          r9     4     0
+.line	166	call          r8     0     1
+.label	l38
+.line	163	tforcall      r2     2
+.line	163	tforloop      r4   l11
+.line	169	return        r0     1
+

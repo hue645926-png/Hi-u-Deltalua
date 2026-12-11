@@ -1,0 +1,778 @@
+.version	5.3
+
+.format	0
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.integer_format	8
+.float_format	8
+.endianness	LITTLE
+
+.op	0	loadnil
+.op	1	loadbool
+.op	2	tforcall
+.op	3	gettabup
+.op	4	call
+.op	5	getupval
+.op	6	setupval
+.op	7	settable
+.op	8	tforloop
+.op	9	setlist
+.op	10	newtable
+.op	11	return
+.op	12	closure
+.op	13	loadkx
+.op	14	loadk
+.op	15	eq
+.op	16	lt
+.op	17	le
+.op	18	move
+.op	19	gettable
+.op	20	jmp
+.op	21	concat
+.op	22	vararg
+.op	23	add
+.op	24	sub
+.op	25	mul
+.op	26	mod
+.op	27	pow
+.op	28	div
+.op	29	idiv
+.op	30	band
+.op	31	bor
+.op	32	bxor
+.op	33	shl
+.op	34	shr
+.op	35	unm
+.op	36	bnot
+.op	37	not
+.op	38	len
+.op	39	settabup
+.op	40	forloop
+.op	41	tailcall
+.op	42	testset
+.op	43	forprep
+.op	44	self
+.op	45	test
+.op	46	extraarg
+
+.function	main
+
+.source	"@Assets/Prefabs/Lua/Kernel/Util/flat_table2.lua"
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	10
+
+.local	"TdrDefineLoader"	3	23
+.local	"string_unpack"	5	23
+.local	"read_int32_le"	6	23
+.local	"ensure_tdr_loader"	7	23
+.local	"unpack_line_clt"	8	23
+.local	"unpack_line_svr"	9	23
+.local	"get_from_compact_data"	10	23
+.local	"collect_keys_to_keymap"	11	23
+.local	"flat_table_meta"	20	23
+.local	"flat_table"	21	23
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"require"
+.constant	k1	"Kernel.Tdr.TdrDefineLoader"
+.constant	k2	"string"
+.constant	k3	"unpack"
+.constant	k4	"__pairs"
+.constant	k5	"__index"
+.constant	k6	"__newindex"
+.constant	k7	"__len"
+
+.line	1	gettabup      r0    u0    k0 ; k0 = "require"
+.line	1	loadk         r1    k1 ; k1 = "Kernel.Tdr.TdrDefine" (truncated)
+.line	1	call          r0     2     2
+.line	2	gettabup      r1    u0    k2 ; k2 = "string"
+.line	2	gettable      r1    r1    k3 ; k3 = "unpack"
+.line	6	closure       r2    f0
+.line	20	closure       r3    f1
+.line	31	closure       r4    f2
+.line	41	closure       r5    f3
+.line	64	closure       r6    f4
+.line	76	closure       r7    f5
+.line	78	newtable      r8     0     4
+.line	93	closure       r9    f6
+.line	93	settable      r8    k4    r9 ; k4 = "__pairs"
+.line	96	closure       r9    f7
+.line	96	settable      r8    k5    r9 ; k5 = "__index"
+.line	112	closure       r9    f8
+.line	112	settable      r8    k6    r9 ; k6 = "__newindex"
+.line	119	closure       r9    f9
+.line	119	settable      r8    k7    r9 ; k7 = "__len"
+.line	145	closure       r9   f10
+.line	147	return        r9     2
+.line	147	return        r0     1
+
+.function	main/f0
+
+.source	null
+.linedefined	4
+.lastlinedefined	6
+.numparams	2
+.is_vararg	0
+.maxstacksize	6
+
+.local	"c"	0	7
+.local	"p"	0	7
+
+.upvalue	"string_unpack"	1	true
+
+.constant	k0	"i4<"
+
+.line	5	getupval      r2    u0
+.line	5	loadk         r3    k0 ; k0 = "i4<"
+.line	5	move          r4    r0
+.line	5	move          r5    r1
+.line	5	tailcall      r2     4
+.line	5	return        r2     0
+.line	6	return        r0     1
+
+.function	main/f1
+
+.source	null
+.linedefined	8
+.lastlinedefined	20
+.numparams	1
+.is_vararg	0
+.maxstacksize	4
+
+.local	"t"	0	30
+.local	"table_config"	7	29
+
+.upvalue	"TdrDefineLoader"	0	true
+
+.constant	k0	"__flat_tdr_loader_clt"
+.constant	k1	"__flat_tdr_loader_svr"
+.constant	k2	"cfg"
+.constant	k3	"file"
+.constant	k4	"LoadOnce"
+.constant	k5	"type"
+.constant	k6	"svr_type"
+
+.line	9	gettable      r1    r0    k0 ; k0 = "__flat_tdr_loader_cl" (truncated)
+.line	9	test          r1     1
+.line	9	jmp            0   l30
+.line	9	gettable      r1    r0    k1 ; k1 = "__flat_tdr_loader_sv" (truncated)
+.line	9	test          r1     1
+.line	9	jmp            0   l30
+.line	10	gettable      r1    r0    k2 ; k2 = "cfg"
+.line	11	gettable      r2    r1    k3 ; k3 = "file"
+.line	11	test          r2     0
+.line	11	jmp            0   l25
+.line	12	gettabup      r2    u0    k4 ; k4 = "LoadOnce"
+.line	12	call          r2     1     2
+.line	12	gettable      r3    r1    k5 ; k5 = "type"
+.line	12	gettable      r2    r2    r3
+.line	12	settable      r0    k0    r2 ; k0 = "__flat_tdr_loader_cl" (truncated)
+.line	13	gettable      r2    r1    k6 ; k6 = "svr_type"
+.line	13	test          r2     0
+.line	13	jmp            0   l30
+.line	14	gettabup      r2    u0    k4 ; k4 = "LoadOnce"
+.line	14	call          r2     1     2
+.line	14	gettable      r3    r1    k6 ; k6 = "svr_type"
+.line	14	gettable      r2    r2    r3
+.line	14	settable      r0    k1    r2 ; k1 = "__flat_tdr_loader_sv" (truncated)
+.line	15	jmp            0   l30
+.label	l25
+.line	17	gettabup      r2    u0    k4 ; k4 = "LoadOnce"
+.line	17	call          r2     1     2
+.line	17	gettable      r3    r1    k5 ; k5 = "type"
+.line	17	gettable      r2    r2    r3
+.line	17	settable      r0    k1    r2 ; k1 = "__flat_tdr_loader_sv" (truncated)
+.label	l30
+.line	20	return        r0     1
+
+.function	main/f2
+
+.source	null
+.linedefined	22
+.lastlinedefined	31
+.numparams	3
+.is_vararg	0
+.maxstacksize	12
+
+.local	"c"	0	26
+.local	"tdrdefine"	0	26
+.local	"p"	0	26
+.local	"len"	4	26
+.local	"offset"	4	26
+.local	"rc"	11	26
+.local	"line"	11	26
+.local	"rs"	11	26
+
+.upvalue	"read_int32_le"	2	true
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"unpackle"
+.constant	k1	"sub"
+.constant	k2	1
+.constant	k3	0
+.constant	k4	"print_err"
+.constant	k5	L"flat_table2, unpack_line_clt error: {0} {1}"
+
+.line	23	getupval      r3    u0
+.line	23	move          r4    r0
+.line	23	move          r5    r2
+.line	23	call          r3     3     3
+.line	24	gettable      r5    r1    k0 ; k0 = "unpackle"
+.line	24	self          r6    r0    k1 ; k1 = "sub"
+.line	24	move          r8    r4
+.line	24	add           r9    r4    r3
+.line	24	sub           r9    r9    k2 ; k2 = 1
+.line	24	call          r6     4     0
+.line	24	call          r5     0     4
+.line	25	eq             0    r5    k3 ; k3 = 0
+.line	25	jmp            0   l18
+.line	26	move          r8    r6
+.line	26	add           r9    r4    r3
+.line	26	return        r8     3
+.line	26	jmp            0   l26
+.label	l18
+.line	28	gettabup      r8    u1    k4 ; k4 = "print_err"
+.line	28	loadk         r9    k5 ; k5 = L"flat_table2, unpack_" (truncated)
+.line	28	move         r10    r5
+.line	28	move         r11    r7
+.line	28	call          r8     4     1
+.line	29	loadnil       r8     0
+.line	29	add           r9    r4    r3
+.line	29	return        r8     3
+.label	l26
+.line	31	return        r0     1
+
+.function	main/f3
+
+.source	null
+.linedefined	33
+.lastlinedefined	41
+.numparams	2
+.is_vararg	0
+.maxstacksize	9
+
+.local	"content"	0	15
+.local	"tdrdefine"	0	15
+.local	"rc"	3	15
+.local	"line"	3	15
+.local	"rs"	3	15
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"unpack"
+.constant	k1	0
+.constant	k2	"print_err"
+.constant	k3	L"flat_table2, unpack_line_svr error: {0} {1}"
+
+.line	34	gettable      r2    r1    k0 ; k0 = "unpack"
+.line	34	move          r3    r0
+.line	34	call          r2     2     4
+.line	35	eq             0    r2    k1 ; k1 = 0
+.line	35	jmp            0    l8
+.line	36	return        r3     2
+.line	36	jmp            0   l15
+.label	l8
+.line	38	gettabup      r5    u0    k2 ; k2 = "print_err"
+.line	38	loadk         r6    k3 ; k3 = L"flat_table2, unpack_" (truncated)
+.line	38	move          r7    r2
+.line	38	move          r8    r4
+.line	38	call          r5     4     1
+.line	39	loadnil       r5     0
+.line	39	return        r5     2
+.label	l15
+.line	41	return        r0     1
+
+.function	main/f4
+
+.source	null
+.linedefined	43
+.lastlinedefined	64
+.numparams	2
+.is_vararg	0
+.maxstacksize	13
+
+.local	"t"	0	66
+.local	"k"	0	66
+.local	"clt_bytes_offset"	4	66
+.local	"clt_data"	4	66
+.local	"svr_bytes"	4	66
+.local	"svr_data"	4	66
+.local	"d"	35	66
+.local	"(for generator)"	45	49
+.local	"(for state)"	45	49
+.local	"(for control)"	45	49
+.local	"k"	46	47
+.local	"v"	46	47
+
+.upvalue	"ensure_tdr_loader"	3	true
+.upvalue	"unpack_line_svr"	5	true
+.upvalue	"unpack_line_clt"	4	true
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"svr_bytes"
+.constant	k1	nil
+.constant	k2	"__flat_tdr_loader_svr"
+.constant	k3	"clt_bytes"
+.constant	k4	"clt_bytes_offsets"
+.constant	k5	"__flat_tdr_loader_clt"
+.constant	k6	"pairs"
+.constant	k7	"cfg"
+.constant	k8	"extension"
+.constant	k9	"N"
+.constant	k10	"GameDataMgr"
+.constant	k11	"instance"
+.constant	k12	"ExtendDataLine"
+
+.line	44	getupval      r2    u0
+.line	44	move          r3    r0
+.line	44	call          r2     2     1
+.line	45	loadnil       r2     3
+.line	46	gettable      r6    r0    k0 ; k0 = "svr_bytes"
+.line	46	test          r6     0
+.line	46	jmp            0   l17
+.line	47	gettable      r6    r0    k0 ; k0 = "svr_bytes"
+.line	47	gettable      r4    r6    r1
+.line	48	eq             1    r4    k1 ; k1 = nil
+.line	48	jmp            0   l17
+.line	49	getupval      r6    u1
+.line	49	move          r7    r4
+.line	49	gettable      r8    r0    k2 ; k2 = "__flat_tdr_loader_sv" (truncated)
+.line	49	call          r6     3     2
+.line	49	move          r5    r6
+.label	l17
+.line	52	gettable      r6    r0    k3 ; k3 = "clt_bytes"
+.line	52	test          r6     0
+.line	52	jmp            0   l33
+.line	52	gettable      r6    r0    k4 ; k4 = "clt_bytes_offsets"
+.line	52	test          r6     0
+.line	52	jmp            0   l33
+.line	53	gettable      r6    r0    k4 ; k4 = "clt_bytes_offsets"
+.line	53	gettable      r2    r6    r1
+.line	54	eq             1    r2    k1 ; k1 = nil
+.line	54	jmp            0   l33
+.line	55	getupval      r6    u2
+.line	55	gettable      r7    r0    k3 ; k3 = "clt_bytes"
+.line	55	gettable      r8    r0    k5 ; k5 = "__flat_tdr_loader_cl" (truncated)
+.line	55	move          r9    r2
+.line	55	call          r6     4     2
+.line	55	move          r3    r6
+.label	l33
+.line	58	testset       r6    r3     1
+.line	58	jmp            0   l36
+.line	58	move          r6    r5
+.label	l36
+.line	59	test          r6     1
+.line	59	jmp            0   l39
+.line	59	return        r0     1
+.label	l39
+.line	60	test          r3     0
+.line	60	jmp            0   l50
+.line	60	test          r5     0
+.line	60	jmp            0   l50
+.line	61	gettabup      r7    u3    k6 ; k6 = "pairs"
+.line	61	move          r8    r5
+.line	61	call          r7     2     4
+.line	61	jmp            0   l48
+.label	l47
+.line	61	settable      r3   r10   r11
+.label	l48
+.line	61	tforcall      r7     2
+.line	61	tforloop      r9   l47
+.label	l50
+.line	63	gettable      r7    r0    k7 ; k7 = "cfg"
+.line	63	gettable      r7    r7    k8 ; k8 = "extension"
+.line	63	test          r7     0
+.line	63	jmp            0   l64
+.line	63	gettabup      r7    u3    k9 ; k9 = "N"
+.line	63	gettable      r7    r7   k10 ; k10 = "GameDataMgr"
+.line	63	gettable      r7    r7   k11 ; k11 = "instance"
+.line	63	self          r7    r7   k12 ; k12 = "ExtendDataLine"
+.line	63	move          r9    r6
+.line	63	gettable     r10    r0    k7 ; k7 = "cfg"
+.line	63	gettable     r10   r10    k8 ; k8 = "extension"
+.line	63	call          r7     4     2
+.line	63	test          r7     1
+.line	63	jmp            0   l65
+.label	l64
+.line	63	move          r7    r6
+.label	l65
+.line	63	return        r7     2
+.line	64	return        r0     1
+
+.function	main/f5
+
+.source	null
+.linedefined	66
+.lastlinedefined	76
+.numparams	3
+.is_vararg	0
+.maxstacksize	9
+
+.local	"tbl"	0	27
+.local	"keys"	0	27
+.local	"count"	0	27
+.local	"(for generator)"	15	23
+.local	"(for state)"	15	23
+.local	"(for control)"	15	23
+.local	"k"	16	21
+.local	"v"	16	21
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	0
+.constant	k1	"pairs"
+.constant	k2	true
+.constant	k3	1
+
+.line	67	testset       r3    r1     1
+.line	67	jmp            0    l4
+.line	67	newtable      r3     0     0
+.label	l4
+.line	67	test          r2     1
+.line	67	jmp            0    l7
+.line	67	loadk         r2    k0 ; k0 = 0
+.label	l7
+.line	67	move          r1    r3
+.line	68	test          r0     1
+.line	68	jmp            0   l13
+.line	68	move          r3    r1
+.line	68	move          r4    r2
+.line	68	return        r3     3
+.label	l13
+.line	69	gettabup      r3    u0    k1 ; k1 = "pairs"
+.line	69	move          r4    r0
+.line	69	call          r3     2     4
+.line	69	jmp            0   l22
+.label	l17
+.line	70	gettable      r8    r1    r6
+.line	70	test          r8     1
+.line	70	jmp            0   l22
+.line	71	settable      r1    r6    k2 ; k2 = true
+.line	72	add           r2    r2    k3 ; k3 = 1
+.label	l22
+.line	69	tforcall      r3     2
+.line	69	tforloop      r5   l17
+.line	75	move          r3    r1
+.line	75	move          r4    r2
+.line	75	return        r3     3
+.line	76	return        r0     1
+
+.function	main/f6
+
+.source	null
+.linedefined	79
+.lastlinedefined	93
+.numparams	1
+.is_vararg	0
+.maxstacksize	7
+
+.local	"t"	0	36
+.local	"keys"	9	30
+.local	"count"	9	30
+
+.upvalue	"_ENV"	0	false
+.upvalue	"collect_keys_to_keymap"	7	true
+.upvalue	"get_from_compact_data"	6	true
+
+.constant	k0	"USE_FLAT_DATA_TABLE_PAIRS_META"
+.constant	k1	"__is_flat_table"
+.constant	k2	"clt_bytes_offsets"
+.constant	k3	"svr_bytes"
+.constant	k4	50
+.constant	k5	"print"
+.constant	k6	L"\xe9\x81\x8d\xe5\x8e\x86\xe8\xa1\xa8\xe6\xa0\xbc\xe6\x80\xa7\xe8\x83\xbd\xe5\xbe\x88\xe5\xb7\xae!\xe8\xaf\xb7\xe9\x85\x8c\xe6\x83\x85\xe5\xa4\x84\xe7\x90\x86 {0} {1}"
+.constant	k7	"cfg"
+.constant	k8	"field"
+.constant	k9	"type"
+.constant	k10	"next"
+
+.line	80	gettabup      r1    u0    k0 ; k0 = "USE_FLAT_DATA_TABLE_" (truncated)
+.line	80	test          r1     0
+.line	80	jmp            0   l32
+.line	80	gettable      r1    r0    k1 ; k1 = "__is_flat_table"
+.line	80	test          r1     0
+.line	80	jmp            0   l32
+.line	81	getupval      r1    u1
+.line	81	gettable      r2    r0    k2 ; k2 = "clt_bytes_offsets"
+.line	81	call          r1     2     3
+.line	82	getupval      r3    u1
+.line	82	gettable      r4    r0    k3 ; k3 = "svr_bytes"
+.line	82	move          r5    r1
+.line	82	move          r6    r2
+.line	82	call          r3     4     3
+.line	82	move          r2    r4
+.line	82	move          r1    r3
+.line	83	lt             0    k4    r2 ; k4 = 50
+.line	83	jmp            0   l26
+.line	84	gettabup      r3    u0    k5 ; k5 = "print"
+.line	84	loadk         r4    k6 ; k6 = L"\xe9\x81\x8d\xe5\x8e\x86\xe8\xa1\xa8\xe6\xa0\xbc\xe6\x80\xa7\xe8\x83\xbd\xe5\xbe" (truncated)
+.line	84	gettable      r5    r0    k7 ; k7 = "cfg"
+.line	84	gettable      r5    r5    k8 ; k8 = "field"
+.line	84	gettable      r6    r0    k7 ; k7 = "cfg"
+.line	84	gettable      r6    r6    k9 ; k9 = "type"
+.line	84	call          r3     4     1
+.label	l26
+.line	89	closure       r3    f0
+.line	89	move          r4    r0
+.line	89	loadnil       r5     0
+.line	89	return        r3     4
+.line	89	jmp            2   l36
+.line	89	jmp            0   l36
+.label	l32
+.line	91	gettabup      r1    u0   k10 ; k10 = "next"
+.line	91	move          r2    r0
+.line	91	loadnil       r3     0
+.line	91	return        r1     4
+.label	l36
+.line	93	return        r0     1
+
+.function	main/f6/f0
+
+.source	null
+.linedefined	86
+.lastlinedefined	89
+.numparams	2
+.is_vararg	0
+.maxstacksize	7
+
+.local	"t"	0	11
+.local	"k"	0	11
+.local	"k"	4	11
+
+.upvalue	"_ENV"	0	false
+.upvalue	"keys"	1	true
+.upvalue	"get_from_compact_data"	2	false
+
+.constant	k0	"next"
+
+.line	87	gettabup      r2    u0    k0 ; k0 = "next"
+.line	87	getupval      r3    u1
+.line	87	move          r4    r1
+.line	87	call          r2     3     2
+.line	88	move          r3    r2
+.line	88	getupval      r4    u2
+.line	88	move          r5    r0
+.line	88	move          r6    r2
+.line	88	call          r4     3     0
+.line	88	return        r3     0
+.line	89	return        r0     1
+
+.function	main/f7
+
+.source	null
+.linedefined	94
+.lastlinedefined	96
+.numparams	2
+.is_vararg	0
+.maxstacksize	5
+
+.local	"t"	0	6
+.local	"k"	0	6
+
+.upvalue	"get_from_compact_data"	6	true
+
+.line	95	getupval      r2    u0
+.line	95	move          r3    r0
+.line	95	move          r4    r1
+.line	95	tailcall      r2     3
+.line	95	return        r2     0
+.line	96	return        r0     1
+
+.function	main/f8
+
+.source	null
+.linedefined	97
+.lastlinedefined	112
+.numparams	3
+.is_vararg	0
+.maxstacksize	5
+
+.local	"t"	0	33
+.local	"k"	0	33
+.local	"v"	0	33
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"type"
+.constant	k1	"string"
+.constant	k2	"svr_bytes"
+.constant	k3	"number"
+.constant	k4	"assert"
+.constant	k5	"clt_bytes"
+.constant	k6	"clt_bytes_offsets"
+
+.line	98	gettabup      r3    u0    k0 ; k0 = "type"
+.line	98	move          r4    r2
+.line	98	call          r3     2     2
+.line	98	eq             0    r3    k1 ; k1 = "string"
+.line	98	jmp            0   l14
+.line	99	gettable      r3    r0    k2 ; k2 = "svr_bytes"
+.line	99	test          r3     1
+.line	99	jmp            0   l11
+.line	100	newtable      r3     0     0
+.line	100	settable      r0    k2    r3 ; k2 = "svr_bytes"
+.label	l11
+.line	102	gettable      r3    r0    k2 ; k2 = "svr_bytes"
+.line	102	settable      r3    r1    r2
+.line	102	jmp            0   l33
+.label	l14
+.line	103	gettabup      r3    u0    k0 ; k0 = "type"
+.line	103	move          r4    r2
+.line	103	call          r3     2     2
+.line	103	eq             0    r3    k3 ; k3 = "number"
+.line	103	jmp            0   l30
+.line	104	gettabup      r3    u0    k4 ; k4 = "assert"
+.line	104	gettable      r4    r0    k5 ; k5 = "clt_bytes"
+.line	104	call          r3     2     1
+.line	105	gettable      r3    r0    k6 ; k6 = "clt_bytes_offsets"
+.line	105	test          r3     1
+.line	105	jmp            0   l27
+.line	106	newtable      r3     0     0
+.line	106	settable      r0    k6    r3 ; k6 = "clt_bytes_offsets"
+.label	l27
+.line	108	gettable      r3    r0    k6 ; k6 = "clt_bytes_offsets"
+.line	108	settable      r3    r1    r2
+.line	108	jmp            0   l33
+.label	l30
+.line	110	gettabup      r3    u0    k4 ; k4 = "assert"
+.line	110	loadbool      r4     0     0
+.line	110	call          r3     2     1
+.label	l33
+.line	112	return        r0     1
+
+.function	main/f9
+
+.source	null
+.linedefined	113
+.lastlinedefined	119
+.numparams	1
+.is_vararg	0
+.maxstacksize	8
+
+.local	"t"	0	10
+.local	"count"	1	10
+.local	"(for generator)"	4	8
+.local	"(for state)"	4	8
+.local	"(for control)"	4	8
+.local	"_"	5	6
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	0
+.constant	k1	"pairs"
+.constant	k2	1
+
+.line	114	loadk         r1    k0 ; k0 = 0
+.line	115	gettabup      r2    u0    k1 ; k1 = "pairs"
+.line	115	move          r3    r0
+.line	115	call          r2     2     4
+.line	115	jmp            0    l7
+.label	l6
+.line	116	add           r1    r1    k2 ; k2 = 1
+.label	l7
+.line	115	tforcall      r2     1
+.line	115	tforloop      r4    l6
+.line	118	return        r1     2
+.line	119	return        r0     1
+
+.function	main/f10
+
+.source	null
+.linedefined	122
+.lastlinedefined	145
+.numparams	3
+.is_vararg	0
+.maxstacksize	10
+
+.local	"data"	0	50
+.local	"table_config"	0	50
+.local	"client_bytes"	0	50
+.local	"t"	33	50
+.local	"(for generator)"	43	48
+.local	"(for state)"	43	48
+.local	"(for control)"	43	48
+.local	"k"	44	46
+.local	"v"	44	46
+
+.upvalue	"_ENV"	0	false
+.upvalue	"flat_table_meta"	8	true
+.upvalue	"ensure_tdr_loader"	3	true
+
+.constant	k0	"getmetatable"
+.constant	k1	"print_err"
+.constant	k2	"data is flat table already!"
+.constant	k3	"__is_flat_table"
+.constant	k4	"setmetatable"
+.constant	k5	"assert"
+.constant	k6	true
+.constant	k7	"__flat_tdr_loader_clt"
+.constant	k8	false
+.constant	k9	"__flat_tdr_loader_svr"
+.constant	k10	"clt_bytes_offsets"
+.constant	k11	"cfg"
+.constant	k12	"clt_bytes"
+.constant	k13	"svr_bytes"
+.constant	k14	"pairs"
+.constant	k15	"__bytes_offset"
+
+.line	123	gettabup      r3    u0    k0 ; k0 = "getmetatable"
+.line	123	move          r4    r0
+.line	123	call          r3     2     2
+.line	123	getupval      r4    u1
+.line	123	eq             0    r3    r4
+.line	123	jmp            0   l12
+.line	124	gettabup      r3    u0    k1 ; k1 = "print_err"
+.line	124	loadk         r4    k2 ; k2 = "data is flat table a" (truncated)
+.line	124	call          r3     2     1
+.line	125	return        r0     2
+.line	125	jmp            0   l20
+.label	l12
+.line	126	gettable      r3    r0    k3 ; k3 = "__is_flat_table"
+.line	126	test          r3     0
+.line	126	jmp            0   l20
+.line	127	gettabup      r3    u0    k4 ; k4 = "setmetatable"
+.line	127	move          r4    r0
+.line	127	getupval      r5    u1
+.line	127	call          r3     3     1
+.line	128	return        r0     2
+.label	l20
+.line	130	gettabup      r3    u0    k5 ; k5 = "assert"
+.line	130	move          r4    r1
+.line	130	call          r3     2     1
+.line	131	newtable      r3     0     7
+.line	132	settable      r3    k3    k6 ; k6 = true
+.line	133	settable      r3    k7    k8 ; k8 = false
+.line	134	settable      r3    k9    k8 ; k8 = false
+.line	135	settable      r3   k10    k8 ; k8 = false
+.line	136	settable      r3   k11    r1 ; k11 = "cfg"
+.line	137	testset       r4    r2     1
+.line	137	jmp            0   l32
+.line	137	loadbool      r4     0     0
+.label	l32
+.line	137	settable      r3   k12    r4 ; k12 = "clt_bytes"
+.line	138	settable      r3   k13    k8 ; k8 = false
+.line	139	getupval      r4    u2
+.line	139	move          r5    r3
+.line	139	call          r4     2     1
+.line	140	gettabup      r4    u0    k4 ; k4 = "setmetatable"
+.line	140	move          r5    r3
+.line	140	getupval      r6    u1
+.line	140	call          r4     3     1
+.line	141	gettabup      r4    u0   k14 ; k14 = "pairs"
+.line	141	move          r5    r0
+.line	141	call          r4     2     4
+.line	141	jmp            0   l47
+.label	l45
+.line	142	gettable      r9    r8   k15 ; k15 = "__bytes_offset"
+.line	142	settable      r3    r7    r9
+.label	l47
+.line	141	tforcall      r4     2
+.line	141	tforloop      r6   l45
+.line	144	return        r3     2
+.line	145	return        r0     1
+

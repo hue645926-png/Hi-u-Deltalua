@@ -1,0 +1,359 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/Kernel/jsinterface.mjs.qjbc
+; Size: 1518 bytes (1518 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+; Exports:
+;   export GetStackTrace;
+;   export JSONstringify;
+;   export GetField;
+;   export NewClass;
+;   export GetSystemField;
+;   export GetBusinessLogicFeild;
+
+
+  ; ===== Function #1: function GetStackTrace =====
+  ;   args=0  vars=1  defined_args=0  stack_size=7
+  ;   closure_vars=0  cpool=0  bytecode_len=87  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=2  pc2line_len=5
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] stack                scope=1 next=-1 kind=0 const lexical 
+  ; ----- Bytecode (87 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] undefined                   ; stack -0 +1
+  [0x0004] dup                         ; stack -1 +2
+  [0x0005] is_undefined                ; stack -1 +1
+  [0x0006] if_true8                 -> 0x0012    ; stack -1 +0
+  [0x0008] to_object                   ; stack -1 +1
+  [0x0009] get_field2               stack    ; stack -1 +2
+  [0x000E] put_loc0                    ; stack -1 +0
+  [0x000F] drop                        ; stack -1 +0
+  [0x0010] goto8                    -> 0x001E    ; stack -0 +0
+  [0x0012] drop                        ; stack -1 +0
+  [0x0013] get_var                  Error    ; stack -0 +1
+  [0x0018] dup                         ; stack -1 +2
+  [0x0019] call_constructor         nargs=0    ; stack -2 +1
+  [0x001C] goto8                    -> 0x0008    ; stack -0 +0
+  [0x001E] get_loc_check            0    ; stack -0 +1
+  [0x0021] if_false8                -> 0x0055    ; stack -1 +0
+  [0x0023] get_var                  N    ; stack -0 +1
+  [0x0028] get_field2               translateStacktrace    ; stack -1 +2
+  [0x002D] get_loc_check            0    ; stack -0 +1
+  [0x0030] get_field2               substring    ; stack -1 +2
+  [0x0035] get_loc_check            0    ; stack -0 +1
+  [0x0038] get_field2               indexOf    ; stack -1 +2
+  [0x003D] push_atom_value          
+    ; stack -0 +1
+  [0x0042] call_method              nargs=1    ; stack -2 +1
+  [0x0045] push_1                      ; stack -0 +1
+  [0x0046] add                         ; stack -2 +1
+  [0x0047] call_method              nargs=1    ; stack -2 +1
+  [0x004A] get_field2               trim    ; stack -1 +2
+  [0x004F] call_method              nargs=0    ; stack -2 +1
+  [0x0052] tail_call_method         nargs=1    ; stack -2 +0
+  [0x0055] push_empty_string           ; stack -0 +1
+  [0x0056] return                      ; stack -1 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function JSONstringify =====
+  ;   args=1  vars=2  defined_args=1  stack_size=4
+  ;   closure_vars=0  cpool=0  bytecode_len=85  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=10  pc2line_len=10
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] value                scope=0 next=0 kind=0 
+  ;   [ 1] str                  scope=2 next=-1 kind=0 const lexical 
+  ;   [ 2] e                    scope=5 next=-1 kind=3 
+  ; ----- Bytecode (85 bytes) -----
+  [0x0000] catch                    -> 0x003C    ; stack -0 +1
+  [0x0005] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0008] get_var                  JSON    ; stack -0 +1
+  [0x000D] get_field2               stringify    ; stack -1 +2
+  [0x0012] get_arg0                    ; stack -0 +1
+  [0x0013] call_method              nargs=1    ; stack -2 +1
+  [0x0016] put_loc0                    ; stack -1 +0
+  [0x0017] get_loc_check            0    ; stack -0 +1
+  [0x001A] get_length                  ; stack -1 +1
+  [0x001B] push_i8                  32    ; stack -0 +1
+  [0x001D] push_i16                 1024    ; stack -0 +1
+  [0x0020] mul                         ; stack -2 +1
+  [0x0021] gte                         ; stack -2 +1
+  [0x0022] if_false8                -> 0x0037    ; stack -1 +0
+  [0x0024] get_var                  console    ; stack -0 +1
+  [0x0029] get_field2               error    ; stack -1 +2
+  [0x002E] push_atom_value          should not serialize huge object    ; stack -0 +1
+  [0x0033] call_method              nargs=1    ; stack -2 +1
+  [0x0036] drop                        ; stack -1 +0
+  [0x0037] get_loc_check            0    ; stack -0 +1
+  [0x003A] nip                         ; stack -2 +1
+  [0x003B] return                      ; stack -1 +0
+  [0x003C] put_loc1                    ; stack -1 +0
+  [0x003D] catch                    -> 0x0054    ; stack -0 +1
+  [0x0042] get_var                  console    ; stack -0 +1
+  [0x0047] get_field2               error    ; stack -1 +2
+  [0x004C] get_loc1                    ; stack -0 +1
+  [0x004D] call_method              nargs=1    ; stack -2 +1
+  [0x0050] drop                        ; stack -1 +0
+  [0x0051] push_empty_string           ; stack -0 +1
+  [0x0052] nip                         ; stack -2 +1
+  [0x0053] return                      ; stack -1 +0
+  [0x0054] throw                       ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function GetField =====
+  ;   args=2  vars=3  defined_args=2  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=57  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=23  pc2line_len=5
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] _object              scope=0 next=0 kind=0 
+  ;   [ 1] fieldName            scope=0 next=0 kind=0 
+  ;   [ 2] object               scope=1 next=-1 kind=0 const lexical 
+  ;   [ 3] field                scope=1 next=0 kind=0 const lexical 
+  ;   [ 4] value                scope=1 next=1 kind=0 const lexical 
+  ; ----- Bytecode (57 bytes) -----
+  [0x0000] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0003] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0009] get_arg0                    ; stack -0 +1
+  [0x000A] dup                         ; stack -1 +2
+  [0x000B] is_undefined_or_null        ; stack -1 +1
+  [0x000C] if_false8                -> 0x0014    ; stack -1 +0
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_var                  global    ; stack -0 +1
+  [0x0014] put_loc0                    ; stack -1 +0
+  [0x0015] get_loc_check            0    ; stack -0 +1
+  [0x0018] get_arg1                    ; stack -0 +1
+  [0x0019] get_array_el                ; stack -2 +1
+  [0x001A] put_loc1                    ; stack -1 +0
+  [0x001B] get_loc_check            1    ; stack -0 +1
+  [0x001E] typeof_is_function          ; stack -1 +1
+  [0x001F] if_false8                -> 0x0031    ; stack -1 +0
+  [0x0021] get_loc_check            1    ; stack -0 +1
+  [0x0024] get_field2               bind    ; stack -1 +2
+  [0x0029] get_loc_check            0    ; stack -0 +1
+  [0x002C] call_method              nargs=1    ; stack -2 +1
+  [0x002F] goto8                    -> 0x0034    ; stack -0 +0
+  [0x0031] get_loc_check            1    ; stack -0 +1
+  [0x0034] put_loc2                    ; stack -1 +0
+  [0x0035] get_loc_check            2    ; stack -0 +1
+  [0x0038] return                      ; stack -1 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function NewClass =====
+  ;   args=2  vars=0  defined_args=2  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=16  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=29  pc2line_len=2
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] Object               scope=0 next=0 kind=0 
+  ;   [ 1] param                scope=0 next=0 kind=0 
+  ; ----- Bytecode (16 bytes) -----
+  [0x0000] get_arg1                    ; stack -0 +1
+  [0x0001] if_false8                -> 0x000A    ; stack -1 +0
+  [0x0003] get_arg0                    ; stack -0 +1
+  [0x0004] dup                         ; stack -1 +2
+  [0x0005] get_arg1                    ; stack -0 +1
+  [0x0006] call_constructor         nargs=1    ; stack -2 +1
+  [0x0009] return                      ; stack -1 +0
+  [0x000A] get_arg0                    ; stack -0 +1
+  [0x000B] dup                         ; stack -1 +2
+  [0x000C] call_constructor         nargs=0    ; stack -2 +1
+  [0x000F] return                      ; stack -1 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function GetSystemField =====
+  ;   args=2  vars=4  defined_args=2  stack_size=3
+  ;   closure_vars=3  cpool=0  bytecode_len=109  locals=6
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=32  pc2line_len=8
+  ; ----- Locals / Args (6) -----
+  ;   [ 0] sysPath              scope=0 next=0 kind=0 
+  ;   [ 1] fieldName            scope=0 next=0 kind=0 
+  ;   [ 2] app                  scope=1 next=-1 kind=0 const lexical 
+  ;   [ 3] sysMgr               scope=1 next=0 kind=0 const lexical 
+  ;   [ 4] sysCls               scope=1 next=1 kind=0 const lexical 
+  ;   [ 5] sys                  scope=1 next=2 kind=0 const lexical 
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] AppManager           var_idx=0 kind=0 const
+  ;   [ 1] PuertsSystemManager  var_idx=2 kind=0 const
+  ;   [ 2] GetField             var_idx=5 kind=0 
+  ; ----- Bytecode (109 bytes) -----
+  [0x0000] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0003] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000C] get_var_ref_check        0    ; stack -0 +1
+  [0x000F] get_field2               GetInstance    ; stack -1 +2
+  [0x0014] call_method              nargs=0    ; stack -2 +1
+  [0x0017] get_field2               GetAppByAppId    ; stack -1 +2
+  [0x001C] push_0                      ; stack -0 +1
+  [0x001D] call_method              nargs=1    ; stack -2 +1
+  [0x0020] put_loc0                    ; stack -1 +0
+  [0x0021] get_loc_check            0    ; stack -0 +1
+  [0x0024] get_field2               GetManager    ; stack -1 +2
+  [0x0029] get_var_ref_check        1    ; stack -0 +1
+  [0x002C] call_method              nargs=1    ; stack -2 +1
+  [0x002F] put_loc1                    ; stack -1 +0
+  [0x0030] get_var                  N    ; stack -0 +1
+  [0x0035] get_field2               importSync    ; stack -1 +2
+  [0x003A] get_arg0                    ; stack -0 +1
+  [0x003B] call_method              nargs=1    ; stack -2 +1
+  [0x003E] get_field                default    ; stack -1 +1
+  [0x0043] put_loc2                    ; stack -1 +0
+  [0x0044] get_loc_check            1    ; stack -0 +1
+  [0x0047] get_field                m_systemMap    ; stack -1 +1
+  [0x004C] get_field                m_interfaceTypeMap    ; stack -1 +1
+  [0x0051] get_field2               get    ; stack -1 +2
+  [0x0056] get_loc_check            2    ; stack -0 +1
+  [0x0059] call_method              nargs=1    ; stack -2 +1
+  [0x005C] put_loc3                    ; stack -1 +0
+  [0x005D] get_loc_check            3    ; stack -0 +1
+  [0x0060] lnot                        ; stack -1 +1
+  [0x0061] if_false8                -> 0x0065    ; stack -1 +0
+  [0x0063] null                        ; stack -0 +1
+  [0x0064] return                      ; stack -1 +0
+  [0x0065] get_var_ref2                ; stack -0 +1
+  [0x0066] get_loc_check            3    ; stack -0 +1
+  [0x0069] get_arg1                    ; stack -0 +1
+  [0x006A] tail_call                nargs=2    ; stack -1 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function GetBusinessLogicFeild =====
+  ;   args=2  vars=5  defined_args=2  stack_size=7
+  ;   closure_vars=3  cpool=0  bytecode_len=158  locals=7
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=42  pc2line_len=11
+  ; ----- Locals / Args (7) -----
+  ;   [ 0] logicPath            scope=0 next=0 kind=0 
+  ;   [ 1] fieldName            scope=0 next=0 kind=0 
+  ;   [ 2] app                  scope=1 next=-1 kind=0 const lexical 
+  ;   [ 3] logicMgr             scope=1 next=0 kind=0 const lexical 
+  ;   [ 4] logicCls             scope=1 next=1 kind=0 const lexical 
+  ;   [ 5] logics               scope=1 next=2 kind=0 const lexical 
+  ;   [ 6] logic                scope=1 next=3 kind=0 const lexical 
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] AppManager           var_idx=0 kind=0 const
+  ;   [ 1] PuertsLogicManager   var_idx=1 kind=0 const
+  ;   [ 2] GetField             var_idx=5 kind=0 
+  ; ----- Bytecode (158 bytes) -----
+  [0x0000] set_loc_uninitialized    4    ; stack -0 +0
+  [0x0003] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000C] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000F] get_var_ref_check        0    ; stack -0 +1
+  [0x0012] get_field2               GetInstance    ; stack -1 +2
+  [0x0017] call_method              nargs=0    ; stack -2 +1
+  [0x001A] get_field2               GetAppByAppId    ; stack -1 +2
+  [0x001F] push_0                      ; stack -0 +1
+  [0x0020] call_method              nargs=1    ; stack -2 +1
+  [0x0023] put_loc0                    ; stack -1 +0
+  [0x0024] get_loc_check            0    ; stack -0 +1
+  [0x0027] get_field2               GetManager    ; stack -1 +2
+  [0x002C] get_var_ref_check        1    ; stack -0 +1
+  [0x002F] call_method              nargs=1    ; stack -2 +1
+  [0x0032] put_loc1                    ; stack -1 +0
+  [0x0033] get_var                  N    ; stack -0 +1
+  [0x0038] get_field2               importSync    ; stack -1 +2
+  [0x003D] get_arg0                    ; stack -0 +1
+  [0x003E] call_method              nargs=1    ; stack -2 +1
+  [0x0041] get_field                default    ; stack -1 +1
+  [0x0046] put_loc2                    ; stack -1 +0
+  [0x0047] get_loc_check            1    ; stack -0 +1
+  [0x004A] get_field                m_logicTypeDict    ; stack -1 +1
+  [0x004F] get_field2               get    ; stack -1 +2
+  [0x0054] get_loc_check            2    ; stack -0 +1
+  [0x0057] call_method              nargs=1    ; stack -2 +1
+  [0x005A] put_loc3                    ; stack -1 +0
+  [0x005B] get_loc_check            3    ; stack -0 +1
+  [0x005E] get_length                  ; stack -1 +1
+  [0x005F] push_1                      ; stack -0 +1
+  [0x0060] gt                          ; stack -2 +1
+  [0x0061] if_false8                -> 0x0085    ; stack -1 +0
+  [0x0063] get_var                  console    ; stack -0 +1
+  [0x0068] get_field2               error    ; stack -1 +2
+  [0x006D] push_atom_value          should not instantiate multiple BusinessLogic     ; stack -0 +1
+  [0x0072] get_field2               concat    ; stack -1 +2
+  [0x0077] get_arg0                    ; stack -0 +1
+  [0x0078] push_atom_value          ::    ; stack -0 +1
+  [0x007D] get_arg1                    ; stack -0 +1
+  [0x007E] call_method              nargs=3    ; stack -2 +1
+  [0x0081] call_method              nargs=1    ; stack -2 +1
+  [0x0084] drop                        ; stack -1 +0
+  [0x0085] get_loc_check            3    ; stack -0 +1
+  [0x0088] get_length                  ; stack -1 +1
+  [0x0089] push_0                      ; stack -0 +1
+  [0x008A] lte                         ; stack -2 +1
+  [0x008B] if_false8                -> 0x008F    ; stack -1 +0
+  [0x008D] null                        ; stack -0 +1
+  [0x008E] return                      ; stack -1 +0
+  [0x008F] get_loc_check            3    ; stack -0 +1
+  [0x0092] push_0                      ; stack -0 +1
+  [0x0093] get_array_el                ; stack -2 +1
+  [0x0094] put_loc8                 4    ; stack -1 +0
+  [0x0096] get_var_ref2                ; stack -0 +1
+  [0x0097] get_loc_check            4    ; stack -0 +1
+  [0x009A] get_arg1                    ; stack -0 +1
+  [0x009B] tail_call                nargs=2    ; stack -1 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function <eval> =====
+  ;   args=0  vars=0  defined_args=0  stack_size=1
+  ;   closure_vars=9  cpool=6  bytecode_len=33  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=4
+  ; ----- Closure Vars (9) -----
+  ;   [ 0] AppManager           var_idx=0 kind=0 const
+  ;   [ 1] PuertsLogicManager   var_idx=1 kind=0 const
+  ;   [ 2] PuertsSystemManager  var_idx=2 kind=0 const
+  ;   [ 3] GetStackTrace        var_idx=0 kind=0 local 
+  ;   [ 4] JSONstringify        var_idx=1 kind=0 local 
+  ;   [ 5] GetField             var_idx=2 kind=0 local 
+  ;   [ 6] NewClass             var_idx=3 kind=0 local 
+  ;   [ 7] GetSystemField       var_idx=4 kind=0 local 
+  ;   [ 8] GetBusinessLogicFeild var_idx=5 kind=0 local 
+  ; ----- Constant Pool (6 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ; ----- Bytecode (33 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0020    ; stack -1 +0
+  [0x0003] fclosure8                c[0]    ; stack -0 +1
+  [0x0005] put_var_ref3                ; stack -1 +0
+  [0x0006] fclosure8                c[1]    ; stack -0 +1
+  [0x0008] put_var_ref              4    ; stack -1 +0
+  [0x000B] fclosure8                c[2]    ; stack -0 +1
+  [0x000D] put_var_ref              5    ; stack -1 +0
+  [0x0010] fclosure8                c[3]    ; stack -0 +1
+  [0x0012] put_var_ref              6    ; stack -1 +0
+  [0x0015] fclosure8                c[4]    ; stack -0 +1
+  [0x0017] put_var_ref              7    ; stack -1 +0
+  [0x001A] fclosure8                c[5]    ; stack -0 +1
+  [0x001C] put_var_ref              8    ; stack -1 +0
+  [0x001F] return_undef                ; stack -0 +0
+  [0x0020] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+

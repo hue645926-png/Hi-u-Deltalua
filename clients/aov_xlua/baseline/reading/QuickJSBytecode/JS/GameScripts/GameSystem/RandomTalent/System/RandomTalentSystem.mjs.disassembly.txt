@@ -1,0 +1,1429 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/RandomTalent/System/RandomTalentSystem.mjs.qjbc
+; Size: 6475 bytes (6475 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "../../../../MainApp.mjs"
+;   from "../../../../Plugins/BqLog.mjs"
+; Exports:
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=63  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=6  pc2line_len=6
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (63 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] put_field                m_talentLibCfgDatas    ; stack -2 +0
+  [0x0018] get_loc0                    ; stack -0 +1
+  [0x0019] array_from               nargs=0    ; stack -0 +1
+  [0x001C] put_field                m_unlockTalentList    ; stack -2 +0
+  [0x0021] get_loc0                    ; stack -0 +1
+  [0x0022] push_minus1                 ; stack -0 +1
+  [0x0023] put_field                m_needRefreshSpecialId    ; stack -2 +0
+  [0x0028] get_loc0                    ; stack -0 +1
+  [0x0029] push_minus1                 ; stack -0 +1
+  [0x002A] put_field                m_willBuyTalentId    ; stack -2 +0
+  [0x002F] get_loc0                    ; stack -0 +1
+  [0x0030] get_var                  Set    ; stack -0 +1
+  [0x0035] dup                         ; stack -1 +2
+  [0x0036] call_constructor         nargs=0    ; stack -2 +1
+  [0x0039] put_field                m_newUnlockSpecIds    ; stack -2 +0
+  [0x003E] return_undef                ; stack -0 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=60  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=18  pc2line_len=5
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] roleInfo             scope=1 next=-1 kind=0 const lexical 
+  ; ----- Bytecode (60 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var                  N    ; stack -0 +1
+  [0x0008] get_field                CRoleInfoManager    ; stack -1 +1
+  [0x000D] get_field2               GetInstance    ; stack -1 +2
+  [0x0012] call_method              nargs=0    ; stack -2 +1
+  [0x0015] get_field2               GetMasterRoleInfo    ; stack -1 +2
+  [0x001A] call_method              nargs=0    ; stack -2 +1
+  [0x001D] put_loc0                    ; stack -1 +0
+  [0x001E] get_loc_check            0    ; stack -0 +1
+  [0x0021] null                        ; stack -0 +1
+  [0x0022] eq                          ; stack -2 +1
+  [0x0023] if_false8                -> 0x0027    ; stack -1 +0
+  [0x0025] null                        ; stack -0 +1
+  [0x0026] return                      ; stack -1 +0
+  [0x0027] push_atom_value          RandomTalent_UnlockList_    ; stack -0 +1
+  [0x002C] get_field2               concat    ; stack -1 +2
+  [0x0031] get_loc_check            0    ; stack -0 +1
+  [0x0034] get_field                playerUllUIDStr    ; stack -1 +1
+  [0x0039] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=6  defined_args=0  stack_size=6
+  ;   closure_vars=1  cpool=0  bytecode_len=195  locals=6
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=25  pc2line_len=15
+  ; ----- Locals / Args (6) -----
+  ;   [ 0] key                  scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] raw                  scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] parts                scope=1 next=1 kind=0 const lexical 
+  ;   [ 3] p                    scope=6 next=2 kind=0 const lexical 
+  ;   [ 4] id                   scope=7 next=3 kind=0 const lexical 
+  ;   [ 5] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Bytecode (195 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 5    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000C] get_loc8                 5    ; stack -0 +1
+  [0x000E] get_field2               GetUnlockListPrefsKey    ; stack -1 +2
+  [0x0013] call_method              nargs=0    ; stack -2 +1
+  [0x0016] put_loc0                    ; stack -1 +0
+  [0x0017] get_loc_check            0    ; stack -0 +1
+  [0x001A] null                        ; stack -0 +1
+  [0x001B] eq                          ; stack -2 +1
+  [0x001C] if_false8                -> 0x001F    ; stack -1 +0
+  [0x001E] return_undef                ; stack -0 +0
+  [0x001F] get_var                  U    ; stack -0 +1
+  [0x0024] get_field                PlayerPrefs    ; stack -1 +1
+  [0x0029] get_field2               GetString    ; stack -1 +2
+  [0x002E] get_loc_check            0    ; stack -0 +1
+  [0x0031] push_empty_string           ; stack -0 +1
+  [0x0032] call_method              nargs=2    ; stack -2 +1
+  [0x0035] put_loc1                    ; stack -1 +0
+  [0x0036] get_loc_check            1    ; stack -0 +1
+  [0x0039] push_empty_string           ; stack -0 +1
+  [0x003A] strict_eq                   ; stack -2 +1
+  [0x003B] if_false8                -> 0x003E    ; stack -1 +0
+  [0x003D] return_undef                ; stack -0 +0
+  [0x003E] get_loc8                 5    ; stack -0 +1
+  [0x0040] get_field                m_unlockTalentList    ; stack -1 +1
+  [0x0045] push_0                      ; stack -0 +1
+  [0x0046] put_field                length    ; stack -2 +0
+  [0x004B] get_loc_check            1    ; stack -0 +1
+  [0x004E] get_field2               split    ; stack -1 +2
+  [0x0053] push_atom_value          ,    ; stack -0 +1
+  [0x0058] call_method              nargs=1    ; stack -2 +1
+  [0x005B] put_loc2                    ; stack -1 +0
+  [0x005C] set_loc_uninitialized    3    ; stack -0 +0
+  [0x005F] get_loc_check            2    ; stack -0 +1
+  [0x0062] for_of_start                ; stack -1 +3
+  [0x0063] goto8                    -> 0x009C    ; stack -0 +0
+  [0x0065] put_loc3                    ; stack -1 +0
+  [0x0066] set_loc_uninitialized    4    ; stack -0 +0
+  [0x0069] get_var                  parseInt    ; stack -0 +1
+  [0x006E] get_loc_check            3    ; stack -0 +1
+  [0x0071] push_i8                  10    ; stack -0 +1
+  [0x0073] call2                       ; stack -1 +1
+  [0x0074] put_loc8                 4    ; stack -1 +0
+  [0x0076] get_var                  isNaN    ; stack -0 +1
+  [0x007B] get_loc_check            4    ; stack -0 +1
+  [0x007E] call1                       ; stack -1 +1
+  [0x007F] lnot                        ; stack -1 +1
+  [0x0080] if_false8                -> 0x009C    ; stack -1 +0
+  [0x0082] get_loc_check            4    ; stack -0 +1
+  [0x0085] push_0                      ; stack -0 +1
+  [0x0086] gt                          ; stack -2 +1
+  [0x0087] if_false8                -> 0x009C    ; stack -1 +0
+  [0x0089] get_loc8                 5    ; stack -0 +1
+  [0x008B] get_field                m_unlockTalentList    ; stack -1 +1
+  [0x0090] get_field2               push    ; stack -1 +2
+  [0x0095] get_loc_check            4    ; stack -0 +1
+  [0x0098] call_method              nargs=1    ; stack -2 +1
+  [0x009B] drop                        ; stack -1 +0
+  [0x009C] for_of_next              0    ; stack -3 +5
+  [0x009E] if_false8                -> 0x0065    ; stack -1 +0
+  [0x00A0] drop                        ; stack -1 +0
+  [0x00A1] iterator_close              ; stack -3 +0
+  [0x00A2] get_var_ref_check        0    ; stack -0 +1
+  [0x00A5] get_field                SGameLog    ; stack -1 +1
+  [0x00AA] get_field2               info    ; stack -1 +2
+  [0x00AF] push_atom_value          [RandomTalentSystem] LoadUnlockTalentList key: {} count: {}    ; stack -0 +1
+  [0x00B4] get_loc_check            0    ; stack -0 +1
+  [0x00B7] get_loc8                 5    ; stack -0 +1
+  [0x00B9] get_field                m_unlockTalentList    ; stack -1 +1
+  [0x00BE] get_length                  ; stack -1 +1
+  [0x00BF] call_method              nargs=3    ; stack -2 +1
+  [0x00C2] return_undef                ; stack -0 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=2  defined_args=0  stack_size=6
+  ;   closure_vars=1  cpool=0  bytecode_len=132  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=44  pc2line_len=9
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] key                  scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Bytecode (132 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field2               GetUnlockListPrefsKey    ; stack -1 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] put_loc0                    ; stack -1 +0
+  [0x000F] get_loc_check            0    ; stack -0 +1
+  [0x0012] null                        ; stack -0 +1
+  [0x0013] eq                          ; stack -2 +1
+  [0x0014] if_false8                -> 0x0017    ; stack -1 +0
+  [0x0016] return_undef                ; stack -0 +0
+  [0x0017] get_loc1                    ; stack -0 +1
+  [0x0018] get_field                m_unlockTalentList    ; stack -1 +1
+  [0x001D] get_length                  ; stack -1 +1
+  [0x001E] push_0                      ; stack -0 +1
+  [0x001F] strict_eq                   ; stack -2 +1
+  [0x0020] if_false8                -> 0x003B    ; stack -1 +0
+  [0x0022] get_var                  U    ; stack -0 +1
+  [0x0027] get_field                PlayerPrefs    ; stack -1 +1
+  [0x002C] get_field2               SetString    ; stack -1 +2
+  [0x0031] get_loc_check            0    ; stack -0 +1
+  [0x0034] push_empty_string           ; stack -0 +1
+  [0x0035] call_method              nargs=2    ; stack -2 +1
+  [0x0038] drop                        ; stack -1 +0
+  [0x0039] goto8                    -> 0x0064    ; stack -0 +0
+  [0x003B] get_var                  U    ; stack -0 +1
+  [0x0040] get_field                PlayerPrefs    ; stack -1 +1
+  [0x0045] get_field2               SetString    ; stack -1 +2
+  [0x004A] get_loc_check            0    ; stack -0 +1
+  [0x004D] get_loc1                    ; stack -0 +1
+  [0x004E] get_field                m_unlockTalentList    ; stack -1 +1
+  [0x0053] get_field2               join    ; stack -1 +2
+  [0x0058] push_atom_value          ,    ; stack -0 +1
+  [0x005D] call_method              nargs=1    ; stack -2 +1
+  [0x0060] call_method              nargs=2    ; stack -2 +1
+  [0x0063] drop                        ; stack -1 +0
+  [0x0064] get_var_ref_check        0    ; stack -0 +1
+  [0x0067] get_field                SGameLog    ; stack -1 +1
+  [0x006C] get_field2               info    ; stack -1 +2
+  [0x0071] push_atom_value          [RandomTalentSystem] SaveUnlockTalentList key: {} count: {}    ; stack -0 +1
+  [0x0076] get_loc_check            0    ; stack -0 +1
+  [0x0079] get_loc1                    ; stack -0 +1
+  [0x007A] get_field                m_unlockTalentList    ; stack -1 +1
+  [0x007F] get_length                  ; stack -1 +1
+  [0x0080] call_method              nargs=3    ; stack -2 +1
+  [0x0083] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=3
+  ;   closure_vars=2  cpool=0  bytecode_len=14  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=57  pc2line_len=1
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] appInstance          var_idx=0 kind=0 const
+  ;   [ 1] RandomTalentSystem   var_idx=0 kind=0 local const
+  ; ----- Bytecode (14 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] get_field2               GetSystem    ; stack -1 +2
+  [0x0008] get_var_ref_check        1    ; stack -0 +1
+  [0x000B] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=6
+  ;   closure_vars=1  cpool=0  bytecode_len=203  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=60  pc2line_len=11
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=0 kind=0 const
+  ; ----- Bytecode (203 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               RefreshTalentList    ; stack -1 +2
+  [0x0008] call_method              nargs=0    ; stack -2 +1
+  [0x000B] drop                        ; stack -1 +0
+  [0x000C] get_loc0                    ; stack -0 +1
+  [0x000D] get_field2               LoadNewUnlockList    ; stack -1 +2
+  [0x0012] call_method              nargs=0    ; stack -2 +1
+  [0x0015] drop                        ; stack -1 +0
+  [0x0016] get_loc0                    ; stack -0 +1
+  [0x0017] get_field2               LoadUnlockTalentList    ; stack -1 +2
+  [0x001C] call_method              nargs=0    ; stack -2 +1
+  [0x001F] drop                        ; stack -1 +0
+  [0x0020] get_var_ref_check        0    ; stack -0 +1
+  [0x0023] get_field2               AddEventHandler    ; stack -1 +2
+  [0x0028] get_var                  N    ; stack -0 +1
+  [0x002D] get_field                EventIDNew    ; stack -1 +1
+  [0x0032] get_field                RandomTalent_NotifyDataComplete    ; stack -1 +1
+  [0x0037] get_loc0                    ; stack -0 +1
+  [0x0038] get_field                RandomTalent_NotifyDataComplete    ; stack -1 +1
+  [0x003D] get_loc0                    ; stack -0 +1
+  [0x003E] call_method              nargs=3    ; stack -2 +1
+  [0x0041] drop                        ; stack -1 +0
+  [0x0042] get_var_ref_check        0    ; stack -0 +1
+  [0x0045] get_field2               AddEventHandler    ; stack -1 +2
+  [0x004A] get_var                  N    ; stack -0 +1
+  [0x004F] get_field                EventIDNew    ; stack -1 +1
+  [0x0054] get_field                ReserveNew_OnOpenTeamForm    ; stack -1 +1
+  [0x0059] get_loc0                    ; stack -0 +1
+  [0x005A] get_field                OnOpenTeamOrRoom    ; stack -1 +1
+  [0x005F] get_loc0                    ; stack -0 +1
+  [0x0060] call_method              nargs=3    ; stack -2 +1
+  [0x0063] drop                        ; stack -1 +0
+  [0x0064] get_var_ref_check        0    ; stack -0 +1
+  [0x0067] get_field2               AddEventHandler1    ; stack -1 +2
+  [0x006C] get_var                  N    ; stack -0 +1
+  [0x0071] get_field                EventIDNew    ; stack -1 +1
+  [0x0076] get_field                RandomTalent_GetTalentInfo_Rsp    ; stack -1 +1
+  [0x007B] get_loc0                    ; stack -0 +1
+  [0x007C] get_field                RandomTalent_GetTalentInfo_Rsp    ; stack -1 +1
+  [0x0081] get_loc0                    ; stack -0 +1
+  [0x0082] get_var                  N    ; stack -0 +1
+  [0x0087] get_field                SCPKG_RAND_TALENT_REFRESH_NTF    ; stack -1 +1
+  [0x008C] call_method              nargs=4    ; stack -2 +1
+  [0x008F] drop                        ; stack -1 +0
+  [0x0090] get_var_ref_check        0    ; stack -0 +1
+  [0x0093] get_field2               AddEventHandler1    ; stack -1 +2
+  [0x0098] get_var                  N    ; stack -0 +1
+  [0x009D] get_field                EventIDNew    ; stack -1 +1
+  [0x00A2] get_field                GetBuyTalentRsp    ; stack -1 +1
+  [0x00A7] get_loc0                    ; stack -0 +1
+  [0x00A8] get_field                GetBuyTalentRsp    ; stack -1 +1
+  [0x00AD] get_loc0                    ; stack -0 +1
+  [0x00AE] get_var                  CSharp    ; stack -0 +1
+  [0x00B3] get_field                System    ; stack -1 +1
+  [0x00B8] get_field                UInt32    ; stack -1 +1
+  [0x00BD] call_method              nargs=4    ; stack -2 +1
+  [0x00C0] drop                        ; stack -1 +0
+  [0x00C1] get_loc0                    ; stack -0 +1
+  [0x00C2] get_field2               RequestRandomUnlockTalentList    ; stack -1 +2
+  [0x00C7] call_method              nargs=0    ; stack -2 +1
+  [0x00CA] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=6
+  ;   closure_vars=1  cpool=0  bytecode_len=163  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=77  pc2line_len=5
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=0 kind=0 const
+  ; ----- Bytecode (163 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field2               RemoveEventHandler    ; stack -1 +2
+  [0x000A] get_var                  N    ; stack -0 +1
+  [0x000F] get_field                EventIDNew    ; stack -1 +1
+  [0x0014] get_field                RandomTalent_NotifyDataComplete    ; stack -1 +1
+  [0x0019] get_loc0                    ; stack -0 +1
+  [0x001A] get_field                RandomTalent_NotifyDataComplete    ; stack -1 +1
+  [0x001F] get_loc0                    ; stack -0 +1
+  [0x0020] call_method              nargs=3    ; stack -2 +1
+  [0x0023] drop                        ; stack -1 +0
+  [0x0024] get_var_ref_check        0    ; stack -0 +1
+  [0x0027] get_field2               RemoveEventHandler    ; stack -1 +2
+  [0x002C] get_var                  N    ; stack -0 +1
+  [0x0031] get_field                EventIDNew    ; stack -1 +1
+  [0x0036] get_field                ReserveNew_OnOpenTeamForm    ; stack -1 +1
+  [0x003B] get_loc0                    ; stack -0 +1
+  [0x003C] get_field                OnOpenTeamOrRoom    ; stack -1 +1
+  [0x0041] get_loc0                    ; stack -0 +1
+  [0x0042] call_method              nargs=3    ; stack -2 +1
+  [0x0045] drop                        ; stack -1 +0
+  [0x0046] get_var_ref_check        0    ; stack -0 +1
+  [0x0049] get_field2               RemoveEventHandler1    ; stack -1 +2
+  [0x004E] get_var                  N    ; stack -0 +1
+  [0x0053] get_field                EventIDNew    ; stack -1 +1
+  [0x0058] get_field                RandomTalent_GetTalentInfo_Rsp    ; stack -1 +1
+  [0x005D] get_loc0                    ; stack -0 +1
+  [0x005E] get_field                RandomTalent_GetTalentInfo_Rsp    ; stack -1 +1
+  [0x0063] get_loc0                    ; stack -0 +1
+  [0x0064] get_var                  N    ; stack -0 +1
+  [0x0069] get_field                SCPKG_RAND_TALENT_REFRESH_NTF    ; stack -1 +1
+  [0x006E] call_method              nargs=4    ; stack -2 +1
+  [0x0071] drop                        ; stack -1 +0
+  [0x0072] get_var_ref_check        0    ; stack -0 +1
+  [0x0075] get_field2               RemoveEventHandler1    ; stack -1 +2
+  [0x007A] get_var                  N    ; stack -0 +1
+  [0x007F] get_field                EventIDNew    ; stack -1 +1
+  [0x0084] get_field                GetBuyTalentRsp    ; stack -1 +1
+  [0x0089] get_loc0                    ; stack -0 +1
+  [0x008A] get_field                GetBuyTalentRsp    ; stack -1 +1
+  [0x008F] get_loc0                    ; stack -0 +1
+  [0x0090] get_var                  CSharp    ; stack -0 +1
+  [0x0095] get_field                System    ; stack -1 +1
+  [0x009A] get_field                UInt32    ; stack -1 +1
+  [0x009F] call_method              nargs=4    ; stack -2 +1
+  [0x00A2] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=34  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=83  pc2line_len=3
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Bytecode (34 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field                SGameLog    ; stack -1 +1
+  [0x000A] get_field2               info    ; stack -1 +2
+  [0x000F] push_atom_value          [RandomTalentSystem] RandomTalent_NotifyDataComplete    ; stack -0 +1
+  [0x0014] call_method              nargs=1    ; stack -2 +1
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] get_loc0                    ; stack -0 +1
+  [0x0019] get_field2               RefreshTalentList    ; stack -1 +2
+  [0x001E] call_method              nargs=0    ; stack -2 +1
+  [0x0021] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=0  vars=3  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=151  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=87  pc2line_len=10
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] res                  scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] i                    scope=4 next=0 kind=0 lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Bytecode (151 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc2                    ; stack -0 +1
+  [0x0006] get_field                m_talentLibCfgDatas    ; stack -1 +1
+  [0x000B] push_0                      ; stack -0 +1
+  [0x000C] put_field                length    ; stack -2 +0
+  [0x0011] get_var                  N    ; stack -0 +1
+  [0x0016] get_field                CRandomTalentsHelper    ; stack -1 +1
+  [0x001B] get_field2               GeteAllTalentLibraryCfg    ; stack -1 +2
+  [0x0020] call_method              nargs=0    ; stack -2 +1
+  [0x0023] put_loc0                    ; stack -1 +0
+  [0x0024] get_loc_check            0    ; stack -0 +1
+  [0x0027] is_null                     ; stack -1 +1
+  [0x0028] if_false8                -> 0x0040    ; stack -1 +0
+  [0x002A] get_var_ref_check        0    ; stack -0 +1
+  [0x002D] get_field                SGameLog    ; stack -1 +1
+  [0x0032] get_field2               info    ; stack -1 +2
+  [0x0037] push_atom_value          [RandomTalentSystem] RefreshTalentList res is null    ; stack -0 +1
+  [0x003C] call_method              nargs=1    ; stack -2 +1
+  [0x003F] return_undef                ; stack -0 +0
+  [0x0040] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0043] push_0                      ; stack -0 +1
+  [0x0044] put_loc1                    ; stack -1 +0
+  [0x0045] get_loc_check            1    ; stack -0 +1
+  [0x0048] get_loc_check            0    ; stack -0 +1
+  [0x004B] get_field                Count    ; stack -1 +1
+  [0x0050] lt                          ; stack -2 +1
+  [0x0051] if_false8                -> 0x007A    ; stack -1 +0
+  [0x0053] get_loc2                    ; stack -0 +1
+  [0x0054] get_field                m_talentLibCfgDatas    ; stack -1 +1
+  [0x0059] get_field2               push    ; stack -1 +2
+  [0x005E] get_loc_check            0    ; stack -0 +1
+  [0x0061] get_field2               get_Item    ; stack -1 +2
+  [0x0066] get_loc_check            1    ; stack -0 +1
+  [0x0069] call_method              nargs=1    ; stack -2 +1
+  [0x006C] call_method              nargs=1    ; stack -2 +1
+  [0x006F] drop                        ; stack -1 +0
+  [0x0070] get_loc_check            1    ; stack -0 +1
+  [0x0073] post_inc                    ; stack -1 +2
+  [0x0074] put_loc_check            1    ; stack -1 +0
+  [0x0077] drop                        ; stack -1 +0
+  [0x0078] goto8                    -> 0x0045    ; stack -0 +0
+  [0x007A] get_var_ref_check        0    ; stack -0 +1
+  [0x007D] get_field                SGameLog    ; stack -1 +1
+  [0x0082] get_field2               info    ; stack -1 +2
+  [0x0087] push_atom_value          [RandomTalentSystem] RefreshTalentList {}    ; stack -0 +1
+  [0x008C] get_loc2                    ; stack -0 +1
+  [0x008D] get_field                m_talentLibCfgDatas    ; stack -1 +1
+  [0x0092] get_length                  ; stack -1 +1
+  [0x0093] call_method              nargs=2    ; stack -2 +1
+  [0x0096] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=2
+  ;   closure_vars=0  cpool=0  bytecode_len=12  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=99  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (12 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field2               RequestRandomUnlockTalentList    ; stack -1 +2
+  [0x0008] call_method              nargs=0    ; stack -2 +1
+  [0x000B] return_undef                ; stack -0 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function _builtin_0 =====
+  ;   args=1  vars=8  defined_args=1  stack_size=6
+  ;   closure_vars=2  cpool=0  bytecode_len=380  locals=9
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=110  pc2line_len=27
+  ; ----- Locals / Args (9) -----
+  ;   [ 0] msg                  scope=0 next=0 kind=0 
+  ;   [ 1] talentUnlockInfo     scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] i                    scope=2 next=3 kind=0 lexical 
+  ;   [ 3] unlock               scope=3 next=1 kind=0 const lexical 
+  ;   [ 4] needBlue             scope=1 next=0 kind=0 lexical 
+  ;   [ 5] cfg                  scope=6 next=3 kind=0 const lexical 
+  ;   [ 6] roleinfo             scope=9 next=4 kind=0 const lexical 
+  ;   [ 7] coinCount            scope=11 next=5 kind=0 const lexical 
+  ;   [ 8] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ;   [ 1] appInstance          var_idx=0 kind=0 const
+  ; ----- Bytecode (380 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 7    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0009] get_loc8                 7    ; stack -0 +1
+  [0x000B] get_field                m_unlockTalentList    ; stack -1 +1
+  [0x0010] push_0                      ; stack -0 +1
+  [0x0011] put_field                length    ; stack -2 +0
+  [0x0016] get_arg0                    ; stack -0 +1
+  [0x0017] get_field                stRandTalentInfo    ; stack -1 +1
+  [0x001C] get_field                stRandTalentUnlock    ; stack -1 +1
+  [0x0021] put_loc0                    ; stack -1 +0
+  [0x0022] get_var_ref_check        0    ; stack -0 +1
+  [0x0025] get_field                SGameLog    ; stack -1 +1
+  [0x002A] get_field2               info    ; stack -1 +2
+  [0x002F] push_atom_value          [RandomTalentSystem] RandomTalent_GetTalentInfo_Rsp, unlock count: {}    ; stack -0 +1
+  [0x0034] get_loc_check            0    ; stack -0 +1
+  [0x0037] get_field                dwRandTalentCnt    ; stack -1 +1
+  [0x003C] call_method              nargs=2    ; stack -2 +1
+  [0x003F] drop                        ; stack -1 +0
+  [0x0040] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0043] push_0                      ; stack -0 +1
+  [0x0044] put_loc1                    ; stack -1 +0
+  [0x0045] get_loc_check            1    ; stack -0 +1
+  [0x0048] get_loc_check            0    ; stack -0 +1
+  [0x004B] get_field                dwRandTalentCnt    ; stack -1 +1
+  [0x0050] lt                          ; stack -2 +1
+  [0x0051] if_false8                -> 0x0092    ; stack -1 +0
+  [0x0053] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0056] get_loc_check            0    ; stack -0 +1
+  [0x0059] get_field                astRandTalentList    ; stack -1 +1
+  [0x005E] get_field2               get_Item    ; stack -1 +2
+  [0x0063] get_loc_check            1    ; stack -0 +1
+  [0x0066] call_method              nargs=1    ; stack -2 +1
+  [0x0069] put_loc2                    ; stack -1 +0
+  [0x006A] get_loc_check            2    ; stack -0 +1
+  [0x006D] is_null                     ; stack -1 +1
+  [0x006E] if_true8                 -> 0x0088    ; stack -1 +0
+  [0x0070] get_loc8                 7    ; stack -0 +1
+  [0x0072] get_field                m_unlockTalentList    ; stack -1 +1
+  [0x0077] get_field2               push    ; stack -1 +2
+  [0x007C] get_loc_check            2    ; stack -0 +1
+  [0x007F] get_field                dwRandTalentID    ; stack -1 +1
+  [0x0084] call_method              nargs=1    ; stack -2 +1
+  [0x0087] drop                        ; stack -1 +0
+  [0x0088] get_loc_check            1    ; stack -0 +1
+  [0x008B] post_inc                    ; stack -1 +2
+  [0x008C] put_loc_check            1    ; stack -1 +0
+  [0x008F] drop                        ; stack -1 +0
+  [0x0090] goto8                    -> 0x0045    ; stack -0 +0
+  [0x0092] get_loc8                 7    ; stack -0 +1
+  [0x0094] get_field2               SaveUnlockTalentList    ; stack -1 +2
+  [0x0099] call_method              nargs=0    ; stack -2 +1
+  [0x009C] drop                        ; stack -1 +0
+  [0x009D] get_loc8                 7    ; stack -0 +1
+  [0x009F] get_field2               PruneStaleNewUnlockSpecIds    ; stack -1 +2
+  [0x00A4] call_method              nargs=0    ; stack -2 +1
+  [0x00A7] drop                        ; stack -1 +0
+  [0x00A8] push_false                  ; stack -0 +1
+  [0x00A9] put_loc3                    ; stack -1 +0
+  [0x00AA] set_loc_uninitialized    4    ; stack -0 +0
+  [0x00AD] get_loc8                 7    ; stack -0 +1
+  [0x00AF] get_field                m_talentLibCfgDatas    ; stack -1 +1
+  [0x00B4] for_of_start                ; stack -1 +3
+  [0x00B5] goto16                   -> 0x012E    ; stack -0 +0
+  [0x00B8] put_loc8                 4    ; stack -1 +0
+  [0x00BA] get_loc_check            4    ; stack -0 +1
+  [0x00BD] get_field                dwNeedUnlock    ; stack -1 +1
+  [0x00C2] if_false8                -> 0x012E    ; stack -1 +0
+  [0x00C4] get_loc_check            4    ; stack -0 +1
+  [0x00C7] get_field                dwSpecialItemID    ; stack -1 +1
+  [0x00CC] push_0                      ; stack -0 +1
+  [0x00CD] neq                         ; stack -2 +1
+  [0x00CE] if_false8                -> 0x012E    ; stack -1 +0
+  [0x00D0] get_loc8                 7    ; stack -0 +1
+  [0x00D2] get_field2               IsTalentUnlocked    ; stack -1 +2
+  [0x00D7] get_loc_check            4    ; stack -0 +1
+  [0x00DA] get_field                dwID    ; stack -1 +1
+  [0x00DF] call_method              nargs=1    ; stack -2 +1
+  [0x00E2] lnot                        ; stack -1 +1
+  [0x00E3] if_false8                -> 0x012E    ; stack -1 +0
+  [0x00E5] set_loc_uninitialized    5    ; stack -0 +0
+  [0x00E8] get_var                  N    ; stack -0 +1
+  [0x00ED] get_field                CRoleInfoManager    ; stack -1 +1
+  [0x00F2] get_field2               GetInstance    ; stack -1 +2
+  [0x00F7] call_method              nargs=0    ; stack -2 +1
+  [0x00FA] get_field2               GetMasterRoleInfo    ; stack -1 +2
+  [0x00FF] call_method              nargs=0    ; stack -2 +1
+  [0x0102] put_loc8                 5    ; stack -1 +0
+  [0x0104] get_loc_check            5    ; stack -0 +1
+  [0x0107] null                        ; stack -0 +1
+  [0x0108] neq                         ; stack -2 +1
+  [0x0109] if_false8                -> 0x012E    ; stack -1 +0
+  [0x010B] set_loc_uninitialized    6    ; stack -0 +0
+  [0x010E] get_loc_check            5    ; stack -0 +1
+  [0x0111] get_field                SeasonCoint1    ; stack -1 +1
+  [0x0116] put_loc8                 6    ; stack -1 +0
+  [0x0118] get_loc_check            6    ; stack -0 +1
+  [0x011B] get_loc_check            4    ; stack -0 +1
+  [0x011E] get_field                dwUnlockCostNum    ; stack -1 +1
+  [0x0123] gte                         ; stack -2 +1
+  [0x0124] if_false8                -> 0x012E    ; stack -1 +0
+  [0x0126] push_true                   ; stack -0 +1
+  [0x0127] dup                         ; stack -1 +2
+  [0x0128] put_loc_check            3    ; stack -1 +0
+  [0x012B] drop                        ; stack -1 +0
+  [0x012C] goto8                    -> 0x0133    ; stack -0 +0
+  [0x012E] for_of_next              0    ; stack -3 +5
+  [0x0130] if_false8                -> 0x00B8    ; stack -1 +0
+  [0x0132] drop                        ; stack -1 +0
+  [0x0133] iterator_close              ; stack -3 +0
+  [0x0134] get_var_ref_check        1    ; stack -0 +1
+  [0x0137] get_field2               BroadCastEvent1    ; stack -1 +2
+  [0x013C] get_var                  N    ; stack -0 +1
+  [0x0141] get_field                EventIDNew    ; stack -1 +1
+  [0x0146] get_field                RandomTalent_NotifyBlueState    ; stack -1 +1
+  [0x014B] get_var                  CSharp    ; stack -0 +1
+  [0x0150] get_field                System    ; stack -1 +1
+  [0x0155] get_field                Boolean    ; stack -1 +1
+  [0x015A] get_loc_check            3    ; stack -0 +1
+  [0x015D] call_method              nargs=3    ; stack -2 +1
+  [0x0160] drop                        ; stack -1 +0
+  [0x0161] get_var_ref_check        1    ; stack -0 +1
+  [0x0164] get_field2               BroadCastEvent    ; stack -1 +2
+  [0x0169] get_var                  N    ; stack -0 +1
+  [0x016E] get_field                EventIDNew    ; stack -1 +1
+  [0x0173] get_field                RandomTalent_Refresh_List    ; stack -1 +1
+  [0x0178] call_method              nargs=1    ; stack -2 +1
+  [0x017B] return_undef                ; stack -0 +0
+  ; ===== End Function #11 =====
+
+
+  ; ===== Function #12: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=3
+  ;   closure_vars=2  cpool=0  bytecode_len=29  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=165  pc2line_len=3
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] specId               scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] validSpecIds         var_idx=0 kind=0 local const
+  ;   [ 1] stale                var_idx=2 kind=0 local const
+  ; ----- Bytecode (29 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] get_field2               has    ; stack -1 +2
+  [0x0008] get_arg0                    ; stack -0 +1
+  [0x0009] call_method              nargs=1    ; stack -2 +1
+  [0x000C] lnot                        ; stack -1 +1
+  [0x000D] if_false8                -> 0x001C    ; stack -1 +0
+  [0x000F] get_var_ref_check        1    ; stack -0 +1
+  [0x0012] get_field2               push    ; stack -1 +2
+  [0x0017] get_arg0                    ; stack -0 +1
+  [0x0018] call_method              nargs=1    ; stack -2 +1
+  [0x001B] drop                        ; stack -1 +0
+  [0x001C] return_undef                ; stack -0 +0
+  ; ===== End Function #12 =====
+
+
+  ; ===== Function #13: function _builtin_0 =====
+  ;   args=0  vars=5  defined_args=0  stack_size=6
+  ;   closure_vars=1  cpool=1  bytecode_len=245  locals=5
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=152  pc2line_len=20
+  ; ----- Locals / Args (5) -----
+  ;   [ 0] validSpecIds         scope=1 next=-1 kind=0 const lexical captured
+  ;   [ 1] cfg                  scope=4 next=2 kind=0 const lexical 
+  ;   [ 2] stale                scope=1 next=0 kind=0 const lexical captured
+  ;   [ 3] specId               scope=10 next=2 kind=0 const lexical 
+  ;   [ 4] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[23] _function_12
+  ; ----- Bytecode (245 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 4    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0009] get_loc8                 4    ; stack -0 +1
+  [0x000B] get_field                m_newUnlockSpecIds    ; stack -1 +1
+  [0x0010] get_field                size    ; stack -1 +1
+  [0x0015] push_0                      ; stack -0 +1
+  [0x0016] strict_eq                   ; stack -2 +1
+  [0x0017] if_false8                -> 0x0024    ; stack -1 +0
+  [0x0019] get_loc8                 4    ; stack -0 +1
+  [0x001B] get_field2               SaveNewUnlockList    ; stack -1 +2
+  [0x0020] call_method              nargs=0    ; stack -2 +1
+  [0x0023] return_undef                ; stack -0 +0
+  [0x0024] get_var                  Set    ; stack -0 +1
+  [0x0029] dup                         ; stack -1 +2
+  [0x002A] call_constructor         nargs=0    ; stack -2 +1
+  [0x002D] put_loc0                    ; stack -1 +0
+  [0x002E] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0031] get_loc8                 4    ; stack -0 +1
+  [0x0033] get_field                m_talentLibCfgDatas    ; stack -1 +1
+  [0x0038] for_of_start                ; stack -1 +3
+  [0x0039] goto8                    -> 0x0070    ; stack -0 +0
+  [0x003B] put_loc1                    ; stack -1 +0
+  [0x003C] get_loc_check            1    ; stack -0 +1
+  [0x003F] get_field                dwSpecialItemID    ; stack -1 +1
+  [0x0044] push_0                      ; stack -0 +1
+  [0x0045] gt                          ; stack -2 +1
+  [0x0046] if_false8                -> 0x0070    ; stack -1 +0
+  [0x0048] get_loc8                 4    ; stack -0 +1
+  [0x004A] get_field2               IsTalentUnlocked    ; stack -1 +2
+  [0x004F] get_loc_check            1    ; stack -0 +1
+  [0x0052] get_field                dwID    ; stack -1 +1
+  [0x0057] call_method              nargs=1    ; stack -2 +1
+  [0x005A] if_false8                -> 0x0070    ; stack -1 +0
+  [0x005C] get_loc_check            0    ; stack -0 +1
+  [0x005F] get_field2               add    ; stack -1 +2
+  [0x0064] get_loc_check            1    ; stack -0 +1
+  [0x0067] get_field                dwSpecialItemID    ; stack -1 +1
+  [0x006C] call_method              nargs=1    ; stack -2 +1
+  [0x006F] drop                        ; stack -1 +0
+  [0x0070] for_of_next              0    ; stack -3 +5
+  [0x0072] if_false8                -> 0x003B    ; stack -1 +0
+  [0x0074] drop                        ; stack -1 +0
+  [0x0075] iterator_close              ; stack -3 +0
+  [0x0076] array_from               nargs=0    ; stack -0 +1
+  [0x0079] put_loc2                    ; stack -1 +0
+  [0x007A] get_loc8                 4    ; stack -0 +1
+  [0x007C] get_field                m_newUnlockSpecIds    ; stack -1 +1
+  [0x0081] get_field2               forEach    ; stack -1 +2
+  [0x0086] fclosure8                c[23]    ; stack -0 +1
+  [0x0088] call_method              nargs=1    ; stack -2 +1
+  [0x008B] drop                        ; stack -1 +0
+  [0x008C] get_loc_check            2    ; stack -0 +1
+  [0x008F] get_length                  ; stack -1 +1
+  [0x0090] push_0                      ; stack -0 +1
+  [0x0091] gt                          ; stack -2 +1
+  [0x0092] if_false8                -> 0x00F4    ; stack -1 +0
+  [0x0094] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0097] get_loc_check            2    ; stack -0 +1
+  [0x009A] for_of_start                ; stack -1 +3
+  [0x009B] goto8                    -> 0x00B1    ; stack -0 +0
+  [0x009D] put_loc3                    ; stack -1 +0
+  [0x009E] get_loc8                 4    ; stack -0 +1
+  [0x00A0] get_field                m_newUnlockSpecIds    ; stack -1 +1
+  [0x00A5] get_field2               delete    ; stack -1 +2
+  [0x00AA] get_loc_check            3    ; stack -0 +1
+  [0x00AD] call_method              nargs=1    ; stack -2 +1
+  [0x00B0] drop                        ; stack -1 +0
+  [0x00B1] for_of_next              0    ; stack -3 +5
+  [0x00B3] if_false8                -> 0x009D    ; stack -1 +0
+  [0x00B5] drop                        ; stack -1 +0
+  [0x00B6] iterator_close              ; stack -3 +0
+  [0x00B7] get_loc8                 4    ; stack -0 +1
+  [0x00B9] get_field2               SaveNewUnlockList    ; stack -1 +2
+  [0x00BE] call_method              nargs=0    ; stack -2 +1
+  [0x00C1] drop                        ; stack -1 +0
+  [0x00C2] get_var_ref_check        0    ; stack -0 +1
+  [0x00C5] get_field                SGameLog    ; stack -1 +1
+  [0x00CA] get_field2               info    ; stack -1 +2
+  [0x00CF] push_atom_value          [RandomTalentSystem] PruneStaleNewUnlockSpecIds removed: {} remaining: {}    ; stack -0 +1
+  [0x00D4] get_loc_check            2    ; stack -0 +1
+  [0x00D7] get_field2               join    ; stack -1 +2
+  [0x00DC] push_atom_value          ,    ; stack -0 +1
+  [0x00E1] call_method              nargs=1    ; stack -2 +1
+  [0x00E4] get_loc8                 4    ; stack -0 +1
+  [0x00E6] get_field                m_newUnlockSpecIds    ; stack -1 +1
+  [0x00EB] get_field                size    ; stack -1 +1
+  [0x00F0] call_method              nargs=3    ; stack -2 +1
+  [0x00F3] drop                        ; stack -1 +0
+  [0x00F4] return_undef                ; stack -0 +0
+  ; ===== End Function #13 =====
+
+
+  ; ===== Function #14: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=34  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=181  pc2line_len=7
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] talentId             scope=0 next=0 kind=0 
+  ;   [ 1] unlockId             scope=2 next=-1 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (34 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                m_unlockTalentList    ; stack -1 +1
+  [0x000B] for_of_start                ; stack -1 +3
+  [0x000C] goto8                    -> 0x001A    ; stack -0 +0
+  [0x000E] put_loc0                    ; stack -1 +0
+  [0x000F] get_loc_check            0    ; stack -0 +1
+  [0x0012] get_arg0                    ; stack -0 +1
+  [0x0013] strict_eq                   ; stack -2 +1
+  [0x0014] if_false8                -> 0x001A    ; stack -1 +0
+  [0x0016] push_true                   ; stack -0 +1
+  [0x0017] legacy_iterator_close_return    ; stack -4 +4
+  [0x0018] iterator_close              ; stack -3 +0
+  [0x0019] return                      ; stack -1 +0
+  [0x001A] for_of_next              0    ; stack -3 +5
+  [0x001C] if_false8                -> 0x000E    ; stack -1 +0
+  [0x001E] drop                        ; stack -1 +0
+  [0x001F] iterator_close              ; stack -3 +0
+  [0x0020] push_false                  ; stack -0 +1
+  [0x0021] return                      ; stack -1 +0
+  ; ===== End Function #14 =====
+
+
+  ; ===== Function #15: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=90  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=189  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] reqMsg               scope=1 next=-1 kind=0 const lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Bytecode (90 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] get_field                SGameLog    ; stack -1 +1
+  [0x000B] get_field2               info    ; stack -1 +2
+  [0x0010] push_atom_value          [RandomTalentSystem] RequestRandomUnlockTalentList    ; stack -0 +1
+  [0x0015] call_method              nargs=1    ; stack -2 +1
+  [0x0018] drop                        ; stack -1 +0
+  [0x0019] get_var                  N    ; stack -0 +1
+  [0x001E] get_field                NetworkModule    ; stack -1 +1
+  [0x0023] get_field2               CreateDefaultCSPKG    ; stack -1 +2
+  [0x0028] push_i16                 1511    ; stack -0 +1
+  [0x002B] call_method              nargs=1    ; stack -2 +1
+  [0x002E] put_loc0                    ; stack -1 +0
+  [0x002F] get_var                  N    ; stack -0 +1
+  [0x0034] get_field                NetworkModule    ; stack -1 +1
+  [0x0039] get_field2               GetInstance    ; stack -1 +2
+  [0x003E] call_method              nargs=0    ; stack -2 +1
+  [0x0041] get_field2               SendLobbyMsg    ; stack -1 +2
+  [0x0046] get_var                  puerts    ; stack -0 +1
+  [0x004B] get_field2               $ref    ; stack -1 +2
+  [0x0050] get_loc_check            0    ; stack -0 +1
+  [0x0053] call_method              nargs=1    ; stack -2 +1
+  [0x0056] call_method              nargs=1    ; stack -2 +1
+  [0x0059] return_undef                ; stack -0 +0
+  ; ===== End Function #15 =====
+
+
+  ; ===== Function #16: function _builtin_0 =====
+  ;   args=1  vars=3  defined_args=1  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=145  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=200  pc2line_len=8
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] shopId               scope=0 next=0 kind=0 
+  ;   [ 1] reqMsg               scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] buyPkg               scope=1 next=0 kind=0 const lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Bytecode (145 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0005] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0008] get_var_ref_check        0    ; stack -0 +1
+  [0x000B] get_field                SGameLog    ; stack -1 +1
+  [0x0010] get_field2               info    ; stack -1 +2
+  [0x0015] push_atom_value          [RandomTalentSystem] SendBuyTalentReq, shopId: {}    ; stack -0 +1
+  [0x001A] get_arg0                    ; stack -0 +1
+  [0x001B] call_method              nargs=2    ; stack -2 +1
+  [0x001E] drop                        ; stack -1 +0
+  [0x001F] get_loc2                    ; stack -0 +1
+  [0x0020] get_arg0                    ; stack -0 +1
+  [0x0021] put_field                m_willBuyTalentId    ; stack -2 +0
+  [0x0026] get_var                  N    ; stack -0 +1
+  [0x002B] get_field                NetworkModule    ; stack -1 +1
+  [0x0030] get_field2               CreateDefaultCSPKG    ; stack -1 +2
+  [0x0035] push_i16                 1153    ; stack -0 +1
+  [0x0038] call_method              nargs=1    ; stack -2 +1
+  [0x003B] put_loc0                    ; stack -1 +0
+  [0x003C] get_loc_check            0    ; stack -0 +1
+  [0x003F] get_field                stPkgData    ; stack -1 +1
+  [0x0044] get_field                stSpecSaleBuyReq    ; stack -1 +1
+  [0x0049] put_loc1                    ; stack -1 +0
+  [0x004A] get_loc_check            1    ; stack -0 +1
+  [0x004D] get_field                stSpecSaleBuyInfo    ; stack -1 +1
+  [0x0052] get_arg0                    ; stack -0 +1
+  [0x0053] put_field                dwId    ; stack -2 +0
+  [0x0058] get_loc_check            1    ; stack -0 +1
+  [0x005B] get_field                stSpecSaleBuyInfo    ; stack -1 +1
+  [0x0060] push_1                      ; stack -0 +1
+  [0x0061] put_field                dwNum    ; stack -2 +0
+  [0x0066] get_var                  N    ; stack -0 +1
+  [0x006B] get_field                NetworkModule    ; stack -1 +1
+  [0x0070] get_field2               GetInstance    ; stack -1 +2
+  [0x0075] call_method              nargs=0    ; stack -2 +1
+  [0x0078] get_field2               SendLobbyMsg    ; stack -1 +2
+  [0x007D] get_var                  puerts    ; stack -0 +1
+  [0x0082] get_field2               $ref    ; stack -1 +2
+  [0x0087] get_loc_check            0    ; stack -0 +1
+  [0x008A] call_method              nargs=1    ; stack -2 +1
+  [0x008D] call_method              nargs=1    ; stack -2 +1
+  [0x0090] return_undef                ; stack -0 +0
+  ; ===== End Function #16 =====
+
+
+  ; ===== Function #17: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=5
+  ;   closure_vars=2  cpool=0  bytecode_len=155  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=215  pc2line_len=11
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] SpecialId            scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ;   [ 1] appInstance          var_idx=0 kind=0 const
+  ; ----- Bytecode (155 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                m_willBuyTalentId    ; stack -1 +1
+  [0x0008] get_arg0                    ; stack -0 +1
+  [0x0009] strict_neq                  ; stack -2 +1
+  [0x000A] if_false8                -> 0x0029    ; stack -1 +0
+  [0x000C] get_var_ref_check        0    ; stack -0 +1
+  [0x000F] get_field                SGameLog    ; stack -1 +1
+  [0x0014] get_field2               info    ; stack -1 +2
+  [0x0019] push_atom_value          [RandomTalentSystem] GetBuyTalentRsp ignored, recv specId={} but willBuyId={}    ; stack -0 +1
+  [0x001E] get_arg0                    ; stack -0 +1
+  [0x001F] get_loc0                    ; stack -0 +1
+  [0x0020] get_field                m_willBuyTalentId    ; stack -1 +1
+  [0x0025] call_method              nargs=3    ; stack -2 +1
+  [0x0028] return_undef                ; stack -0 +0
+  [0x0029] get_loc0                    ; stack -0 +1
+  [0x002A] push_minus1                 ; stack -0 +1
+  [0x002B] put_field                m_willBuyTalentId    ; stack -2 +0
+  [0x0030] get_loc0                    ; stack -0 +1
+  [0x0031] get_arg0                    ; stack -0 +1
+  [0x0032] put_field                m_needRefreshSpecialId    ; stack -2 +0
+  [0x0037] get_var_ref_check        0    ; stack -0 +1
+  [0x003A] get_field                SGameLog    ; stack -1 +1
+  [0x003F] get_field2               info    ; stack -1 +2
+  [0x0044] push_atom_value          [RandomTalentSystem] Buy talent success, specId: {}    ; stack -0 +1
+  [0x0049] get_arg0                    ; stack -0 +1
+  [0x004A] call_method              nargs=2    ; stack -2 +1
+  [0x004D] drop                        ; stack -1 +0
+  [0x004E] get_loc0                    ; stack -0 +1
+  [0x004F] get_field2               AddNewUnlockSpecId    ; stack -1 +2
+  [0x0054] get_arg0                    ; stack -0 +1
+  [0x0055] call_method              nargs=1    ; stack -2 +1
+  [0x0058] drop                        ; stack -1 +0
+  [0x0059] get_loc0                    ; stack -0 +1
+  [0x005A] get_field                m_needRefreshSpecialId    ; stack -1 +1
+  [0x005F] push_0                      ; stack -0 +1
+  [0x0060] gt                          ; stack -2 +1
+  [0x0061] if_false8                -> 0x009A    ; stack -1 +0
+  [0x0063] get_var_ref_check        1    ; stack -0 +1
+  [0x0066] get_field2               BroadCastEvent1    ; stack -1 +2
+  [0x006B] get_var                  N    ; stack -0 +1
+  [0x0070] get_field                EventIDNew    ; stack -1 +1
+  [0x0075] get_field                RandomTalent_Refresh_Talent_BySpecId    ; stack -1 +1
+  [0x007A] get_var                  CSharp    ; stack -0 +1
+  [0x007F] get_field                System    ; stack -1 +1
+  [0x0084] get_field                Int32    ; stack -1 +1
+  [0x0089] get_loc0                    ; stack -0 +1
+  [0x008A] get_field                m_needRefreshSpecialId    ; stack -1 +1
+  [0x008F] call_method              nargs=3    ; stack -2 +1
+  [0x0092] drop                        ; stack -1 +0
+  [0x0093] get_loc0                    ; stack -0 +1
+  [0x0094] push_minus1                 ; stack -0 +1
+  [0x0095] put_field                m_needRefreshSpecialId    ; stack -2 +0
+  [0x009A] return_undef                ; stack -0 +0
+  ; ===== End Function #17 =====
+
+
+  ; ===== Function #18: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=60  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=244  pc2line_len=5
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] roleInfo             scope=1 next=-1 kind=0 const lexical 
+  ; ----- Bytecode (60 bytes) -----
+  [0x0000] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0003] get_var                  N    ; stack -0 +1
+  [0x0008] get_field                CRoleInfoManager    ; stack -1 +1
+  [0x000D] get_field2               GetInstance    ; stack -1 +2
+  [0x0012] call_method              nargs=0    ; stack -2 +1
+  [0x0015] get_field2               GetMasterRoleInfo    ; stack -1 +2
+  [0x001A] call_method              nargs=0    ; stack -2 +1
+  [0x001D] put_loc0                    ; stack -1 +0
+  [0x001E] get_loc_check            0    ; stack -0 +1
+  [0x0021] null                        ; stack -0 +1
+  [0x0022] eq                          ; stack -2 +1
+  [0x0023] if_false8                -> 0x0027    ; stack -1 +0
+  [0x0025] null                        ; stack -0 +1
+  [0x0026] return                      ; stack -1 +0
+  [0x0027] push_atom_value          RandomTalent_NewUnlock_    ; stack -0 +1
+  [0x002C] get_field2               concat    ; stack -1 +2
+  [0x0031] get_loc_check            0    ; stack -0 +1
+  [0x0034] get_field                playerUllUIDStr    ; stack -1 +1
+  [0x0039] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #18 =====
+
+
+  ; ===== Function #19: function _builtin_0 =====
+  ;   args=0  vars=6  defined_args=0  stack_size=6
+  ;   closure_vars=1  cpool=0  bytecode_len=202  locals=6
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=254  pc2line_len=15
+  ; ----- Locals / Args (6) -----
+  ;   [ 0] key                  scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] raw                  scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] parts                scope=1 next=1 kind=0 const lexical 
+  ;   [ 3] p                    scope=6 next=2 kind=0 const lexical 
+  ;   [ 4] id                   scope=7 next=3 kind=0 const lexical 
+  ;   [ 5] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Bytecode (202 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 5    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0009] set_loc_uninitialized    0    ; stack -0 +0
+  [0x000C] get_loc8                 5    ; stack -0 +1
+  [0x000E] get_field                m_newUnlockSpecIds    ; stack -1 +1
+  [0x0013] get_field2               clear    ; stack -1 +2
+  [0x0018] call_method              nargs=0    ; stack -2 +1
+  [0x001B] drop                        ; stack -1 +0
+  [0x001C] get_loc8                 5    ; stack -0 +1
+  [0x001E] get_field2               GetNewUnlockPrefsKey    ; stack -1 +2
+  [0x0023] call_method              nargs=0    ; stack -2 +1
+  [0x0026] put_loc0                    ; stack -1 +0
+  [0x0027] get_loc_check            0    ; stack -0 +1
+  [0x002A] null                        ; stack -0 +1
+  [0x002B] eq                          ; stack -2 +1
+  [0x002C] if_false8                -> 0x002F    ; stack -1 +0
+  [0x002E] return_undef                ; stack -0 +0
+  [0x002F] get_var                  U    ; stack -0 +1
+  [0x0034] get_field                PlayerPrefs    ; stack -1 +1
+  [0x0039] get_field2               GetString    ; stack -1 +2
+  [0x003E] get_loc_check            0    ; stack -0 +1
+  [0x0041] push_empty_string           ; stack -0 +1
+  [0x0042] call_method              nargs=2    ; stack -2 +1
+  [0x0045] put_loc1                    ; stack -1 +0
+  [0x0046] get_loc_check            1    ; stack -0 +1
+  [0x0049] push_empty_string           ; stack -0 +1
+  [0x004A] strict_eq                   ; stack -2 +1
+  [0x004B] if_false8                -> 0x004E    ; stack -1 +0
+  [0x004D] return_undef                ; stack -0 +0
+  [0x004E] get_loc_check            1    ; stack -0 +1
+  [0x0051] get_field2               split    ; stack -1 +2
+  [0x0056] push_atom_value          ,    ; stack -0 +1
+  [0x005B] call_method              nargs=1    ; stack -2 +1
+  [0x005E] put_loc2                    ; stack -1 +0
+  [0x005F] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0062] get_loc_check            2    ; stack -0 +1
+  [0x0065] for_of_start                ; stack -1 +3
+  [0x0066] goto8                    -> 0x009F    ; stack -0 +0
+  [0x0068] put_loc3                    ; stack -1 +0
+  [0x0069] set_loc_uninitialized    4    ; stack -0 +0
+  [0x006C] get_var                  parseInt    ; stack -0 +1
+  [0x0071] get_loc_check            3    ; stack -0 +1
+  [0x0074] push_i8                  10    ; stack -0 +1
+  [0x0076] call2                       ; stack -1 +1
+  [0x0077] put_loc8                 4    ; stack -1 +0
+  [0x0079] get_var                  isNaN    ; stack -0 +1
+  [0x007E] get_loc_check            4    ; stack -0 +1
+  [0x0081] call1                       ; stack -1 +1
+  [0x0082] lnot                        ; stack -1 +1
+  [0x0083] if_false8                -> 0x009F    ; stack -1 +0
+  [0x0085] get_loc_check            4    ; stack -0 +1
+  [0x0088] push_0                      ; stack -0 +1
+  [0x0089] gt                          ; stack -2 +1
+  [0x008A] if_false8                -> 0x009F    ; stack -1 +0
+  [0x008C] get_loc8                 5    ; stack -0 +1
+  [0x008E] get_field                m_newUnlockSpecIds    ; stack -1 +1
+  [0x0093] get_field2               add    ; stack -1 +2
+  [0x0098] get_loc_check            4    ; stack -0 +1
+  [0x009B] call_method              nargs=1    ; stack -2 +1
+  [0x009E] drop                        ; stack -1 +0
+  [0x009F] for_of_next              0    ; stack -3 +5
+  [0x00A1] if_false8                -> 0x0068    ; stack -1 +0
+  [0x00A3] drop                        ; stack -1 +0
+  [0x00A4] iterator_close              ; stack -3 +0
+  [0x00A5] get_var_ref_check        0    ; stack -0 +1
+  [0x00A8] get_field                SGameLog    ; stack -1 +1
+  [0x00AD] get_field2               info    ; stack -1 +2
+  [0x00B2] push_atom_value          [RandomTalentSystem] LoadNewUnlockList key: {} count: {}    ; stack -0 +1
+  [0x00B7] get_loc_check            0    ; stack -0 +1
+  [0x00BA] get_loc8                 5    ; stack -0 +1
+  [0x00BC] get_field                m_newUnlockSpecIds    ; stack -1 +1
+  [0x00C1] get_field                size    ; stack -1 +1
+  [0x00C6] call_method              nargs=3    ; stack -2 +1
+  [0x00C9] return_undef                ; stack -0 +0
+  ; ===== End Function #19 =====
+
+
+  ; ===== Function #20: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=12  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=286  pc2line_len=0
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] id                   scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] arr                  var_idx=1 kind=0 local const
+  ; ----- Bytecode (12 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] get_field2               push    ; stack -1 +2
+  [0x0008] get_arg0                    ; stack -0 +1
+  [0x0009] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #20 =====
+
+
+  ; ===== Function #21: function _builtin_0 =====
+  ;   args=0  vars=3  defined_args=0  stack_size=6
+  ;   closure_vars=0  cpool=1  bytecode_len=128  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=276  pc2line_len=11
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] key                  scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] arr                  scope=6 next=0 kind=0 const lexical captured
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Constant Pool (1 entries) -----
+  ;   c[24] _function_20
+  ; ----- Bytecode (128 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc2                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc2                    ; stack -0 +1
+  [0x0006] get_field2               GetNewUnlockPrefsKey    ; stack -1 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] put_loc0                    ; stack -1 +0
+  [0x000F] get_loc_check            0    ; stack -0 +1
+  [0x0012] null                        ; stack -0 +1
+  [0x0013] eq                          ; stack -2 +1
+  [0x0014] if_false8                -> 0x0017    ; stack -1 +0
+  [0x0016] return_undef                ; stack -0 +0
+  [0x0017] get_loc2                    ; stack -0 +1
+  [0x0018] get_field                m_newUnlockSpecIds    ; stack -1 +1
+  [0x001D] get_field                size    ; stack -1 +1
+  [0x0022] push_0                      ; stack -0 +1
+  [0x0023] strict_eq                   ; stack -2 +1
+  [0x0024] if_false8                -> 0x003E    ; stack -1 +0
+  [0x0026] get_var                  U    ; stack -0 +1
+  [0x002B] get_field                PlayerPrefs    ; stack -1 +1
+  [0x0030] get_field2               SetString    ; stack -1 +2
+  [0x0035] get_loc_check            0    ; stack -0 +1
+  [0x0038] push_empty_string           ; stack -0 +1
+  [0x0039] call_method              nargs=2    ; stack -2 +1
+  [0x003C] drop                        ; stack -1 +0
+  [0x003D] return_undef                ; stack -0 +0
+  [0x003E] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0041] array_from               nargs=0    ; stack -0 +1
+  [0x0044] put_loc1                    ; stack -1 +0
+  [0x0045] get_loc2                    ; stack -0 +1
+  [0x0046] get_field                m_newUnlockSpecIds    ; stack -1 +1
+  [0x004B] get_field2               forEach    ; stack -1 +2
+  [0x0050] fclosure8                c[24]    ; stack -0 +1
+  [0x0052] call_method              nargs=1    ; stack -2 +1
+  [0x0055] drop                        ; stack -1 +0
+  [0x0056] get_var                  U    ; stack -0 +1
+  [0x005B] get_field                PlayerPrefs    ; stack -1 +1
+  [0x0060] get_field2               SetString    ; stack -1 +2
+  [0x0065] get_loc_check            0    ; stack -0 +1
+  [0x0068] get_loc_check            1    ; stack -0 +1
+  [0x006B] get_field2               join    ; stack -1 +2
+  [0x0070] push_atom_value          ,    ; stack -0 +1
+  [0x0075] call_method              nargs=1    ; stack -2 +1
+  [0x0078] call_method              nargs=2    ; stack -2 +1
+  [0x007B] drop                        ; stack -1 +0
+  [0x007C] close_loc                1    ; stack -0 +0
+  [0x007F] return_undef                ; stack -0 +0
+  ; ===== End Function #21 =====
+
+
+  ; ===== Function #22: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=4
+  ;   closure_vars=1  cpool=0  bytecode_len=57  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=293  pc2line_len=6
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] specId               scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Bytecode (57 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_arg0                    ; stack -0 +1
+  [0x0003] push_0                      ; stack -0 +1
+  [0x0004] lte                         ; stack -2 +1
+  [0x0005] if_false8                -> 0x0008    ; stack -1 +0
+  [0x0007] return_undef                ; stack -0 +0
+  [0x0008] get_loc0                    ; stack -0 +1
+  [0x0009] get_field                m_newUnlockSpecIds    ; stack -1 +1
+  [0x000E] get_field2               add    ; stack -1 +2
+  [0x0013] get_arg0                    ; stack -0 +1
+  [0x0014] call_method              nargs=1    ; stack -2 +1
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] get_loc0                    ; stack -0 +1
+  [0x0019] get_field2               SaveNewUnlockList    ; stack -1 +2
+  [0x001E] call_method              nargs=0    ; stack -2 +1
+  [0x0021] drop                        ; stack -1 +0
+  [0x0022] get_var_ref_check        0    ; stack -0 +1
+  [0x0025] get_field                SGameLog    ; stack -1 +1
+  [0x002A] get_field2               info    ; stack -1 +2
+  [0x002F] push_atom_value          [RandomTalentSystem] AddNewUnlockSpecId: {}    ; stack -0 +1
+  [0x0034] get_arg0                    ; stack -0 +1
+  [0x0035] call_method              nargs=2    ; stack -2 +1
+  [0x0038] return_undef                ; stack -0 +0
+  ; ===== End Function #22 =====
+
+
+  ; ===== Function #23: function _builtin_0 =====
+  ;   args=1  vars=2  defined_args=1  stack_size=4
+  ;   closure_vars=1  cpool=0  bytecode_len=60  locals=3
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=306  pc2line_len=5
+  ; ----- Locals / Args (3) -----
+  ;   [ 0] specId               scope=0 next=0 kind=0 
+  ;   [ 1] had                  scope=1 next=-1 kind=0 const lexical 
+  ;   [ 2] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Bytecode (60 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc1                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc1                    ; stack -0 +1
+  [0x0006] get_field                m_newUnlockSpecIds    ; stack -1 +1
+  [0x000B] get_field2               delete    ; stack -1 +2
+  [0x0010] get_arg0                    ; stack -0 +1
+  [0x0011] call_method              nargs=1    ; stack -2 +1
+  [0x0014] put_loc0                    ; stack -1 +0
+  [0x0015] get_loc1                    ; stack -0 +1
+  [0x0016] get_field2               SaveNewUnlockList    ; stack -1 +2
+  [0x001B] call_method              nargs=0    ; stack -2 +1
+  [0x001E] drop                        ; stack -1 +0
+  [0x001F] get_loc_check            0    ; stack -0 +1
+  [0x0022] if_false8                -> 0x003B    ; stack -1 +0
+  [0x0024] get_var_ref_check        0    ; stack -0 +1
+  [0x0027] get_field                SGameLog    ; stack -1 +1
+  [0x002C] get_field2               info    ; stack -1 +2
+  [0x0031] push_atom_value          [RandomTalentSystem] RemoveNewUnlockSpecId: {}    ; stack -0 +1
+  [0x0036] get_arg0                    ; stack -0 +1
+  [0x0037] call_method              nargs=2    ; stack -2 +1
+  [0x003A] drop                        ; stack -1 +0
+  [0x003B] return_undef                ; stack -0 +0
+  ; ===== End Function #23 =====
+
+
+  ; ===== Function #24: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=3
+  ;   closure_vars=0  cpool=0  bytecode_len=17  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=316  pc2line_len=1
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] specId               scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (17 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                m_newUnlockSpecIds    ; stack -1 +1
+  [0x0008] get_field2               has    ; stack -1 +2
+  [0x000D] get_arg0                    ; stack -0 +1
+  [0x000E] tail_call_method         nargs=1    ; stack -2 +0
+  ; ===== End Function #24 =====
+
+
+  ; ===== Function #25: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=1
+  ;   closure_vars=0  cpool=0  bytecode_len=9  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=322  pc2line_len=2
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (9 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_loc0                    ; stack -0 +1
+  [0x0003] get_field                m_newUnlockSpecIds    ; stack -1 +1
+  [0x0008] return                      ; stack -1 +0
+  ; ===== End Function #25 =====
+
+
+  ; ===== Function #26: function <eval> =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=3  cpool=23  bytecode_len=209  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=69
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] RandomTalentSystem   scope=2 next=-1 kind=0 const lexical captured
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ; ----- Closure Vars (3) -----
+  ;   [ 0] appInstance          var_idx=0 kind=0 const
+  ;   [ 1] bqlog                var_idx=1 kind=0 const
+  ;   [ 2] RandomTalentSystem   var_idx=0 kind=0 local 
+  ; ----- Constant Pool (23 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ;   c[6] _function_7
+  ;   c[7] _function_8
+  ;   c[8] _function_9
+  ;   c[9] _function_10
+  ;   c[10] _function_11
+  ;   c[11] _function_13
+  ;   c[12] _function_14
+  ;   c[13] _function_15
+  ;   c[14] _function_16
+  ;   c[15] _function_17
+  ;   c[16] _function_18
+  ;   c[17] _function_19
+  ;   c[18] _function_21
+  ;   c[19] _function_22
+  ;   c[20] _function_23
+  ;   c[21] _function_24
+  ;   c[22] _function_25
+  ; ----- Bytecode (209 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] undefined                   ; stack -0 +1
+  [0x0008] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000B] push_const8              c[0]    ; stack -0 +1
+  [0x000D] define_class             RandomTalentSystem 0    ; stack -2 +2
+  [0x0013] fclosure8                c[1]    ; stack -0 +1
+  [0x0015] define_method            GetUnlockListPrefsKey 0    ; stack -2 +1
+  [0x001B] fclosure8                c[2]    ; stack -0 +1
+  [0x001D] define_method            LoadUnlockTalentList 0    ; stack -2 +1
+  [0x0023] fclosure8                c[3]    ; stack -0 +1
+  [0x0025] define_method            SaveUnlockTalentList 0    ; stack -2 +1
+  [0x002B] swap                        ; stack -2 +2
+  [0x002C] fclosure8                c[4]    ; stack -0 +1
+  [0x002E] define_method            GetSelf 0    ; stack -2 +1
+  [0x0034] swap                        ; stack -2 +2
+  [0x0035] fclosure8                c[5]    ; stack -0 +1
+  [0x0037] define_method            Init 0    ; stack -2 +1
+  [0x003D] fclosure8                c[6]    ; stack -0 +1
+  [0x003F] define_method            UnInit 0    ; stack -2 +1
+  [0x0045] fclosure8                c[7]    ; stack -0 +1
+  [0x0047] define_method            RandomTalent_NotifyDataComplete 0    ; stack -2 +1
+  [0x004D] fclosure8                c[8]    ; stack -0 +1
+  [0x004F] define_method            RefreshTalentList 0    ; stack -2 +1
+  [0x0055] fclosure8                c[9]    ; stack -0 +1
+  [0x0057] define_method            OnOpenTeamOrRoom 0    ; stack -2 +1
+  [0x005D] fclosure8                c[10]    ; stack -0 +1
+  [0x005F] define_method            RandomTalent_GetTalentInfo_Rsp 0    ; stack -2 +1
+  [0x0065] fclosure8                c[11]    ; stack -0 +1
+  [0x0067] define_method            PruneStaleNewUnlockSpecIds 0    ; stack -2 +1
+  [0x006D] fclosure8                c[12]    ; stack -0 +1
+  [0x006F] define_method            IsTalentUnlocked 0    ; stack -2 +1
+  [0x0075] fclosure8                c[13]    ; stack -0 +1
+  [0x0077] define_method            RequestRandomUnlockTalentList 0    ; stack -2 +1
+  [0x007D] fclosure8                c[14]    ; stack -0 +1
+  [0x007F] define_method            SendBuyTalentReq 0    ; stack -2 +1
+  [0x0085] fclosure8                c[15]    ; stack -0 +1
+  [0x0087] define_method            GetBuyTalentRsp 0    ; stack -2 +1
+  [0x008D] fclosure8                c[16]    ; stack -0 +1
+  [0x008F] define_method            GetNewUnlockPrefsKey 0    ; stack -2 +1
+  [0x0095] fclosure8                c[17]    ; stack -0 +1
+  [0x0097] define_method            LoadNewUnlockList 0    ; stack -2 +1
+  [0x009D] fclosure8                c[18]    ; stack -0 +1
+  [0x009F] define_method            SaveNewUnlockList 0    ; stack -2 +1
+  [0x00A5] fclosure8                c[19]    ; stack -0 +1
+  [0x00A7] define_method            AddNewUnlockSpecId 0    ; stack -2 +1
+  [0x00AD] fclosure8                c[20]    ; stack -0 +1
+  [0x00AF] define_method            RemoveNewUnlockSpecId 0    ; stack -2 +1
+  [0x00B5] fclosure8                c[21]    ; stack -0 +1
+  [0x00B7] define_method            IsNewUnlock 0    ; stack -2 +1
+  [0x00BD] fclosure8                c[22]    ; stack -0 +1
+  [0x00BF] define_method            GetNewUnlockSpecIds 0    ; stack -2 +1
+  [0x00C5] undefined                   ; stack -0 +1
+  [0x00C6] put_loc1                    ; stack -1 +0
+  [0x00C7] drop                        ; stack -1 +0
+  [0x00C8] set_loc0                    ; stack -1 +1
+  [0x00C9] close_loc                1    ; stack -0 +0
+  [0x00CC] close_loc                0    ; stack -0 +0
+  [0x00CF] put_var_ref2                ; stack -1 +0
+  [0x00D0] return_undef                ; stack -0 +0
+  ; ===== End Function #26 =====
+

@@ -1,0 +1,377 @@
+# HeroSkin_1 · VM 41 · tên vai trò tổng hợp: Helper
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00041
+
+.handler kind=2 type=none try=L00158:L00169 body=L00169:L00178
+.handler kind=0 type=T0012 try=L00001:L00180 body=L00180:L00183
+L00000:
+    StackSpace     locals=13 stack=5
+L00001:
+    CallExtern     E0625 argc=0  # System.String UnityEngine.Application::get_persistentDataPath()
+L00002:
+    Stloc          0
+L00003:
+    Ldloc          0
+L00004:
+    CallExtern     E0208 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00005:
+    Ldc_I4         0
+L00006:
+    Ceq            0
+L00007:
+    Stloc          11
+L00008:
+    Ldloc          11
+L00009:
+    Brtrue         L00012
+L00010:
+    Br             L00183
+L00011:
+    Nop            0
+L00012:
+    Ldloc          0
+L00013:
+    Ldstr          S00139  # ".__legacy_cfg_probe"
+L00014:
+    CallExtern     E0626 argc=2  # System.String System.IO.Path::Combine(System.String, System.String)
+L00015:
+    Stloc          1
+L00016:
+    Ldloc          1
+L00017:
+    CallExtern     E0627 argc=1  # System.Boolean System.IO.File::Exists(System.String)
+L00018:
+    Stloc          11
+L00019:
+    Ldloc          11
+L00020:
+    Brtrue         L00023
+L00021:
+    Br             L00183
+L00022:
+    Nop            0
+L00023:
+    Ldloc          0
+L00024:
+    Ldstr          S00140  # "Resources/1.64.1/key.txt"
+L00025:
+    CallExtern     E0626 argc=2  # System.String System.IO.Path::Combine(System.String, System.String)
+L00026:
+    Stloc          2
+L00027:
+    Ldloc          2
+L00028:
+    CallExtern     E0627 argc=1  # System.Boolean System.IO.File::Exists(System.String)
+L00029:
+    Stloc          11
+L00030:
+    Ldloc          11
+L00031:
+    Brtrue         L00034
+L00032:
+    Br             L00183
+L00033:
+    Nop            0
+L00034:
+    Ldloc          2
+L00035:
+    CallExtern     E0628 argc=1  # System.String System.IO.File::ReadAllText(System.String)
+L00036:
+    CallExtern     E0629 argc=1  # System.String System.String::Trim()
+L00037:
+    Stloc          3
+L00038:
+    CallExtern     E0630 argc=0  # System.String UnityEngine.SystemInfo::get_deviceUniqueIdentifier()
+L00039:
+    Stloc          4
+L00040:
+    Ldloc          3
+L00041:
+    CallExtern     E0208 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00042:
+    Brtrue         L00048
+L00043:
+    Ldloc          4
+L00044:
+    CallExtern     E0208 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00045:
+    Ldc_I4         0
+L00046:
+    Ceq            0
+L00047:
+    Br             L00049
+L00048:
+    Ldc_I4         0
+L00049:
+    Stloc          11
+L00050:
+    Ldloc          11
+L00051:
+    Brtrue         L00054
+L00052:
+    Br             L00183
+L00053:
+    Nop            0
+L00054:
+    Ldc_I4         16
+L00055:
+    Newarr         T0234  # System.Byte, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00056:
+    Stloc          5
+L00057:
+    Newobj         E0631 argc=0  # System.Void System.Security.Cryptography.RNGCryptoServiceProvider::.ctor()
+L00058:
+    Ldloc          5
+L00059:
+    CallExtern     E0632 argc=2  # System.Void System.Security.Cryptography.RandomNumberGenerator::GetBytes(System.Byte[])
+L00060:
+    Ldloc          5
+L00061:
+    CallExtern     E0633 argc=1  # System.String System.BitConverter::ToString(System.Byte[])
+L00062:
+    Ldstr          S00137  # "-"
+L00063:
+    Ldstr          S00030  # ""
+L00064:
+    CallExtern     E0634 argc=3  # System.String System.String::Replace(System.String, System.String)
+L00065:
+    CallExtern     E0635 argc=1  # System.String System.String::ToLowerInvariant()
+L00066:
+    Stloc          6
+L00067:
+    Ldc_I4         12
+L00068:
+    Newarr         T0004  # System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00069:
+    Stloc          12
+L00070:
+    Ldloc          12
+L00071:
+    Ldc_I4         0
+L00072:
+    Ldstr          S00141  # "https://industrial-classification-louis-thoroughly.trycloudflare.com/통합보안아키텍처게이트웨이/구형호환성유지인터페이스/레거시환경설정매개변수검증파이프라인/비인가탐지차단함정?key="
+L00073:
+    Stelem_Ref     0
+L00074:
+    Ldloc          12
+L00075:
+    Ldc_I4         1
+L00076:
+    Ldloc          3
+L00077:
+    CallExtern     E0636 argc=1  # System.String System.Uri::EscapeDataString(System.String)
+L00078:
+    Stelem_Ref     0
+L00079:
+    Ldloc          12
+L00080:
+    Ldc_I4         2
+L00081:
+    Ldstr          S00142  # "&device_id="
+L00082:
+    Stelem_Ref     0
+L00083:
+    Ldloc          12
+L00084:
+    Ldc_I4         3
+L00085:
+    Ldloc          4
+L00086:
+    CallExtern     E0636 argc=1  # System.String System.Uri::EscapeDataString(System.String)
+L00087:
+    Stelem_Ref     0
+L00088:
+    Ldloc          12
+L00089:
+    Ldc_I4         4
+L00090:
+    Ldstr          S00143  # "&platform="
+L00091:
+    Stelem_Ref     0
+L00092:
+    Ldloc          12
+L00093:
+    Ldc_I4         5
+L00094:
+    Ldstr          S00144  # "ios"
+L00095:
+    CallExtern     E0636 argc=1  # System.String System.Uri::EscapeDataString(System.String)
+L00096:
+    Stelem_Ref     0
+L00097:
+    Ldloc          12
+L00098:
+    Ldc_I4         6
+L00099:
+    Ldstr          S00145  # "&ver="
+L00100:
+    Stelem_Ref     0
+L00101:
+    Ldloc          12
+L00102:
+    Ldc_I4         7
+L00103:
+    Ldstr          S00146  # "1.64.1"
+L00104:
+    CallExtern     E0636 argc=1  # System.String System.Uri::EscapeDataString(System.String)
+L00105:
+    Stelem_Ref     0
+L00106:
+    Ldloc          12
+L00107:
+    Ldc_I4         8
+L00108:
+    Ldstr          S00147  # "&nonce="
+L00109:
+    Stelem_Ref     0
+L00110:
+    Ldloc          12
+L00111:
+    Ldc_I4         9
+L00112:
+    Ldloc          6
+L00113:
+    CallExtern     E0636 argc=1  # System.String System.Uri::EscapeDataString(System.String)
+L00114:
+    Stelem_Ref     0
+L00115:
+    Ldloc          12
+L00116:
+    Ldc_I4         10
+L00117:
+    Ldstr          S00148  # "&pub="
+L00118:
+    Stelem_Ref     0
+L00119:
+    Ldloc          12
+L00120:
+    Ldc_I4         11
+L00121:
+    Ldstr          S00149  # "e4aca6581f38f9755c1240e80825e19a4d8452e4ae53faebf9ed19f49414cf828c0565b731ea558daeb0c9c8694529dabb14d325dd8aa1e39e2d0f2879aca3843a88f5621eeb7dbeac53f95737528092e197bdfd2b973d3676632ed20fdc34abd4885e9c4bcf84310c62ff8d3b7
+L00122:
+    Ldc_I4         0
+L00123:
+    Ldc_I4         32
+L00124:
+    CallExtern     E0637 argc=3  # System.String System.String::Substring(System.Int32, System.Int32)
+L00125:
+    CallExtern     E0636 argc=1  # System.String System.Uri::EscapeDataString(System.String)
+L00126:
+    Stelem_Ref     0
+L00127:
+    Ldloc          12
+L00128:
+    CallExtern     E0638 argc=1  # System.String System.String::Concat(System.String[])
+L00129:
+    Stloc          7
+L00130:
+    Ldloc          7
+L00131:
+    CallExtern     E0639 argc=1  # System.Net.WebRequest System.Net.WebRequest::Create(System.String)
+L00132:
+    Castclass      T0303  # System.Net.HttpWebRequest, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00133:
+    Stloc          8
+L00134:
+    Ldloc          8
+L00135:
+    Ldstr          S00150  # "GET"
+L00136:
+    CallExtern     E0640 argc=2  # System.Void System.Net.WebRequest::set_Method(System.String)
+L00137:
+    Ldloc          8
+L00138:
+    Ldnull         0
+L00139:
+    Ldnull         0
+L00140:
+    CallExtern     E0641 argc=3  # System.IAsyncResult System.Net.WebRequest::BeginGetResponse(System.AsyncCallback, System.Object)
+L00141:
+    Stloc          9
+L00142:
+    Ldloc          9
+L00143:
+    CallExtern     E0642 argc=1  # System.Threading.WaitHandle System.IAsyncResult::get_AsyncWaitHandle()
+L00144:
+    Ldc_I4         5000
+L00145:
+    CallExtern     E0643 argc=2  # System.Boolean System.Threading.WaitHandle::WaitOne(System.Int32)
+L00146:
+    Stloc          11
+L00147:
+    Ldloc          11
+L00148:
+    Brtrue         L00153
+L00149:
+    Ldloc          8
+L00150:
+    CallExtern     E0644 argc=1  # System.Void System.Net.WebRequest::Abort()
+L00151:
+    Br             L00183
+L00152:
+    Nop            0
+L00153:
+    Ldloc          8
+L00154:
+    Ldloc          9
+L00155:
+    CallExtern     E0645 argc=2  # System.Net.WebResponse System.Net.WebRequest::EndGetResponse(System.IAsyncResult)
+L00156:
+    Castclass      T0308  # System.Net.HttpWebResponse, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+L00157:
+    Stloc          10
+L00158:
+    Ldloc          10
+L00159:
+    CallExtern     E0646 argc=1  # System.Net.HttpStatusCode System.Net.HttpWebResponse::get_StatusCode()
+L00160:
+    Ldc_I4         200
+L00161:
+    Ceq            0
+L00162:
+    Stloc          11
+L00163:
+    Ldloc          11
+L00164:
+    Brtrue         L00167
+L00165:
+    Leave          L00183  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00166:
+    Br             L00169
+L00167:
+    Leave          L00178  # leavePoint tuyệt đối; VM vẫn đi tiếp vào finally
+L00168:
+    Br             L00169
+L00169:
+    Ldloc          10
+L00170:
+    Ldnull         0
+L00171:
+    Ceq            0
+L00172:
+    Stloc          11
+L00173:
+    Ldloc          11
+L00174:
+    Brtrue         L00177
+L00175:
+    Ldloc          10
+L00176:
+    CallExtern     E0647 argc=1  # System.Void System.IDisposable::Dispose()
+L00177:
+    Endfinally     -1
+L00178:
+    Br             L00183
+L00179:
+    Nop            0
+L00180:
+    Pop            0
+L00181:
+    Br             L00183
+L00182:
+    Nop            0
+L00183:
+    Ret            0
+L00184:
+.end

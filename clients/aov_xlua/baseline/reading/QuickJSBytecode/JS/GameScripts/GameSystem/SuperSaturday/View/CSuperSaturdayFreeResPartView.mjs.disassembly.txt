@@ -1,0 +1,1434 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/SuperSaturday/View/CSuperSaturdayFreeResPartView.mjs.qjbc
+; Size: 6068 bytes (6068 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "../../../../Plugins/BqLog.mjs"
+; Exports:
+;   export enTabType;
+;   export enSubTabType_Hero;
+;   export enSubTabType_Skin;
+;   export CSuperSaturdayFreeResTabData;
+;   export CSuperSaturdaySkinHeroData;
+;   export CSuperSaturdayFreeResPartViewData;
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=52  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=5  pc2line_len=4
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] enTabType            scope=0 next=0 kind=0 
+  ; ----- Bytecode (52 bytes) -----
+  [0x0000] get_arg0                    ; stack -0 +1
+  [0x0001] get_arg0                    ; stack -0 +1
+  [0x0002] push_atom_value          Hero    ; stack -0 +1
+  [0x0007] to_propkey2                 ; stack -2 +2
+  [0x0008] push_0                      ; stack -0 +1
+  [0x0009] insert3                     ; stack -3 +4
+  [0x000A] put_array_el                ; stack -3 +0
+  [0x000B] push_atom_value          Hero    ; stack -0 +1
+  [0x0010] put_array_el                ; stack -3 +0
+  [0x0011] get_arg0                    ; stack -0 +1
+  [0x0012] get_arg0                    ; stack -0 +1
+  [0x0013] push_atom_value          Skin    ; stack -0 +1
+  [0x0018] to_propkey2                 ; stack -2 +2
+  [0x0019] push_1                      ; stack -0 +1
+  [0x001A] insert3                     ; stack -3 +4
+  [0x001B] put_array_el                ; stack -3 +0
+  [0x001C] push_atom_value          Skin    ; stack -0 +1
+  [0x0021] put_array_el                ; stack -3 +0
+  [0x0022] get_arg0                    ; stack -0 +1
+  [0x0023] get_arg0                    ; stack -0 +1
+  [0x0024] push_atom_value          Symbol    ; stack -0 +1
+  [0x0029] to_propkey2                 ; stack -2 +2
+  [0x002A] push_2                      ; stack -0 +1
+  [0x002B] insert3                     ; stack -3 +4
+  [0x002C] put_array_el                ; stack -3 +0
+  [0x002D] push_atom_value          Symbol    ; stack -0 +1
+  [0x0032] put_array_el                ; stack -3 +0
+  [0x0033] return_undef                ; stack -0 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=120  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=11  pc2line_len=8
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] enSubTabType_Hero    scope=0 next=0 kind=0 
+  ; ----- Bytecode (120 bytes) -----
+  [0x0000] get_arg0                    ; stack -0 +1
+  [0x0001] get_arg0                    ; stack -0 +1
+  [0x0002] push_atom_value          All    ; stack -0 +1
+  [0x0007] to_propkey2                 ; stack -2 +2
+  [0x0008] push_0                      ; stack -0 +1
+  [0x0009] insert3                     ; stack -3 +4
+  [0x000A] put_array_el                ; stack -3 +0
+  [0x000B] push_atom_value          All    ; stack -0 +1
+  [0x0010] put_array_el                ; stack -3 +0
+  [0x0011] get_arg0                    ; stack -0 +1
+  [0x0012] get_arg0                    ; stack -0 +1
+  [0x0013] push_atom_value          Tank    ; stack -0 +1
+  [0x0018] to_propkey2                 ; stack -2 +2
+  [0x0019] push_1                      ; stack -0 +1
+  [0x001A] insert3                     ; stack -3 +4
+  [0x001B] put_array_el                ; stack -3 +0
+  [0x001C] push_atom_value          Tank    ; stack -0 +1
+  [0x0021] put_array_el                ; stack -3 +0
+  [0x0022] get_arg0                    ; stack -0 +1
+  [0x0023] get_arg0                    ; stack -0 +1
+  [0x0024] push_atom_value          Soldier    ; stack -0 +1
+  [0x0029] to_propkey2                 ; stack -2 +2
+  [0x002A] push_2                      ; stack -0 +1
+  [0x002B] insert3                     ; stack -3 +4
+  [0x002C] put_array_el                ; stack -3 +0
+  [0x002D] push_atom_value          Soldier    ; stack -0 +1
+  [0x0032] put_array_el                ; stack -3 +0
+  [0x0033] get_arg0                    ; stack -0 +1
+  [0x0034] get_arg0                    ; stack -0 +1
+  [0x0035] push_atom_value          Assassin    ; stack -0 +1
+  [0x003A] to_propkey2                 ; stack -2 +2
+  [0x003B] push_3                      ; stack -0 +1
+  [0x003C] insert3                     ; stack -3 +4
+  [0x003D] put_array_el                ; stack -3 +0
+  [0x003E] push_atom_value          Assassin    ; stack -0 +1
+  [0x0043] put_array_el                ; stack -3 +0
+  [0x0044] get_arg0                    ; stack -0 +1
+  [0x0045] get_arg0                    ; stack -0 +1
+  [0x0046] push_atom_value          Mage    ; stack -0 +1
+  [0x004B] to_propkey2                 ; stack -2 +2
+  [0x004C] push_4                      ; stack -0 +1
+  [0x004D] insert3                     ; stack -3 +4
+  [0x004E] put_array_el                ; stack -3 +0
+  [0x004F] push_atom_value          Mage    ; stack -0 +1
+  [0x0054] put_array_el                ; stack -3 +0
+  [0x0055] get_arg0                    ; stack -0 +1
+  [0x0056] get_arg0                    ; stack -0 +1
+  [0x0057] push_atom_value          Archer    ; stack -0 +1
+  [0x005C] to_propkey2                 ; stack -2 +2
+  [0x005D] push_5                      ; stack -0 +1
+  [0x005E] insert3                     ; stack -3 +4
+  [0x005F] put_array_el                ; stack -3 +0
+  [0x0060] push_atom_value          Archer    ; stack -0 +1
+  [0x0065] put_array_el                ; stack -3 +0
+  [0x0066] get_arg0                    ; stack -0 +1
+  [0x0067] get_arg0                    ; stack -0 +1
+  [0x0068] push_atom_value          Aid    ; stack -0 +1
+  [0x006D] to_propkey2                 ; stack -2 +2
+  [0x006E] push_6                      ; stack -0 +1
+  [0x006F] insert3                     ; stack -3 +4
+  [0x0070] put_array_el                ; stack -3 +0
+  [0x0071] push_atom_value          Aid    ; stack -0 +1
+  [0x0076] put_array_el                ; stack -3 +0
+  [0x0077] return_undef                ; stack -0 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=1  vars=0  defined_args=1  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=180  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=1  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=24  pc2line_len=11
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] enSubTabType_Skin    scope=0 next=0 kind=0 
+  ; ----- Bytecode (180 bytes) -----
+  [0x0000] get_arg0                    ; stack -0 +1
+  [0x0001] get_arg0                    ; stack -0 +1
+  [0x0002] push_atom_value          All    ; stack -0 +1
+  [0x0007] to_propkey2                 ; stack -2 +2
+  [0x0008] push_0                      ; stack -0 +1
+  [0x0009] insert3                     ; stack -3 +4
+  [0x000A] put_array_el                ; stack -3 +0
+  [0x000B] push_atom_value          All    ; stack -0 +1
+  [0x0010] put_array_el                ; stack -3 +0
+  [0x0011] get_arg0                    ; stack -0 +1
+  [0x0012] get_arg0                    ; stack -0 +1
+  [0x0013] push_atom_value          R5    ; stack -0 +1
+  [0x0018] to_propkey2                 ; stack -2 +2
+  [0x0019] push_i8                  10    ; stack -0 +1
+  [0x001B] insert3                     ; stack -3 +4
+  [0x001C] put_array_el                ; stack -3 +0
+  [0x001D] push_atom_value          R5    ; stack -0 +1
+  [0x0022] put_array_el                ; stack -3 +0
+  [0x0023] get_arg0                    ; stack -0 +1
+  [0x0024] get_arg0                    ; stack -0 +1
+  [0x0025] push_atom_value          R4    ; stack -0 +1
+  [0x002A] to_propkey2                 ; stack -2 +2
+  [0x002B] push_i8                  15    ; stack -0 +1
+  [0x002D] insert3                     ; stack -3 +4
+  [0x002E] put_array_el                ; stack -3 +0
+  [0x002F] push_atom_value          R4    ; stack -0 +1
+  [0x0034] put_array_el                ; stack -3 +0
+  [0x0035] get_arg0                    ; stack -0 +1
+  [0x0036] get_arg0                    ; stack -0 +1
+  [0x0037] push_atom_value          R3    ; stack -0 +1
+  [0x003C] to_propkey2                 ; stack -2 +2
+  [0x003D] push_i8                  20    ; stack -0 +1
+  [0x003F] insert3                     ; stack -3 +4
+  [0x0040] put_array_el                ; stack -3 +0
+  [0x0041] push_atom_value          R3    ; stack -0 +1
+  [0x0046] put_array_el                ; stack -3 +0
+  [0x0047] get_arg0                    ; stack -0 +1
+  [0x0048] get_arg0                    ; stack -0 +1
+  [0x0049] push_atom_value          R2    ; stack -0 +1
+  [0x004E] to_propkey2                 ; stack -2 +2
+  [0x004F] push_i8                  25    ; stack -0 +1
+  [0x0051] insert3                     ; stack -3 +4
+  [0x0052] put_array_el                ; stack -3 +0
+  [0x0053] push_atom_value          R2    ; stack -0 +1
+  [0x0058] put_array_el                ; stack -3 +0
+  [0x0059] get_arg0                    ; stack -0 +1
+  [0x005A] get_arg0                    ; stack -0 +1
+  [0x005B] push_atom_value          R1    ; stack -0 +1
+  [0x0060] to_propkey2                 ; stack -2 +2
+  [0x0061] push_i8                  30    ; stack -0 +1
+  [0x0063] insert3                     ; stack -3 +4
+  [0x0064] put_array_el                ; stack -3 +0
+  [0x0065] push_atom_value          R1    ; stack -0 +1
+  [0x006A] put_array_el                ; stack -3 +0
+  [0x006B] get_arg0                    ; stack -0 +1
+  [0x006C] get_arg0                    ; stack -0 +1
+  [0x006D] push_atom_value          Sp    ; stack -0 +1
+  [0x0072] to_propkey2                 ; stack -2 +2
+  [0x0073] push_i8                  35    ; stack -0 +1
+  [0x0075] insert3                     ; stack -3 +4
+  [0x0076] put_array_el                ; stack -3 +0
+  [0x0077] push_atom_value          Sp    ; stack -0 +1
+  [0x007C] put_array_el                ; stack -3 +0
+  [0x007D] get_arg0                    ; stack -0 +1
+  [0x007E] get_arg0                    ; stack -0 +1
+  [0x007F] push_atom_value          S    ; stack -0 +1
+  [0x0084] to_propkey2                 ; stack -2 +2
+  [0x0085] push_i8                  40    ; stack -0 +1
+  [0x0087] insert3                     ; stack -3 +4
+  [0x0088] put_array_el                ; stack -3 +0
+  [0x0089] push_atom_value          S    ; stack -0 +1
+  [0x008E] put_array_el                ; stack -3 +0
+  [0x008F] get_arg0                    ; stack -0 +1
+  [0x0090] get_arg0                    ; stack -0 +1
+  [0x0091] push_atom_value          A    ; stack -0 +1
+  [0x0096] to_propkey2                 ; stack -2 +2
+  [0x0097] push_i8                  50    ; stack -0 +1
+  [0x0099] insert3                     ; stack -3 +4
+  [0x009A] put_array_el                ; stack -3 +0
+  [0x009B] push_atom_value          A    ; stack -0 +1
+  [0x00A0] put_array_el                ; stack -3 +0
+  [0x00A1] get_arg0                    ; stack -0 +1
+  [0x00A2] get_arg0                    ; stack -0 +1
+  [0x00A3] push_atom_value          B    ; stack -0 +1
+  [0x00A8] to_propkey2                 ; stack -2 +2
+  [0x00A9] push_i8                  60    ; stack -0 +1
+  [0x00AB] insert3                     ; stack -3 +4
+  [0x00AC] put_array_el                ; stack -3 +0
+  [0x00AD] push_atom_value          B    ; stack -0 +1
+  [0x00B2] put_array_el                ; stack -3 +0
+  [0x00B3] return_undef                ; stack -0 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=5  vars=6  defined_args=2  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=151  locals=11
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=37  pc2line_len=13
+  ; ----- Locals / Args (11) -----
+  ;   [ 0] type                 scope=0 next=0 kind=0 
+  ;   [ 1] name                 scope=0 next=0 kind=0 
+  ;   [ 2] showMask             scope=0 next=0 kind=0 
+  ;   [ 3] showBustImage        scope=0 next=0 kind=0 
+  ;   [ 4] showIcon             scope=0 next=0 kind=0 
+  ;   [ 5] type                 scope=1 next=-2 kind=0 lexical 
+  ;   [ 6] name                 scope=1 next=0 kind=0 lexical 
+  ;   [ 7] showMask             scope=1 next=1 kind=0 lexical 
+  ;   [ 8] showBustImage        scope=1 next=2 kind=0 lexical 
+  ;   [ 9] showIcon             scope=1 next=3 kind=0 lexical 
+  ;   [10] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (151 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 5    ; stack -1 +0
+  [0x0003] check_ctor                  ; stack -0 +0
+  [0x0004] get_var_ref_check        0    ; stack -0 +1
+  [0x0007] dup                         ; stack -1 +2
+  [0x0008] if_false8                -> 0x0010    ; stack -1 +0
+  [0x000A] get_loc8                 5    ; stack -0 +1
+  [0x000C] swap                        ; stack -2 +2
+  [0x000D] call_method              nargs=0    ; stack -2 +1
+  [0x0010] drop                        ; stack -1 +0
+  [0x0011] set_loc_uninitialized    4    ; stack -0 +0
+  [0x0014] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0017] set_loc_uninitialized    2    ; stack -0 +0
+  [0x001A] set_loc_uninitialized    1    ; stack -0 +0
+  [0x001D] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0020] get_arg0                    ; stack -0 +1
+  [0x0021] put_loc0                    ; stack -1 +0
+  [0x0022] get_arg1                    ; stack -0 +1
+  [0x0023] put_loc1                    ; stack -1 +0
+  [0x0024] get_arg2                    ; stack -0 +1
+  [0x0025] dup                         ; stack -1 +2
+  [0x0026] is_undefined                ; stack -1 +1
+  [0x0027] if_false8                -> 0x002C    ; stack -1 +0
+  [0x0029] drop                        ; stack -1 +0
+  [0x002A] push_false                  ; stack -0 +1
+  [0x002B] set_arg2                    ; stack -1 +1
+  [0x002C] put_loc2                    ; stack -1 +0
+  [0x002D] get_arg3                    ; stack -0 +1
+  [0x002E] dup                         ; stack -1 +2
+  [0x002F] is_undefined                ; stack -1 +1
+  [0x0030] if_false8                -> 0x0035    ; stack -1 +0
+  [0x0032] drop                        ; stack -1 +0
+  [0x0033] push_false                  ; stack -0 +1
+  [0x0034] set_arg3                    ; stack -1 +1
+  [0x0035] put_loc3                    ; stack -1 +0
+  [0x0036] get_arg                  4    ; stack -0 +1
+  [0x0039] dup                         ; stack -1 +2
+  [0x003A] is_undefined                ; stack -1 +1
+  [0x003B] if_false8                -> 0x0042    ; stack -1 +0
+  [0x003D] drop                        ; stack -1 +0
+  [0x003E] push_false                  ; stack -0 +1
+  [0x003F] set_arg                  4    ; stack -1 +1
+  [0x0042] put_loc8                 4    ; stack -1 +0
+  [0x0044] get_loc8                 5    ; stack -0 +1
+  [0x0046] push_empty_string           ; stack -0 +1
+  [0x0047] put_field                m_name    ; stack -2 +0
+  [0x004C] get_loc8                 5    ; stack -0 +1
+  [0x004E] push_0                      ; stack -0 +1
+  [0x004F] put_field                m_type    ; stack -2 +0
+  [0x0054] get_loc8                 5    ; stack -0 +1
+  [0x0056] push_false                  ; stack -0 +1
+  [0x0057] put_field                m_showMask    ; stack -2 +0
+  [0x005C] get_loc8                 5    ; stack -0 +1
+  [0x005E] push_false                  ; stack -0 +1
+  [0x005F] put_field                m_showBustImage    ; stack -2 +0
+  [0x0064] get_loc8                 5    ; stack -0 +1
+  [0x0066] push_false                  ; stack -0 +1
+  [0x0067] put_field                m_showIcon    ; stack -2 +0
+  [0x006C] get_loc8                 5    ; stack -0 +1
+  [0x006E] get_arg0                    ; stack -0 +1
+  [0x006F] put_field                m_type    ; stack -2 +0
+  [0x0074] get_loc8                 5    ; stack -0 +1
+  [0x0076] get_arg1                    ; stack -0 +1
+  [0x0077] put_field                m_name    ; stack -2 +0
+  [0x007C] get_loc8                 5    ; stack -0 +1
+  [0x007E] get_arg2                    ; stack -0 +1
+  [0x007F] put_field                m_showMask    ; stack -2 +0
+  [0x0084] get_loc8                 5    ; stack -0 +1
+  [0x0086] get_arg3                    ; stack -0 +1
+  [0x0087] put_field                m_showBustImage    ; stack -2 +0
+  [0x008C] get_loc8                 5    ; stack -0 +1
+  [0x008E] get_arg                  4    ; stack -0 +1
+  [0x0091] put_field                m_showIcon    ; stack -2 +0
+  [0x0096] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=7  vars=1  defined_args=7  stack_size=2
+  ;   closure_vars=1  cpool=0  bytecode_len=120  locals=8
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=51  pc2line_len=15
+  ; ----- Locals / Args (8) -----
+  ;   [ 0] skinID               scope=0 next=0 kind=0 
+  ;   [ 1] heroId               scope=0 next=0 kind=0 
+  ;   [ 2] skinName             scope=0 next=0 kind=0 
+  ;   [ 3] heroName             scope=0 next=0 kind=0 
+  ;   [ 4] skinLevel            scope=0 next=0 kind=0 
+  ;   [ 5] heroType             scope=0 next=0 kind=0 
+  ;   [ 6] skinPrivilegeType    scope=0 next=0 kind=0 
+  ;   [ 7] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=3 kind=0 local const
+  ; ----- Bytecode (120 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] push_0                      ; stack -0 +1
+  [0x0011] put_field                skinID    ; stack -2 +0
+  [0x0016] get_loc0                    ; stack -0 +1
+  [0x0017] push_0                      ; stack -0 +1
+  [0x0018] put_field                heroID    ; stack -2 +0
+  [0x001D] get_loc0                    ; stack -0 +1
+  [0x001E] push_empty_string           ; stack -0 +1
+  [0x001F] put_field                skinName    ; stack -2 +0
+  [0x0024] get_loc0                    ; stack -0 +1
+  [0x0025] push_empty_string           ; stack -0 +1
+  [0x0026] put_field                heroName    ; stack -2 +0
+  [0x002B] get_loc0                    ; stack -0 +1
+  [0x002C] push_0                      ; stack -0 +1
+  [0x002D] put_field                skinLevel    ; stack -2 +0
+  [0x0032] get_loc0                    ; stack -0 +1
+  [0x0033] push_0                      ; stack -0 +1
+  [0x0034] put_field                heroJob    ; stack -2 +0
+  [0x0039] get_loc0                    ; stack -0 +1
+  [0x003A] push_0                      ; stack -0 +1
+  [0x003B] put_field                skinPrivilegeType    ; stack -2 +0
+  [0x0040] get_loc0                    ; stack -0 +1
+  [0x0041] get_arg0                    ; stack -0 +1
+  [0x0042] put_field                skinID    ; stack -2 +0
+  [0x0047] get_loc0                    ; stack -0 +1
+  [0x0048] get_arg1                    ; stack -0 +1
+  [0x0049] put_field                heroID    ; stack -2 +0
+  [0x004E] get_loc0                    ; stack -0 +1
+  [0x004F] get_arg2                    ; stack -0 +1
+  [0x0050] put_field                skinName    ; stack -2 +0
+  [0x0055] get_loc0                    ; stack -0 +1
+  [0x0056] get_arg3                    ; stack -0 +1
+  [0x0057] put_field                heroName    ; stack -2 +0
+  [0x005C] get_loc0                    ; stack -0 +1
+  [0x005D] get_arg                  4    ; stack -0 +1
+  [0x0060] put_field                skinLevel    ; stack -2 +0
+  [0x0065] get_loc0                    ; stack -0 +1
+  [0x0066] get_arg                  5    ; stack -0 +1
+  [0x0069] put_field                heroJob    ; stack -2 +0
+  [0x006E] get_loc0                    ; stack -0 +1
+  [0x006F] get_arg                  6    ; stack -0 +1
+  [0x0072] put_field                skinPrivilegeType    ; stack -2 +0
+  [0x0077] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=3
+  ;   closure_vars=1  cpool=0  bytecode_len=103  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=69  pc2line_len=10
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=5 kind=0 local const
+  ; ----- Bytecode (103 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] check_ctor                  ; stack -0 +0
+  [0x0003] get_var_ref_check        0    ; stack -0 +1
+  [0x0006] dup                         ; stack -1 +2
+  [0x0007] if_false8                -> 0x000E    ; stack -1 +0
+  [0x0009] get_loc0                    ; stack -0 +1
+  [0x000A] swap                        ; stack -2 +2
+  [0x000B] call_method              nargs=0    ; stack -2 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] get_loc0                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] put_field                m_tabs    ; stack -2 +0
+  [0x0018] get_loc0                    ; stack -0 +1
+  [0x0019] array_from               nargs=0    ; stack -0 +1
+  [0x001C] put_field                m_subTabs    ; stack -2 +0
+  [0x0021] get_loc0                    ; stack -0 +1
+  [0x0022] array_from               nargs=0    ; stack -0 +1
+  [0x0025] put_field                m_skinDataShowList    ; stack -2 +0
+  [0x002A] get_loc0                    ; stack -0 +1
+  [0x002B] array_from               nargs=0    ; stack -0 +1
+  [0x002E] put_field                m_heroDataShowList    ; stack -2 +0
+  [0x0033] get_loc0                    ; stack -0 +1
+  [0x0034] get_var                  Map    ; stack -0 +1
+  [0x0039] dup                         ; stack -1 +2
+  [0x003A] call_constructor         nargs=0    ; stack -2 +1
+  [0x003D] put_field                m_skinDataCacheMap    ; stack -2 +0
+  [0x0042] get_loc0                    ; stack -0 +1
+  [0x0043] get_var                  Map    ; stack -0 +1
+  [0x0048] dup                         ; stack -1 +2
+  [0x0049] call_constructor         nargs=0    ; stack -2 +1
+  [0x004C] put_field                m_heroDataCacheMap    ; stack -2 +0
+  [0x0051] get_loc0                    ; stack -0 +1
+  [0x0052] push_0                      ; stack -0 +1
+  [0x0053] put_field                m_curSubTabVal    ; stack -2 +0
+  [0x0058] get_loc0                    ; stack -0 +1
+  [0x0059] push_false                  ; stack -0 +1
+  [0x005A] put_field                m_showSubTab    ; stack -2 +0
+  [0x005F] get_loc0                    ; stack -0 +1
+  [0x0060] push_false                  ; stack -0 +1
+  [0x0061] put_field                m_isInOpenDuration    ; stack -2 +0
+  [0x0066] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=175  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=82  pc2line_len=10
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 1] new.target           scope=0 next=0 kind=0 
+  ;   [ 2] arguments            scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=7 kind=0 local const
+  ; ----- Bytecode (175 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc2                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc2                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       3    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            3    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            3    ; stack -0 +1
+  [0x0030] get_var                  N    ; stack -0 +1
+  [0x0035] get_field                UI_BINDING    ; stack -1 +1
+  [0x003A] put_field                listTab    ; stack -2 +0
+  [0x003F] get_loc_check            3    ; stack -0 +1
+  [0x0042] get_var                  N    ; stack -0 +1
+  [0x0047] get_field                UI_BINDING    ; stack -1 +1
+  [0x004C] put_field                listHeroSkin    ; stack -2 +0
+  [0x0051] get_loc_check            3    ; stack -0 +1
+  [0x0054] get_var                  N    ; stack -0 +1
+  [0x0059] get_field                UI_BINDING    ; stack -1 +1
+  [0x005E] put_field                symbolBg    ; stack -2 +0
+  [0x0063] get_loc_check            3    ; stack -0 +1
+  [0x0066] get_var                  N    ; stack -0 +1
+  [0x006B] get_field                UI_BINDING    ; stack -1 +1
+  [0x0070] put_field                buttonRankRight    ; stack -2 +0
+  [0x0075] get_loc_check            3    ; stack -0 +1
+  [0x0078] get_var                  N    ; stack -0 +1
+  [0x007D] get_field                UI_BINDING    ; stack -1 +1
+  [0x0082] put_field                buttonRankCenter    ; stack -2 +0
+  [0x0087] get_loc_check            3    ; stack -0 +1
+  [0x008A] get_var                  N    ; stack -0 +1
+  [0x008F] get_field                UI_BINDING    ; stack -1 +1
+  [0x0094] put_field                listSubTab    ; stack -2 +0
+  [0x0099] get_loc_check            3    ; stack -0 +1
+  [0x009C] get_var                  N    ; stack -0 +1
+  [0x00A1] get_field                UI_BINDING    ; stack -1 +1
+  [0x00A6] put_field                resBlank    ; stack -2 +0
+  [0x00AB] get_loc_check            3    ; stack -0 +1
+  [0x00AE] return                      ; stack -1 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=7
+  ;   closure_vars=2  cpool=0  bytecode_len=251  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=94  pc2line_len=15
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ;   [ 1] enTabType            var_idx=2 kind=0 
+  ; ----- Bytecode (251 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field                SGameLog    ; stack -1 +1
+  [0x000A] get_field2               info    ; stack -1 +2
+  [0x000F] push_atom_value          [SpuerSaturday][CSuperSaturdayFreeResPartView].RefreshUI    ; stack -0 +1
+  [0x0014] call_method              nargs=1    ; stack -2 +1
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] get_var_ref_check        0    ; stack -0 +1
+  [0x001B] get_field                SGameLog    ; stack -1 +1
+  [0x0020] get_field2               info    ; stack -1 +2
+  [0x0025] push_atom_value          [SpuerSaturday][CSuperSaturdayFreeResPartView].RefreshUI curTab:    ; stack -0 +1
+  [0x002A] get_field2               concat    ; stack -1 +2
+  [0x002F] get_loc0                    ; stack -0 +1
+  [0x0030] get_field                m_data    ; stack -1 +1
+  [0x0035] get_field                m_curTab    ; stack -1 +1
+  [0x003A] push_atom_value           curSubTab:    ; stack -0 +1
+  [0x003F] get_loc0                    ; stack -0 +1
+  [0x0040] get_field                m_data    ; stack -1 +1
+  [0x0045] get_field                m_curSubTabVal    ; stack -1 +1
+  [0x004A] call_method              nargs=3    ; stack -2 +1
+  [0x004D] call_method              nargs=1    ; stack -2 +1
+  [0x0050] drop                        ; stack -1 +0
+  [0x0051] get_loc0                    ; stack -0 +1
+  [0x0052] get_field2               RefreshTab    ; stack -1 +2
+  [0x0057] call_method              nargs=0    ; stack -2 +1
+  [0x005A] drop                        ; stack -1 +0
+  [0x005B] get_loc0                    ; stack -0 +1
+  [0x005C] get_field2               RefreshSubTab    ; stack -1 +2
+  [0x0061] call_method              nargs=0    ; stack -2 +1
+  [0x0064] drop                        ; stack -1 +0
+  [0x0065] get_var                  N    ; stack -0 +1
+  [0x006A] get_field                CUICommonSystem    ; stack -1 +1
+  [0x006F] get_field2               SetObjActive    ; stack -1 +2
+  [0x0074] get_loc0                    ; stack -0 +1
+  [0x0075] get_field                resBlank    ; stack -1 +1
+  [0x007A] push_false                  ; stack -0 +1
+  [0x007B] call_method              nargs=2    ; stack -2 +1
+  [0x007E] drop                        ; stack -1 +0
+  [0x007F] get_loc0                    ; stack -0 +1
+  [0x0080] get_field                m_data    ; stack -1 +1
+  [0x0085] get_field                m_curTab    ; stack -1 +1
+  [0x008A] get_var_ref1                ; stack -0 +1
+  [0x008B] get_field                Skin    ; stack -1 +1
+  [0x0090] strict_eq                   ; stack -2 +1
+  [0x0091] if_false8                -> 0x009F    ; stack -1 +0
+  [0x0093] get_loc0                    ; stack -0 +1
+  [0x0094] get_field2               RefreshSkinList    ; stack -1 +2
+  [0x0099] call_method              nargs=0    ; stack -2 +1
+  [0x009C] drop                        ; stack -1 +0
+  [0x009D] goto8                    -> 0x00BD    ; stack -0 +0
+  [0x009F] get_loc0                    ; stack -0 +1
+  [0x00A0] get_field                m_data    ; stack -1 +1
+  [0x00A5] get_field                m_curTab    ; stack -1 +1
+  [0x00AA] get_var_ref1                ; stack -0 +1
+  [0x00AB] get_field                Hero    ; stack -1 +1
+  [0x00B0] strict_eq                   ; stack -2 +1
+  [0x00B1] if_false8                -> 0x00BD    ; stack -1 +0
+  [0x00B3] get_loc0                    ; stack -0 +1
+  [0x00B4] get_field2               RefreshHeroList    ; stack -1 +2
+  [0x00B9] call_method              nargs=0    ; stack -2 +1
+  [0x00BC] drop                        ; stack -1 +0
+  [0x00BD] get_var                  N    ; stack -0 +1
+  [0x00C2] get_field                CUICommonSystem    ; stack -1 +1
+  [0x00C7] get_field2               SetObjActive    ; stack -1 +2
+  [0x00CC] get_loc0                    ; stack -0 +1
+  [0x00CD] get_field                buttonRankCenter    ; stack -1 +1
+  [0x00D2] push_false                  ; stack -0 +1
+  [0x00D3] call_method              nargs=2    ; stack -2 +1
+  [0x00D6] drop                        ; stack -1 +0
+  [0x00D7] get_var                  N    ; stack -0 +1
+  [0x00DC] get_field                CUICommonSystem    ; stack -1 +1
+  [0x00E1] get_field2               SetObjActive    ; stack -1 +2
+  [0x00E6] get_loc0                    ; stack -0 +1
+  [0x00E7] get_field                buttonRankRight    ; stack -1 +1
+  [0x00EC] get_loc0                    ; stack -0 +1
+  [0x00ED] get_field                m_data    ; stack -1 +1
+  [0x00F2] get_field                m_isInOpenDuration    ; stack -1 +1
+  [0x00F7] call_method              nargs=2    ; stack -2 +1
+  [0x00FA] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=169  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=109  pc2line_len=10
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] tabsCount            scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] i                    scope=2 next=0 kind=0 lexical 
+  ;   [ 2] element              scope=3 next=1 kind=0 const lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (169 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc3                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc3                    ; stack -0 +1
+  [0x0006] get_field                m_data    ; stack -1 +1
+  [0x000B] get_field                m_tabs    ; stack -1 +1
+  [0x0010] get_length                  ; stack -1 +1
+  [0x0011] put_loc0                    ; stack -1 +0
+  [0x0012] get_loc3                    ; stack -0 +1
+  [0x0013] get_field                listTab    ; stack -1 +1
+  [0x0018] get_field2               SetElementAmount    ; stack -1 +2
+  [0x001D] get_loc_check            0    ; stack -0 +1
+  [0x0020] call_method              nargs=1    ; stack -2 +1
+  [0x0023] drop                        ; stack -1 +0
+  [0x0024] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0027] push_0                      ; stack -0 +1
+  [0x0028] put_loc1                    ; stack -1 +0
+  [0x0029] get_loc_check            1    ; stack -0 +1
+  [0x002C] get_loc_check            0    ; stack -0 +1
+  [0x002F] lt                          ; stack -2 +1
+  [0x0030] if_false8                -> 0x00A8    ; stack -1 +0
+  [0x0032] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0035] get_loc3                    ; stack -0 +1
+  [0x0036] get_field                listTab    ; stack -1 +1
+  [0x003B] get_field2               GetElemenet    ; stack -1 +2
+  [0x0040] get_loc_check            1    ; stack -0 +1
+  [0x0043] call_method              nargs=1    ; stack -2 +1
+  [0x0046] put_loc2                    ; stack -1 +0
+  [0x0047] get_loc_check            2    ; stack -0 +1
+  [0x004A] if_false8                -> 0x009E    ; stack -1 +0
+  [0x004C] get_loc_check            2    ; stack -0 +1
+  [0x004F] get_field                transform    ; stack -1 +1
+  [0x0054] get_field2               Find    ; stack -1 +2
+  [0x0059] push_atom_value          Title    ; stack -0 +1
+  [0x005E] call_method              nargs=1    ; stack -2 +1
+  [0x0061] get_field2               GetComponent    ; stack -1 +2
+  [0x0066] get_var                  puerts    ; stack -0 +1
+  [0x006B] get_field2               $typeof    ; stack -1 +2
+  [0x0070] get_var                  U    ; stack -0 +1
+  [0x0075] get_field                UI    ; stack -1 +1
+  [0x007A] get_field                Text    ; stack -1 +1
+  [0x007F] call_method              nargs=1    ; stack -2 +1
+  [0x0082] call_method              nargs=1    ; stack -2 +1
+  [0x0085] get_loc3                    ; stack -0 +1
+  [0x0086] get_field                m_data    ; stack -1 +1
+  [0x008B] get_field                m_tabs    ; stack -1 +1
+  [0x0090] get_loc_check            1    ; stack -0 +1
+  [0x0093] get_array_el                ; stack -2 +1
+  [0x0094] get_field                m_name    ; stack -1 +1
+  [0x0099] put_field                text    ; stack -2 +0
+  [0x009E] get_loc_check            1    ; stack -0 +1
+  [0x00A1] post_inc                    ; stack -1 +2
+  [0x00A2] put_loc_check            1    ; stack -1 +0
+  [0x00A5] drop                        ; stack -1 +0
+  [0x00A6] goto8                    -> 0x0029    ; stack -0 +0
+  [0x00A8] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=0  cpool=0  bytecode_len=204  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=120  pc2line_len=11
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] tabsCount            scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] i                    scope=2 next=0 kind=0 lexical 
+  ;   [ 2] element              scope=3 next=1 kind=0 const lexical 
+  ;   [ 3] this                 scope=0 next=0 kind=0 
+  ; ----- Bytecode (204 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc3                    ; stack -1 +0
+  [0x0002] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0005] get_loc3                    ; stack -0 +1
+  [0x0006] get_field                m_data    ; stack -1 +1
+  [0x000B] get_field                m_subTabs    ; stack -1 +1
+  [0x0010] get_length                  ; stack -1 +1
+  [0x0011] put_loc0                    ; stack -1 +0
+  [0x0012] get_var                  N    ; stack -0 +1
+  [0x0017] get_field                CUICommonSystem    ; stack -1 +1
+  [0x001C] get_field2               SetObjActive    ; stack -1 +2
+  [0x0021] get_loc3                    ; stack -0 +1
+  [0x0022] get_field                listSubTab    ; stack -1 +1
+  [0x0027] get_field                gameObject    ; stack -1 +1
+  [0x002C] get_loc_check            0    ; stack -0 +1
+  [0x002F] push_1                      ; stack -0 +1
+  [0x0030] gt                          ; stack -2 +1
+  [0x0031] call_method              nargs=2    ; stack -2 +1
+  [0x0034] drop                        ; stack -1 +0
+  [0x0035] get_loc3                    ; stack -0 +1
+  [0x0036] get_field                listSubTab    ; stack -1 +1
+  [0x003B] get_field2               SetElementAmount    ; stack -1 +2
+  [0x0040] get_loc_check            0    ; stack -0 +1
+  [0x0043] call_method              nargs=1    ; stack -2 +1
+  [0x0046] drop                        ; stack -1 +0
+  [0x0047] set_loc_uninitialized    1    ; stack -0 +0
+  [0x004A] push_0                      ; stack -0 +1
+  [0x004B] put_loc1                    ; stack -1 +0
+  [0x004C] get_loc_check            1    ; stack -0 +1
+  [0x004F] get_loc_check            0    ; stack -0 +1
+  [0x0052] lt                          ; stack -2 +1
+  [0x0053] if_false8                -> 0x00CB    ; stack -1 +0
+  [0x0055] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0058] get_loc3                    ; stack -0 +1
+  [0x0059] get_field                listSubTab    ; stack -1 +1
+  [0x005E] get_field2               GetElemenet    ; stack -1 +2
+  [0x0063] get_loc_check            1    ; stack -0 +1
+  [0x0066] call_method              nargs=1    ; stack -2 +1
+  [0x0069] put_loc2                    ; stack -1 +0
+  [0x006A] get_loc_check            2    ; stack -0 +1
+  [0x006D] if_false8                -> 0x00C1    ; stack -1 +0
+  [0x006F] get_loc_check            2    ; stack -0 +1
+  [0x0072] get_field                transform    ; stack -1 +1
+  [0x0077] get_field2               Find    ; stack -1 +2
+  [0x007C] push_atom_value          Title    ; stack -0 +1
+  [0x0081] call_method              nargs=1    ; stack -2 +1
+  [0x0084] get_field2               GetComponent    ; stack -1 +2
+  [0x0089] get_var                  puerts    ; stack -0 +1
+  [0x008E] get_field2               $typeof    ; stack -1 +2
+  [0x0093] get_var                  U    ; stack -0 +1
+  [0x0098] get_field                UI    ; stack -1 +1
+  [0x009D] get_field                Text    ; stack -1 +1
+  [0x00A2] call_method              nargs=1    ; stack -2 +1
+  [0x00A5] call_method              nargs=1    ; stack -2 +1
+  [0x00A8] get_loc3                    ; stack -0 +1
+  [0x00A9] get_field                m_data    ; stack -1 +1
+  [0x00AE] get_field                m_subTabs    ; stack -1 +1
+  [0x00B3] get_loc_check            1    ; stack -0 +1
+  [0x00B6] get_array_el                ; stack -2 +1
+  [0x00B7] get_field                m_name    ; stack -1 +1
+  [0x00BC] put_field                text    ; stack -2 +0
+  [0x00C1] get_loc_check            1    ; stack -0 +1
+  [0x00C4] post_inc                    ; stack -1 +2
+  [0x00C5] put_loc_check            1    ; stack -1 +0
+  [0x00C8] drop                        ; stack -1 +0
+  [0x00C9] goto8                    -> 0x004C    ; stack -0 +0
+  [0x00CB] return_undef                ; stack -0 +0
+  ; ===== End Function #10 =====
+
+
+  ; ===== Function #11: function _builtin_0 =====
+  ;   args=0  vars=12  defined_args=0  stack_size=6
+  ;   closure_vars=1  cpool=0  bytecode_len=700  locals=12
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=134  pc2line_len=29
+  ; ----- Locals / Args (12) -----
+  ;   [ 0] dataCount            scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] oldCUIFormScript     scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] i                    scope=2 next=1 kind=0 lexical 
+  ;   [ 3] heroData             scope=3 next=2 kind=0 const lexical 
+  ;   [ 4] heroID               scope=3 next=3 kind=0 const lexical 
+  ;   [ 5] element              scope=3 next=4 kind=0 const lexical 
+  ;   [ 6] skinLabel            scope=3 next=5 kind=0 const lexical 
+  ;   [ 7] skinImg              scope=3 next=6 kind=0 const lexical 
+  ;   [ 8] heroNameTxt          scope=3 next=7 kind=0 const lexical 
+  ;   [ 9] skinNameTxt          scope=3 next=8 kind=0 const lexical 
+  ;   [10] param                scope=3 next=9 kind=0 const lexical 
+  ;   [11] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Bytecode (700 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 11    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0009] get_loc8                 11    ; stack -0 +1
+  [0x000B] get_field                m_data    ; stack -1 +1
+  [0x0010] get_field                m_heroDataShowList    ; stack -1 +1
+  [0x0015] get_length                  ; stack -1 +1
+  [0x0016] put_loc0                    ; stack -1 +0
+  [0x0017] get_var                  N    ; stack -0 +1
+  [0x001C] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0021] get_field2               SetObjActive    ; stack -1 +2
+  [0x0026] get_loc8                 11    ; stack -0 +1
+  [0x0028] get_field                resBlank    ; stack -1 +1
+  [0x002D] get_loc_check            0    ; stack -0 +1
+  [0x0030] push_0                      ; stack -0 +1
+  [0x0031] eq                          ; stack -2 +1
+  [0x0032] call_method              nargs=2    ; stack -2 +1
+  [0x0035] drop                        ; stack -1 +0
+  [0x0036] get_loc8                 11    ; stack -0 +1
+  [0x0038] get_field                listHeroSkin    ; stack -1 +1
+  [0x003D] get_field2               SetElementAmount    ; stack -1 +2
+  [0x0042] get_loc_check            0    ; stack -0 +1
+  [0x0045] call_method              nargs=1    ; stack -2 +1
+  [0x0048] drop                        ; stack -1 +0
+  [0x0049] get_var_ref_check        0    ; stack -0 +1
+  [0x004C] get_field                SGameLog    ; stack -1 +1
+  [0x0051] get_field2               info    ; stack -1 +2
+  [0x0056] push_atom_value          [SpuerSaturday][CSuperSaturdayFreeResPartView].RefreshHeroList dataCount:    ; stack -0 +1
+  [0x005B] get_field2               concat    ; stack -1 +2
+  [0x0060] get_loc_check            0    ; stack -0 +1
+  [0x0063] call_method              nargs=1    ; stack -2 +1
+  [0x0066] call_method              nargs=1    ; stack -2 +1
+  [0x0069] drop                        ; stack -1 +0
+  [0x006A] get_loc8                 11    ; stack -0 +1
+  [0x006C] get_field                m_puertProxyView    ; stack -1 +1
+  [0x0071] get_field                transform    ; stack -1 +1
+  [0x0076] get_field2               GetComponent    ; stack -1 +2
+  [0x007B] get_var                  puerts    ; stack -0 +1
+  [0x0080] get_field2               $typeof    ; stack -1 +2
+  [0x0085] get_var                  N    ; stack -0 +1
+  [0x008A] get_field                OLDSYS_CUIFormScript    ; stack -1 +1
+  [0x008F] call_method              nargs=1    ; stack -2 +1
+  [0x0092] call_method              nargs=1    ; stack -2 +1
+  [0x0095] put_loc1                    ; stack -1 +0
+  [0x0096] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0099] push_0                      ; stack -0 +1
+  [0x009A] put_loc2                    ; stack -1 +0
+  [0x009B] get_loc_check            2    ; stack -0 +1
+  [0x009E] get_loc_check            0    ; stack -0 +1
+  [0x00A1] lt                          ; stack -2 +1
+  [0x00A2] if_false                 -> 0x02AB    ; stack -1 +0
+  [0x00A7] set_loc_uninitialized    10    ; stack -0 +0
+  [0x00AA] set_loc_uninitialized    9    ; stack -0 +0
+  [0x00AD] set_loc_uninitialized    8    ; stack -0 +0
+  [0x00B0] set_loc_uninitialized    7    ; stack -0 +0
+  [0x00B3] set_loc_uninitialized    6    ; stack -0 +0
+  [0x00B6] set_loc_uninitialized    5    ; stack -0 +0
+  [0x00B9] set_loc_uninitialized    4    ; stack -0 +0
+  [0x00BC] set_loc_uninitialized    3    ; stack -0 +0
+  [0x00BF] get_loc8                 11    ; stack -0 +1
+  [0x00C1] get_field                m_data    ; stack -1 +1
+  [0x00C6] get_field                m_heroDataShowList    ; stack -1 +1
+  [0x00CB] get_loc_check            2    ; stack -0 +1
+  [0x00CE] get_array_el                ; stack -2 +1
+  [0x00CF] put_loc3                    ; stack -1 +0
+  [0x00D0] get_loc_check            3    ; stack -0 +1
+  [0x00D3] get_field                heroID    ; stack -1 +1
+  [0x00D8] put_loc8                 4    ; stack -1 +0
+  [0x00DA] get_loc8                 11    ; stack -0 +1
+  [0x00DC] get_field                listHeroSkin    ; stack -1 +1
+  [0x00E1] get_field2               GetElemenet    ; stack -1 +2
+  [0x00E6] get_loc_check            2    ; stack -0 +1
+  [0x00E9] call_method              nargs=1    ; stack -2 +1
+  [0x00EC] put_loc8                 5    ; stack -1 +0
+  [0x00EE] get_var                  N    ; stack -0 +1
+  [0x00F3] get_field                Utility    ; stack -1 +1
+  [0x00F8] get_field2               FindChild    ; stack -1 +2
+  [0x00FD] get_loc_check            5    ; stack -0 +1
+  [0x0100] get_field                transform    ; stack -1 +1
+  [0x0105] push_atom_value          SkinLabelImage    ; stack -0 +1
+  [0x010A] call_method              nargs=2    ; stack -2 +1
+  [0x010D] put_loc8                 6    ; stack -1 +0
+  [0x010F] get_var                  N    ; stack -0 +1
+  [0x0114] get_field                Utility    ; stack -1 +1
+  [0x0119] get_field2               FindChild    ; stack -1 +2
+  [0x011E] get_loc_check            5    ; stack -0 +1
+  [0x0121] get_field                transform    ; stack -1 +1
+  [0x0126] push_atom_value          SkinBustImage    ; stack -0 +1
+  [0x012B] call_method              nargs=2    ; stack -2 +1
+  [0x012E] dup                         ; stack -1 +2
+  [0x012F] is_undefined_or_null        ; stack -1 +1
+  [0x0130] if_false8                -> 0x0136    ; stack -1 +0
+  [0x0132] drop                        ; stack -1 +0
+  [0x0133] undefined                   ; stack -0 +1
+  [0x0134] goto8                    -> 0x015A    ; stack -0 +0
+  [0x0136] get_field2               GetComponent    ; stack -1 +2
+  [0x013B] get_var                  puerts    ; stack -0 +1
+  [0x0140] get_field2               $typeof    ; stack -1 +2
+  [0x0145] get_var                  U    ; stack -0 +1
+  [0x014A] get_field                UI    ; stack -1 +1
+  [0x014F] get_field                Image    ; stack -1 +1
+  [0x0154] call_method              nargs=1    ; stack -2 +1
+  [0x0157] call_method              nargs=1    ; stack -2 +1
+  [0x015A] put_loc8                 7    ; stack -1 +0
+  [0x015C] get_var                  N    ; stack -0 +1
+  [0x0161] get_field                Utility    ; stack -1 +1
+  [0x0166] get_field2               FindChild    ; stack -1 +2
+  [0x016B] get_loc_check            5    ; stack -0 +1
+  [0x016E] get_field                transform    ; stack -1 +1
+  [0x0173] push_atom_value          SkinNameObj/HeroNameText    ; stack -0 +1
+  [0x0178] call_method              nargs=2    ; stack -2 +1
+  [0x017B] put_loc8                 8    ; stack -1 +0
+  [0x017D] get_var                  N    ; stack -0 +1
+  [0x0182] get_field                Utility    ; stack -1 +1
+  [0x0187] get_field2               FindChild    ; stack -1 +2
+  [0x018C] get_loc_check            5    ; stack -0 +1
+  [0x018F] get_field                transform    ; stack -1 +1
+  [0x0194] push_atom_value          SkinNameObj/HeroSkinText    ; stack -0 +1
+  [0x0199] call_method              nargs=2    ; stack -2 +1
+  [0x019C] put_loc8                 9    ; stack -1 +0
+  [0x019E] get_var                  N    ; stack -0 +1
+  [0x01A3] get_field                CUICommonSystem    ; stack -1 +1
+  [0x01A8] get_field2               SetObjActive    ; stack -1 +2
+  [0x01AD] get_loc_check            6    ; stack -0 +1
+  [0x01B0] push_false                  ; stack -0 +1
+  [0x01B1] call_method              nargs=2    ; stack -2 +1
+  [0x01B4] drop                        ; stack -1 +0
+  [0x01B5] get_var                  N    ; stack -0 +1
+  [0x01BA] get_field                CUICommonSystem    ; stack -1 +1
+  [0x01BF] get_field2               SetObjActive    ; stack -1 +2
+  [0x01C4] get_loc_check            7    ; stack -0 +1
+  [0x01C7] get_field                gameObject    ; stack -1 +1
+  [0x01CC] push_true                   ; stack -0 +1
+  [0x01CD] call_method              nargs=2    ; stack -2 +1
+  [0x01D0] drop                        ; stack -1 +0
+  [0x01D1] get_var                  N    ; stack -0 +1
+  [0x01D6] get_field                CUICommonSystem    ; stack -1 +1
+  [0x01DB] get_field2               SetObjActive    ; stack -1 +2
+  [0x01E0] get_loc_check            8    ; stack -0 +1
+  [0x01E3] push_true                   ; stack -0 +1
+  [0x01E4] call_method              nargs=2    ; stack -2 +1
+  [0x01E7] drop                        ; stack -1 +0
+  [0x01E8] get_var                  N    ; stack -0 +1
+  [0x01ED] get_field                CUICommonSystem    ; stack -1 +1
+  [0x01F2] get_field2               SetObjActive    ; stack -1 +2
+  [0x01F7] get_loc_check            9    ; stack -0 +1
+  [0x01FA] push_false                  ; stack -0 +1
+  [0x01FB] call_method              nargs=2    ; stack -2 +1
+  [0x01FE] drop                        ; stack -1 +0
+  [0x01FF] get_var                  N    ; stack -0 +1
+  [0x0204] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0209] get_field2               SetHeroItemImage    ; stack -1 +2
+  [0x020E] get_loc_check            1    ; stack -0 +1
+  [0x0211] get_loc_check            7    ; stack -0 +1
+  [0x0214] get_loc_check            4    ; stack -0 +1
+  [0x0217] push_0                      ; stack -0 +1
+  [0x0218] call_method              nargs=4    ; stack -2 +1
+  [0x021B] drop                        ; stack -1 +0
+  [0x021C] get_var                  N    ; stack -0 +1
+  [0x0221] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0226] get_field2               SetTextContentByKey    ; stack -1 +2
+  [0x022B] get_loc_check            8    ; stack -0 +1
+  [0x022E] get_loc_check            3    ; stack -0 +1
+  [0x0231] get_field                heroName    ; stack -1 +1
+  [0x0236] call_method              nargs=2    ; stack -2 +1
+  [0x0239] drop                        ; stack -1 +0
+  [0x023A] get_var                  N    ; stack -0 +1
+  [0x023F] get_field                stUIEventParams    ; stack -1 +1
+  [0x0244] dup                         ; stack -1 +2
+  [0x0245] call_constructor         nargs=0    ; stack -2 +1
+  [0x0248] put_loc8                 10    ; stack -1 +0
+  [0x024A] get_loc_check            10    ; stack -0 +1
+  [0x024D] get_loc_check            4    ; stack -0 +1
+  [0x0250] put_field                heroId    ; stack -2 +0
+  [0x0255] get_loc_check            10    ; stack -0 +1
+  [0x0258] push_0                      ; stack -0 +1
+  [0x0259] put_field                skinId    ; stack -2 +0
+  [0x025E] get_loc_check            5    ; stack -0 +1
+  [0x0261] get_field2               GetComponent    ; stack -1 +2
+  [0x0266] get_var                  puerts    ; stack -0 +1
+  [0x026B] get_field2               $typeof    ; stack -1 +2
+  [0x0270] get_var                  N    ; stack -0 +1
+  [0x0275] get_field                CUIEventScript    ; stack -1 +1
+  [0x027A] call_method              nargs=1    ; stack -2 +1
+  [0x027D] call_method              nargs=1    ; stack -2 +1
+  [0x0280] get_field2               SetUIEvent    ; stack -1 +2
+  [0x0285] get_var                  N    ; stack -0 +1
+  [0x028A] get_field                enUIEventType    ; stack -1 +1
+  [0x028F] get_field                Click    ; stack -1 +1
+  [0x0294] push_i32                 -1641423601 (0x9E29DD0F)    ; stack -0 +1
+  [0x0299] get_loc_check            10    ; stack -0 +1
+  [0x029C] call_method              nargs=3    ; stack -2 +1
+  [0x029F] drop                        ; stack -1 +0
+  [0x02A0] get_loc_check            2    ; stack -0 +1
+  [0x02A3] post_inc                    ; stack -1 +2
+  [0x02A4] put_loc_check            2    ; stack -1 +0
+  [0x02A7] drop                        ; stack -1 +0
+  [0x02A8] goto16                   -> 0x009B    ; stack -0 +0
+  [0x02AB] get_loc8                 11    ; stack -0 +1
+  [0x02AD] get_field                listHeroSkin    ; stack -1 +1
+  [0x02B2] get_field2               MoveElementToScrollRectHead    ; stack -1 +2
+  [0x02B7] push_0                      ; stack -0 +1
+  [0x02B8] call_method              nargs=1    ; stack -2 +1
+  [0x02BB] return_undef                ; stack -0 +0
+  ; ===== End Function #11 =====
+
+
+  ; ===== Function #12: function _builtin_0 =====
+  ;   args=0  vars=17  defined_args=0  stack_size=11
+  ;   closure_vars=1  cpool=0  bytecode_len=893  locals=17
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=168  pc2line_len=42
+  ; ----- Locals / Args (17) -----
+  ;   [ 0] dataCount            scope=1 next=-1 kind=0 const lexical 
+  ;   [ 1] oldCUIFormScript     scope=1 next=0 kind=0 const lexical 
+  ;   [ 2] i                    scope=2 next=1 kind=0 lexical 
+  ;   [ 3] skinData             scope=3 next=2 kind=0 const lexical 
+  ;   [ 4] skinShopCfgRef       scope=3 next=3 kind=0 const lexical 
+  ;   [ 5] skinId               scope=3 next=4 kind=0 lexical 
+  ;   [ 6] heroID               scope=3 next=5 kind=0 lexical 
+  ;   [ 7] heroName             scope=3 next=6 kind=0 lexical 
+  ;   [ 8] skinName             scope=3 next=7 kind=0 lexical 
+  ;   [ 9] feature              scope=3 next=8 kind=0 const lexical 
+  ;   [10] element              scope=3 next=9 kind=0 const lexical 
+  ;   [11] skinLabel            scope=3 next=10 kind=0 const lexical 
+  ;   [12] skinImg              scope=3 next=11 kind=0 const lexical 
+  ;   [13] heroNameTxt          scope=3 next=12 kind=0 const lexical 
+  ;   [14] skinNameTxt          scope=3 next=13 kind=0 const lexical 
+  ;   [15] param                scope=3 next=14 kind=0 const lexical 
+  ;   [16] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] bqlog                var_idx=1 kind=0 const
+  ; ----- Bytecode (893 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc8                 16    ; stack -1 +0
+  [0x0003] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0006] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0009] get_loc8                 16    ; stack -0 +1
+  [0x000B] get_field                m_data    ; stack -1 +1
+  [0x0010] get_field                m_skinDataShowList    ; stack -1 +1
+  [0x0015] get_length                  ; stack -1 +1
+  [0x0016] put_loc0                    ; stack -1 +0
+  [0x0017] get_loc8                 16    ; stack -0 +1
+  [0x0019] get_field                listHeroSkin    ; stack -1 +1
+  [0x001E] get_field2               SetElementAmount    ; stack -1 +2
+  [0x0023] get_loc_check            0    ; stack -0 +1
+  [0x0026] call_method              nargs=1    ; stack -2 +1
+  [0x0029] drop                        ; stack -1 +0
+  [0x002A] get_var_ref_check        0    ; stack -0 +1
+  [0x002D] get_field                SGameLog    ; stack -1 +1
+  [0x0032] get_field2               info    ; stack -1 +2
+  [0x0037] push_atom_value          [SpuerSaturday][CSuperSaturdayFreeResPartView].RefreshSkinList dataCount:    ; stack -0 +1
+  [0x003C] get_field2               concat    ; stack -1 +2
+  [0x0041] get_loc_check            0    ; stack -0 +1
+  [0x0044] call_method              nargs=1    ; stack -2 +1
+  [0x0047] call_method              nargs=1    ; stack -2 +1
+  [0x004A] drop                        ; stack -1 +0
+  [0x004B] get_loc8                 16    ; stack -0 +1
+  [0x004D] get_field                m_puertProxyView    ; stack -1 +1
+  [0x0052] get_field                transform    ; stack -1 +1
+  [0x0057] get_field2               GetComponent    ; stack -1 +2
+  [0x005C] get_var                  puerts    ; stack -0 +1
+  [0x0061] get_field2               $typeof    ; stack -1 +2
+  [0x0066] get_var                  N    ; stack -0 +1
+  [0x006B] get_field                OLDSYS_CUIFormScript    ; stack -1 +1
+  [0x0070] call_method              nargs=1    ; stack -2 +1
+  [0x0073] call_method              nargs=1    ; stack -2 +1
+  [0x0076] put_loc1                    ; stack -1 +0
+  [0x0077] get_var                  N    ; stack -0 +1
+  [0x007C] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0081] get_field2               SetObjActive    ; stack -1 +2
+  [0x0086] get_loc8                 16    ; stack -0 +1
+  [0x0088] get_field                resBlank    ; stack -1 +1
+  [0x008D] push_false                  ; stack -0 +1
+  [0x008E] call_method              nargs=2    ; stack -2 +1
+  [0x0091] drop                        ; stack -1 +0
+  [0x0092] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0095] push_0                      ; stack -0 +1
+  [0x0096] put_loc2                    ; stack -1 +0
+  [0x0097] get_loc_check            2    ; stack -0 +1
+  [0x009A] get_loc_check            0    ; stack -0 +1
+  [0x009D] lt                          ; stack -2 +1
+  [0x009E] if_false                 -> 0x036C    ; stack -1 +0
+  [0x00A3] get_loc_check            2    ; stack -0 +1
+  [0x00A6] get_loc_check            0    ; stack -0 +1
+  [0x00A9] lt                          ; stack -2 +1
+  [0x00AA] if_false                 -> 0x036C    ; stack -1 +0
+  [0x00AF] set_loc_uninitialized    15    ; stack -0 +0
+  [0x00B2] set_loc_uninitialized    14    ; stack -0 +0
+  [0x00B5] set_loc_uninitialized    13    ; stack -0 +0
+  [0x00B8] set_loc_uninitialized    12    ; stack -0 +0
+  [0x00BB] set_loc_uninitialized    11    ; stack -0 +0
+  [0x00BE] set_loc_uninitialized    10    ; stack -0 +0
+  [0x00C1] set_loc_uninitialized    9    ; stack -0 +0
+  [0x00C4] set_loc_uninitialized    8    ; stack -0 +0
+  [0x00C7] set_loc_uninitialized    7    ; stack -0 +0
+  [0x00CA] set_loc_uninitialized    6    ; stack -0 +0
+  [0x00CD] set_loc_uninitialized    5    ; stack -0 +0
+  [0x00D0] set_loc_uninitialized    4    ; stack -0 +0
+  [0x00D3] set_loc_uninitialized    3    ; stack -0 +0
+  [0x00D6] get_loc8                 16    ; stack -0 +1
+  [0x00D8] get_field                m_data    ; stack -1 +1
+  [0x00DD] get_field                m_skinDataShowList    ; stack -1 +1
+  [0x00E2] get_loc_check            2    ; stack -0 +1
+  [0x00E5] get_array_el                ; stack -2 +1
+  [0x00E6] put_loc3                    ; stack -1 +0
+  [0x00E7] get_var                  puerts    ; stack -0 +1
+  [0x00EC] get_field2               $ref    ; stack -1 +2
+  [0x00F1] call_method              nargs=0    ; stack -2 +1
+  [0x00F4] put_loc8                 4    ; stack -1 +0
+  [0x00F6] get_loc_check            3    ; stack -0 +1
+  [0x00F9] get_field                skinID    ; stack -1 +1
+  [0x00FE] put_loc8                 5    ; stack -1 +0
+  [0x0100] get_loc_check            3    ; stack -0 +1
+  [0x0103] get_field                heroID    ; stack -1 +1
+  [0x0108] put_loc8                 6    ; stack -1 +0
+  [0x010A] get_loc_check            3    ; stack -0 +1
+  [0x010D] get_field                heroName    ; stack -1 +1
+  [0x0112] put_loc8                 7    ; stack -1 +0
+  [0x0114] get_loc_check            3    ; stack -0 +1
+  [0x0117] get_field                skinName    ; stack -1 +1
+  [0x011C] put_loc8                 8    ; stack -1 +0
+  [0x011E] get_var                  N    ; stack -0 +1
+  [0x0123] get_field                AwakeSkinHelper    ; stack -1 +1
+  [0x0128] get_field2               GetHeroSkinPicFeature    ; stack -1 +2
+  [0x012D] get_loc_check            6    ; stack -0 +1
+  [0x0130] get_loc_check            5    ; stack -0 +1
+  [0x0133] call_method              nargs=2    ; stack -2 +1
+  [0x0136] put_loc8                 9    ; stack -1 +0
+  [0x0138] get_loc8                 16    ; stack -0 +1
+  [0x013A] get_field                listHeroSkin    ; stack -1 +1
+  [0x013F] get_field2               GetElemenet    ; stack -1 +2
+  [0x0144] get_loc_check            2    ; stack -0 +1
+  [0x0147] call_method              nargs=1    ; stack -2 +1
+  [0x014A] put_loc8                 10    ; stack -1 +0
+  [0x014C] get_var                  N    ; stack -0 +1
+  [0x0151] get_field                Utility    ; stack -1 +1
+  [0x0156] get_field2               FindChild    ; stack -1 +2
+  [0x015B] get_loc_check            10    ; stack -0 +1
+  [0x015E] get_field                transform    ; stack -1 +1
+  [0x0163] push_atom_value          SkinLabelImage    ; stack -0 +1
+  [0x0168] call_method              nargs=2    ; stack -2 +1
+  [0x016B] put_loc8                 11    ; stack -1 +0
+  [0x016D] get_var                  N    ; stack -0 +1
+  [0x0172] get_field                Utility    ; stack -1 +1
+  [0x0177] get_field2               FindChild    ; stack -1 +2
+  [0x017C] get_loc_check            10    ; stack -0 +1
+  [0x017F] get_field                transform    ; stack -1 +1
+  [0x0184] push_atom_value          SkinBustImage    ; stack -0 +1
+  [0x0189] call_method              nargs=2    ; stack -2 +1
+  [0x018C] dup                         ; stack -1 +2
+  [0x018D] is_undefined_or_null        ; stack -1 +1
+  [0x018E] if_false8                -> 0x0194    ; stack -1 +0
+  [0x0190] drop                        ; stack -1 +0
+  [0x0191] undefined                   ; stack -0 +1
+  [0x0192] goto8                    -> 0x01B8    ; stack -0 +0
+  [0x0194] get_field2               GetComponent    ; stack -1 +2
+  [0x0199] get_var                  puerts    ; stack -0 +1
+  [0x019E] get_field2               $typeof    ; stack -1 +2
+  [0x01A3] get_var                  U    ; stack -0 +1
+  [0x01A8] get_field                UI    ; stack -1 +1
+  [0x01AD] get_field                Image    ; stack -1 +1
+  [0x01B2] call_method              nargs=1    ; stack -2 +1
+  [0x01B5] call_method              nargs=1    ; stack -2 +1
+  [0x01B8] put_loc8                 12    ; stack -1 +0
+  [0x01BA] get_var                  N    ; stack -0 +1
+  [0x01BF] get_field                Utility    ; stack -1 +1
+  [0x01C4] get_field2               FindChild    ; stack -1 +2
+  [0x01C9] get_loc_check            10    ; stack -0 +1
+  [0x01CC] get_field                transform    ; stack -1 +1
+  [0x01D1] push_atom_value          SkinNameObj/HeroNameText    ; stack -0 +1
+  [0x01D6] call_method              nargs=2    ; stack -2 +1
+  [0x01D9] put_loc8                 13    ; stack -1 +0
+  [0x01DB] get_var                  N    ; stack -0 +1
+  [0x01E0] get_field                Utility    ; stack -1 +1
+  [0x01E5] get_field2               FindChild    ; stack -1 +2
+  [0x01EA] get_loc_check            10    ; stack -0 +1
+  [0x01ED] get_field                transform    ; stack -1 +1
+  [0x01F2] push_atom_value          SkinNameObj/HeroSkinText    ; stack -0 +1
+  [0x01F7] call_method              nargs=2    ; stack -2 +1
+  [0x01FA] put_loc8                 14    ; stack -1 +0
+  [0x01FC] get_var                  N    ; stack -0 +1
+  [0x0201] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0206] get_field2               SetObjActive    ; stack -1 +2
+  [0x020B] get_loc_check            11    ; stack -0 +1
+  [0x020E] push_true                   ; stack -0 +1
+  [0x020F] call_method              nargs=2    ; stack -2 +1
+  [0x0212] drop                        ; stack -1 +0
+  [0x0213] get_var                  N    ; stack -0 +1
+  [0x0218] get_field                CUICommonSystem    ; stack -1 +1
+  [0x021D] get_field2               SetObjActive    ; stack -1 +2
+  [0x0222] get_loc_check            12    ; stack -0 +1
+  [0x0225] get_field                gameObject    ; stack -1 +1
+  [0x022A] push_true                   ; stack -0 +1
+  [0x022B] call_method              nargs=2    ; stack -2 +1
+  [0x022E] drop                        ; stack -1 +0
+  [0x022F] get_var                  N    ; stack -0 +1
+  [0x0234] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0239] get_field2               SetObjActive    ; stack -1 +2
+  [0x023E] get_loc_check            13    ; stack -0 +1
+  [0x0241] push_true                   ; stack -0 +1
+  [0x0242] call_method              nargs=2    ; stack -2 +1
+  [0x0245] drop                        ; stack -1 +0
+  [0x0246] get_var                  N    ; stack -0 +1
+  [0x024B] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0250] get_field2               SetObjActive    ; stack -1 +2
+  [0x0255] get_loc_check            14    ; stack -0 +1
+  [0x0258] push_true                   ; stack -0 +1
+  [0x0259] call_method              nargs=2    ; stack -2 +1
+  [0x025C] drop                        ; stack -1 +0
+  [0x025D] get_var                  N    ; stack -0 +1
+  [0x0262] get_field                CUICommonSystem    ; stack -1 +1
+  [0x0267] get_field2               SetHeroItemImage    ; stack -1 +2
+  [0x026C] get_loc_check            12    ; stack -0 +1
+  [0x026F] get_loc_check            6    ; stack -0 +1
+  [0x0272] get_loc_check            5    ; stack -0 +1
+  [0x0275] get_loc_check            9    ; stack -0 +1
+  [0x0278] get_loc_check            1    ; stack -0 +1
+  [0x027B] get_var                  N    ; stack -0 +1
+  [0x0280] get_field                enHeroHeadType    ; stack -1 +1
+  [0x0285] get_field                enBust    ; stack -1 +1
+  [0x028A] push_false                  ; stack -0 +1
+  [0x028B] push_true                   ; stack -0 +1
+  [0x028C] push_true                   ; stack -0 +1
+  [0x028D] call_method              nargs=9    ; stack -2 +1
+  [0x0290] drop                        ; stack -1 +0
+  [0x0291] get_var                  N    ; stack -0 +1
+  [0x0296] get_field                CUICommonSystem    ; stack -1 +1
+  [0x029B] get_field2               SetHeroSkinLabelPic    ; stack -1 +2
+  [0x02A0] get_loc_check            11    ; stack -0 +1
+  [0x02A3] get_loc_check            6    ; stack -0 +1
+  [0x02A6] get_loc_check            5    ; stack -0 +1
+  [0x02A9] call_method              nargs=3    ; stack -2 +1
+  [0x02AC] drop                        ; stack -1 +0
+  [0x02AD] get_var                  N    ; stack -0 +1
+  [0x02B2] get_field                CUICommonSystem    ; stack -1 +1
+  [0x02B7] get_field2               SetTextContentByKey    ; stack -1 +2
+  [0x02BC] get_loc_check            13    ; stack -0 +1
+  [0x02BF] get_var                  N    ; stack -0 +1
+  [0x02C4] get_field                CTextManager    ; stack -1 +1
+  [0x02C9] get_field2               GetInstance    ; stack -1 +2
+  [0x02CE] call_method              nargs=0    ; stack -2 +1
+  [0x02D1] get_field2               GetText    ; stack -1 +2
+  [0x02D6] get_loc_check            7    ; stack -0 +1
+  [0x02D9] call_method              nargs=1    ; stack -2 +1
+  [0x02DC] call_method              nargs=2    ; stack -2 +1
+  [0x02DF] drop                        ; stack -1 +0
+  [0x02E0] get_var                  N    ; stack -0 +1
+  [0x02E5] get_field                CUICommonSystem    ; stack -1 +1
+  [0x02EA] get_field2               SetTextContentByKey    ; stack -1 +2
+  [0x02EF] get_loc_check            14    ; stack -0 +1
+  [0x02F2] get_loc_check            8    ; stack -0 +1
+  [0x02F5] call_method              nargs=2    ; stack -2 +1
+  [0x02F8] drop                        ; stack -1 +0
+  [0x02F9] get_var                  N    ; stack -0 +1
+  [0x02FE] get_field                stUIEventParams    ; stack -1 +1
+  [0x0303] dup                         ; stack -1 +2
+  [0x0304] call_constructor         nargs=0    ; stack -2 +1
+  [0x0307] put_loc8                 15    ; stack -1 +0
+  [0x0309] get_loc_check            15    ; stack -0 +1
+  [0x030C] get_loc_check            6    ; stack -0 +1
+  [0x030F] put_field                heroId    ; stack -2 +0
+  [0x0314] get_loc_check            15    ; stack -0 +1
+  [0x0317] get_loc_check            5    ; stack -0 +1
+  [0x031A] put_field                skinId    ; stack -2 +0
+  [0x031F] get_loc_check            10    ; stack -0 +1
+  [0x0322] get_field2               GetComponent    ; stack -1 +2
+  [0x0327] get_var                  puerts    ; stack -0 +1
+  [0x032C] get_field2               $typeof    ; stack -1 +2
+  [0x0331] get_var                  N    ; stack -0 +1
+  [0x0336] get_field                CUIEventScript    ; stack -1 +1
+  [0x033B] call_method              nargs=1    ; stack -2 +1
+  [0x033E] call_method              nargs=1    ; stack -2 +1
+  [0x0341] get_field2               SetUIEvent    ; stack -1 +2
+  [0x0346] get_var                  N    ; stack -0 +1
+  [0x034B] get_field                enUIEventType    ; stack -1 +1
+  [0x0350] get_field                Click    ; stack -1 +1
+  [0x0355] push_i32                 -1402105518 (0xAC6D9152)    ; stack -0 +1
+  [0x035A] get_loc_check            15    ; stack -0 +1
+  [0x035D] call_method              nargs=3    ; stack -2 +1
+  [0x0360] drop                        ; stack -1 +0
+  [0x0361] get_loc_check            2    ; stack -0 +1
+  [0x0364] post_inc                    ; stack -1 +2
+  [0x0365] put_loc_check            2    ; stack -1 +0
+  [0x0368] drop                        ; stack -1 +0
+  [0x0369] goto16                   -> 0x0097    ; stack -0 +0
+  [0x036C] get_loc8                 16    ; stack -0 +1
+  [0x036E] get_field                listHeroSkin    ; stack -1 +1
+  [0x0373] get_field2               MoveElementToScrollRectHead    ; stack -1 +2
+  [0x0378] push_0                      ; stack -0 +1
+  [0x0379] call_method              nargs=1    ; stack -2 +1
+  [0x037C] return_undef                ; stack -0 +0
+  ; ===== End Function #12 =====
+
+
+  ; ===== Function #13: function <eval> =====
+  ;   args=0  vars=8  defined_args=0  stack_size=3
+  ;   closure_vars=9  cpool=12  bytecode_len=188  locals=8
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=40
+  ; ----- Locals / Args (8) -----
+  ;   [ 0] CSuperSaturdayFreeResTabData scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ;   [ 2] CSuperSaturdaySkinHeroData scope=4 next=-1 kind=0 const lexical 
+  ;   [ 3] <class_fields_init>  scope=5 next=2 kind=0 const lexical captured
+  ;   [ 4] CSuperSaturdayFreeResPartViewData scope=6 next=-1 kind=0 const lexical 
+  ;   [ 5] <class_fields_init>  scope=7 next=4 kind=0 const lexical captured
+  ;   [ 6] CSuperSaturdayFreeResPartView scope=8 next=-1 kind=0 const lexical 
+  ;   [ 7] <class_fields_init>  scope=9 next=6 kind=0 const lexical captured
+  ; ----- Closure Vars (9) -----
+  ;   [ 0] CBusinessViewController var_idx=0 kind=0 const
+  ;   [ 1] bqlog                var_idx=1 kind=0 const
+  ;   [ 2] enTabType            var_idx=0 kind=0 local 
+  ;   [ 3] enSubTabType_Hero    var_idx=1 kind=0 local 
+  ;   [ 4] enSubTabType_Skin    var_idx=2 kind=0 local 
+  ;   [ 5] CSuperSaturdayFreeResTabData var_idx=3 kind=0 local 
+  ;   [ 6] CSuperSaturdaySkinHeroData var_idx=4 kind=0 local 
+  ;   [ 7] CSuperSaturdayFreeResPartViewData var_idx=5 kind=0 local 
+  ;   [ 8] CSuperSaturdayFreeResPartView var_idx=6 kind=0 local 
+  ; ----- Constant Pool (12 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ;   c[6] _function_7
+  ;   c[7] _function_8
+  ;   c[8] _function_9
+  ;   c[9] _function_10
+  ;   c[10] _function_11
+  ;   c[11] _function_12
+  ; ----- Bytecode (188 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] fclosure8                c[0]    ; stack -0 +1
+  [0x0006] get_var_ref2                ; stack -0 +1
+  [0x0007] dup                         ; stack -1 +2
+  [0x0008] if_true8                 -> 0x000D    ; stack -1 +0
+  [0x000A] drop                        ; stack -1 +0
+  [0x000B] object                      ; stack -0 +1
+  [0x000C] set_var_ref2                ; stack -1 +1
+  [0x000D] call1                       ; stack -1 +1
+  [0x000E] drop                        ; stack -1 +0
+  [0x000F] fclosure8                c[1]    ; stack -0 +1
+  [0x0011] get_var_ref3                ; stack -0 +1
+  [0x0012] dup                         ; stack -1 +2
+  [0x0013] if_true8                 -> 0x0018    ; stack -1 +0
+  [0x0015] drop                        ; stack -1 +0
+  [0x0016] object                      ; stack -0 +1
+  [0x0017] set_var_ref3                ; stack -1 +1
+  [0x0018] call1                       ; stack -1 +1
+  [0x0019] drop                        ; stack -1 +0
+  [0x001A] fclosure8                c[2]    ; stack -0 +1
+  [0x001C] get_var_ref              4    ; stack -0 +1
+  [0x001F] dup                         ; stack -1 +2
+  [0x0020] if_true8                 -> 0x0027    ; stack -1 +0
+  [0x0022] drop                        ; stack -1 +0
+  [0x0023] object                      ; stack -0 +1
+  [0x0024] set_var_ref              4    ; stack -1 +1
+  [0x0027] call1                       ; stack -1 +1
+  [0x0028] drop                        ; stack -1 +0
+  [0x0029] set_loc_uninitialized    0    ; stack -0 +0
+  [0x002C] undefined                   ; stack -0 +1
+  [0x002D] set_loc_uninitialized    1    ; stack -0 +0
+  [0x0030] push_const8              c[3]    ; stack -0 +1
+  [0x0032] define_class             CSuperSaturdayFreeResTabData 0    ; stack -2 +2
+  [0x0038] undefined                   ; stack -0 +1
+  [0x0039] put_loc1                    ; stack -1 +0
+  [0x003A] drop                        ; stack -1 +0
+  [0x003B] set_loc0                    ; stack -1 +1
+  [0x003C] close_loc                1    ; stack -0 +0
+  [0x003F] put_var_ref              5    ; stack -1 +0
+  [0x0042] set_loc_uninitialized    2    ; stack -0 +0
+  [0x0045] undefined                   ; stack -0 +1
+  [0x0046] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0049] push_const8              c[4]    ; stack -0 +1
+  [0x004B] define_class             CSuperSaturdaySkinHeroData 0    ; stack -2 +2
+  [0x0051] undefined                   ; stack -0 +1
+  [0x0052] put_loc3                    ; stack -1 +0
+  [0x0053] drop                        ; stack -1 +0
+  [0x0054] set_loc2                    ; stack -1 +1
+  [0x0055] close_loc                3    ; stack -0 +0
+  [0x0058] put_var_ref              6    ; stack -1 +0
+  [0x005B] set_loc_uninitialized    4    ; stack -0 +0
+  [0x005E] undefined                   ; stack -0 +1
+  [0x005F] set_loc_uninitialized    5    ; stack -0 +0
+  [0x0062] push_const8              c[5]    ; stack -0 +1
+  [0x0064] define_class             CSuperSaturdayFreeResPartViewData 0    ; stack -2 +2
+  [0x006A] undefined                   ; stack -0 +1
+  [0x006B] put_loc8                 5    ; stack -1 +0
+  [0x006D] drop                        ; stack -1 +0
+  [0x006E] set_loc8                 4    ; stack -1 +1
+  [0x0070] close_loc                5    ; stack -0 +0
+  [0x0073] put_var_ref              7    ; stack -1 +0
+  [0x0076] set_loc_uninitialized    6    ; stack -0 +0
+  [0x0079] get_var_ref_check        0    ; stack -0 +1
+  [0x007C] set_loc_uninitialized    7    ; stack -0 +0
+  [0x007F] push_const8              c[6]    ; stack -0 +1
+  [0x0081] define_class             CSuperSaturdayFreeResPartView 1    ; stack -2 +2
+  [0x0087] fclosure8                c[7]    ; stack -0 +1
+  [0x0089] define_method            RefreshUI 0    ; stack -2 +1
+  [0x008F] fclosure8                c[8]    ; stack -0 +1
+  [0x0091] define_method            RefreshTab 0    ; stack -2 +1
+  [0x0097] fclosure8                c[9]    ; stack -0 +1
+  [0x0099] define_method            RefreshSubTab 0    ; stack -2 +1
+  [0x009F] fclosure8                c[10]    ; stack -0 +1
+  [0x00A1] define_method            RefreshHeroList 0    ; stack -2 +1
+  [0x00A7] fclosure8                c[11]    ; stack -0 +1
+  [0x00A9] define_method            RefreshSkinList 0    ; stack -2 +1
+  [0x00AF] undefined                   ; stack -0 +1
+  [0x00B0] put_loc8                 7    ; stack -1 +0
+  [0x00B2] drop                        ; stack -1 +0
+  [0x00B3] set_loc8                 6    ; stack -1 +1
+  [0x00B5] close_loc                7    ; stack -0 +0
+  [0x00B8] put_var_ref              8    ; stack -1 +0
+  [0x00BB] return_undef                ; stack -0 +0
+  ; ===== End Function #13 =====
+

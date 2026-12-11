@@ -1,0 +1,193 @@
+# HeroSkin_4 · VM 34 · tên vai trò tổng hợp: EscapeLuaString
+# File này được assembler đọc khi build. PC tính theo slot 8 byte, không phải RVA.
+# C# để đọc ở reference/CSharp; chữ ký ngoài đã đối chiếu đúng metadata.
+.function M00034
+
+L00000:
+    StackSpace     locals=5 stack=2
+L00001:
+    Ldarg          0
+L00002:
+    CallExtern     E0009 argc=1  # System.Boolean System.String::IsNullOrEmpty(System.String)
+L00003:
+    Ldc_I4         0
+L00004:
+    Ceq            0
+L00005:
+    Stloc          4
+L00006:
+    Ldloc          4
+L00007:
+    Brtrue         L00011
+L00008:
+    Ldstr          S00004  # ""
+L00009:
+    Stloc          3
+L00010:
+    Br             L00091
+L00011:
+    Ldarg          0
+L00012:
+    CallExtern     E0010 argc=1  # System.Int32 System.String::get_Length()
+L00013:
+    Ldc_I4         16
+L00014:
+    Add            0
+L00015:
+    Newobj         E0049 argc=1  # System.Void System.Text.StringBuilder::.ctor(System.Int32)
+L00016:
+    Stloc          0
+L00017:
+    Ldc_I4         0
+L00018:
+    Stloc          1
+L00019:
+    Br             L00080
+L00020:
+    Ldarg          0
+L00021:
+    Ldloc          1
+L00022:
+    CallExtern     E0011 argc=2  # System.Char System.String::get_Chars(System.Int32)
+L00023:
+    Stloc          2
+L00024:
+    Ldloc          2
+L00025:
+    Ldc_I4         92
+L00026:
+    Ceq            0
+L00027:
+    Ldc_I4         0
+L00028:
+    Ceq            0
+L00029:
+    Stloc          4
+L00030:
+    Ldloc          4
+L00031:
+    Brtrue         L00037
+L00032:
+    Ldloc          0
+L00033:
+    Ldstr          S00092  # "\\\\"
+L00034:
+    CallExtern     E0115 argc=2  # System.Text.StringBuilder System.Text.StringBuilder::Append(System.String)
+L00035:
+    Pop            0
+L00036:
+    Br             L00076
+L00037:
+    Ldloc          2
+L00038:
+    Ldc_I4         39
+L00039:
+    Ceq            0
+L00040:
+    Ldc_I4         0
+L00041:
+    Ceq            0
+L00042:
+    Stloc          4
+L00043:
+    Ldloc          4
+L00044:
+    Brtrue         L00050
+L00045:
+    Ldloc          0
+L00046:
+    Ldstr          S00093  # "\\'"
+L00047:
+    CallExtern     E0115 argc=2  # System.Text.StringBuilder System.Text.StringBuilder::Append(System.String)
+L00048:
+    Pop            0
+L00049:
+    Br             L00076
+L00050:
+    Ldloc          2
+L00051:
+    Ldc_I4         10
+L00052:
+    Ceq            0
+L00053:
+    Ldc_I4         0
+L00054:
+    Ceq            0
+L00055:
+    Stloc          4
+L00056:
+    Ldloc          4
+L00057:
+    Brtrue         L00063
+L00058:
+    Ldloc          0
+L00059:
+    Ldstr          S00094  # "\\n"
+L00060:
+    CallExtern     E0115 argc=2  # System.Text.StringBuilder System.Text.StringBuilder::Append(System.String)
+L00061:
+    Pop            0
+L00062:
+    Br             L00076
+L00063:
+    Ldloc          2
+L00064:
+    Ldc_I4         13
+L00065:
+    Ceq            0
+L00066:
+    Ldc_I4         0
+L00067:
+    Ceq            0
+L00068:
+    Stloc          4
+L00069:
+    Ldloc          4
+L00070:
+    Brtrue         L00072
+L00071:
+    Br             L00076
+L00072:
+    Ldloc          0
+L00073:
+    Ldloc          2
+L00074:
+    CallExtern     E0050 argc=2  # System.Text.StringBuilder System.Text.StringBuilder::Append(System.Char)
+L00075:
+    Pop            0
+L00076:
+    Ldloc          1
+L00077:
+    Ldc_I4         1
+L00078:
+    Add            0
+L00079:
+    Stloc          1
+L00080:
+    Ldloc          1
+L00081:
+    Ldarg          0
+L00082:
+    CallExtern     E0010 argc=1  # System.Int32 System.String::get_Length()
+L00083:
+    Clt            0
+L00084:
+    Stloc          4
+L00085:
+    Ldloc          4
+L00086:
+    Brtrue         L00020
+L00087:
+    Ldloc          0
+L00088:
+    CallExtern     E0051 argc=1  # System.String System.Object::ToString()
+L00089:
+    Stloc          3
+L00090:
+    Br             L00091
+L00091:
+    Ldloc          3
+L00092:
+    Ret            1
+L00093:
+.end

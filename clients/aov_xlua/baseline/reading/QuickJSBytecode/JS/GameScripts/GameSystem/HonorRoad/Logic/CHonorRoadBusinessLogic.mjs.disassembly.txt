@@ -1,0 +1,479 @@
+; ============================================
+; JARONA QuickJS Bytecode Decompiler v6.0
+; File: /workspace/analysis/lienquan-5013/readable-v5/QuickJS/JS/GameScripts/GameSystem/HonorRoad/Logic/CHonorRoadBusinessLogic.mjs.qjbc
+; Size: 2726 bytes (2726 bytes bytecode payload)
+; ============================================
+
+; ===== Module: <prebuilt-mod> =====
+; Imports:
+;   from "gameframework"
+;   from "../../../../MainApp.mjs"
+;   from "../../../../Plugins/BqLog.mjs"
+; Exports:
+;   export default;
+
+
+  ; ===== Function #1: function _builtin_0 =====
+  ;   args=0  vars=4  defined_args=0  stack_size=5
+  ;   closure_vars=1  cpool=0  bytecode_len=127  locals=4
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=1  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=5  pc2line_len=9
+  ; ----- Locals / Args (4) -----
+  ;   [ 0] this.active_func     scope=0 next=0 kind=0 
+  ;   [ 1] new.target           scope=0 next=0 kind=0 
+  ;   [ 2] arguments            scope=0 next=0 kind=0 
+  ;   [ 3] this                 scope=0 next=0 kind=0 lexical 
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] <class_fields_init>  var_idx=1 kind=0 local const
+  ; ----- Bytecode (127 bytes) -----
+  [0x0000] special_object           2    ; stack -0 +1
+  [0x0002] put_loc0                    ; stack -1 +0
+  [0x0003] special_object           3    ; stack -0 +1
+  [0x0005] put_loc1                    ; stack -1 +0
+  [0x0006] set_loc_uninitialized    3    ; stack -0 +0
+  [0x0009] special_object           0    ; stack -0 +1
+  [0x000B] put_loc2                    ; stack -1 +0
+  [0x000C] check_ctor                  ; stack -0 +0
+  [0x000D] get_loc0                    ; stack -0 +1
+  [0x000E] get_super                   ; stack -1 +1
+  [0x000F] get_loc1                    ; stack -0 +1
+  [0x0010] array_from               nargs=0    ; stack -0 +1
+  [0x0013] push_0                      ; stack -0 +1
+  [0x0014] get_loc2                    ; stack -0 +1
+  [0x0015] append                      ; stack -3 +2
+  [0x0016] drop                        ; stack -1 +0
+  [0x0017] apply                    1    ; stack -3 +1
+  [0x001A] dup                         ; stack -1 +2
+  [0x001B] put_loc_check_init       3    ; stack -1 +0
+  [0x001E] get_var_ref_check        0    ; stack -0 +1
+  [0x0021] dup                         ; stack -1 +2
+  [0x0022] if_false8                -> 0x002B    ; stack -1 +0
+  [0x0024] get_loc_check            3    ; stack -0 +1
+  [0x0027] swap                        ; stack -2 +2
+  [0x0028] call_method              nargs=0    ; stack -2 +1
+  [0x002B] drop                        ; stack -1 +0
+  [0x002C] drop                        ; stack -1 +0
+  [0x002D] get_loc_check            3    ; stack -0 +1
+  [0x0030] push_atom_value          InGamePath:JS/GameScripts/GameSystem/HonorRoad/Logic/CHonorRoadFormLogic.mjs    ; stack -0 +1
+  [0x0035] put_field                honorRoadFormLogicPath    ; stack -2 +0
+  [0x003A] get_loc_check            3    ; stack -0 +1
+  [0x003D] push_atom_value          InGamePath:JS/GameScripts/GameSystem/HonorRoad/Logic/CHonorRoadGradeInfoFormLogic.mjs    ; stack -0 +1
+  [0x0042] put_field                gradeInfoFormLogicPath    ; stack -2 +0
+  [0x0047] get_loc_check            3    ; stack -0 +1
+  [0x004A] push_atom_value          InGamePath:JS/GameScripts/GameSystem/HonorRoad/Logic/CHonorRoadSystemOpenFormLogic.mjs    ; stack -0 +1
+  [0x004F] put_field                systemOpenFormLogicPath    ; stack -2 +0
+  [0x0054] get_loc_check            3    ; stack -0 +1
+  [0x0057] push_atom_value          InGamePath:JS/GameScripts/GameSystem/HonorRoad/Logic/CProfileGradeInfoMsgBoxFormLogic.mjs    ; stack -0 +1
+  [0x005C] put_field                profileGradeInfoMsgBoxFormLogicPath    ; stack -2 +0
+  [0x0061] get_loc_check            3    ; stack -0 +1
+  [0x0064] push_atom_value          InGamePath:JS/GameScripts/GameSystem/HonorRoad/Logic/CLegalSymbolMgrFormLogic.mjs    ; stack -0 +1
+  [0x0069] put_field                legalSymbolMgrFormLogicPath    ; stack -2 +0
+  [0x006E] get_loc_check            3    ; stack -0 +1
+  [0x0071] push_atom_value          InGamePath:JS/GameScripts/GameSystem/HonorRoad/Logic/CSymbolManagerFormLogic.mjs    ; stack -0 +1
+  [0x0076] put_field                SymbolManagerFormLogicPath    ; stack -2 +0
+  [0x007B] get_loc_check            3    ; stack -0 +1
+  [0x007E] return                      ; stack -1 +0
+  ; ===== End Function #1 =====
+
+
+  ; ===== Function #2: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=1
+  ;   closure_vars=1  cpool=0  bytecode_len=4  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=14  pc2line_len=2
+  ; ----- Closure Vars (1) -----
+  ;   [ 0] appInstance          var_idx=1 kind=0 const
+  ; ----- Bytecode (4 bytes) -----
+  [0x0000] get_var_ref_check        0    ; stack -0 +1
+  [0x0003] return                      ; stack -1 +0
+  ; ===== End Function #2 =====
+
+
+  ; ===== Function #3: function _builtin_0 =====
+  ;   args=0  vars=1  defined_args=0  stack_size=5
+  ;   closure_vars=2  cpool=0  bytecode_len=142  locals=1
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=17  pc2line_len=7
+  ; ----- Locals / Args (1) -----
+  ;   [ 0] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] bqlog                var_idx=2 kind=0 const
+  ;   [ 1] appInstance          var_idx=1 kind=0 const
+  ; ----- Bytecode (142 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field                SGameLog    ; stack -1 +1
+  [0x000A] get_field2               info    ; stack -1 +2
+  [0x000F] push_atom_value          [CHonorRoadBusinessLogic] DoStart    ; stack -0 +1
+  [0x0014] call_method              nargs=1    ; stack -2 +1
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] get_var_ref_check        1    ; stack -0 +1
+  [0x001B] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x0020] push_i32                 -1637618628 (0x9E63EC3C)    ; stack -0 +1
+  [0x0025] get_loc0                    ; stack -0 +1
+  [0x0026] get_field                OpenHonorRoadForm    ; stack -1 +1
+  [0x002B] get_loc0                    ; stack -0 +1
+  [0x002C] call_method              nargs=3    ; stack -2 +1
+  [0x002F] drop                        ; stack -1 +0
+  [0x0030] get_var_ref_check        1    ; stack -0 +1
+  [0x0033] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x0038] push_i32                 798950429 (0x2F9F041D)    ; stack -0 +1
+  [0x003D] get_loc0                    ; stack -0 +1
+  [0x003E] get_field                OpenGradeInfoForm    ; stack -1 +1
+  [0x0043] get_loc0                    ; stack -0 +1
+  [0x0044] call_method              nargs=3    ; stack -2 +1
+  [0x0047] drop                        ; stack -1 +0
+  [0x0048] get_var_ref_check        1    ; stack -0 +1
+  [0x004B] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x0050] push_i32                 1406565727 (0x53D67D5F)    ; stack -0 +1
+  [0x0055] get_loc0                    ; stack -0 +1
+  [0x0056] get_field                OpenSystemOpenForm    ; stack -1 +1
+  [0x005B] get_loc0                    ; stack -0 +1
+  [0x005C] call_method              nargs=3    ; stack -2 +1
+  [0x005F] drop                        ; stack -1 +0
+  [0x0060] get_var_ref_check        1    ; stack -0 +1
+  [0x0063] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x0068] push_i32                 -731222233 (0xD46A6F27)    ; stack -0 +1
+  [0x006D] get_loc0                    ; stack -0 +1
+  [0x006E] get_field                OpenProfileGradeInfoMsgBoxForm    ; stack -1 +1
+  [0x0073] get_loc0                    ; stack -0 +1
+  [0x0074] call_method              nargs=3    ; stack -2 +1
+  [0x0077] drop                        ; stack -1 +0
+  [0x0078] get_var_ref_check        1    ; stack -0 +1
+  [0x007B] get_field2               AddUIEventListener    ; stack -1 +2
+  [0x0080] push_i16                 9101    ; stack -0 +1
+  [0x0083] get_loc0                    ; stack -0 +1
+  [0x0084] get_field                OpenSymbolManagerForm    ; stack -1 +1
+  [0x0089] get_loc0                    ; stack -0 +1
+  [0x008A] call_method              nargs=3    ; stack -2 +1
+  [0x008D] return_undef                ; stack -0 +0
+  ; ===== End Function #3 =====
+
+
+  ; ===== Function #4: function _builtin_0 =====
+  ;   args=0  vars=0  defined_args=0  stack_size=0
+  ;   closure_vars=0  cpool=0  bytecode_len=1  locals=0
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=26  pc2line_len=1
+  ; ----- Bytecode (1 bytes) -----
+  [0x0000] return_undef                ; stack -0 +0
+  ; ===== End Function #4 =====
+
+
+  ; ===== Function #5: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=4
+  ;   closure_vars=2  cpool=0  bytecode_len=114  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=27  pc2line_len=8
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] uiEvent              scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] bqlog                var_idx=2 kind=0 const
+  ;   [ 1] appInstance          var_idx=1 kind=0 const
+  ; ----- Bytecode (114 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field                SGameLog    ; stack -1 +1
+  [0x000A] get_field2               info    ; stack -1 +2
+  [0x000F] push_atom_value          [CHonorRoadBusinessLogic] OpenHonorRoadForm    ; stack -0 +1
+  [0x0014] call_method              nargs=1    ; stack -2 +1
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] get_var                  N    ; stack -0 +1
+  [0x001D] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x0022] get_field2               IsFuncOpen    ; stack -1 +2
+  [0x0027] call_method              nargs=0    ; stack -2 +1
+  [0x002A] lnot                        ; stack -1 +1
+  [0x002B] if_false8                -> 0x0043    ; stack -1 +0
+  [0x002D] get_var_ref_check        0    ; stack -0 +1
+  [0x0030] get_field                SGameLog    ; stack -1 +1
+  [0x0035] get_field2               info    ; stack -1 +2
+  [0x003A] push_atom_value          HonorRoad function close    ; stack -0 +1
+  [0x003F] call_method              nargs=1    ; stack -2 +1
+  [0x0042] return_undef                ; stack -0 +0
+  [0x0043] get_var                  N    ; stack -0 +1
+  [0x0048] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x004D] get_field2               IsDLCDownloaded    ; stack -1 +2
+  [0x0052] push_true                   ; stack -0 +1
+  [0x0053] call_method              nargs=1    ; stack -2 +1
+  [0x0056] lnot                        ; stack -1 +1
+  [0x0057] if_false8                -> 0x005A    ; stack -1 +0
+  [0x0059] return_undef                ; stack -0 +0
+  [0x005A] get_var_ref_check        1    ; stack -0 +1
+  [0x005D] get_field2               StartLogic    ; stack -1 +2
+  [0x0062] get_loc0                    ; stack -0 +1
+  [0x0063] get_field                honorRoadFormLogicPath    ; stack -1 +1
+  [0x0068] get_arg0                    ; stack -0 +1
+  [0x0069] get_field                m_customizedParams    ; stack -1 +1
+  [0x006E] call_method              nargs=2    ; stack -2 +1
+  [0x0071] return_undef                ; stack -0 +0
+  ; ===== End Function #5 =====
+
+
+  ; ===== Function #6: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=4
+  ;   closure_vars=2  cpool=0  bytecode_len=92  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=38  pc2line_len=7
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] uiEvent              scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] bqlog                var_idx=2 kind=0 const
+  ;   [ 1] appInstance          var_idx=1 kind=0 const
+  ; ----- Bytecode (92 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var                  N    ; stack -0 +1
+  [0x0007] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x000C] get_field2               IsFuncOpen    ; stack -1 +2
+  [0x0011] call_method              nargs=0    ; stack -2 +1
+  [0x0014] lnot                        ; stack -1 +1
+  [0x0015] if_false8                -> 0x002D    ; stack -1 +0
+  [0x0017] get_var_ref_check        0    ; stack -0 +1
+  [0x001A] get_field                SGameLog    ; stack -1 +1
+  [0x001F] get_field2               info    ; stack -1 +2
+  [0x0024] push_atom_value          HonorRoad function close    ; stack -0 +1
+  [0x0029] call_method              nargs=1    ; stack -2 +1
+  [0x002C] return_undef                ; stack -0 +0
+  [0x002D] get_var                  N    ; stack -0 +1
+  [0x0032] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x0037] get_field2               IsDLCDownloaded    ; stack -1 +2
+  [0x003C] push_true                   ; stack -0 +1
+  [0x003D] call_method              nargs=1    ; stack -2 +1
+  [0x0040] lnot                        ; stack -1 +1
+  [0x0041] if_false8                -> 0x0044    ; stack -1 +0
+  [0x0043] return_undef                ; stack -0 +0
+  [0x0044] get_var_ref_check        1    ; stack -0 +1
+  [0x0047] get_field2               StartLogic    ; stack -1 +2
+  [0x004C] get_loc0                    ; stack -0 +1
+  [0x004D] get_field                gradeInfoFormLogicPath    ; stack -1 +1
+  [0x0052] get_arg0                    ; stack -0 +1
+  [0x0053] get_field                m_customizedParams    ; stack -1 +1
+  [0x0058] call_method              nargs=2    ; stack -2 +1
+  [0x005B] return_undef                ; stack -0 +0
+  ; ===== End Function #6 =====
+
+
+  ; ===== Function #7: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=4
+  ;   closure_vars=2  cpool=0  bytecode_len=114  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=48  pc2line_len=8
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] uiEvent              scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] bqlog                var_idx=2 kind=0 const
+  ;   [ 1] appInstance          var_idx=1 kind=0 const
+  ; ----- Bytecode (114 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field                SGameLog    ; stack -1 +1
+  [0x000A] get_field2               info    ; stack -1 +2
+  [0x000F] push_atom_value          [CHonorRoadBusinessLogic] OpenSystemOpenForm    ; stack -0 +1
+  [0x0014] call_method              nargs=1    ; stack -2 +1
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] get_var                  N    ; stack -0 +1
+  [0x001D] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x0022] get_field2               IsFuncOpen    ; stack -1 +2
+  [0x0027] call_method              nargs=0    ; stack -2 +1
+  [0x002A] lnot                        ; stack -1 +1
+  [0x002B] if_false8                -> 0x0043    ; stack -1 +0
+  [0x002D] get_var_ref_check        0    ; stack -0 +1
+  [0x0030] get_field                SGameLog    ; stack -1 +1
+  [0x0035] get_field2               info    ; stack -1 +2
+  [0x003A] push_atom_value          HonorRoad function close    ; stack -0 +1
+  [0x003F] call_method              nargs=1    ; stack -2 +1
+  [0x0042] return_undef                ; stack -0 +0
+  [0x0043] get_var                  N    ; stack -0 +1
+  [0x0048] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x004D] get_field2               IsDLCDownloaded    ; stack -1 +2
+  [0x0052] push_true                   ; stack -0 +1
+  [0x0053] call_method              nargs=1    ; stack -2 +1
+  [0x0056] lnot                        ; stack -1 +1
+  [0x0057] if_false8                -> 0x005A    ; stack -1 +0
+  [0x0059] return_undef                ; stack -0 +0
+  [0x005A] get_var_ref_check        1    ; stack -0 +1
+  [0x005D] get_field2               StartLogic    ; stack -1 +2
+  [0x0062] get_loc0                    ; stack -0 +1
+  [0x0063] get_field                systemOpenFormLogicPath    ; stack -1 +1
+  [0x0068] get_arg0                    ; stack -0 +1
+  [0x0069] get_field                m_customizedParams    ; stack -1 +1
+  [0x006E] call_method              nargs=2    ; stack -2 +1
+  [0x0071] return_undef                ; stack -0 +0
+  ; ===== End Function #7 =====
+
+
+  ; ===== Function #8: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=4
+  ;   closure_vars=2  cpool=0  bytecode_len=114  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=59  pc2line_len=8
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] uiEvent              scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] bqlog                var_idx=2 kind=0 const
+  ;   [ 1] appInstance          var_idx=1 kind=0 const
+  ; ----- Bytecode (114 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field                SGameLog    ; stack -1 +1
+  [0x000A] get_field2               info    ; stack -1 +2
+  [0x000F] push_atom_value          [CHonorRoadBusinessLogic] OpenProfileGradeInfoMsgBoxForm    ; stack -0 +1
+  [0x0014] call_method              nargs=1    ; stack -2 +1
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] get_var                  N    ; stack -0 +1
+  [0x001D] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x0022] get_field2               IsFuncOpen    ; stack -1 +2
+  [0x0027] call_method              nargs=0    ; stack -2 +1
+  [0x002A] lnot                        ; stack -1 +1
+  [0x002B] if_false8                -> 0x0043    ; stack -1 +0
+  [0x002D] get_var_ref_check        0    ; stack -0 +1
+  [0x0030] get_field                SGameLog    ; stack -1 +1
+  [0x0035] get_field2               info    ; stack -1 +2
+  [0x003A] push_atom_value          HonorRoad function close    ; stack -0 +1
+  [0x003F] call_method              nargs=1    ; stack -2 +1
+  [0x0042] return_undef                ; stack -0 +0
+  [0x0043] get_var                  N    ; stack -0 +1
+  [0x0048] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x004D] get_field2               IsDLCDownloaded    ; stack -1 +2
+  [0x0052] push_true                   ; stack -0 +1
+  [0x0053] call_method              nargs=1    ; stack -2 +1
+  [0x0056] lnot                        ; stack -1 +1
+  [0x0057] if_false8                -> 0x005A    ; stack -1 +0
+  [0x0059] return_undef                ; stack -0 +0
+  [0x005A] get_var_ref_check        1    ; stack -0 +1
+  [0x005D] get_field2               StartLogic    ; stack -1 +2
+  [0x0062] get_loc0                    ; stack -0 +1
+  [0x0063] get_field                profileGradeInfoMsgBoxFormLogicPath    ; stack -1 +1
+  [0x0068] get_arg0                    ; stack -0 +1
+  [0x0069] get_field                m_customizedParams    ; stack -1 +1
+  [0x006E] call_method              nargs=2    ; stack -2 +1
+  [0x0071] return_undef                ; stack -0 +0
+  ; ===== End Function #8 =====
+
+
+  ; ===== Function #9: function _builtin_0 =====
+  ;   args=1  vars=1  defined_args=1  stack_size=4
+  ;   closure_vars=2  cpool=0  bytecode_len=114  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=1  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=81  pc2line_len=8
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] uiEvent              scope=0 next=0 kind=0 
+  ;   [ 1] this                 scope=0 next=0 kind=0 
+  ; ----- Closure Vars (2) -----
+  ;   [ 0] bqlog                var_idx=2 kind=0 const
+  ;   [ 1] appInstance          var_idx=1 kind=0 const
+  ; ----- Bytecode (114 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] put_loc0                    ; stack -1 +0
+  [0x0002] get_var_ref_check        0    ; stack -0 +1
+  [0x0005] get_field                SGameLog    ; stack -1 +1
+  [0x000A] get_field2               info    ; stack -1 +2
+  [0x000F] push_atom_value          [CHonorRoadBusinessLogic] OpenSymbolManagerForm    ; stack -0 +1
+  [0x0014] call_method              nargs=1    ; stack -2 +1
+  [0x0017] drop                        ; stack -1 +0
+  [0x0018] get_var                  N    ; stack -0 +1
+  [0x001D] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x0022] get_field2               IsFuncOpen    ; stack -1 +2
+  [0x0027] call_method              nargs=0    ; stack -2 +1
+  [0x002A] lnot                        ; stack -1 +1
+  [0x002B] if_false8                -> 0x0043    ; stack -1 +0
+  [0x002D] get_var_ref_check        0    ; stack -0 +1
+  [0x0030] get_field                SGameLog    ; stack -1 +1
+  [0x0035] get_field2               info    ; stack -1 +2
+  [0x003A] push_atom_value          HonorRoad function close    ; stack -0 +1
+  [0x003F] call_method              nargs=1    ; stack -2 +1
+  [0x0042] return_undef                ; stack -0 +0
+  [0x0043] get_var                  N    ; stack -0 +1
+  [0x0048] get_field                CHonorRoadSystem    ; stack -1 +1
+  [0x004D] get_field2               IsDLCDownloaded    ; stack -1 +2
+  [0x0052] push_true                   ; stack -0 +1
+  [0x0053] call_method              nargs=1    ; stack -2 +1
+  [0x0056] lnot                        ; stack -1 +1
+  [0x0057] if_false8                -> 0x005A    ; stack -1 +0
+  [0x0059] return_undef                ; stack -0 +0
+  [0x005A] get_var_ref_check        1    ; stack -0 +1
+  [0x005D] get_field2               StartLogic    ; stack -1 +2
+  [0x0062] get_loc0                    ; stack -0 +1
+  [0x0063] get_field                SymbolManagerFormLogicPath    ; stack -1 +1
+  [0x0068] get_arg0                    ; stack -0 +1
+  [0x0069] get_field                m_customizedParams    ; stack -1 +1
+  [0x006E] call_method              nargs=2    ; stack -2 +1
+  [0x0071] return_undef                ; stack -0 +0
+  ; ===== End Function #9 =====
+
+
+  ; ===== Function #10: function <eval> =====
+  ;   args=0  vars=2  defined_args=0  stack_size=3
+  ;   closure_vars=4  cpool=9  bytecode_len=94  locals=2
+  ;   js_mode=0x01  func_kind=0  has_prototype=0  has_debug=1
+  ;   need_home_object=0  is_derived_ctor=0  super_allowed=0  arguments_allowed=1
+  ;   filename=<prebuilt-mod>  line=1  pc2line_len=28
+  ; ----- Locals / Args (2) -----
+  ;   [ 0] CHonorRoadBusinessLogic scope=2 next=-1 kind=0 const lexical 
+  ;   [ 1] <class_fields_init>  scope=3 next=0 kind=0 const lexical captured
+  ; ----- Closure Vars (4) -----
+  ;   [ 0] CBusinessLogicBase   var_idx=0 kind=0 const
+  ;   [ 1] appInstance          var_idx=1 kind=0 const
+  ;   [ 2] bqlog                var_idx=2 kind=0 const
+  ;   [ 3] CHonorRoadBusinessLogic var_idx=0 kind=0 local 
+  ; ----- Constant Pool (9 entries) -----
+  ;   c[0] _function_1
+  ;   c[1] _function_2
+  ;   c[2] _function_3
+  ;   c[3] _function_4
+  ;   c[4] _function_5
+  ;   c[5] _function_6
+  ;   c[6] _function_7
+  ;   c[7] _function_8
+  ;   c[8] _function_9
+  ; ----- Bytecode (94 bytes) -----
+  [0x0000] push_this                   ; stack -0 +1
+  [0x0001] if_false8                -> 0x0004    ; stack -1 +0
+  [0x0003] return_undef                ; stack -0 +0
+  [0x0004] set_loc_uninitialized    0    ; stack -0 +0
+  [0x0007] get_var_ref_check        0    ; stack -0 +1
+  [0x000A] set_loc_uninitialized    1    ; stack -0 +0
+  [0x000D] push_const8              c[0]    ; stack -0 +1
+  [0x000F] define_class             CHonorRoadBusinessLogic 1    ; stack -2 +2
+  [0x0015] fclosure8                c[1]    ; stack -0 +1
+  [0x0017] define_method            GetCurentApp 0    ; stack -2 +1
+  [0x001D] fclosure8                c[2]    ; stack -0 +1
+  [0x001F] define_method            DoStart 0    ; stack -2 +1
+  [0x0025] fclosure8                c[3]    ; stack -0 +1
+  [0x0027] define_method            DoStop 0    ; stack -2 +1
+  [0x002D] fclosure8                c[4]    ; stack -0 +1
+  [0x002F] define_method            OpenHonorRoadForm 0    ; stack -2 +1
+  [0x0035] fclosure8                c[5]    ; stack -0 +1
+  [0x0037] define_method            OpenGradeInfoForm 0    ; stack -2 +1
+  [0x003D] fclosure8                c[6]    ; stack -0 +1
+  [0x003F] define_method            OpenSystemOpenForm 0    ; stack -2 +1
+  [0x0045] fclosure8                c[7]    ; stack -0 +1
+  [0x0047] define_method            OpenProfileGradeInfoMsgBoxForm 0    ; stack -2 +1
+  [0x004D] fclosure8                c[8]    ; stack -0 +1
+  [0x004F] define_method            OpenSymbolManagerForm 0    ; stack -2 +1
+  [0x0055] undefined                   ; stack -0 +1
+  [0x0056] put_loc1                    ; stack -1 +0
+  [0x0057] drop                        ; stack -1 +0
+  [0x0058] set_loc0                    ; stack -1 +1
+  [0x0059] close_loc                1    ; stack -0 +0
+  [0x005C] put_var_ref3                ; stack -1 +0
+  [0x005D] return_undef                ; stack -0 +0
+  ; ===== End Function #10 =====
+

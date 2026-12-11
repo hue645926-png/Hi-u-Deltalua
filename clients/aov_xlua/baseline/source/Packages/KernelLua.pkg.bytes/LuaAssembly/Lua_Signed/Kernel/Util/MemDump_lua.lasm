@@ -1,0 +1,834 @@
+.version	5.3
+
+.format	0
+.int_size	4
+.size_t_size	4
+.instruction_size	4
+.integer_format	8
+.float_format	8
+.endianness	LITTLE
+
+.op	0	loadnil
+.op	1	loadbool
+.op	2	tforcall
+.op	3	gettabup
+.op	4	call
+.op	5	getupval
+.op	6	setupval
+.op	7	settable
+.op	8	tforloop
+.op	9	setlist
+.op	10	newtable
+.op	11	return
+.op	12	closure
+.op	13	loadkx
+.op	14	loadk
+.op	15	eq
+.op	16	lt
+.op	17	le
+.op	18	move
+.op	19	gettable
+.op	20	jmp
+.op	21	concat
+.op	22	vararg
+.op	23	add
+.op	24	sub
+.op	25	mul
+.op	26	mod
+.op	27	pow
+.op	28	div
+.op	29	idiv
+.op	30	band
+.op	31	bor
+.op	32	bxor
+.op	33	shl
+.op	34	shr
+.op	35	unm
+.op	36	bnot
+.op	37	not
+.op	38	len
+.op	39	settabup
+.op	40	forloop
+.op	41	tailcall
+.op	42	testset
+.op	43	forprep
+.op	44	self
+.op	45	test
+.op	46	extraarg
+
+.function	main
+
+.source	"@Assets/Prefabs/Lua/Kernel/Util/MemDump.lua"
+.linedefined	0
+.lastlinedefined	0
+.numparams	0
+.is_vararg	1
+.maxstacksize	5
+
+.local	"MemDump"	1	8
+.local	"GetName"	2	8
+.local	"CreateObjectReferenceInfoContainer"	3	8
+.local	"CollectObjectReferenceInMemory"	4	8
+
+.upvalue	"_ENV"	0	true
+
+.constant	k0	"MemorySnapshot"
+
+.line	6	newtable      r0     0     0
+.line	22	closure       r1    f0
+.line	43	closure       r2    f1
+.line	232	closure       r3    f2
+.line	261	closure       r4    f3
+.line	234	settable      r0    k0    r4 ; k0 = "MemorySnapshot"
+.line	263	return        r0     2
+.line	263	return        r0     1
+
+.function	main/f0
+
+.source	null
+.linedefined	7
+.lastlinedefined	22
+.numparams	1
+.is_vararg	0
+.maxstacksize	3
+
+.local	"cObject"	0	32
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	""
+.constant	k1	"getmetatable"
+.constant	k2	nil
+.constant	k3	"ToString"
+.constant	k4	"tostring"
+.constant	k5	"null"
+.constant	k6	"name"
+.constant	k7	"[fake null]"
+.constant	k8	"LuaModuleName"
+
+.line	8	test          r0     1
+.line	8	jmp            0    l5
+.line	9	loadk         r1    k0 ; k0 = ""
+.line	9	return        r1     2
+.label	l5
+.line	11	gettabup      r1    u0    k1 ; k1 = "getmetatable"
+.line	11	move          r2    r0
+.line	11	call          r1     2     2
+.line	11	eq             1    r1    k2 ; k2 = nil
+.line	11	jmp            0   l13
+.line	11	gettable      r1    r0    k3 ; k3 = "ToString"
+.line	11	eq             0    r1    k2 ; k2 = nil
+.line	11	jmp            0   l18
+.label	l13
+.line	13	gettabup      r1    u0    k4 ; k4 = "tostring"
+.line	13	move          r2    r0
+.line	13	tailcall      r1     2
+.line	13	return        r1     0
+.line	13	jmp            0   l32
+.label	l18
+.line	14	self          r1    r0    k3 ; k3 = "ToString"
+.line	14	call          r1     2     2
+.line	14	eq             1    r1    k5 ; k5 = "null"
+.line	14	jmp            0   l25
+.line	16	gettable      r1    r0    k6 ; k6 = "name"
+.line	16	return        r1     2
+.line	16	jmp            0   l32
+.label	l25
+.line	19	loadk         r1    k7 ; k7 = "[fake null]"
+.line	19	gettable      r2    r0    k8 ; k8 = "LuaModuleName"
+.line	19	test          r2     1
+.line	19	jmp            0   l30
+.line	19	loadk         r2    k0 ; k0 = ""
+.label	l30
+.line	19	concat        r1    r1    r2
+.line	19	return        r1     2
+.label	l32
+.line	22	return        r0     1
+
+.function	main/f1
+
+.source	null
+.linedefined	25
+.lastlinedefined	43
+.numparams	0
+.is_vararg	0
+.maxstacksize	5
+
+.local	"cContainer"	1	13
+.local	"cObjectReferenceCount"	2	13
+
+.upvalue	"_ENV"	0	false
+
+.constant	k0	"setmetatable"
+.constant	k1	"__mode"
+.constant	k2	"k"
+.constant	k3	"m_cObjectReferenceCount"
+.constant	k4	"m_nStackLevel"
+.constant	k5	-1
+.constant	k6	"m_strShortSrc"
+.constant	k7	"None"
+.constant	k8	"m_nCurrentLine"
+
+.line	27	newtable      r0     0     0
+.line	30	newtable      r1     0     0
+.line	31	gettabup      r2    u0    k0 ; k0 = "setmetatable"
+.line	31	move          r3    r1
+.line	31	newtable      r4     0     1
+.line	31	settable      r4    k1    k2 ; k2 = "k"
+.line	31	call          r2     3     1
+.line	35	settable      r0    k3    r1 ; k3 = "m_cObjectReferenceCo" (truncated)
+.line	38	settable      r0    k4    k5 ; k5 = -1
+.line	39	settable      r0    k6    k7 ; k7 = "None"
+.line	40	settable      r0    k8    k5 ; k5 = -1
+.line	42	return        r0     2
+.line	43	return        r0     1
+
+.function	main/f2
+
+.source	null
+.linedefined	49
+.lastlinedefined	232
+.numparams	3
+.is_vararg	0
+.maxstacksize	19
+
+.local	"strName"	0	379
+.local	"cObject"	0	379
+.local	"cDumpInfoContainer"	0	379
+.local	"cStackInfo"	14	21
+.local	"cRefInfoContainer"	22	379
+.local	"strType"	25	379
+.local	"bWeakK"	84	174
+.local	"bWeakV"	85	174
+.local	"cMt"	88	174
+.local	"strMode"	94	108
+.local	"(for generator)"	132	165
+.local	"(for state)"	132	165
+.local	"(for control)"	132	165
+.local	"k"	133	163
+.local	"v"	133	163
+.local	"cDInfo"	182	245
+.local	"name"	191	245
+.local	"nUpsNum"	209	245
+.local	"(for index)"	212	230
+.local	"(for limit)"	212	230
+.local	"(for step)"	212	230
+.local	"i"	213	229
+.local	"strUpName"	218	229
+.local	"cUpValue"	218	229
+.local	"cEnv"	238	245
+.local	"cEnv"	277	286
+.local	"cMt"	289	298
+.local	"getfenv"	324	350
+.local	"cEnv"	329	338
+.local	"cMt"	341	350
+.local	"name"	360	377
+
+.upvalue	"_ENV"	0	false
+.upvalue	"CollectObjectReferenceInMemory"	3	true
+.upvalue	"GetName"	1	true
+
+.constant	k0	""
+.constant	k1	"m_nStackLevel"
+.constant	k2	0
+.constant	k3	"debug"
+.constant	k4	"getinfo"
+.constant	k5	"Sl"
+.constant	k6	"m_strShortSrc"
+.constant	k7	"short_src"
+.constant	k8	"m_nCurrentLine"
+.constant	k9	"currentline"
+.constant	k10	-1
+.constant	k11	"m_cObjectReferenceCount"
+.constant	k12	"type"
+.constant	k13	"table"
+.constant	k14	"rawget"
+.constant	k15	"__cname"
+.constant	k16	"string"
+.constant	k17	"(class:"
+.constant	k18	")"
+.constant	k19	"class"
+.constant	k20	"_className"
+.constant	k21	"_G"
+.constant	k22	"(_G)"
+.constant	k23	"getmetatable"
+.constant	k24	"__mode"
+.constant	k25	"k"
+.constant	k26	"v"
+.constant	k27	"kv"
+.constant	k28	"insert"
+.constant	k29	"(table)"
+.constant	k30	"pairs"
+.constant	k31	"format"
+.constant	k32	".%s(key)"
+.constant	k33	".%s(val)"
+.constant	k34	"[metatable]"
+.constant	k35	"function"
+.constant	k36	"Su"
+.constant	k37	"[line:"
+.constant	k38	"tostring"
+.constant	k39	"linedefined"
+.constant	k40	"@file:"
+.constant	k41	"]"
+.constant	k42	"nups"
+.constant	k43	1
+.constant	k44	"getupvalue"
+.constant	k45	".%s(ups)"
+.constant	k46	"getfenv"
+.constant	k47	".(env)"
+.constant	k48	"thread"
+.constant	k49	"(thread)"
+.constant	k50	".(metatable)"
+.constant	k51	"userdata"
+.constant	k52	"(userdata)"
+.constant	k53	".\"%s\"(string)"
+
+.line	50	test          r1     1
+.line	50	jmp            0    l4
+.line	51	return        r0     1
+.label	l4
+.line	53	test          r0     1
+.line	53	jmp            0    l7
+.line	54	loadk         r0    k0 ; k0 = ""
+.label	l7
+.line	58	gettable      r3    r2    k1 ; k1 = "m_nStackLevel"
+.line	58	lt             0    k2    r3 ; k2 = 0
+.line	58	jmp            0   l22
+.line	59	gettabup      r3    u0    k3 ; k3 = "debug"
+.line	59	gettable      r3    r3    k4 ; k4 = "getinfo"
+.line	59	gettable      r4    r2    k1 ; k1 = "m_nStackLevel"
+.line	59	loadk         r5    k5 ; k5 = "Sl"
+.line	59	call          r3     3     2
+.line	60	test          r3     0
+.line	60	jmp            0   l21
+.line	61	gettable      r4    r3    k7 ; k7 = "short_src"
+.line	61	settable      r2    k6    r4 ; k6 = "m_strShortSrc"
+.line	62	gettable      r4    r3    k9 ; k9 = "currentline"
+.line	62	settable      r2    k8    r4 ; k8 = "m_nCurrentLine"
+.label	l21
+.line	64	settable      r2    k1   k10 ; k10 = -1
+.label	l22
+.line	68	gettable      r3    r2   k11 ; k11 = "m_cObjectReferenceCo" (truncated)
+.line	69	gettabup      r4    u0   k12 ; k12 = "type"
+.line	69	move          r5    r1
+.line	69	call          r4     2     2
+.line	71	eq             0   k13    r4 ; k13 = "table"
+.line	71	jmp            0  l176
+.line	73	gettabup      r5    u0   k14 ; k14 = "rawget"
+.line	73	move          r6    r1
+.line	73	loadk         r7   k15 ; k15 = "__cname"
+.line	73	call          r5     3     2
+.line	73	test          r5     0
+.line	73	jmp            0   l45
+.line	74	gettabup      r5    u0   k12 ; k12 = "type"
+.line	74	gettable      r6    r1   k15 ; k15 = "__cname"
+.line	74	call          r5     2     2
+.line	74	eq             0   k16    r5 ; k16 = "string"
+.line	74	jmp            0   l78
+.line	75	move          r5    r0
+.line	75	loadk         r6   k17 ; k17 = "(class:"
+.line	75	gettable      r7    r1   k15 ; k15 = "__cname"
+.line	75	loadk         r8   k18 ; k18 = ")"
+.line	75	concat        r0    r5    r8
+.line	76	jmp            0   l78
+.label	l45
+.line	77	gettabup      r5    u0   k14 ; k14 = "rawget"
+.line	77	move          r6    r1
+.line	77	loadk         r7   k19 ; k19 = "class"
+.line	77	call          r5     3     2
+.line	77	test          r5     0
+.line	77	jmp            0   l62
+.line	78	gettabup      r5    u0   k12 ; k12 = "type"
+.line	78	gettable      r6    r1   k19 ; k19 = "class"
+.line	78	call          r5     2     2
+.line	78	eq             0   k16    r5 ; k16 = "string"
+.line	78	jmp            0   l78
+.line	79	move          r5    r0
+.line	79	loadk         r6   k17 ; k17 = "(class:"
+.line	79	gettable      r7    r1   k19 ; k19 = "class"
+.line	79	loadk         r8   k18 ; k18 = ")"
+.line	79	concat        r0    r5    r8
+.line	80	jmp            0   l78
+.label	l62
+.line	81	gettabup      r5    u0   k14 ; k14 = "rawget"
+.line	81	move          r6    r1
+.line	81	loadk         r7   k20 ; k20 = "_className"
+.line	81	call          r5     3     2
+.line	81	test          r5     0
+.line	81	jmp            0   l78
+.line	82	gettabup      r5    u0   k12 ; k12 = "type"
+.line	82	gettable      r6    r1   k20 ; k20 = "_className"
+.line	82	call          r5     2     2
+.line	82	eq             0   k16    r5 ; k16 = "string"
+.line	82	jmp            0   l78
+.line	83	move          r5    r0
+.line	83	loadk         r6   k17 ; k17 = "(class:"
+.line	83	gettable      r7    r1   k20 ; k20 = "_className"
+.line	83	loadk         r8   k18 ; k18 = ")"
+.line	83	concat        r0    r5    r8
+.label	l78
+.line	88	gettabup      r5    u0   k21 ; k21 = "_G"
+.line	88	eq             0    r1    r5
+.line	88	jmp            0   l84
+.line	89	move          r5    r0
+.line	89	loadk         r6   k22 ; k22 = "(_G)"
+.line	89	concat        r0    r5    r6
+.label	l84
+.line	93	loadbool      r5     0     0
+.line	94	loadbool      r6     0     0
+.line	95	gettabup      r7    u0   k23 ; k23 = "getmetatable"
+.line	95	move          r8    r1
+.line	95	call          r7     2     2
+.line	96	test          r7     0
+.line	96	jmp            0  l109
+.line	98	gettabup      r8    u0   k14 ; k14 = "rawget"
+.line	98	move          r9    r7
+.line	98	loadk        r10   k24 ; k24 = "__mode"
+.line	98	call          r8     3     2
+.line	99	test          r8     0
+.line	99	jmp            0  l109
+.line	100	eq             0   k25    r8 ; k25 = "k"
+.line	100	jmp            0  l101
+.line	101	loadbool      r5     1     0
+.line	101	jmp            0  l109
+.label	l101
+.line	102	eq             0   k26    r8 ; k26 = "v"
+.line	102	jmp            0  l105
+.line	103	loadbool      r6     1     0
+.line	103	jmp            0  l109
+.label	l105
+.line	104	eq             0   k27    r8 ; k27 = "kv"
+.line	104	jmp            0  l109
+.line	105	loadbool      r5     1     0
+.line	106	loadbool      r6     1     0
+.label	l109
+.line	112	gettable      r8    r3    r1
+.line	112	test          r8     1
+.line	112	jmp            0  l122
+.line	113	newtable      r8     0     0
+.line	113	settable      r3    r1    r8
+.line	114	gettabup      r8    u0   k13 ; k13 = "table"
+.line	114	gettable      r8    r8   k28 ; k28 = "insert"
+.line	114	gettable      r9    r3    r1
+.line	114	move         r10    r0
+.line	114	loadk        r11   k29 ; k29 = "(table)"
+.line	114	concat       r10   r10   r11
+.line	114	call          r8     3     1
+.line	114	jmp            0  l130
+.label	l122
+.line	116	gettabup      r8    u0   k13 ; k13 = "table"
+.line	116	gettable      r8    r8   k28 ; k28 = "insert"
+.line	116	gettable      r9    r3    r1
+.line	116	move         r10    r0
+.line	116	loadk        r11   k29 ; k29 = "(table)"
+.line	116	concat       r10   r10   r11
+.line	116	call          r8     3     1
+.line	117	return        r0     1
+.label	l130
+.line	121	gettabup      r8    u0   k30 ; k30 = "pairs"
+.line	121	move          r9    r1
+.line	121	call          r8     2     4
+.line	121	jmp            0  l164
+.label	l134
+.line	123	test          r5     1
+.line	123	jmp            0  l149
+.line	124	getupval     r13    u1
+.line	124	move         r14    r0
+.line	124	gettabup     r15    u0   k16 ; k16 = "string"
+.line	124	gettable     r15   r15   k31 ; k31 = "format"
+.line	124	loadk        r16   k32 ; k32 = ".%s(key)"
+.line	124	getupval     r17    u2
+.line	124	move         r18   r11
+.line	124	call         r17     2     0
+.line	124	call         r15     0     2
+.line	124	concat       r14   r14   r15
+.line	124	move         r15   r11
+.line	124	move         r16    r2
+.line	124	call         r13     4     1
+.label	l149
+.line	126	test          r6     1
+.line	126	jmp            0  l164
+.line	127	getupval     r13    u1
+.line	127	move         r14    r0
+.line	127	gettabup     r15    u0   k16 ; k16 = "string"
+.line	127	gettable     r15   r15   k31 ; k31 = "format"
+.line	127	loadk        r16   k33 ; k33 = ".%s(val)"
+.line	127	getupval     r17    u2
+.line	127	move         r18   r11
+.line	127	call         r17     2     0
+.line	127	call         r15     0     2
+.line	127	concat       r14   r14   r15
+.line	127	move         r15   r12
+.line	127	move         r16    r2
+.line	127	call         r13     4     1
+.label	l164
+.line	121	tforcall      r8     2
+.line	121	tforloop     r10  l134
+.line	132	test          r7     0
+.line	132	jmp            0  l379
+.line	133	getupval      r8    u1
+.line	133	move          r9    r0
+.line	133	loadk        r10   k34 ; k34 = "[metatable]"
+.line	133	concat        r9    r9   r10
+.line	133	move         r10    r7
+.line	133	move         r11    r2
+.line	133	call          r8     4     1
+.line	134	jmp            0  l379
+.label	l176
+.line	135	eq             0   k35    r4 ; k35 = "function"
+.line	135	jmp            0  l247
+.line	137	gettabup      r5    u0    k3 ; k3 = "debug"
+.line	137	gettable      r5    r5    k4 ; k4 = "getinfo"
+.line	137	move          r6    r1
+.line	137	loadk         r7   k36 ; k36 = "Su"
+.line	137	call          r5     3     2
+.line	139	move          r6    r0
+.line	139	loadk         r7   k37 ; k37 = "[line:"
+.line	139	gettabup      r8    u0   k38 ; k38 = "tostring"
+.line	139	gettable      r9    r5   k39 ; k39 = "linedefined"
+.line	139	call          r8     2     2
+.line	139	loadk         r9   k40 ; k40 = "@file:"
+.line	139	gettable     r10    r5    k7 ; k7 = "short_src"
+.line	139	loadk        r11   k41 ; k41 = "]"
+.line	139	concat        r6    r6   r11
+.line	141	gettable      r7    r3    r1
+.line	141	test          r7     1
+.line	141	jmp            0  l203
+.line	142	newtable      r7     0     0
+.line	142	settable      r3    r1    r7
+.line	143	gettabup      r7    u0   k13 ; k13 = "table"
+.line	143	gettable      r7    r7   k28 ; k28 = "insert"
+.line	143	gettable      r8    r3    r1
+.line	143	move          r9    r6
+.line	143	call          r7     3     1
+.line	143	jmp            0  l209
+.label	l203
+.line	145	gettabup      r7    u0   k13 ; k13 = "table"
+.line	145	gettable      r7    r7   k28 ; k28 = "insert"
+.line	145	gettable      r8    r3    r1
+.line	145	move          r9    r6
+.line	145	call          r7     3     1
+.line	146	return        r0     1
+.label	l209
+.line	150	gettable      r7    r5   k42 ; k42 = "nups"
+.line	151	loadk         r8   k43 ; k43 = 1
+.line	151	move          r9    r7
+.line	151	loadk        r10   k43 ; k43 = 1
+.line	151	forprep       r8  l230
+.label	l214
+.line	152	gettabup     r12    u0    k3 ; k3 = "debug"
+.line	152	gettable     r12   r12   k44 ; k44 = "getupvalue"
+.line	152	move         r13    r1
+.line	152	move         r14   r11
+.line	152	call         r12     3     3
+.line	153	getupval     r14    u1
+.line	153	move         r15    r0
+.line	153	gettabup     r16    u0   k16 ; k16 = "string"
+.line	153	gettable     r16   r16   k31 ; k31 = "format"
+.line	153	loadk        r17   k45 ; k45 = ".%s(ups)"
+.line	153	move         r18   r12
+.line	153	call         r16     3     2
+.line	153	concat       r15   r15   r16
+.line	153	move         r16   r13
+.line	153	move         r17    r2
+.line	153	call         r14     4     1
+.label	l230
+.line	151	forloop       r8  l214
+.line	157	gettabup      r8    u0    k3 ; k3 = "debug"
+.line	157	gettable      r8    r8   k46 ; k46 = "getfenv"
+.line	157	test          r8     0
+.line	157	jmp            0  l379
+.line	158	gettabup      r8    u0    k3 ; k3 = "debug"
+.line	158	gettable      r8    r8   k46 ; k46 = "getfenv"
+.line	158	move          r9    r1
+.line	158	call          r8     2     2
+.line	159	getupval      r9    u1
+.line	159	move         r10    r0
+.line	159	loadk        r11   k47 ; k47 = ".(env)"
+.line	159	concat       r10   r10   r11
+.line	159	move         r11    r8
+.line	159	move         r12    r2
+.line	159	call          r9     4     1
+.line	160	jmp            0  l379
+.label	l247
+.line	161	eq             0   k48    r4 ; k48 = "thread"
+.line	161	jmp            0  l300
+.line	163	gettable      r5    r3    r1
+.line	163	test          r5     1
+.line	163	jmp            0  l262
+.line	164	newtable      r5     0     0
+.line	164	settable      r3    r1    r5
+.line	165	gettabup      r5    u0   k13 ; k13 = "table"
+.line	165	gettable      r5    r5   k28 ; k28 = "insert"
+.line	165	gettable      r6    r3    r1
+.line	165	move          r7    r0
+.line	165	loadk         r8   k49 ; k49 = "(thread)"
+.line	165	concat        r7    r7    r8
+.line	165	call          r5     3     1
+.line	165	jmp            0  l270
+.label	l262
+.line	167	gettabup      r5    u0   k13 ; k13 = "table"
+.line	167	gettable      r5    r5   k28 ; k28 = "insert"
+.line	167	gettable      r6    r3    r1
+.line	167	move          r7    r0
+.line	167	loadk         r8   k49 ; k49 = "(thread)"
+.line	167	concat        r7    r7    r8
+.line	167	call          r5     3     1
+.line	168	return        r0     1
+.label	l270
+.line	172	gettabup      r5    u0    k3 ; k3 = "debug"
+.line	172	gettable      r5    r5   k46 ; k46 = "getfenv"
+.line	172	test          r5     0
+.line	172	jmp            0  l287
+.line	173	gettabup      r5    u0    k3 ; k3 = "debug"
+.line	173	gettable      r5    r5   k46 ; k46 = "getfenv"
+.line	173	move          r6    r1
+.line	173	call          r5     2     2
+.line	174	test          r5     0
+.line	174	jmp            0  l287
+.line	175	getupval      r6    u1
+.line	175	move          r7    r0
+.line	175	loadk         r8   k47 ; k47 = ".(env)"
+.line	175	concat        r7    r7    r8
+.line	175	move          r8    r5
+.line	175	move          r9    r2
+.line	175	call          r6     4     1
+.label	l287
+.line	180	gettabup      r5    u0   k23 ; k23 = "getmetatable"
+.line	180	move          r6    r1
+.line	180	call          r5     2     2
+.line	181	test          r5     0
+.line	181	jmp            0  l379
+.line	182	getupval      r6    u1
+.line	182	move          r7    r0
+.line	182	loadk         r8   k50 ; k50 = ".(metatable)"
+.line	182	concat        r7    r7    r8
+.line	182	move          r8    r5
+.line	182	move          r9    r2
+.line	182	call          r6     4     1
+.line	183	jmp            0  l379
+.label	l300
+.line	184	eq             0   k51    r4 ; k51 = "userdata"
+.line	184	jmp            0  l352
+.line	186	gettable      r5    r3    r1
+.line	186	test          r5     1
+.line	186	jmp            0  l315
+.line	187	newtable      r5     0     0
+.line	187	settable      r3    r1    r5
+.line	188	gettabup      r5    u0   k13 ; k13 = "table"
+.line	188	gettable      r5    r5   k28 ; k28 = "insert"
+.line	188	gettable      r6    r3    r1
+.line	188	move          r7    r0
+.line	188	loadk         r8   k52 ; k52 = "(userdata)"
+.line	188	concat        r7    r7    r8
+.line	188	call          r5     3     1
+.line	188	jmp            0  l323
+.label	l315
+.line	190	gettabup      r5    u0   k13 ; k13 = "table"
+.line	190	gettable      r5    r5   k28 ; k28 = "insert"
+.line	190	gettable      r6    r3    r1
+.line	190	move          r7    r0
+.line	190	loadk         r8   k52 ; k52 = "(userdata)"
+.line	190	concat        r7    r7    r8
+.line	190	call          r5     3     1
+.line	191	return        r0     1
+.label	l323
+.line	194	gettabup      r5    u0    k3 ; k3 = "debug"
+.line	194	gettable      r5    r5   k46 ; k46 = "getfenv"
+.line	195	test          r5     0
+.line	195	jmp            0  l339
+.line	196	move          r6    r5
+.line	196	move          r7    r1
+.line	196	call          r6     2     2
+.line	197	test          r6     0
+.line	197	jmp            0  l339
+.line	198	getupval      r7    u1
+.line	198	move          r8    r0
+.line	198	loadk         r9   k47 ; k47 = ".(env)"
+.line	198	concat        r8    r8    r9
+.line	198	move          r9    r6
+.line	198	move         r10    r2
+.line	198	call          r7     4     1
+.label	l339
+.line	203	gettabup      r6    u0   k23 ; k23 = "getmetatable"
+.line	203	move          r7    r1
+.line	203	call          r6     2     2
+.line	204	test          r6     0
+.line	204	jmp            0  l379
+.line	205	getupval      r7    u1
+.line	205	move          r8    r0
+.line	205	loadk         r9   k50 ; k50 = ".(metatable)"
+.line	205	concat        r8    r8    r9
+.line	205	move          r9    r6
+.line	205	move         r10    r2
+.line	205	call          r7     4     1
+.line	206	jmp            0  l379
+.label	l352
+.line	208	eq             0   k16    r4 ; k16 = "string"
+.line	208	jmp            0  l379
+.line	210	move          r5    r0
+.line	210	gettabup      r6    u0   k16 ; k16 = "string"
+.line	210	gettable      r6    r6   k31 ; k31 = "format"
+.line	210	loadk         r7   k53 ; k53 = ".\"%s\"(string)"
+.line	210	move          r8    r1
+.line	210	call          r6     3     2
+.line	210	concat        r5    r5    r6
+.line	212	gettable      r6    r3    r1
+.line	212	test          r6     1
+.line	212	jmp            0  l372
+.line	213	newtable      r6     0     0
+.line	213	settable      r3    r1    r6
+.line	214	gettabup      r6    u0   k13 ; k13 = "table"
+.line	214	gettable      r6    r6   k28 ; k28 = "insert"
+.line	214	gettable      r7    r3    r1
+.line	214	move          r8    r5
+.line	214	call          r6     3     1
+.line	214	jmp            0  l379
+.label	l372
+.line	216	gettabup      r6    u0   k13 ; k13 = "table"
+.line	216	gettable      r6    r6   k28 ; k28 = "insert"
+.line	216	gettable      r7    r3    r1
+.line	216	move          r8    r5
+.line	216	call          r6     3     1
+.line	217	return        r0     1
+.line	218	jmp            0  l379
+.label	l379
+.line	232	return        r0     1
+
+.function	main/f3
+
+.source	null
+.linedefined	234
+.lastlinedefined	261
+.numparams	1
+.is_vararg	0
+.maxstacksize	17
+
+.local	"refMap"	0	72
+.local	"cDumpInfoContainer"	2	72
+.local	"cStackInfo"	7	72
+.local	"file"	31	72
+.local	"cRefInfo"	32	72
+.local	"(for generator)"	35	69
+.local	"(for state)"	35	69
+.local	"(for control)"	35	69
+.local	"_"	36	67
+.local	"v"	36	67
+.local	"ref"	49	67
+.local	"name"	55	67
+.local	"paths"	62	67
+
+.upvalue	"CreateObjectReferenceInfoContainer"	2	true
+.upvalue	"_ENV"	0	false
+.upvalue	"CollectObjectReferenceInMemory"	3	true
+.upvalue	"GetName"	1	true
+
+.constant	k0	"debug"
+.constant	k1	"getinfo"
+.constant	k2	2
+.constant	k3	"Sl"
+.constant	k4	"m_strShortSrc"
+.constant	k5	"short_src"
+.constant	k6	"m_nCurrentLine"
+.constant	k7	"currentline"
+.constant	k8	"registry"
+.constant	k9	"getregistry"
+.constant	k10	"assert"
+.constant	k11	"io"
+.constant	k12	"open"
+.constant	k13	"U"
+.constant	k14	"Application"
+.constant	k15	"persistentDataPath"
+.constant	k16	"/XLuaDump.txt"
+.constant	k17	"w"
+.constant	k18	"m_cObjectReferenceCount"
+.constant	k19	"pairs"
+.constant	k20	"type"
+.constant	k21	"function"
+.constant	k22	"ToString"
+.constant	k23	"null"
+.constant	k24	"name"
+.constant	k25	nil
+.constant	k26	"\n"
+.constant	k27	"table"
+.constant	k28	"concat"
+.constant	k29	"write"
+.constant	k30	"close"
+
+.line	237	getupval      r1    u0
+.line	237	call          r1     1     2
+.line	238	gettabup      r2    u1    k0 ; k0 = "debug"
+.line	238	gettable      r2    r2    k1 ; k1 = "getinfo"
+.line	238	loadk         r3    k2 ; k2 = 2
+.line	238	loadk         r4    k3 ; k3 = "Sl"
+.line	238	call          r2     3     2
+.line	239	test          r2     0
+.line	239	jmp            0   l14
+.line	240	gettable      r3    r2    k5 ; k5 = "short_src"
+.line	240	settable      r1    k4    r3 ; k4 = "m_strShortSrc"
+.line	241	gettable      r3    r2    k7 ; k7 = "currentline"
+.line	241	settable      r1    k6    r3 ; k6 = "m_nCurrentLine"
+.label	l14
+.line	245	getupval      r3    u2
+.line	245	loadk         r4    k8 ; k8 = "registry"
+.line	245	gettabup      r5    u1    k0 ; k0 = "debug"
+.line	245	gettable      r5    r5    k9 ; k9 = "getregistry"
+.line	245	call          r5     1     2
+.line	245	move          r6    r1
+.line	245	call          r3     4     1
+.line	246	gettabup      r3    u1   k10 ; k10 = "assert"
+.line	246	gettabup      r4    u1   k11 ; k11 = "io"
+.line	246	gettable      r4    r4   k12 ; k12 = "open"
+.line	246	gettabup      r5    u1   k13 ; k13 = "U"
+.line	246	gettable      r5    r5   k14 ; k14 = "Application"
+.line	246	gettable      r5    r5   k15 ; k15 = "persistentDataPath"
+.line	246	loadk         r6   k16 ; k16 = "/XLuaDump.txt"
+.line	246	concat        r5    r5    r6
+.line	246	loadk         r6   k17 ; k17 = "w"
+.line	246	call          r4     3     0
+.line	246	call          r3     0     2
+.line	247	gettable      r4    r1   k18 ; k18 = "m_cObjectReferenceCo" (truncated)
+.line	249	gettabup      r5    u1   k19 ; k19 = "pairs"
+.line	249	move          r6    r0
+.line	249	call          r5     2     4
+.line	249	jmp            0   l68
+.label	l37
+.line	250	gettabup     r10    u1   k20 ; k20 = "type"
+.line	250	move         r11    r9
+.line	250	call         r10     2     2
+.line	250	eq             1   r10   k21 ; k21 = "function"
+.line	250	jmp            0   l68
+.line	252	self         r10    r9   k22 ; k22 = "ToString"
+.line	252	call         r10     2     2
+.line	252	eq             1   r10   k23 ; k23 = "null"
+.line	252	jmp            0   l49
+.line	252	gettable     r10    r9   k24 ; k24 = "name"
+.line	252	eq             1   r10   k25 ; k25 = nil
+.line	252	jmp            0   l68
+.label	l49
+.line	253	gettable     r10    r4    r9
+.line	254	loadk        r11   k26 ; k26 = "\n"
+.line	254	getupval     r12    u3
+.line	254	move         r13    r9
+.line	254	call         r12     2     2
+.line	254	loadk        r13   k26 ; k26 = "\n"
+.line	254	concat       r11   r11   r13
+.line	255	gettabup     r12    u1   k27 ; k27 = "table"
+.line	255	gettable     r12   r12   k28 ; k28 = "concat"
+.line	255	move         r13   r10
+.line	255	loadk        r14   k26 ; k26 = "\n"
+.line	255	call         r12     3     2
+.line	255	loadk        r13   k26 ; k26 = "\n"
+.line	255	concat       r12   r12   r13
+.line	256	self         r13    r3   k29 ; k29 = "write"
+.line	256	move         r15   r11
+.line	256	move         r16   r12
+.line	256	concat       r15   r15   r16
+.line	256	call         r13     3     1
+.label	l68
+.line	249	tforcall      r5     2
+.line	249	tforloop      r7   l37
+.line	260	self          r5    r3   k30 ; k30 = "close"
+.line	260	call          r5     2     1
+.line	261	return        r0     1
+
