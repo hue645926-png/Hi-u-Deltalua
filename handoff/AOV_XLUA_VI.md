@@ -55,3 +55,11 @@ python3 clients/aov_xlua/auth/smoke_aov.py \
 Smoke kiểm tra `/api/aov/v1/config` trước mọi thay đổi admin, đăng ký release client tương ứng, dùng key test riêng, khóa key và logout. Không dùng key trong ảnh/điện thoại của chủ. Gói client v13 chỉ nên thử trên thiết bị sau khi module đã deploy và release được đăng ký; trước đó endpoint mới trả 404.
 
 Trạng thái triển khai xem báo cáo đi kèm; source/commit và dry-run không chứng minh đã deploy hoặc chạy game.
+
+Preflight công khai: urllib mặc định nhận Cloudflare `403 / 1010`; request
+tự nhận diện `NVHMOD-AOV-XLua/1.0` nhận JSON `404 NOT_FOUND` cho API AOV
+chưa deploy. Smoke dùng User-Agent ứng dụng này. Metadata build đích không
+có `HttpWebRequest.set_UserAgent`, nên client không thêm extern đó; quyền
+đi qua edge của WebRequest native vẫn chưa xác minh trên thiết bị. Xem
+`reports/aov-public-api-predeploy.json`. Không coi lỗi edge này là bằng chứng
+nguyên nhân của `XLua.LuaException` trước đây.

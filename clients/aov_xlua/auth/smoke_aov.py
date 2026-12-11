@@ -39,7 +39,7 @@ def main():
  opener=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
  def request(path,data=None,admin=False,extra_headers=None):
   assert path.startswith('/api/')and not path.startswith('//')
-  headers={'User-Agent':'Mozilla/5.0 NVHMOD-AOV-Integration/1','Accept':'application/json','Origin':base}
+  headers={'User-Agent':'NVHMOD-AOV-XLua/1.0','Accept':'application/json','Origin':base}
   if extra_headers:headers.update(extra_headers)
   if admin and data is not None:headers['X-CSRF-Token']=csrf
   body=None if data is None else json.dumps(data,separators=(',',':')).encode()
