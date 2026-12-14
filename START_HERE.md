@@ -1,3 +1,11 @@
+# Tiến độ Gold Edition — 14/12/2026
+
+Production stable đã phát **NVHMOD V1 - V20.13 GOLD EDITION UI**, release `menu-2d151aba-572c-4472-a64c-1edb882bcfe4`.
+
+Bộ source UI, artwork và báo cáo phát hành nằm tại [handoff/gold-ui/STATUS.md](handoff/gold-ui/STATUS.md). Bộ này lưu riêng để đối chiếu với workspace V20.13. Engine ở thư mục chính của repo vẫn thuộc V20.5 và chưa đồng bộ các thay đổi trung gian. Không coi checkout hiện tại là bản tái dựng đầy đủ production V20.13.
+
+Đã kiểm tra source/bytecode bằng fixture và signed production download. Chưa kiểm chứng trên điện thoại thật. Các mốc bên dưới là lịch sử.
+
 # NVHMOD — đọc trước khi tiếp tục
 
 Repo này là bản bàn giao để chủ dự án tiếp tục bằng công cụ/AI khác. Mốc cập nhật mới nhất: **10/12/2026 (V20.5), giờ Việt Nam**. Không cần đọc lại toàn bộ cuộc trò chuyện.
