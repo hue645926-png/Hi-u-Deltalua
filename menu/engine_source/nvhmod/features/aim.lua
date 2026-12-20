@@ -1,4 +1,5 @@
 local Math=require("nvhmod.engine.math3d")
+local RecoilProfile=require("nvhmod.features.recoil_profile")
 local Aim={}
 Aim.__index=Aim
 local REGIONS={
@@ -13,9 +14,10 @@ local PART_LABELS={head="Đầu",neck="Cổ",chest="Ngực",abdomen="Bụng",pel
     leftCalf="Cẳng chân trái",rightCalf="Cẳng chân phải",leftFoot="Bàn chân trái",rightFoot="Bàn chân phải"}
 function Aim.new(engine,entities,projection,renderer)
     return setmetatable({engine=engine,entities=entities,projection=projection,renderer=renderer,
+        recoilProfile=RecoilProfile.new(engine),
         status="Đã tắt",homingStatus="Đã tắt",projectiles=setmetatable({}, {__mode="k"}),
         aimCircleColor=engine:color(1,.16,.24,.78),homingCircleColor=engine:color(1,.74,.14,.78),
-        lastAmmo=nil,lastFireTime=nil,baseFov=nil,clock=0,recoilStatus="Đã tắt",predictionStatus="Đã tắt",
+        lastAmmo=nil,lastAmmoValue=nil,lastFireTime=nil,baseFov=nil,clock=0,recoilStatus="Đã tắt",predictionStatus="Đã tắt",
         regionStatus="Chưa chọn vùng",regionCursor=0,regionQueries=0,regionProjects=0},Aim)
 end
 function Aim:targetPoint(record,part)
@@ -121,7 +123,8 @@ function Aim:stop()
     self.regionWorld=nil;self.regionPawn=nil;self.regionController=nil;self.regionWeapon=nil
     self.regionStatus="Đã tắt";self.regionQueries=0;self.regionProjects=0
     self.world=nil;self.character=nil;self.controller=nil
-    self.lastWeapon=nil;self.lastAmmo=nil;self.lastFireTime=nil;self.baseFov=nil;self.firing=nil
+    self.lastWeapon=nil;self.lastAmmo=nil;self.lastAmmoValue=nil;self.lastFireTime=nil;self.baseFov=nil;self.firing=nil
+    if self.recoilProfile then self.recoilProfile:reset() end
     self.projectiles=setmetatable({}, {__mode="k"})
 end
 function Aim:camera(snapshot)
@@ -144,14 +147,19 @@ function Aim:trigger(snapshot,settings)
     self.fireSource=type(firing)=="boolean" and "native_or_field" or "unavailable"
     -- GetCurAmmoCount có lời gọi trong dump WeaponHelperTool. Mẫu đầu tiên
     -- chỉ làm mốc; nạp đạn/đổi súng không được coi là một phát bắn.
-    if self.lastWeapon~=weapon then self.lastAmmo=nil;self.lastFireTime=nil end
+    if self.lastWeapon~=weapon then self.lastAmmo=nil;self.lastAmmoValue=nil;self.lastFireTime=nil end
     self.lastWeapon=weapon
-    if type(firing)~="boolean" then
+    local ammoNow
+    if weapon then
         local ammo=tonumber(e:methodValue(weapon,"GetCurAmmoCount") or e:methodValue(weapon,"GetCurrentAmmo") or e:read(weapon,"CurrentAmmo"))
-        if ammo and ammo==ammo and ammo>=0 and ammo<math.huge then
-            if self.lastAmmo and ammo<self.lastAmmo then self.lastFireTime=self.clock
-            elseif self.lastAmmo and ammo>self.lastAmmo then self.lastFireTime=nil end
-            self.lastAmmo=ammo
+        if ammo and ammo==ammo and ammo>=0 and ammo<math.huge then ammoNow=ammo end
+    end
+    self.lastAmmoValue=ammoNow
+    if type(firing)~="boolean" then
+        if ammoNow~=nil then
+            if self.lastAmmo and ammoNow<self.lastAmmo then self.lastFireTime=self.clock
+            elseif self.lastAmmo and ammoNow>self.lastAmmo then self.lastFireTime=nil end
+            self.lastAmmo=ammoNow
             firing=self.lastFireTime~=nil and self.clock-self.lastFireTime<=.22
             self.fireSource="ammo_delta"
         else self.lastAmmo=nil;self.lastFireTime=nil end
@@ -185,21 +193,30 @@ function Aim:trigger(snapshot,settings)
     if firing==nil and aiming==nil then return true,firing,aiming end
     return (settings.aim_fire and firing==true) or (settings.aim_ads and aiming==true),firing,aiming
 end
-function Aim:recoilOffset(settings)
-    if not settings.aim_recoil then self.recoilStatus="Đã tắt";return 0 end
-    if settings.no_recoil or settings.anti_shake then
-        self.recoilStatus="Tạm ngưng: Không giật/Chống rung đang bật";return 0
+function Aim:recoilOffset(settings,snapshot,delta,rawPitch,rawYaw)
+    if not settings.aim_recoil then self.recoilStatus="Đã tắt";return 0,0 end
+    -- Chỉ tạm ngưng khi no_recoil thực sự ghi được hệ số native về 0 (hoặc chưa gắn Weapons trong test đơn lẻ).
+    if (settings.no_recoil or settings.anti_shake) and (not self.weapons or self.weapons.recoilEffective) then
+        self.recoilStatus="Tạm ngưng: Không giật native đang ăn";return 0,0
     end
     if self.firing~=true then
-        self.recoilStatus=self.fireSource=="unavailable" and "Chưa xác định được trạng thái bắn" or "Chờ bắn";return 0
+        if settings.aim_recoil_auto and self.recoilProfile and snapshot then
+            self.recoilProfile:compute(snapshot,settings,false,self.aiming==true,self.lastAmmoValue,delta,rawPitch,rawYaw)
+        end
+        self.recoilStatus=self.fireSource=="unavailable" and "Chưa xác định được trạng thái bắn" or "Chờ bắn";return 0,0
+    end
+    if settings.aim_recoil_auto and self.recoilProfile and snapshot then
+        local p,y,status=self.recoilProfile:compute(snapshot,settings,true,self.aiming==true,self.lastAmmoValue,delta,rawPitch,rawYaw)
+        self.recoilStatus=status
+        return p,y
     end
     local degrees=tonumber(settings.aim_recoil_degrees)
     if not degrees or degrees~=degrees or degrees==math.huge or degrees==-math.huge then
-        self.recoilStatus="Góc bù không hợp lệ";return 0
+        self.recoilStatus="Góc bù không hợp lệ";return 0,0
     end
     degrees=math.max(0,math.min(1.5,degrees))
     self.recoilStatus="Đang bù "..string.format("%.1f",degrees).." độ ("..tostring(self.fireSource)..")"
-    return degrees
+    return degrees,0
 end
 function Aim:predictPoint(snapshot,target,settings,origin,bulletSpeed)
     local point={X=target.point.X,Y=target.point.Y,Z=target.point.Z}
@@ -230,14 +247,14 @@ function Aim:steer(snapshot,target,settings,delta)
     if not origin or not rotation then return false,"Chưa đọc được camera local" end
     local point=self:predictPoint(snapshot,target,settings,origin)
     local pitch,yaw=Math.lookAt(origin,point)
-    -- Bù vào góc đích trước khi làm mượt, không cộng dồn theo frame.
-    -- Đây là góc bù do người dùng chỉnh, không phải phần trăm recoil đo được.
-    pitch=pitch-self:recoilOffset(settings)
-    pitch=math.max(-85,math.min(85,pitch))
     local rawPitch,rawYaw=self.engine:read(rotation,"Pitch"),self.engine:read(rotation,"Yaw")
     if type(rawPitch)~="number" or type(rawYaw)~="number" then return false,"Không đọc được hướng camera" end
     -- QUAN TRỌNG: UE4 lưu Pitch trong [0..360] (vd: nhìn xuống -5° là 355°). Phải chuẩn hóa về [-180..180] trước khi smooth/clamp để không chổng lên +85°!
     local previousPitch,previousYaw=Math.angle(rawPitch),Math.angle(rawYaw)
+    -- Bù vào góc đích theo profile súng + phụ kiện (và vòng tự cân chỉnh), không cộng dồn mù theo frame.
+    local pitchComp,yawComp=self:recoilOffset(settings,snapshot,delta,previousPitch,previousYaw)
+    pitch=math.max(-85,math.min(85,pitch-pitchComp))
+    yaw=Math.angle(yaw-yawComp)
     local speed=math.max(1,math.min(100,tonumber(settings.aim_speed)or 50))
     local amount=speed>=100 and 1 or (1-math.exp(-speed*math.max(.004,delta or .016)*.25))
     local nextPitch=math.max(-85,math.min(85,Math.smooth(previousPitch,pitch,amount)))
@@ -245,13 +262,23 @@ function Aim:steer(snapshot,target,settings,delta)
     local desired,errorMessage=self.engine:construct("Rotator",nextPitch,nextYaw,0)
     if not desired then return false,errorMessage end
     local ok,result=self.engine:method(snapshot.controller,"SetControlRotation",desired)
-    if ok and result~=false then return true,nil end
+    if ok and result~=false then
+        if self.recoilProfile and self.firing==true and self.recoilProfile.currentKey then
+            self.recoilProfile:recordApplied(self.recoilProfile.currentKey,nextPitch,nextYaw)
+        end
+        return true,nil
+    end
     -- Dự phòng khi SetControlRotation bị chặn: xoay trực tiếp qua AddYawInput / AddPitchInput
     local dy=Math.angle(nextYaw-previousYaw)
     local dp=Math.angle(nextPitch-previousPitch)
     local okY=self.engine:method(snapshot.controller,"AddYawInput",dy)
     local okP=self.engine:method(snapshot.controller,"AddPitchInput",-dp)
-    if okY or okP then return true,nil end
+    if okY or okP then
+        if self.recoilProfile and self.firing==true and self.recoilProfile.currentKey then
+            self.recoilProfile:recordApplied(self.recoilProfile.currentKey,nextPitch,nextYaw)
+        end
+        return true,nil
+    end
     return false,tostring(result)
 end
 function Aim:homing(snapshot,records,settings)

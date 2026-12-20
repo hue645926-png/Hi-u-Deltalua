@@ -18,7 +18,7 @@ local Weapons=require("nvhmod.features.weapons")
 local Characters=require("nvhmod.features.characters")
 local Items=require("nvhmod.features.items")
 local Skins=require("nvhmod.features.skins")
-local BUILD_ID="NVHMOD_READABLE_ENGINE_V20_16"
+local BUILD_ID="NVHMOD_READABLE_ENGINE_V20_17"
 local FRAME_SAMPLES=120
 local App={}
 App.__index=App
@@ -45,6 +45,7 @@ function App.new(environment,assets,options)
     self.esp=ESP.new(engine,self.entities,self.projection,self.renderer,self.catalog)
     self.aim=Aim.new(engine,self.entities,self.projection,self.renderer)
     self.weapons=Weapons.new(engine,self.patches)
+    self.aim.weapons=self.weapons
     self.characters=Characters.new(engine,self.resources,self.patches,self.entities)
     self.items=Items.new(engine,self.entities,self.projection,self.renderer,self.catalog)
     self.skins=Skins.new(engine,self.catalog,self.config)

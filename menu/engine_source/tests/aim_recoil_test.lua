@@ -11,7 +11,7 @@ local function setup()
     local engine=Engine.new(e)
     local aim=Aim.new(engine,{}, {},{circle=function()end})
     local settings=Settings.new()
-    settings.aim=true;settings.aim_recoil=true;settings.aim_recoil_degrees=1;settings.aim_speed=100
+    settings.aim=true;settings.aim_recoil=true;settings.aim_recoil_auto=false;settings.aim_recoil_degrees=1;settings.aim_speed=100
     local snapshot={world=e.world,character=e.character,weapon=e.weapon,controller=e.controller}
     local target={record={actor={}},point={X=1000,Y=0,Z=40}}
     aim.select=function()return target end

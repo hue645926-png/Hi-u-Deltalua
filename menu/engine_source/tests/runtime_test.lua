@@ -216,7 +216,7 @@ check((e.aimChanges or 0)>0,"aim writes a smoothed native control rotation")
 local oldSpeed,oldRecoil,oldShake=settings.aim_speed,settings.no_recoil,settings.anti_shake
 settings.aim_speed=100;settings.no_recoil=false;settings.anti_shake=false;frames(2)
 local unadjustedPitch=e.rotation.Pitch
-settings.aim_recoil=true;settings.aim_recoil_degrees=.5;frames(2)
+settings.aim_recoil=true;settings.aim_recoil_auto=false;settings.aim_recoil_degrees=.5;frames(2)
 check(math.abs(e.rotation.Pitch-(unadjustedPitch-.5))<1e-7,"runtime applies configured recoil offset before setting camera rotation")
 frames(10)
 check(math.abs(e.rotation.Pitch-(unadjustedPitch-.5))<1e-7,"runtime recoil offset remains bounded while firing")

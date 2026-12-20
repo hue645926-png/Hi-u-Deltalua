@@ -27,7 +27,7 @@ local Weapons=require("nvhmod.features.weapons")
 local Characters=require("nvhmod.features.characters")
 local Items=require("nvhmod.features.items")
 local Skins=require("nvhmod.features.skins")
-local BUILD_ID="NVHMOD_READABLE_ENGINE_V20_16"
+local BUILD_ID="NVHMOD_READABLE_ENGINE_V20_17"
 local FRAME_SAMPLES=120
 local App={}
 App.__index=App
@@ -54,6 +54,7 @@ function App.new(environment,assets,options)
     self.esp=ESP.new(engine,self.entities,self.projection,self.renderer,self.catalog)
     self.aim=Aim.new(engine,self.entities,self.projection,self.renderer)
     self.weapons=Weapons.new(engine,self.patches)
+    self.aim.weapons=self.weapons
     self.characters=Characters.new(engine,self.resources,self.patches,self.entities)
     self.items=Items.new(engine,self.entities,self.projection,self.renderer,self.catalog)
     self.skins=Skins.new(engine,self.catalog,self.config)
@@ -1694,6 +1695,7 @@ end
 loaders["nvhmod.features.aim"]=function(require)
 local _ENV=environment
 local Math=require("nvhmod.engine.math3d")
+local RecoilProfile=require("nvhmod.features.recoil_profile")
 local Aim={}
 Aim.__index=Aim
 local REGIONS={
@@ -1708,9 +1710,10 @@ local PART_LABELS={head="Đầu",neck="Cổ",chest="Ngực",abdomen="Bụng",pel
     leftCalf="Cẳng chân trái",rightCalf="Cẳng chân phải",leftFoot="Bàn chân trái",rightFoot="Bàn chân phải"}
 function Aim.new(engine,entities,projection,renderer)
     return setmetatable({engine=engine,entities=entities,projection=projection,renderer=renderer,
+        recoilProfile=RecoilProfile.new(engine),
         status="Đã tắt",homingStatus="Đã tắt",projectiles=setmetatable({}, {__mode="k"}),
         aimCircleColor=engine:color(1,.16,.24,.78),homingCircleColor=engine:color(1,.74,.14,.78),
-        lastAmmo=nil,lastFireTime=nil,baseFov=nil,clock=0,recoilStatus="Đã tắt",predictionStatus="Đã tắt",
+        lastAmmo=nil,lastAmmoValue=nil,lastFireTime=nil,baseFov=nil,clock=0,recoilStatus="Đã tắt",predictionStatus="Đã tắt",
         regionStatus="Chưa chọn vùng",regionCursor=0,regionQueries=0,regionProjects=0},Aim)
 end
 function Aim:targetPoint(record,part)
@@ -1816,7 +1819,8 @@ function Aim:stop()
     self.regionWorld=nil;self.regionPawn=nil;self.regionController=nil;self.regionWeapon=nil
     self.regionStatus="Đã tắt";self.regionQueries=0;self.regionProjects=0
     self.world=nil;self.character=nil;self.controller=nil
-    self.lastWeapon=nil;self.lastAmmo=nil;self.lastFireTime=nil;self.baseFov=nil;self.firing=nil
+    self.lastWeapon=nil;self.lastAmmo=nil;self.lastAmmoValue=nil;self.lastFireTime=nil;self.baseFov=nil;self.firing=nil
+    if self.recoilProfile then self.recoilProfile:reset() end
     self.projectiles=setmetatable({}, {__mode="k"})
 end
 function Aim:camera(snapshot)
@@ -1839,14 +1843,19 @@ function Aim:trigger(snapshot,settings)
     self.fireSource=type(firing)=="boolean" and "native_or_field" or "unavailable"
     -- GetCurAmmoCount có lời gọi trong dump WeaponHelperTool. Mẫu đầu tiên
     -- chỉ làm mốc; nạp đạn/đổi súng không được coi là một phát bắn.
-    if self.lastWeapon~=weapon then self.lastAmmo=nil;self.lastFireTime=nil end
+    if self.lastWeapon~=weapon then self.lastAmmo=nil;self.lastAmmoValue=nil;self.lastFireTime=nil end
     self.lastWeapon=weapon
-    if type(firing)~="boolean" then
+    local ammoNow
+    if weapon then
         local ammo=tonumber(e:methodValue(weapon,"GetCurAmmoCount") or e:methodValue(weapon,"GetCurrentAmmo") or e:read(weapon,"CurrentAmmo"))
-        if ammo and ammo==ammo and ammo>=0 and ammo<math.huge then
-            if self.lastAmmo and ammo<self.lastAmmo then self.lastFireTime=self.clock
-            elseif self.lastAmmo and ammo>self.lastAmmo then self.lastFireTime=nil end
-            self.lastAmmo=ammo
+        if ammo and ammo==ammo and ammo>=0 and ammo<math.huge then ammoNow=ammo end
+    end
+    self.lastAmmoValue=ammoNow
+    if type(firing)~="boolean" then
+        if ammoNow~=nil then
+            if self.lastAmmo and ammoNow<self.lastAmmo then self.lastFireTime=self.clock
+            elseif self.lastAmmo and ammoNow>self.lastAmmo then self.lastFireTime=nil end
+            self.lastAmmo=ammoNow
             firing=self.lastFireTime~=nil and self.clock-self.lastFireTime<=.22
             self.fireSource="ammo_delta"
         else self.lastAmmo=nil;self.lastFireTime=nil end
@@ -1880,21 +1889,30 @@ function Aim:trigger(snapshot,settings)
     if firing==nil and aiming==nil then return true,firing,aiming end
     return (settings.aim_fire and firing==true) or (settings.aim_ads and aiming==true),firing,aiming
 end
-function Aim:recoilOffset(settings)
-    if not settings.aim_recoil then self.recoilStatus="Đã tắt";return 0 end
-    if settings.no_recoil or settings.anti_shake then
-        self.recoilStatus="Tạm ngưng: Không giật/Chống rung đang bật";return 0
+function Aim:recoilOffset(settings,snapshot,delta,rawPitch,rawYaw)
+    if not settings.aim_recoil then self.recoilStatus="Đã tắt";return 0,0 end
+    -- Chỉ tạm ngưng khi no_recoil thực sự ghi được hệ số native về 0 (hoặc chưa gắn Weapons trong test đơn lẻ).
+    if (settings.no_recoil or settings.anti_shake) and (not self.weapons or self.weapons.recoilEffective) then
+        self.recoilStatus="Tạm ngưng: Không giật native đang ăn";return 0,0
     end
     if self.firing~=true then
-        self.recoilStatus=self.fireSource=="unavailable" and "Chưa xác định được trạng thái bắn" or "Chờ bắn";return 0
+        if settings.aim_recoil_auto and self.recoilProfile and snapshot then
+            self.recoilProfile:compute(snapshot,settings,false,self.aiming==true,self.lastAmmoValue,delta,rawPitch,rawYaw)
+        end
+        self.recoilStatus=self.fireSource=="unavailable" and "Chưa xác định được trạng thái bắn" or "Chờ bắn";return 0,0
+    end
+    if settings.aim_recoil_auto and self.recoilProfile and snapshot then
+        local p,y,status=self.recoilProfile:compute(snapshot,settings,true,self.aiming==true,self.lastAmmoValue,delta,rawPitch,rawYaw)
+        self.recoilStatus=status
+        return p,y
     end
     local degrees=tonumber(settings.aim_recoil_degrees)
     if not degrees or degrees~=degrees or degrees==math.huge or degrees==-math.huge then
-        self.recoilStatus="Góc bù không hợp lệ";return 0
+        self.recoilStatus="Góc bù không hợp lệ";return 0,0
     end
     degrees=math.max(0,math.min(1.5,degrees))
     self.recoilStatus="Đang bù "..string.format("%.1f",degrees).." độ ("..tostring(self.fireSource)..")"
-    return degrees
+    return degrees,0
 end
 function Aim:predictPoint(snapshot,target,settings,origin,bulletSpeed)
     local point={X=target.point.X,Y=target.point.Y,Z=target.point.Z}
@@ -1925,14 +1943,14 @@ function Aim:steer(snapshot,target,settings,delta)
     if not origin or not rotation then return false,"Chưa đọc được camera local" end
     local point=self:predictPoint(snapshot,target,settings,origin)
     local pitch,yaw=Math.lookAt(origin,point)
-    -- Bù vào góc đích trước khi làm mượt, không cộng dồn theo frame.
-    -- Đây là góc bù do người dùng chỉnh, không phải phần trăm recoil đo được.
-    pitch=pitch-self:recoilOffset(settings)
-    pitch=math.max(-85,math.min(85,pitch))
     local rawPitch,rawYaw=self.engine:read(rotation,"Pitch"),self.engine:read(rotation,"Yaw")
     if type(rawPitch)~="number" or type(rawYaw)~="number" then return false,"Không đọc được hướng camera" end
     -- QUAN TRỌNG: UE4 lưu Pitch trong [0..360] (vd: nhìn xuống -5° là 355°). Phải chuẩn hóa về [-180..180] trước khi smooth/clamp để không chổng lên +85°!
     local previousPitch,previousYaw=Math.angle(rawPitch),Math.angle(rawYaw)
+    -- Bù vào góc đích theo profile súng + phụ kiện (và vòng tự cân chỉnh), không cộng dồn mù theo frame.
+    local pitchComp,yawComp=self:recoilOffset(settings,snapshot,delta,previousPitch,previousYaw)
+    pitch=math.max(-85,math.min(85,pitch-pitchComp))
+    yaw=Math.angle(yaw-yawComp)
     local speed=math.max(1,math.min(100,tonumber(settings.aim_speed)or 50))
     local amount=speed>=100 and 1 or (1-math.exp(-speed*math.max(.004,delta or .016)*.25))
     local nextPitch=math.max(-85,math.min(85,Math.smooth(previousPitch,pitch,amount)))
@@ -1940,13 +1958,23 @@ function Aim:steer(snapshot,target,settings,delta)
     local desired,errorMessage=self.engine:construct("Rotator",nextPitch,nextYaw,0)
     if not desired then return false,errorMessage end
     local ok,result=self.engine:method(snapshot.controller,"SetControlRotation",desired)
-    if ok and result~=false then return true,nil end
+    if ok and result~=false then
+        if self.recoilProfile and self.firing==true and self.recoilProfile.currentKey then
+            self.recoilProfile:recordApplied(self.recoilProfile.currentKey,nextPitch,nextYaw)
+        end
+        return true,nil
+    end
     -- Dự phòng khi SetControlRotation bị chặn: xoay trực tiếp qua AddYawInput / AddPitchInput
     local dy=Math.angle(nextYaw-previousYaw)
     local dp=Math.angle(nextPitch-previousPitch)
     local okY=self.engine:method(snapshot.controller,"AddYawInput",dy)
     local okP=self.engine:method(snapshot.controller,"AddPitchInput",-dp)
-    if okY or okP then return true,nil end
+    if okY or okP then
+        if self.recoilProfile and self.firing==true and self.recoilProfile.currentKey then
+            self.recoilProfile:recordApplied(self.recoilProfile.currentKey,nextPitch,nextYaw)
+        end
+        return true,nil
+    end
     return false,tostring(result)
 end
 function Aim:homing(snapshot,records,settings)
@@ -3543,6 +3571,291 @@ return Items
 
 end
 
+-- ===== MODULE: nvhmod.features.recoil_profile =====
+loaders["nvhmod.features.recoil_profile"]=function(require)
+local _ENV=environment
+-- Tự động nhận diện vũ khí + phụ kiện (qua WeaponHelperTool / WeaponDesc), tính hệ số bù giật dọc/ngang theo viên bắn & ADS/Hipfire,
+-- kèm vòng tự cân chỉnh (closed-loop) lưu riêng trong phiên theo khóa (weaponId|partHash).
+local Math=require("nvhmod.engine.math3d")
+local RecoilProfile={}
+RecoilProfile.__index=RecoilProfile
+
+local function clamp(v,lo,hi)
+    if v<lo then return lo end
+    if v>hi then return hi end
+    return v
+end
+
+local function finite(v)
+    local n=tonumber(v)
+    if n and n==n and math.abs(n)<math.huge then return n end
+end
+
+local function shotCurve(index)
+    if index<=1 then return .78 end
+    if index==2 then return .95 end
+    if index==3 then return 1.08 end
+    if index<=8 then return 1.15 end
+    if index<=14 then return 1.08 end
+    return 1.00
+end
+
+function RecoilProfile.new(engine)
+    return setmetatable({
+        engine=engine,
+        profiles={},
+        currentKey=nil,
+        weaponId=nil,
+        partCount=0,
+        partHash="",
+        shotIndex=0,
+        lastAmmo=nil,
+        lastFireClock=-10,
+        lastShotClock=-10,
+        lastTargetPitch=nil,
+        lastTargetYaw=nil,
+        lastWeaponKey=nil,
+        clock=0,
+        status="Chưa có dữ liệu súng",
+        attrSource="none",
+        control=nil,
+        stability=nil,
+    },RecoilProfile)
+end
+
+function RecoilProfile:resetShot()
+    self.shotIndex=0
+    self.lastTargetPitch=nil
+    self.lastTargetYaw=nil
+end
+
+function RecoilProfile:reset()
+    self:resetShot()
+    self.lastAmmo=nil
+    self.lastWeaponKey=nil
+    self.currentKey=nil
+    self.weaponId=nil
+    self.partCount=0
+    self.partHash=""
+    self.attrSource="none"
+    self.control=nil
+    self.stability=nil
+    self.status="Chưa có dữ liệu súng"
+end
+
+function RecoilProfile:collectParts(weapon,desc)
+    local e=self.engine
+    local ids={}
+    local function pushId(raw)
+        local id=e:id(raw)
+        if not id and (type(raw)=="table" or type(raw)=="userdata") then
+            id=e:id(e:read(raw,"ItemId")) or e:id(e:read(raw,"ItemID")) or e:id(e:read(raw,"PartId"))
+                or e:id(e:read(raw,"PartID")) or e:id(e:read(raw,"ID")) or e:id(e:read(raw,"id"))
+        end
+        if id then ids[#ids+1]=tostring(id) end
+    end
+    local function scanList(list)
+        if not list then return end
+        local vals=e:arrayValues(list,24)
+        if #vals>0 then
+            for _,item in ipairs(vals) do pushId(item) end
+        elseif type(list)=="table" then
+            local count=0
+            for _,item in pairs(list) do
+                pushId(item)
+                count=count+1
+                if count>=24 then break end
+            end
+        end
+    end
+    if desc then
+        scanList(e:methodValue(desc,"GetPartIds"))
+        if #ids==0 then scanList(e:read(desc,"PartIds")) end
+        if #ids==0 then scanList(e:read(desc,"PartNodes")) end
+        if #ids==0 then scanList(e:read(desc,"WeaponParts")) end
+        if #ids==0 then scanList(e:read(desc,"Parts")) end
+    end
+    if #ids==0 and weapon then
+        scanList(e:methodValue(weapon,"GetWeaponParts"))
+        if #ids==0 then scanList(e:read(weapon,"WeaponParts")) end
+        if #ids==0 then scanList(e:read(weapon,"AttachmentList")) end
+        if #ids==0 then scanList(e:read(weapon,"Parts")) end
+    end
+    table.sort(ids)
+    -- Loại bỏ trùng lặp liền kề nhưng giữ thứ tự cố định để tạo partHash ổn định.
+    local unique={}
+    for _,id in ipairs(ids) do
+        if unique[#unique]~=id then unique[#unique+1]=id end
+    end
+    return unique,table.concat(unique,",")
+end
+
+function RecoilProfile:readAttributes(weaponId,desc)
+    local e=self.engine
+    local tool=e:module("WeaponHelperTool") or e:resolve("WeaponHelperTool")
+    local attr,source=nil,"adaptive"
+    if tool and desc then
+        local struct=e:construct("WeaponDataAttribute") or e:construct("FWeaponDataAttribute")
+        local out=e:staticValue(tool,"GetWeaponDataAttribute",struct,desc)
+        if not out and struct then out=e:methodValue(tool,"GetWeaponDataAttribute",struct,desc) end
+        if out then attr=out;source="final_attr" end
+    end
+    if not attr and tool and weaponId then
+        local cfg=e:staticValue(tool,"GetWeaponAttributeConfig",weaponId)
+        if not cfg then cfg=e:methodValue(tool,"GetWeaponAttributeConfig",weaponId) end
+        if cfg then attr=cfg;source="base_cfg" end
+    end
+    local control,stability
+    if attr then
+        control=finite(e:read(attr,"RecoilControl")) or finite(e:read(attr,"VerticalRecoilControl"))
+            or finite(e:read(attr,"Control"))
+        stability=finite(e:read(attr,"WeaponStability")) or finite(e:read(attr,"Stability"))
+            or finite(e:read(attr,"HorizontalRecoilControl"))
+    end
+    -- Chuẩn hóa chỉ số DFM (thang 0..100; giá trị lớn hơn = súng càng đầm, ít giật hơn).
+    local basePitch=.55
+    local baseYaw=0
+    if control then
+        local c=clamp(control,0,100)
+        basePitch=clamp(1.05*(1-c/135),.22,1.05)
+    end
+    if stability then
+        local s=clamp(stability,0,100)
+        -- Khi súng kém ổn định, dùng biên nhỏ an toàn; phần lệch hướng chính do vòng tự học cân chỉnh.
+        baseYaw=clamp(.08*(1-s/100),0,.08)
+    end
+    return {
+        source=source,
+        control=control,
+        stability=stability,
+        basePitch=basePitch,
+        baseYaw=baseYaw,
+        learnedPitch=nil,
+        learnedYaw=nil,
+        samples=0,
+    }
+end
+
+function RecoilProfile:ensureProfile(snapshot)
+    local e=self.engine
+    local weapon=snapshot and snapshot.weapon
+    local weaponId=(snapshot and snapshot.weaponId)
+        or (weapon and (e:id(e:methodValue(weapon,"GetWeaponID")) or e:id(e:read(weapon,"WeaponId")) or e:id(e:read(weapon,"ItemID"))))
+    local desc=weapon and (e:read(weapon,"WeaponDesc") or e:methodValue(weapon,"GetWeaponDesc")
+        or e:read(weapon,"ModularWeaponDesc") or e:read(weapon,"_weaponDesc"))
+    local parts,partHash=self:collectParts(weapon,desc)
+    local key=tostring(weaponId or "unknown").."|"..partHash
+    local changed=(self.currentKey~=key)
+    local entry=self.profiles[key]
+    if not entry then
+        entry=self:readAttributes(weaponId,desc)
+        entry.weaponId=weaponId
+        entry.partCount=#parts
+        entry.partHash=partHash
+        self.profiles[key]=entry
+    end
+    if changed then
+        self.currentKey=key
+        self.weaponId=weaponId
+        self.partCount=#parts
+        self.partHash=partHash
+        self.attrSource=entry.source
+        self.control=entry.control
+        self.stability=entry.stability
+        self.lastAmmo=nil
+        self:resetShot()
+    end
+    return entry,key,changed
+end
+
+function RecoilProfile:observeKick(entry,key,rawPitch,rawYaw,firing,ammoDelta)
+    if not firing or ammoDelta<=0 or not rawPitch or not rawYaw then return end
+    if self.lastWeaponKey~=key or self.lastTargetPitch==nil or self.lastTargetYaw==nil then return end
+    local kickP=Math.angle(rawPitch-self.lastTargetPitch)
+    local kickY=Math.angle(rawYaw-self.lastTargetYaw)
+    -- Bỏ qua các bước xoay tay/flick lớn để không học sai độ giật.
+    if math.abs(kickP)>3.5 or math.abs(kickY)>2.0 then return end
+    if kickP>=-.05 then
+        local targetP=clamp((entry.learnedPitch or entry.basePitch)+kickP*.65,0,2.0)
+        if entry.learnedPitch then entry.learnedPitch=entry.learnedPitch*.82+targetP*.18
+        else entry.learnedPitch=entry.basePitch*.55+targetP*.45 end
+    end
+    local targetY=clamp((entry.learnedYaw or 0)+kickY*.5,-.6,.6)
+    if entry.learnedYaw then entry.learnedYaw=entry.learnedYaw*.85+targetY*.15
+    else entry.learnedYaw=targetY*.35 end
+    entry.samples=entry.samples+1
+end
+
+function RecoilProfile:recordApplied(key,pitch,yaw)
+    self.lastWeaponKey=key
+    self.lastTargetPitch=pitch
+    self.lastTargetYaw=yaw
+end
+
+function RecoilProfile:compute(snapshot,settings,firing,aiming,ammo,delta,rawPitch,rawYaw)
+    self.clock=self.clock+(delta or .016)
+    local entry,key=self:ensureProfile(snapshot)
+    local ammoDelta,reloaded=0,false
+    local numAmmo=finite(ammo)
+    if numAmmo and numAmmo>=0 then
+        if self.lastAmmo~=nil then
+            if numAmmo<self.lastAmmo then ammoDelta=math.floor(self.lastAmmo-numAmmo+.5)
+            elseif numAmmo>self.lastAmmo then self:resetShot();reloaded=true end
+        end
+        self.lastAmmo=numAmmo
+    end
+    if reloaded then
+        self.status="Đang nạp đạn • "..self:describe(entry)
+        return 0,0,self.status
+    end
+    if not firing then
+        if self.clock-self.lastFireClock>=.25 then self:resetShot() end
+        self.status="Chờ bắn • "..self:describe(entry)
+        return 0,0,self.status
+    end
+    self.lastFireClock=self.clock
+    if ammoDelta>0 then
+        self.shotIndex=self.shotIndex+ammoDelta
+        self.lastShotClock=self.clock
+    elseif self.shotIndex==0 or self.clock-self.lastShotClock>=.10 then
+        self.shotIndex=self.shotIndex+1
+        self.lastShotClock=self.clock
+    end
+    self:observeKick(entry,key,rawPitch,rawYaw,firing,ammoDelta)
+
+    local strength=finite(settings.aim_recoil_strength)
+    if strength==nil then strength=70 end
+    strength=clamp(strength,0,100)
+    if strength<=0 then
+        self.status="Mức giảm giật 0% • "..self:describe(entry)
+        return 0,0,self.status
+    end
+    local cap=finite(settings.aim_recoil_degrees)
+    if not cap or cap<=0 then cap=1.5 end
+    local maxPitch=clamp(cap*1.4,.5,2.1)
+    local curve=shotCurve(self.shotIndex)
+    local adsScale=aiming and .85 or 1.15
+    local pitchBase=(entry.samples>=2 and entry.learnedPitch) or entry.basePitch
+    local yawBase=(entry.samples>=2 and entry.learnedYaw) or 0
+    local pitchDeg=clamp(pitchBase*curve*adsScale*(strength/100),0,maxPitch)
+    local yawDeg=clamp(yawBase*adsScale*(strength/100),-.6,.6)
+    local stance=aiming and "ADS" or "HIP"
+    local modeTag=entry.samples>=2 and ("auto+"..entry.samples) or entry.source
+    self.status=string.format("%s • %s • viên %d • %s • bù %.2f°/%.2f°",
+        self:describe(entry),modeTag,self.shotIndex,stance,pitchDeg,yawDeg)
+    return pitchDeg,yawDeg,self.status
+end
+
+function RecoilProfile:describe(entry)
+    local idText=entry.weaponId and tostring(entry.weaponId) or "?"
+    local ctrlText=entry.control and ("Ctrl "..math.floor(entry.control+.5)) or "Ctrl ?"
+    return "Súng "..idText.." ("..entry.partCount.." PK, "..ctrlText..")"
+end
+
+return RecoilProfile
+
+end
+
 -- ===== MODULE: nvhmod.features.skins =====
 loaders["nvhmod.features.skins"]=function(require)
 local _ENV=environment
@@ -3857,17 +4170,17 @@ local _ENV=environment
 local Weapons={}
 Weapons.__index=Weapons
 local GROUPS={
-    no_recoil={paths={"WeaponBase/WeaponRecoilTable","weaponBase/weaponrecoiltable","/Game/DataTables/WeaponBase/WeaponRecoilTable"},fields={
+    no_recoil={paths={"WeaponBase/WeaponRecoilTable","weaponBase/weaponrecoiltable","WeaponRecoilTable","/Game/DataTables/WeaponBase/WeaponRecoilTable"},fields={
         FireRecoilVerticalScale=0,FireRecoilHorizontalScale=0,RecoilScale=0,
         RecoilPitch=0,RecoilYaw=0,VerticalRecoil=0,HorizontalRecoil=0,
         VerticalRecoilSpeed=0,HorizontalRecoilSpeed=0,VerticalRecoilSpeedForZoomIn=0,HorizontalRecoilSpeedForZoomIn=0,
         RecoilShakePitch=0,RecoilShakeYaw=0,bEnableRecoil=false,
         CameraRecoilScale=0,GunRecoilScale=0,RecoilUp=0,RecoilSide=0}},
-    no_spread={paths={"WeaponBase/WeaponSpreadTable","weaponBase/weaponspreadtable","/Game/DataTables/WeaponBase/WeaponSpreadTable"},fields={
+    no_spread={paths={"WeaponBase/WeaponSpreadTable","weaponBase/weaponspreadtable","WeaponSpreadTable","/Game/DataTables/WeaponBase/WeaponSpreadTable"},fields={
         Spread=0,SpreadMax=0,SpreadMaxFinal=0,ExtraSpread=0,
         FireSpreadFactor=0,LuaDisplaySpreadFactor=0,LuaDisplaySpreadUIFactor=0,
         BaseSpread=0,AimSpread=0,HipSpread=0,MoveSpread=0,JumpSpread=0}},
-    anti_shake={paths={"WeaponBase/WeaponRecoilTable","weaponBase/weaponrecoiltable","/Game/DataTables/WeaponBase/WeaponRecoilTable"},fields={
+    anti_shake={paths={"WeaponBase/WeaponRecoilTable","weaponBase/weaponrecoiltable","WeaponRecoilTable","/Game/DataTables/WeaponBase/WeaponRecoilTable"},fields={
         EnableSpringGunKick=false,RecoilShakePitch=0,RecoilShakeYaw=0,
         SideAimingRecoilShakeFactor=0,SpringGunKick=0,CameraShakeScale=0,
         GunSwayScale=0,SwayScale=0,BreathSwayScale=0,bEnableCameraShake=false}},
@@ -3928,9 +4241,12 @@ local SPREAD_CHANNEL={
 local USERDATA_KEYS={
     "EnableSpringGunKick","bEnableRecoil","bEnableCameraShake",
     "RecoilShakePitch","RecoilShakeYaw","RecoilShakePitchWithCurve","RecoilShakeYawWithCurve",
-    "SideAimingRecoilShakeFactor","SpringGunKick",
+    "RecoilShakeScale","SideAimingRecoilShakeFactor","SpringGunKick",
     "WeaponDataSpringGunKick","WeaponRecoilShake","WeaponRecoilShakeElementConfig",
     "WeaponRecoilShakeManualCurveConfigs","WeaponRecoilShakeWithCurve",
+    "RecoilPitch","RecoilYaw","VerticalRecoil","HorizontalRecoil",
+    "CameraRecoilScale","GunRecoilScale","RecoilUp","RecoilSide",
+    "GunSwayScale","SwayScale","BreathSwayScale",
     "HorizontalRecoilSpeed","VerticalRecoilSpeed","HorizontalRecoilSpeedForZoomIn","VerticalRecoilSpeedForZoomIn",
     "FireRecoilVerticalScale","FireRecoilHorizontalScale","RecoilScale","CameraShakeScale",
     "Spread","SpreadMax","SpreadMaxFinal","ExtraSpread","FireSpreadFactor","FireSpreadItems",
@@ -3977,7 +4293,7 @@ function Weapons:extendObject(obj,parent,key,depth)
     end
     return obj
 end
-function Weapons:applyTable(scope,specification)
+function Weapons:applyTable(scope,specification,weaponId)
     local data
     for _,path in ipairs(specification.paths or {})do
         data=self.engine:gameTable(path,true)
@@ -3989,7 +4305,7 @@ function Weapons:applyTable(scope,specification)
     local channelMap=(scope=="no_spread") and SPREAD_CHANNEL or RECOIL_CHANNEL
     local updated=0
     local seen={}
-    local budget=6000
+    local budget=12000
     local function walk(obj,depth,inChannel)
         if budget<=0 or depth>8 or obj==nil or seen[obj] then return end
         local t=type(obj)
@@ -4041,6 +4357,21 @@ function Weapons:applyTable(scope,specification)
                         local child=self:extendObject(val,obj,key,depth)
                         walk(child,depth+1,inChannel or channelMap[key]==true)
                     end
+                end
+            end
+        end
+    end
+    -- Ưu tiên dòng của vũ khí đang cầm trước khi duyệt phần còn lại của bảng.
+    if weaponId~=nil then
+        for _,idKey in ipairs({weaponId,tostring(weaponId)}) do
+            local row=data[idKey]
+            if type(row)=="table" or type(row)=="userdata" then
+                local before=updated
+                local child=self:extendObject(row,data,idKey,0)
+                walk(child,1,false)
+                if native~=data and updated>before then
+                    local bound=self.writebacks[data] and self.writebacks[data][idKey]
+                    self:bindWriteback(native,idKey,bound and bound.value or row,-1)
                 end
             end
         end
@@ -4286,7 +4617,7 @@ function Weapons:update(snapshot,settings,delta)
         if settings[scope] and (not self.retryAt[scope] or self.clock>=self.retryAt[scope]) then
             -- Áp dụng CẢ local component lẫn DataTable (không bỏ qua DataTable khi local > 0).
             local localChanged=self:applyLocal(scope,specification)
-            local tableChanged,message=self:applyTable(scope,specification)
+            local tableChanged,message=self:applyTable(scope,specification,snapshot.weaponId)
             local totalChanged=localChanged+(tableChanged or 0)
             self.retryAt[scope]=self.clock+1.5
             self.states[scope]=totalChanged>0 and (self.writebackFailed or 0)==0
@@ -4303,10 +4634,11 @@ function Weapons:update(snapshot,settings,delta)
         enforce(snapshot.weapon);enforce(self.attributes);enforce(self.recoilComp)
         enforce(self.fireShakeComp);enforce(self.gunKickComp);enforce(self.dataCore)
         self.directApplied=directApplied
+        self.recoilEffective=directApplied>0
         if settings.no_recoil and self.recoilComp then self.engine:method(self.recoilComp,"ResetRecoilValues") end
         if settings.anti_shake and self.fireShakeComp then self.engine:method(self.fireShakeComp,"ResetRecoilValues") end
         if directApplied>0 then self.status="Hệ số giật/rung: "..directApplied.." mục đọc về 0" end
-    else self.directApplied=0;if next(self.direct) then self:restoreDirect()end end
+    else self.directApplied=0;self.recoilEffective=false;if next(self.direct) then self:restoreDirect()end end
     if count==0 then self.status=(next(self.direct)or next(self.spreadOriginal))and "Đang chờ khôi phục vũ khí"or "Đã tắt"end
     self:probe(snapshot,settings)
 end
@@ -5362,7 +5694,7 @@ Settings.defaults = {
     aim = false, aim_fire = true, aim_ads = true, aim_speed = 50, aim_radius = 90,
     aim_distance = 150, aim_part = "head", aim_priority = "crosshair",
     aim_ignore_bots = false, aim_visible = true, prediction = false, prediction_strength = 100,
-    aim_recoil = false, aim_recoil_degrees = .5,
+    aim_recoil = false, aim_recoil_auto = true, aim_recoil_strength = 70, aim_recoil_degrees = .5,
     homing = false, homing_probability = 100,
     no_recoil = false, no_spread = false, anti_shake = false, no_smoke = false,
     highlight = false, xray = false, chams_wall_check = true, color_index = 2, hidden_color_index = 1, opacity = .75, brightness = 1,
@@ -5386,7 +5718,7 @@ Settings.sections = {
         {"CHẾ ĐỘ NGẮM", {"aim", "homing"}, {fullWidth = true}},
         {"CÀI ĐẶT CHUNG", {"aim_radius", "aim_distance", "aim_part", "aim_priority", "aim_ignore_bots", "aim_visible", "prediction", "prediction_strength"}},
         {"HỖ TRỢ NGẮM & THEO DÕI ĐẠN", {"aim_speed", "aim_fire", "aim_ads", "homing_probability"}},
-        {"BÙ GIẬT KHI AIM", {"aim_recoil", "aim_recoil_degrees"}},
+        {"BÙ GIẬT KHI AIM", {"aim_recoil", "aim_recoil_auto", "aim_recoil_strength", "aim_recoil_degrees"}},
     },
     items = {
         {"LỌC VẬT PHẨM", {"loot", "loot_full_map", "loot_range", "loot_min_value"}},
@@ -5426,7 +5758,7 @@ Settings.labels = {
     aim_radius="Kích cỡ FOV", aim_distance="Tầm ngắm (m)", aim_part="Vị trí ngắm",
     aim_priority="Ưu tiên mục tiêu", aim_ignore_bots="Bỏ qua bot", aim_visible="Kiểm tra vật cản",
     prediction="Dự đoán chuyển động", prediction_strength="Mức dự đoán (%)", homing="Theo dõi đạn", homing_probability="Tỉ lệ trúng đạn (%)",
-    aim_recoil="Bù giật dọc khi bắn", aim_recoil_degrees="Góc bù giật (độ)",
+    aim_recoil="Bù giật khi bắn", aim_recoil_auto="Auto nhận diện súng + PK", aim_recoil_strength="Mức giảm giật auto (%)", aim_recoil_degrees="Trần / góc bù giật (độ)",
     no_recoil="Không giật", no_spread="Gom đạn", anti_shake="Chống rung", no_smoke="Xóa khói",
     highlight="Bật tô màu nhân vật", xray="Hiển thị qua vật cản", chams_wall_check="Check tường tô màu", color_index="Màu khi lộ (1-6)",
     hidden_color_index="Màu khi nấp (1-6)", opacity="Độ đậm màu", brightness="Độ sáng", scale="Bật đổi kích thước",
@@ -5441,7 +5773,7 @@ Settings.labels = {
 Settings.limits = {
     draw_range={25,1000,25}, font_size={12,32,1}, ray_width={.5,5,.5}, bone_width={.5,5,.5},
     radar_range={25,500,25}, radar_size={100,300,20}, radar_x={0,100,2}, radar_y={0,100,2}, aim_speed={1,100,5}, aim_radius={10,500,10},
-    aim_distance={10,500,10}, homing_probability={0,100,5}, aim_recoil_degrees={0,1.5,.1}, prediction_strength={0,200,5},
+    aim_distance={10,500,10}, homing_probability={0,100,5}, aim_recoil_strength={0,100,5}, aim_recoil_degrees={0,1.5,.1}, prediction_strength={0,200,5},
     color_index={1,6,1}, hidden_color_index={1,6,1}, opacity={.1,1,.1}, brightness={.1,5,.1}, scale_percent={25,200,5},
     loot_range={10,500,10}, loot_min_value={0,1000000,1000}, fps={30,240,30}, fov={60,120,5},
 }
@@ -6342,7 +6674,7 @@ function Menu:versionTag()
     self.versionId=bid
     local maj,min=tostring(bid):match("_V(%d+)_(%d+)")
     local single=tostring(bid):match("_V(%d+)")
-    self.versionValue=maj and ("V"..maj.."."..min) or (single and "V"..single or "V20.16")
+    self.versionValue=maj and ("V"..maj.."."..min) or (single and "V"..single or "V20.17")
     return self.versionValue
 end
 function Menu:mount()self:beginBuild("mount")end

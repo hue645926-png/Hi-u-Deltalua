@@ -2,17 +2,17 @@
 local Weapons={}
 Weapons.__index=Weapons
 local GROUPS={
-    no_recoil={paths={"WeaponBase/WeaponRecoilTable","weaponBase/weaponrecoiltable","/Game/DataTables/WeaponBase/WeaponRecoilTable"},fields={
+    no_recoil={paths={"WeaponBase/WeaponRecoilTable","weaponBase/weaponrecoiltable","WeaponRecoilTable","/Game/DataTables/WeaponBase/WeaponRecoilTable"},fields={
         FireRecoilVerticalScale=0,FireRecoilHorizontalScale=0,RecoilScale=0,
         RecoilPitch=0,RecoilYaw=0,VerticalRecoil=0,HorizontalRecoil=0,
         VerticalRecoilSpeed=0,HorizontalRecoilSpeed=0,VerticalRecoilSpeedForZoomIn=0,HorizontalRecoilSpeedForZoomIn=0,
         RecoilShakePitch=0,RecoilShakeYaw=0,bEnableRecoil=false,
         CameraRecoilScale=0,GunRecoilScale=0,RecoilUp=0,RecoilSide=0}},
-    no_spread={paths={"WeaponBase/WeaponSpreadTable","weaponBase/weaponspreadtable","/Game/DataTables/WeaponBase/WeaponSpreadTable"},fields={
+    no_spread={paths={"WeaponBase/WeaponSpreadTable","weaponBase/weaponspreadtable","WeaponSpreadTable","/Game/DataTables/WeaponBase/WeaponSpreadTable"},fields={
         Spread=0,SpreadMax=0,SpreadMaxFinal=0,ExtraSpread=0,
         FireSpreadFactor=0,LuaDisplaySpreadFactor=0,LuaDisplaySpreadUIFactor=0,
         BaseSpread=0,AimSpread=0,HipSpread=0,MoveSpread=0,JumpSpread=0}},
-    anti_shake={paths={"WeaponBase/WeaponRecoilTable","weaponBase/weaponrecoiltable","/Game/DataTables/WeaponBase/WeaponRecoilTable"},fields={
+    anti_shake={paths={"WeaponBase/WeaponRecoilTable","weaponBase/weaponrecoiltable","WeaponRecoilTable","/Game/DataTables/WeaponBase/WeaponRecoilTable"},fields={
         EnableSpringGunKick=false,RecoilShakePitch=0,RecoilShakeYaw=0,
         SideAimingRecoilShakeFactor=0,SpringGunKick=0,CameraShakeScale=0,
         GunSwayScale=0,SwayScale=0,BreathSwayScale=0,bEnableCameraShake=false}},
@@ -73,9 +73,12 @@ local SPREAD_CHANNEL={
 local USERDATA_KEYS={
     "EnableSpringGunKick","bEnableRecoil","bEnableCameraShake",
     "RecoilShakePitch","RecoilShakeYaw","RecoilShakePitchWithCurve","RecoilShakeYawWithCurve",
-    "SideAimingRecoilShakeFactor","SpringGunKick",
+    "RecoilShakeScale","SideAimingRecoilShakeFactor","SpringGunKick",
     "WeaponDataSpringGunKick","WeaponRecoilShake","WeaponRecoilShakeElementConfig",
     "WeaponRecoilShakeManualCurveConfigs","WeaponRecoilShakeWithCurve",
+    "RecoilPitch","RecoilYaw","VerticalRecoil","HorizontalRecoil",
+    "CameraRecoilScale","GunRecoilScale","RecoilUp","RecoilSide",
+    "GunSwayScale","SwayScale","BreathSwayScale",
     "HorizontalRecoilSpeed","VerticalRecoilSpeed","HorizontalRecoilSpeedForZoomIn","VerticalRecoilSpeedForZoomIn",
     "FireRecoilVerticalScale","FireRecoilHorizontalScale","RecoilScale","CameraShakeScale",
     "Spread","SpreadMax","SpreadMaxFinal","ExtraSpread","FireSpreadFactor","FireSpreadItems",
@@ -122,7 +125,7 @@ function Weapons:extendObject(obj,parent,key,depth)
     end
     return obj
 end
-function Weapons:applyTable(scope,specification)
+function Weapons:applyTable(scope,specification,weaponId)
     local data
     for _,path in ipairs(specification.paths or {})do
         data=self.engine:gameTable(path,true)
@@ -134,7 +137,7 @@ function Weapons:applyTable(scope,specification)
     local channelMap=(scope=="no_spread") and SPREAD_CHANNEL or RECOIL_CHANNEL
     local updated=0
     local seen={}
-    local budget=6000
+    local budget=12000
     local function walk(obj,depth,inChannel)
         if budget<=0 or depth>8 or obj==nil or seen[obj] then return end
         local t=type(obj)
@@ -186,6 +189,21 @@ function Weapons:applyTable(scope,specification)
                         local child=self:extendObject(val,obj,key,depth)
                         walk(child,depth+1,inChannel or channelMap[key]==true)
                     end
+                end
+            end
+        end
+    end
+    -- Ưu tiên dòng của vũ khí đang cầm trước khi duyệt phần còn lại của bảng.
+    if weaponId~=nil then
+        for _,idKey in ipairs({weaponId,tostring(weaponId)}) do
+            local row=data[idKey]
+            if type(row)=="table" or type(row)=="userdata" then
+                local before=updated
+                local child=self:extendObject(row,data,idKey,0)
+                walk(child,1,false)
+                if native~=data and updated>before then
+                    local bound=self.writebacks[data] and self.writebacks[data][idKey]
+                    self:bindWriteback(native,idKey,bound and bound.value or row,-1)
                 end
             end
         end
@@ -431,7 +449,7 @@ function Weapons:update(snapshot,settings,delta)
         if settings[scope] and (not self.retryAt[scope] or self.clock>=self.retryAt[scope]) then
             -- Áp dụng CẢ local component lẫn DataTable (không bỏ qua DataTable khi local > 0).
             local localChanged=self:applyLocal(scope,specification)
-            local tableChanged,message=self:applyTable(scope,specification)
+            local tableChanged,message=self:applyTable(scope,specification,snapshot.weaponId)
             local totalChanged=localChanged+(tableChanged or 0)
             self.retryAt[scope]=self.clock+1.5
             self.states[scope]=totalChanged>0 and (self.writebackFailed or 0)==0
@@ -448,10 +466,11 @@ function Weapons:update(snapshot,settings,delta)
         enforce(snapshot.weapon);enforce(self.attributes);enforce(self.recoilComp)
         enforce(self.fireShakeComp);enforce(self.gunKickComp);enforce(self.dataCore)
         self.directApplied=directApplied
+        self.recoilEffective=directApplied>0
         if settings.no_recoil and self.recoilComp then self.engine:method(self.recoilComp,"ResetRecoilValues") end
         if settings.anti_shake and self.fireShakeComp then self.engine:method(self.fireShakeComp,"ResetRecoilValues") end
         if directApplied>0 then self.status="Hệ số giật/rung: "..directApplied.." mục đọc về 0" end
-    else self.directApplied=0;if next(self.direct) then self:restoreDirect()end end
+    else self.directApplied=0;self.recoilEffective=false;if next(self.direct) then self:restoreDirect()end end
     if count==0 then self.status=(next(self.direct)or next(self.spreadOriginal))and "Đang chờ khôi phục vũ khí"or "Đã tắt"end
     self:probe(snapshot,settings)
 end

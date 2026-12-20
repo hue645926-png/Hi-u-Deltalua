@@ -11,7 +11,7 @@ Settings.defaults = {
     aim = false, aim_fire = true, aim_ads = true, aim_speed = 50, aim_radius = 90,
     aim_distance = 150, aim_part = "head", aim_priority = "crosshair",
     aim_ignore_bots = false, aim_visible = true, prediction = false, prediction_strength = 100,
-    aim_recoil = false, aim_recoil_degrees = .5,
+    aim_recoil = false, aim_recoil_auto = true, aim_recoil_strength = 70, aim_recoil_degrees = .5,
     homing = false, homing_probability = 100,
     no_recoil = false, no_spread = false, anti_shake = false, no_smoke = false,
     highlight = false, xray = false, chams_wall_check = true, color_index = 2, hidden_color_index = 1, opacity = .75, brightness = 1,
@@ -35,7 +35,7 @@ Settings.sections = {
         {"CHẾ ĐỘ NGẮM", {"aim", "homing"}, {fullWidth = true}},
         {"CÀI ĐẶT CHUNG", {"aim_radius", "aim_distance", "aim_part", "aim_priority", "aim_ignore_bots", "aim_visible", "prediction", "prediction_strength"}},
         {"HỖ TRỢ NGẮM & THEO DÕI ĐẠN", {"aim_speed", "aim_fire", "aim_ads", "homing_probability"}},
-        {"BÙ GIẬT KHI AIM", {"aim_recoil", "aim_recoil_degrees"}},
+        {"BÙ GIẬT KHI AIM", {"aim_recoil", "aim_recoil_auto", "aim_recoil_strength", "aim_recoil_degrees"}},
     },
     items = {
         {"LỌC VẬT PHẨM", {"loot", "loot_full_map", "loot_range", "loot_min_value"}},
@@ -75,7 +75,7 @@ Settings.labels = {
     aim_radius="Kích cỡ FOV", aim_distance="Tầm ngắm (m)", aim_part="Vị trí ngắm",
     aim_priority="Ưu tiên mục tiêu", aim_ignore_bots="Bỏ qua bot", aim_visible="Kiểm tra vật cản",
     prediction="Dự đoán chuyển động", prediction_strength="Mức dự đoán (%)", homing="Theo dõi đạn", homing_probability="Tỉ lệ trúng đạn (%)",
-    aim_recoil="Bù giật dọc khi bắn", aim_recoil_degrees="Góc bù giật (độ)",
+    aim_recoil="Bù giật khi bắn", aim_recoil_auto="Auto nhận diện súng + PK", aim_recoil_strength="Mức giảm giật auto (%)", aim_recoil_degrees="Trần / góc bù giật (độ)",
     no_recoil="Không giật", no_spread="Gom đạn", anti_shake="Chống rung", no_smoke="Xóa khói",
     highlight="Bật tô màu nhân vật", xray="Hiển thị qua vật cản", chams_wall_check="Check tường tô màu", color_index="Màu khi lộ (1-6)",
     hidden_color_index="Màu khi nấp (1-6)", opacity="Độ đậm màu", brightness="Độ sáng", scale="Bật đổi kích thước",
@@ -90,7 +90,7 @@ Settings.labels = {
 Settings.limits = {
     draw_range={25,1000,25}, font_size={12,32,1}, ray_width={.5,5,.5}, bone_width={.5,5,.5},
     radar_range={25,500,25}, radar_size={100,300,20}, radar_x={0,100,2}, radar_y={0,100,2}, aim_speed={1,100,5}, aim_radius={10,500,10},
-    aim_distance={10,500,10}, homing_probability={0,100,5}, aim_recoil_degrees={0,1.5,.1}, prediction_strength={0,200,5},
+    aim_distance={10,500,10}, homing_probability={0,100,5}, aim_recoil_strength={0,100,5}, aim_recoil_degrees={0,1.5,.1}, prediction_strength={0,200,5},
     color_index={1,6,1}, hidden_color_index={1,6,1}, opacity={.1,1,.1}, brightness={.1,5,.1}, scale_percent={25,200,5},
     loot_range={10,500,10}, loot_min_value={0,1000000,1000}, fps={30,240,30}, fov={60,120,5},
 }
