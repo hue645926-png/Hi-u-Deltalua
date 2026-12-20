@@ -27,7 +27,7 @@ local Weapons=require("nvhmod.features.weapons")
 local Characters=require("nvhmod.features.characters")
 local Items=require("nvhmod.features.items")
 local Skins=require("nvhmod.features.skins")
-local BUILD_ID="NVHMOD_READABLE_ENGINE_V20_17"
+local BUILD_ID="NVHMOD_READABLE_ENGINE_V20_18"
 local FRAME_SAMPLES=120
 local App={}
 App.__index=App
@@ -4166,7 +4166,8 @@ end
 -- ===== MODULE: nvhmod.features.weapons =====
 loaders["nvhmod.features.weapons"]=function(require)
 local _ENV=environment
--- Không giật, gom đạn, chống rung: áp dụng đồng thời lên vũ khí local, component chức năng, GAS attributes và bảng dữ liệu.
+-- Không giật, gom đạn, chống rung: áp dụng đồng thời lên vũ khí local, component chức năng (*Cache & quét động),
+-- GAS attributes (StaticClass + SpawnedAttributes), method pointer (*Method = nil như FireSpreadMethod) và bảng dữ liệu.
 local Weapons={}
 Weapons.__index=Weapons
 local GROUPS={
@@ -4181,13 +4182,36 @@ local GROUPS={
         FireSpreadFactor=0,LuaDisplaySpreadFactor=0,LuaDisplaySpreadUIFactor=0,
         BaseSpread=0,AimSpread=0,HipSpread=0,MoveSpread=0,JumpSpread=0}},
     anti_shake={paths={"WeaponBase/WeaponRecoilTable","weaponBase/weaponrecoiltable","WeaponRecoilTable","/Game/DataTables/WeaponBase/WeaponRecoilTable"},fields={
-        EnableSpringGunKick=false,RecoilShakePitch=0,RecoilShakeYaw=0,
-        SideAimingRecoilShakeFactor=0,SpringGunKick=0,CameraShakeScale=0,
+        EnableSpringGunKick=false,bEnableSpringGunKick=false,RecoilShakePitch=0,RecoilShakeYaw=0,
+        SideAimingRecoilShakeFactor=0,SpringGunKick=0,CameraShakeScale=0,RecoilShakeScale=0,
         GunSwayScale=0,SwayScale=0,BreathSwayScale=0,bEnableCameraShake=false}},
+}
+local RECOIL_METHODS={"FireRecoilMethod","RecoilMethod","WeaponRecoilMethod"}
+local SHAKE_METHODS={"FireShakeMethod","ShakeMethod","GunKickMethod","CameraShakeMethod","SpringGunKickMethod"}
+local DIRECT_SCALAR_RECOIL={
+    {field="FireRecoilVerticalScale",value=0},
+    {field="FireRecoilHorizontalScale",value=0},
+    {field="RecoilScale",value=0},
+    {field="CameraRecoilScale",value=0},
+    {field="GunRecoilScale",value=0},
+    {field="bEnableRecoil",value=false},
+}
+local DIRECT_SCALAR_SHAKE={
+    {field="RecoilShakeScale",value=0},
+    {field="CameraShakeScale",value=0},
+    {field="SpringGunKick",value=0},
+    {field="SideAimingRecoilShakeFactor",value=0},
+    {field="GunSwayScale",value=0},
+    {field="SwayScale",value=0},
+    {field="BreathSwayScale",value=0},
+    {field="EnableSpringGunKick",value=false},
+    {field="bEnableSpringGunKick",value=false},
+    {field="bEnableCameraShake",value=false},
 }
 function Weapons.new(engine,patches)
     return setmetatable({engine=engine,patches=patches,states={},retryAt={},clock=0,status="Đã tắt",direct={},
-        extended={},writebacks={},directProbe={},diagnostics={}},Weapons)
+        extended={},writebacks={},directProbe={},diagnostics={},dynamicComps={},methodOriginal={},spreadOriginal={},
+        recoilEffective=false,methodApplied=0,directApplied=0},Weapons)
 end
 function Weapons:bindWriteback(owner,key,value,depth)
     local fields=self.writebacks[owner]
@@ -4239,7 +4263,7 @@ local SPREAD_CHANNEL={
     BaseSpread=true,AimSpread=true,HipSpread=true,MoveSpread=true,JumpSpread=true,
 }
 local USERDATA_KEYS={
-    "EnableSpringGunKick","bEnableRecoil","bEnableCameraShake",
+    "EnableSpringGunKick","bEnableSpringGunKick","bEnableRecoil","bEnableCameraShake",
     "RecoilShakePitch","RecoilShakeYaw","RecoilShakePitchWithCurve","RecoilShakeYawWithCurve",
     "RecoilShakeScale","SideAimingRecoilShakeFactor","SpringGunKick",
     "WeaponDataSpringGunKick","WeaponRecoilShake","WeaponRecoilShakeElementConfig",
@@ -4319,7 +4343,7 @@ function Weapons:applyTable(scope,specification,weaponId)
                 budget=budget-1
                 if budget<=0 then return end
                 local targetVal
-                if (scope=="no_recoil" or scope=="anti_shake") and (key=="EnableSpringGunKick" or key=="bEnableRecoil" or key=="bEnableCameraShake") and type(val)=="boolean" then
+                if (scope=="no_recoil" or scope=="anti_shake") and (key=="EnableSpringGunKick" or key=="bEnableSpringGunKick" or key=="bEnableRecoil" or key=="bEnableCameraShake") and type(val)=="boolean" then
                     targetVal=false
                 elseif (channelMap[key] or specification.fields[key]==0) and type(val)=="number" then
                     targetVal=0
@@ -4344,7 +4368,7 @@ function Weapons:applyTable(scope,specification,weaponId)
                 local val=self.engine:read(obj,key)
                 if val~=nil then
                     local targetVal
-                    if (scope=="no_recoil" or scope=="anti_shake") and (key=="EnableSpringGunKick" or key=="bEnableRecoil" or key=="bEnableCameraShake") and type(val)=="boolean" then
+                    if (scope=="no_recoil" or scope=="anti_shake") and (key=="EnableSpringGunKick" or key=="bEnableSpringGunKick" or key=="bEnableRecoil" or key=="bEnableCameraShake") and type(val)=="boolean" then
                         targetVal=false
                     elseif (channelMap[key] or specification.fields[key]==0) and type(val)=="number" then
                         targetVal=0
@@ -4388,6 +4412,7 @@ function Weapons:restoreDirect()
             for _,entry in ipairs(values)do
                 local ok,result
                 if entry.setter then ok,result=self.engine:method(object,entry.setter,entry.value)
+                elseif entry.scalar then ok=self.engine:write(object,entry.field,entry.value)
                 else
                     local value=self.engine:read(object,entry.field)
                     ok=value and self.engine:write(value,"BaseValue",entry.base)
@@ -4401,10 +4426,57 @@ function Weapons:restoreDirect()
     end
     self.direct=pending
 end
+function Weapons:restoreMethods()
+    local pending={}
+    for object,fields in pairs(self.methodOriginal or{})do
+        local kept={}
+        if self.engine:isValid(object)then
+            for field,orig in pairs(fields)do
+                local ok=true
+                if self.engine:read(object,field)==nil then
+                    ok=self.engine:write(object,field,orig)
+                end
+                if ok then self.engine:release(orig) else kept[field]=orig end
+            end
+        else
+            for _,orig in pairs(fields)do self.engine:release(orig)end
+        end
+        if next(kept) then pending[object]=kept end
+    end
+    self.methodOriginal=pending
+end
+function Weapons:nullMethods(object,fieldList)
+    if not object or not self.engine:isValid(object) then return 0 end
+    local applied=0
+    local saved=self.methodOriginal[object]
+    for _,field in ipairs(fieldList)do
+        local cur=self.engine:read(object,field)
+        if cur~=nil then
+            if not saved then saved={};self.methodOriginal[object]=saved end
+            if saved[field]==nil then self.engine:retain(cur);saved[field]=cur end
+            if self.engine:write(object,field,nil) and self.engine:read(object,field)==nil then
+                applied=applied+1
+            end
+        elseif saved and saved[field]~=nil then
+            applied=applied+1
+        end
+    end
+    return applied
+end
+function Weapons:targets()
+    local out,seen={},{}
+    local function add(obj)
+        if obj and not seen[obj] and self.engine:isValid(obj) then seen[obj]=true;out[#out+1]=obj end
+    end
+    add(self.nativeWeapon);add(self.attributes);add(self.recoilComp);add(self.fireShakeComp)
+    add(self.gunKickComp);add(self.cameraComp);add(self.dataCore);add(self.dataFiring);add(self.proxy)
+    for _,comp in ipairs(self.dynamicComps or{})do add(comp)end
+    return out
+end
 function Weapons:applyLocal(scope,specification)
     local seen,count,nodes={},0,0
     local function visit(object,depth)
-        if not object or seen[object]or depth>4 or nodes>=96 then return end
+        if not object or seen[object]or depth>4 or nodes>=128 then return end
         if type(object)~="table"and type(object)~="userdata"then return end
         seen[object]=true;nodes=nodes+1
         for field,value in pairs(specification.fields)do
@@ -4422,48 +4494,94 @@ function Weapons:applyLocal(scope,specification)
         for _,field in ipairs({"WeaponData","WeaponRecoil","WeaponSpread","WeaponDataSpringGunKick",
             "WeaponRecoilShake","WeaponRecoilShakeElementConfig","WeaponRecoilShakeWithCurve",
             "CurWaistDataRecoil","CurAimDataRecoil","RecoilModifierConfig",
-            "RecoilModifierConfigForAiming","WeaponCameraShake","RecoilConfig","SpreadConfig","RecoilBase"})do
+            "RecoilModifierConfigForAiming","WeaponCameraShake","RecoilConfig","SpreadConfig","RecoilBase",
+            "RecoilData","ShakeData","CameraShakeConfig"})do
             visit(self.engine:read(object,field),depth+1)
         end
     end
-    visit(self.nativeWeapon,0)
-    visit(self.proxy,0)
-    visit(self.dataCore,0)
-    visit(self.dataFiring,0)
-    visit(self.recoilComp,0)
-    visit(self.fireShakeComp,0)
-    visit(self.gunKickComp,0)
-    visit(self.spread,0)
-    visit(self.cameraComp,0)
+    for _,obj in ipairs(self:targets())do visit(obj,0)end
     self:flushWritebacks()
     return count
+end
+function Weapons:findAttributeSet(character)
+    local e=self.engine
+    local board=e:read(character,"Blackboard")
+    local asc=e:read(board,"GPASC") or e:methodValue(character,"GetGPASC")
+        or e:read(character,"GPASC") or e:read(character,"AbilitySystemComponent")
+        or e:methodValue(character,"GetAbilitySystemComponent")
+    local center=e:read(board,"AttributesCenter") or e:methodValue(character,"GetAttributeCenter")
+        or e:read(character,"AttributesCenter")
+    local direct=e:read(center,"AttributeSetOther") or e:component(character,"GPAttributeSetOther")
+    if e:isValid(direct) then return direct end
+    local rawClass=e:resolve("GPAttributeSetOther")
+    local staticClass=rawClass and (e:staticValue(rawClass,"StaticClass") or rawClass) or nil
+    for _,cls in ipairs({staticClass,rawClass})do
+        if cls then
+            local found=e:methodValue(asc,"FindAttributeSetByClass",cls)
+                or e:methodValue(asc,"GP_FindAttributeSetByClass",cls)
+                or e:methodValue(center,"FindAttributeSetByClass",cls)
+            if e:isValid(found) then return found end
+        end
+    end
+    -- Dự phòng duyệt SpawnedAttributes của ASC nếu FindAttributeSetByClass không khớp UClass.
+    local spawned=e:read(asc,"SpawnedAttributes")
+    if spawned then
+        for _,attr in ipairs(e:arrayValues(spawned,24))do
+            if e:isValid(attr) then
+                local cls=e:methodValue(attr,"GetClass")
+                local name=e:name(e:methodValue(cls,"GetName")):lower()
+                if name:find("other",1,true) or e:read(attr,"FireRecoilVerticalScale")~=nil then return attr end
+            end
+        end
+    end
+    return nil
 end
 function Weapons:nativeContext(snapshot)
     if self.nativeWeapon==snapshot.weapon and self.nativeActor==snapshot.character and self.clock<(self.nativeAt or 0)then return end
     self.nativeWeapon=snapshot.weapon;self.nativeActor=snapshot.character;self.nativeAt=self.clock+.5
-    local e=self.engine;local board=e:read(snapshot.character,"Blackboard")
-    local asc=e:read(board,"GPASC")or e:methodValue(snapshot.character,"GetGPASC")
-    local center=e:read(board,"AttributesCenter")or e:methodValue(snapshot.character,"GetAttributeCenter")
-    local class=e:resolve("GPAttributeSetOther")
-    self.attributes=e:methodValue(asc,"FindAttributeSetByClass",class)or e:methodValue(asc,"GP_FindAttributeSetByClass",class)
-        or e:methodValue(center,"FindAttributeSetByClass",class)
-    self.spread=e:methodValue(snapshot.weapon,"GetWeaponFuncComponentFireSpreadCache")
-        or e:component(snapshot.weapon,"WeaponFuncComponentSpread")
-    self.proxy=e:component(snapshot.weapon,"WeaponDataComponentProxy")
-    self.dataCore=e:methodValue(snapshot.weapon,"GetWeaponDataComponentCoreCache")
-        or e:methodValue(snapshot.weapon,"GetGPWeaponDataComponentCoreCache")
-        or e:component(snapshot.weapon,"WeaponDataComponentCore")
-    self.dataFiring=e:component(snapshot.weapon,"WeaponDataComponentFiring")
-        or e:component(snapshot.weapon,"WeaponFuncComponentFiring")
-    self.recoilComp=e:component(snapshot.weapon,"WeaponFuncComponentRecoil")
-        or e:component(snapshot.weapon,"WeaponDataComponentRecoil")
-    self.fireShakeComp=e:methodValue(snapshot.weapon,"GetWeaponFuncComponentFireShakeCache")
-        or e:component(snapshot.weapon,"WeaponFuncComponentFireShake")
-    self.gunKickComp=e:component(snapshot.weapon,"WeaponFuncComponentGunKick")
-    self.cameraComp=e:component(snapshot.weapon,"WeaponFuncComponentCamera")
-        or e:component(snapshot.weapon,"WeaponFuncComponentShake")
+    local e=self.engine;local w=snapshot.weapon
+    self.attributes=self:findAttributeSet(snapshot.character)
+    self.spread=e:methodValue(w,"GetWeaponFuncComponentFireSpreadCache")
+        or e:component(w,"WeaponFuncComponentSpread")
+    self.proxy=e:component(w,"WeaponDataComponentProxy")
+    self.dataCore=e:methodValue(w,"GetWeaponDataComponentCoreCache")
+        or e:methodValue(w,"GetGPWeaponDataComponentCoreCache")
+        or e:component(w,"WeaponDataComponentCore")
+    self.dataFiring=e:methodValue(w,"GetWeaponDataComponentFiringCache")
+        or e:methodValue(w,"GetWeaponFuncComponentFiringCache")
+        or e:component(w,"WeaponDataComponentFiring")
+        or e:component(w,"WeaponFuncComponentFiring")
+    self.recoilComp=e:methodValue(w,"GetWeaponFuncComponentRecoilCache")
+        or e:methodValue(w,"GetWeaponFuncComponentFireRecoilCache")
+        or e:methodValue(w,"GetWeaponDataComponentRecoilCache")
+        or e:component(w,"WeaponFuncComponentRecoil")
+        or e:component(w,"WeaponDataComponentRecoil")
+    self.fireShakeComp=e:methodValue(w,"GetWeaponFuncComponentFireShakeCache")
+        or e:methodValue(w,"GetWeaponFuncComponentShakeCache")
+        or e:component(w,"WeaponFuncComponentFireShake")
+    self.gunKickComp=e:methodValue(w,"GetWeaponFuncComponentGunKickCache")
+        or e:component(w,"WeaponFuncComponentGunKick")
+    self.cameraComp=e:methodValue(w,"GetWeaponFuncComponentCameraCache")
+        or e:component(w,"WeaponFuncComponentCamera")
+        or e:component(w,"WeaponFuncComponentShake")
+        or e:component(w,"WeaponFuncComponentAnim")
+        or e:component(w,"GPWeaponFuncComponentAnim")
+    -- Quét động các component gắn trên súng có liên quan tới độ giật/rung/camera/sway để không bỏ sót tên lớp mới.
+    local dyn={}
+    for _,comp in ipairs(e:components(w,"ActorComponent",32))do
+        if e:isValid(comp) then
+            local cls=e:methodValue(comp,"GetClass")
+            local name=e:name(e:methodValue(cls,"GetName")):lower()
+            if name:find("recoil",1,true) or name:find("shake",1,true) or name:find("kick",1,true)
+                or name:find("camera",1,true) or name:find("sway",1,true) or name:find("anim",1,true) then
+                dyn[#dyn+1]=comp
+            end
+        end
+    end
+    self.dynamicComps=dyn
     self.nativeSummary="attributes="..tostring(self.attributes~=nil)..",recoil="..tostring(self.recoilComp~=nil)
         ..",fire_shake="..tostring(self.fireShakeComp~=nil)..",gun_kick="..tostring(self.gunKickComp~=nil)
+        ..",dyn="..tostring(#dyn)
 end
 function Weapons:probe(snapshot,settings)
     local active=settings.no_recoil or settings.anti_shake
@@ -4496,7 +4614,7 @@ function Weapons:probe(snapshot,settings)
             local ok,value=false,nil;if get then ok,value=e:method(object,getter)end
             values[#values+1]=axis.."(get="..tostring(get)..",set="..tostring(set)..",value="..(ok and scalar(value) or "unreadable")..")"
         end
-        for _,field in ipairs({"FireRecoilVerticalScale","FireRecoilHorizontalScale","RecoilShakeScale","CameraShakeScale","RecoilShakePitch","RecoilShakeYaw","EnableSpringGunKick"})do
+        for _,field in ipairs({"FireRecoilVerticalScale","FireRecoilHorizontalScale","RecoilShakeScale","CameraShakeScale","RecoilShakePitch","RecoilShakeYaw","EnableSpringGunKick","FireRecoilMethod","FireShakeMethod","GunKickMethod"})do
             local value=e:read(object,field)
             if value~=nil then
                 local base,current=e:read(value,"BaseValue"),e:read(value,"CurrentValue")
@@ -4513,7 +4631,7 @@ function Weapons:probe(snapshot,settings)
     if changed or self.clock>=(self.componentProbeAt or 0)then
         self.componentProbeAt=self.clock+5
         local components={}
-        for _,component in ipairs(e:components(snapshot.weapon,"ActorComponent",16))do
+        for _,component in ipairs(e:components(snapshot.weapon,"ActorComponent",24))do
             components[#components+1]=className(component)
         end
         self.componentInventory=#components>0 and table.concat(components,",") or "enumeration unavailable"
@@ -4531,7 +4649,7 @@ function Weapons:restoreSpread()
     end
     self.spreadOriginal=pending
 end
-function Weapons:enforceDirectRecoil(object)
+function Weapons:enforceDirectRecoil(object,wantRecoil,wantShake)
     if not object or not self.engine:isValid(object) then return 0 end
     local applied=0
     local saved=self.direct[object]
@@ -4539,20 +4657,27 @@ function Weapons:enforceDirectRecoil(object)
         if self.clock<(self.directProbe[object] or 0)then return 0 end
         self.directProbe[object]=self.clock+.25
         saved={}
-        for _,axis in ipairs({"Vertical","Horizontal"}) do
-            local getter="GetFireRecoil"..axis.."Scale"
-            local setter="SetFireRecoil"..axis.."ScaleSimple"
-            local value=self.engine:methodValue(object,getter)
-            if type(value)=="number" then
-                local ok,result=self.engine:method(object,setter,0)
-                local actual=self.engine:methodValue(object,getter)
-                if (ok and result~=false) or (type(actual)=="number" and actual~=value) then
-                    saved[#saved+1]={setter=setter,getter=getter,value=value}
-                    if ok and result~=false and actual==0 then applied=applied+1 end
+        if wantRecoil then
+            for _,axis in ipairs({"Vertical","Horizontal"}) do
+                local getter="GetFireRecoil"..axis.."Scale"
+                local value=self.engine:methodValue(object,getter)
+                if type(value)=="number" then
+                    for _,setter in ipairs({"SetFireRecoil"..axis.."ScaleSimple","SetFireRecoil"..axis.."Scale"})do
+                        local ok,result=self.engine:method(object,setter,0)
+                        local actual=self.engine:methodValue(object,getter)
+                        if (ok and result~=false) or (type(actual)=="number" and actual~=value) then
+                            saved[#saved+1]={setter=setter,getter=getter,value=value,group="recoil"}
+                            if ok and result~=false and actual==0 then applied=applied+1 end
+                            break
+                        end
+                    end
                 end
             end
         end
-        for _,field in ipairs({"FireRecoilVerticalScale","FireRecoilHorizontalScale","RecoilShakeScale","CameraShakeScale"})do
+        local attrFields={}
+        if wantRecoil then attrFields[#attrFields+1]="FireRecoilVerticalScale";attrFields[#attrFields+1]="FireRecoilHorizontalScale";attrFields[#attrFields+1]="RecoilScale" end
+        if wantShake then attrFields[#attrFields+1]="RecoilShakeScale";attrFields[#attrFields+1]="CameraShakeScale" end
+        for _,field in ipairs(attrFields)do
             local value=self.engine:read(object,field)
             if type(value)=="table"or type(value)=="userdata"then
                 if type(self.engine:read(value,"BaseValue"))=="number"and type(self.engine:read(value,"CurrentValue"))=="number"then
@@ -4564,7 +4689,7 @@ function Weapons:enforceDirectRecoil(object)
                         local actual=self.engine:read(object,field)
                         ok=self.engine:read(actual,"BaseValue")==0 and self.engine:read(actual,"CurrentValue")==0
                     end
-                    if ok then saved[#saved+1]={field=field,base=originalBase,current=originalCurrent};applied=applied+1
+                    if ok then saved[#saved+1]={field=field,base=originalBase,current=originalCurrent,group=(field:find("Shake",1,true) and "shake" or "recoil")};applied=applied+1
                     else
                         self.engine:write(value,"BaseValue",originalBase);self.engine:write(value,"CurrentValue",originalCurrent)
                         self.engine:write(object,field,value)
@@ -4572,24 +4697,44 @@ function Weapons:enforceDirectRecoil(object)
                 end
             end
         end
+        local scalars={}
+        if wantRecoil then for _,spec in ipairs(DIRECT_SCALAR_RECOIL)do scalars[#scalars+1]={spec=spec,group="recoil"}end end
+        if wantShake then for _,spec in ipairs(DIRECT_SCALAR_SHAKE)do scalars[#scalars+1]={spec=spec,group="shake"}end end
+        for _,item in ipairs(scalars)do
+            local field,target=item.spec.field,item.spec.value
+            local orig=self.engine:read(object,field)
+            if type(orig)==type(target) and orig~=target then
+                if self.engine:write(object,field,target) and self.engine:read(object,field)==target then
+                    saved[#saved+1]={field=field,value=orig,target=target,scalar=true,group=item.group}
+                    applied=applied+1
+                end
+            end
+        end
         if #saved>0 then self.engine:retain(object);self.direct[object]=saved end
         return applied
     end
-    -- Giữ chặt giá trị 0 mỗi frame phòng trường hợp GAS/ADS/bắn tự reset CurrentValue về 1.
+    -- Giữ chặt giá trị 0/false mỗi frame phòng trường hợp GAS/ADS/bắn tự reset.
     for _,entry in ipairs(saved)do
-        if entry.setter then
-            local ok,result=self.engine:method(object,entry.setter,0)
-            if ok and result~=false and self.engine:methodValue(object,entry.getter)==0 then applied=applied+1 end
-        elseif entry.field then
-            local value=self.engine:read(object,entry.field)
-            local ok=value~=nil
-            if value and (self.engine:read(value,"CurrentValue")~=0 or self.engine:read(value,"BaseValue")~=0) then
-                ok=self.engine:write(value,"BaseValue",0)
-                if ok then ok=self.engine:write(value,"CurrentValue",0)end
-                if ok then ok=self.engine:write(object,entry.field,value)end
+        local active=(entry.group=="shake" and wantShake) or (entry.group~="shake" and wantRecoil)
+        if active then
+            if entry.setter then
+                local ok,result=self.engine:method(object,entry.setter,0)
+                if ok and result~=false and self.engine:methodValue(object,entry.getter)==0 then applied=applied+1 end
+            elseif entry.scalar then
+                local cur=self.engine:read(object,entry.field)
+                if cur~=entry.target then self.engine:write(object,entry.field,entry.target) end
+                if self.engine:read(object,entry.field)==entry.target then applied=applied+1 end
+            elseif entry.field then
+                local value=self.engine:read(object,entry.field)
+                local ok=value~=nil
+                if value and (self.engine:read(value,"CurrentValue")~=0 or self.engine:read(value,"BaseValue")~=0) then
+                    ok=self.engine:write(value,"BaseValue",0)
+                    if ok then ok=self.engine:write(value,"CurrentValue",0)end
+                    if ok then ok=self.engine:write(object,entry.field,value)end
+                end
+                local actual=self.engine:read(object,entry.field)
+                if ok and self.engine:read(actual,"BaseValue")==0 and self.engine:read(actual,"CurrentValue")==0 then applied=applied+1 end
             end
-            local actual=self.engine:read(object,entry.field)
-            if ok and self.engine:read(actual,"BaseValue")==0 and self.engine:read(actual,"CurrentValue")==0 then applied=applied+1 end
         end
     end
     return applied
@@ -4598,8 +4743,9 @@ function Weapons:update(snapshot,settings,delta)
     if self.world~=snapshot.world then self:stop();self.world=snapshot.world end
     self.clock=self.clock+delta
     if self.nativeWeapon and(self.nativeWeapon~=snapshot.weapon or self.nativeActor~=snapshot.character)then
-        self:restoreDirect();self:restoreSpread()
+        self:restoreDirect();self:restoreSpread();self:restoreMethods()
         for scope in pairs(GROUPS)do self:restoreScope(scope);self.retryAt[scope]=nil end
+        self.dynamicComps={}
     end
     self:nativeContext(snapshot)
     self.spreadOriginal=self.spreadOriginal or{}
@@ -4615,11 +4761,10 @@ function Weapons:update(snapshot,settings,delta)
             else self.status="Chưa ghi ngược được giá trị gốc; đang thử lại"end
         end
         if settings[scope] and (not self.retryAt[scope] or self.clock>=self.retryAt[scope]) then
-            -- Áp dụng CẢ local component lẫn DataTable (không bỏ qua DataTable khi local > 0).
             local localChanged=self:applyLocal(scope,specification)
             local tableChanged,message=self:applyTable(scope,specification,snapshot.weaponId)
             local totalChanged=localChanged+(tableChanged or 0)
-            self.retryAt[scope]=self.clock+1.5
+            self.retryAt[scope]=self.clock+(totalChanged>0 and 1.5 or .5)
             self.states[scope]=totalChanged>0 and (self.writebackFailed or 0)==0
             self.diagnostics[scope]="local="..localChanged..",table="..(tableChanged or 0)..",writeback_failed="..(self.writebackFailed or 0)
             if (self.writebackFailed or 0)>0 then self.status="Ghi ngược struct/bảng vũ khí chưa được xác nhận"
@@ -4627,25 +4772,48 @@ function Weapons:update(snapshot,settings,delta)
         end
         if settings[scope] then count=count+1 end
     end
-    if (settings.no_recoil or settings.anti_shake) and snapshot.weapon then
-        local directApplied=0
-        -- Không dùng ipairs trên danh sách có nil: thiếu attributes không được bỏ component phía sau.
-        local function enforce(target)if target then directApplied=directApplied+self:enforceDirectRecoil(target)end end
-        enforce(snapshot.weapon);enforce(self.attributes);enforce(self.recoilComp)
-        enforce(self.fireShakeComp);enforce(self.gunKickComp);enforce(self.dataCore)
+    local wantRecoil=settings.no_recoil==true
+    local wantShake=settings.anti_shake==true
+    if (wantRecoil or wantShake) and snapshot.weapon then
+        local directApplied,methodApplied=0,0
+        for _,target in ipairs(self:targets())do
+            directApplied=directApplied+self:enforceDirectRecoil(target,wantRecoil,wantShake)
+            if wantRecoil then methodApplied=methodApplied+self:nullMethods(target,RECOIL_METHODS) end
+            if wantShake then methodApplied=methodApplied+self:nullMethods(target,SHAKE_METHODS) end
+        end
         self.directApplied=directApplied
-        self.recoilEffective=directApplied>0
-        if settings.no_recoil and self.recoilComp then self.engine:method(self.recoilComp,"ResetRecoilValues") end
-        if settings.anti_shake and self.fireShakeComp then self.engine:method(self.fireShakeComp,"ResetRecoilValues") end
-        if directApplied>0 then self.status="Hệ số giật/rung: "..directApplied.." mục đọc về 0" end
-    else self.directApplied=0;self.recoilEffective=false;if next(self.direct) then self:restoreDirect()end end
-    if count==0 then self.status=(next(self.direct)or next(self.spreadOriginal))and "Đang chờ khôi phục vũ khí"or "Đã tắt"end
+        self.methodApplied=methodApplied
+        self.recoilEffective=(directApplied>0 or methodApplied>0)
+        if wantRecoil then
+            for _,comp in ipairs({self.recoilComp,snapshot.weapon})do
+                if comp then self.engine:method(comp,"ResetRecoilValues") end
+            end
+        end
+        if wantShake then
+            for _,comp in ipairs({self.fireShakeComp,self.gunKickComp,self.cameraComp})do
+                if comp then
+                    self.engine:method(comp,"ResetRecoilValues")
+                    self.engine:method(comp,"ResetShakeValues")
+                    self.engine:method(comp,"ClearShakeValues")
+                end
+            end
+        end
+        if self.recoilEffective then
+            self.status="Hệ số giật/rung: "..directApplied.." mục / "..methodApplied.." method đã chặn"
+        end
+    else
+        self.directApplied=0;self.methodApplied=0;self.recoilEffective=false
+        if next(self.direct) then self:restoreDirect()end
+        if next(self.methodOriginal) then self:restoreMethods()end
+    end
+    if count==0 then self.status=(next(self.direct)or next(self.spreadOriginal)or next(self.methodOriginal))and "Đang chờ khôi phục vũ khí"or "Đã tắt"end
     self:probe(snapshot,settings)
 end
 function Weapons:stop()
-    self:restoreDirect();self:restoreSpread()
+    self:restoreDirect();self:restoreSpread();self:restoreMethods()
     self.nativeWeapon=nil;self.nativeActor=nil;self.recoilComp=nil;self.fireShakeComp=nil;self.gunKickComp=nil
-    self.dataCore=nil;self.dataFiring=nil;self.cameraComp=nil
+    self.dataCore=nil;self.dataFiring=nil;self.cameraComp=nil;self.dynamicComps={}
+    self.directApplied=0;self.methodApplied=0;self.recoilEffective=false
     local restored=true
     for scope in pairs(GROUPS) do if not self:restoreScope(scope)then restored=false end end
     if restored then
@@ -4656,7 +4824,6 @@ function Weapons:stop()
     self.states={};self.retryAt={}
 end
 return Weapons
-
 
 end
 
@@ -6674,7 +6841,7 @@ function Menu:versionTag()
     self.versionId=bid
     local maj,min=tostring(bid):match("_V(%d+)_(%d+)")
     local single=tostring(bid):match("_V(%d+)")
-    self.versionValue=maj and ("V"..maj.."."..min) or (single and "V"..single or "V20.17")
+    self.versionValue=maj and ("V"..maj.."."..min) or (single and "V"..single or "V20.18")
     return self.versionValue
 end
 function Menu:mount()self:beginBuild("mount")end

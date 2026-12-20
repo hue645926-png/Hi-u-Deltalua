@@ -234,7 +234,7 @@ function Menu:versionTag()
     self.versionId=bid
     local maj,min=tostring(bid):match("_V(%d+)_(%d+)")
     local single=tostring(bid):match("_V(%d+)")
-    self.versionValue=maj and ("V"..maj.."."..min) or (single and "V"..single or "V20.17")
+    self.versionValue=maj and ("V"..maj.."."..min) or (single and "V"..single or "V20.18")
     return self.versionValue
 end
 function Menu:mount()self:beginBuild("mount")end
