@@ -290,12 +290,12 @@ function Menu:mountNow()
     ui:call(self.watermark,"SetJustification",2);self.watermark.Slot:SetZOrder(100);ui:hiddenForLayout(self.watermark)
     for _,tab in ipairs(TABS)do self.page=tab[1];self:buildPageNow()end
     self.combatOverlay=ui:make("CanvasPanel")
-    ui:place(self.app.root,self.combatOverlay,0,0,152,54,101)
+    ui:place(self.app.root,self.combatOverlay,0,0,108,34,101)
     ui:hiddenForLayout(self.combatOverlay)
-    self.combatButton=self:button(ui,self.combatOverlay,"GIAO TRANH",0,0,152,54,function()
+    self.combatButton=self:button(ui,self.combatOverlay,"GIAO TRANH",0,0,108,34,function()
         local cfg=self.app.config.values
         if cfg.combat_button then Settings.assign(cfg,"combat_mode",not cfg.combat_mode)end
-    end,false,false,{fontSize=18,padX=6})
+    end,false,false,{fontSize=12,padX=4})
     -- Các trang được dựng một lần. Giữ nguyên thứ tự hit-test của danh sách gốc.
     for key,state in pairs(self.pages)do
         local visible={}
@@ -882,9 +882,9 @@ function Menu:updateCombatButton()
     self.widgets:visibility(self.combatOverlay,cfg.combat_button,true)
     if entry.disabled then return end
     local r,scale=entry.rect,self.scale
-    local x=self.launchLeft+92*scale
+    local x=self.launchLeft+88*scale
     if x+entry.w*scale>self.app.projection.originX+self.app.projection.width then
-        x=self.launchLeft-(entry.w+8)*scale
+        x=self.launchLeft-(entry.w+4)*scale
     end
     local y=self.launchTop+(84-entry.h)*scale/2
     if r.x~=x or r.y~=y or r.w~=entry.w*scale then
@@ -894,7 +894,7 @@ function Menu:updateCombatButton()
     if entry.lit~=cfg.combat_mode then
         entry.lit=cfg.combat_mode
         self.widgets:setText(entry.text,entry.lit and "HIỆN BOT+ĐỒ" or "GIAO TRANH")
-        self.widgets:textColor(entry.text,entry.lit and self.colors.gold or self.colors.white)
+        self.widgets:textColor(entry.text,entry.lit and self.colors.background or self.colors.white)
         self.widgets:visibility(entry.activeArt.image,entry.lit and entry.activeArt.applied,false)
     end
 end
