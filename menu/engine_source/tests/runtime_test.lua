@@ -50,17 +50,21 @@ click("")
 check(not app.menu.open,"floating launcher closes the initially open menu")
 click("")
 check(app.menu.open,"floating launcher opens menu through event routing")
+local function clickNav(key)
+    for _,entry in ipairs(app.menu.nav)do if entry.navKey==key then entry.button.OnClicked:emit();frames(2);return end end
+    error("Missing nav "..tostring(key))
+end
 for _,tab in ipairs({{"ESP","esp"},{"AIM","aim"},{"VẬT PHẨM","items"},{"FPS","fps"},{"TÍNH NĂNG","features"},{"MOD SKIN","skins"},{"TRANG CHỦ","home"}})do
-    click(tab[1])
+    clickNav(tab[2])
     check(app.menu.page==tab[2],"navigation selects "..tab[2])
     check(app.lastError==nil,"tab has no Lua error: "..tab[1].." / "..tostring(app.lastError))
 end
-click("MOD SKIN")
+clickNav("skins")
 frames(3)
 check(app.config.skins.gun['18010000021']==nil,"opening catalog never selects a skin")
 check(e.weapon.desc.info.SkinId==54,"opening catalog never mutates weapon")
 -- Verify Normal vs Special skin separation + direct sub-skin selection + automatic gun/knife switching
-click("SKIN THƯỜNG")
+click("Skin thường")
 local sawNormal,sawSpecialInNormal=false,false
 for _,entry in ipairs(app.menu.targets)do
     if entry.pageKey=="skins" then
@@ -70,7 +74,7 @@ for _,entry in ipairs(app.menu.targets)do
     end
 end
 check(sawNormal and not sawSpecialInNormal,"normal skin sub-tab shows only normal skins")
-click("SKIN ĐẶC BIỆT")
+click("Đặc biệt")
 local specialBtn
 for _,entry in ipairs(app.menu.targets)do
     if entry.pageKey=="skins" and entry.text:GetText():find("Đẳng Cấp Game Thủ",1,true) then specialBtn=entry;break end
@@ -78,33 +82,33 @@ end
 check(specialBtn~=nil,"special skin sub-tab shows special skins with sub-variants")
 specialBtn.button.OnClicked:emit();frames(3)
 check(e.weapon.desc.info.SkinId==28010050272,"clicking special skin applies it immediately")
-click("ĐẶC BIỆT | Mẫu gạch")
+click("Mẫu gạch")
 check(e.weapon.desc.info.MysticalId==24 and e.weapon.desc.info.FancyColorID==0,"clicking direct sub-skin button applies special mystical variant")
-click("MÀU | Xanh")
+click("Xanh")
 check(e.weapon.desc.info.FancyColorID==12 and e.weapon.desc.info.MysticalId==0,"clicking direct sub-skin color button applies fancy color variant")
-click("MẶC ĐỊNH (Bản gốc skin)")
+click("Mặc định (bản gốc skin)")
 check(e.weapon.desc.info.FancyColorID==0 and e.weapon.desc.info.MysticalId==0,"default sub-skin clears variant back to base special skin")
 -- Verify holding a knife automatically switches VŨ KHÍ tab to knife skins
 local heldGun=e.weapon
 e.weapon=e.makeWeapon();e.weapon.id=18020000001;frames(4)
-click("SKIN THƯỜNG")
+click("Skin thường")
 local sawKnife=false
 for _,entry in ipairs(app.menu.targets)do
     if entry.pageKey=="skins" and entry.text:GetText():find("Hắc Ưng",1,true) then sawKnife=true end
 end
 check(sawKnife and app.menu.skinCategory=="knife","holding knife automatically switches unified weapon tab to knife skins")
-e.weapon=heldGun;frames(4);click("SKIN ĐẶC BIỆT")
-e.clipboard="28010050272";click("DÁN ID")
+e.weapon=heldGun;frames(4);click("Đặc biệt")
+e.clipboard="28010050272";click("Dán ID")
 check(app.menu.idText=="28010050272","paste ID fills only explicit input")
-click("ÁP DỤNG ID")
+click("Áp dụng ID")
 check(e.weapon.desc.info.SkinId==28010050272,"custom ID applies to held weapon")
 check(app.config.skins.gun['18010000021'].id==28010050272,"successful skin choice persists")
 check(e.weapon.refreshes>0,"skin invokes DFVN self,true,0 refresh")
-click("MẪU MÀU TIẾP")
+app.menu:nextVariant("color");frames(1)
 check(e.weapon.desc.info.FancyColorID==12,"color variant reaches SkinInfo")
-click("MẪU GẠCH TIẾP")
+app.menu:nextVariant("mystical");frames(1)
 check(e.weapon.desc.info.MysticalId==24 and e.weapon.desc.info.FancyColorID==0,"mystical variant excludes color")
-click("SEED +");click("ĐỘ MÒN +")
+click("Seed +");click("Mòn +")
 check(e.weapon.desc.info.MaterialRandomSeed==1 and math.abs(e.weapon.desc.info.Wear-.1)<.001,"seed and wear controls update skin parameters")
 local originalWeapon=e.weapon
 e.weapon=e.makeWeapon();frames(30)

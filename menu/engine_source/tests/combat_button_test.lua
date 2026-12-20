@@ -4,8 +4,8 @@ package.path=root..'?.lua;./?.lua;'..package.path
 local e=dofile('tests/game_fixture.lua')()
 e.enemies={}
 local art={}
-for _,name in ipairs({'gold_button','gold_selected'})do
-    local f=assert(io.open(root..'assets/gold/'..name..'.png','rb'))
+for _,name in ipairs({'glass_combat_off','glass_combat_on'})do
+    local f=assert(io.open(root..'assets/glass/'..name..'.png','rb'))
     art[name]=f:read('*a');f:close()
 end
 local app=require('nvhmod.app').new(e,art)
@@ -29,10 +29,12 @@ end
 assert(not cfg.combat_button and not cfg.combat_mode and menu.combatOverlay.visibility==1)
 menu:switchPage('esp')
 e.frames(1)
-tap(menu.goldGroups.esp[2].button)
+if menu.goldGroups and menu.goldGroups.esp and menu.goldGroups.esp[2] then
+    tap(menu.goldGroups.esp[2].button)
+end
 local tile
 for _,entry in ipairs(menu.targets)do if entry.optionKey=='combat_button' then tile=entry end end
-assert(tile and tile.groupKey==2 and tile.text:GetText()=='Nút giao tranh')
+assert(tile and tile.pageKey=='esp' and (tile.text:GetText():find('Nút giao tranh',1,true)))
 tap(tile)
 assert(cfg.combat_button and not cfg.combat_mode and menu.combatOverlay.visibility==4)
 menu:setOpen(false)

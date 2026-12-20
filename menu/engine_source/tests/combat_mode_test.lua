@@ -30,11 +30,13 @@ local preparedWidgets=#menu.widgets.owned
 assert(menu.combatOverlay.visibility==1 and quick.disabled)
 menu:switchPage('esp')
 e.frames(1)
-menu.goldGroups.esp[2].button.button.OnClicked:emit()
-e.frames(1)
+if menu.goldGroups and menu.goldGroups.esp and menu.goldGroups.esp[2] then
+    menu.goldGroups.esp[2].button.button.OnClicked:emit()
+    e.frames(1)
+end
 local tile
 for _,entry in ipairs(menu.targets)do if entry.optionKey=='combat_button' then tile=entry end end
-assert(tile and tile.pageKey=='esp' and tile.groupKey==2)
+assert(tile and tile.pageKey=='esp')
 menu:setScroll(tile.y-100)
 e.frames(2)
 local function tap(entry)

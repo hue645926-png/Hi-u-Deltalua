@@ -33,11 +33,16 @@ parts.append('''
     end
     local assets = {}
 ''')
+glass=root/'assets/glass'
+glass_names=json.loads((glass/'manifest.json').read_text(encoding="utf-8"))
+assert len(glass_names)==len(set(glass_names)) and all(n.startswith('glass_') and n.replace('_','').isalnum() for n in glass_names)
+runtime_art=[root/'assets/logo.png']
+runtime_art.extend(glass/(n+'.png') for n in glass_names)
+# Giữ lại ảnh minh họa loot và thumbnail skin gọn nhẹ cho tab Vật phẩm & Mod Skin Kiểu B.
 gold=root/'assets/gold'
-art_names=json.loads((gold/'manifest.json').read_text())
-assert len(art_names)==len(set(art_names)) and all(name.startswith('gold_') and name.replace('_','').isalnum() for name in art_names)
-runtime_art=[root/'assets'/(name+'.png') for name in ('logo','cosmic_hex','cosmic_hud_pill')]
-runtime_art.extend(gold/(name+'.png') for name in art_names)
+for keep in ('gold_loot','gold_thumb_kim','gold_thumb_xich','gold_thumb_bang','gold_thumb_bach'):
+ p=gold/(keep+'.png')
+ if p.exists(): runtime_art.append(p)
 for path in runtime_art:
  data=path.read_bytes();assert data.startswith(b'\x89PNG\r\n\x1a\n')
  parts.append('-- PNG asset: '+path.name+' (ảnh, không phải mã chương trình)\n')
@@ -56,4 +61,4 @@ report={'source_file':args.out.name,'source_sha256':hashlib.sha256(output.encode
  'source_bytes':len(output.encode()),'assets':{p.stem:len(p.read_bytes()) for p in runtime_art},'modules':manifest,'contains_old_core':False,'contains_vm':False,
  'recovered_original_symbols':False,'kind':'authored high-level rewrite, not identical original V11 code'}
 args.out.with_suffix('.manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
-print(json.dumps({'modules':len(modules),'source_bytes':len(output.encode()),'out':str(args.out)}))
+print(json.dumps({'modules':len(modules),'source_bytes':len(output.encode()),'assets':len(runtime_art),'out':str(args.out)}))
