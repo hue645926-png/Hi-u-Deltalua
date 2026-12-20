@@ -1,5 +1,7 @@
 # Gold Edition V20.13
 
+Source bàn giao đã có viền màu và nhãn `BẬC 1–6` cho các thẻ skin trong danh mục. Skin thiếu dữ liệu hiện `CHƯA RÕ BẬC`. Thay đổi này chưa có trong bản stable và chưa được thử trên điện thoại.
+
 Bản giao diện đã phát lên stable ngày 14/12/2026.
 Release `menu-2d151aba-572c-4472-a64c-1edb882bcfe4`.
 

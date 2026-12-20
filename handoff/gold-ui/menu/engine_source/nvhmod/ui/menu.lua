@@ -1,6 +1,7 @@
 local Widgets=require("nvhmod.ui.widgets")
 local Input=require("nvhmod.ui.input")
 local Gold=require("nvhmod.ui.gold")
+local Rarity=require("nvhmod.ui.rarity")
 local Settings=require("nvhmod.settings")
 local Menu={}
 Menu.__index=Menu
@@ -447,7 +448,10 @@ function Menu:skinCatalog()
             self.message=result
             if ok then self.variantPage=1;self.skinRefreshKey=nil;self.skinRefresher(true)end
         end,{fontSize=17,accentBar=true,dimWhenInactive=true,padX=12})
-        row.id=self:text("",32,ry+42,548,18,14,self.colors.muted)
+        row.id=self:text("",32,ry+42,390,18,14,self.colors.muted)
+        row.qualityLabel=self:text("",426,ry+42,150,18,13,self.colors.muted)
+        ui:call(row.qualityLabel,"SetJustification",2)
+        row.rarity=Rarity.new(ui,row.button.content,568,40,self.colors,self.engine)
         rows[i]=row
     end
     self:pageButton("TRANG TRƯỚC",22,596,192,44,function()
@@ -621,6 +625,23 @@ function Menu:skinCatalog()
             ui:setText(vrow.button.text,label)
         end
         ui:flushFits(32)
+    end
+    local qualityAt=-1
+    local function refreshQuality(force)
+        local now=self.app.clock or 0
+        if not force and now-qualityAt<1 then return end
+        qualityAt=now
+        for _,row in ipairs(rows)do
+            local id=row.record and row.record.id
+            local quality=id and self.app.catalog:itemQuality(id) or nil
+            row.rarity:set(id,quality,row.qualityLabel)
+        end
+    end
+    local refreshCatalog=self.skinRefresher
+    self.skinRefresher=function(force)
+        local before=self.skinRefreshKey
+        refreshCatalog(force)
+        refreshQuality(force or before~=self.skinRefreshKey)
     end
     self.skinRefresher(true)
     return 994
