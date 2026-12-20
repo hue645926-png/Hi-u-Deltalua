@@ -161,7 +161,7 @@ local function lootPreview(m)
         local chip=canvas(m,stage,w*v[4]-54,h*v[5],108,32,4)
         ui:rect(chip,0,0,108,32,m.colors.background,0)
         ui:rect(chip,0,29,108,3,m.colors.rarity[v[1]],1)
-        align(m,ui:text(chip,v[3],2,3,104,25,17,m.colors.white),1)
+        align(m,ui:text(chip,v[3],2,3,104,25,17,m.colors.rarity[v[1]]),1)
         labels[#labels+1]={node=chip,key=v[1],price=v[2]}
     end
     m.refreshers[#m.refreshers+1]=function()

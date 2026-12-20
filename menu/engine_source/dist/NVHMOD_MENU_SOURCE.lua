@@ -27,7 +27,7 @@ local Weapons=require("nvhmod.features.weapons")
 local Characters=require("nvhmod.features.characters")
 local Items=require("nvhmod.features.items")
 local Skins=require("nvhmod.features.skins")
-local BUILD_ID="NVHMOD_READABLE_ENGINE_V20_15"
+local BUILD_ID="NVHMOD_READABLE_ENGINE_V20_16"
 local FRAME_SAMPLES=120
 local App={}
 App.__index=App
@@ -3313,20 +3313,23 @@ function Items.new(engine,entities,projection,renderer,catalog)
         status="Đã tắt",visible={}},Items)
 end
 function Items:scan(snapshot,settings)
-    local classes={}
+    local classes,maps={},{}
     if settings.loot then
-        if settings.loot_full_map then classes[#classes+1]="PickupBase" end
         classes[#classes+1]="InventoryPickup"
-    end
-    if settings.corpse or settings.loot then
-        classes[#classes+1]="InventoryPickup_DeadBody"
         classes[#classes+1]="InventoryPickup_OpenBox"
+        maps[#maps+1]="_nearbyPickupMapping"
     end
+    if settings.corpse then
+        classes[#classes+1]="InventoryPickup_DeadBody"
+        maps[#maps+1]="_nearbyDeadBodyMapping"
+        maps[#maps+1]="_deadBodyMapping"
+    end
+    if settings.loot and settings.loot_full_map then classes[#classes+1]="PickupBase" end
     local actors,supported=self.engine:actors(snapshot.world,classes,512)
     local seen={};for _,actor in ipairs(actors) do seen[actor]=true end
     local server=self.engine:read(self.engine.environment,"Server")
     local looting=self.engine:read(server,"LootingServer") or self.engine:read(server,"Looting")
-    for _,mapKey in ipairs({"_nearbyPickupMapping","_nearbyDeadBodyMapping","_deadBodyMapping"})do
+    for _,mapKey in ipairs(maps)do
         local nearby=self.engine:read(looting,mapKey)
         if type(nearby)=="table" then
             for _,actor in pairs(nearby) do
@@ -3341,6 +3344,12 @@ function Items:scan(snapshot,settings)
     self.itemTable=self.engine:gameTable("GameItem");self.priceTable=self.engine:gameTable("ItemPriceTable")
     self.status=(supported or #actors>0 or #self.corpseActors>0) and ("Đã quét "..(#actors+#self.corpseActors).." vật thể") or "API vật phẩm chưa khả dụng"
 end
+local function pickQuality(...)
+    for i=1,select("#",...) do
+        local q=tonumber((select(i,...)))
+        if q and q>=1 and q<=6 then return math.floor(q+.5) end
+    end
+end
 function Items:describe(actor,info)
     local e=self.engine
     info=info or e:methodValue(actor,"GetPickupItemInfo")or e:read(actor,"PickupItemInfo")
@@ -3353,10 +3362,9 @@ function Items:describe(actor,info)
     -- Ưu tiên đọc độ hiếm chuẩn (1..6) qua catalog/ItemConfigTool; không để info.Quality=0 chặn bước tra bảng!
     local quality=id and self.catalog:itemQuality(id) or nil
     if not quality or quality<=0 then
-        for _,cand in ipairs({e:read(row,"Quality"),e:read(info,"Quality"),e:read(info,"Rare"),id and e:staticValue(helper,"GetItemQuality",id) or nil})do
-            local q=tonumber(cand)
-            if q and q>=1 and q<=6 then quality=math.floor(q+.5);break end
-        end
+        quality=pickQuality(e:read(row,"Quality"),e:read(row,"Rare"),
+            e:read(info,"Quality"),e:read(info,"Rare"),e:read(actor,"Quality"),e:read(actor,"Rare"),
+            id and e:staticValue(helper,"GetItemQuality",id) or nil)
     end
     local server=e:read(e.environment,"Server");local looting=e:read(server,"LootingServer")
     local gid=e:read(info,"ItemGid")or e:read(actor,"InventoryGID")
@@ -3364,8 +3372,7 @@ function Items:describe(actor,info)
     if item and (not id or e:id(e:read(item,"id"))==id)then
         price=tonumber(e:methodValue(item,"GetSingleSellPrice"))or price
         if not quality or quality<=0 then
-            local iq=tonumber(e:read(item,"quality") or e:read(item,"Quality") or e:methodValue(item,"GetQuality"))
-            if iq and iq>=1 and iq<=6 then quality=math.floor(iq+.5) end
+            quality=pickQuality(e:read(item,"quality"),e:read(item,"Quality"),e:methodValue(item,"GetQuality"))
         end
     end
     if not price and id then
@@ -3374,12 +3381,15 @@ function Items:describe(actor,info)
             or tonumber(e:rowField(self.priceTable,id,"Price"))
             or tonumber(e:staticValue(helper,"GetItemValueById",id))
     end
-    local class=e:name(e:methodValue(actor,"GetName")):lower()
-    local isCorpse=class:find("deadbody",1,true)~=nil or class:find("deathbox",1,true)~=nil or class:find("deadbox",1,true)~=nil or class:find("openbox",1,true)~=nil
+    local class=actor and e:name(e:methodValue(actor,"GetName")):lower() or ""
+    local isCorpse=class:find("deadbody",1,true)~=nil or class:find("deathbox",1,true)~=nil or class:find("deadbox",1,true)~=nil
+    local isOpenBox=class:find("openbox",1,true)~=nil
     local boxState,boxOwner,boxRank=nil,nil,nil
-    if isCorpse then
+    if isCorpse or isOpenBox then
         local rawState=e:read(actor,"BoxState") or e:read(actor,"OpenState") or e:methodValue(actor,"GetBoxState")
-        local opened=e:read(actor,"bIsOpened") or e:read(actor,"bOpened") or e:methodValue(actor,"IsOpened")
+        local opened=e:read(actor,"bIsOpened")
+        if type(opened)~="boolean" then opened=e:read(actor,"bOpened") end
+        if type(opened)~="boolean" then opened=e:methodValue(actor,"IsOpened") end
         if type(opened)=="boolean" then boxState=opened and "ĐÃ MỞ" or "CHƯA MỞ"
         elseif type(rawState)=="number" then boxState=(rawState>0) and "ĐÃ MỞ" or "CHƯA MỞ"
         elseif type(rawState)=="string" and rawState~="" then
@@ -3389,11 +3399,12 @@ function Items:describe(actor,info)
         local ps=e:read(actor,"PlayerState") or e:methodValue(actor,"GetPlayerState")
         boxOwner=e:text(e:methodValue(ps,"GetPlayerName") or e:read(ps,"PlayerName") or e:read(actor,"OwnerName"))
         if boxOwner=="" then boxOwner=nil end
-        local rawRank=tonumber(e:read(actor,"Rank") or e:read(actor,"BoxRank") or e:read(actor,"MaxQuality") or e:read(info,"Quality") or e:read(actor,"Quality"))
-        if rawRank and rawRank>=1 and rawRank<=6 then boxRank=math.floor(rawRank+.5);quality=boxRank end
+        boxRank=pickQuality(e:read(actor,"Rank"),e:read(actor,"BoxRank"),e:read(actor,"MaxQuality"),
+            e:read(info,"Quality"),e:read(actor,"Quality"))
+        if boxRank then quality=boxRank end
         price=tonumber(e:read(actor,"TotalValue") or e:read(actor,"BoxValue") or e:read(actor,"Worth") or e:methodValue(actor,"GetTotalValue")) or price
     end
-    return{id=id,name=name,price=price,quality=quality,corpse=isCorpse,boxState=boxState,boxOwner=boxOwner,boxRank=boxRank}
+    return{id=id,name=name,price=price,quality=quality,corpse=isCorpse,openBox=isOpenBox,boxState=boxState,boxOwner=boxOwner,boxRank=boxRank}
 end
 function Items:describeActor(actor)
     local first=self:describe(actor)
@@ -3402,9 +3413,12 @@ function Items:describeActor(actor)
     if first.corpse then return result end
     local output={}
     local subs=self.engine:methodValue(actor,"GetSubPickups",output)or output
+    -- Đồ bên trong không kế thừa loại, hạng hay tổng giá của vỏ hòm.
+    local parent=not first.openBox and actor or nil
     for _,info in ipairs(self.engine:arrayValues(subs,16))do
-        local item=self:describe(actor,info);if item.id then result[#result+1]=item end
+        local item=self:describe(parent,info);if item.id then result[#result+1]=item end
     end
+    if first.openBox and #result>1 and not first.id and first.name=="" then table.remove(result,1) end
     return result
 end
 function Items:update(snapshot,settings,delta)
@@ -3443,19 +3457,26 @@ function Items:update(snapshot,settings,delta)
                 for _,item in ipairs(cached.items)do
                     local maxDist=item.corpse and math.max(settings.loot_range,settings.draw_range or 300) or settings.loot_range
                     if distance<=maxDist then
-                        if not item.price and not item.corpse then unknownPrices=unknownPrices+1 end
+                        if not item.price and not item.corpse and not item.openBox then unknownPrices=unknownPrices+1 end
                         local rawQ=item.quality and math.tointeger(item.quality) or nil
                         local quality=rawQ and math.max(1,math.min(6,rawQ==0 and 1 or rawQ)) or 1
-                        local allowed=item.corpse and settings.corpse or (not item.corpse and settings.loot and
-                            (item.id~=nil or item.name~="") and
-                            settings["loot_"..QUALITY[quality]]==true and
-                            ((item.price~=nil and item.price>=settings.loot_min_value) or settings.loot_min_value<=0))
+                        local hasItem=item.id~=nil or item.name~=""
+                        local allowed
+                        if item.corpse then
+                            allowed=settings.corpse
+                        elseif item.openBox then
+                            local priced=hasItem and item.price and item.price>0
+                            allowed=settings.loot and (not priced or item.price>=settings.loot_min_value)
+                        else
+                            allowed=settings.loot and hasItem and settings["loot_"..QUALITY[quality]]==true and
+                                ((item.price~=nil and item.price>=settings.loot_min_value) or settings.loot_min_value<=0)
+                        end
                         if allowed then
                             local screen=self.projection.worldFast and self.projection:worldFast(position.X,position.Y,position.Z) or self.projection:world(self.engine:vector(position.X,position.Y,position.Z))
                             if screen then
                                 local name
-                                if item.corpse then
-                                    name="HỘP XÁC"
+                                if item.corpse or item.openBox then
+                                    name=item.corpse and "HỘP XÁC" or "HÒM ĐỒ"
                                     if item.boxState then name=name.." ["..item.boxState.."]" end
                                     if item.boxOwner then name=name.." "..item.boxOwner end
                                 else
@@ -3472,9 +3493,11 @@ function Items:update(snapshot,settings,delta)
                                     else priceTag=" • "..tostring(item.price) end
                                 end
                                 local text=string.format("%s • %.0fm%s",name,distance,priceTag)
-                                local color=(item.corpse and not item.boxRank) and self.corpseColor or self.qualityColors[quality]
+                                local color=self.qualityColors[quality]
+                                if item.corpse and not item.boxRank then color=self.corpseColor
+                                elseif item.openBox and not item.boxRank then color=self.qualityColors[5] end
                                 self.renderer:label(text,screen.x,screen.y,color,settings.font_size,420,1)
-                                self.visible[#self.visible+1]={name=name,id=item.id,price=item.price,distance=distance,quality=quality,corpse=item.corpse,boxState=item.boxState,boxRank=item.boxRank}
+                                self.visible[#self.visible+1]={name=name,id=item.id,price=item.price,distance=distance,quality=quality,corpse=item.corpse,openBox=item.openBox,boxState=item.boxState,boxRank=item.boxRank}
                                 if item.corpse then drawnCorpses[#drawnCorpses+1]=position end
                                 if #self.visible>=32 then break end
                             end
@@ -5626,7 +5649,7 @@ local function lootPreview(m)
         local chip=canvas(m,stage,w*v[4]-54,h*v[5],108,32,4)
         ui:rect(chip,0,0,108,32,m.colors.background,0)
         ui:rect(chip,0,29,108,3,m.colors.rarity[v[1]],1)
-        align(m,ui:text(chip,v[3],2,3,104,25,17,m.colors.white),1)
+        align(m,ui:text(chip,v[3],2,3,104,25,17,m.colors.rarity[v[1]]),1)
         labels[#labels+1]={node=chip,key=v[1],price=v[2]}
     end
     m.refreshers[#m.refreshers+1]=function()
@@ -6319,7 +6342,7 @@ function Menu:versionTag()
     self.versionId=bid
     local maj,min=tostring(bid):match("_V(%d+)_(%d+)")
     local single=tostring(bid):match("_V(%d+)")
-    self.versionValue=maj and ("V"..maj.."."..min) or (single and "V"..single or "V20.15")
+    self.versionValue=maj and ("V"..maj.."."..min) or (single and "V"..single or "V20.16")
     return self.versionValue
 end
 function Menu:mount()self:beginBuild("mount")end
@@ -7230,7 +7253,7 @@ function Renderer:text(value,x,y,color,size)
     if item.cached_text~=value then self.widgets:setText(item.widget,value,true);item.cached_text=value end
     if item.fontSize~=fixed or item.fontFace~=self.widgets.compositeFont then self.widgets:font(item.widget,fixed,true);item.fontSize,item.fontFace=fixed,self.widgets.compositeFont end
     if item.justify~=0 then self.widgets:call(item.widget,"SetJustification",0);item.justify=0 end
-    if item.cached_color~=color then self.widgets:textColor(item.widget,color);item.cached_color=color end
+    self.widgets:textColor(item.widget,color)
     if item.x~=x or item.y~=y then self.widgets:call(item.slot,"SetPosition",self.engine:vector2(x,y));item.x,item.y=x,y end
     if item.w~=440 or item.h~=height then self.widgets:call(item.slot,"SetSize",self.engine:vector2(440,height));item.w,item.h=440,height end
 end
@@ -7259,7 +7282,7 @@ function Renderer:label(value,center,y,color,size,maxWidth,direction)
             local item=self:acquire("text");if not item then return end
             if item.cached_text~=value then self.widgets:setText(item.widget,value,true);item.cached_text=value end
             if item.fontSize~=fixed or item.fontFace~=self.widgets.compositeFont then self.widgets:font(item.widget,fixed,true);item.fontSize,item.fontFace=fixed,self.widgets.compositeFont end
-            if item.cached_color~=color then self.widgets:textColor(item.widget,color);item.cached_color=color end
+            self.widgets:textColor(item.widget,color)
             if item.justify~=1 then self.widgets:call(item.widget,"SetJustification",1);item.justify=1 end
             if item.cached_scale~=1 then self.widgets:call(item.widget,"SetRenderScale",self.engine:vector2(1,1));item.cached_scale=1;item.scaleLocked=true end
             if item.x~=x or item.y~=top then self.widgets:call(item.slot,"SetPosition",self.engine:vector2(x,top));item.x,item.y=x,top end

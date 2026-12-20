@@ -62,7 +62,7 @@ function Renderer:text(value,x,y,color,size)
     if item.cached_text~=value then self.widgets:setText(item.widget,value,true);item.cached_text=value end
     if item.fontSize~=fixed or item.fontFace~=self.widgets.compositeFont then self.widgets:font(item.widget,fixed,true);item.fontSize,item.fontFace=fixed,self.widgets.compositeFont end
     if item.justify~=0 then self.widgets:call(item.widget,"SetJustification",0);item.justify=0 end
-    if item.cached_color~=color then self.widgets:textColor(item.widget,color);item.cached_color=color end
+    self.widgets:textColor(item.widget,color)
     if item.x~=x or item.y~=y then self.widgets:call(item.slot,"SetPosition",self.engine:vector2(x,y));item.x,item.y=x,y end
     if item.w~=440 or item.h~=height then self.widgets:call(item.slot,"SetSize",self.engine:vector2(440,height));item.w,item.h=440,height end
 end
@@ -91,7 +91,7 @@ function Renderer:label(value,center,y,color,size,maxWidth,direction)
             local item=self:acquire("text");if not item then return end
             if item.cached_text~=value then self.widgets:setText(item.widget,value,true);item.cached_text=value end
             if item.fontSize~=fixed or item.fontFace~=self.widgets.compositeFont then self.widgets:font(item.widget,fixed,true);item.fontSize,item.fontFace=fixed,self.widgets.compositeFont end
-            if item.cached_color~=color then self.widgets:textColor(item.widget,color);item.cached_color=color end
+            self.widgets:textColor(item.widget,color)
             if item.justify~=1 then self.widgets:call(item.widget,"SetJustification",1);item.justify=1 end
             if item.cached_scale~=1 then self.widgets:call(item.widget,"SetRenderScale",self.engine:vector2(1,1));item.cached_scale=1;item.scaleLocked=true end
             if item.x~=x or item.y~=top then self.widgets:call(item.slot,"SetPosition",self.engine:vector2(x,top));item.x,item.y=x,top end
