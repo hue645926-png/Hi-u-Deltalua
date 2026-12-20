@@ -109,6 +109,7 @@ end
 function Items:update(snapshot,settings,delta)
     self.clock=self.clock+delta;self.metadataUpdates=0
     self.visible={}
+    if settings.combat_mode then self.status="Đang giao tranh";self.elapsed=2.5;return end
     if not settings.loot and not settings.corpse then self.status="Đã tắt";return end
     if self.world~=snapshot.world then self.world=snapshot.world;self.actors={};self.corpseActors={};self.elapsed=2.5;self.cache=setmetatable({}, {__mode="k"});self.cursor=1 end
     self.elapsed=self.elapsed+delta
@@ -214,3 +215,4 @@ function Items:update(snapshot,settings,delta)
     self.status="Đã vẽ "..#self.visible.." vật phẩm"..(unknownPrices>0 and ("; chưa đọc được giá "..unknownPrices.." vật thể") or "")
 end
 return Items
+

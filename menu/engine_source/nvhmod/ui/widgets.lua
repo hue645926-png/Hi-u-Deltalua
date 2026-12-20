@@ -29,6 +29,7 @@ function Widgets:visibility(widget,visible,interactive)
         local ok,result=self:call(widget,"SetVisibility",value)
         if ok and result~=false then self.visibilityValues[widget]=value end
     end
+    return value~=nil and self.visibilityValues[widget]==value
 end
 function Widgets:hiddenForLayout(widget)
     local value=self.engine:read(self.engine:resolve("ESlateVisibility"),"Hidden")

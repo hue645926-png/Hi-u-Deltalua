@@ -18,6 +18,8 @@ local Weapons=require("nvhmod.features.weapons")
 local Characters=require("nvhmod.features.characters")
 local Items=require("nvhmod.features.items")
 local Skins=require("nvhmod.features.skins")
+local BUILD_ID="NVHMOD_READABLE_ENGINE_V20_14"
+local FRAME_SAMPLES=120
 local App={}
 App.__index=App
 
@@ -28,7 +30,7 @@ function App.new(environment,assets,options)
     assert(type(root)=="string","Chưa có thư mục DFM")
     if root:sub(-1)~="/" then root=root.."/" end
     local self=setmetatable({engine=engine,rootPath=root,active=false,clock=0,frames=0,maxFrameMs=0,failures={},lastReport=0,
-        renderHz=60,tickAccum=0,pendingDelta=0,profile={},windowFrames=0,windowMs=0,windowMaxMs=0},App)
+        renderHz=60,tickAccum=0,pendingDelta=0,profile={},frameSamples={},sampleIndex=0},App)
     self.config=Config.new(engine,root);self.config:load()
     self.context=Context.new(engine);self.entities=Entities.new(engine)
     self.projection=Projection.new(engine);self.catalog=Catalog.new(engine)
@@ -66,10 +68,32 @@ function App:run(name,callback)
     return ok,message
 end
 
+function App:weaponReportKey()
+    return tostring(self.config.values.no_recoil)..":"..tostring(self.config.values.anti_shake)..":"..
+        tostring(self.snapshot and self.snapshot.weaponId)..":"..tostring(self.snapshot and self.snapshot.weaponSource)
+end
+
+-- Chi phí CPU Lua của 120 tick gần nhất. Chỉ tính phân vị khi xuất báo cáo.
+function App:frameStats()
+    local sorted,sum={},0
+    for i,ms in ipairs(self.frameSamples)do sorted[i]=ms;sum=sum+ms end
+    local n=#sorted
+    if n==0 then return 0,0,0,0,0 end
+    table.sort(sorted)
+    return n,sum/n,sorted[n],sorted[math.ceil(n*.95)],sorted[math.ceil(n*.99)]
+end
+
 function App:report()
-    local open=self.engine:read(self.engine:read(self.engine.environment,"io"),"open")
-    if type(open)~="function" then return end
-    local lines={"build=NVHMOD_READABLE_ENGINE_V20_5","runtime_ready="..tostring(self.runtime and self.runtime.ready),
+    local library=self.engine:fileIO()
+    local open=self.engine:read(library,"open")
+    if type(open)~="function" then return false end
+    local count,mean,peak,p95,p99=self:frameStats()
+    local heap="unavailable"
+    if type(collectgarbage)=="function"then
+        local ok,kb=pcall(collectgarbage,"count")
+        if ok and type(kb)=="number" then heap=string.format("%.1f",kb) end
+    end
+    local lines={"build="..BUILD_ID,"runtime_ready="..tostring(self.runtime and self.runtime.ready),
         "frames="..self.frames,"scheduler="..tostring(self.scheduler.mode),
         "ui_phase="..tostring(self.viewport.phase),"ui_owner="..tostring(self.viewport.owner~=nil),
         "ui_viewport="..tostring(self.viewport.ready),"ui_mounts="..tostring(self.viewport.mounts),
@@ -84,8 +108,10 @@ function App:report()
         "line_api="..tostring(self.renderer.lineAPI or ""),"labels_skipped="..tostring(self.renderer.labelsSkipped or 0),
         "max_frame_ms="..string.format("%.3f",self.maxFrameMs),
         "render_hz="..self.renderHz,"last_frame_ms="..string.format("%.3f",self.lastFrameMs or 0),
-        "window_max_ms="..string.format("%.3f",self.windowMaxMs),
-        "window_average_ms="..string.format("%.3f",self.windowMs/math.max(1,self.windowFrames)),
+        "window_frames="..count,"window_max_ms="..string.format("%.3f",peak),
+        "window_average_ms="..string.format("%.3f",mean),
+        "window_p95_ms="..string.format("%.3f",p95),"window_p99_ms="..string.format("%.3f",p99),
+        "lua_heap_kib="..heap,
         "ui_build_slice_ms="..string.format("%.3f",self.menu.maxBuildMs or 0),
         "texture_slice_ms="..string.format("%.3f",self.resources.maxSliceMs or 0),
         "text_color_mode="..tostring(self.menu.widgets.colorMode or ""),
@@ -95,6 +121,8 @@ function App:report()
         "scroll_drags="..tostring(self.menu.input and self.menu.input.diagnostics().drags or 0),
         "context="..tostring(self.contextError or "Nhân vật đã sẵn sàng"),
         "held_weapon_id="..tostring(self.snapshot and self.snapshot.weaponId),
+        "held_weapon_source="..tostring(self.snapshot and self.snapshot.weaponSource),
+        "no_recoil_enabled="..tostring(self.config.values.no_recoil),"anti_shake_enabled="..tostring(self.config.values.anti_shake),
         "hero_id="..tostring(self.snapshot and self.snapshot.heroId),
         "esp="..tostring(self.esp.status),"visibility_mode="..tostring(self.entities.visibilityMode or ""),"aim="..tostring(self.aim.status),
         "aim_fire_api="..tostring(self.aim.fireSource or ""),"aim_ads_api="..tostring(self.aim.adsSource or ""),
@@ -102,16 +130,43 @@ function App:report()
         "aim_prediction="..tostring(self.aim.predictionStatus or ""),
         "aim_region="..tostring(self.aim.regionStatus or ""),"aim_region_queries="..tostring(self.aim.regionQueries or 0),
         "homing="..tostring(self.aim.homingStatus),"weapons="..tostring(self.weapons.status),
+        "weapons_native="..tostring(self.weapons.nativeSummary or ""),
+        "weapons_direct="..tostring(self.weapons.directApplied or 0),
+        "weapons_no_recoil="..tostring(self.weapons.diagnostics.no_recoil or ""),
+        "weapons_anti_shake="..tostring(self.weapons.diagnostics.anti_shake or ""),
+        "weapons_writeback_failed="..tostring(self.weapons.writebackFailed or 0),
+        "weapons_probe_active="..tostring(self.weapons.probeActive==true),
+        "weapons_probe_clock="..tostring(self.weapons.probeClock or 0),"weapons_probe_serial="..tostring(self.weapons.probeSerial or 0),
+        "weapons_components="..tostring(self.weapons.componentInventory or "not collected"),
+        "weapons_probe="..tostring(self.weapons.nativeProbe or "not collected"),
+        "smoke="..tostring(self.camera.smokeStatus or ""),"smoke_hidden="..tostring(self.camera.smokeHidden or 0),
+        "smoke_scanned="..tostring(self.camera.smokeScanned or 0),
+        "graphics="..tostring(self.camera.graphics.status),
+        "graphics_commands="..tostring(self.camera.graphics.commands),
+        "graphics_readback="..tostring(self.camera.graphics.readback).."/"..tostring(self.camera.graphics.desired),
+        "graphics_unreadable="..tostring(self.camera.graphics.unreadable),
+        "graphics_restore_pending="..tostring(self.camera.graphics.pendingRestore),
+        "graphics_error="..tostring(self.camera.graphics.lastError or ""),
         "characters="..tostring(self.characters.status),"chams_xray_mode="..tostring(self.characters.xrayMode or ""),
         "esp_font="..tostring(self.viewport.fontSource or "default"),"items="..tostring(self.items.status),
         "skin="..tostring(self.skins.status),"camera="..tostring(self.camera and self.camera.status),
+        "config_status="..tostring(self.config.status),"config_operation="..tostring(self.config.lastOperation or ""),
+        "config_ok="..tostring(self.config.lastOK),"config_storage="..tostring(self.config.storageMode),
+        "config_io="..tostring(self.config.ioMode),"config_io_code="..tostring(self.config.lastIOCode or ""),
+        "config_ini_warning="..tostring(self.config.iniWarning or ""),
         "defense="..tostring(self.defense and self.defense:formatStatus() or ""),
         "defense_targets="..tostring(self.defense and self.defense.resolvedSummary or "none"),
         "defense_last_blocked="..tostring(self.defense and self.defense.lastBlocked or ""),
         "defense_error="..tostring(self.defense and self.defense.lastError or ""),
         "last_error="..tostring(self.lastError or "")}
     for name,stats in pairs(self.profile)do lines[#lines+1]="profile_"..name.."="..string.format("%.3f",stats.mean).."ms,"..stats.calls.."calls"end
-    pcall(function()local file=open(self.rootPath.."NVHMOD_ENGINE_STATUS.txt","w");if file then file:write(table.concat(lines,"\n").."\n");file:close()end end)
+    local written=pcall(function()
+        local file=assert(open(self.rootPath.."NVHMOD_ENGINE_STATUS.txt","w"))
+        local ok,err=pcall(function()assert(file:write(table.concat(lines,"\n").."\n"));assert(file:close())end)
+        if not ok then pcall(function()file:close()end);error(err)end
+    end)
+    if written then self.lastWeaponReportKey=self:weaponReportKey()end
+    return written
 end
 
 function App:finishTick(started)
@@ -121,11 +176,15 @@ function App:finishTick(started)
     self.runtime.last_error=self.lastError or self.viewport.error
     self.runtime.feature_context_status=self.contextError
     local ms=(os.clock()-started)*1000;self.lastFrameMs=ms;self.maxFrameMs=math.max(self.maxFrameMs,ms)
-    self.windowFrames=self.windowFrames+1;self.windowMs=self.windowMs+ms;self.windowMaxMs=math.max(self.windowMaxMs,ms)
+    self.sampleIndex=self.sampleIndex%FRAME_SAMPLES+1
+    self.frameSamples[self.sampleIndex]=ms
     self.averageMs=(self.averageMs or ms)*.9+ms*.1
     if self.clock-self.lastReport>=2 then
-        self.lastReport=self.clock;self.windowFrames=0;self.windowMs=0;self.windowMaxMs=0
-        if self.defense and self.defense.dirty then self.defense.dirty=false;self:report() end
+        self.lastReport=self.clock
+        local dirty=self.defense and self.defense.dirty
+        if self.config.values.no_recoil or self.config.values.anti_shake or self.lastWeaponReportKey~=self:weaponReportKey() or dirty then
+            if self:report() and dirty then self.defense.dirty=false end
+        end
     end
 end
 
@@ -197,7 +256,7 @@ end
 
 function App:start()
     self.active=true
-    local runtime={ready=false,custom_build_id="NVHMOD_READABLE_ENGINE_V20_5",app=self}
+    local runtime={ready=false,custom_build_id=BUILD_ID,app=self}
     runtime.save_config=function()return self.config:save()end
     runtime.load_config=function()return self.config:load()end
     runtime.cleanup=function()self:stop()end
@@ -258,3 +317,4 @@ function App:stop()
     self:report()
 end
 return App
+

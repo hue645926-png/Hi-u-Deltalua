@@ -1,10 +1,12 @@
 local Renderer={}
 Renderer.__index=Renderer
 function Renderer.new(widgets,root)
-    return setmetatable({widgets=widgets,engine=widgets.engine,root=root,pools={line={},text={},rect={}},used={},created=0,labelRects={}},Renderer)
+    return setmetatable({widgets=widgets,engine=widgets.engine,root=root,pools={line={},text={},rect={}},used={line=0,text=0,rect=0},visible={line=0,text=0,rect=0},created=0,labelRects={},rectCache={}},Renderer)
 end
 function Renderer:beginFrame()
-    self.used={line=0,text=0,rect=0};self.created=0;self.labelRects={};self.labelsSkipped=0
+    self.used.line,self.used.text,self.used.rect=0,0,0
+    self.created,self.labelsSkipped=0,0
+    for i=#self.labelRects,1,-1 do self.labelRects[i]=nil end
 end
 function Renderer:acquire(kind)
     local index=self.used[kind]+1;self.used[kind]=index
@@ -30,6 +32,7 @@ function Renderer:acquire(kind)
         end
         item={widget=widget,slot=slot,scaleLocked=true};pool[index]=item
     end
+    if index>self.visible[kind] then self.visible[kind]=index end
     self.widgets:visibility(item.widget,true,false)
     return item
 end
@@ -56,9 +59,8 @@ function Renderer:text(value,x,y,color,size)
     local item=self:acquire("text");if not item then return end
     local fixed=math.floor((tonumber(size)or 18)+.5)
     local height=math.ceil(fixed*1.45)+4
-    local sizeKey="440:"..height..":"..fixed
     if item.cached_text~=value then self.widgets:setText(item.widget,value,true);item.cached_text=value end
-    if item.cached_size_key~=sizeKey then self.widgets:font(item.widget,fixed,true);item.cached_size_key=sizeKey end
+    if item.fontSize~=fixed or item.fontFace~=self.widgets.compositeFont then self.widgets:font(item.widget,fixed,true);item.fontSize,item.fontFace=fixed,self.widgets.compositeFont end
     if item.justify~=0 then self.widgets:call(item.widget,"SetJustification",0);item.justify=0 end
     if item.cached_color~=color then self.widgets:textColor(item.widget,color);item.cached_color=color end
     if item.x~=x or item.y~=y then self.widgets:call(item.slot,"SetPosition",self.engine:vector2(x,y));item.x,item.y=x,y end
@@ -78,11 +80,17 @@ function Renderer:label(value,center,y,color,size,maxWidth,direction)
             if x<rect.x+rect.w and x+width>rect.x and top<rect.y+rect.h and top+height>rect.y then clear=false;break end
         end
         if clear then
-            self.labelRects[#self.labelRects+1]={x=x,y=top,w=width,h=height}
+            local index=#self.labelRects+1
+            local rect=self.rectCache[index]
+            if not rect then
+                rect={}
+                if index<=1400 then self.rectCache[index]=rect end
+            end
+            rect.x,rect.y,rect.w,rect.h=x,top,width,height
+            self.labelRects[index]=rect
             local item=self:acquire("text");if not item then return end
-            local sizeKey=width..":"..height..":"..fixed
             if item.cached_text~=value then self.widgets:setText(item.widget,value,true);item.cached_text=value end
-            if item.cached_size_key~=sizeKey then self.widgets:font(item.widget,fixed,true);item.cached_size_key=sizeKey end
+            if item.fontSize~=fixed or item.fontFace~=self.widgets.compositeFont then self.widgets:font(item.widget,fixed,true);item.fontSize,item.fontFace=fixed,self.widgets.compositeFont end
             if item.cached_color~=color then self.widgets:textColor(item.widget,color);item.cached_color=color end
             if item.justify~=1 then self.widgets:call(item.widget,"SetJustification",1);item.justify=1 end
             if item.cached_scale~=1 then self.widgets:call(item.widget,"SetRenderScale",self.engine:vector2(1,1));item.cached_scale=1;item.scaleLocked=true end
@@ -119,7 +127,13 @@ function Renderer:circle(x,y,radius,color)
 end
 function Renderer:endFrame()
     for kind,pool in pairs(self.pools) do
-        for index,item in pairs(pool) do if index>self.used[kind] then self.widgets:visibility(item.widget,false) end end
+        -- Chỉ ẩn phần vừa rời khỏi vùng dùng. Thử lại nếu widget từ chối đổi trạng thái.
+        local last=self.visible[kind]
+        local keep=math.min(self.used[kind],last)
+        for index=last,keep+1,-1 do
+            if not self.widgets:visibility(pool[index].widget,false) and index>keep then keep=index end
+        end
+        self.visible[kind]=keep
     end
     self.widgets:flushFits(8)
 end

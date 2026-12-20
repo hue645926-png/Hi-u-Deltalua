@@ -6,7 +6,8 @@ function I.new(host,options)
  local opt=options or {};local targets,bindings,touches={},{},{}
  local capture,controller,instance,tickOwner,tickController;local elapsed,retry=0,0
  local stopped=false;local stats={events=0,downs=0,actions=0,poll_frames=0,focus=0,drags=0};local mode='waiting';local errorCode='';local blockedSlateUntil=-1
- local function read(o,k)local ok,v=pcall(function()return o and o[k]end);if ok then return v end end
+ local function getField(o,k)return o and o[k]end
+ local function read(o,k)local ok,v=pcall(getField,o,k);if ok then return v end end
  local function call(o,k,...)local fn=read(o,k);if type(fn)~='function'then return false end;return pcall(fn,o,...)end
  local function resolve(name)
   local v=read(host,name)or read(read(host,'UE'),name)
@@ -33,9 +34,11 @@ function I.new(host,options)
   end
   if opt.fallbackPoint then return opt.fallbackPoint(point,space)end
  end
- local function inside(target,point,space)
-  local x,y=localPoint(point,space);if not x then return false end
+ local function contains(target,x,y)
   local r=target.rect;return x>=r.x and x<=r.x+r.w and y>=r.y and y<=r.y+r.h,x,y
+ end
+ local function inside(target,point,space)
+  local x,y=localPoint(point,space);return x and contains(target,x,y) or false
  end
  local function invoke(target,source)
   if not active()or(target.enabled and not target.enabled())then return false end
@@ -54,7 +57,7 @@ function I.new(host,options)
   for n=#targets,1,-1 do
    local target=targets[n]
    if not target.enabled or target.enabled()then
-    local hit,x,y=inside(target,point,space)
+    local hit=contains(target,px,py)
     if hit then selected=target;break end
    end
   end
@@ -74,7 +77,7 @@ function I.new(host,options)
    capture.dragging=true;capture.cancelled=true;blockedSlateUntil=clock()+.3
    if capture.gesture.update then pcall(capture.gesture.update,x,y)end
   elseif capture.target then
-   local hit=inside(capture.target,point,space);if not hit then capture.cancelled=true end
+   local hit=contains(capture.target,x,y);if not hit then capture.cancelled=true end
   end
  end
  local function up(id,point,space,source)
@@ -143,7 +146,8 @@ function I.new(host,options)
        local hit=capture.gesture~=nil or(capture.target and inside(capture.target,point,space));if hit then capture.finger=finger end
       end
      elseif capture and capture.finger==finger then move(capture.id,point,space)end
-     touches[finger]={point=point,space=space}
+     if not old then old={};touches[finger]=old end
+     old.point,old.space=point,space
     elseif not pressed then
      touches[finger]=nil
      if old and capture and capture.finger==finger then up(capture.id,old.point,old.space,'poll')end

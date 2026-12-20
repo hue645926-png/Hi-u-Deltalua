@@ -1,36 +1,37 @@
 local Widgets=require("nvhmod.ui.widgets")
 local Input=require("nvhmod.ui.input")
+local Gold=require("nvhmod.ui.gold")
+local Rarity=require("nvhmod.ui.rarity")
 local Settings=require("nvhmod.settings")
 local Menu={}
 Menu.__index=Menu
 local TABS={{"home","TRANG CHỦ"},{"esp","ESP"},{"aim","AIM"},{"items","VẬT PHẨM"},
     {"fps","FPS"},{"features","TÍNH NĂNG"},{"skins","MOD SKIN"}}
-local SUBTITLES={home="TRANG CHỦ",esp="ESP",aim="AIM",items="VẬT PHẨM",
-    fps="HÌNH ẢNH & FPS",features="TÍNH NĂNG",skins="MOD SKIN"}
-local BODY_LEFT,BODY_TOP,BODY_WIDTH,BODY_HEIGHT=24,96,1212,692
-local SCROLL_X,SCROLL_W=1248,8
+local FRAME_WIDTH,FRAME_HEIGHT=1400,748
+local BODY_LEFT,BODY_TOP,BODY_WIDTH,BODY_HEIGHT=16,82,1368,616
+local SCROLL_X,SCROLL_W=1387,5
 
 function Menu.new(app)
     local self=setmetatable({app=app,engine=app.engine,widgets=Widgets.new(app.engine),targets={},sliders={},actions={},
         open=false,active=true,page="home",refreshers={},skinTab="weapon",skinTier="normal",skinCategory="gun",
         skinPage=1,variantPage=1,idText="",phase=0,fpsAccum=0,fpsFrames=0,fpsDisplay=60,stars={},
-        art={},pageArt={},nav={},pages={},bodyLeft=BODY_LEFT,bodyTop=BODY_TOP,bodyWidth=BODY_WIDTH,
-        bodyHeight=BODY_HEIGHT,scrollTrackX=SCROLL_X},Menu)
+        art={},pageArt={},nav={},pages={},goldSelected={},goldGroups={},bodyLeft=BODY_LEFT,bodyTop=BODY_TOP,bodyWidth=BODY_WIDTH,
+        bodyHeight=BODY_HEIGHT,frameWidth=FRAME_WIDTH,frameHeight=FRAME_HEIGHT,scrollTrackX=SCROLL_X},Menu)
     local engine=self.engine
     self.colors={
-        background=engine:color(.055,.042,.105,.94),
-        card=engine:color(.078,.060,.145,.88),
-        headerBar=engine:color(.095,.072,.180,.95),
-        red=engine:color(.545,.361,.965,1),
-        redDim=engine:color(.24,.18,.42,.65),
-        gold=engine:color(.769,.710,.992,1),
+        background=engine:color(.042,.046,.053,.98),
+        card=engine:color(.075,.080,.086,.99),
+        headerBar=engine:color(.10,.105,.11,.99),
+        red=engine:color(1,.61,.075,1),
+        redDim=engine:color(.37,.26,.13,.90),
+        gold=engine:color(1,.72,.19,1),
         fpsRed=engine:color(.97,.42,.42,1),
-        white=engine:color(.96,.95,1,1),
-        soft=engine:color(.62,.59,.72,1),
-        muted=engine:color(.42,.38,.55,1),
-        button=engine:color(.09,.07,.17,.75),
-        track=engine:color(.15,.11,.27,.90),
-        divider=engine:color(.65,.55,.98,.20),
+        white=engine:color(.97,.96,.93,1),
+        soft=engine:color(.82,.81,.77,1),
+        muted=engine:color(.63,.62,.58,1),
+        button=engine:color(.12,.125,.13,.99),
+        track=engine:color(.16,.17,.18,1),
+        divider=engine:color(.64,.56,.40,.65),
         rarity={
             loot_white=engine:color(.86,.86,.90,1),
             loot_green=engine:color(.18,.86,.42,1),
@@ -52,7 +53,7 @@ function Menu:artwork(widgets,parent,name,x,y,width,height,z)
 end
 function Menu:panel(widgets,parent,name,x,y,width,height,z)
     local panel=widgets:make("CanvasPanel");widgets:place(parent,panel,x,y,width,height,z or 1);widgets:visibility(panel,true,true)
-    local fallback=widgets:cutPanel(panel,0,0,width,height,10,self.colors.card,self.colors.divider,0)
+    local fallback=widgets:rect(panel,1,1,width-2,height-2,self.colors.card,0)
     local art=self:artwork(widgets,panel,name,0,0,width,height,1);art.fallback=fallback
     return panel
 end
@@ -121,18 +122,19 @@ function Menu:button(widgets,parent,label,x,y,width,height,callback,page,scrolli
     widgets:call(slot,"SetHorizontalAlignment",0);widgets:call(slot,"SetVerticalAlignment",0)
     local margin=self.engine:resolve("Margin");if margin then widgets:call(slot,"SetPadding",margin(0,0,0,0))end
     local face=widgets:rect(content,0,0,width,height,opts.transparent and self.engine:color(0,0,0,0) or self.colors.button,0)
-    local normalArt=self:artwork(widgets,content,"cyber_nav",0,0,width,height,1);normalArt.fallback=face
-    local activeArt=self:artwork(widgets,content,"cyber_selection",0,0,width,height,2);activeArt.wanted=false
-    normalArt.sliced=true;activeArt.sliced=true
-    if opts.transparent or opts.circleCheck then
-        normalArt.wanted=false;activeArt.wanted=false
+    local normalArt,activeArt
+    if not opts.transparent then
+        normalArt=self:artwork(widgets,content,"gold_button",0,0,width,height,1)
+        activeArt=self:artwork(widgets,content,opts.circleCheck and "gold_checked" or "gold_selected",0,0,width,height,2)
+        normalArt.sliced=true;activeArt.sliced=true;activeArt.wanted=false
+    else
         widgets:visibility(face,false)
     end
     local checkOnArt,checkOffArt,underlineBar,accentBar
     if opts.circleCheck then
         local cSize=26;local cy=math.floor((height-cSize)/2)
-        checkOnArt=self:artwork(widgets,content,"cosmic_check_on",6,cy,cSize,cSize,3);checkOnArt.wanted=false
-        checkOffArt=self:artwork(widgets,content,"cosmic_check_off",6,cy,cSize,cSize,3);checkOffArt.wanted=true
+        checkOnArt=self:artwork(widgets,content,"gold_check_on",6,cy,cSize,cSize,3);checkOnArt.wanted=false
+        checkOffArt=self:artwork(widgets,content,"gold_check_off",6,cy,cSize,cSize,3);checkOffArt.wanted=true
     elseif opts.underline then
         underlineBar=widgets:rect(content,10,height-4,math.max(20,width-20),3,self.colors.red,4)
         widgets:visibility(underlineBar,false)
@@ -143,21 +145,21 @@ function Menu:button(widgets,parent,label,x,y,width,height,callback,page,scrolli
     local fontSize=opts.fontSize or 20
     local padL=opts.circleCheck and 42 or (opts.padX or (opts.accentBar and 16 or 10))
     local padR=opts.padX or 10
-    local textH=math.min(height-4,math.floor(fontSize*1.36))
-    local textY=math.floor((height-textH)/2)
+    local textH=opts.captionH or math.min(height-4,math.floor(fontSize*1.36))
+    local textY=opts.captionY or math.floor((height-textH)/2)
     local initialColor=opts.dimWhenInactive and self.colors.soft or self.colors.white
     local text=widgets:text(content,label,padL,textY,math.max(12,width-padL-padR),textH,fontSize,initialColor)
     widgets:call(text,"SetJustification",opts.circleCheck and 0 or (opts.justify or 1))
     widgets:call(text,"SetAutoWrapText",false)
     widgets:call(text,"SetWrapTextAt",math.max(12,width-padL-padR))
     local entry={
-        button=button,text=text,face=face,normalArt=normalArt,activeArt=activeArt,accentBar=accentBar,
+        button=button,content=content,text=text,face=face,normalArt=normalArt,activeArt=activeArt,accentBar=accentBar,
         checkOnArt=checkOnArt,checkOffArt=checkOffArt,underlineBar=underlineBar,transparent=opts.transparent==true,
         circleCheck=opts.circleCheck==true,
         activeAccent=opts.activeAccent or self.colors.gold,idleAccent=opts.idleAccent or self.colors.redDim,
         dimWhenInactive=opts.dimWhenInactive==true,optionKey=opts.optionKey,toggle=opts.toggle==true,
         choice=opts.choice==true,choiceValue=opts.choiceValue,
-        widgets=widgets,x=x,y=y,w=width,h=height,page=page,pageKey=scrolling and self.page or nil,
+        widgets=widgets,x=x+(scrolling and self.controlOriginX or 0),y=y+(scrolling and self.controlOriginY or 0),w=width,h=height,page=page,pageKey=scrolling and self.page or nil,groupKey=scrolling and self.buildGroup or nil,
         scrolling=scrolling,rect={},callback=callback
     }
     self.targets[#self.targets+1]=entry
@@ -185,10 +187,14 @@ function Menu:resetInput()
     })
     for _,entry in ipairs(self.targets) do
         entry.fire=self.input.add("NVHMOD_"..tostring(entry.text),entry.button,entry.rect,function()
-            self:queue(entry.callback)
+            self:queue(function()
+                if not entry.disabled and (not entry.pageKey or entry.pageKey==self.page)
+                    and (not entry.groupKey or self.goldSelected[self.page]==entry.groupKey) then entry.callback()end
+            end)
         end,function()
             if not self.active or entry.disabled then return false end
             if entry.pageKey and entry.pageKey~=self.page then return false end
+            if entry.groupKey and self.goldSelected[self.page]~=entry.groupKey then return false end
             if not entry.page then return true end
             if self.building then return false end
             if not self.open then return false end
@@ -203,11 +209,13 @@ end
 
 function Menu:brand()
     local b=self.engine:read(self.engine.environment,"NVHMOD_BRAND")
+    if self.brandValue and self.brandRaw==b then return self.brandValue end
+    self.brandRaw=b
     if type(b)=="string" then
         b=b:match("^%s*(.-)%s*$") or ""
-        if b~="" then return b end
+        if b~="" then self.brandValue=b;return b end
     end
-    return "NVHMOD"
+    self.brandValue="NVHMOD";return self.brandValue
 end
 function Menu:shortBrand()
     local b=self:brand()
@@ -222,51 +230,43 @@ function Menu:shortBrand()
 end
 function Menu:versionTag()
     local bid=self.app and self.app.runtime and self.app.runtime.custom_build_id or ""
+    if self.versionId==bid then return self.versionValue end
+    self.versionId=bid
     local maj,min=tostring(bid):match("_V(%d+)_(%d+)")
-    if maj and min then return "V"..maj.."."..min end
     local single=tostring(bid):match("_V(%d+)")
-    if single then return "V"..single end
-    return "V18.8"
+    self.versionValue=maj and ("V"..maj.."."..min) or (single and "V"..single or "V20.14")
+    return self.versionValue
 end
 function Menu:mount()self:beginBuild("mount")end
 function Menu:mountNow()
     local ui=self.widgets
     local brand=self:brand()
     local verTag=self:versionTag()
-    self.frame=self:panel(ui,self.app.root,"cyber_shell",0,0,1280,850,90);self.surface=self.frame
+    self.frame=self:panel(ui,self.app.root,"gold_shell",0,0,FRAME_WIDTH,FRAME_HEIGHT,90);self.surface=self.frame
     ui:hiddenForLayout(self.frame)
-    -- Cosmic starfield (16 twinkling stars + 1 diagonal shooting star, pre-allocated)
-    local starCoords={{70,130,2},{185,175,2},{310,120,3},{490,145,2},{680,128,2},{890,160,3},{1090,135,2},{1195,210,2},
-        {95,410,2},{245,520,3},{420,460,2},{610,590,2},{780,480,3},{960,550,2},{1120,430,2},{1180,680,3}}
-    self.stars={}
-    for idx,sc in ipairs(starCoords)do
-        local dot=ui:rect(self.frame,sc[1],sc[2],sc[3],sc[3],self.engine:color(.92,.90,1,.45),2)
-        self.stars[idx]={widget=dot,phase=idx*.41}
+    self:artwork(ui,self.frame,"gold_mark",22,18,48,37,4)
+    self.title=ui:text(self.frame,brand,78,16,172,45,31,self.colors.white)
+    self.versionChip=ui:text(self.frame,verTag,245,21,69,32,18,self.colors.gold)
+    ui:call(self.versionChip,"SetJustification",1)
+    ui:rect(self.frame,318,18,1,38,self.colors.divider,3)
+    local x=330
+    local widths={162,80,81,155,81,171,155}
+    for i,tab in ipairs(TABS)do
+        local key=tab[1]
+        local entry=self:button(ui,self.frame,tab[2],x,9,widths[i],58,function()self:switchPage(key)end,true,false,
+            {fontSize=19,transparent=true,underline=true,dimWhenInactive=true,padX=4})
+        entry.navKey=key;self.nav[#self.nav+1]=entry
+        x=x+widths[i]+8
     end
-    self.meteor,self.meteorSlot=ui:rect(self.frame,760,510,74,2,self.engine:color(.84,.78,1,.85),2)
-    ui:call(self.meteor,"SetRenderTransformAngle",-38)
-    -- Top horizontal header bar: Logo + Brand | 7 horizontal tabs with purple underline | Close ×
-    self:artwork(ui,self.frame,"logo",24,20,44,44,5)
-    self.title=ui:text(self.frame,brand,78,24,158,34,24,self.colors.white)
-    self.subtitle=ui:text(self.frame,"",24,804,1,1,12,self.colors.muted);ui:visibility(self.subtitle,false)
-    ui:rect(self.frame,20,84,1240,1,self.colors.divider,4)
-    local tabX,tabW,tabGap=244,132,4
-    for index,tab in ipairs(TABS) do
-        local entry=self:button(ui,self.frame,tab[2],tabX+(index-1)*(tabW+tabGap),18,tabW,56,function()
-            self:switchPage(tab[1])
-        end,true,false,{fontSize=19,underline=true,transparent=true,dimWhenInactive=true,padX=4})
-        entry.navKey=tab[1];self.nav[#self.nav+1]=entry
-    end
-    self.closeButton=self:button(ui,self.frame,"×",1212,20,44,44,function()self:setOpen(false)end,true,false,{fontSize=26,transparent=true,padX=4})
-    self.scan,self.scanSlot=ui:rect(self.frame,BODY_LEFT,BODY_TOP,BODY_WIDTH,1,self.engine:color(.62,.48,.98,.10),7)
+    self.closeButton=self:button(ui,self.frame,"×",1336,14,46,46,function()self:setOpen(false)end,true,false,{fontSize=30,padX=3})
     -- Clipped content viewport + dedicated scrollbar lane
     self.body=ui:make("CanvasPanel");ui:call(self.body,"SetClipping",1);ui:visibility(self.body,true,true)
     ui:place(self.frame,self.body,BODY_LEFT,BODY_TOP,BODY_WIDTH,BODY_HEIGHT,3)
     self.scrollTrack,self.scrollTrackSlot=ui:rect(self.frame,SCROLL_X,BODY_TOP+4,SCROLL_W,BODY_HEIGHT-8,self.colors.track,8)
     self.scrollThumb,self.scrollThumbSlot=ui:rect(self.frame,SCROLL_X,BODY_TOP+4,SCROLL_W,80,self.colors.red,9)
     -- Footer status strip + bottom branding strip
-    self.footer=ui:text(self.frame,"Sẵn sàng",28,798,740,24,16,self.colors.soft)
-    local channel=ui:text(self.frame,brand.." • "..verTag.." • VN",820,798,432,24,16,self.colors.gold)
+    self.footer=ui:text(self.frame,"Sẵn sàng",BODY_LEFT,710,850,24,16,self.colors.soft)
+    local channel=ui:text(self.frame,brand.."  •  "..verTag.."  •  GOLD EDITION",974,710,407,24,16,self.colors.gold)
     ui:call(channel,"SetJustification",2)
     -- Top-left live FPS HUD (red, matching demo image)
     self.fpsHud=ui:text(self.app.root,"FPS: 60",20,14,160,28,18,self.colors.fpsRed)
@@ -289,12 +289,39 @@ function Menu:mountNow()
     self.watermark=ui:text(self.app.root,brand.." • "..verTag.." • VN • ESP",0,0,360,28,17,self.colors.gold)
     ui:call(self.watermark,"SetJustification",2);self.watermark.Slot:SetZOrder(100);ui:hiddenForLayout(self.watermark)
     for _,tab in ipairs(TABS)do self.page=tab[1];self:buildPageNow()end
+    self.combatOverlay=ui:make("CanvasPanel")
+    ui:place(self.app.root,self.combatOverlay,0,0,152,54,101)
+    ui:hiddenForLayout(self.combatOverlay)
+    self.combatButton=self:button(ui,self.combatOverlay,"GIAO TRANH",0,0,152,54,function()
+        local cfg=self.app.config.values
+        if cfg.combat_button then Settings.assign(cfg,"combat_mode",not cfg.combat_mode)end
+    end,false,false,{fontSize=18,padX=6})
+    -- Các trang được dựng một lần. Giữ nguyên thứ tự hit-test của danh sách gốc.
+    for key,state in pairs(self.pages)do
+        local visible={}
+        for _,entry in ipairs(self.targets)do
+            if not entry.pageKey or entry.pageKey==key then visible[#visible+1]=entry end
+        end
+        state.targets=visible
+        if self.goldGroups[key] then
+            state.groupTargets={}
+            for i in ipairs(self.goldGroups[key])do
+                local targets={}
+                for _,entry in ipairs(visible)do
+                    if not entry.groupKey or entry.groupKey==i then targets[#targets+1]=entry end
+                end
+                state.groupTargets[i]=targets
+            end
+        end
+    end
     self:switchPage("home");self:resetInput()
     self.prepared=true
 end
 
 function Menu:setOpen(value)
+    local wasOpen=self.open
     self.open=value==true and self.ready==true
+    if self.open and not wasOpen then self.openOpacity=0;self.widgets:call(self.frame,"SetRenderOpacity",0)end
     self.widgets:visibility(self.frame,self.open,true)
 end
 
@@ -317,7 +344,7 @@ function Menu:toggleTile(key,x,y,width,height,labelOverride)
     local tile=self:pageButton(labelOverride or Settings.labels[key] or key,x,y,width,height or 44,function()
         Settings.assign(settings,key,not settings[key])
     end,{
-        fontSize=19,circleCheck=true,transparent=true,dimWhenInactive=true,toggle=true,optionKey=key,
+        fontSize=17,circleCheck=true,transparent=false,dimWhenInactive=true,toggle=true,optionKey=key,
         activeAccent=rarity or self.colors.gold,idleAccent=rarity and self.colors.muted or self.colors.redDim,
         padX=10,
     })
@@ -365,10 +392,11 @@ function Menu:numberControl(key,x,y,width)
     self:pageButton("+",x+width-btnW,y+28,btnW,btnH,function()Settings.assign(settings,key,settings[key]+bounds[3])end,{fontSize=22,padX=4})
     local trackX,trackY,trackW,trackH=x+btnW+10,y+41,math.max(24,width-btnW*2-20),10
     -- Vùng kéo dùng cùng tọa độ nội dung như vạch vẽ; được tạo sẵn cho mọi tab.
-    self.sliders[#self.sliders+1]={key=key,pageKey=self.page,x=trackX,y=trackY-13,w=trackW,h=36}
+    self.sliders[#self.sliders+1]={key=key,pageKey=self.page,groupKey=self.buildGroup,x=trackX,y=trackY-13,w=trackW,h=36}
     ui:rect(self.content,trackX,trackY,trackW,trackH,self.colors.track,2)
     local _,fillSlot=ui:rect(self.content,trackX,trackY,4,trackH,self.colors.red,3)
     local _,pipSlot=ui:rect(self.content,trackX,trackY-2,5,trackH+4,self.colors.gold,4)
+    local thumb=self:artwork(ui,self.content,"gold_thumb",trackX-9,trackY-7,24,24,4)
     local lastValue
     self.refreshers[#self.refreshers+1]=function()
         local current=settings[key]
@@ -379,176 +407,10 @@ function Menu:numberControl(key,x,y,width)
         local ratio=math.max(0,math.min(1,(current-bounds[1])/span))
         local fillW=math.max(4,math.floor(trackW*ratio+.5))
         ui:call(fillSlot,"SetSize",self.engine:vector2(fillW,trackH))
-        ui:call(pipSlot,"SetPosition",self.engine:vector2(trackX+math.max(0,math.min(trackW-5,fillW-3)),trackY-2))
+        local thumbX=trackX+math.max(0,math.min(trackW-5,fillW-3))
+        ui:call(pipSlot,"SetPosition",self.engine:vector2(thumbX,trackY-2))
+        ui:call(thumb.image.Slot,"SetPosition",self.engine:vector2(thumbX-9,trackY-7))
     end
-end
-
-function Menu:control(key,x,y,width)
-    local settings=self.app.config.values
-    if type(settings[key])=="boolean"then
-        return self:toggleTile(key,x,y,width,44)
-    elseif Settings.choices[key]then
-        self:choiceControl(key,x,y,width)
-    else
-        self:numberControl(key,x,y,width)
-    end
-end
-
-function Menu:sectionRows(keys,singleColumn)
-    local settings=self.app.config.values
-    local rows={};local index=1
-    while index<=#keys do
-        local key=keys[index]
-        if type(settings[key])=="boolean"then
-            local full=singleColumn or Settings.fullWidthToggles[key]==true
-            local nextKey=keys[index+1]
-            if not full and nextKey and type(settings[nextKey])=="boolean"and not Settings.fullWidthToggles[nextKey]then
-                rows[#rows+1]={kind="pair",keys={key,nextKey},height=50}
-                index=index+2
-            else
-                rows[#rows+1]={kind="toggle",key=key,height=48}
-                index=index+1
-            end
-        elseif Settings.choices[key]then
-            rows[#rows+1]={kind="choice",key=key,height=78}
-            index=index+1
-        else
-            rows[#rows+1]={kind="number",key=key,height=74}
-            index=index+1
-        end
-    end
-    return rows
-end
-
-function Menu:sections(specifications)
-    local gridCount=0
-    for _,section in ipairs(specifications) do
-        local opts=section[3] or {}
-        if opts.fullWidth~=true then gridCount=gridCount+1 end
-    end
-    local colCount=specifications.columns or (gridCount>=3 and 3 or (gridCount==2 and 2 or 1))
-    local columns={}
-    for c=1,colCount do columns[c]=10 end
-    local colX=colCount==3 and {6,410,814} or (colCount==2 and {6,610} or {6})
-    local colW=colCount==3 and 392 or (colCount==2 and 590 or 1196)
-    local firstGridY,lastGridY
-    for _,section in ipairs(specifications) do
-        local opts=section[3] or {}
-        local fullWidth=colCount==1 or opts.fullWidth==true
-        local column=1
-        if not fullWidth then
-            for c=2,colCount do if columns[c]<columns[column] then column=c end end
-        end
-        local x=fullWidth and 6 or colX[column]
-        local width=fullWidth and 1196 or colW
-        local y=columns[column]
-        if fullWidth then
-            y=columns[1]
-            for c=2,colCount do if columns[c]>y then y=columns[c] end end
-        end
-        local rows=self:sectionRows(section[2],colCount==3 and not fullWidth)
-        local height=54
-        for _,item in ipairs(rows)do height=height+item.height end
-        if fullWidth or colCount==1 then
-            self:panel(self.pageWidgets,self.content,"cyber_card",x,y,width,height,0)
-        end
-        self:text(section[1],x+12,y+10,width-24,28,20,self.colors.white)
-        self.pageWidgets:rect(self.content,x+12,y+40,42,2,self.colors.red,2)
-        local cursor=y+50
-        local innerX,innerW=x+8,width-16
-        for _,item in ipairs(rows)do
-            if item.kind=="pair"then
-                local half=math.floor((innerW-10)/2)
-                self:toggleTile(item.keys[1],innerX,cursor,half,42)
-                self:toggleTile(item.keys[2],innerX+half+10,cursor,innerW-half-10,42)
-            elseif item.kind=="toggle"then
-                self:toggleTile(item.key,innerX,cursor,innerW,42)
-            elseif item.kind=="choice"then
-                self:choiceControl(item.key,innerX+4,cursor,innerW-8)
-            else
-                self:numberControl(item.key,innerX+4,cursor,innerW-8)
-            end
-            cursor=cursor+item.height
-        end
-        if fullWidth then
-            local nextY=y+height+14
-            for c=1,colCount do columns[c]=nextY end
-        else
-            if not firstGridY or y<firstGridY then firstGridY=y end
-            if not lastGridY or (y+height)>lastGridY then lastGridY=y+height end
-            columns[column]=y+height+14
-        end
-    end
-    local maxH=columns[1]
-    for c=2,colCount do if columns[c]>maxH then maxH=columns[c] end end
-    if firstGridY and lastGridY and colCount>=2 then
-        local divTop=firstGridY+4
-        local divH=math.max(40,lastGridY-firstGridY-8)
-        if colCount==3 then
-            self.pageWidgets:rect(self.content,404,divTop,1,divH,self.colors.divider,1)
-            self.pageWidgets:rect(self.content,808,divTop,1,divH,self.colors.divider,1)
-        elseif colCount==2 then
-            self.pageWidgets:rect(self.content,603,divTop,1,divH,self.colors.divider,1)
-        end
-    end
-    return maxH+8
-end
-
-function Menu:home()
-    self:panel(self.pageWidgets,self.content,"cyber_overview",6,6,1196,162,0)
-    self.pageWidgets:rect(self.content,20,18,4,22,self.colors.red,2)
-    self:text("TỔNG QUAN TRANG CHỦ",34,17,560,28,22,self.colors.white)
-    local brand=self:brand()
-    local ver=self:text(brand.." • "..self:versionTag(),820,19,362,24,17,self.colors.gold)
-    self.pageWidgets:call(ver,"SetJustification",2)
-    local cards={}
-    for index,label in ipairs({"ESP","AIM","VẬT PHẨM","FPS"})do
-        local x=20+(index-1)*294
-        self:panel(self.pageWidgets,self.content,"cyber_stat",x,56,282,96,1)
-        self:text(label,x+18,68,246,24,18,self.colors.soft)
-        cards[index]=self:text("",x+18,102,246,34,22,self.colors.white)
-    end
-    self:artwork(self.pageWidgets,self.content,"cyber_core",6,182,586,412,1)
-    self:artwork(self.pageWidgets,self.content,"logo",199,288,200,200,5)
-    self:text(brand,26,196,520,30,24,self.colors.white)
-    self:text("GIAO DIỆN ĐIỀU KHIỂN • COSMIC UI",26,558,520,24,16,self.colors.gold)
-    self:panel(self.pageWidgets,self.content,"cyber_actions_panel",606,182,596,412,0)
-    self.pageWidgets:rect(self.content,620,196,4,22,self.colors.red,2)
-    self:text("THAO TÁC NHANH",634,195,520,28,22,self.colors.white)
-    self.pageWidgets:rect(self.content,620,230,568,1,self.colors.divider,2)
-    local function route(page)self:switchPage(page)end
-    self:pageButton("CÀI ĐẶT VẼ",624,246,560,54,function()route("esp")end,{fontSize=20,accentBar=true})
-    self:pageButton("CÀI ĐẶT VẬT PHẨM",624,312,560,54,function()route("items")end,{fontSize=20,accentBar=true})
-    self:pageButton("QUẢN LÝ CẤU HÌNH",624,378,560,54,function()route("features")end,{fontSize=20,accentBar=true})
-    self:toggleTile("hand_mode",624,444,560,54,"CHẾ ĐỘ HIỆN TAY")
-    self:pageButton("ẨN CỬA SỔ NỔI",624,510,560,54,function()self:setOpen(false)end,{fontSize=20,accentBar=true})
-    self:pageButton("LƯU CẤU HÌNH",6,608,388,48,function()
-        self.app.config.onSync=function(_,msg)self.message=msg;self.messageAt=self.app.clock end
-        local ok,message=self.app.config:save();self.message=message or (ok and "Đã lưu cấu hình"or "Lưu thất bại")
-    end,{fontSize=19})
-    self:pageButton("TẢI CẤU HÌNH",410,608,388,48,function()
-        self.app.config.onSync=function(_,msg)self.message=msg;self.messageAt=self.app.clock end
-        local ok,message=self.app.config:load();self.message=message or (ok and "Đã tải cấu hình"or "Tải thất bại")
-    end,{fontSize=19})
-    self:pageButton("KHÔI PHỤC SKIN",814,608,388,48,function()
-        local _,message=self.app.skins:restore(self.app.snapshot,true,false);self.message=message
-    end,{fontSize=19})
-    self.refreshers[#self.refreshers+1]=function()
-        local settings=self.app.config.values;local enabled=0
-        for _,key in ipairs({"ray","box","health","skeleton","name","distance","team","weapon","helmet","armor","backpack","operator","corpse","radar"})do
-            if settings[key]then enabled=enabled+1 end
-        end
-        self.pageWidgets:setText(cards[1],settings.esp and(enabled.." MỤC BẬT")or "ĐÃ TẮT")
-        self.pageWidgets:textColor(cards[1],settings.esp and self.colors.gold or self.colors.muted)
-        local aimOn=settings.aim or settings.homing
-        self.pageWidgets:setText(cards[2],aimOn and "ĐANG BẬT"or "ĐÃ TẮT")
-        self.pageWidgets:textColor(cards[2],aimOn and self.colors.gold or self.colors.muted)
-        self.pageWidgets:setText(cards[3],settings.loot and "ĐANG BẬT"or "ĐÃ TẮT")
-        self.pageWidgets:textColor(cards[3],settings.loot and self.colors.gold or self.colors.muted)
-        self.pageWidgets:setText(cards[4],settings.fps.." FPS")
-        self.pageWidgets:textColor(cards[4],self.colors.gold)
-    end
-    return 668
 end
 
 function Menu:pasteId()
@@ -562,7 +424,7 @@ function Menu:pasteId()
     self.message="Clipboard chưa có ID hợp lệ"
 end
 
-function Menu:skinsPage()
+function Menu:skinCatalog()
     local ui=self.pageWidgets;local rows={};local tabButtons={};local tierButtons={};local variantRows={};local patternButtons={}
     -- 2 tab chính: VŨ KHÍ (gộp Súng + Dao tự nhận theo đồ đang cầm) và NHÂN VẬT tách riêng
     for i,entry in ipairs({{"weapon","VŨ KHÍ (SÚNG & DAO)"},{"character","NHÂN VẬT"}})do
@@ -572,7 +434,7 @@ function Menu:skinsPage()
         tabButtons[i].tabKey=entry[1]
     end
     -- Cột trái: Danh mục skin + tab chia Skin thường / Skin đặc biệt
-    self:panel(ui,self.content,"cyber_card",6,68,600,590,0)
+    self:panel(ui,self.content,"gold_panel",6,68,600,590,0)
     ui:rect(self.content,22,81,4,22,self.colors.red,2)
     ui:rect(self.content,20,112,572,1,self.colors.divider,2)
     self:text("DANH MỤC SKIN",36,80,540,28,20,self.colors.white)
@@ -593,7 +455,10 @@ function Menu:skinsPage()
             self.message=result
             if ok then self.variantPage=1;self.skinRefreshKey=nil;self.skinRefresher(true)end
         end,{fontSize=17,accentBar=true,dimWhenInactive=true,padX=12})
-        row.id=self:text("",32,ry+42,548,18,14,self.colors.muted)
+        row.id=self:text("",32,ry+42,390,18,14,self.colors.muted)
+        row.qualityLabel=self:text("",426,ry+42,150,18,13,self.colors.muted)
+        ui:call(row.qualityLabel,"SetJustification",2)
+        row.rarity=Rarity.new(ui,row.button.content,568,40,self.colors,self.engine)
         rows[i]=row
     end
     self:pageButton("TRANG TRƯỚC",22,596,192,44,function()
@@ -605,7 +470,7 @@ function Menu:skinsPage()
         self.skinPage=math.min(self.skinPages or 1,self.skinPage+1);self.skinRefreshKey=nil;self.skinRefresher(true)
     end,{fontSize=16,padX=6})
     -- Cột phải (ngang hàng chọn skin): Skin riêng / Biến thể của đúng skin đang chọn + Seed / Độ mòn
-    self:panel(ui,self.content,"cyber_card",618,68,584,590,0)
+    self:panel(ui,self.content,"gold_panel",618,68,584,590,0)
     ui:rect(self.content,634,81,4,22,self.colors.red,2)
     ui:rect(self.content,632,112,556,1,self.colors.divider,2)
     self:text("SKIN RIÊNG / BIẾN THỂ",648,80,520,28,20,self.colors.white)
@@ -641,7 +506,7 @@ function Menu:skinsPage()
         end,{fontSize=14,padX=4})
     end
     -- Khung dưới: Điều khiển nhập ID, khôi phục, bàn phím số và tự áp dụng
-    self:panel(ui,self.content,"cyber_card",6,672,1196,308,0)
+    self:panel(ui,self.content,"gold_panel",6,672,1196,308,0)
     ui:rect(self.content,22,685,4,22,self.colors.red,2)
     ui:rect(self.content,20,714,1168,1,self.colors.divider,2)
     self:text("ĐIỀU KHIỂN & NHẬP ID",36,684,560,26,19,self.colors.white)
@@ -768,6 +633,23 @@ function Menu:skinsPage()
         end
         ui:flushFits(32)
     end
+    local qualityAt=-1
+    local function refreshQuality(force)
+        local now=self.app.clock or 0
+        if not force and now-qualityAt<1 then return end
+        qualityAt=now
+        for _,row in ipairs(rows)do
+            local id=row.record and row.record.id
+            local quality=id and self.app.catalog:itemQuality(id) or nil
+            row.rarity:set(id,quality,row.qualityLabel)
+        end
+    end
+    local refreshCatalog=self.skinRefresher
+    self.skinRefresher=function(force)
+        local before=self.skinRefreshKey
+        refreshCatalog(force)
+        refreshQuality(force or before~=self.skinRefreshKey)
+    end
     self.skinRefresher(true)
     return 994
 end
@@ -831,7 +713,7 @@ function Menu:switchPage(key)
     self.scrollOffset=state.scrollOffset or 0;self.pendingScroll=self.scrollOffset;self.scrollApplied=nil
     if self.ready then state.widgets:visibility(state.content,true,true)
     else state.widgets:hiddenForLayout(state.content)end
-    self.widgets:setText(self.subtitle,SUBTITLES[key] or "TRANG CHỦ")
+    
     if state.refreshSkin then state.refreshSkin(true)end
     for _,refresh in ipairs(state.refreshers)do refresh()end
 end
@@ -843,9 +725,9 @@ function Menu:buildPageNow()
     self.contentSlot=self.pageWidgets:place(self.body,self.content,0,0,BODY_WIDTH,1,1)
     self.pageWidgets:hiddenForLayout(self.content)
     local height
-    if self.page=="home"then height=self:home()
-    elseif self.page=="skins"then height=self:skinsPage()
-    else height=self:sections(Settings.sections[self.page]or{})end
+    if self.page=="home"then height=Gold.home(self)
+    elseif self.page=="skins"then height=Gold.wardrobe(self)
+    else height=Gold.settings(self)end
     self.contentHeight=height or BODY_HEIGHT
     self.pageWidgets:call(self.contentSlot,"SetSize",self.engine:vector2(BODY_WIDTH,self.contentHeight))
     self.pages[self.page]={widgets=self.pageWidgets,content=self.content,slot=self.contentSlot,
@@ -894,6 +776,11 @@ function Menu:applyScroll()
 end
 function Menu:beginGesture(x,y)
     if self.building or not self.scale then return end
+    local combat=self.combatButton
+    if combat and not combat.disabled then
+        local r=combat.rect
+        if r.w and x>=r.x and x<=r.x+r.w and y>=r.y and y<=r.y+r.h then return end
+    end
     local lb=self.launchButton
     if lb and lb.rect and lb.rect.w and lb.rect.w>0 then
         local r=lb.rect
@@ -919,13 +806,13 @@ function Menu:beginGesture(x,y)
     if x<left or x>self.left+(SCROLL_X+SCROLL_W+10)*self.scale or y<top or y>top+height then return end
     -- Thanh chỉnh bắt ngang trước thao tác cuộn dọc, kể cả trang không cần cuộn.
     for _,slider in ipairs(self.sliders)do
-        if slider.pageKey==self.page then
+        if slider.pageKey==self.page and (not slider.groupKey or slider.groupKey==self.goldSelected[self.page]) then
             local sx=self.left+(BODY_LEFT+slider.x)*self.scale
             local sy=self.top+(BODY_TOP+slider.y-(self.scrollOffset or 0))*self.scale
             if x>=sx and x<=sx+slider.w*self.scale and y>=sy and y<=sy+slider.h*self.scale then
                 local page=self.page;local bounds=Settings.limits[slider.key]
                 return{immediate=true,update=function(px)
-                    if not self.open or self.page~=page or self.building then return end
+                    if not self.open or self.page~=page or self.building or (slider.groupKey and self.goldSelected[page]~=slider.groupKey) then return end
                     local ratio=math.max(0,math.min(1,(px-sx)/(slider.w*self.scale)))
                     local raw=bounds[1]+ratio*(bounds[2]-bounds[1])
                     local value=bounds[1]+math.floor((raw-bounds[1])/bounds[3]+.5+1e-9)*bounds[3]
@@ -947,9 +834,9 @@ end
 
 function Menu:resize()
     local projection=self.app.projection
-    self.scale=math.min(projection.width*.56/1280,projection.height*.78/850)
-    self.left=projection.originX+(projection.width-1280*self.scale)/2
-    self.top=projection.originY+(projection.height-850*self.scale)/2
+    self.scale=math.min(projection.width*.97/FRAME_WIDTH,projection.height*.92/FRAME_HEIGHT)
+    self.left=projection.originX+(projection.width-FRAME_WIDTH*self.scale)/2
+    self.top=projection.originY+(projection.height-FRAME_HEIGHT*self.scale)/2
     if self.layoutScale==self.scale and self.layoutLeft==self.left and self.layoutTop==self.top then return end
     self.layoutScale,self.layoutLeft,self.layoutTop=self.scale,self.left,self.top
     self.widgets:call(self.frame,"SetRenderTransformPivot",self.engine:vector2(0,0))
@@ -974,6 +861,8 @@ function Menu:resize()
     self.widgets:call(self.launcher,"SetRenderTransformPivot",self.engine:vector2(0,0))
     self.widgets:call(self.launcher,"SetRenderScale",self.engine:vector2(self.scale,self.scale))
     self.widgets:call(self.launcher.Slot,"SetPosition",self.engine:vector2(self.launchLeft,self.launchTop))
+    self.widgets:call(self.combatOverlay,"SetRenderTransformPivot",self.engine:vector2(0,0))
+    self.widgets:call(self.combatOverlay,"SetRenderScale",self.engine:vector2(self.scale,self.scale))
     -- Top-center player/bot counter pill
     local pillLeft=projection.originX+(projection.width-248*self.scale)/2
     self.widgets:call(self.hudPill,"SetRenderTransformPivot",self.engine:vector2(0,0))
@@ -987,6 +876,29 @@ function Menu:resize()
         projection.originY+projection.height-36*self.scale))
 end
 
+function Menu:updateCombatButton()
+    local cfg,entry=self.app.config.values,self.combatButton
+    entry.disabled=not cfg.combat_button
+    self.widgets:visibility(self.combatOverlay,cfg.combat_button,true)
+    if entry.disabled then return end
+    local r,scale=entry.rect,self.scale
+    local x=self.launchLeft+92*scale
+    if x+entry.w*scale>self.app.projection.originX+self.app.projection.width then
+        x=self.launchLeft-(entry.w+8)*scale
+    end
+    local y=self.launchTop+(84-entry.h)*scale/2
+    if r.x~=x or r.y~=y or r.w~=entry.w*scale then
+        r.x,r.y,r.w,r.h=x,y,entry.w*scale,entry.h*scale
+        self.widgets:call(self.combatOverlay.Slot,"SetPosition",self.engine:vector2(x,y))
+    end
+    if entry.lit~=cfg.combat_mode then
+        entry.lit=cfg.combat_mode
+        self.widgets:setText(entry.text,entry.lit and "HIỆN BOT+ĐỒ" or "GIAO TRANH")
+        self.widgets:textColor(entry.text,entry.lit and self.colors.gold or self.colors.white)
+        self.widgets:visibility(entry.activeArt.image,entry.lit and entry.activeArt.applied,false)
+    end
+end
+
 function Menu:updateHud(delta)
     self.fpsAccum=(self.fpsAccum or 0)+(delta>0 and delta or 0)
     self.fpsFrames=(self.fpsFrames or 0)+1
@@ -996,17 +908,24 @@ function Menu:updateHud(delta)
             self.lastFpsShown=fps
             self.widgets:setText(self.fpsHud,"FPS: "..fps)
         end
+        self.fpsSample=(self.fpsSample or 0)+1
         self.fpsAccum,self.fpsFrames=0,0
     end
-    local counts="NGƯỜI: "..self.app.esp.humans.."  •  BOT: "..self.app.esp.bots
-    if self.lastCountsShown~=counts then
+    local cfg=self.app.config.values
+    local humans,bots=self.app.esp.humans,not cfg.combat_mode and self.app.esp.bots
+    if self.lastHumans~=humans or self.lastBots~=bots then
+        self.lastHumans,self.lastBots=humans,bots
+        local counts="NGƯỜI: "..humans
+        if bots then counts=counts.."  •  BOT: "..bots end
         self.lastCountsShown=counts
         self.widgets:setText(self.counts,counts)
     end
-    local cfg=self.app.config.values
     local modeTag=(cfg.aim or cfg.homing) and "AIM" or (cfg.esp and "ESP" or "VN")
-    local wm=self:brand().." • "..self:versionTag().." • VN • "..modeTag
-    if self.lastWatermarkShown~=wm then
+    local brand,version=self:brand(),self:versionTag()
+    if self.hudBrand~=brand or self.hudVersion~=version or self.hudMode~=modeTag then
+        self.hudBrand,self.hudVersion,self.hudMode=brand,version,modeTag
+        self.readyText="SẴN SÀNG // "..brand.." "..version
+        local wm=brand.." • "..version.." • VN • "..modeTag
         self.lastWatermarkShown=wm
         self.widgets:setText(self.watermark,wm)
     end
@@ -1016,7 +935,8 @@ function Menu:tick(delta)
     if not self.active then return end
     if self.buildCo then if not self:buildStep()then return end end
     if not self.ready and not self:preflight()then return end
-    local pending=self.actions;self.actions={}
+    local pending=self.actions
+    if #pending>0 then self.actions={} end
     for index=1,math.min(4,#pending) do
         local ok,message=pcall(pending[index])
         if not ok then self.message=tostring(message);self.app.lastError=tostring(message) end
@@ -1027,6 +947,7 @@ function Menu:tick(delta)
     if self.open and self.page=="skins"then self.skinRefresher()end
     if self.pendingRebuild then self:buildPage()end
     self:resize()
+    self:updateCombatButton()
     self:updateHud(delta)
     if not self.open then
         -- Tối ưu hiệu năng khi đóng menu: chỉ cập nhật nút nổi + HUD ngoài, bỏ qua 150+ widget đang ẩn.
@@ -1039,77 +960,77 @@ function Menu:tick(delta)
         if self.launchLogo.applied then self.logo=self.launchLogo.image end
         return
     end
+    if (self.openOpacity or 1)<1 then
+        self.openOpacity=math.min(1,(self.openOpacity or 0)+delta/0.16)
+        self.widgets:call(self.frame,"SetRenderOpacity",self.openOpacity)
+    end
     self:applyScroll();local scroll=self.scrollOffset or 0
-    for _,entry in ipairs(self.targets) do
-        if entry==self.launchButton then
-            entry.rect.x=self.launchLeft;entry.rect.y=self.launchTop
-        elseif entry.scrolling then
-            entry.rect.x=self.left+(BODY_LEFT+entry.x)*self.scale
-            entry.rect.y=self.top+(BODY_TOP+entry.y-scroll)*self.scale
-        else
-            entry.rect.x=self.left+entry.x*self.scale
-            entry.rect.y=self.top+entry.y*self.scale
+    local state=self.pages[self.page]
+    local group=self.goldSelected[self.page]
+    local targets=state.groupTargets and state.groupTargets[group] or state.targets
+    if self.hitPage~=self.page or self.hitGroup~=group or self.hitScroll~=scroll or self.hitScale~=self.scale
+        or self.hitLeft~=self.left or self.hitTop~=self.top then
+        for _,entry in ipairs(targets) do
+            if entry==self.launchButton then
+                entry.rect.x=self.launchLeft;entry.rect.y=self.launchTop
+            elseif entry.scrolling then
+                entry.rect.x=self.left+(BODY_LEFT+entry.x)*self.scale
+                entry.rect.y=self.top+(BODY_TOP+entry.y-scroll)*self.scale
+            elseif entry~=self.combatButton then
+                entry.rect.x=self.left+entry.x*self.scale
+                entry.rect.y=self.top+entry.y*self.scale
+            end
+            entry.rect.w=entry.w*self.scale;entry.rect.h=entry.h*self.scale
         end
-        entry.rect.w=entry.w*self.scale;entry.rect.h=entry.h*self.scale
+        self.hitPage,self.hitGroup,self.hitScroll,self.hitScale,self.hitLeft,self.hitTop=self.page,group,scroll,self.scale,self.left,self.top
     end
     if self.input then self.input.tick(delta) end
-    self.phase=(self.phase+delta*.35)%1
-    for _,entry in ipairs(self.targets)do
-        if entry~=self.launchButton then
-            local active=(entry.navKey==self.page or entry.hover or entry.optionActive)==true
+    for _,refresh in ipairs(self.refreshers) do refresh() end
+    for _,entry in ipairs(targets)do
+        if entry~=self.launchButton and entry~=self.combatButton then
+            local active=entry.navKey==self.page or entry.optionActive==true
+                or (entry.hover==true and not entry.navKey and not entry.toggle and not entry.choice and not entry.lookIndex)
             if entry.lit~=active then
-                if not entry.transparent and not entry.circleCheck then
-                    entry.widgets:tintPanel(entry.face,active and self.colors.red or self.colors.button)
+                if not entry.transparent then
+                    entry.widgets:tintPanel(entry.face,active and (entry.circleCheck and self.colors.redDim or self.colors.gold) or self.colors.button)
                 end
-                if entry.accentBar then
-                    entry.widgets:call(entry.accentBar,"SetBrushColor",active and entry.activeAccent or entry.idleAccent)
-                end
-                if entry.underlineBar then
-                    entry.widgets:visibility(entry.underlineBar,active,false)
-                end
-                if entry.dimWhenInactive then
-                    local onColor=(entry.circleCheck and entry.activeAccent and entry.activeAccent~=self.colors.gold) and entry.activeAccent or self.colors.white
-                    entry.widgets:textColor(entry.text,active and onColor or self.colors.soft)
-                end
+                if entry.accentBar then entry.widgets:call(entry.accentBar,"SetBrushColor",active and entry.activeAccent or entry.idleAccent)end
+                if entry.underlineBar then entry.widgets:visibility(entry.underlineBar,active,false)end
+                local ink
+                if active and entry.circleCheck then ink=entry.activeAccent
+                elseif active and entry.navKey then ink=self.colors.gold
+                elseif active and not entry.transparent then ink=self.colors.background
+                else ink=entry.disabled and self.colors.muted or self.colors.white end
+                entry.widgets:textColor(entry.text,ink)
                 entry.lit=active
             end
             if entry.circleCheck then
-                entry.checkOnArt.wanted=active==true
-                entry.checkOffArt.wanted=not active
+                entry.checkOnArt.wanted=active;entry.checkOffArt.wanted=not active
                 entry.widgets:visibility(entry.checkOnArt.image,entry.checkOnArt.applied and active,false)
                 entry.widgets:visibility(entry.checkOffArt.image,entry.checkOffArt.applied and not active,false)
-            elseif not entry.transparent then
-                entry.normalArt.wanted=not active or not entry.activeArt.applied;entry.activeArt.wanted=active==true
+            end
+            if entry.normalArt then
+                entry.activeArt.wanted=active;entry.normalArt.wanted=not active or not entry.activeArt.applied
                 entry.widgets:visibility(entry.normalArt.image,entry.normalArt.applied and entry.normalArt.wanted,false)
-                entry.widgets:visibility(entry.activeArt.image,entry.activeArt.applied and entry.activeArt.wanted,false)
+                entry.widgets:visibility(entry.activeArt.image,entry.activeArt.applied and active,false)
             end
         end
     end
-    -- Twinkle cosmic starfield & animate subtle diagonal shooting star
-    local t=self.app.clock or 0
-    if self.stars then
-        for _,star in ipairs(self.stars)do
-            local a=.20+.55*(.5+.5*math.sin(t*2.1+star.phase*6.28))
-            self.widgets:call(star.widget,"SetRenderOpacity",a)
-        end
-    end
-    if self.meteorSlot then
-        local mp=(t*.18)%1
-        self.widgets:call(self.meteorSlot,"SetPosition",self.engine:vector2(790-mp*130,490+mp*105))
-        self.widgets:call(self.meteor,"SetRenderOpacity",math.sin(mp*math.pi)*.80)
-    end
-    self.widgets:call(self.scanSlot,"SetPosition",self.engine:vector2(BODY_LEFT,BODY_TOP+(BODY_HEIGHT-4)*self.phase))
-    for _,refresh in ipairs(self.refreshers) do refresh() end
-    local status="SẴN SÀNG // "..self:brand().." "..self:versionTag()
+    local status=self.readyText
     if self.page=="skins"then status=self.app.skins.status
-    elseif self.page=="fps"then status=self.app.camera.status
+    elseif self.page=="fps"then
+        status=self.app.camera.status
+        if self.app.camera.graphics.status~="Đã tắt"then status=status.." | "..self.app.camera.graphics.status end
     elseif not self.app.snapshot and self.page~="home"then status=self.app.contextError or "Đang chờ nhân vật"
     elseif self.page=="esp"then status=self.app.esp.status
     elseif self.page=="items"then status=self.app.items.status
     elseif self.page=="aim"then status=self.app.config.values.homing and self.app.aim.homingStatus or self.app.aim.status
-    elseif self.page=="features"then status=self.app.weapons.status.." | "..self.app.characters.status end
+    elseif self.page=="features"then
+        status=self.app.weapons.status.." | "..self.app.characters.status
+        if self.app.config.values.no_smoke then status=status.." | "..self.app.camera.graphics.status end
+    end
     self.widgets:setText(self.footer,self.message or status)
-    self:refreshArt()
+    -- preflight đã chờ toàn bộ ảnh nạp xong hoặc báo lỗi.
     self.widgets:flushFits(8);if self.pageWidgets then self.pageWidgets:flushFits(10)end
     if self.launchLogo.applied then self.logo=self.launchLogo.image end
 end

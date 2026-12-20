@@ -16,7 +16,7 @@ return function(environment)
 parts=[header];manifest=[]
 for path in modules:
  name=path.relative_to(root).with_suffix('').as_posix().replace('/','.')
- source=path.read_text()
+ source=path.read_text(encoding="utf-8")
  parts.extend(['\n-- ===== MODULE: '+name+' =====\n',
   'loaders['+json.dumps(name)+']=function(require)\nlocal _ENV=environment\n',source,'\nend\n'])
  manifest.append({'module':name,'path':path.relative_to(root).as_posix(),'sha256':hashlib.sha256(source.encode()).hexdigest()})
@@ -33,7 +33,12 @@ parts.append('''
     end
     local assets = {}
 ''')
-for path in sorted((root/'assets').glob('*.png')):
+gold=root/'assets/gold'
+art_names=json.loads((gold/'manifest.json').read_text())
+assert len(art_names)==len(set(art_names)) and all(name.startswith('gold_') and name.replace('_','').isalnum() for name in art_names)
+runtime_art=[root/'assets'/(name+'.png') for name in ('logo','cosmic_hex','cosmic_hud_pill')]
+runtime_art.extend(gold/(name+'.png') for name in art_names)
+for path in runtime_art:
  data=path.read_bytes();assert data.startswith(b'\x89PNG\r\n\x1a\n')
  parts.append('-- PNG asset: '+path.name+' (ảnh, không phải mã chương trình)\n')
  parts.append('assets['+json.dumps(path.stem)+']="'+''.join('\\%03d'%b for b in data)+'"\n')
@@ -46,9 +51,9 @@ parts.append('''
 end
 ''')
 output=''.join(parts);args.out.parent.mkdir(parents=True,exist_ok=True)
-temporary=args.out.with_suffix(args.out.suffix+'.tmp');temporary.write_text(output);temporary.replace(args.out)
+temporary=args.out.with_suffix(args.out.suffix+'.tmp');temporary.write_bytes(output.encode("utf-8"));temporary.replace(args.out)
 report={'source_file':args.out.name,'source_sha256':hashlib.sha256(output.encode()).hexdigest(),
- 'source_bytes':len(output.encode()),'modules':manifest,'contains_old_core':False,'contains_vm':False,
+ 'source_bytes':len(output.encode()),'assets':{p.stem:len(p.read_bytes()) for p in runtime_art},'modules':manifest,'contains_old_core':False,'contains_vm':False,
  'recovered_original_symbols':False,'kind':'authored high-level rewrite, not identical original V11 code'}
-args.out.with_suffix('.manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+args.out.with_suffix('.manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 print(json.dumps({'modules':len(modules),'source_bytes':len(output.encode()),'out':str(args.out)}))

@@ -18,7 +18,32 @@ local GROUPS={
         GunSwayScale=0,SwayScale=0,BreathSwayScale=0,bEnableCameraShake=false}},
 }
 function Weapons.new(engine,patches)
-    return setmetatable({engine=engine,patches=patches,states={},retryAt={},clock=0,status="Đã tắt",direct={}},Weapons)
+    return setmetatable({engine=engine,patches=patches,states={},retryAt={},clock=0,status="Đã tắt",direct={},
+        extended={},writebacks={},directProbe={},diagnostics={}},Weapons)
+end
+function Weapons:bindWriteback(owner,key,value,depth)
+    local fields=self.writebacks[owner]
+    if not fields then fields={};self.writebacks[owner]=fields;self.engine:retain(owner)end
+    fields[key]={value=value,depth=depth or 0}
+end
+function Weapons:flushWritebacks()
+    local queue={}
+    for owner,fields in pairs(self.writebacks)do
+        for key,entry in pairs(fields)do queue[#queue+1]={owner=owner,key=key,value=entry.value,depth=entry.depth}end
+    end
+    table.sort(queue,function(a,b)return a.depth>b.depth end)
+    local failed=0
+    for _,entry in ipairs(queue)do
+        if self.engine:isValid(entry.owner) then
+            local wrote=self.engine:write(entry.owner,entry.key,entry.value)
+            if not wrote or not self:verifyWriteback(entry)then failed=failed+1 end
+        end
+    end
+    self.writebackFailed=failed;return failed==0
+end
+function Weapons:restoreScope(scope)
+    local ok=self.patches:restore(scope)
+    return self:flushWritebacks() and ok
 end
 function Weapons:zeroStruct(scope,object)
     local changed=0
@@ -56,12 +81,42 @@ local USERDATA_KEYS={
     "Spread","SpreadMax","SpreadMaxFinal","ExtraSpread","FireSpreadFactor","FireSpreadItems",
     "X","Y","Z","W","Min","Max",
 }
-function Weapons:extendObject(obj,parent,key)
-    if type(obj)~="userdata" then return obj end
-    local ext=self.engine:methodValue(obj,"TableExtend")
+function Weapons:verifyWriteback(entry)
+    local e=self.engine;local keys=self.verifyKeys
+    if not keys then
+        keys={};local seen={}
+        local function add(key)if not seen[key]then seen[key]=true;keys[#keys+1]=key end end
+        for _,key in ipairs(USERDATA_KEYS)do add(key)end
+        for _,spec in pairs(GROUPS)do for key in pairs(spec.fields)do add(key)end end
+        self.verifyKeys=keys
+    end
+    local budget=180
+    local function matches(actual,expected,depth)
+        if actual==expected then return true end
+        if actual==nil or depth>3 then return false end
+        local kind=type(expected)
+        if kind~="table" and kind~="userdata" then return actual==expected end
+        local checked=0
+        for _,key in ipairs(keys)do
+            if budget<=0 then break end;budget=budget-1
+            local value=e:read(expected,key)
+            if type(value)=="number" or type(value)=="boolean" then
+                checked=checked+1;if e:read(actual,key)~=value then return false end
+            elseif type(value)=="table" or type(value)=="userdata" then
+                checked=checked+1;if not matches(e:read(actual,key),value,depth+1)then return false end
+            end
+        end
+        return checked>0
+    end
+    return matches(e:read(entry.owner,entry.key),entry.value,0)
+end
+function Weapons:extendObject(obj,parent,key,depth)
+    if type(obj)~="userdata" and type(self.engine:read(obj,"TableExtend"))~="function" then return obj end
+    local ext=self.extended[obj] or self.engine:methodValue(obj,"TableExtend")
     if type(ext)=="table" then
-        if type(parent)=="table" and key~=nil then
-            pcall(function() parent[key]=ext end)
+        self.extended[obj]=ext
+        if parent~=nil and key~=nil then
+            self:bindWriteback(parent,key,ext,depth)
         end
         return ext
     end
@@ -70,9 +125,10 @@ end
 function Weapons:applyTable(scope,specification)
     local data
     for _,path in ipairs(specification.paths or {})do
-        data=self.engine:gameTable(path)
+        data=self.engine:gameTable(path,true)
         if type(data)=="table" or type(data)=="userdata" then break end
     end
+    local native=data
     data=self:extendObject(data)
     if type(data)~="table" then return 0,"Chưa đọc được bảng vũ khí" end
     local channelMap=(scope=="no_spread") and SPREAD_CHANNEL or RECOIL_CHANNEL
@@ -88,12 +144,13 @@ function Weapons:applyTable(scope,specification)
             local ok,iter,st,k=pcall(pairs,obj)
             if not ok then return end
             for key,val in iter,st,k do
+                local before=updated
                 budget=budget-1
                 if budget<=0 then return end
                 local targetVal
                 if (scope=="no_recoil" or scope=="anti_shake") and (key=="EnableSpringGunKick" or key=="bEnableRecoil" or key=="bEnableCameraShake") and type(val)=="boolean" then
                     targetVal=false
-                elseif channelMap[key] and type(val)=="number" then
+                elseif (channelMap[key] or specification.fields[key]==0) and type(val)=="number" then
                     targetVal=0
                 elseif inChannel and (key=="X" or key=="Y" or key=="Z" or key=="W" or key=="Min" or key=="Max") and type(val)=="number" then
                     targetVal=0
@@ -101,8 +158,12 @@ function Weapons:applyTable(scope,specification)
                 if targetVal~=nil then
                     if self.patches:set(scope,obj,key,targetVal) then updated=updated+1 end
                 elseif type(val)=="table" or type(val)=="userdata" then
-                    local child=self:extendObject(val,obj,key)
+                    local child=self:extendObject(val,obj,key,depth)
                     walk(child,depth+1,inChannel or channelMap[key]==true)
+                end
+                if depth==0 and native~=data and updated>before then
+                    local bound=self.writebacks[obj] and self.writebacks[obj][key]
+                    self:bindWriteback(native,key,bound and bound.value or val,-1)
                 end
             end
         else
@@ -114,7 +175,7 @@ function Weapons:applyTable(scope,specification)
                     local targetVal
                     if (scope=="no_recoil" or scope=="anti_shake") and (key=="EnableSpringGunKick" or key=="bEnableRecoil" or key=="bEnableCameraShake") and type(val)=="boolean" then
                         targetVal=false
-                    elseif channelMap[key] and type(val)=="number" then
+                    elseif (channelMap[key] or specification.fields[key]==0) and type(val)=="number" then
                         targetVal=0
                     elseif inChannel and (key=="X" or key=="Y" or key=="Z" or key=="W" or key=="Min" or key=="Max") and type(val)=="number" then
                         targetVal=0
@@ -122,7 +183,7 @@ function Weapons:applyTable(scope,specification)
                     if targetVal~=nil then
                         if self.patches:set(scope,obj,key,targetVal) then updated=updated+1 end
                     elseif type(val)=="table" or type(val)=="userdata" then
-                        local child=self:extendObject(val)
+                        local child=self:extendObject(val,obj,key,depth)
                         walk(child,depth+1,inChannel or channelMap[key]==true)
                     end
                 end
@@ -130,6 +191,7 @@ function Weapons:applyTable(scope,specification)
         end
     end
     walk(data,0,false)
+    self:flushWritebacks()
     return updated
 end
 function Weapons:restoreDirect()
@@ -164,7 +226,11 @@ function Weapons:applyLocal(scope,specification)
             if type(orig)==type(value)then
                 if self.patches:set(scope,object,field,value)then count=count+1 end
             elseif value==0 and (type(orig)=="table"or type(orig)=="userdata")then
-                count=count+self:zeroStruct(scope,orig)
+                local bound=self.writebacks[object] and self.writebacks[object][field]
+                orig=bound and bound.value or orig
+                local changed=self:zeroStruct(scope,orig)
+                if changed>0 then self:bindWriteback(object,field,orig,depth)end
+                count=count+changed
             end
         end
         for _,field in ipairs({"WeaponData","WeaponRecoil","WeaponSpread","WeaponDataSpringGunKick",
@@ -183,6 +249,7 @@ function Weapons:applyLocal(scope,specification)
     visit(self.gunKickComp,0)
     visit(self.spread,0)
     visit(self.cameraComp,0)
+    self:flushWritebacks()
     return count
 end
 function Weapons:nativeContext(snapshot)
@@ -209,6 +276,63 @@ function Weapons:nativeContext(snapshot)
     self.gunKickComp=e:component(snapshot.weapon,"WeaponFuncComponentGunKick")
     self.cameraComp=e:component(snapshot.weapon,"WeaponFuncComponentCamera")
         or e:component(snapshot.weapon,"WeaponFuncComponentShake")
+    self.nativeSummary="attributes="..tostring(self.attributes~=nil)..",recoil="..tostring(self.recoilComp~=nil)
+        ..",fire_shake="..tostring(self.fireShakeComp~=nil)..",gun_kick="..tostring(self.gunKickComp~=nil)
+end
+function Weapons:probe(snapshot,settings)
+    local active=settings.no_recoil or settings.anti_shake
+    if not active then
+        self.probeActive=false;self.nativeProbe="disabled";return
+    end
+    self.probeActive=true
+    local changed=self.probeWeapon~=snapshot.weapon or self.probeWeaponId~=snapshot.weaponId
+    if not changed and self.clock<(self.probeAt or 0)then return end
+    self.probeAt=self.clock+1;self.probeWeapon=snapshot.weapon;self.probeWeaponId=snapshot.weaponId
+    local e=self.engine;local parts={}
+    local function className(object)
+        local class=e:methodValue(object,"GetClass")
+        local name=e:name(e:methodValue(class,"GetName"))
+        return name~="" and name:gsub("[\r\n;]"," "):sub(1,80) or "unknown"
+    end
+    local function scalar(value)
+        if type(value)=="number"then return string.format("%.6g",value)
+        elseif type(value)=="boolean"then return tostring(value)end
+        return type(value)
+    end
+    local function target(label,object)
+        if not e:isValid(object)then parts[#parts+1]=label.."=missing";return end
+        local values={label.."="..className(object)}
+        for _,axis in ipairs({"Vertical","Horizontal"})do
+            local getter="GetFireRecoil"..axis.."Scale"
+            local setter="SetFireRecoil"..axis.."ScaleSimple"
+            local get=type(e:read(object,getter))=="function"
+            local set=type(e:read(object,setter))=="function"
+            local ok,value=false,nil;if get then ok,value=e:method(object,getter)end
+            values[#values+1]=axis.."(get="..tostring(get)..",set="..tostring(set)..",value="..(ok and scalar(value) or "unreadable")..")"
+        end
+        for _,field in ipairs({"FireRecoilVerticalScale","FireRecoilHorizontalScale","RecoilShakeScale","CameraShakeScale","RecoilShakePitch","RecoilShakeYaw","EnableSpringGunKick"})do
+            local value=e:read(object,field)
+            if value~=nil then
+                local base,current=e:read(value,"BaseValue"),e:read(value,"CurrentValue")
+                values[#values+1]=field.."="..((base~=nil or current~=nil)and("Base:"..scalar(base)..",Current:"..scalar(current))or scalar(value))
+            end
+        end
+        parts[#parts+1]=table.concat(values,",")
+    end
+    target("weapon",snapshot.weapon);target("attributes",self.attributes)
+    target("recoil",self.recoilComp);target("fire_shake",self.fireShakeComp)
+    target("gun_kick",self.gunKickComp);target("data_core",self.dataCore)
+    target("data_firing",self.dataFiring);target("camera",self.cameraComp)
+    self.nativeProbe=table.concat(parts,"; ")
+    if changed or self.clock>=(self.componentProbeAt or 0)then
+        self.componentProbeAt=self.clock+5
+        local components={}
+        for _,component in ipairs(e:components(snapshot.weapon,"ActorComponent",16))do
+            components[#components+1]=className(component)
+        end
+        self.componentInventory=#components>0 and table.concat(components,",") or "enumeration unavailable"
+    end
+    self.probeClock=self.clock;self.probeSerial=(self.probeSerial or 0)+1
 end
 function Weapons:restoreSpread()
     local pending={}
@@ -226,6 +350,8 @@ function Weapons:enforceDirectRecoil(object)
     local applied=0
     local saved=self.direct[object]
     if not saved then
+        if self.clock<(self.directProbe[object] or 0)then return 0 end
+        self.directProbe[object]=self.clock+.25
         saved={}
         for _,axis in ipairs({"Vertical","Horizontal"}) do
             local getter="GetFireRecoil"..axis.."Scale"
@@ -233,7 +359,11 @@ function Weapons:enforceDirectRecoil(object)
             local value=self.engine:methodValue(object,getter)
             if type(value)=="number" then
                 local ok,result=self.engine:method(object,setter,0)
-                if ok and result~=false then saved[#saved+1]={setter=setter,value=value};applied=applied+1 end
+                local actual=self.engine:methodValue(object,getter)
+                if (ok and result~=false) or (type(actual)=="number" and actual~=value) then
+                    saved[#saved+1]={setter=setter,getter=getter,value=value}
+                    if ok and result~=false and actual==0 then applied=applied+1 end
+                end
             end
         end
         for _,field in ipairs({"FireRecoilVerticalScale","FireRecoilHorizontalScale","RecoilShakeScale","CameraShakeScale"})do
@@ -244,6 +374,10 @@ function Weapons:enforceDirectRecoil(object)
                     local ok=self.engine:write(value,"BaseValue",0)
                     if ok then ok=self.engine:write(value,"CurrentValue",0)end
                     if ok then ok=self.engine:write(object,field,value)end
+                    if ok then
+                        local actual=self.engine:read(object,field)
+                        ok=self.engine:read(actual,"BaseValue")==0 and self.engine:read(actual,"CurrentValue")==0
+                    end
                     if ok then saved[#saved+1]={field=field,base=originalBase,current=originalCurrent};applied=applied+1
                     else
                         self.engine:write(value,"BaseValue",originalBase);self.engine:write(value,"CurrentValue",originalCurrent)
@@ -252,22 +386,24 @@ function Weapons:enforceDirectRecoil(object)
                 end
             end
         end
-        self.engine:retain(object);self.direct[object]=saved
+        if #saved>0 then self.engine:retain(object);self.direct[object]=saved end
         return applied
     end
     -- Giữ chặt giá trị 0 mỗi frame phòng trường hợp GAS/ADS/bắn tự reset CurrentValue về 1.
     for _,entry in ipairs(saved)do
         if entry.setter then
             local ok,result=self.engine:method(object,entry.setter,0)
-            if ok and result~=false then applied=applied+1 end
+            if ok and result~=false and self.engine:methodValue(object,entry.getter)==0 then applied=applied+1 end
         elseif entry.field then
             local value=self.engine:read(object,entry.field)
+            local ok=value~=nil
             if value and (self.engine:read(value,"CurrentValue")~=0 or self.engine:read(value,"BaseValue")~=0) then
-                self.engine:write(value,"BaseValue",0)
-                self.engine:write(value,"CurrentValue",0)
-                self.engine:write(object,entry.field,value)
-                applied=applied+1
+                ok=self.engine:write(value,"BaseValue",0)
+                if ok then ok=self.engine:write(value,"CurrentValue",0)end
+                if ok then ok=self.engine:write(object,entry.field,value)end
             end
+            local actual=self.engine:read(object,entry.field)
+            if ok and self.engine:read(actual,"BaseValue")==0 and self.engine:read(actual,"CurrentValue")==0 then applied=applied+1 end
         end
     end
     return applied
@@ -277,7 +413,7 @@ function Weapons:update(snapshot,settings,delta)
     self.clock=self.clock+delta
     if self.nativeWeapon and(self.nativeWeapon~=snapshot.weapon or self.nativeActor~=snapshot.character)then
         self:restoreDirect();self:restoreSpread()
-        for scope in pairs(GROUPS)do self.patches:restore(scope);self.retryAt[scope]=nil end
+        for scope in pairs(GROUPS)do self:restoreScope(scope);self.retryAt[scope]=nil end
     end
     self:nativeContext(snapshot)
     self.spreadOriginal=self.spreadOriginal or{}
@@ -288,34 +424,49 @@ function Weapons:update(snapshot,settings,delta)
     elseif next(self.spreadOriginal)then self:restoreSpread()end
     local count=0
     for scope,specification in pairs(GROUPS) do
-        if not settings[scope] and self.retryAt[scope] then self.patches:restore(scope);self.states[scope]=nil;self.retryAt[scope]=nil end
+        if not settings[scope] and self.retryAt[scope] then
+            if self:restoreScope(scope)then self.states[scope]=nil;self.retryAt[scope]=nil
+            else self.status="Chưa ghi ngược được giá trị gốc; đang thử lại"end
+        end
         if settings[scope] and (not self.retryAt[scope] or self.clock>=self.retryAt[scope]) then
             -- Áp dụng CẢ local component lẫn DataTable (không bỏ qua DataTable khi local > 0).
             local localChanged=self:applyLocal(scope,specification)
             local tableChanged,message=self:applyTable(scope,specification)
             local totalChanged=localChanged+(tableChanged or 0)
             self.retryAt[scope]=self.clock+1.5
-            self.states[scope]=totalChanged>0
-            self.status=totalChanged>0 and ("Đã áp dụng "..totalChanged.." thuộc tính vũ khí") or (message or "Chưa có thuộc tính vũ khí phù hợp")
+            self.states[scope]=totalChanged>0 and (self.writebackFailed or 0)==0
+            self.diagnostics[scope]="local="..localChanged..",table="..(tableChanged or 0)..",writeback_failed="..(self.writebackFailed or 0)
+            if (self.writebackFailed or 0)>0 then self.status="Ghi ngược struct/bảng vũ khí chưa được xác nhận"
+            else self.status=totalChanged>0 and ("Đã áp dụng "..totalChanged.." thuộc tính vũ khí") or (message or "Chưa có thuộc tính vũ khí phù hợp")end
         end
         if settings[scope] then count=count+1 end
     end
     if (settings.no_recoil or settings.anti_shake) and snapshot.weapon then
         local directApplied=0
-        for _,target in ipairs({snapshot.weapon,self.attributes,self.recoilComp,self.fireShakeComp,self.gunKickComp,self.dataCore})do
-            if target then directApplied=directApplied+self:enforceDirectRecoil(target) end
-        end
+        -- Không dùng ipairs trên danh sách có nil: thiếu attributes không được bỏ component phía sau.
+        local function enforce(target)if target then directApplied=directApplied+self:enforceDirectRecoil(target)end end
+        enforce(snapshot.weapon);enforce(self.attributes);enforce(self.recoilComp)
+        enforce(self.fireShakeComp);enforce(self.gunKickComp);enforce(self.dataCore)
+        self.directApplied=directApplied
         if settings.no_recoil and self.recoilComp then self.engine:method(self.recoilComp,"ResetRecoilValues") end
         if settings.anti_shake and self.fireShakeComp then self.engine:method(self.fireShakeComp,"ResetRecoilValues") end
-        if directApplied>0 then self.status="Đã áp dụng chống giật/rung vũ khí" end
-    elseif next(self.direct) then self:restoreDirect() end
+        if directApplied>0 then self.status="Hệ số giật/rung: "..directApplied.." mục đọc về 0" end
+    else self.directApplied=0;if next(self.direct) then self:restoreDirect()end end
     if count==0 then self.status=(next(self.direct)or next(self.spreadOriginal))and "Đang chờ khôi phục vũ khí"or "Đã tắt"end
+    self:probe(snapshot,settings)
 end
 function Weapons:stop()
     self:restoreDirect();self:restoreSpread()
     self.nativeWeapon=nil;self.nativeActor=nil;self.recoilComp=nil;self.fireShakeComp=nil;self.gunKickComp=nil
     self.dataCore=nil;self.dataFiring=nil;self.cameraComp=nil
-    for scope in pairs(GROUPS) do self.patches:restore(scope) end
+    local restored=true
+    for scope in pairs(GROUPS) do if not self:restoreScope(scope)then restored=false end end
+    if restored then
+        for owner in pairs(self.writebacks)do self.engine:release(owner)end
+        self.writebacks={};self.extended={}
+    end
+    self.directProbe={}
     self.states={};self.retryAt={}
 end
 return Weapons
+

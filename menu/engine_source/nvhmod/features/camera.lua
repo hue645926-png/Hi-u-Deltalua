@@ -1,6 +1,7 @@
 -- CameraMode is a Blackboard object in DFVN; FPS also works without a pawn.
 local Camera={};Camera.__index=Camera
-function Camera.new(engine)return setmetatable({engine=engine,status="Sẵn sàng",elapsed=1,hands={},hiddenSmokes={},smokeElapsed=.6,clock=0},Camera)end
+local Graphics=require("nvhmod.features.graphics")
+function Camera.new(engine)return setmetatable({engine=engine,graphics=Graphics.new(engine),status="Sẵn sàng",elapsed=1,hands={},hiddenSmokes={},smokeElapsed=.6,clock=0},Camera)end
 function Camera:system()return self.engine:resolve("KismetSystemLibrary")end
 function Camera:fpsCap()
     local value=self.engine:staticValue(self:system(),"GetConsoleVariableFloatValue","t.maxFPS")
@@ -90,124 +91,135 @@ function Camera:restoreView()
     return good
 end
 local function isSmokeKeyword(low)
-    return low:find("smoke",1,true) or low:find("yanwu",1,true) or low:find("fog",1,true)
-        or low:find("gas",1,true) or low:find("smog",1,true) or low:find("mist",1,true)
+    return low:find("smoke",1,true) or low:find("yanwu",1,true)
+        or low:find("烟",1,true) or low:find("煙",1,true)
+end
+function Camera:effectName(object)
+    if not object then return "" end
+    return (self.engine:name(self.engine:methodValue(object,"GetName")).." "..
+        self.engine:name(self.engine:methodValue(object,"GetPathName"))):lower()
 end
 function Camera:restoreSmoke()
     local e=self.engine
-    for obj,info in pairs(self.hiddenSmokes or {})do
-        if e:isValid(obj)then
-            if info.kind=="actor"then
-                e:method(obj,"SetActorHiddenInGame",false)
-                if info.scale then e:method(obj,"SetActorScale3D",info.scale) end
-                local root=e:methodValue(obj,"K2_GetRootComponent") or e:read(obj,"RootComponent")
-                if e:isValid(root) then
-                    e:method(root,"SetHiddenInGame",false,true)
-                    e:method(root,"SetVisibility",true,true)
-                end
-            else
-                e:method(obj,"SetHiddenInGame",false,true)
-                e:method(obj,"SetVisibility",true,true)
-                e:method(obj,"Activate",false)
+    for object,info in pairs(self.hiddenSmokes)do
+        local restored=true
+        if e:isValid(object)then
+            if info.hidden~=nil then
+                local ok,result
+                if info.kind=="actor" then ok,result=e:method(object,"SetActorHiddenInGame",info.hidden)
+                else ok,result=e:method(object,"SetHiddenInGame",info.hidden,false)end
+                if not ok or result==false then restored=false end
+            end
+            if info.visible~=nil then
+                local ok,result=e:method(object,"SetVisibility",info.visible,false)
+                if not ok or result==false then restored=false end
             end
         end
-        self.hiddenSmokes[obj]=nil
+        if restored then self.hiddenSmokes[object]=nil;e:release(object)end
     end
     self.smokeChecked=setmetatable({},{__mode="k"})
 end
-function Camera:hideSmokeActor(actor)
+function Camera:hideSmokeObject(object,kind)
     local e=self.engine
-    local origScale=e:methodValue(actor,"GetActorScale3D")
-    local hid=e:method(actor,"SetActorHiddenInGame",true)
-    e:method(actor,"SetActorScale3D",e:vector(0.001,0.001,0.001))
-    local root=e:methodValue(actor,"K2_GetRootComponent") or e:read(actor,"RootComponent")
-    if e:isValid(root) then
-        e:method(root,"SetHiddenInGame",true,true)
-        e:method(root,"SetVisibility",false,true)
-        e:method(root,"Deactivate")
+    local info=self.hiddenSmokes[object]
+    if not info then
+        local hidden
+        if kind=="actor" then hidden=e:methodValue(object,"IsHidden")else hidden=e:read(object,"bHiddenInGame")end
+        if type(hidden)~="boolean" and kind=="actor" then hidden=e:read(object,"bHidden")end
+        local visible
+        if kind~="actor" then visible=e:methodValue(object,"IsVisible")end
+        if type(visible)~="boolean" and kind~="actor" then visible=e:read(object,"bVisible")end
+        info={kind=kind,hidden=type(hidden)=="boolean" and hidden or nil,visible=type(visible)=="boolean" and visible or nil}
+        -- false phải được giữ nguyên, không dùng and/or cho giá trị boolean gốc.
+        if type(hidden)=="boolean"then info.hidden=hidden end
+        if type(visible)=="boolean"then info.visible=visible end
+        if info.hidden==nil and info.visible==nil then return false end
     end
-    for _,cls in ipairs({"ParticleSystemComponent","NiagaraComponent","StaticMeshComponent"})do
-        local comp=e:component(actor,cls)
-        if e:isValid(comp) then
-            e:method(comp,"SetHiddenInGame",true,true)
-            e:method(comp,"SetVisibility",false,true)
-            e:method(comp,"DeactivateSystem")
-            e:method(comp,"DeactivateImmediate")
-            e:method(comp,"Deactivate")
-            self.hiddenSmokes[comp]={kind="comp"}
+    local applied=false
+    if info.hidden~=nil then
+        local ok,result
+        if kind=="actor" then ok,result=e:method(object,"SetActorHiddenInGame",true)
+        else ok,result=e:method(object,"SetHiddenInGame",true,false)end
+        if ok and result~=false then applied=true end
+    end
+    if info.visible~=nil then
+        local ok,result=e:method(object,"SetVisibility",false,false)
+        if ok and result~=false then applied=true end
+    end
+    if applied and not self.hiddenSmokes[object] then self.hiddenSmokes[object]=info;e:retain(object)end
+    return applied
+end
+function Camera:smokeComponents(actor)
+    local result,seen={},{}
+    for _,name in ipairs({"ParticleSystemComponent","NiagaraComponent"})do
+        for _,component in ipairs(self.engine:components(actor,name,32))do
+            if not seen[component] then seen[component]=true;result[#result+1]=component end
         end
     end
-    if hid or e:isValid(root) then
-        self.hiddenSmokes[actor]={kind="actor",scale=origScale}
-    end
+    return result
 end
 function Camera:isSmokeEffectActor(actor)
     local e=self.engine
-    local cname=e:name(e:methodValue(actor,"GetName"))
-    local clsObj=e:methodValue(actor,"GetClass")
-    local clsName=clsObj and e:name(e:methodValue(clsObj,"GetName")) or ""
-    local low=(cname.." "..clsName):lower()
-    if low:find("pickup",1,true) or low:find("character",1,true) or low:find("pawn",1,true) or low:find("controller",1,true) then
-        return false,true
+    local class=e:methodValue(actor,"GetClass")
+    local low=self:effectName(actor).." "..self:effectName(class)
+    local protected=low:find("pickup",1,true) or low:find("character",1,true) or low:find("pawn",1,true)
+        or low:find("controller",1,true) or low:find("heightfog",1,true)
+    return not protected and isSmokeKeyword(low)~=nil,protected~=nil
+end
+function Camera:hideSmokeActor(actor)
+    local e=self.engine;local named,protected=self:isSmokeEffectActor(actor)
+    local applied=0
+    for _,component in ipairs(self:smokeComponents(actor))do
+        local asset=e:read(component,"Template") or e:read(component,"Asset")
+        if (named and not protected) or isSmokeKeyword(self:effectName(component).." "..self:effectName(asset)) then
+            if self:hideSmokeObject(component,"component")then applied=applied+1 end
+        end
     end
-    if isSmokeKeyword(low) then return true,false end
-    -- Kiểm tra tên asset bên trong ParticleSystemComponent / NiagaraComponent / StaticMeshComponent
-    -- vì nhiều smoke trong UE4 dùng class Emitter/NiagaraActor chung không chứa chữ "smoke" ở tên Actor.
-    local pComp=e:component(actor,"ParticleSystemComponent")
-    if e:isValid(pComp) then
-        local tpl=e:read(pComp,"Template")
-        local tname=tpl and e:name(e:methodValue(tpl,"GetName")):lower() or ""
-        if tname~="" and isSmokeKeyword(tname) then return true,false end
+    -- Actor nhân vật chỉ được ẩn component khói đã nhận diện, không ẩn/scale cả pawn.
+    if named and not protected and applied==0 then
+        if self:hideSmokeObject(actor,"actor")then applied=applied+1 end
     end
-    local nComp=e:component(actor,"NiagaraComponent")
-    if e:isValid(nComp) then
-        local asset=e:read(nComp,"Asset")
-        local aname=asset and e:name(e:methodValue(asset,"GetName")):lower() or ""
-        if aname~="" and isSmokeKeyword(aname) then return true,false end
-    end
-    return false,false
+    return applied
 end
 function Camera:updateSmoke(snapshot,settings,delta)
     if not settings.no_smoke then
-        if next(self.hiddenSmokes or {})then self:restoreSmoke()end
+        if next(self.hiddenSmokes)then self:restoreSmoke()end
+        self.smokeStatus=next(self.hiddenSmokes) and "Đang chờ khôi phục khói" or "Đã tắt"
         return
     end
     self.smokeElapsed=(self.smokeElapsed or 0)+delta
-    if self.smokeElapsed<.30 then return end
+    if self.smokeElapsed<.2 then return end
     self.smokeElapsed=0
     local e=self.engine;local world=snapshot and snapshot.world
-    if not world then return end
-    if self.smokeWorld~=world then
-        self.smokeWorld=world;self.smokeChecked=setmetatable({},{__mode="k"});self.smokeCursor=0
+    if not world then self.smokeStatus="Đang chờ world";return end
+    if self.smokeWorld~=world then self.smokeWorld=world;self.smokeCursor=0;self.smokeInspectCursor=0 end
+    for object,info in pairs(self.hiddenSmokes)do
+        if e:isValid(object)then self:hideSmokeObject(object,info.kind)
+        else self.hiddenSmokes[object]=nil;e:release(object)end
     end
-    local actors=e:actors(world,{"Emitter","NiagaraActor","SmokeGrenade","SmokeArea","SmokeActor"},192)
-    local seen={}
-    for _,a in ipairs(actors or {})do seen[a]=true end
-    if e.actorSlice then
-        local slice,nextCur=e:actorSlice(world,"Actor",self.smokeCursor or 0,180,150)
-        self.smokeCursor=nextCur
-        for _,a in ipairs(slice)do if not seen[a]then seen[a]=true;actors[#actors+1]=a end end
-    elseif e.recentActors then
-        for _,a in ipairs(e:recentActors(world,"Actor",250)or{})do if not seen[a]then seen[a]=true;actors[#actors+1]=a end end
+    local actors,seen={},{}
+    local function add(list)
+        for _,actor in ipairs(list or {})do if not seen[actor]then seen[actor]=true;actors[#actors+1]=actor end end
     end
-    local checked=self.smokeChecked
-    for _,actor in ipairs(actors or {})do
-        if not self.hiddenSmokes[actor] and checked[actor]~=false then
-            if e:isValid(actor) and actor~=snapshot.character then
-                local hidden=e:methodValue(actor,"IsHidden") or e:read(actor,"bHidden")
-                if not hidden then
-                    local isSmoke,permanentSkip=self:isSmokeEffectActor(actor)
-                    if isSmoke then
-                        self:hideSmokeActor(actor)
-                    elseif permanentSkip then
-                        checked[actor]=false
-                    end
-                end
-            else
-                checked[actor]=false
-            end
+    -- Ưu tiên hiệu ứng vừa spawn, rồi quét xoay vòng actor cũ/pooled.
+    add(e:recentActors(world,"Actor",48))
+    add(e:actors(world,{"Emitter","NiagaraActor","SmokeGrenade","SmokeArea","SmokeActor"},192))
+    local slice,nextCursor=e:actorSlice(world,"Actor",self.smokeCursor or 0,120,120)
+    self.smokeCursor=nextCursor;add(slice)
+    local inspected=0;local selected={}
+    local function inspect(index)
+        local actor=actors[index]
+        if actor and not selected[actor] and e:isValid(actor)then
+            selected[actor]=true;inspected=inspected+1
+            self:hideSmokeActor(actor)
         end
     end
+    for i=1,math.min(48,#actors)do inspect(i)end
+    for i=1,math.min(48,#actors)do inspect(((self.smokeInspectCursor or 0)+i-1)%#actors+1)end
+    if #actors>0 then self.smokeInspectCursor=((self.smokeInspectCursor or 0)+48)%#actors end
+    local hidden=0;for _ in pairs(self.hiddenSmokes)do hidden=hidden+1 end
+    self.smokeScanned=inspected;self.smokeHidden=hidden
+    self.smokeStatus=hidden>0 and ("Đã ẩn "..hidden.." hiệu ứng khói") or "Chưa thấy component khói có API hiển thị"
 end
 function Camera:restoreHands()
     local e=self.engine
@@ -219,6 +231,7 @@ function Camera:restoreHands()
 end
 function Camera:update(snapshot,settings,delta)
     local e=self.engine;self.clock=self.clock+delta;self.elapsed=self.elapsed+delta
+    self.graphics:update(snapshot,settings,delta)
     if self.elapsed>=.5 or self.wantedFps~=settings.fps then
         self.elapsed=0;self.wantedFps=settings.fps
         local actual=self:fpsCap();if self.originalFps==nil then self.originalFps=actual end
@@ -269,6 +282,7 @@ function Camera:update(snapshot,settings,delta)
     self:updateSmoke(snapshot,settings,delta)
 end
 function Camera:stop()
+    self.graphics:stop()
     if self.originalFpsLevel~=nil then
         local pipeline=self.engine:read(self.engine.environment,"PerfGearPipelineInst") or self.engine:read(self.engine.environment,"perfGearPipeline")
         if pipeline then self.engine:method(pipeline,"SetFPSLevel",self.originalFpsLevel) end
@@ -282,3 +296,4 @@ function Camera:stop()
     self:restoreView();self:restoreHands();self:restoreSmoke();self.appliedFps=nil
 end
 return Camera
+

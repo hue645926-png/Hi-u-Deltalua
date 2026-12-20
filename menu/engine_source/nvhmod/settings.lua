@@ -4,6 +4,7 @@ Settings.defaults = {
     esp = true, ray = true, box = true, health = true, skeleton = true,
     name = true, distance = true, team = false, weapon = false,
     helmet = false, armor = false, backpack = false, operator = false,
+    combat_button = false, combat_mode = false,
     corpse = false, hazard_esp = true, hazard_ring = true, show_bots = true, ignore_team = true, esp_wall_check = true,
     draw_range = 300, font_size = 18, ray_width = 1.5, bone_width = 1.8,
     radar = false, radar_range = 150, radar_size = 180, radar_x = 4, radar_y = 14,
@@ -19,12 +20,13 @@ Settings.defaults = {
     loot_white = true, loot_green = true, loot_blue = true,
     loot_purple = true, loot_gold = true, loot_red = true,
     fps = 144, third_person = false, fov = 90, hand_mode = false,
+    reduce_grass = false, reduce_fog = false, low_graphics = false,
     skin_auto_apply = true,
 }
 Settings.sections = {
     esp = {
         {"HIỂN THỊ", {"esp", "ray", "box", "health", "skeleton", "name", "distance", "team", "weapon"}},
-        {"TRANG BỊ", {"helmet", "armor", "backpack", "operator", "corpse", "hazard_esp", "hazard_ring", "show_bots", "ignore_team", "esp_wall_check"}},
+        {"TRANG BỊ", {"helmet", "armor", "backpack", "operator", "corpse", "hazard_esp", "hazard_ring", "show_bots", "combat_button", "ignore_team", "esp_wall_check"}},
         {"KÍCH THƯỚC", {"draw_range", "font_size", "ray_width", "bone_width"}},
         {"RADAR", {"radar", "radar_range", "radar_size", "radar_x", "radar_y"}},
     },
@@ -40,9 +42,11 @@ Settings.sections = {
         {"ĐỘ HIẾM", {"loot_white", "loot_green", "loot_blue", "loot_purple", "loot_gold", "loot_red"}},
     },
     fps = {
+        columns = 2,
         {"GIỚI HẠN FPS", {"fps"}, {fullWidth = true}},
         {"CAMERA & GÓC NHÌN", {"third_person", "hand_mode"}},
         {"TẦM NHÌN (FOV)", {"fov"}},
+        {"TỐI ƯU ĐỒ HỌA", {"reduce_grass", "reduce_fog", "low_graphics"}},
     },
     features = {
         {"VŨ KHÍ", {"no_recoil", "no_spread", "anti_shake", "no_smoke"}},
@@ -56,13 +60,14 @@ Settings.fullWidthToggles = {
     loot = true, loot_full_map = true,
     no_recoil = true, highlight = true, xray = true, chams_wall_check = true, scale = true, scale_self = true,
     third_person = true, hand_mode = true, skin_auto_apply = true,
+    reduce_grass = true, reduce_fog = true, low_graphics = true,
 }
 Settings.labels = {
     esp="Bật ESP", ray="Đường kẻ", box="Khung nhân vật", health="Thanh máu",
     skeleton="Xương", name="Tên", distance="Khoảng cách", team="Số đội", weapon="Vũ khí",
     helmet="Mũ", armor="Giáp", backpack="Balo", operator="Đặc vụ", corpse="Hộp xác",
     hazard_esp="Cảnh báo ném / Skill", hazard_ring="Vòng bán kính 3D",
-    show_bots="Hiện bot", ignore_team="Bỏ qua đồng đội", esp_wall_check="Check tường ESP", draw_range="Tầm hiển thị (m)",
+    show_bots="Hiện bot", combat_button="Nút giao tranh", ignore_team="Bỏ qua đồng đội", esp_wall_check="Check tường ESP", draw_range="Tầm hiển thị (m)",
     font_size="Cỡ chữ", ray_width="Độ dày đường kẻ", bone_width="Độ dày xương",
     radar="Bật Radar", radar_range="Tầm radar (m)", radar_size="Kích thước radar",
     radar_x="Vị trí ngang radar (%)", radar_y="Vị trí dọc radar (%)",
@@ -80,6 +85,7 @@ Settings.labels = {
     loot_purple="Tím", loot_gold="Vàng", loot_red="Đỏ", fps="Mức FPS mục tiêu",
     third_person="Góc nhìn thứ ba", fov="Góc nhìn (FOV)", hand_mode="Chế độ hiện tay",
     skin_auto_apply="Tự áp dụng skin đã lưu",
+    reduce_grass="Giảm cỏ", reduce_fog="Giảm sương", low_graphics="Giảm chất lượng đồ họa",
 }
 Settings.limits = {
     draw_range={25,1000,25}, font_size={12,32,1}, ray_width={.5,5,.5}, bone_width={.5,5,.5},
@@ -115,6 +121,7 @@ function Settings.assign(values, key, value)
         if not valid then return false, "Lựa chọn không hợp lệ" end
     end
     values[key] = value
+    if key=="combat_button" and not value then values.combat_mode=false end
     -- Loại trừ lẫn nhau: bật Hỗ trợ ngắm sẽ tắt Theo dõi đạn và ngược lại.
     if key == "aim" and value == true then values.homing = false
     elseif key == "homing" and value == true then values.aim = false end

@@ -21,3 +21,4 @@ function Math.smooth(current,target,amount)
     return current+Math.angle(target-current)*math.max(0,math.min(1,amount))
 end
 return Math
+

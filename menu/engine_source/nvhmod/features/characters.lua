@@ -2,7 +2,6 @@ local Characters={}
 Characters.__index=Characters
 local COLORS={{1,.05,.1},{.08,1,.28},{.1,.5,1},{1,.8,.05},{.85,.1,1},{.1,1,1}}
 local MATERIAL_BASE="/Engine/EngineDebugMaterials/VolumeTranslucenceMaterial.VolumeTranslucenceMaterial"
-local MATERIAL_XRAY="/Engine/EngineMaterials/Widget3DPassThrough_Translucent.Widget3DPassThrough_Translucent"
 
 function Characters.new(engine,resources,patches,entities)
     return setmetatable({engine=engine,resources=resources,patches=patches,entities=entities,
@@ -20,40 +19,40 @@ end
 
 function Characters:selectMaterial(xray)
     local base=self:ensureMaterial(MATERIAL_BASE)
-    if xray then
-        local passThrough=self:ensureMaterial(MATERIAL_XRAY)
-        if passThrough and passThrough~=base then
-            return passThrough,"Widget3DPassThrough"
-        end
-    end
+    -- Giữ vật liệu có tham số Color đang dùng cho mesh. Widget3DPassThrough
+    -- cần texture SlateUI; MID vẫn tạo được nhưng mesh có thể trở nên trong suốt.
     if base then return base,"VolumeTranslucence" end
     return nil,nil
 end
 
 function Characters:restoreMeshXray(mesh,record)
-    if not self.engine:isValid(mesh) then return end
+    if not self.engine:isValid(mesh) then return true end
+    local restored=true
     if record.customDepthChanged then
-        self.engine:method(mesh,"SetRenderCustomDepth",record.origCustomDepth==true)
+        local ok,result=self.engine:method(mesh,"SetRenderCustomDepth",record.origCustomDepth==true)
+        local good=ok and result~=false
         if type(record.origStencil)=="number" then
-            self.engine:method(mesh,"SetCustomDepthStencilValue",record.origStencil)
+            local set,value=self.engine:method(mesh,"SetCustomDepthStencilValue",record.origStencil)
+            good=good and set and value~=false
         end
-        record.customDepthChanged=nil
+        if good then record.customDepthChanged=nil else restored=false end
     end
     if record.boundsChanged then
         local origBounds=type(record.origBounds)=="number" and record.origBounds or 1
-        local ok=self.engine:method(mesh,"SetBoundsScale",origBounds)
-        if not ok then self.engine:write(mesh,"BoundsScale",origBounds) end
-        record.boundsChanged=nil
+        local ok,result=self.engine:method(mesh,"SetBoundsScale",origBounds)
+        if not ok or result==false then ok=self.engine:write(mesh,"BoundsScale",origBounds) end
+        if ok then record.boundsChanged=nil else restored=false end
     end
     if record.dirtyXray then
         self.engine:method(mesh,"MarkRenderStateDirty")
         record.dirtyXray=nil
     end
+    return restored
 end
 
 function Characters:restoreMesh(mesh,record)
     if self.engine:isValid(mesh)then
-        self:restoreMeshXray(mesh,record)
+        if not self:restoreMeshXray(mesh,record)then return false end
         local failed=false
         for index,material in pairs(record.originals)do
             local ok,result=self.engine:method(mesh,"SetMaterial",index,material)
@@ -88,26 +87,34 @@ function Characters:pickColorIndex(settings,visible)
 end
 
 function Characters:rebuildInstances(mesh,record,material)
-    for _,instance in pairs(record.instances)do self.engine:release(instance)end
-    record.instances={}
+    local replacement={};local complete=true
     for index in pairs(record.originals)do
         local instance=self.engine:methodValue(mesh,"CreateDynamicMaterialInstance",index,material)
         if not instance then instance=self.engine:methodValue(mesh,"CreateDynamicMaterialInstance",index,material,"None")end
         if not instance then instance=self.engine:staticValue(self.engine:resolve("KismetMaterialLibrary"),"CreateDynamicMaterialInstance",self.world,material) end
         if instance then
-            self.engine:retain(instance);record.instances[index]=instance
-            self.engine:method(mesh,"SetMaterial",index,instance)
-        end
+            local ok,result=self.engine:method(mesh,"SetMaterial",index,instance)
+            if ok and result~=false and self.engine:methodValue(mesh,"GetMaterial",index)==instance then
+                self.engine:retain(instance);replacement[index]=instance
+            else complete=false end
+        else complete=false end
     end
-    record.material=material;record.signature=nil
+    -- Chỉ thả MID cũ sau khi slot thay thế đã được xác nhận. Giữ màu khi tạo lỗi.
+    for index,instance in pairs(replacement)do
+        if record.instances[index]then self.engine:release(record.instances[index])end
+        record.instances[index]=instance
+    end
+    if complete then record.material=material end
+    record.signature=nil
+    return complete
 end
 
 function Characters:applyXrayFlags(mesh,record,material,xray,visible)
     local flags={}
     -- 1. Đặt bDisableDepthTest trên vật liệu gốc trước khi đánh dấu dirty render state.
     if material and type(self.engine:read(material,"bDisableDepthTest"))=="boolean" then
-        self.patches:set("xray",material,"bDisableDepthTest",xray==true)
-        flags[#flags+1]="depth"
+        local applied=self.patches:set("xray",material,"bDisableDepthTest",xray==true)
+        if applied and self.engine:read(material,"bDisableDepthTest")==xray then flags[#flags+1]="depth-readback" end
     end
     for _,instance in pairs(record.instances)do
         local base=self.engine:methodValue(instance,"GetMaterial")
@@ -171,6 +178,7 @@ function Characters:highlight(mesh,settings,visible)
     local visTag=visible==false and 0 or 1
     local signature=table.concat({materialKind,colorIdx,settings.brightness,settings.opacity,tostring(settings.xray),visTag},":")
     if record.signature==signature then
+        if not settings.xray and (record.boundsChanged or record.customDepthChanged)then self:restoreMeshXray(mesh,record)end
         if self.clock>=(record.nextCheck or 0)then
             record.nextCheck=self.clock+.5
             for index,instance in pairs(record.instances)do
@@ -222,7 +230,7 @@ function Characters:update(snapshot,records,settings,delta)
     end
     for _,record in ipairs(records) do
         if not record.teammate and (settings.show_bots or record.bot~=true) then
-            if settings.highlight and record.mesh then
+            if settings.highlight and record.mesh and not (settings.combat_mode and record.bot==true) then
                 local visible=nil
                 if settings.chams_wall_check and self.entities and snapshot then
                     visible=self.entities:isVisible(snapshot,record)
@@ -249,7 +257,7 @@ function Characters:update(snapshot,records,settings,delta)
         end
     end
     if not settings.xray then self.patches:restore("xray") end
-    if settings.highlight and (self.resources.loaded[MATERIAL_BASE] or self.resources.loaded[MATERIAL_XRAY]) then
+    if settings.highlight and self.resources.loaded[MATERIAL_BASE] then
         if settings.chams_wall_check then
             self.status=coloredCount>0 and ("Đã tô màu (lộ: "..exposedCount.." | nấp: "..coveredCount..")") or "Chưa tạo được vật liệu động"
         else
@@ -258,6 +266,10 @@ function Characters:update(snapshot,records,settings,delta)
     elseif not settings.highlight and not settings.scale then
         self.status=(next(self.meshes)or next(self.scales))and "Đang chờ khôi phục giá trị gốc"or "Đã tắt"
     end
+    if settings.highlight and settings.xray and not self.xrayMode:find("depth-readback",1,true)then
+        self.status=self.status.." | Vật liệu chưa xác nhận cờ xuyên"
+    end
 end
 function Characters:stop() self:restoreMaterials();self:restoreScales() end
 return Characters
+

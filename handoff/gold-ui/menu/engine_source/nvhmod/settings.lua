@@ -4,6 +4,7 @@ Settings.defaults = {
     esp = true, ray = true, box = true, health = true, skeleton = true,
     name = true, distance = true, team = false, weapon = false,
     helmet = false, armor = false, backpack = false, operator = false,
+    combat_button = false, combat_mode = false,
     corpse = false, hazard_esp = true, hazard_ring = true, show_bots = true, ignore_team = true, esp_wall_check = true,
     draw_range = 300, font_size = 18, ray_width = 1.5, bone_width = 1.8,
     radar = false, radar_range = 150, radar_size = 180, radar_x = 4, radar_y = 14,
@@ -25,7 +26,7 @@ Settings.defaults = {
 Settings.sections = {
     esp = {
         {"HIỂN THỊ", {"esp", "ray", "box", "health", "skeleton", "name", "distance", "team", "weapon"}},
-        {"TRANG BỊ", {"helmet", "armor", "backpack", "operator", "corpse", "hazard_esp", "hazard_ring", "show_bots", "ignore_team", "esp_wall_check"}},
+        {"TRANG BỊ", {"helmet", "armor", "backpack", "operator", "corpse", "hazard_esp", "hazard_ring", "show_bots", "combat_button", "ignore_team", "esp_wall_check"}},
         {"KÍCH THƯỚC", {"draw_range", "font_size", "ray_width", "bone_width"}},
         {"RADAR", {"radar", "radar_range", "radar_size", "radar_x", "radar_y"}},
     },
@@ -66,7 +67,7 @@ Settings.labels = {
     skeleton="Xương", name="Tên", distance="Khoảng cách", team="Số đội", weapon="Vũ khí",
     helmet="Mũ", armor="Giáp", backpack="Balo", operator="Đặc vụ", corpse="Hộp xác",
     hazard_esp="Cảnh báo ném / Skill", hazard_ring="Vòng bán kính 3D",
-    show_bots="Hiện bot", ignore_team="Bỏ qua đồng đội", esp_wall_check="Check tường ESP", draw_range="Tầm hiển thị (m)",
+    show_bots="Hiện bot", combat_button="Nút giao tranh", ignore_team="Bỏ qua đồng đội", esp_wall_check="Check tường ESP", draw_range="Tầm hiển thị (m)",
     font_size="Cỡ chữ", ray_width="Độ dày đường kẻ", bone_width="Độ dày xương",
     radar="Bật Radar", radar_range="Tầm radar (m)", radar_size="Kích thước radar",
     radar_x="Vị trí ngang radar (%)", radar_y="Vị trí dọc radar (%)",
@@ -120,6 +121,7 @@ function Settings.assign(values, key, value)
         if not valid then return false, "Lựa chọn không hợp lệ" end
     end
     values[key] = value
+    if key=="combat_button" and not value then values.combat_mode=false end
     -- Loại trừ lẫn nhau: bật Hỗ trợ ngắm sẽ tắt Theo dõi đạn và ngược lại.
     if key == "aim" and value == true then values.homing = false
     elseif key == "homing" and value == true then values.aim = false end

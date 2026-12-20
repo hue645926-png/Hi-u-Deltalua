@@ -166,7 +166,7 @@ function ESP:radar(snapshot,records,settings)
     local invRange=1/math.max(1,settings.radar_range)
     local innerR=radius-5
     for _,record in ipairs(records) do
-        if not (settings.ignore_team and record.teammate) and (settings.show_bots or record.bot~=true) then
+        if not (settings.ignore_team and record.teammate) and (record.bot~=true or (settings.show_bots and not settings.combat_mode)) then
             local dx,dy=(record.position.X-origin.X)*.01,(record.position.Y-origin.Y)*.01
             local rx=(-dx*sinY+dy*cosY)*invRange
             local ry=(-dx*cosY-dy*sinY)*invRange
@@ -201,17 +201,17 @@ local HAZARD_RULES={
     {keys={"cluster","c4","satchel","magnetic","detonat","explos","bomb"},label="BOM / C4",radius=650,kind="area"},
     {keys={"stun","flash","concuss","emp"},label="LỰU CHOÁNG",radius=500,kind="area"},
     {keys={"molotov","incendiary","flame","thermite","firebomb"},label="BOM LỬA",radius=500,kind="area"},
-    {keys={"grenade","frag","throwable","throw","launcher"},label="LỰU ĐẠN",radius=600,kind="area"},
+    {keys={"grenade","frag","throwable"},label="LỰU ĐẠN",radius=600,kind="area"},
     {keys={"mine","claymore","tripwire","trap"},label="MÌN / BẪY",radius=450,kind="area"},
-    {keys={"arrow","bow","volt","shock","recon","electric"},label="CUNG / MŨI TÊN",radius=420,kind="skill"},
-    {keys={"drone","uav","dart","knife","sonic","sensor","beacon","turret","gadget","tactical","skill","ability","proj"},label="KỸ NĂNG / VẬT NÉM",radius=450,kind="skill"},
+    {keys={"arrow","bow","volt","shock","electric"},label="CUNG / MŨI TÊN",radius=420,kind="skill"},
+    {keys={"drone","uav","dart","knife","sonic","sensor","beacon","turret"},label="KỸ NĂNG / VẬT NÉM",radius=450,kind="skill"},
 }
 
 local HAZARD_SKIP={
     "pickup","deadbody","openbox","smoke","pawn","controller","camera","light",
     "widget","hud","manager","audio","sound","spawner","vehicle","building",
     "door","window","floor","wall","decals","foliage","landscape","sky","fog","postprocess",
-    "character_ai","dfmcharacter","gpcharacter","playerstate","gamestate","gamemode",
+    "character","playerstate","gamestate","gamemode","inventory","preview","component","weapondata",
 }
 
 local function isSkippedActor(low)
@@ -223,7 +223,9 @@ local function isSkippedActor(low)
 end
 
 local function classifyHazard(name,className)
-    local low=(tostring(name or "").." "..tostring(className or "")):lower()
+    -- Tên instance có thể chứa tên người chơi; không dùng nó làm bằng chứng loại vật ném.
+    local low=tostring(className or ""):lower()
+    if isSkippedActor(tostring(name or ""):lower()) then return nil end
     if isSkippedActor(low) then return nil end
     for _,rule in ipairs(HAZARD_RULES) do
         for _,k in ipairs(rule.keys) do
@@ -231,6 +233,12 @@ local function classifyHazard(name,className)
         end
     end
     return nil
+end
+
+function ESP:hazardDetached(actor)
+    -- nil do API không có/lỗi khác với nil do lệnh gọi thành công: chỉ nhận trường hợp sau.
+    local ok,parent=self.engine:method(actor,"GetAttachParentActor")
+    return ok and parent==nil
 end
 
 local RING_SEGS=10
@@ -295,26 +303,8 @@ function ESP:drawHazards(snapshot,settings,delta)
                             checked[actor]=false
                         else
                             local rule=classifyHazard(cname,clsName)
-                            local byVelocity=false
-                            if not rule then
-                                local attached=self.engine:methodValue(actor,"GetAttachParentActor")
-                                if not attached then
-                                    local rawVel=self.engine:methodValue(actor,"GetVelocity")
-                                    local vx,vy,vz=tonumber(rawVel and rawVel.X)or 0,tonumber(rawVel and rawVel.Y)or 0,tonumber(rawVel and rawVel.Z)or 0
-                                    local spdSq=vx*vx+vy*vy+vz*vz
-                                    if spdSq>=6400 and spdSq<=225000000 then
-                                        local p=self.entities:position(actor)
-                                        if p then
-                                            local dx,dy,dz=p.X-origin.X,p.Y-origin.Y,p.Z-origin.Z
-                                            if (dx*dx+dy*dy+dz*dz)<=100000000 then
-                                                byVelocity=true
-                                                rule={label="VẬT NÉM / SKILL",radius=550,kind="area"}
-                                            end
-                                        end
-                                    end
-                                end
-                            end
-                            if rule then
+                            -- Không suy ra vùng nổ từ vận tốc: nhân vật/vũ khí cũng chuyển động.
+                            if rule and self:hazardDetached(actor) then
                                 local radius=tonumber(self.engine:read(actor,"ExplosionRadius")
                                     or self.engine:read(actor,"DamageRadius")
                                     or self.engine:read(actor,"BlastRadius")
@@ -325,9 +315,7 @@ function ESP:drawHazards(snapshot,settings,delta)
                                 if existing then
                                     existing.lastSeen=now
                                     existing.hiddenSince=nil
-                                    if not byVelocity then
-                                        existing.label=rule.label;existing.radius=radius;existing.kind=rule.kind;existing.byVelocity=false
-                                    end
+                                    existing.label=rule.label;existing.radius=radius;existing.kind=rule.kind
                                 else
                                     self.trackedHazards[actor]={
                                         actor=actor,
@@ -336,8 +324,6 @@ function ESP:drawHazards(snapshot,settings,delta)
                                         kind=rule.kind,
                                         firstSeen=now,
                                         lastSeen=now,
-                                        byVelocity=byVelocity,
-                                        wasAirborne=byVelocity,
                                     }
                                 end
                             end
@@ -350,7 +336,7 @@ function ESP:drawHazards(snapshot,settings,delta)
         end
         local active={}
         for actor,h in pairs(self.trackedHazards) do
-            if not self.engine:isValid(actor) or (now-(h.firstSeen or now))>15 then
+            if not self.engine:isValid(actor) or not self:hazardDetached(actor) or (now-(h.firstSeen or now))>15 then
                 self.trackedHazards[actor]=nil
             else
                 local hidden=self.engine:methodValue(actor,"IsHidden") or self.engine:read(actor,"bHidden")
@@ -378,28 +364,18 @@ function ESP:drawHazards(snapshot,settings,delta)
     for _,h in ipairs(self.hazardActors) do
         if drawn>=6 then break end
         if self.engine:isValid(h.actor) then
-            if h.ownerResolved==nil then
-                local owner=self.engine:methodValue(h.actor,"GetCharacterOwner")
-                    or self.engine:read(h.actor,"CharacterOwner")
-                    or self.engine:methodValue(h.actor,"GetInstigator")
-                    or self.engine:methodValue(h.actor,"GetOwner")
-                h.owner=owner
-                h.isSelf=(owner~=nil and owner==snapshot.character)
-                h.isTeammate=false
-                if owner and not h.isSelf and snapshot.team~=nil then
-                    local oteam=self.entities:team(owner)
-                    if oteam~=nil and oteam==snapshot.team then h.isTeammate=true end
-                end
-                h.ownerResolved=true
-            end
-            local isSelf=h.isSelf
-            local isTeammate=settings.ignore_team and h.isTeammate
-            local attached=self.engine:methodValue(h.actor,"GetAttachParentActor")
-            local heldInHand=(attached~=nil and (attached==snapshot.character or (h.owner~=nil and attached==h.owner)))
-            if not attached then h.wasAirborne=true end
+            -- Kiểm tra mỗi lượt vẽ: actor có thể được nhặt lại/ẩn/pool giữa hai lần quét.
+            local owner=self.engine:methodValue(h.actor,"GetCharacterOwner")
+                or self.engine:read(h.actor,"CharacterOwner")
+                or self.engine:methodValue(h.actor,"GetInstigator")
+                or self.engine:methodValue(h.actor,"GetOwner")
+            local isSelf=owner~=nil and owner==snapshot.character
+            local isTeammate=settings.ignore_team and owner~=nil and snapshot.team~=nil
+                and self.entities:team(owner)==snapshot.team
+            local hidden=self.engine:methodValue(h.actor,"IsHidden") or self.engine:read(h.actor,"bHidden")
             local pos=self.entities:position(h.actor)
             if pos and not (math.abs(pos.X)<1 and math.abs(pos.Y)<1 and math.abs(pos.Z)<1) then
-                if not isTeammate and not heldInHand and (h.wasAirborne or not attached) then
+                if not isTeammate and not hidden and self:hazardDetached(h.actor) then
                     local dx,dy,dz=pos.X-origin.X,pos.Y-origin.Y,pos.Z-origin.Z
                     local dist=math.sqrt(dx*dx+dy*dy+dz*dz)/100
                     if dist<=maxRange then
@@ -442,7 +418,7 @@ end
 function ESP:draw(snapshot,records,settings,delta)
     self.clock=self.clock+delta;self.humans,self.bots,self.unknown=0,0,0
     for _,record in ipairs(records) do
-        if not record.teammate then
+        if not record.teammate and not (settings.combat_mode and record.bot==true) then
             if record.bot==true then self.bots=self.bots+1 elseif record.bot==false then self.humans=self.humans+1 else self.unknown=self.unknown+1 end
         end
     end
@@ -457,7 +433,7 @@ function ESP:draw(snapshot,records,settings,delta)
     local painted,boneActors=0,0
     for _,record in ipairs(records) do
         if record.distance<=settings.draw_range and not (settings.ignore_team and record.teammate)
-            and (settings.show_bots or record.bot~=true) then
+            and (record.bot~=true or (settings.show_bots and not settings.combat_mode)) then
             local p=record.position
             local half=record.halfHeight or 90
             local radius=record.radius or 28
@@ -565,3 +541,4 @@ function ESP:draw(snapshot,records,settings,delta)
     self.status="Đã vẽ "..painted.." nhân vật"
 end
 return ESP
+

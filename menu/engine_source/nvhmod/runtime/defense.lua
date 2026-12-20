@@ -36,6 +36,13 @@ local BLOCKED_UI_NAMES = {
 }
 
 local MISSING = {}
+local function restoreField(target, field, original)
+    if original == MISSING then
+        target[field] = nil
+    else
+        target[field] = original
+    end
+end
 
 function Defense.new(engine)
     return setmetatable({
@@ -509,18 +516,30 @@ function Defense:tick(clock)
 end
 
 function Defense:restore()
+    local pending = {}
     for target, fields in pairs(self.originals) do
         for field, orig in pairs(fields) do
-            pcall(function()
-                target[field] = (orig == MISSING) and nil or orig
-            end)
+            local ok, message = pcall(restoreField, target, field, orig)
+            if not ok then
+                local remaining = pending[target]
+                if not remaining then
+                    remaining = {}
+                    pending[target] = remaining
+                end
+                remaining[field] = orig
+                self:recordError("Restore", tostring(field) .. ": " .. tostring(message))
+            end
         end
     end
-    self.originals = {}
-    self.wrapped = {}
-    self.resolved = {}
+    self.originals = pending
+    if next(pending) == nil then
+        self.wrapped = {}
+        self.resolved = {}
+    end
     self.lastTick = -1
     self.dirty = true
+    return next(pending) == nil
 end
 
 return Defense
+

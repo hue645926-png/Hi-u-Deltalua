@@ -3,9 +3,12 @@
 local Engine = {}
 Engine.__index = Engine
 
+local function getField(object,field) return object[field] end
+local function setField(object,field,value) object[field]=value end
+
 local function read(object, field)
     if object == nil then return nil end
-    local ok, value = pcall(function() return object[field] end)
+    local ok, value = pcall(getField,object,field)
     if ok then return value end
     return nil
 end
@@ -16,6 +19,23 @@ end
 
 function Engine:read(object, field)
     return read(object, field)
+end
+
+-- Runtime đã có đường dẫn DFM tuyệt đối đúng cho Android/iOS.
+-- Adapter legacy ánh xạ Documents/* cả khi đường dẫn iOS đã đúng.
+-- Chỉ lấy io gốc khi chuỗi environment -> host và io.__index -> host.io
+-- khớp cấu trúc adapter đang phát; giữ nguyên IO khác.
+function Engine:fileIO()
+    local library=read(self.environment,"io")
+    local ok,environmentMeta=pcall(getmetatable,self.environment)
+    local host=ok and type(environmentMeta)=="table" and rawget(environmentMeta,"__index") or nil
+    local native=type(host)=="table" and read(host,"io") or nil
+    local got,libraryMeta=pcall(getmetatable,library)
+    if native~=library and type(native)=="table" and got and type(libraryMeta)=="table"
+        and rawget(libraryMeta,"__index")==native and type(read(native,"open"))=="function" then
+        return native,"host-absolute"
+    end
+    return library,"environment-absolute"
 end
 
 function Engine:method(object, methodName, ...)
@@ -97,11 +117,11 @@ function Engine:world()
     return nil
 end
 
-function Engine:gameTable(path)
+function Engine:gameTable(path,keepNative)
     local manager = read(read(self.environment, "Facade"), "TableManager")
         or read(self.environment, "TableManager")
     local data = self:methodValue(manager, "GetTable", path)
-    if type(data) == "userdata" then
+    if type(data) == "userdata" and not keepNative then
         data = self:methodValue(data, "TableExtend") or data
     end
     return data
@@ -187,7 +207,7 @@ end
 
 function Engine:write(object, field, value)
     if object == nil then return false, "Object không còn tồn tại" end
-    return pcall(function() object[field] = value end)
+    return pcall(setField,object,field,value)
 end
 
 function Engine:construct(name, ...)
@@ -228,6 +248,26 @@ function Engine:component(actor, name)
             "FindComponentByClass", actor, componentClass)
     end
     if self:isValid(component) then return component end
+end
+
+function Engine:components(actor,name,maximum)
+    local result,seen={},{}
+    local class=self:resolve(name)
+    if class then
+        local componentClass=self:staticValue(class,"StaticClass") or class
+        local ok,values,extra=self:method(actor,"GetComponentsByClass",componentClass)
+        if ok then
+            local container=(type(values)=="table" or type(values)=="userdata") and values or extra
+            for _,component in ipairs(self:arrayValues(container,maximum or 32)) do
+                if self:isValid(component) and not seen[component] then
+                    seen[component]=true;result[#result+1]=component
+                end
+            end
+        end
+    end
+    local first=self:component(actor,name)
+    if first and not seen[first] then result[#result+1]=first end
+    return result
 end
 
 function Engine:newArray(className)
@@ -367,3 +407,4 @@ function Engine:release(object)
 end
 
 return Engine
+

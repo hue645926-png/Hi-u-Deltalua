@@ -289,6 +289,13 @@ function Menu:mountNow()
     self.watermark=ui:text(self.app.root,brand.." • "..verTag.." • VN • ESP",0,0,360,28,17,self.colors.gold)
     ui:call(self.watermark,"SetJustification",2);self.watermark.Slot:SetZOrder(100);ui:hiddenForLayout(self.watermark)
     for _,tab in ipairs(TABS)do self.page=tab[1];self:buildPageNow()end
+    self.combatOverlay=ui:make("CanvasPanel")
+    ui:place(self.app.root,self.combatOverlay,0,0,152,54,101)
+    ui:hiddenForLayout(self.combatOverlay)
+    self.combatButton=self:button(ui,self.combatOverlay,"GIAO TRANH",0,0,152,54,function()
+        local cfg=self.app.config.values
+        if cfg.combat_button then Settings.assign(cfg,"combat_mode",not cfg.combat_mode)end
+    end,false,false,{fontSize=18,padX=6})
     -- Các trang được dựng một lần. Giữ nguyên thứ tự hit-test của danh sách gốc.
     for key,state in pairs(self.pages)do
         local visible={}
@@ -769,6 +776,11 @@ function Menu:applyScroll()
 end
 function Menu:beginGesture(x,y)
     if self.building or not self.scale then return end
+    local combat=self.combatButton
+    if combat and not combat.disabled then
+        local r=combat.rect
+        if r.w and x>=r.x and x<=r.x+r.w and y>=r.y and y<=r.y+r.h then return end
+    end
     local lb=self.launchButton
     if lb and lb.rect and lb.rect.w and lb.rect.w>0 then
         local r=lb.rect
@@ -849,6 +861,8 @@ function Menu:resize()
     self.widgets:call(self.launcher,"SetRenderTransformPivot",self.engine:vector2(0,0))
     self.widgets:call(self.launcher,"SetRenderScale",self.engine:vector2(self.scale,self.scale))
     self.widgets:call(self.launcher.Slot,"SetPosition",self.engine:vector2(self.launchLeft,self.launchTop))
+    self.widgets:call(self.combatOverlay,"SetRenderTransformPivot",self.engine:vector2(0,0))
+    self.widgets:call(self.combatOverlay,"SetRenderScale",self.engine:vector2(self.scale,self.scale))
     -- Top-center player/bot counter pill
     local pillLeft=projection.originX+(projection.width-248*self.scale)/2
     self.widgets:call(self.hudPill,"SetRenderTransformPivot",self.engine:vector2(0,0))
@@ -860,6 +874,29 @@ function Menu:resize()
     self.widgets:call(self.watermark.Slot,"SetPosition",self.engine:vector2(
         projection.originX+projection.width-376*self.scale,
         projection.originY+projection.height-36*self.scale))
+end
+
+function Menu:updateCombatButton()
+    local cfg,entry=self.app.config.values,self.combatButton
+    entry.disabled=not cfg.combat_button
+    self.widgets:visibility(self.combatOverlay,cfg.combat_button,true)
+    if entry.disabled then return end
+    local r,scale=entry.rect,self.scale
+    local x=self.launchLeft+92*scale
+    if x+entry.w*scale>self.app.projection.originX+self.app.projection.width then
+        x=self.launchLeft-(entry.w+8)*scale
+    end
+    local y=self.launchTop+(84-entry.h)*scale/2
+    if r.x~=x or r.y~=y or r.w~=entry.w*scale then
+        r.x,r.y,r.w,r.h=x,y,entry.w*scale,entry.h*scale
+        self.widgets:call(self.combatOverlay.Slot,"SetPosition",self.engine:vector2(x,y))
+    end
+    if entry.lit~=cfg.combat_mode then
+        entry.lit=cfg.combat_mode
+        self.widgets:setText(entry.text,entry.lit and "HIỆN BOT+ĐỒ" or "GIAO TRANH")
+        self.widgets:textColor(entry.text,entry.lit and self.colors.gold or self.colors.white)
+        self.widgets:visibility(entry.activeArt.image,entry.lit and entry.activeArt.applied,false)
+    end
 end
 
 function Menu:updateHud(delta)
@@ -874,14 +911,15 @@ function Menu:updateHud(delta)
         self.fpsSample=(self.fpsSample or 0)+1
         self.fpsAccum,self.fpsFrames=0,0
     end
-    local humans,bots=self.app.esp.humans,self.app.esp.bots
+    local cfg=self.app.config.values
+    local humans,bots=self.app.esp.humans,not cfg.combat_mode and self.app.esp.bots
     if self.lastHumans~=humans or self.lastBots~=bots then
         self.lastHumans,self.lastBots=humans,bots
-        local counts="NGƯỜI: "..humans.."  •  BOT: "..bots
+        local counts="NGƯỜI: "..humans
+        if bots then counts=counts.."  •  BOT: "..bots end
         self.lastCountsShown=counts
         self.widgets:setText(self.counts,counts)
     end
-    local cfg=self.app.config.values
     local modeTag=(cfg.aim or cfg.homing) and "AIM" or (cfg.esp and "ESP" or "VN")
     local brand,version=self:brand(),self:versionTag()
     if self.hudBrand~=brand or self.hudVersion~=version or self.hudMode~=modeTag then
@@ -909,6 +947,7 @@ function Menu:tick(delta)
     if self.open and self.page=="skins"then self.skinRefresher()end
     if self.pendingRebuild then self:buildPage()end
     self:resize()
+    self:updateCombatButton()
     self:updateHud(delta)
     if not self.open then
         -- Tối ưu hiệu năng khi đóng menu: chỉ cập nhật nút nổi + HUD ngoài, bỏ qua 150+ widget đang ẩn.
@@ -937,7 +976,7 @@ function Menu:tick(delta)
             elseif entry.scrolling then
                 entry.rect.x=self.left+(BODY_LEFT+entry.x)*self.scale
                 entry.rect.y=self.top+(BODY_TOP+entry.y-scroll)*self.scale
-            else
+            elseif entry~=self.combatButton then
                 entry.rect.x=self.left+entry.x*self.scale
                 entry.rect.y=self.top+entry.y*self.scale
             end
@@ -948,7 +987,7 @@ function Menu:tick(delta)
     if self.input then self.input.tick(delta) end
     for _,refresh in ipairs(self.refreshers) do refresh() end
     for _,entry in ipairs(targets)do
-        if entry~=self.launchButton then
+        if entry~=self.launchButton and entry~=self.combatButton then
             local active=entry.navKey==self.page or entry.optionActive==true
                 or (entry.hover==true and not entry.navKey and not entry.toggle and not entry.choice and not entry.lookIndex)
             if entry.lit~=active then
